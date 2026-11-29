@@ -54,7 +54,7 @@ X11_SPEC_DEPENDENCY_TOKEN_RE = re.compile(
     r"xfixes|xcomposite|xdamage|xrandr|xkbcommon-x11|xkbfile|xcb(?:-[a-z0-9-]+)?|"
     r"gdk-x11|gtk4-x11|weston-x11|cairo-xlib(?:-xrender)?|cairo-xcb(?:-shm)?)\)"
     r"|libX[A-Za-z0-9.+_-]*|libxcb[A-Za-z0-9.+_-]*|libxkbcommon-x11[A-Za-z0-9.+_-]*"
-    r"|libGLX[A-Za-z0-9.+_-]*|libGL(?:-devel)?|mesa-libGL[A-Za-z0-9.+_-]*|libglvnd-glx[A-Za-z0-9.+_-]*|libICE[A-Za-z0-9.+_-]*|libSM[A-Za-z0-9.+_-]*"
+    r"|libGLX[A-Za-z0-9.+_-]*|libGL(?:\.so(?:\.[0-9]+)*|-devel)?|mesa-libGL[A-Za-z0-9.+_-]*|libglvnd-glx[A-Za-z0-9.+_-]*|libICE[A-Za-z0-9.+_-]*|libSM[A-Za-z0-9.+_-]*"
     r"|libgdk-x11[A-Za-z0-9.+_-]*|libxkbfile[A-Za-z0-9.+_-]*|libxshmfence[A-Za-z0-9.+_-]*"
     r"|libfontenc[A-Za-z0-9.+_-]*|libcairo-(?:xlib|xcb)[A-Za-z0-9.+_-]*"
     r"|xorg-x11-[A-Za-z0-9.+_-]*|xwayland[A-Za-z0-9.+_-]*|openbox[A-Za-z0-9.+_-]*"
