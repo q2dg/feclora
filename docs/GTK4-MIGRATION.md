@@ -41,7 +41,11 @@ Mesa EGL package also depends on X11 client libraries. Those packages cannot
 enter a strict X11-free image. The candidate therefore disables Weston's GL and Vulkan
 renderers at build time (`-Drenderer-gl=false -Drenderer-vulkan=false`) and selects Pixman explicitly
 with `--renderer=pixman`; DRM/KMS and kiosk-shell remain enabled. The GTK build
-disables its Vulkan renderer and the app selects the Cairo GSK renderer. This
+disables its Vulkan renderer, selects the Cairo GSK renderer, and sets
+`GDK_DISABLE=gl,egl,glx,vulkan,dmabuf` before importing GTK. This avoids
+requesting Mesa EGL/DRI at runtime. The spec patcher and RPM verifier also
+remove/reject `mesa-dri-drivers` and `mesa-libEGL`, whose Fedora 45 packages
+advertise X11 client dependencies. This
 is a deliberate software-compositing trade-off: UI rendering consumes CPU and
 must be measured on the target hardware. The runtime dependency-closure audit
 must prove that no Mesa DRI/EGL package with X11 dependencies is pulled in.
