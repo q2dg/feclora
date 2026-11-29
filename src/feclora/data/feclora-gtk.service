@@ -14,6 +14,7 @@ Environment=HOME=/home/feclora
 Environment=PYTHONPATH=/usr/share/feclora/python
 Environment=GDK_BACKEND=wayland
 Environment=GSK_RENDERER=cairo
+Environment=GDK_DISABLE=gl,egl,glx,vulkan,dmabuf
 Environment=LIBSEAT_BACKEND=logind
 Environment=XDG_SESSION_TYPE=wayland
 Environment=XDG_SESSION_CLASS=user
