@@ -56,6 +56,9 @@ grep -Fq 'os.environ.pop("DISPLAY", None)' "$GUI" || fail "GTK must remove DISPL
 grep -Fq 'os.environ.pop("XAUTHORITY", None)' "$GUI" || fail "GTK must remove XAUTHORITY."
 grep -Fq 'X11_SPEC_DEPENDENCY_TOKEN_RE' "$PATCHER" || fail "Fedora source specs must be stripped of X11-only RPM dependencies."
 grep -Fq 'X11_SPEC_FILE_RE' "$PATCHER" || fail "Fedora source specs must be stripped of X11-only packaged files."
+grep -Fq 'libGL\\.so' "$ROOT_DIR/build/verify-wayland-rpms.sh" || fail "The RPM audit must reject the GLX client library."
+grep -Fq 'libglvnd-glx' "$ROOT_DIR/build/verify-wayland-rpms.sh" || fail "The RPM audit must reject the GLX dispatch package."
+grep -Fq 'mesa-libGL' "$ROOT_DIR/build/verify-wayland-rpms.sh" || fail "The RPM audit must reject Mesa GLX packages."
 grep -Fq 'if not os.environ.get("WAYLAND_DISPLAY")' "$GUI" || fail "GTK must fail closed without WAYLAND_DISPLAY."
 # shellcheck disable=SC2016
 if grep -Fq 'systemctl --root="$TARGET_ROOT" enable feclora-gtk.service' "$KS"; then
