@@ -97,7 +97,7 @@ Release: %autorelease
         source = """Name: weston
 Version: 15.0.1
 Release: %autorelease
-BuildRequires: pkgconfig(wayland-client) pkgconfig(x11) libX11-devel mesa-libGL-devel libglvnd-glx
+BuildRequires: pkgconfig(wayland-client) pkgconfig(x11) libX11-devel mesa-libGL-devel libglvnd-glx libGL.so.1
 BuildRequires: xorg-x11-server-Xwayland
 %description
 Weston
