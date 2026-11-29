@@ -262,6 +262,20 @@ else:
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("X11 requirement", result.stderr)
 
+    def test_rejects_mesa_libgl_package(self):
+        self.records["gtk4-devel.rpm"]["name"] = "mesa-libGL"
+        self._write_database()
+        result = self._run(self.rpm_paths)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Forbidden X11 package", result.stderr)
+
+    def test_rejects_glx_package_requirement(self):
+        self.records["gtk4.rpm"]["requires"].append("mesa-libGL")
+        self._write_database()
+        result = self._run()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("X11 requirement", result.stderr)
+
     def test_rejects_glx_runtime_package(self):
         self.records["gtk4-devel.rpm"]["name"] = "libglvnd-glx"
         self._write_database()
