@@ -35,17 +35,21 @@ can be inspected and tested.
 
 ### Software-renderer constraint
 
-Fedora 45's stock Weston runtime depends on `mesa-dri-drivers`; that package
-advertises `libX11-xcb`, `libxcb` and `libxshmfence` dependencies. The stock
-Mesa EGL package also depends on X11 client libraries. Those packages cannot
-enter a strict X11-free image. The candidate therefore disables Weston's GL and Vulkan
-renderers at build time (`-Drenderer-gl=false -Drenderer-vulkan=false`) and selects Pixman explicitly
+Fedora 45's stock Weston package declares a dependency on `mesa-dri-drivers`.
+The Mesa DRI 26.2.6 package metadata included `libX11-xcb`, while the newer
+26.2.7 stable package metadata no longer lists those X11 dependencies. The
+candidate still removes and rejects the DRI package because Weston's GL
+renderer is disabled and the appliance deliberately uses software rendering;
+this avoids carrying an unused graphics stack or depending on that package's
+changing dependency closure. Fedora 45's Mesa EGL 26.2.6 package still
+requires `libX11-xcb` and `libX11`, so it is explicitly forbidden. The candidate
+disables Weston's GL and Vulkan renderers at build time
+(`-Drenderer-gl=false -Drenderer-vulkan=false`) and selects Pixman explicitly
 with `--renderer=pixman`; DRM/KMS and kiosk-shell remain enabled. The GTK build
 disables its Vulkan renderer, selects the Cairo GSK renderer, and sets
 `GDK_DISABLE=gl,egl,glx,vulkan,dmabuf` before importing GTK. This avoids
-requesting Mesa EGL/DRI at runtime. The spec patcher and RPM verifier also
-remove/reject `mesa-dri-drivers` and `mesa-libEGL`, whose Fedora 45 packages
-advertise X11 client dependencies. This
+requesting GL, EGL, GLX, Vulkan or dmabuf rendering paths at runtime. The spec
+patcher and RPM verifier remove/reject the unused Mesa DRI and EGL packages. This
 is a deliberate software-compositing trade-off: UI rendering consumes CPU and
 must be measured on the target hardware. The runtime dependency-closure audit
 must prove that no Mesa DRI/EGL package with X11 dependencies is pulled in.
