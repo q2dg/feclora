@@ -248,6 +248,27 @@ else:
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("forbidden X11 backend", result.stderr)
 
+    def test_rejects_glx_client_library_payload(self):
+        self.records["gtk4.rpm"]["files"].append("/usr/lib64/libGL.so.1")
+        self._write_database()
+        result = self._run()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("forbidden X11 backend", result.stderr)
+
+    def test_rejects_glx_runtime_dependency(self):
+        self.records["gtk4.rpm"]["requires"].append("libGL.so.1()(64bit)")
+        self._write_database()
+        result = self._run()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("X11 requirement", result.stderr)
+
+    def test_rejects_glx_runtime_package(self):
+        self.records["gtk4-devel.rpm"]["name"] = "libglvnd-glx"
+        self._write_database()
+        result = self._run(self.rpm_paths)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Forbidden X11 package", result.stderr)
+
     def test_rejects_xkbcommon_x11_shared_library_payload(self):
         self.records["gtk4.rpm"]["files"].append("/usr/lib64/libxkbcommon-x11.so.0")
         self._write_database()
