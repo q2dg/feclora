@@ -262,6 +262,34 @@ else:
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("X11 requirement", result.stderr)
 
+    def test_rejects_mesa_dri_package(self):
+        self.records["gtk4-devel.rpm"]["name"] = "mesa-dri-drivers"
+        self._write_database()
+        result = self._run(self.rpm_paths)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Forbidden X11 package", result.stderr)
+
+    def test_rejects_mesa_egl_package(self):
+        self.records["gtk4-devel.rpm"]["name"] = "mesa-libEGL"
+        self._write_database()
+        result = self._run(self.rpm_paths)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Forbidden X11 package", result.stderr)
+
+    def test_rejects_mesa_dri_requirement(self):
+        self.records["weston.rpm"]["requires"].append("mesa-dri-drivers")
+        self._write_database()
+        result = self._run()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("X11 requirement", result.stderr)
+
+    def test_rejects_mesa_egl_requirement(self):
+        self.records["gtk4.rpm"]["requires"].append("mesa-libEGL")
+        self._write_database()
+        result = self._run()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("X11 requirement", result.stderr)
+
     def test_rejects_mesa_libgl_package(self):
         self.records["gtk4-devel.rpm"]["name"] = "mesa-libGL"
         self._write_database()
