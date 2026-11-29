@@ -77,6 +77,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_frontend_fails_closed_to_native_wayland(self):
         self.assertIn('os.environ["GDK_BACKEND"] = "wayland"', self.source)
         self.assertIn('os.environ["GSK_RENDERER"] = "cairo"', self.source)
+        self.assertIn('os.environ["GDK_DISABLE"] = "gl,egl,glx,vulkan,dmabuf"', self.source)
         self.assertIn('os.environ.pop("DISPLAY", None)', self.source)
         self.assertIn('if not os.environ.get("WAYLAND_DISPLAY")', self.source)
 
@@ -84,10 +85,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
         gtk_import = self.source.index("import gi")
         backend = self.source.index('os.environ["GDK_BACKEND"] = "wayland"')
         renderer = self.source.index('os.environ["GSK_RENDERER"] = "cairo"')
+        graphics_disable = self.source.index('os.environ["GDK_DISABLE"] = "gl,egl,glx,vulkan,dmabuf"')
         display_cleanup = self.source.index('os.environ.pop("DISPLAY", None)')
         display_guard = self.source.index('if not os.environ.get("WAYLAND_DISPLAY"):')
         self.assertLess(backend, gtk_import)
         self.assertLess(renderer, gtk_import)
+        self.assertLess(graphics_disable, gtk_import)
         self.assertLess(display_cleanup, gtk_import)
         self.assertLess(display_guard, gtk_import)
         self.assertIn("raise RuntimeError(", self.source[display_guard:gtk_import])
