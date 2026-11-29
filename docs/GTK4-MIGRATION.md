@@ -113,7 +113,7 @@ The verifier rejects:
 - GdkX11-4.0.typelib, GIR, GDK-X11 libraries and headers;
 - Cairo Xlib/XCB headers, libraries and pkg-config metadata;
 - X11/XCB/GLX headers, pkg-config files, shared libraries and RPM
-  requirements;
+  requirements, including libGL.so.1, libGLX*, mesa-libGL and libglvnd-glx;
 - RPM Provides, Recommends, Suggests, Supplements or Enhances that advertise
   X11 capabilities;
 - Openbox packages and binaries.
