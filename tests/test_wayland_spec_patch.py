@@ -97,7 +97,8 @@ Release: %autorelease
         source = """Name: weston
 Version: 15.0.1
 Release: %autorelease
-BuildRequires: pkgconfig(wayland-client) pkgconfig(x11) libX11-devel mesa-libGL-devel libglvnd-glx libGL.so.1
+BuildRequires: pkgconfig(wayland-client) pkgconfig(x11) libX11-devel mesa-libGL-devel libglvnd-glx libGL.so.1 mesa-dri-drivers mesa-libEGL
+Requires: mesa-dri-drivers mesa-libEGL
 BuildRequires: xorg-x11-server-Xwayland
 %description
 Weston
@@ -117,7 +118,7 @@ Weston
         patched = PATCHER.patch_spec_text("weston", source)
         self.assertIn("pkgconfig(wayland-client)", patched)
         for forbidden in (
-            "pkgconfig(x11)", "libX11-devel", "mesa-libGL-devel", "libglvnd-glx", "libGL.so.1", "xorg-x11-server-Xwayland",
+            "pkgconfig(x11)", "libX11-devel", "mesa-libGL-devel", "libglvnd-glx", "libGL.so.1", "mesa-dri-drivers", "mesa-libEGL", "xorg-x11-server-Xwayland",
             "x11-backend.so", "xwayland.so", "backend-x11.h", "xwayland-api.h",
         ):
             with self.subTest(forbidden=forbidden):
