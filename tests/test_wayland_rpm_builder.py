@@ -21,6 +21,19 @@ class WaylandRPMBuilderTests(unittest.TestCase):
                 self.assertIn(release_tag, source)
         self.assertNotIn("--branch f45", source)
 
+    def test_fedora_compatibility_doc_matches_all_pinned_source_tags(self):
+        source = BUILDER.read_text(encoding="utf-8")
+        compatibility = (ROOT / "docs/FEDORA-45-COMPATIBILITY.md").read_text(encoding="utf-8")
+        for release_tag in (
+            "cairo-1.18.6-1.fc45",
+            "weston-15.0.1-3.fc45",
+            "gtk4-4.24.1-1.fc45",
+            "libadwaita-1.10.0-2.fc45",
+        ):
+            with self.subTest(release_tag=release_tag):
+                self.assertIn(release_tag, source)
+                self.assertIn(release_tag, compatibility)
+
     def test_source_manifest_records_tag_and_git_commit(self):
         source = BUILDER.read_text(encoding="utf-8")
         self.assertIn("printf '%s\\t%s\\t%s\\n'", source)
