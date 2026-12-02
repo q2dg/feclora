@@ -43,7 +43,9 @@ if grep -Fxq 'python3-gobject' packages/base.txt || grep -Fxq 'python3-gobject' 
   fail "Do not install PyGObject into the Textual image until the custom X11-free Cairo RPMs are available."
 fi
 
-bash -n build/*.sh
+for script in build/*.sh; do
+  bash -n "$script"
+done
 bash build/validate-text-boot.sh
 bash build/validate-gtk-candidate.sh
 python3 build/check_docs.py
