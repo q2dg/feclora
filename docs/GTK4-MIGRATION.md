@@ -8,13 +8,20 @@ production interface on tty1**; the Live image must not enable
 gate below is met. tty2 remains the independent root maintenance and recovery
 terminal.
 
-The GTK source contains the 14 navigation sections and a literal inventory
-matching the 49 direct privileged API action names in the legacy Textual
-source. That is an API-name coverage check only. It does not establish
-semantic parity: parameter shapes, default values, form validation,
-confirmation wording, destructive-scope checks, progress interpretation,
-cancellation races, retry behavior, error recovery and persisted state must
-also be compared. The audit remains open for every section and workflow.
+The GTK source contains all 14 navigation sections. The legacy Textual
+frontend has 49 distinct literal privileged-API action names; all 49
+identifiers are present in GTK. A static call-site inventory finds 42 of
+those identifiers in direct literal `self.api.submit` calls. Seven are
+dispatched through variables or loops: `arm_deployment_job`,
+`cancel_deployment_job`, `export_p2v_s3`, `pxe_service_status`,
+`reconcile_deployment_job`, `start_deployment_service` and
+`stop_deployment_service`. GTK also makes two additional literal queries,
+`local_operations` and `recovery_jobs`. This is identifier coverage only;
+it does not establish semantic parity. Parameter shapes, defaults, form
+validation, confirmation wording, destructive-scope checks, progress
+interpretation, cancellation races, retry behavior, error recovery and
+persisted state must also be compared. The audit remains open for every
+section and workflow.
 
 ## Required graphics architecture
 
