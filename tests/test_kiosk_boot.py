@@ -60,7 +60,7 @@ class KioskBootConfigurationTests(unittest.TestCase):
         self.assertIn("Environment=GDK_DISABLE=gl,egl,glx,vulkan,dmabuf", service)
         self.assertIn("--renderer=pixman", service)
         self.assertIn("UnsetEnvironment=DISPLAY XAUTHORITY WAYLAND_DISPLAY", service)
-        self.assertIn("--no-config -B drm --shell=kiosk-shell.so", service)
+        self.assertIn("--no-config -B drm --renderer=pixman --shell=kiosk-shell.so", service)
         self.assertNotIn("--xwayland", service)
         self.assertIn('os.environ["GDK_BACKEND"] = "wayland"', source)
         self.assertIn('os.environ["GDK_DISABLE"] = "gl,egl,glx,vulkan,dmabuf"', source)
