@@ -10,6 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 GUARD = ROOT / "build/verify-wayland-rpms.sh"
+VERIFIER = GUARD
 
 
 class WaylandRPMGuardTests(unittest.TestCase):
