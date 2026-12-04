@@ -34,7 +34,8 @@ grep -Fxq 'Environment=LIBSEAT_BACKEND=logind' "$UNIT" || fail "Weston must acqu
 grep -Fxq 'PAMName=feclora-wayland' "$UNIT" || fail "Weston must open a dedicated logind PAM session."
 grep -Fxq 'session    required     pam_systemd.so type=wayland' "$PAM" || fail "The kiosk PAM session must register a Wayland session with systemd-logind."
 grep -Fxq 'TTYPath=/dev/tty1' "$UNIT" || fail "Weston must own tty1."
-grep -Fq 'install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-wayland.pam" "$TARGET_ROOT/etc/pam.d/feclora-wayland"' "$KS" || fail "The dedicated Wayland PAM service must be installed into the target root."
+PAM_INSTALL_CHECK='install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-wayland.pam" "$TARGET_ROOT/etc/pam.d/feclora-wayland"'
+grep -Fq "$PAM_INSTALL_CHECK" "$KS" || fail "The dedicated Wayland PAM service must be installed into the target root."
 grep -Fq '"-Drenderer-gl=false"' "$PATCHER" || fail "Weston GL renderer must be disabled to avoid Mesa X11 dependencies."
 grep -Fq '"-Dxwayland=false"' "$PATCHER" || fail "Weston XWayland support must be disabled at build time."
 grep -Fq '"-Dbackend-x11=false"' "$PATCHER" || fail "Weston X11 backend must be disabled at build time."
