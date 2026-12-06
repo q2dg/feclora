@@ -84,8 +84,6 @@ def _strip_cairo_x11_entries(lines: list[str]) -> list[str]:
         elif RPM_SECTION_RE.match(line):
             in_files_section = False
 
-        if RPM_DEPENDENCY_TAG_RE.match(line) and CAIRO_X11_DEPENDENCY_RE.search(line):
-            continue
         if in_files_section and CAIRO_X11_FILE_RE.search(line):
             continue
         filtered.append(line)
@@ -98,8 +96,6 @@ def _strip_cairo_x11_entries(lines: list[str]) -> list[str]:
             in_files_section = True
         elif RPM_SECTION_RE.match(line):
             in_files_section = False
-        if RPM_DEPENDENCY_TAG_RE.match(line) and CAIRO_X11_DEPENDENCY_RE.search(line):
-            raise ValueError(f"Cairo spec still advertises an X11 dependency: {line.strip()}")
         if in_files_section and CAIRO_X11_FILE_RE.search(line):
             raise ValueError(f"Cairo spec still packages an X11 file: {line.strip()}")
     return filtered
