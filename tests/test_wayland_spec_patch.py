@@ -19,7 +19,7 @@ class FedoraWaylandSpecPatcherTests(unittest.TestCase):
 Version: 1.18.6
 Release: %autorelease
 BuildRequires: pkgconfig(x11)
-BuildRequires: pkgconfig(xcb)
+BuildRequires: pkgconfig(fontconfig) pkgconfig(xcb) pkgconfig(freetype2)
 BuildRequires: pkgconfig(xcb-render)
 BuildRequires: pkgconfig(xcb-shm)
 BuildRequires: pkgconfig(xext)
@@ -47,6 +47,8 @@ Cairo
         for flag in ("-Dxlib=disabled", "-Dxcb=disabled", "-Dxlib-xcb=disabled"):
             self.assertIn(flag, build)
         self.assertIn("%{_includedir}/cairo/cairo.h", patched)
+        self.assertIn("pkgconfig(fontconfig)", patched)
+        self.assertIn("pkgconfig(freetype2)", patched)
         self.assertIn("%{_libdir}/pkgconfig/cairo.pc", patched)
         for forbidden in (
             "pkgconfig(x11)", "pkgconfig(xcb)", "pkgconfig(xcb-render)", "pkgconfig(xcb-shm)",
