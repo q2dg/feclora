@@ -4,7 +4,6 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 KS_FILE="${FECLORA_KS:-${ROOT_DIR}/kickstart/feclora-live.ks}"
 RESULT_DIR="${FECLORA_RESULT_DIR:-${ROOT_DIR}/out/iso}"
-WAYLAND_RPM_DIR="${FECLORA_WAYLAND_RPM_DIR:-${ROOT_DIR}/out/wayland-rpms}"
 INSTALL_ISO="${FEDORA_INSTALL_ISO:-}"
 RELEASEVER="${FECLORA_RELEASEVER:-45}"
 BUILD_RAM="${FECLORA_BUILD_RAM:-}"
@@ -52,7 +51,7 @@ fi
 [[ "$(uname -m)" == "x86_64" ]] || { echo "This initial build target is x86_64; host is $(uname -m)." >&2; exit 2; }
 [[ "${EUID}" -eq 0 ]] || { echo "Run as root (for example: sudo -E $0)." >&2; exit 2; }
 
-for cmd in livemedia-creator mkksiso qemu-system-x86_64 sha256sum xorriso lsinitrd rpm; do
+for cmd in livemedia-creator mkksiso qemu-system-x86_64 sha256sum xorriso lsinitrd; do
   command -v "${cmd}" >/dev/null 2>&1 || { echo "Required command not found: ${cmd}. Install the build dependencies first." >&2; exit 127; }
 done
 
@@ -89,22 +88,7 @@ trap 'rm -rf -- "${WORK_DIR}"' EXIT
 echo "[2/3] Preparing augmented installer ISO..."
 APP_STAGE="${WORK_DIR}/feclora-app"
 AUGMENTED_ISO="${WORK_DIR}/feclora-installer.iso"
-mkdir -p "${APP_STAGE}/src" "${APP_STAGE}/rpms"
-
-# GTK is the only supported kiosk. Refuse to build an image without the six
-# audited custom runtime RPMs; never fall back to stock Fedora graphics RPMs.
-for package in cairo cairo-gobject weston weston-libs gtk4 libadwaita; do
-  matches=()
-  while IFS= read -r candidate; do
-    [[ "$(rpm -qp --qf "%{NAME}" "$candidate" 2>/dev/null || true)" == "$package" ]] && matches+=("$candidate")
-  done < <(find "$WAYLAND_RPM_DIR" -maxdepth 1 -type f -name "*.rpm" ! -name "*.src.rpm" -print 2>/dev/null)
-  if [[ "${#matches[@]}" -ne 1 ]]; then
-    echo "Expected exactly one audited $package RPM in $WAYLAND_RPM_DIR; found ${#matches[@]}." >&2
-    echo "Run make wayland-rpms on Fedora 45 before building the Live ISO." >&2
-    exit 1
-  fi
-  cp "${matches[0]}" "${APP_STAGE}/rpms/"
-done
+mkdir -p "${APP_STAGE}/src"
 
 # Lorax builds the ISO boot menus from its own templates, independently of
 # /etc/default/grub in the installed Live filesystem. Remove inherited splash
