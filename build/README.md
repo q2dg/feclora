@@ -55,7 +55,7 @@ proxy can avoid downloading the same RPMs on every build.
 The QEMU installation and Live image assembly still run on every build.
 Lorax installs the package set afresh into its temporary image; this pipeline
 does not yet cache that installed root filesystem. Therefore these changes
-remove repeated Node dependency installation and allow better CPU/RAM use, but
+remove repeated dependency setup and allow better CPU/RAM use, but
 cannot guarantee a specific build time. The biggest remaining gain is a
 network-side RPM cache or mirror.
 
