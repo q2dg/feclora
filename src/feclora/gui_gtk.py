@@ -742,7 +742,7 @@ class FecloraGTK:
     def _show_server_status_page(self) -> None:
         self._server_status_page_generation = getattr(self, "_server_status_page_generation", 0) + 1
         self._server_window_page_generation = self._page_generation
-        self.page_description.set_text("Administración del servidor, TLS, PXE, publicación/revocación de respuestas y gestión de destinatarios age.")
+        self.page_description.set_text(self.tr("server_admin_description"))
 
         def add_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget) -> Adw.ActionRow:
             row = Adw.ActionRow(title=title)
@@ -755,15 +755,15 @@ class FecloraGTK:
             return row
 
         status_group = Adw.PreferencesGroup(
-            title="Estado del servidor",
-            description="Salud de los servicios PXE, identidad TLS y estado operativo",
+            title=self.tr("server_status"),
+            description=self.tr("server_health"),
         )
         self.page_body.append(status_group)
-        self.server_status = Gtk.Label(label="Consultando estado del servidor…", xalign=0)
+        self.server_status = Gtk.Label(label=self.tr("querying_server"), xalign=0)
         self.server_status.set_wrap(True)
         self.server_status.set_selectable(True)
-        status_row = Adw.ActionRow(title="Resumen")
-        status_row.set_subtitle("Estado consultado a través de la API privilegiada")
+        status_row = Adw.ActionRow(title=self.tr("summary"))
+        status_row.set_subtitle(self.tr("privileged_api_status"))
         status_row.add_suffix(self.server_status)
         status_group.add(status_row)
         refresh = Gtk.Button(label="Actualizar")
@@ -771,61 +771,61 @@ class FecloraGTK:
         add_row(status_group, "Actualizar estado", refresh)
 
         server_group = Adw.PreferencesGroup(
-            title="Identidad y certificados TLS",
-            description="Preparación inicial y operaciones de mantenimiento protegidas por confirmación exacta",
+            title=self.tr("server_identity_tls"),
+            description=self.tr("server_identity_description"),
         )
         self.page_body.append(server_group)
-        self.server_interface = Gtk.DropDown.new_from_strings(["Actualiza interfaces…"])
-        add_row(server_group, "Interfaz del servidor", self.server_interface)
-        bootstrap = Gtk.Button(label="Preparar identidad TLS")
+        self.server_interface = Gtk.DropDown.new_from_strings([self.tr("server_interfaces_loading")])
+        add_row(server_group, self.tr("server_interface"), self.server_interface)
+        bootstrap = Gtk.Button(label=self.tr("prepare_tls_identity"))
         bootstrap.connect("clicked", self._bootstrap_server)
-        add_row(server_group, "Preparación inicial", bootstrap)
+        add_row(server_group, self.tr("initial_setup"), bootstrap)
         self.server_renew_confirmation = Gtk.Entry()
-        self.server_renew_confirmation.set_placeholder_text("Escribe RENEW SERVER CERTIFICATE")
-        add_row(server_group, "Confirmación de renovación", self.server_renew_confirmation)
-        renew = Gtk.Button(label="Renovar certificado")
+        self.server_renew_confirmation.set_placeholder_text(self.tr("type_exact_renew"))
+        add_row(server_group, self.tr("renew_confirmation"), self.server_renew_confirmation)
+        renew = Gtk.Button(label=self.tr("renew_certificate"))
         renew.connect("clicked", self._renew_server_certificate)
-        add_row(server_group, "Renovación TLS", renew)
+        add_row(server_group, self.tr("tls_renewal"), renew)
         self.server_rotate_confirmation = Gtk.Entry()
-        self.server_rotate_confirmation.set_placeholder_text("Escribe ROTATE SERVER TLS KEYPAIR")
-        add_row(server_group, "Confirmación de rotación", self.server_rotate_confirmation)
-        rotate = Gtk.Button(label="Rotar clave TLS")
+        self.server_rotate_confirmation.set_placeholder_text(self.tr("type_exact_rotate"))
+        add_row(server_group, self.tr("rotate_confirmation"), self.server_rotate_confirmation)
+        rotate = Gtk.Button(label=self.tr("rotate_tls_key"))
         rotate.connect("clicked", self._rotate_server_keypair)
-        add_row(server_group, "Rotación de clave", rotate)
+        add_row(server_group, self.tr("key_rotation"), rotate)
 
         pxe_group = Adw.PreferencesGroup(
-            title="Servicios PXE",
-            description="Define y valida el perfil de red antes de iniciar los servicios",
+            title=self.tr("pxe_services"),
+            description=self.tr("pxe_description"),
         )
         self.page_body.append(pxe_group)
-        self.pxe_mode = Gtk.DropDown.new_from_strings(["Proxy DHCP (red existente)", "Red aislada (DHCP autoritativo)"])
-        add_row(pxe_group, "Modo de red", self.pxe_mode)
+        self.pxe_mode = Gtk.DropDown.new_from_strings([self.tr("proxy_dhcp"), self.tr("isolated_network")])
+        add_row(pxe_group, self.tr("network_mode"), self.pxe_mode)
         self.pxe_pool_start = Gtk.Entry()
         self.pxe_pool_start.set_text("192.168.50.100")
-        self.pxe_pool_start_row = add_row(pxe_group, "Inicio del rango DHCP", self.pxe_pool_start)
+        self.pxe_pool_start_row = add_row(pxe_group, self.tr("dhcp_range_start"), self.pxe_pool_start)
         self.pxe_pool_end = Gtk.Entry()
         self.pxe_pool_end.set_text("192.168.50.200")
-        self.pxe_pool_end_row = add_row(pxe_group, "Fin del rango DHCP", self.pxe_pool_end)
+        self.pxe_pool_end_row = add_row(pxe_group, self.tr("dhcp_range_end"), self.pxe_pool_end)
         self.pxe_lease = Gtk.Entry()
         self.pxe_lease.set_text("1h")
-        add_row(pxe_group, "Duración de concesión", self.pxe_lease)
+        add_row(pxe_group, self.tr("lease_duration"), self.pxe_lease)
         self.pxe_gateway = Gtk.Entry()
-        self.pxe_gateway.set_placeholder_text("Gateway IPv4 opcional")
-        self.pxe_gateway_row = add_row(pxe_group, "Gateway IPv4", self.pxe_gateway)
+        self.pxe_gateway.set_placeholder_text(self.tr("optional_ipv4_gateway"))
+        self.pxe_gateway_row = add_row(pxe_group, self.tr("ipv4_gateway"), self.pxe_gateway)
         self.pxe_dns = Gtk.Entry()
-        self.pxe_dns.set_placeholder_text("Servidor DNS IPv4 opcional")
-        self.pxe_dns_row = add_row(pxe_group, "Servidor DNS IPv4", self.pxe_dns)
+        self.pxe_dns.set_placeholder_text(self.tr("optional_ipv4_dns"))
+        self.pxe_dns_row = add_row(pxe_group, self.tr("dns_server"), self.pxe_dns)
         self.pxe_port = Gtk.Entry()
         self.pxe_port.set_text("8080")
-        add_row(pxe_group, "Puerto HTTP", self.pxe_port)
+        add_row(pxe_group, self.tr("http_port"), self.pxe_port)
         self.pxe_max_clients = Gtk.Entry()
-        self.pxe_max_clients.set_placeholder_text("Máximo de clientes (opcional)")
-        add_row(pxe_group, "Límite de clientes", self.pxe_max_clients)
+        self.pxe_max_clients.set_placeholder_text(self.tr("optional_max_clients"))
+        add_row(pxe_group, self.tr("client_limit"), self.pxe_max_clients)
         self.pxe_max_duration = Gtk.Entry()
-        self.pxe_max_duration.set_placeholder_text("Duración máxima en segundos (opcional)")
-        add_row(pxe_group, "Duración máxima", self.pxe_max_duration)
-        self.pxe_authoritative = Gtk.CheckButton(label="Confirmo que esta interfaz/red puede servir DHCP autoritativo")
-        self.pxe_authoritative_row = add_row(pxe_group, "Autorización DHCP", self.pxe_authoritative)
+        self.pxe_max_duration.set_placeholder_text(self.tr("optional_max_duration"))
+        add_row(pxe_group, self.tr("max_duration"), self.pxe_max_duration)
+        self.pxe_authoritative = Gtk.CheckButton(label=self.tr("dhcp_authoritative_confirm"))
+        self.pxe_authoritative_row = add_row(pxe_group, self.tr("dhcp_authorization"), self.pxe_authoritative)
         for field in (
             self.pxe_pool_start, self.pxe_pool_end, self.pxe_lease, self.pxe_gateway,
             self.pxe_dns, self.pxe_port, self.pxe_max_clients, self.pxe_max_duration,
@@ -833,20 +833,20 @@ class FecloraGTK:
             field.connect("changed", self._pxe_inputs_changed)
         self.pxe_authoritative.connect("toggled", self._pxe_inputs_changed)
         self.server_interface.connect("notify::selected", self._pxe_inputs_changed)
-        validate = Gtk.Button(label="Validar perfil")
+        validate = Gtk.Button(label=self.tr("validate_profile"))
         validate.connect("clicked", self._validate_pxe_profile)
-        add_row(pxe_group, "Preflight sin cambios", validate)
-        self.pxe_start = Gtk.Button(label="Iniciar servicios PXE")
+        add_row(pxe_group, self.tr("preflight_no_changes"), validate)
+        self.pxe_start = Gtk.Button(label=self.tr("start_pxe"))
         self.pxe_start.set_sensitive(False)
         self.pxe_start.connect("clicked", self._start_pxe_services)
-        add_row(pxe_group, "Inicio PXE", self.pxe_start)
-        stop = Gtk.Button(label="Detener servicios PXE")
+        add_row(pxe_group, self.tr("pxe_start"), self.pxe_start)
+        stop = Gtk.Button(label=self.tr("stop_pxe"))
         stop.connect("clicked", self._stop_pxe_services)
-        add_row(pxe_group, "Parada PXE", stop)
-        self.pxe_result = Gtk.Label(label="Perfil PXE no validado.", xalign=0)
+        add_row(pxe_group, self.tr("pxe_stop"), stop)
+        self.pxe_result = Gtk.Label(label=self.tr("pxe_unvalidated"), xalign=0)
         self.pxe_result.set_wrap(True)
         self.pxe_result.set_selectable(True)
-        result_row = Adw.ActionRow(title="Resultado de validación")
+        result_row = Adw.ActionRow(title=self.tr("validation_result"))
         result_row.add_suffix(self.pxe_result)
         pxe_group.add(result_row)
         self._pxe_profile = None
@@ -854,30 +854,30 @@ class FecloraGTK:
         self._pxe_mode_changed(self.pxe_mode)
 
         answer_group = Adw.PreferencesGroup(
-            title="Respuestas PXE desatendidas",
-            description="Validación, publicación y revocación de respuestas de instalación",
+            title=self.tr("unattended_pxe_answers"),
+            description=self.tr("pxe_answers_description"),
         )
         self.page_body.append(answer_group)
-        self.pxe_answer_source = Gtk.DropDown.new_from_strings(["Archivo local", "URL HTTP/HTTPS", "Repositorio", "SCP · SSHFS"])
-        add_row(answer_group, "Origen de respuesta", self.pxe_answer_source)
+        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs")])
+        add_row(answer_group, self.tr("answer_source"), self.pxe_answer_source)
         self.pxe_answer_job_id = Gtk.Entry()
-        self.pxe_answer_job_id.set_placeholder_text("UUID del DeploymentJob (opcional para archivo local)")
-        add_row(answer_group, "DeploymentJob", self.pxe_answer_job_id)
+        self.pxe_answer_job_id.set_placeholder_text(self.tr("deployment_job_optional"))
+        add_row(answer_group, self.tr("deployment_job"), self.pxe_answer_job_id)
         self.pxe_answer_path = Gtk.Entry()
-        self.pxe_answer_path.set_placeholder_text("Ruta local / URL / ruta relativa en repositorio")
-        add_row(answer_group, "Ruta o URL", self.pxe_answer_path)
-        self.pxe_answer_repository = Gtk.DropDown.new_from_strings(["Selecciona repositorio…"])
-        add_row(answer_group, "Repositorio", self.pxe_answer_repository)
-        publish = Gtk.Button(label="Validar y publicar respuesta PXE")
+        self.pxe_answer_path.set_placeholder_text(self.tr("local_url_repository_path"))
+        add_row(answer_group, self.tr("path_or_url"), self.pxe_answer_path)
+        self.pxe_answer_repository = Gtk.DropDown.new_from_strings([self.tr("select_repository")])
+        add_row(answer_group, self.tr("repository"), self.pxe_answer_repository)
+        publish = Gtk.Button(label=self.tr("publish_validate_pxe"))
         publish.connect("clicked", self._publish_pxe_answer)
-        add_row(answer_group, "Publicación", publish)
+        add_row(answer_group, self.tr("publication"), publish)
         self.pxe_answer_revoke_id = Gtk.Entry()
-        self.pxe_answer_revoke_id.set_placeholder_text("UUID de respuesta publicada")
-        add_row(answer_group, "ID de respuesta", self.pxe_answer_revoke_id)
-        revoke = Gtk.Button(label="Revocar respuesta PXE")
+        self.pxe_answer_revoke_id.set_placeholder_text(self.tr("published_answer_uuid"))
+        add_row(answer_group, self.tr("answer_id"), self.pxe_answer_revoke_id)
+        revoke = Gtk.Button(label=self.tr("revoke_pxe_answer"))
         revoke.connect("clicked", self._revoke_pxe_answer)
-        add_row(answer_group, "Revocación", revoke)
-        self.pxe_answer_result = Gtk.Label(label="Sin publicación solicitada.", xalign=0)
+        add_row(answer_group, self.tr("revocation"), revoke)
+        self.pxe_answer_result = Gtk.Label(label=self.tr("no_publication_requested"), xalign=0)
         self.pxe_answer_result.set_wrap(True)
         self.pxe_answer_result.set_selectable(True)
         answer_result_row = Adw.ActionRow(title="Resultado")
@@ -885,37 +885,37 @@ class FecloraGTK:
         answer_group.add(answer_result_row)
 
         age_group = Adw.PreferencesGroup(
-            title="Cifrado age y destinatarios",
-            description="Exportación del servidor, inventario del cliente y entrega de frases de un solo uso",
+            title=self.tr("age_encryption_recipients"),
+            description=self.tr("age_description"),
         )
         self.page_body.append(age_group)
         self.server_age_directory = Gtk.Entry()
-        self.server_age_directory.set_placeholder_text("Directorio de exportación protegido del servidor")
-        add_row(age_group, "Directorio de exportación", self.server_age_directory)
-        export_age = Gtk.Button(label="Exportar destinatarios age")
+        self.server_age_directory.set_placeholder_text(self.tr("protected_server_export_directory"))
+        add_row(age_group, self.tr("export_directory"), self.server_age_directory)
+        export_age = Gtk.Button(label=self.tr("export_age_recipients"))
         export_age.connect("clicked", self._export_server_age_recipients)
-        add_row(age_group, "Destinatarios del servidor", export_age)
+        add_row(age_group, self.tr("server_recipients"), export_age)
         self.client_age_path = Gtk.Entry()
-        self.client_age_path.set_placeholder_text("Ruta del inventario age del cliente")
-        add_row(age_group, "Inventario del cliente", self.client_age_path)
-        refresh_age = Gtk.Button(label="Actualizar inventario age")
+        self.client_age_path.set_placeholder_text(self.tr("client_age_inventory_path"))
+        add_row(age_group, self.tr("client_inventory"), self.client_age_path)
+        refresh_age = Gtk.Button(label=self.tr("refresh_age_inventory"))
         refresh_age.connect("clicked", self._refresh_client_age_recipients)
-        add_row(age_group, "Actualizar destinatarios", refresh_age)
-        self.pxe_passphrase_status = Gtk.Label(label="Consultando solicitud age…", xalign=0)
+        add_row(age_group, self.tr("refresh_recipients"), refresh_age)
+        self.pxe_passphrase_status = Gtk.Label(label=self.tr("querying_age_request"), xalign=0)
         self.pxe_passphrase_status.set_wrap(True)
-        passphrase_status_row = Adw.ActionRow(title="Solicitud de frase age")
+        passphrase_status_row = Adw.ActionRow(title=self.tr("age_passphrase_request"))
         passphrase_status_row.add_suffix(self.pxe_passphrase_status)
         age_group.add(passphrase_status_row)
         refresh_passphrase = Gtk.Button(label="Actualizar estado")
         refresh_passphrase.connect("clicked", lambda _button: self._refresh_pxe_passphrase_status())
-        add_row(age_group, "Estado de solicitud", refresh_passphrase)
+        add_row(age_group, self.tr("request_status"), refresh_passphrase)
         self.pxe_passphrase = Gtk.Entry()
         self.pxe_passphrase.set_visibility(False)
-        self.pxe_passphrase.set_placeholder_text("Frase age de un solo uso")
-        add_row(age_group, "Frase age", self.pxe_passphrase)
-        passphrase_button = Gtk.Button(label="Entregar frase al worker PXE")
+        self.pxe_passphrase.set_placeholder_text(self.tr("one_time_age_passphrase"))
+        add_row(age_group, self.tr("age_passphrase"), self.pxe_passphrase)
+        passphrase_button = Gtk.Button(label=self.tr("deliver_passphrase_worker"))
         passphrase_button.connect("clicked", self._submit_pxe_passphrase)
-        add_row(age_group, "Entrega de secreto", passphrase_button)
+        add_row(age_group, self.tr("secret_delivery"), passphrase_button)
 
         self._refresh_pxe_answer_repositories()
         self._refresh_pxe_passphrase_status()
@@ -927,7 +927,7 @@ class FecloraGTK:
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
         self.server_status_parts: dict[str, Any] = {}
-        self.server_status.set_text("Consultando estado, PXE e interfaces…")
+        self.server_status.set_text(self.tr("querying_server_pxe_interfaces"))
         for action, key in (("status", "status"), ("pxe_service_status", "pxe"), ("network_interfaces", "interfaces")):
             self.api.submit(
                 action,
@@ -962,7 +962,7 @@ class FecloraGTK:
         self._server_action_errors.append(str(error))
         if page_generation is not None and (page_generation != self._server_status_page_generation or window_generation != self._page_generation):
             return
-        self.server_status.set_text("Error de administración del servidor: " + str(error))
+        self.server_status.set_text(self.tr("server_admin_error") + " " + str(error))
 
     def _selected_server_interface(self) -> dict[str, Any] | None:
         selected = self.server_interface.get_selected()
@@ -974,7 +974,7 @@ class FecloraGTK:
     def _bootstrap_server(self, _button: Gtk.Button) -> None:
         selected = self._selected_server_interface()
         if not selected:
-            self.server_status.set_text("Selecciona una interfaz con dirección IPv4.")
+            self.server_status.set_text(self.tr("select_ipv4_interface"))
             return
         params = {
             "interface": selected.get("interface"), "address": selected.get("address"),
@@ -987,7 +987,7 @@ class FecloraGTK:
     def _renew_server_certificate(self, _button: Gtk.Button) -> None:
         confirmation = self.server_renew_confirmation.get_text().strip()
         if confirmation != "RENEW SERVER CERTIFICATE":
-            self.server_status.set_text("Escribe exactamente RENEW SERVER CERTIFICATE.")
+            self.server_status.set_text(self.tr("type_exact_renew"))
             return
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
@@ -997,7 +997,7 @@ class FecloraGTK:
     def _rotate_server_keypair(self, _button: Gtk.Button) -> None:
         confirmation = self.server_rotate_confirmation.get_text().strip()
         if confirmation != "ROTATE SERVER TLS KEYPAIR":
-            self.server_status.set_text("Escribe exactamente ROTATE SERVER TLS KEYPAIR.")
+            self.server_status.set_text(self.tr("type_exact_rotate"))
             return
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
@@ -1027,7 +1027,7 @@ class FecloraGTK:
     def _validate_pxe_profile(self, _button: Gtk.Button) -> None:
         selected = self._selected_server_interface()
         if not selected:
-            self.pxe_result.set_text("Selecciona la interfaz y dirección IPv4 del servidor.")
+            self.pxe_result.set_text(self.tr("select_server_interface_address"))
             return
         try:
             port = int(self.pxe_port.get_text().strip())
