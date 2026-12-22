@@ -932,6 +932,50 @@ class APITests(unittest.TestCase):
             with self.assertRaisesRegex(APIError, "configure the Feclora Server"):
                 dispatch({"action": "create_deployment_job", "params": {"job": payload}})
 
+    def test_create_physical_multicast_clone_binds_server_source_identity(self):
+        import tempfile
+        from pathlib import Path
+
+        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        payload = {
+            "schema_version": 1, "job_id": job_id,
+            "operation": "clone", "image_id": "physical-clone",
+            "target_type": "disk", "source_device": "/dev/sda",
+            "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
+            "network_interface": "enp1s0", "transport": "multicast",
+            "multicast_group": "239.10.10.10", "multicast_port": 9000,
+            "start_policy": "manual", "expected_clients": None, "start_deadline": None,
+        }
+        identity = {
+            "path": "/dev/sda", "major_minor": "8:0",
+            "sysfs_path": "/sys/devices/pci0000:00/0000:00:01.0/block/sda",
+            "wwn": "wwn-source", "serial": "serial-source",
+            "size_bytes": 8192, "logical_sector_size": 512,
+            "physical_sector_size": 4096, "read_only": True,
+            "mountpoints": [], "holders": [], "backs_system": False, "busy": False,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            with patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=SimpleNamespace()), \
+                 patch("feclora.api.socket.if_nameindex", return_value=[(2, "enp1s0")]), \
+                 patch("feclora.api._device", return_value="/dev/sda"), \
+                 patch("feclora.api.collect_inventory", return_value={"devices": []}), \
+                 patch("feclora.api._find_inventory_device", return_value=[{"path": "/dev/sda", "read_only": True}]), \
+                 patch("feclora.storage.source_safety.check_capture_source_safe"), \
+                 patch("feclora.network.physical_multicast.build_physical_device_record", return_value=identity) as bind_source, \
+                 patch("feclora.api._deployment_journal_directory", return_value=Path(directory)):
+                result = dispatch({
+                    "action": "create_deployment_job", "params": {"job": payload},
+                })
+            from feclora.deployment.journal import DeploymentJournal
+            report = DeploymentJournal.inspect(
+                Path(directory) / (job_id + ".jsonl")
+            ).recovery_report()
+
+        self.assertFalse(result["started"])
+        self.assertEqual(result["job_state"], "created")
+        bind_source.assert_called_once()
+        self.assertEqual(report["job"]["source_identity"], identity)
+
     def test_create_deployment_job_persists_valid_definition_without_starting_io(self):
         import tempfile
         from pathlib import Path
