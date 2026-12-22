@@ -2857,7 +2857,7 @@ class FecloraGTK:
         self.client_encrypt.set_sensitive(encryption_allowed)
         if not encryption_allowed:
             self.client_encrypt.set_selected(0)
-        igmp_allowed = job.get("transport") == "multicast" and job.get("operation") == "restore"
+        igmp_allowed = job.get("transport") == "multicast" and job.get("operation") in {"restore", "clone"}
         self.client_igmp.set_sensitive(igmp_allowed)
         if not igmp_allowed:
             self.client_igmp.set_active(False)
@@ -2910,11 +2910,6 @@ class FecloraGTK:
             self.client_result.set_text("Selecciona un destino local y una interfaz IPv4 activa.")
             return
         job = inspection["job"]
-        if job.get("transport") == "multicast" and job.get("operation") != "restore":
-            self.client_result.set_text(
-                "El API del cliente solo admite restauraciones multicast; el clon físico multicast sigue bloqueado en la validación del servicio persistente."
-            )
-            return
         igmp_confirmed = (
             job.get("transport") == "multicast"
             and job.get("operation") == "restore"
