@@ -1394,7 +1394,7 @@ class APITests(unittest.TestCase):
             with patch("feclora.api._inspect_remote_job", return_value={
                 "host": "192.0.2.10", "server_identity": "URI:server",
                 "job": {
-                    "job_id": job_id, "operation": "restore", "target_type": "disk",
+                    "job_id": job_id, "operation": "clone", "target_type": "disk",
                     "transport": "multicast", "multicast_group": "239.10.10.10",
                 },
             }), patch("feclora.api.socket.if_nameindex", return_value=[(2, "enp1s0")]), \
