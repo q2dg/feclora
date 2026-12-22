@@ -1,6 +1,6 @@
 SHELL := /usr/bin/env bash
 
-.PHONY: help deps preflight validate test build wayland-rpms clean
+.PHONY: help deps preflight validate test build clean
 
 help:
 	@echo 'deps     Install Fedora build-host dependencies'
@@ -23,9 +23,6 @@ validate:
 
 test:
 	PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v
-
-wayland-rpms:
-	bash build/build-wayland-rpms.sh
 
 build:
 	@test -n "$(FEDORA_INSTALL_ISO)" || (echo 'Set FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso' >&2; exit 2)
