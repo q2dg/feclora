@@ -1182,7 +1182,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_local_operations_use_semantic_libadwaita_groups(self):
         start = self.source.index('elif page_id == "operations":')
-        end = self.source.index('        else:\n            self.page_description.set_text(self.tr("screen_not_migrated")).', start)
+        end = self.source.index('        else:\n            self.page_description.set_text(self.tr("screen_not_migrated"))', start)
         page = self.source[start:end]
         for title in (
             'self.tr("cap_summary_group")',
