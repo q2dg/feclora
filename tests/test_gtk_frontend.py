@@ -48,7 +48,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_navigation_sidebar_uses_activatable_libadwaita_rows(self):
         method = ast.get_source_segment(self.source, self.methods["_show_navigation"])
-        self.assertIn('Adw.PreferencesGroup(title="Secciones")', method)
+        self.assertIn('Adw.PreferencesGroup(title=self.tr("sections"))', method)
         self.assertIn("Adw.ActionRow(title=self.tr(PAGE_MESSAGE_KEYS[page_id]))", method)
         self.assertIn('row.connect("activated", self._select_page, page_id)', method)
         self.assertIn("row.set_activatable(True)", method)
@@ -73,7 +73,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         select = ast.get_source_segment(self.source, self.methods["_select_page"])
         self.assertIn("self.navigation_icons: dict[str, Gtk.Image] = {}", show)
         self.assertIn("self.navigation_icons[page_id] = icon", show)
-        self.assertIn('row.set_subtitle("Página actual" if selected else "")', select)
+        self.assertIn('row.set_subtitle(self.tr("current_page") if selected else "")', select)
         self.assertIn('icon.set_from_icon_name("emblem-ok-symbolic" if selected else "go-next-symbolic")', select)
         self.assertIn("for navigation_id, row in self.navigation_rows.items()", select)
 
@@ -133,7 +133,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_welcome_uses_semantic_libadwaita_preference_groups(self):
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
-        for title in ("Idioma de la interfaz", "Distribución del teclado", "Acciones"):
+        for title in ('self.tr("language_group_title")', 'self.tr("keyboard_group_title")', 'self.tr("actions")'):
             self.assertIn(title, welcome)
         self.assertEqual(welcome.count("Adw.PreferencesGroup("), 3)
         self.assertIn("Adw.ActionRow(", welcome)
@@ -1121,12 +1121,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index('        elif page_id == "inventory":', start)
         page = self.source[start:end]
         for title in (
-            "Identidad del equipo",
-            "Configuración de Feclora",
-            "Servicios del sistema",
-            "Acciones",
+            'self.tr("system_identity")',
+            'title="Configuración de Feclora"',
+            'title="Servicios del sistema"',
+            'title="Acciones"',
         ):
-            self.assertIn(f'title="{title}"', page)
+            self.assertIn(title, page)
             self.assertIn("Adw.PreferencesGroup(", page)
         for widget in ("self.status_summary", "self.overview_configuration", "self.overview_services"):
             self.assertIn(widget, page)
