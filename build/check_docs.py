@@ -71,11 +71,12 @@ def source_candidate(source: Path, raw: str) -> Path | None:
 
 
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
+HTML_ID = re.compile(r"\b(?:id|name)\s*=\s*[^\w-]*([\w-]+)", re.IGNORECASE)
 
 
 def heading_anchors(text: str) -> set[str]:
     """Return common Markdown heading slugs."""
-    anchors: set[str] = set()
+    anchors: set[str] = set(HTML_ID.findall(text))
     counts: dict[str, int] = {}
     for match in HEADING.finditer(text):
         heading = re.sub(r"<[^>]+>", "", match.group(1))
