@@ -120,6 +120,28 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         service.control.client_progress.assert_called_once_with()
 
 
+    def test_physical_multicast_clone_dispatches_to_dedicated_control_engine(self):
+        client_macs = ("52:54:00:12:34:56", "52:54:00:12:34:57")
+        clients = tuple(
+            SimpleNamespace(mac_address=mac, state=ClientState.READY, detail=None)
+            for mac in client_macs
+        )
+        service = make_service(transport="multicast", clients=clients)
+        service.job.operation = "clone"
+        service.job.source_device = "/dev/sda"
+        service.job.authorized_clients = client_macs
+        udpcast = object()
+        with mock.patch(
+            "feclora.deployment.service.udpcast_config_for_job", return_value=udpcast,
+        ) as config_for_job, mock.patch.object(
+            service.control, "run_physical_multicast_clone_job",
+        ) as run_clone:
+            service._run_job()
+        config_for_job.assert_called_once_with(
+            service.job, min_receivers=2, network_interface="enp1s0",
+        )
+        run_clone.assert_called_once_with(udpcast_config=udpcast)
+
     def test_automatic_service_arms_once_after_all_selected_clients_are_ready(self):
         first = SimpleNamespace(mac_address="52:54:00:12:34:56", state=ClientState.READY, detail=None)
         second = SimpleNamespace(mac_address="52:54:00:12:34:57", state=ClientState.CONNECTED, detail=None)
