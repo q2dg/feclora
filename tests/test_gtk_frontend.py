@@ -331,7 +331,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_pxe_answer_publication_supports_scp_over_sshfs(self):
         page = ast.get_source_segment(self.source, self.methods["_show_server_status_page"])
         publisher = ast.get_source_segment(self.source, self.methods["_publish_pxe_answer"])
-        self.assertIn('"SCP · SSHFS"', page)
+        self.assertIn('self.tr("scp_sshfs")', page)
         self.assertIn('("upload", "url", "repository", "scp")[source_index] if source_index < 4', publisher)
         self.assertIn('source in {"repository", "scp"}', publisher)
         self.assertIn('repository.get("provider") != "sshfs"', publisher)
