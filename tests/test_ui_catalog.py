@@ -47,6 +47,9 @@ class UICatalogTests(unittest.TestCase):
             "pxe_validated_profile_lost", "pxe_profile_validation_failed",
             "pxe_validate_before_start", "pxe_starting_services", "pxe_stopping_services",
             "pxe_services_error",
+            "pxe_answer_repositories_error", "pxe_answer_publish_error",
+            "pxe_answer_publish_wait", "pxe_answer_operation_error",
+            "pxe_answer_revoke_id_required", "pxe_answer_revoking",
         }
         for _label, code in LANGUAGES:
             with self.subTest(language=code):
