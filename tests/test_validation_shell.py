@@ -11,10 +11,29 @@ class ShellValidationTests(unittest.TestCase):
     def test_validate_checks_each_build_script_individually(self):
         source = (ROOT / "build/validate.sh").read_text(encoding="utf-8")
         self.assertIn(
-            'for script in build/*.sh; do\n  bash -n "$script"\ndone',
+            'for script in build/*.sh; do\\n  bash -n "$script"\\ndone',
             source,
         )
         self.assertNotIn("bash -n build/*.sh", source)
+
+    def test_graphical_runtime_uses_official_fedora_packages(self):
+        kickstart = (ROOT / "kickstart/feclora-live.ks").read_text(encoding="utf-8")
+        for package in ("weston", "gtk4", "libadwaita", "python3-gobject", "python3-cairo"):
+            self.assertIn(f"\\n{package}\\n", kickstart)
+        self.assertNotIn("FECLORA_WAYLAND_RPM_DIR", (ROOT / "build/build-iso.sh").read_text(encoding="utf-8"))
+        self.assertNotIn("wayland-rpms", (ROOT / "Makefile").read_text(encoding="utf-8"))
+
+    def test_custom_graphics_rpm_pipeline_is_not_required(self):
+        for relative in (
+            "build/build-wayland-rpms.sh",
+            "build/patch-fedora-wayland-spec.py",
+            "build/verify-wayland-rpms.sh",
+            "packages/wayland-candidate-runtime.txt",
+            "tests/test_wayland_rpm_builder.py",
+            "tests/test_wayland_rpm_guard.py",
+            "tests/test_wayland_spec_patch.py",
+        ):
+            self.assertFalse((ROOT / relative).exists(), relative)
 
 
 if __name__ == "__main__":
