@@ -1167,13 +1167,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index('        else:\n            self.page_description.set_text("Esta pantalla aún no se ha migrado.', start)
         page = self.source[start:end]
         for title in (
-            "Inventario y selección de operación",
-            "Origen, destino e imagen",
-            "Confirmación y generación",
+            'self.tr("cap_summary_group")',
+            'self.tr("cap_source_target_image")',
+            'self.tr("cap_confirmation_generation")',
             "Btrfs",
-            "Formato y protección",
-            "Recuperación ddrescue",
-            "Ejecución y seguimiento",
+            'self.tr("cap_format_protection")',
+            'self.tr("cap_ddrescue")',
+            'self.tr("cap_execution_tracking")',
         ):
             self.assertIn(title, page)
         for widget in (
@@ -1187,7 +1187,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             self.assertIn(widget, page)
         for callback in ("self._capture_mode_changed", "self._start_disk_capture", "self._cancel_disk_capture"):
             self.assertIn(callback, page)
-        self.assertIn('self.capture_confirmation.set_placeholder_text("ERASE /dev/… o BUILD <imagen>")', page)
+        self.assertIn('self.capture_confirmation.set_placeholder_text(self.tr("cap_erase_build_hint"))', page)
         hint = ast.get_source_segment(self.source, self.methods["_update_capture_confirmation_hint"])
         self.assertIn('self.capture_target.connect("notify::selected", self._update_capture_confirmation_hint)', page)
         self.assertIn('self.capture_image_select.connect("notify::selected", self._update_capture_confirmation_hint)', page)
