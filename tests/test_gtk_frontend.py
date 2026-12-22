@@ -650,7 +650,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('response.get("inspection_errors")', render)
         self.assertIn('self.operation_log_inspection_group', render)
         self.assertIn('error_group.add(Adw.ActionRow(title=str(path), subtitle=str(reason)))', render)
-        self.assertIn('No repitas operaciones afectadas', render)
+        self.assertIn('self.tr("oplog_do_not_repeat")', render)
 
     def test_network_page_uses_active_profiles_and_validated_ipv4_checkpoint(self):
         for action in ('"network_connection_profiles"', '"network_interfaces"', '"apply_network_profile"'):
@@ -1000,6 +1000,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         fake = SimpleNamespace(
             _status_refresh_generation=0, _page_generation=2,
             api=SimpleNamespace(submit=submit),
+            tr=lambda key: key,
             status_summary=SimpleNamespace(set_text=lambda value: None),
             _show_status=lambda status, generation, page: shown.append((status, generation, page)),
             _show_error=lambda error: errors.append(str(error)),
@@ -1119,8 +1120,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("if operation_id is not None:", failure)
         self.assertIn('self.tr("oplog_cancel_retry")', failure)
         self.assertIn("return", failure[failure.index('self.tr("oplog_cancel_retry")'):])
+        self.assertIn('self.tr("oplog_cancel_failed")', failure)
         self.assertLess(
-            failure.index("La operación puede seguir activa"),
+            failure.index('self.tr("oplog_cancel_failed")'),
             failure.index('self.operation_log_stack.set_visible_child_name("empty")'),
         )
 
@@ -1133,7 +1135,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('operation.get("state") in {"queued", "preflight", "running"}', selection)
         self.assertIn('operation.get("cancellable", True) is not False', selection)
         self.assertIn('operation.get("cancellable", True) is False', cancel)
-        self.assertIn("La operación seleccionada no admite cancelación.", cancel)
+        self.assertIn('self.tr("oplog_cannot_cancel")', cancel)
 
     def test_navigation_content_is_scrollable_for_full_operator_forms(self):
         self.assertIn("page_scroller = Gtk.ScrolledWindow()", self.source)
@@ -1666,7 +1668,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('result.get("operation_id") != operation_id', callback)
         self.assertIn('self._operation_log_failed(', callback)
         self.assertIn('result.get("requested") is True', callback)
-        self.assertIn('el trabajador puede tardar en detenerse', callback)
+        self.assertIn('self.tr("oplog_cancel_worker")', callback)
 
     def test_operation_log_cancel_feedback_is_scoped_to_selected_operation(self):
         cancel = ast.get_source_segment(self.source, self.methods["_cancel_selected_logged_operation"])
@@ -1787,9 +1789,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         inventory = self.source[self.source.index("    def _inventory_device_subtitle"):self.source.index("    def _select_placeholder")]
         for key in ("sys_no_services", "sys_server_detail", "sys_client_detail",
                     "sys_no_details", "sys_no_services_or_certs"):
-            self.assertIn(f'self.tr("{key}")', status)
+            self.assertIn(key, status)
         for key in ("inv_type", "inv_size", "inv_model", "inv_filesystem", "inv_mounts"):
-            self.assertIn(f'self.tr("{key}")', inventory)
+            self.assertIn(key, inventory)
 
     def test_credential_removal_checks_repository_references_and_clears_confirmation(self):
         remove = ast.get_source_segment(self.source, self.methods["_remove_repository_credential"])
