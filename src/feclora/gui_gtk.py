@@ -3155,7 +3155,7 @@ class FecloraGTK:
         operations = response.get("operations") or []
         self.operation_log_records = [item for item in operations if isinstance(item, dict) and item.get("operation_id")]
         options = [str(item["operation_id"]) + " · " + str(item.get("action") or "—") + " · " + str(item.get("state") or self.tr("oplog_unknown_state")) for item in self.operation_log_records]
-        self.operation_select.set_model(Gtk.StringList.new(options or ["No hay operaciones registradas"]))
+        self.operation_select.set_model(Gtk.StringList.new(options or [self.tr("oplog_select_none")]))
         self.operation_select.set_selected(0)
         self._operation_cancel_selection_changed(self.operation_select, None)
         for row, item in enumerate(operations, start=1):
@@ -3166,7 +3166,7 @@ class FecloraGTK:
             total, done = progress.get("bytes_total"), progress.get("bytes_done", 0)
             progress_text = f"{done} / {total} bytes" if isinstance(total, int) and isinstance(done, int) else "—"
             detail_text = details.get("error") or details.get("reason") or (self.tr("oplog_partial_destination") if details.get("destination_may_be_partial") else "—")
-            values = (item.get("operation_id") or "—", item.get("action") or "—", item.get("state") or "unknown", latest.get("timestamp") or "—", progress_text, detail_text)
+            values = (item.get("operation_id") or "—", item.get("action") or "—", item.get("state") or self.tr("oplog_unknown_state"), latest.get("timestamp") or "—", progress_text, detail_text)
             for column, value in enumerate(values):
                 label = Gtk.Label(label=str(value), xalign=0)
                 label.set_selectable(True)
@@ -3193,7 +3193,7 @@ class FecloraGTK:
         while child := error_group.get_first_child():
             error_group.remove(child)
         error_group.set_description(
-            "No repitas operaciones afectadas hasta revisar estos errores."
+            self.tr("oplog_group_no_repeat")
             if self.operation_log_inspection_errors
             else self.tr("oplog_no_inspection")
         )
@@ -3265,11 +3265,11 @@ class FecloraGTK:
             message = self.tr("oplog_cancelled") + operation_id + self.tr("oplog_cancelled_suffix")
         elif result.get("requested") is True:
             message = (
-                "Solicitud de cancelación enviada para " + operation_id
-                + "; el trabajador puede tardar en detenerse. Se comprobará el estado final."
+                self.tr("oplog_cancel_requested") + operation_id
+                + self.tr("oplog_cancel_worker")
             )
         else:
-            message = "No se confirmó una cancelación para " + operation_id + ": " + str(result)
+            message = self.tr("oplog_cancel_unconfirmed") + operation_id + ": " + str(result)
         self.operation_log_summary.set_text(message)
         self._refresh_operation_log(None)
 
@@ -3291,14 +3291,14 @@ class FecloraGTK:
             if selected_id != operation_id:
                 return
             self.operation_log_summary.set_text(
-                "No se pudo solicitar la cancelación de " + operation_id + ": " + str(error)
-                + " · La operación puede seguir activa; puedes reintentar."
+                self.tr("oplog_cancel_failed") + operation_id + ": " + str(error)
+                + self.tr("oplog_cancel_retry")
             )
             return
         self.operation_log_stack.set_visible_child_name("empty")
-        self.operation_log_empty.set_title("No se pudo consultar el registro")
+        self.operation_log_empty.set_title(self.tr("oplog_read_failed_title"))
         self.operation_log_empty.set_description(str(error))
-        self.operation_log_summary.set_text("No se pudo leer el registro de operaciones: " + str(error))
+        self.operation_log_summary.set_text(self.tr("oplog_read_failed") + str(error))
 
     def _show_recovery_jobs_page(self) -> None:
         self._recovery_jobs_page_generation = self._page_generation
