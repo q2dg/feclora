@@ -121,6 +121,37 @@ class DdrescueRecoveryTests(unittest.TestCase):
             self.assertIn("--direct", commands[1])
             self.assertIn("--retry-passes=2", commands[1])
 
+    def test_source_identity_is_rechecked_before_each_retry_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            commands = []
+
+            def run(command, **_kwargs):
+                commands.append(command)
+                with open(command[-1], "w", encoding="ascii") as stream:
+                    stream.write("0x0 0x80 +\\n0x80 0x80 -\\n")
+                return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+            identities = iter((
+                "major_minor:8:0", "major_minor:8:0", "major_minor:8:1",
+            ))
+            with self.assertRaisesRegex(DdrescueRecoveryError, "identity changed"):
+                recover_block_device(
+                    "/dev/test", "identity-change-job", directory,
+                    source_size_bytes=256, source_identity="major_minor:8:0",
+                    logical_sector_size=512, partition_table="none", retry_passes=2,
+                    executables={"ddrescue": "/usr/bin/ddrescue"}, runner=run,
+                    device_validator=lambda _path: True,
+                    identity_reader=lambda _path: next(identities),
+                    source_safety_check=lambda _path: None,
+                )
+
+            self.assertEqual(len(commands), 1)
+            workspace = os.path.join(directory, ".feclora-recovery-identity-change-job")
+            with open(os.path.join(workspace, "job.json"), encoding="utf-8") as stream:
+                state = json.load(stream)
+            self.assertEqual(state["state"], "interrupted")
+            self.assertTrue(os.path.isfile(os.path.join(workspace, "recovery.map")))
+
     def test_degraded_recovery_can_resume_with_same_source_identity(self):
         with tempfile.TemporaryDirectory() as directory:
             kwargs = dict(
