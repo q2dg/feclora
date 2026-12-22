@@ -1791,7 +1791,7 @@ class FecloraGTK:
         if status.get("operation_id") not in (None, operation_id):
             self._p2v_operation_errors = getattr(self, "_p2v_operation_errors", {})
             self._p2v_operation_errors[operation_id] = "El estado devuelto pertenece a otra operación."
-            self.p2v_result.set_text(self.tr('p2v_operation_mismatch') + operation_id + self.tr('p2v_retrying')")
+            self.p2v_result.set_text(self.tr('p2v_operation_mismatch') + operation_id + self.tr('p2v_retrying'))
             GLib.timeout_add_seconds(
                 5, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
             )
