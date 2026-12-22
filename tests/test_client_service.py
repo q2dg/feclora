@@ -220,7 +220,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             "backs_system": False, "busy": False,
         }
         job = DeploymentJob.from_dict({
-            "schema_version": 1, "job_id": JOB_ID, "operation": "clone",
+            "schema_version": 1, "job_id": JOB_ID, "operation": "clone", "image_id": None,
             "target_type": "disk",
             "source_device": "/dev/sda",
             "source_identity": source_identity,
