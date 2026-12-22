@@ -15,12 +15,14 @@ because an implementation description exists.
 | F06 | GTK/Wayland RPM policy | `build/build-wayland-rpms.sh`, `build/patch-fedora-wayland-spec.py`, `build/verify-wayland-rpms.sh` | `tests/test_wayland_rpm_builder.py`, `tests/test_wayland_spec_patch.py`, `tests/test_wayland_rpm_guard.py` | Fedora 45 Mock builds, inspection of every RPM and complete installed-root dependency audit |
 | F07 | Live ISO assembly | `build/build-iso.sh`, `kickstart/feclora-live.ks` | `tests/test_kiosk_boot.py`, `tests/test_qemu_boot_smoke.py` | Build ISO and visible BIOS/UEFI boot |
 | F08 | Documentation and internal links | `docs/FEATURE-MATRIX.md`, `build/check_docs.py` | `tests/test_validation_shell.py` | Periodic external-link review; external sites are not a blocking CI dependency |
-
 | F09 | Durable local disk-operation lifecycle | `src/feclora/storage/local_operations.py`, `src/feclora/gui_gtk.py` | `tests/test_local_operations.py`, `tests/test_gtk_frontend.py` | Live systemd worker, cancellation, reboot recovery and disposable-media acceptance |
 | F10 | Read-only image browser and file extraction | `src/feclora/storage/image_browser.py`, `src/feclora/storage/image_manifest.py` | `tests/test_image_browser.py`, `tests/test_image_manifest.py` | Real RAW/QCOW2 images, Fedora appliance availability, read-only mount and cleanup acceptance |
 | F11 | Remote repository identity and mount lifecycle | `src/feclora/storage/repository_manager.py`, `src/feclora/storage/repository_mount_service.py` | `tests/test_repository_manager.py`, `tests/test_repository_mount_service.py`, `tests/test_remote_repository_operation_lease.py` | Live SSHFS/NFS/SMB servers, outage behavior, NFS root-squash and concurrent operator acceptance |
 | F12 | S3 object repository publication and retrieval | `src/feclora/storage/s3_repository.py`, `src/feclora/storage/s3_repository_manager.py` | `tests/test_s3_repository.py`, `tests/test_s3_repository_manager.py` | Optional live Garage/R2/AWS credentials, provider policy and failure-recovery acceptance |
 | F13 | GTK history and system-page localization | `src/feclora/ui_catalog.py`, `src/feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_ui_catalog.py` | Visual review in English, Spanish and Catalan; remaining operational screens and RTL acceptance |
+
+| F14 | GTK server, PXE and age-recipient administration localization | `src/feclora/ui_catalog.py`, `src/feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_ui_catalog.py` | Review all PXE/server workflows in English, Spanish and Catalan; execute DHCP/PXE only on an isolated test network |
+| F15 | GTK stale asynchronous callback protection | `src/feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_gtk_api.py` | Interactive review under rapid page switching, API delay and cancellation on the appliance |
 
 ## Status vocabulary
 
