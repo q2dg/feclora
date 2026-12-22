@@ -43,6 +43,10 @@ class UICatalogTests(unittest.TestCase):
             "inventory_description", "inventory_status", "reading_inventory",
             "detected_devices", "refresh_inventory", "storage_detection",
             "screen_not_migrated",
+            "pxe_unvalidated", "pxe_integer_fields_required", "pxe_validation_in_progress",
+            "pxe_validated_profile_lost", "pxe_profile_validation_failed",
+            "pxe_validate_before_start", "pxe_starting_services", "pxe_stopping_services",
+            "pxe_services_error",
         }
         for _label, code in LANGUAGES:
             with self.subTest(language=code):
