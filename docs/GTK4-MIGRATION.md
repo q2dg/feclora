@@ -1,12 +1,11 @@
-# GTK4 / Wayland migration record
+# GTK4 / Wayland production architecture
 
 ## Current status
 
-GTK4/PyGObject/libadwaita is a staged candidate. **Textual remains the
-production interface on tty1**; the Live image must not enable
-**feclora-gtk.service** or remove the Textual runtime until every acceptance
-gate below is met. tty2 remains the independent root maintenance and recovery
-terminal.
+GTK4/PyGObject/libadwaita on Weston is the production interface on tty1.
+The Live image enables **feclora-gtk.service**; tty2 remains the independent
+root maintenance and recovery terminal. The owner performs the custom RPM
+build/audit and BIOS/UEFI acceptance separately.
 
 The GTK source contains all 14 navigation sections. The legacy Textual
 frontend has 49 distinct literal privileged-API action names; all 49
@@ -36,9 +35,10 @@ section and workflow.
   libraries, X11 headers or X11 development metadata may be installed,
   included, started or exposed.
 
-The GTK systemd unit and source enforce the Wayland environment, but they are
-not production-enabled. The candidate unit is staged only so its configuration
-can be inspected and tested.
+The GTK systemd unit and source enforce the native Wayland environment and
+are enabled by the Live image. The RPM build/audit remains an external release
+prerequisite; this repository does not claim that those RPMs have been built
+or inspected.
 
 ### Software-renderer constraint
 
