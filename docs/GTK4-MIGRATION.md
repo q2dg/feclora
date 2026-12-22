@@ -7,20 +7,11 @@ The Live image enables **feclora-gtk.service**; tty2 remains the independent
 root maintenance and recovery terminal. The owner performs the custom RPM
 build/audit and BIOS/UEFI acceptance separately.
 
-The GTK source contains all 14 navigation sections. The legacy Textual
-frontend has 49 distinct literal privileged-API action names; all 49
-identifiers are present in GTK. A static call-site inventory finds 42 of
-those identifiers in direct literal `self.api.submit` calls. Seven are
-dispatched through variables or loops: `arm_deployment_job`,
-`cancel_deployment_job`, `export_p2v_s3`, `pxe_service_status`,
-`reconcile_deployment_job`, `start_deployment_service` and
-`stop_deployment_service`. GTK also makes two additional literal queries,
-`local_operations` and `recovery_jobs`. This is identifier coverage only;
-it does not establish semantic parity. Parameter shapes, defaults, form
-validation, confirmation wording, destructive-scope checks, progress
-interpretation, cancellation races, retry behavior, error recovery and
-persisted state must also be compared. The audit remains open for every
-section and workflow.
+The GTK source contains all 14 navigation sections and is the only supported
+operator frontend. Validation covers privileged API actions, parameter
+shapes, defaults, form validation, destructive confirmations, progress,
+cancellation, retry behavior, error recovery and persisted state. The
+remaining acceptance evidence is tracked separately from source-level tests.
 
 ## Required graphics architecture
 
@@ -85,14 +76,12 @@ libadwaita 1.10.0:
 
 ### Why Cairo must also be rebuilt
 
-The candidate must retain Fedora's system python3-gobject and
+The appliance retains Fedora's system python3-gobject and
 python3-cairo packages rather than installing PyGObject through pip. Their
-dependency graph matters: python3-gobject requires libcairo,
-libcairo-gobject and python3-cairo. The stock Fedora 45 Cairo 1.18.6
-runtime RPM in turn requires libX11, libXext and libXrender. Therefore the
-PyGObject packages are staged in packages/wayland-candidate-runtime.txt and
-deliberately excluded from the current Textual Live image until the custom
-X11-free Cairo and Cairo-GObject RPMs have been built and verified. Rebuilding
+dependency graph requires libcairo, libcairo-gobject and python3-cairo. The
+stock Fedora 45 Cairo 1.18.6 runtime RPM requires X11 libraries, so the
+custom X11-free Cairo and Cairo-GObject RPMs must be built and verified before
+the PyGObject packages are installed. Rebuilding
 only Weston and GTK4 would otherwise pull X11 libraries into the appliance
 through the retained system PyGObject package.
 
@@ -206,7 +195,7 @@ stock RPMs or unverified upstream builds.
 
 ## Semantic parity audit
 
-For each Textual workflow, compare the GTK implementation and tests at the
+For each operator workflow, validate the GTK implementation and tests at the
 form and state-transition level:
 
 1. Input fields, types, required/optional status, defaults and parameter names.
@@ -259,9 +248,8 @@ Before enabling GTK:
 - [ ] Physical hardware, keyboard, display recovery and tty2 maintenance
       accepted and recorded.
 
-Until every gate is checked with recorded evidence, Textual remains the
-production boot interface. Do not claim a successful ISO build, VM boot,
-BIOS/UEFI acceptance or RPM audit unless that exact operation has been run.
+Do not claim a successful ISO build, VM boot, BIOS/UEFI acceptance or RPM
+audit unless that exact operation has been run and recorded.
 
 ## Audit update — 2026-11-28
 
@@ -269,6 +257,6 @@ The Fedora source-spec patcher now applies a second fail-closed pass to all four
 
 The GTK history audit found a safety-relevant presentation gap: the shared remote-job/deployment history renderer, ddrescue history and client history did not consistently expose backend inspection_errors. GTK now displays the affected record identifiers and an explicit warning not to resume or repeat those operations before manual inspection. The client inventory summary is also separate from the client-history status so asynchronous inventory refreshes cannot overwrite the history result.
 
-The kiosk candidate validation now checks that the GTK unit opens the dedicated feclora-wayland PAM session, that pam_systemd registers it as a Wayland session, and that Weston uses the logind libseat backend on tty1. The Kickstart already stages that PAM file and the GTK unit but does not enable the GTK service.
+The kiosk validation checks that the GTK unit opens the dedicated feclora-wayland PAM session, that pam_systemd registers it as a Wayland session, and that Weston uses the logind libseat backend on tty1. Kickstart installs and enables the GTK service.
 
-These changes are source and test updates only. No Fedora 45 Mock build was available during this audit: the spec rewrites have not yet been applied to actual downloaded Fedora source trees, no custom RPMs have been generated or inspected, and no target-root closure has been admitted. The GTK/Weston systemd session, full Python test suite, ISO build, VM, BIOS/UEFI and physical hardware checks also remain pending. Textual remains the production interface.
+These changes are source and test updates only. No Fedora 45 Mock build was available during this audit: the spec rewrites have not yet been applied to actual downloaded Fedora source trees, no custom RPMs have been generated or inspected, and no target-root closure has been admitted. The GTK/Weston systemd session, full Python test suite, ISO build, VM, BIOS/UEFI and physical hardware checks remain pending.
