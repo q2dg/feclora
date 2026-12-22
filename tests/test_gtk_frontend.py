@@ -1122,9 +1122,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         page = self.source[start:end]
         for title in (
             'self.tr("system_identity")',
-            'title="Configuración de Feclora"',
-            'title="Servicios del sistema"',
-            'title="Acciones"',
+            'title=self.tr("feclora_configuration")',
+            'title=self.tr("system_services")',
+            'title=self.tr("actions")',
         ):
             self.assertIn(title, page)
             self.assertIn("Adw.PreferencesGroup(", page)
