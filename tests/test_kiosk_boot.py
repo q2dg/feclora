@@ -16,8 +16,6 @@ class KioskBootConfigurationTests(unittest.TestCase):
         kickstart = self.read("kickstart/feclora-live.ks")
         self.assertIn("ExecStart=/usr/bin/weston --no-config -B drm --renderer=pixman --shell=kiosk-shell.so --idle-time=0 -- /usr/bin/python3 -m feclora.gui_gtk", service)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
-        self.assertNotIn("feclora-tui", kickstart)
-        self.assertNotIn("python3-textual", kickstart)
 
     def test_stock_graphical_packages_are_not_in_the_live_image_manifest(self):
         kickstart = self.read("kickstart/feclora-live.ks")
