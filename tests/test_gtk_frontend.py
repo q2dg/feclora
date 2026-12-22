@@ -1172,7 +1172,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = self.source.index("    def _show_client_jobs_page")
         end = self.source.index("    def _show_client_job_rows", start)
         page = self.source[start:end]
-        self.assertIn('self.tr("client_job_history")', page)
+        self.assertIn('title="Historial de clientes"', page)
         self.assertIn("client_refresh_row.set_activatable_widget(refresh)", page)
         for callback in ("self._inspect_client_job", "self._start_client_job", "self._refresh_client_job_status"):
             self.assertIn(callback, page)
