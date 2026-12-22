@@ -26,6 +26,17 @@ class ShellValidationTests(unittest.TestCase):
         self.assertNotIn("custom fedora", gui_requirements)
         self.assertNotIn("rebuilds", gui_requirements)
 
+    def test_removed_frontend_audit_uses_real_word_boundaries(self):
+        source = (ROOT / "build/check_removed_tui.py").read_text(encoding="utf-8")
+        self.assertIn('re.compile(r"\\b" + re.escape(TEXTUAL) + r"\\b"', source)
+        self.assertNotIn('re.compile(r"\\\\b" + re.escape(TEXTUAL)', source)
+
+    def test_documentation_checker_validates_local_anchors(self):
+        source = (ROOT / "build/check_docs.py").read_text(encoding="utf-8")
+        self.assertIn("def heading_anchors", source)
+        self.assertIn("broken local anchor", source)
+        self.assertIn("parsed.fragment", source)
+
     def test_custom_graphics_rpm_pipeline_is_not_required(self):
         for relative in (
             "build/build-wayland-rpms.sh",
