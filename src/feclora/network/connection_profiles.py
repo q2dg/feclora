@@ -1,4 +1,4 @@
-"""Read-only NetworkManager connection profile inventory for the TUI."""
+"""Read-only NetworkManager connection profile inventory for the GTK operator interface."""
 from __future__ import annotations
 
 import json
