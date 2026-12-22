@@ -20,7 +20,7 @@ class KioskBootConfigurationTests(unittest.TestCase):
     def test_official_fedora_graphical_packages_are_in_the_live_image(self):
         kickstart = self.read("kickstart/feclora-live.ks")
         for package in ("weston", "gtk4", "libadwaita", "python3-gobject", "python3-cairo"):
-            self.assertIn(f"\\n{package}\\n", kickstart)
+            self.assertIn(f"\n{package}\n", kickstart)
         self.assertIn("-xorg-x11-server-Xwayland", kickstart)
         self.assertIn("-xorg-x11-server-Xorg", kickstart)
         self.assertIn("-openbox", kickstart)
