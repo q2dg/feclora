@@ -57,8 +57,9 @@ make preflight FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 ```
 
-`make validate` checks native Wayland configuration, tty1/tty2 ownership,
-Python source compilation and hardware-independent unit tests. It also checks the Fedora-native GTK/Wayland package selection. It does not build or certify the custom graphical RPMs.
+`make validate` checks native Wayland configuration, Fedora package selection,
+tty1/tty2 ownership, Python source compilation and hardware-independent unit
+tests. It does not build an ISO or certify the runtime on physical hardware.
 
 The ISO build stages the Python application, adds it to a temporary installer
 ISO, and runs `livemedia-creator` with QEMU virtualization. The resulting
