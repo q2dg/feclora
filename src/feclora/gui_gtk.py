@@ -43,6 +43,7 @@ class FecloraGTK:
         self.toast_overlay = Adw.ToastOverlay()
         self.window.set_content(self.toast_overlay)
         self.window.set_title("Feclora")
+        self.window.set_direction(Gtk.TextDirection.RTL if self.language == "ar" else Gtk.TextDirection.LTR)
         self.window.set_decorated(False)
         self.window.set_deletable(False)
         self.window.fullscreen()
@@ -77,7 +78,7 @@ class FecloraGTK:
         path.chmod(0o600)
 
     def tr(self, key: str) -> str:
-        return MESSAGES.get(self.language, MESSAGES["es"]).get(key, MESSAGES["es"].get(key, key))
+        return MESSAGES.get(self.language, MESSAGES["en"]).get(key, MESSAGES["en"].get(key, key))
 
     @staticmethod
     def _on_close_request(_window: Gtk.Window) -> bool:
@@ -133,7 +134,7 @@ class FecloraGTK:
         self.window_title = Adw.WindowTitle.new(title, subtitle)
         header.set_title_widget(self.window_title)
         self.back_button = Gtk.Button.new_from_icon_name("go-previous-symbolic")
-        self.back_button.set_tooltip_text("Volver a la navegación")
+        self.back_button.set_tooltip_text(self.tr("back_to_navigation"))
         self.back_button.connect("clicked", self._show_navigation_sidebar)
         header.pack_start(self.back_button)
         self.back_button.set_visible(False)
@@ -167,7 +168,7 @@ class FecloraGTK:
         tagline.set_justify(Gtk.Justification.CENTER)
         root.append(tagline)
 
-        language_group = Adw.PreferencesGroup(title="Idioma de la interfaz", description="Selecciona el idioma que utilizará Feclora.")
+        language_group = Adw.PreferencesGroup(title=self.tr("language_group_title"), description=self.tr("language_group_description"))
         root.append(language_group)
         self.language_dropdown = Gtk.DropDown.new_from_strings([label for label, _code in LANGUAGES])
         self.language_dropdown.set_selected(next((i for i, (_label, code) in enumerate(LANGUAGES) if code == self.language), 1))
@@ -178,7 +179,7 @@ class FecloraGTK:
         language_row.set_activatable_widget(self.language_dropdown)
         language_group.add(language_row)
 
-        keyboard_group = Adw.PreferencesGroup(title="Distribución del teclado", description="La distribución se aplica al sistema mediante la API local.")
+        keyboard_group = Adw.PreferencesGroup(title=self.tr("keyboard_group_title"), description=self.tr("keyboard_group_description"))
         root.append(keyboard_group)
         self.keyboard_dropdown = Gtk.DropDown.new_from_strings([label for label, _value in KEYBOARD_LAYOUTS])
         keyboard_values = [value for _label, value in KEYBOARD_LAYOUTS]
@@ -192,28 +193,28 @@ class FecloraGTK:
         self.status = Gtk.Label(label=self.tr("language_scope"), xalign=0)
         self.status.set_wrap(True)
         self.status.set_selectable(True)
-        status_row = Adw.ActionRow(title="Estado de configuración")
+        status_row = Adw.ActionRow(title=self.tr("configuration_status"))
         status_row.add_suffix(self.status)
         keyboard_group.add(status_row)
 
-        actions_group = Adw.PreferencesGroup(title="Acciones")
+        actions_group = Adw.PreferencesGroup(title=self.tr("actions"))
         root.append(actions_group)
         apply_button = Gtk.Button(label=self.tr("apply_keyboard"))
         apply_button.connect("clicked", self._apply_keyboard)
-        apply_row = Adw.ActionRow(title="Aplicar distribución seleccionada")
+        apply_row = Adw.ActionRow(title=self.tr("apply_selected_layout"))
         apply_row.add_suffix(apply_button)
         apply_row.set_activatable_widget(apply_button)
         actions_group.add(apply_row)
         continue_button = Gtk.Button(label=self.tr("continue"))
         continue_button.add_css_class("suggested-action")
         continue_button.connect("clicked", self._continue)
-        continue_row = Adw.ActionRow(title="Guardar preferencias y continuar")
+        continue_row = Adw.ActionRow(title=self.tr("save_continue"))
         continue_row.add_suffix(continue_button)
         continue_row.set_activatable_widget(continue_button)
         actions_group.add(continue_row)
         terminal_button = Gtk.Button(label=self.tr("terminal"))
         terminal_button.connect("clicked", self._open_root_terminal)
-        terminal_row = Adw.ActionRow(title="Mantenimiento")
+        terminal_row = Adw.ActionRow(title=self.tr("maintenance"))
         terminal_row.add_suffix(terminal_button)
         terminal_row.set_activatable_widget(terminal_button)
         actions_group.add(terminal_row)
@@ -231,12 +232,13 @@ class FecloraGTK:
                 if keyboard_index < len(KEYBOARD_LAYOUTS):
                     self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]
             self.language = LANGUAGES[index][1]
+            self.window.set_direction(Gtk.TextDirection.RTL if self.language == "ar" else Gtk.TextDirection.LTR)
             self._show_welcome()
 
     def _apply_keyboard(self, _button: Gtk.Button) -> None:
         index = self.keyboard_dropdown.get_selected()
         layout = KEYBOARD_LAYOUTS[index][1] if index < len(KEYBOARD_LAYOUTS) else "us"
-        self.status.set_text("Aplicando distribución del teclado…")
+        self.status.set_text(self.tr("applying_keyboard"))
         welcome_generation = self._welcome_generation
         self.api.submit(
             "set_keyboard_layout", {"layout": layout},
@@ -255,7 +257,7 @@ class FecloraGTK:
         self.api.submit(
             "open_root_terminal",
             on_success=lambda _result: self.toast_overlay.add_toast(
-                Adw.Toast.new("Solicitud de terminal root enviada.")
+                Adw.Toast.new(self.tr("terminal_request_sent"))
             ),
             on_error=self._show_error,
         )
@@ -264,7 +266,7 @@ class FecloraGTK:
         try:
             self._save_language(self.language)
         except OSError as exc:
-            self.status.set_text(f"No se pudo guardar el idioma: {exc}")
+            self.status.set_text(f"{self.tr('save_language_error')} {exc}")
             return
         self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1
         self._show_navigation()
@@ -299,7 +301,7 @@ class FecloraGTK:
         page_scroller.set_child(self.page_body)
         content.append(page_scroller)
 
-        navigation_group = Adw.PreferencesGroup(title="Secciones")
+        navigation_group = Adw.PreferencesGroup(title=self.tr("sections"))
         sidebar.append(navigation_group)
         self.navigation_rows: dict[str, Adw.ActionRow] = {}
         self.navigation_icons: dict[str, Gtk.Image] = {}
@@ -340,7 +342,7 @@ class FecloraGTK:
         self._page_generation = getattr(self, "_page_generation", 0) + 1
         for navigation_id, row in self.navigation_rows.items():
             selected = navigation_id == page_id
-            row.set_subtitle("Página actual" if selected else "")
+            row.set_subtitle(self.tr("current_page") if selected else "")
             icon = self.navigation_icons[navigation_id]
             icon.set_from_icon_name("emblem-ok-symbolic" if selected else "go-next-symbolic")
         self._clear_page()
@@ -355,7 +357,7 @@ class FecloraGTK:
             if content_page is not None:
                 content_page.set_title(page_title)
         if page_id == "overview":
-            self.page_description.set_text("Estado del equipo, configuración de roles y servicios locales.")
+            self.page_description.set_text(self.tr("overview_description"))
 
             def overview_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget, subtitle: str = "") -> Adw.ActionRow:
                 row = Adw.ActionRow(title=title, subtitle=subtitle)
@@ -364,11 +366,11 @@ class FecloraGTK:
                 return row
 
             identity_group = Adw.PreferencesGroup(
-                title="Identidad del equipo",
-                description="Nombre del host y plataforma detectada.",
+                title=self.tr("system_identity"),
+                description=self.tr("host_platform_detected"),
             )
             self.page_body.append(identity_group)
-            self.status_summary = Gtk.Label(label="Consultando el estado del sistema…", xalign=0)
+            self.status_summary = Gtk.Label(label=self.tr("querying_system"), xalign=0)
             self.status_summary.set_wrap(True)
             self.status_summary.set_selectable(True)
             overview_row(identity_group, "Host y plataforma", self.status_summary)
@@ -378,7 +380,7 @@ class FecloraGTK:
                 description="Disponibilidad de los roles de servidor y cliente.",
             )
             self.page_body.append(configuration_group)
-            self.overview_configuration = Gtk.Label(label="Consultando configuración…", xalign=0)
+            self.overview_configuration = Gtk.Label(label=self.tr("querying_configuration"), xalign=0)
             self.overview_configuration.set_wrap(True)
             self.overview_configuration.set_selectable(True)
             overview_row(configuration_group, "Roles configurados", self.overview_configuration)
@@ -388,34 +390,34 @@ class FecloraGTK:
                 description="Estado comunicado por la API local.",
             )
             self.page_body.append(services_group)
-            self.overview_services = Gtk.Label(label="Consultando servicios…", xalign=0)
+            self.overview_services = Gtk.Label(label=self.tr("querying_services"), xalign=0)
             self.overview_services.set_wrap(True)
             self.overview_services.set_selectable(True)
             overview_row(services_group, "Servicios", self.overview_services)
 
             actions_group = Adw.PreferencesGroup(title="Acciones")
             self.page_body.append(actions_group)
-            refresh = Gtk.Button(label="Actualizar estado")
-            refresh_row = overview_row(actions_group, "Consulta del estado local", refresh)
+            refresh = Gtk.Button(label=self.tr("refresh_status"))
+            refresh_row = overview_row(actions_group, self.tr("local_status_query"), refresh)
             refresh_row.set_activatable_widget(refresh)
             refresh.connect("clicked", self._refresh_status)
             self._refresh_status(None)
         elif page_id == "inventory":
-            self.page_description.set_text("Inventario jerárquico de dispositivos, particiones y volúmenes detectados.")
+            self.page_description.set_text(self.tr("inventory_description"))
 
-            status_group = Adw.PreferencesGroup(title="Estado del inventario")
+            status_group = Adw.PreferencesGroup(title=self.tr("inventory_status"))
             self.page_body.append(status_group)
-            self.inventory_summary = Gtk.Label(label="Leyendo inventario…", xalign=0)
+            self.inventory_summary = Gtk.Label(label=self.tr("reading_inventory"), xalign=0)
             self.inventory_summary.set_wrap(True)
             self.inventory_summary.set_selectable(True)
-            status_row = Adw.ActionRow(title="Dispositivos detectados")
+            status_row = Adw.ActionRow(title=self.tr("detected_devices"))
             status_row.add_suffix(self.inventory_summary)
             status_group.add(status_row)
 
             actions_group = Adw.PreferencesGroup(title="Acciones")
             self.page_body.append(actions_group)
-            refresh = Gtk.Button(label="Actualizar inventario")
-            refresh_row = Adw.ActionRow(title="Detección de almacenamiento")
+            refresh = Gtk.Button(label=self.tr("refresh_inventory"))
+            refresh_row = Adw.ActionRow(title=self.tr("storage_detection"))
             refresh_row.add_suffix(refresh)
             refresh_row.set_activatable_widget(refresh)
             actions_group.add(refresh_row)
