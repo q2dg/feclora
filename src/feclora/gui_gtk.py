@@ -3357,7 +3357,7 @@ class FecloraGTK:
         self._recovery_jobs_refresh_generation = getattr(self, "_recovery_jobs_refresh_generation", 0) + 1
         generation = self._recovery_jobs_refresh_generation
         page_generation = self._recovery_jobs_page_generation
-        self.recovery_jobs_summary.set_text("Leyendo trabajos ddrescue…")
+        self.recovery_jobs_summary.set_text(self.tr("recovery_reading"))
         self.api.submit(
             "recovery_jobs",
             on_success=lambda response: self._show_recovery_jobs(response)
@@ -3370,7 +3370,7 @@ class FecloraGTK:
         grid = self.recovery_jobs_grid
         while child := grid.get_first_child():
             grid.remove(child)
-        headers = ("Trabajo", "Estado", "Origen", "Recuperado", "Pendiente", "Progreso")
+        headers = tuple(self.tr(key) for key in ("recovery_col_job", "recovery_col_state", "recovery_col_source", "recovery_col_recovered", "recovery_col_pending", "recovery_col_progress"))
         for column, heading in enumerate(headers):
             label = Gtk.Label(label=heading, xalign=0)
             label.add_css_class("heading")
@@ -3388,23 +3388,23 @@ class FecloraGTK:
                 label = Gtk.Label(label=str(value), xalign=0)
                 label.set_selectable(True)
                 grid.attach(label, column, row, 1, 1)
-        self.recovery_jobs_empty.set_title("Sin trabajos de recuperación")
-        self.recovery_jobs_empty.set_description("Los trabajos ddrescue persistentes aparecerán aquí.")
+        self.recovery_jobs_empty.set_title(self.tr("recovery_empty"))
+        self.recovery_jobs_empty.set_description(self.tr("recovery_empty_desc"))
         self.recovery_jobs_stack.set_visible_child_name("jobs" if jobs else "empty")
         inspection_errors = self._inspection_error_identifiers(response)
         self._set_inspection_warning(self.recovery_jobs_inspection_summary, inspection_errors)
         self.recovery_jobs_inspection_group.set_visible(bool(inspection_errors))
         self.recovery_jobs_summary.set_text(
-            f"Trabajos de recuperación: {len(jobs)} · errores de inspección: {len(inspection_errors)}"
+            f"{self.tr('recovery_summary_count')}: {len(jobs)} · {self.tr('oplog_inspection_errors')}: {len(inspection_errors)}"
             if inspection_errors else
-            f"Trabajos de recuperación: {len(jobs)} · los trabajos interrumpidos conservan su mapfile para reanudación"
+            f"{self.tr('recovery_summary_count')}: {len(jobs)} · {self.tr('recovery_interrupted_hint')}"
         )
 
     def _recovery_jobs_failed(self, error: Exception) -> None:
         self.recovery_jobs_stack.set_visible_child_name("empty")
-        self.recovery_jobs_empty.set_title("No se pudieron consultar los trabajos")
+        self.recovery_jobs_empty.set_title(self.tr("recovery_read_failed"))
         self.recovery_jobs_empty.set_description(str(error))
-        self.recovery_jobs_summary.set_text("No se pudieron consultar los trabajos ddrescue: " + str(error))
+        self.recovery_jobs_summary.set_text(self.tr("recovery_read_failed_desc") + str(error))
 
     def _show_network_page(self) -> None:
         self._network_page_generation = getattr(self, "_network_page_generation", 0) + 1
