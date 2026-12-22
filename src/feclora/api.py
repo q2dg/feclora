@@ -3179,8 +3179,10 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     if job["transport"] == "multicast":
         if igmp_confirmed is not True:
             raise APIError("explicitly confirm IGMP snooping and an active querier on the deployment VLAN")
-        if job["operation"] != "restore":
-            raise APIError("multicast Client execution supports restore jobs only")
+        if job["operation"] not in {"restore", "clone"}:
+            raise APIError("multicast Client execution supports image restore or whole-disk physical clone only")
+        if job["operation"] == "clone" and job.get("target_type") != "disk":
+            raise APIError("multicast physical clone requires a whole-disk target")
         if not isinstance(network_interface, str) or network_interface not in {
             name for _index, name in socket.if_nameindex()
         }:
