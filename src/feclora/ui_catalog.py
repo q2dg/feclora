@@ -368,7 +368,7 @@ MESSAGES = {
         "query_current_status": "Torna a consultar l'estat actual",
         "system_details": "Configuració, serveis i certificats",
         "system_details_description": "Desglossament de l'estat del sistema i dels seus serveis.",
-        "apply_error": "No s'ha pogut aplicar la distribució del teclat:"
+        "apply_error": "No s'ha pogut aplicar la distribució del teclat:",
         "repo_description": "Repositoris de fitxers remots i S3 disponibles per a les operacions.",
         "repo_status": "Estat dels repositoris",
         "repo_querying": "Consultant els repositoris…",
