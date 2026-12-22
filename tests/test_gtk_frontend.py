@@ -1173,7 +1173,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = self.source.index("    def _show_client_jobs_page")
         end = self.source.index("    def _show_client_job_rows", start)
         page = self.source[start:end]
-        self.assertIn('title="Historial de clientes"', page)
+        self.assertIn('title=self.tr("client_history_title")', page)
         self.assertIn("client_refresh_row.set_activatable_widget(refresh)", page)
         for callback in ("self._inspect_client_job", "self._start_client_job", "self._refresh_client_job_status"):
             self.assertIn(callback, page)
@@ -1301,7 +1301,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "Extracción de particiones",
             "Resultado y actividad",
         ):
-            self.assertIn(f'title="{title}"', page)
+            self.assertIn(f'title={title}', page)
             self.assertIn("Adw.PreferencesGroup(", page)
         self.assertIn("def add_image_row(", page)
         self.assertIn("row.add_suffix(widget)", page)
@@ -1504,10 +1504,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index("    def _show_client_job_rows", start)
         page = self.source[start:end]
         for title in (
-            "Conexión e inspección autenticada",
-            "Destino local",
-            "Transferencia y protección",
-            "Ejecución y seguimiento",
+            'self.tr("client_connection_group")',
+            'self.tr("client_local_target")',
+            'self.tr("client_transfer_protection")',
+            'self.tr("client_execution_tracking")',
         ):
             self.assertIn(f'title="{title}"', page)
         for widget in (
@@ -1521,7 +1521,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "self._refresh_client_job_status", "self._update_client_confirmation",
         ):
             self.assertIn(callback, page)
-        self.assertIn('self.client_confirmation.set_placeholder_text("Escribe exactamente ERASE destino o READ destino")', page)
+        self.assertIn('self.client_confirmation.set_placeholder_text(self.tr("client_confirmation_hint"))', page)
         self.assertIn('"network_interfaces"', page)
         self.assertIn('"inventory"', page)
 
