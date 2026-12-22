@@ -29,7 +29,9 @@ grep -Fq 'os.environ["GDK_BACKEND"] = "wayland"' "$GUI" || fail "GTK must force 
 grep -Fq 'os.environ["GSK_RENDERER"] = "cairo"' "$GUI" || fail "GTK must force the Cairo GSK renderer."
 grep -Fq 'os.environ.pop("DISPLAY", None)' "$GUI" || fail "GTK must remove DISPLAY."
 grep -Fq 'if not os.environ.get("WAYLAND_DISPLAY")' "$GUI" || fail "GTK must fail closed without WAYLAND_DISPLAY."
+# shellcheck disable=SC2016
 grep -Fq 'systemctl --root="$TARGET_ROOT" enable feclora-gtk.service feclora-root-terminal.service' "$KS" || fail "GTK and tty2 maintenance must be enabled."
+# shellcheck disable=SC2016
 grep -Fq 'cp -a "$APP_SOURCE/." "$TARGET_ROOT/usr/share/feclora/python/feclora/"' "$KS" || fail "Kickstart must stage the application source into the Live root."
 
 printf 'GTK native Wayland configuration and Fedora package selection verified.\n'
