@@ -6,9 +6,10 @@ a later Fedora branch or arbitrary upstream snapshots.
 
 ## Production interface
 
-The current Live image uses Textual on tty1. The root maintenance shell stays
-on tty2. GTK4/PyGObject/libadwaita with Weston DRM/KMS and kiosk-shell is a
-candidate migration only and is not enabled in the Live boot path.
+The Live image uses GTK4/PyGObject/libadwaita with Weston DRM/KMS and
+kiosk-shell on tty1. The independent root maintenance shell stays on tty2.
+The custom X11-free Fedora 45 RPM build and audit must be completed before
+the ISO build.
 
 ## Strict Wayland-only target
 
@@ -28,18 +29,17 @@ baselines are:
 | Weston / weston-libs | 15.0.1 | `-Dxwayland=false -Dbackend-x11=false -Dbackend-drm=true -Dshell-kiosk=true -Dsystemd=true -Drenderer-gl=false -Drenderer-vulkan=false`; DRM and kiosk-shell stay enabled; run `--renderer=pixman` |
 | GTK4 | 4.24.1 | `-Dx11-backend=false -Dwayland-backend=true -Dvulkan=disabled`; run with `GSK_RENDERER=cairo` |
 | libadwaita | 1.10.0 | Rebuild against the custom GTK4 and Cairo packages |
-| PyGObject | Fedora 45 system package | Keep `python3-gobject` and `python3-cairo` in the staged candidate manifest; do not pip-install bindings |
+| PyGObject | Fedora 45 system package | Keep `python3-gobject` and `python3-cairo` in the GTK runtime manifest; do not pip-install bindings |
 
 Fedora's package overview currently lists GTK 4.24.2-1.fc45 as stable and
 4.24.1-1.fc45 as updates-testing (checked 2026-11-28). The 4.24.1 pin is
 intentional because it is the requested baseline; do not silently replace it.
 
-The current Textual Live image does not install python3-gobject or
-python3-cairo. They are staged for the GTK candidate only. Fedora's stock
-Cairo runtime has Xlib/XCB surface support and corresponding X11 dependencies;
-`python3-cairo` links to that Cairo runtime. Therefore Cairo and cairo-gobject
-must be rebuilt first, with Xlib/XCB disabled, before the system PyGObject
-bindings can enter the candidate image.
+The GTK runtime requires `python3-gobject` and `python3-cairo`, which link to
+the Cairo runtime. Fedora's stock Cairo runtime has Xlib/XCB surface support
+and corresponding X11 dependencies. Therefore Cairo and cairo-gobject must be
+rebuilt first, with Xlib/XCB disabled, before the system PyGObject bindings
+are installed in the appliance.
 
 The stock Weston runtime libraries contain XWayland and X11 backend modules
 and link to X11 client libraries. The stock GTK4 package exposes the GDK X11
@@ -85,9 +85,9 @@ versions are mandatory.
    Fedora's `python3-gobject` and `python3-cairo` system packages.
 6. Inspect every generated RPM's file list and dependency metadata with the
    strict verifier before adding any of them to the Live image.
-7. Complete semantic comparison of GTK forms and workflows against Textual:
-   parameters, validation, destructive confirmation, progress, cancellation,
-   errors, retries and recovery.
+7. Complete semantic validation of GTK forms and workflows: parameters,
+   validation, destructive confirmation, progress, cancellation, errors,
+   retries and recovery.
 8. Validate the Weston systemd/logind/libseat session, DRM ownership, VT
    transitions and tty2 recovery.
 9. Run automated tests, build the ISO, boot BIOS and UEFI guests, and complete
