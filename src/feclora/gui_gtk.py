@@ -2912,11 +2912,11 @@ class FecloraGTK:
         job = inspection["job"]
         igmp_confirmed = (
             job.get("transport") == "multicast"
-            and job.get("operation") == "restore"
+            and job.get("operation") in {"restore", "clone"}
             and self.client_igmp.get_active()
         )
         if job.get("transport") == "multicast" and not igmp_confirmed:
-            self.client_result.set_text("Confirma explícitamente IGMP y la red aislada antes de iniciar la restauración multicast.")
+            self.client_result.set_text("Confirma explícitamente IGMP y la red aislada antes de iniciar la operación multicast.")
             return
         target = str(targets[selected_target - 1]["path"])
         interface = interfaces[selected_interface - 1]
