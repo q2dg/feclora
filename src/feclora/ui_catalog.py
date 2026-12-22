@@ -1706,6 +1706,7 @@ GTK_MESSAGES = {
         "type_exact_renew": "Type exactly RENEW SERVER CERTIFICATE.",
         "type_exact_rotate": "Type exactly ROTATE SERVER TLS KEYPAIR.",
         "select_server_interface_address": "Select the server interface and IPv4 address.",
+        "screen_not_migrated": "This screen has not been migrated yet. Its operations remain available in the production interface.",
     },
     "es": {
         "back_to_navigation": "Volver a la navegación",
@@ -1832,6 +1833,7 @@ GTK_MESSAGES = {
         "type_exact_renew": "Escribe exactamente RENEW SERVER CERTIFICATE.",
         "type_exact_rotate": "Escribe exactamente ROTATE SERVER TLS KEYPAIR.",
         "select_server_interface_address": "Selecciona la interfaz y dirección IPv4 del servidor.",
+        "screen_not_migrated": "Esta pantalla aún no se ha migrado. Sus operaciones siguen disponibles en la interfaz de producción.",
     },
     "ca": {
         "back_to_navigation": "Torna a la navegació",
@@ -1958,6 +1960,7 @@ GTK_MESSAGES = {
         "type_exact_renew": "Escriu exactament RENEW SERVER CERTIFICATE.",
         "type_exact_rotate": "Escriu exactament ROTATE SERVER TLS KEYPAIR.",
         "select_server_interface_address": "Selecciona la interfície i l'adreça IPv4 del servidor.",
+        "screen_not_migrated": "Aquesta pantalla encara no s'ha migrat. Les operacions continuen disponibles a la interfície de producció.",
     },
 }
 for _code, _messages in MESSAGES.items():
