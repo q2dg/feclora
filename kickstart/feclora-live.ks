@@ -164,6 +164,17 @@ if [ ! -d "$APP_SOURCE" ]; then
   echo "feclora application payload not found: $APP_SOURCE" >&2
   exit 1
 fi
+
+# Install only the six custom RPMs that were built and audited on Fedora 45.
+# PyGObject remains a Fedora system package, but is resolved only after the
+# X11-free Cairo/cairo-gobject runtime has been installed.
+RPM_SOURCE=/run/install/repo/feclora-app/rpms
+if [ ! -d "$RPM_SOURCE" ] || [ "$(find "$RPM_SOURCE" -maxdepth 1 -type f -name '*.rpm' | wc -l)" -ne 6 ]; then
+  echo "The six audited custom Wayland runtime RPMs are missing from the installer media." >&2
+  exit 1
+fi
+dnf --installroot="$TARGET_ROOT" --releasever=45 --setopt=install_weak_deps=False install -y \
+  "$RPM_SOURCE"/*.rpm python3-gobject python3-cairo
 install -d "$TARGET_ROOT/usr/share/feclora/python/feclora"
 cp -a "$APP_SOURCE/." "$TARGET_ROOT/usr/share/feclora/python/feclora/"
 install -d "$TARGET_ROOT/usr/local/bin" "$TARGET_ROOT/usr/libexec/feclora"
