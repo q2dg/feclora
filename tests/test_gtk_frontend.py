@@ -361,7 +361,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('{**item, "_kind": "s3"}', finish)
         self.assertIn('"repository_images"', changed)
         self.assertIn('self.capture_repository_label.set_visible(True)', mode)
-        self.assertIn('"Repositorio de imágenes"', self.source)
+        self.assertIn('self.tr("cap_image_repository")', self.source)
         self.assertIn('self.capture_repository.connect("notify::selected", self._capture_repository_changed)', self.source)
 
     def test_ddrescue_recovery_and_finalization_use_privileged_api(self):
@@ -461,7 +461,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("_image_browse_generation", partition_changed)
 
     def test_proportional_restore_requires_smaller_target_and_kernel_identities(self):
-        self.assertIn('"Restauración proporcional a disco menor"', self.source)
+        self.assertIn('self.tr("cap_proportional_restore")', self.source)
         self.assertIn('"restore_proportional_disk"', self.source)
         self.assertIn('source_device.get("major_minor")', self.source)
         self.assertIn('target_device.get("major_minor")', self.source)
@@ -717,7 +717,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('image.get("image_type") != expected_type', self.source)
 
     def test_legacy_p2v_import_and_s3_export_are_available_in_gtk(self):
-        self.assertIn('Compatibilidad P2V heredada', self.source)
+        self.assertIn('self.tr("repo_legacy_p2v")', self.source)
         self.assertIn('def _import_legacy_p2v', self.source)
         self.assertIn('def _export_legacy_p2v', self.source)
         self.assertIn('self._submit_p2v_operation("import_p2v"', self.source)
@@ -770,7 +770,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.s3_id.set_editable(True)', self.source)
         self.assertIn('action = "update_remote_repository" if existing else "add_remote_repository"', self.source)
         self.assertIn('action = "update_s3_repository" if existing else "add_s3_repository"', self.source)
-        self.assertIn('self.s3_credential = Gtk.DropDown.new_from_strings(["Selecciona credencial S3…"] )', self.source)
+        self.assertIn('self.s3_credential = Gtk.DropDown.new_from_strings([self.tr("repo_select_s3_credential")])', self.source)
         self.assertIn('def _populate_s3_credential_selector', self.source)
         self.assertIn('def _selected_s3_credential_id', self.source)
         self.assertIn('credential_id = self._selected_s3_credential_id()', self.source)
