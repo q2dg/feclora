@@ -39,6 +39,12 @@ def main() -> int:
             candidate = (ROOT / value).resolve()
             if ROOT not in candidate.parents or not candidate.is_file():
                 errors.append(f"{INDEX.name}:{line_number}: referenced path does not exist: {value}")
+                continue
+            content = candidate.read_text(encoding="utf-8")
+            if not content.strip():
+                errors.append(f"{INDEX.name}:{line_number}: referenced file is empty: {value}")
+            if value.startswith("tests/") and not re.search(r"\bdef\s+test_|\bclass\s+\w*(?:Test|Tests)\b", content):
+                errors.append(f"{INDEX.name}:{line_number}: referenced test file has no discoverable test cases: {value}")
         rows += 1
     if rows < 15:
         errors.append("Traceability index must contain at least fifteen feature rows.")
