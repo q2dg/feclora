@@ -1919,7 +1919,7 @@ class FecloraGTK:
         self._repository_action_results.append(response)
         if page_generation != self._repository_page_generation or window_generation != self._page_generation or request_generation != self._repository_action_generation:
             return
-        self.repository_action_result.set_text("Acción completada: " + str(response))
+        self.repository_action_result.set_text(self.tr('repo_action_complete') + str(response))
         self.repository_confirmation.set_text("")
         if hasattr(self, "credential_confirmation"):
             self.credential_confirmation.set_text("")
@@ -1935,23 +1935,23 @@ class FecloraGTK:
         self._repository_action_errors.append(str(error))
         if page_generation != self._repository_page_generation or window_generation != self._page_generation or request_generation != self._repository_action_generation:
             return
-        self.repository_action_result.set_text("La operación de repositorio falló: " + str(error))
+        self.repository_action_result.set_text(self.tr('repo_action_failed') + str(error))
 
     def _run_repository_action(self, _button: Gtk.Button) -> None:
         selected = self.repository_management.get_selected()
         rows = getattr(self, "repository_management_rows", [])
         if selected == 0 or selected - 1 >= len(rows):
-            self.repository_action_result.set_text("Selecciona un repositorio.")
+            self.repository_action_result.set_text(self.tr('repo_select_required'))
             return
         kind, item = rows[selected - 1]
         identifier = item.get("id")
         if not isinstance(identifier, str) or not identifier:
-            self.repository_action_result.set_text("El repositorio seleccionado no tiene un ID válido.")
+            self.repository_action_result.set_text(self.tr('repo_invalid_selected'))
             return
         actions = ("check", "mount", "unmount", "remove", "edit")
         index = self.repository_action.get_selected()
         if index >= len(actions):
-            self.repository_action_result.set_text("Selecciona una acción válida.")
+            self.repository_action_result.set_text(self.tr('repo_action_invalid'))
             return
         action = actions[index]
         if action == "edit":
@@ -1964,15 +1964,15 @@ class FecloraGTK:
                 self.s3_prefix.set_text(item.get("prefix") or "")
                 self.s3_credential.set_selected(next((index + 1 for index, credential in enumerate(getattr(self, "_s3_credentials", [])) if credential.get("id") == item.get("credential_id")), 0))
                 self.s3_read_only.set_active(bool(item.get("read_only")))
-                self.repository_action_result.set_text("Definición S3 cargada; guarda los cambios en el formulario S3.")
+                self.repository_action_result.set_text(self.tr('repo_s3_loaded'))
                 return
             if item.get("mount_state") != "unmounted":
-                self.repository_action_result.set_text("Desmonta y verifica el estado unmounted antes de editar.")
+                self.repository_action_result.set_text(self.tr('repo_unmount_before_edit'))
                 return
             provider = item.get("provider")
             provider_index = {"sshfs": 0, "nfs": 1, "smb": 2}.get(provider)
             if provider_index is None:
-                self.repository_action_result.set_text("Proveedor de repositorio no reconocido.")
+                self.repository_action_result.set_text(self.tr('repo_provider_unknown'))
                 return
             self.remote_id.set_text(identifier)
             self.remote_id.set_editable(False)
@@ -1991,7 +1991,7 @@ class FecloraGTK:
         if kind == "S3":
             api_action = {"check": "check_s3_repository", "remove": "remove_s3_repository"}.get(action)
             if api_action is None:
-                self.repository_action_result.set_text("S3 solo admite comprobar o eliminar su definición.")
+                self.repository_action_result.set_text(self.tr('repo_s3_actions_limited'))
                 return
         else:
             api_action = {
@@ -2000,10 +2000,10 @@ class FecloraGTK:
             }[action]
             mount_state = item.get("mount_state")
             if action in {"mount", "remove"} and mount_state != "unmounted":
-                self.repository_action_result.set_text("La acción requiere que el estado de montaje sea unmounted.")
+                self.repository_action_result.set_text(self.tr('repo_action_requires_unmounted'))
                 return
             if action == "unmount" and mount_state != "identity_verified":
-                self.repository_action_result.set_text("Solo se desmonta un repositorio con identidad de montaje verificada.")
+                self.repository_action_result.set_text(self.tr('repo_unmount_requires_verified'))
                 return
         if action == "remove" and self.repository_confirmation.get_text().strip() != f"REMOVE {identifier}":
             self.repository_action_result.set_text(f"Para eliminar escribe exactamente: REMOVE {identifier}")
@@ -2020,26 +2020,26 @@ class FecloraGTK:
         provider_index = self.remote_provider.get_selected()
         provider = providers[provider_index] if provider_index < len(providers) else ""
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", identifier) or not host or not remote_path:
-            self.repository_action_result.set_text("ID inválido; servidor y ruta remota son obligatorios.")
+            self.repository_action_result.set_text(self.tr('repo_remote_fields_required'))
             return
         port_text = self.remote_port.get_text().strip()
         try:
             port = int(port_text) if port_text and provider in {"sshfs", "smb"} else None
         except ValueError:
-            self.repository_action_result.set_text("El puerto debe ser un entero.")
+            self.repository_action_result.set_text(self.tr('repo_port_integer'))
             return
         if port is not None and not 1 <= port <= 65535:
-            self.repository_action_result.set_text("El puerto debe estar entre 1 y 65535.")
+            self.repository_action_result.set_text(self.tr('repo_port_range'))
             return
         username = self.remote_username.get_text().strip() or None if provider in {"sshfs", "smb"} else None
         identity_file = self._selected_remote_credential_path(self.remote_identity, "_remote_ssh_key_credentials") if provider == "sshfs" else None
         known_hosts_file = self._selected_remote_credential_path(self.remote_known_hosts, "_remote_known_hosts_credentials") if provider == "sshfs" else None
         credential_file = self._selected_remote_credential_path(self.remote_credential, "_remote_smb_credentials") if provider == "smb" else None
         if provider == "sshfs" and (not username or not identity_file or not known_hosts_file):
-            self.repository_action_result.set_text("SSHFS requiere usuario, clave privada y known_hosts protegidos.")
+            self.repository_action_result.set_text(self.tr('repo_sshfs_credentials_required'))
             return
         if provider == "smb" and (not username or not credential_file):
-            self.repository_action_result.set_text("SMB/CIFS requiere usuario y credencial cifrada.")
+            self.repository_action_result.set_text(self.tr('repo_smb_credentials_required'))
             return
         params = {
             "id": identifier, "provider": provider, "host": host, "remote_path": remote_path,
@@ -2049,7 +2049,7 @@ class FecloraGTK:
         }
         existing = next((item for _, item in getattr(self, "remote_repository_rows", []) if item.get("id") == identifier), None)
         if existing and existing.get("mount_state") != "unmounted":
-            self.repository_action_result.set_text("No se puede editar una definición montada; desmonta primero.")
+            self.repository_action_result.set_text(self.tr('repo_unmount_before_update'))
             return
         action = "update_remote_repository" if existing else "add_remote_repository"
         self.repository_action_result.set_text(f"Guardando definición {provider.upper()}…")
@@ -2085,7 +2085,7 @@ class FecloraGTK:
         }
         existing = next((item for _, item in getattr(self, "s3_repository_rows", []) if item.get("id") == identifier), None)
         action = "update_s3_repository" if existing else "add_s3_repository"
-        self.repository_action_result.set_text("Guardando definición S3…")
+        self.repository_action_result.set_text(self.tr('repo_s3_saving'))
         self._submit_repository_action(action, params)
 
     def _import_repository_credential(self, _button: Gtk.Button) -> None:
@@ -2095,25 +2095,25 @@ class FecloraGTK:
         kinds = ("s3", "smb", "ssh-key", "known-hosts")
         selected = self.credential_kind.get_selected()
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", identifier) or not source_file or selected >= len(kinds):
-            self.repository_action_result.set_text("Indica un ID válido, tipo y ruta del archivo fuente.")
+            self.repository_action_result.set_text(self.tr('repo_credential_fields_required'))
             return
         params = {
             "id": identifier, "kind": kinds[selected], "source_file": source_file,
             "replace": self.credential_replace.get_active(),
         }
-        self.repository_action_result.set_text("Importando credencial cifrada…")
+        self.repository_action_result.set_text(self.tr('repo_credential_importing'))
         self._submit_repository_action("put_systemd_credential", params)
 
     def _remove_repository_credential(self, _button: Gtk.Button) -> None:
         selected = self.credential_management.get_selected()
         credentials = getattr(self, "repository_credentials", [])
         if selected == 0 or selected - 1 >= len(credentials):
-            self.repository_action_result.set_text("Selecciona una credencial.")
+            self.repository_action_result.set_text(self.tr('repo_credential_select'))
             return
         item = credentials[selected - 1]
         identifier, kind = item.get("id"), item.get("kind")
         if not isinstance(identifier, str) or not isinstance(kind, str):
-            self.repository_action_result.set_text("La credencial seleccionada no es válida.")
+            self.repository_action_result.set_text(self.tr('repo_credential_invalid'))
             return
         if self.credential_confirmation.get_text().strip() != f"REMOVE {identifier}":
             self.repository_action_result.set_text(f"Para eliminar escribe exactamente: REMOVE {identifier}")
@@ -2123,7 +2123,7 @@ class FecloraGTK:
             if item.get("id") == identifier and item.get("kind") == kind
         ]
         if not credentials_by_identity:
-            self.repository_action_result.set_text("La credencial ya no está disponible.")
+            self.repository_action_result.set_text(self.tr('repo_credential_unavailable'))
             return
         refs = {
             item.get("credential_file") for _provider, item in getattr(self, "remote_repository_rows", [])
@@ -2136,9 +2136,9 @@ class FecloraGTK:
             for ref in item.get("credential_refs", []) if ref
         }
         if credentials_by_identity[0].get("path") in refs:
-            self.repository_action_result.set_text("No se puede eliminar: la credencial está referenciada por un repositorio.")
+            self.repository_action_result.set_text(self.tr('repo_credential_in_use'))
             return
-        self.repository_action_result.set_text("Eliminando credencial; el backend volverá a comprobar sus referencias…")
+        self.repository_action_result.set_text(self.tr('repo_credential_removing'))
         self._submit_repository_action("remove_systemd_credential", {"id": identifier, "kind": kind})
 
     def _render_repositories(self) -> None:
