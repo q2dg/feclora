@@ -609,7 +609,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("(self._selected_image() or {}).get(\"image_id\") == image_id", current)
 
     def test_remote_deployment_and_client_history_pages_use_persistent_api(self):
-        for action in ('self.api.submit(', '"deployment_jobs"', "self._history_page(self.tr('remote_job_history_description'))"):
+        for action in ('self.api.submit(', '"deployment_jobs"', "self._history_page(self.tr('remote_job_history_description')"):
             self.assertIn(action, self.source)
         self.assertIn('"journals", "journals"', self.source)
         remote_page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
