@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEXTUAL = "text" + "ual"
 TUI = "t" + "ui"
 FORBIDDEN = (
-    re.compile(r"\\b" + re.escape(TEXTUAL) + r"\\b", re.IGNORECASE),
+    re.compile(r"\b" + re.escape(TEXTUAL) + r"\b", re.IGNORECASE),
     re.compile(r"\bfrom\s+" + re.escape(TEXTUAL) + r"\b", re.IGNORECASE),
     re.compile(r"\bimport\s+" + re.escape(TEXTUAL) + r"\b", re.IGNORECASE),
     re.compile(re.escape(TEXTUAL + "-dev"), re.IGNORECASE),
