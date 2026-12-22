@@ -922,14 +922,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index("\n    def ", start + 10)
         page = self.source[start:end]
         self.assertGreaterEqual(page.count("Adw.PreferencesGroup("), 4)
-        for title in (
-            'title="Estado del servidor"',
-            'title="Identidad y certificados TLS"',
-            'title="Servicios PXE"',
-            'title="Respuestas PXE desatendidas"',
-            'title="Cifrado age y destinatarios"',
+        for key in (
+            "server_status", "server_identity_tls", "pxe_services",
+            "unattended_pxe_answers", "age_encryption_recipients",
         ):
-            self.assertIn(title, page)
+            self.assertIn(f'self.tr("{key}")', page)
         self.assertIn("def add_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget)", page)
         self.assertIn("row.add_suffix(widget)", page)
         self.assertIn("row.set_activatable_widget(widget)", page)
@@ -950,6 +947,69 @@ class GTKFrontendStructureTests(unittest.TestCase):
             'self._submit_pxe_passphrase',
         ):
             self.assertIn(action, page)
+
+    def test_server_and_pxe_page_labels_use_translation_catalog(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_server_status_page"])
+        for key in (
+            "server_admin_description", "server_status", "server_health", "querying_server",
+            "summary", "privileged_api_status", "refresh", "server_identity_tls",
+            "server_identity_description", "server_interface", "prepare_tls_identity",
+            "renew_confirmation", "renew_certificate", "rotate_confirmation", "rotate_tls_key",
+            "pxe_services", "pxe_description", "proxy_dhcp", "isolated_network", "network_mode",
+            "dhcp_range_start", "dhcp_range_end", "lease_duration", "ipv4_gateway",
+            "dns_server", "http_port", "client_limit", "max_duration",
+            "dhcp_authoritative_confirm", "dhcp_authorization", "validate_profile",
+            "preflight_no_changes", "start_pxe", "stop_pxe", "pxe_unvalidated",
+            "unattended_pxe_answers", "pxe_answers_description", "answer_source",
+            "deployment_job", "path_or_url", "publish_validate_pxe", "revoke_pxe_answer",
+            "age_encryption_recipients", "age_description", "export_age_recipients",
+            "client_inventory", "querying_age_request", "age_passphrase",
+            "deliver_passphrase_worker",
+        ):
+            self.assertIn(f'self.tr("{key}")', page)
+
+    def test_server_and_pxe_catalog_entries_cover_english_spanish_and_catalan(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {
+            "server_admin_description", "server_status", "server_health", "querying_server",
+            "summary", "privileged_api_status", "refresh", "server_identity_tls",
+            "server_identity_description", "server_interface", "prepare_tls_identity",
+            "renew_confirmation", "renew_certificate", "rotate_confirmation", "rotate_tls_key",
+            "pxe_services", "pxe_description", "proxy_dhcp", "isolated_network", "network_mode",
+            "dhcp_range_start", "dhcp_range_end", "lease_duration", "ipv4_gateway",
+            "dns_server", "http_port", "client_limit", "max_duration",
+            "dhcp_authoritative_confirm", "dhcp_authorization", "validate_profile",
+            "preflight_no_changes", "start_pxe", "stop_pxe", "pxe_unvalidated",
+            "unattended_pxe_answers", "pxe_answers_description", "answer_source",
+            "deployment_job", "path_or_url", "publish_validate_pxe", "revoke_pxe_answer",
+            "age_encryption_recipients", "age_description", "export_age_recipients",
+            "client_inventory", "querying_age_request", "age_passphrase",
+            "deliver_passphrase_worker",
+        }
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
+
+    def test_history_refresh_discards_callbacks_after_page_replacement(self):
+        from types import MethodType, SimpleNamespace
+        captured = {}
+        def submit(action, **kwargs):
+            captured.update(action=action, **kwargs)
+        fake = SimpleNamespace(
+            _history_refresh_generation=0, _history_page_generation=4,
+            _page_generation=4, api=SimpleNamespace(submit=submit),
+            history_summary=SimpleNamespace(set_text=lambda value: None),
+            tr=lambda key: key,
+        )
+        node = self.methods["_refresh_history"]
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]), "<gtk-refresh-history>", "exec"), namespace)
+        callback = MethodType(namespace["_refresh_history"], fake)
+        callback("history_action", "records", lambda item: ())
+        self.assertEqual(captured["action"], "history_action")
+        fake._page_generation = 5
+        self.assertIsNone(captured["on_success"]({}))
+        self.assertIsNone(captured["on_error"](RuntimeError("stale")))
 
     def test_system_status_uses_libadwaita_preferences_rows(self):
         start = self.source.index("    def _show_system_page")
