@@ -75,9 +75,9 @@ dependencies and are prohibited by the strict appliance policy until rebuilt
 from Fedora 45 sources and admitted by
 `build/verify-wayland-rpms.sh`. `python3-gobject` remains a Fedora system
 package; no GTK bindings are installed through pip. The system PyGObject
-and python3-cairo packages are staged in packages/wayland-candidate-runtime.txt
-and are not installed into the Textual image until custom X11-free Cairo RPMs
-are built and audited.
+and python3-cairo packages are listed in packages/wayland-candidate-runtime.txt.
+The custom X11-free Cairo, Weston, GTK4 and libadwaita RPMs must be built and
+audited before the Live image is assembled.
 
 SELinux permissive mode remains the diagnostic default and adds
 `enforcing=0` to the ISO boot arguments. Use
@@ -98,8 +98,8 @@ With QEMU and OVMF installed, run:
 python3 tests/vm/run-boot-smoke.py --iso out/feclora-live.iso
 ```
 
-This headless test verifies that both firmware variants boot and Textual
-reports its first rendered screen over a test-only virtio-serial channel. It
+This headless test verifies that both firmware variants boot and GTK
+reports its first rendered window over a test-only virtio-serial channel. It
 does **not** capture the terminal display or prove that a human can use every
 workflow. Manually boot both firmware modes with a visible QEMU display and
 verify boot messages, the tty1 handoff, keyboard navigation, VT switching to
