@@ -22,6 +22,9 @@ class ShellValidationTests(unittest.TestCase):
             self.assertIn(f"\n{package}\n", kickstart)
         self.assertNotIn("FECLORA_WAYLAND_RPM_DIR", (ROOT / "build/build-iso.sh").read_text(encoding="utf-8"))
         self.assertNotIn("wayland-rpms", (ROOT / "Makefile").read_text(encoding="utf-8"))
+        gui_requirements = (ROOT / "requirements-gui.txt").read_text(encoding="utf-8").lower()
+        self.assertNotIn("custom fedora", gui_requirements)
+        self.assertNotIn("rebuilds", gui_requirements)
 
     def test_custom_graphics_rpm_pipeline_is_not_required(self):
         for relative in (
