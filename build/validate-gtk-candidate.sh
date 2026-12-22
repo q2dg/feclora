@@ -7,7 +7,7 @@ UNIT="$ROOT_DIR/src/feclora/data/feclora-gtk.service"
 PAM="$ROOT_DIR/src/feclora/data/feclora-wayland.pam"
 GUI="$ROOT_DIR/src/feclora/gui_gtk.py"
 
-fail() { printf 'ERROR: %s\\n' "$*" >&2; exit 1; }
+fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
 for file in "$KS" "$UNIT" "$PAM" "$GUI"; do
   [[ -s "$file" ]] || fail "Required GTK production interface file is missing: $file"
@@ -32,4 +32,4 @@ grep -Fq 'if not os.environ.get("WAYLAND_DISPLAY")' "$GUI" || fail "GTK must fai
 grep -Fq 'systemctl --root="$TARGET_ROOT" enable feclora-gtk.service feclora-root-terminal.service' "$KS" || fail "GTK and tty2 maintenance must be enabled."
 grep -Fq 'cp -a "$APP_SOURCE/." "$TARGET_ROOT/usr/share/feclora/python/feclora/"' "$KS" || fail "Kickstart must stage the application source into the Live root."
 
-printf 'GTK native Wayland configuration and Fedora package selection verified.\\n'
+printf 'GTK native Wayland configuration and Fedora package selection verified.\n'
