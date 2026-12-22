@@ -1,6 +1,5 @@
-# Candidate-only GTK4/PyGObject/libadwaita runtime metadata.
+# GTK4/PyGObject/libadwaita runtime metadata.
 # Use Fedora's python3-gobject and python3-cairo system RPMs, not pip.
-# They are staged in packages/wayland-candidate-runtime.txt and must not enter
-# the current Textual image until custom X11-free Cairo RPMs pass verification.
+# They are installed from the audited Fedora 45 RPM rebuilds, never through pip.
 # GTK4, libadwaita, Weston, Cairo and Cairo-GObject must come only from the
 # custom Fedora 45 rebuilds produced by make wayland-rpms.
