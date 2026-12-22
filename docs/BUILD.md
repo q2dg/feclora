@@ -10,9 +10,9 @@ title: Build and validate the live ISO
 
 This runbook covers the Fedora 45 x86_64 Live appliance. GTK4/libadwaita on
 Weston is the sole operator interface on tty1. tty2 remains the independent
-root maintenance terminal. The custom Fedora 45 X11-free graphics RPMs must
-be built and audited by the maintainer before the ISO build; stock Fedora
-graphics RPMs are not an acceptable substitute.
+root maintenance terminal. The graphics stack is installed from Fedora's
+official repositories; no custom GTK, Weston, Cairo or libadwaita RPMs are
+built or staged by Feclora.
 
 Static checks and unit tests do not establish that an ISO builds or boots.
 Keep BIOS, UEFI and physical-hardware acceptance results separate from
@@ -58,8 +58,7 @@ make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 ```
 
 `make validate` checks native Wayland configuration, tty1/tty2 ownership,
-Python source compilation and hardware-independent unit tests. It also runs the strict RPM verifier's
-test suite. It does not build or certify the custom graphical RPMs.
+Python source compilation and hardware-independent unit tests. It also checks the Fedora-native GTK/Wayland package selection. It does not build or certify the custom graphical RPMs.
 
 The ISO build stages the Python application, adds it to a temporary installer
 ISO, and runs `livemedia-creator` with QEMU virtualization. The resulting
@@ -69,16 +68,10 @@ unprivileged GTK/Weston interface on tty1 after visible kernel/systemd messages.
 The independent root maintenance terminal remains on tty2. KMSCON is masked
 on tty1–tty6 so it cannot retain DRM while the appliance owns those VTs.
 
-The Kickstart must not install stock Fedora `weston`, `weston-libs`,
-`gtk4` or `libadwaita` RPMs. Those packages contain X11 modules or
-dependencies and are prohibited by the strict appliance policy until rebuilt
-from Fedora 45 sources and admitted by
-`build/verify-wayland-rpms.sh`. `python3-gobject` remains a Fedora system
-package; no GTK bindings are installed through pip. The system PyGObject
-and python3-cairo packages are listed in packages/wayland-candidate-runtime.txt.
-Run `make wayland-rpms` first; the ISO builder then installs the six audited
-custom runtime RPMs from `out/wayland-rpms/` and resolves the system PyGObject
-bindings after the custom Cairo packages are in place.
+Kickstart installs Fedora's official `weston`, `gtk4`, `libadwaita`,
+`python3-gobject` and `python3-cairo` packages directly. DNF resolves their
+normal Fedora dependencies. Feclora does not rebuild or replace these RPMs.
+The application itself is staged as Python source into the Live filesystem.
 
 SELinux permissive mode remains the diagnostic default and adds
 `enforcing=0` to the ISO boot arguments. Use
@@ -133,6 +126,4 @@ tty2 and service recovery.
 Only use disposable virtual disks for destructive-workflow acceptance.
 Never attach a host system disk to a test VM.
 
-The GTK service is the configured production interface. The custom RPM
-build/audit and owner-run BIOS/UEFI and physical acceptance remain separate
-release gates.
+The GTK service is the configured production interface. Owner-run BIOS/UEFI and physical acceptance remain separate release gates.
