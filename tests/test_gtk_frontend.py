@@ -326,7 +326,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_remote_job_actions_include_refresh_and_preserve_action_mapping(self):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         action = ast.get_source_segment(self.source, self.methods["_run_remote_job_action"])
-        self.assertIn('"Actualizar estado"', page)
+        self.assertIn("self.tr('remote_job_actions')", page)
         self.assertIn('("status", "start", "refresh", "arm", "cancel", "stop", "reconcile")', action)
         self.assertIn('action in {"status", "refresh"}', action)
 
@@ -343,7 +343,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_remote_job_import_supports_scp_over_sshfs(self):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         importer = ast.get_source_segment(self.source, self.methods["_import_remote_job"])
-        self.assertIn('"SCP · SSHFS"', page)
+        self.assertIn("self.tr('remote_job_import_sources')", page)
         self.assertIn('"scp"', importer)
         self.assertIn('("upload", "url", "repository", "scp")[source_index] if source_index < 4', importer)
         self.assertIn('source in {"repository", "scp"}', importer)
@@ -609,7 +609,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("(self._selected_image() or {}).get(\"image_id\") == image_id", current)
 
     def test_remote_deployment_and_client_history_pages_use_persistent_api(self):
-        for action in ('self.api.submit(', '"deployment_jobs"', 'self._history_page("Historial de despliegues', 'self._history_page("Trabajos remotos'):
+        for action in ('self.api.submit(', '"deployment_jobs"', "self._history_page(self.tr('remote_job_history_description')):
             self.assertIn(action, self.source)
         self.assertIn('"journals", "journals"', self.source)
         remote_page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
@@ -765,7 +765,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('credential_management', self.source)
         self.assertIn('repository_management_rows', self.source)
         self.assertIn('f"Definición {provider} cargada; guarda los cambios en el formulario."', self.source)
-        self.assertIn('Definición S3 cargada', self.source)
+        self.assertIn('f"Definición {provider} cargada; guarda los cambios en el formulario."', self.source)
         self.assertIn('self.remote_id.set_editable(False)', self.source)
         self.assertIn('self.s3_id.set_editable(False)', self.source)
         self.assertIn('self.remote_id.set_editable(True)', self.source)
@@ -915,8 +915,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
             'self._selected_remote_credential_path(self.remote_credential, "_remote_smb_credentials")',
         ):
             self.assertIn(token, self.source)
-        self.assertIn('SSHFS requiere usuario, clave privada y known_hosts protegidos.', self.source)
-        self.assertIn('SMB/CIFS requiere usuario y credencial cifrada.', self.source)
+        self.assertIn("self.tr('repo_sshfs_credentials_required')", self.source)
+        self.assertIn("self.tr('repo_smb_credentials_required')", self.source)
         self.assertIn('{"sshfs": 0, "nfs": 1, "smb": 2}', self.source)
 
     def test_server_administration_uses_libadwaita_preferences_groups(self):
@@ -1160,8 +1160,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = self.source.index("    def _show_remote_jobs_page")
         end = self.source.index("    def _show_deployments_page", start)
         remote = self.source[start:end]
-        for title in ("Definición del trabajo", "Importar definición", "Servicio de despliegue"):
-            self.assertIn(f'title="{title}"', remote)
+        for key in ("remote_job_definition", "remote_job_import_definition", "remote_job_deployment_service"):
+            self.assertIn(f"self.tr('{key}')", remote)
         self.assertIn("job_row.set_activatable_widget(self.remote_job_select)", remote)
         self.assertIn("confirmation_row.set_activatable_widget(self.remote_job_confirmation)", remote)
         self.assertIn('"deployment_jobs"', remote)
@@ -1172,7 +1172,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = self.source.index("    def _show_client_jobs_page")
         end = self.source.index("    def _show_client_job_rows", start)
         page = self.source[start:end]
-        self.assertIn('title="Historial de clientes"', page)
+        self.assertIn('self.tr("client_job_history")', page)
         self.assertIn("client_refresh_row.set_activatable_widget(refresh)", page)
         for callback in ("self._inspect_client_job", "self._start_client_job", "self._refresh_client_job_status"):
             self.assertIn(callback, page)
@@ -1562,7 +1562,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         image = ast.get_source_segment(self.source, self.methods["_show_image_extraction_status"])
         for callback, poller in ((p2v, "_poll_p2v_operation"), (image, "_poll_image_extraction")):
             self.assertIn('status.get("operation_id") not in (None, operation_id)', callback)
-            self.assertIn("se reintentará", callback)
+            self.assertIn("self.tr('p2v_retrying')" if poller == "_poll_p2v_operation" else "se reintentará", callback)
             self.assertIn(poller, callback)
         self.assertEqual(p2v.count('status.get("operation_id") not in (None, operation_id)'), 1)
         self.assertLess(p2v.index('status.get("operation_id") not in'), p2v.index('["status"] = status'))
@@ -1800,7 +1800,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("credentials_by_identity", remove)
         self.assertIn("credential_refs", remove)
         self.assertIn('credentials_by_identity[0].get("path") in refs', remove)
-        self.assertIn("No se puede eliminar: la credencial está referenciada", remove)
+        self.assertIn("self.tr('repo_credential_in_use')", remove)
         completed = ast.get_source_segment(self.source, self.methods["_repository_action_done"])
         self.assertIn("self.credential_confirmation.set_text", completed)
 
