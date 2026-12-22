@@ -183,10 +183,11 @@ add further dependencies. After building an image, run
 `build/verify-wayland-rpms.sh --installed-root <mounted-live-root> <six-custom-rpms...>`
 against the complete installed root before any release decision.
 
-The pipeline does not modify Kickstart or install the RPMs into the Live
-image. A successful run retains the patched Fedora source RPMs under
-`sources/`, per-package Mock logs under `build-logs/`, the source commit
-manifest and `build-environment.txt`. On failure, the temporary build
+The RPM builder writes the six audited runtime RPMs to `out/wayland-rpms/`
+and retains source RPMs, per-package Mock logs, the source commit manifest
+and `build-environment.txt`. The ISO builder consumes those runtime RPMs,
+installs them into the Live image, and then installs the Fedora system
+PyGObject bindings against the custom Cairo stack. On failure, the temporary build
 workspace is deliberately retained and its path is printed so the failure
 logs and partial artifacts can be inspected. Review these records and all RPM
 metadata before considering package admission. If the host cannot reach Fedora
