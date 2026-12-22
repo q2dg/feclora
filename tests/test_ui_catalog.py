@@ -42,6 +42,7 @@ class UICatalogTests(unittest.TestCase):
             "querying_services", "refresh_status", "local_status_query",
             "inventory_description", "inventory_status", "reading_inventory",
             "detected_devices", "refresh_inventory", "storage_detection",
+            "screen_not_migrated",
         }
         for _label, code in LANGUAGES:
             with self.subTest(language=code):
