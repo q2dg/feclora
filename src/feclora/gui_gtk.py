@@ -638,26 +638,26 @@ class FecloraGTK:
     def _history_page(self, title: str, columns: tuple[str, ...], action: str, key: str, renderer: Any) -> None:
         self._history_page_generation = self._page_generation
         self.page_description.set_text(title)
-        history_group = Adw.PreferencesGroup(title="Consulta del historial")
+        history_group = Adw.PreferencesGroup(title=self.tr("history_query"))
         self.page_body.append(history_group)
-        self.history_summary = Gtk.Label(label="Consultando registros…", xalign=0)
-        summary_row = Adw.ActionRow(title="Estado", subtitle=title)
+        self.history_summary = Gtk.Label(label=self.tr("querying_records"), xalign=0)
+        summary_row = Adw.ActionRow(title=self.tr("status"), subtitle=title)
         summary_row.add_suffix(self.history_summary)
         history_group.add(summary_row)
-        refresh = Gtk.Button(label="Actualizar")
+        refresh = Gtk.Button(label=self.tr("refresh"))
         refresh.connect("clicked", lambda _button: self._refresh_history(action, key, renderer))
-        refresh_row = Adw.ActionRow(title="Actualizar historial")
+        refresh_row = Adw.ActionRow(title=self.tr("refresh_history"))
         refresh_row.add_suffix(refresh)
         refresh_row.set_activatable_widget(refresh)
         history_group.add(refresh_row)
         self.history_inspection_group = Adw.PreferencesGroup(
-            title="Errores de inspección",
-            description="Los registros afectados no deben reanudarse ni repetirse hasta una inspección manual.",
+            title=self.tr("inspection_errors"),
+            description=self.tr("inspection_hold"),
         )
         self.history_inspection_summary = Gtk.Label(label="", xalign=0)
         self.history_inspection_summary.set_wrap(True)
         self.history_inspection_summary.set_selectable(True)
-        inspection_row = Adw.ActionRow(title="Registros afectados")
+        inspection_row = Adw.ActionRow(title=self.tr("affected_records"))
         inspection_row.add_suffix(self.history_inspection_summary)
         self.history_inspection_group.add(inspection_row)
         self.history_inspection_group.set_visible(False)
@@ -674,7 +674,7 @@ class FecloraGTK:
         self._history_refresh_generation = getattr(self, "_history_refresh_generation", 0) + 1
         generation = self._history_refresh_generation
         page_generation = self._history_page_generation
-        self.history_summary.set_text("Consultando " + action + "…")
+        self.history_summary.set_text(self.tr("querying") + " " + action + "…")
         self.api.submit(
             action,
             on_success=lambda response: self._show_history_rows(response, key, renderer)
@@ -702,39 +702,39 @@ class FecloraGTK:
         self._set_inspection_warning(self.history_inspection_summary, inspection_errors)
         self.history_inspection_group.set_visible(bool(inspection_errors))
         self.history_summary.set_text(
-            f"Registros legibles: {len(rows)} · errores de inspección: {len(inspection_errors)}"
-            if inspection_errors else f"Registros: {len(rows)}"
+            f"{self.tr('readable_records')}: {len(rows)} · {self.tr('inspection_errors_count')}: {len(inspection_errors)}"
+            if inspection_errors else f"{self.tr('records')}: {len(rows)}"
         )
 
     def _history_failed(self, error: Exception) -> None:
-        self.history_summary.set_text("No se pudieron consultar los registros: " + str(error))
+        self.history_summary.set_text(self.tr("history_query_failed") + " " + str(error))
 
     def _show_system_page(self) -> None:
-        self.page_description.set_text("Estado del sistema, servicios y certificados detectados por el backend privilegiado.")
+        self.page_description.set_text(self.tr("system_description"))
         system_group = Adw.PreferencesGroup(
-            title="Estado del sistema",
-            description="Información obtenida del backend privilegiado; esta vista no modifica la configuración.",
+            title=self.tr("system_status"),
+            description=self.tr("system_read_only"),
         )
-        self.status_summary = Gtk.Label(label="Consultando estado del sistema…", xalign=0)
+        self.status_summary = Gtk.Label(label=self.tr("querying_system"), xalign=0)
         self.status_summary.set_wrap(True)
         self.status_summary.set_selectable(True)
         self.status_summary.set_max_width_chars(72)
-        status_row = Adw.ActionRow(title="Resumen del sistema")
-        status_row.set_subtitle("Host, plataforma, servicios y certificados")
+        status_row = Adw.ActionRow(title=self.tr("system_summary"))
+        status_row.set_subtitle(self.tr("host_platform_services_certificates"))
         status_row.add_suffix(self.status_summary)
         system_group.add(status_row)
-        refresh = Gtk.Button(label="Actualizar")
+        refresh = Gtk.Button(label=self.tr("refresh"))
         refresh.set_valign(Gtk.Align.CENTER)
         refresh.connect("clicked", self._refresh_status)
-        refresh_row = Adw.ActionRow(title="Actualizar estado")
-        refresh_row.set_subtitle("Consultar de nuevo el estado actual")
+        refresh_row = Adw.ActionRow(title=self.tr("refresh_status"))
+        refresh_row.set_subtitle(self.tr("query_current_status"))
         refresh_row.add_suffix(refresh)
         refresh_row.set_activatable_widget(refresh)
         system_group.add(refresh_row)
         self.page_body.append(system_group)
         self.system_details_group = Adw.PreferencesGroup(
-            title="Configuración, servicios y certificados",
-            description="Desglose del estado del sistema y sus servicios.",
+            title=self.tr("system_details"),
+            description=self.tr("system_details_description"),
         )
         self.page_body.append(self.system_details_group)
         self._refresh_status(None)
