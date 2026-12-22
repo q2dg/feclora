@@ -351,7 +351,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 service.run()
 
             status = json.loads(service.status_path.read_text(encoding="utf-8"))
-            self.assertEqual(status["phase"], "completed")
+            self.assertEqual(status["phase"], "completed", status)
             self.assertTrue(status["success"])
             self.assertIn("4096 bytes", status["detail"])
             identity_check.assert_called_once()
