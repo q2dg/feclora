@@ -1215,22 +1215,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = self.source.index("    def _show_repositories_page")
         end = self.source.index("    def _refresh_repositories", start)
         page = self.source[start:end]
-        for title in (
-            "Estado de los repositorios",
-            "Compatibilidad P2V heredada",
-            "Gestión de repositorios",
-            "Repositorios SSHFS, NFS y SMB/CIFS",
-            "Repositorios S3",
-            "Credenciales systemd cifradas",
+        for key in (
+            "repo_status", "repo_legacy_p2v", "repo_management",
+            "repo_remote_types", "repo_s3_repositories", "repo_systemd_credentials",
         ):
-            self.assertIn(title, page)
-            self.assertIn('Adw.PreferencesGroup(title=title', page)
+            self.assertIn(f'self.tr("{key}")', page)
         for widget in (
             "self.remote_provider", "self.remote_identity", "self.remote_known_hosts",
             "self.remote_credential", "self.s3_credential", "self.credential_source",
             "self.repository_confirmation", "self.credential_confirmation",
         ):
-            self.assertIn(f"add_row(", page)
+            self.assertIn("add_row(", page)
             self.assertIn(widget, page)
         for callback in (
             "self._refresh_repositories", "self._run_repository_action",
@@ -1241,6 +1236,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
             self.assertIn(callback, page)
         self.assertIn('self.remote_credential.set_visible(provider == "smb")', self.source)
         self.assertIn('self.remote_identity.set_visible(provider == "sshfs")', self.source)
+
+    def test_repository_catalog_covers_english_spanish_and_catalan(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {"repo_description", "repo_status", "repo_querying", "repo_inventory",
+                    "repo_legacy_p2v", "repo_management", "repo_remote_types",
+                    "repo_s3_repositories", "repo_systemd_credentials", "repo_remove_phrase",
+                    "repo_save_sshfs", "repo_save_s3", "repo_remove_credential"}
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
 
     def test_overview_uses_semantic_libadwaita_status_groups(self):
         start = self.source.index('        if page_id == "overview":')
