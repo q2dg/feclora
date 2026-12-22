@@ -15,9 +15,11 @@ feature inventory or a release-acceptance checklist:
 
 ## Remaining engineering work
 
-- **Disk recovery:** accept ddrescue acquisition and resume on disposable
-  failing media, including a real reboot/resume cycle on the shipped Live
-  system.
+- **Disk recovery:** GNU ddrescue acquisition, mapfile persistence,
+  identity-bound resume and finalization are implemented and covered by
+  automated fault-injection tests. Remaining work is owner-run acceptance on
+  disposable failing media, including an actual reboot/resume cycle on the
+  shipped Live system; the engine itself is not an unimplemented feature.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
   Coordinated multi-device block-image capture and profile-aware layer restore
   remain outside the implemented scope.
