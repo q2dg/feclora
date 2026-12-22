@@ -1676,7 +1676,7 @@ GTK_MESSAGES = {
         "pxe_answer_publish_wait": "The backend will validate the answer and active PXE state before publication…",
         "pxe_answer_operation_error": "Could not complete the PXE answer operation: ",
         "pxe_answer_revoke_id_required": "Enter the UUID of the answer to revoke.",
-        "pxe_answer_revoking": "Revoking PXE answer and iPXE script…"
+        "pxe_answer_revoking": "Revoking PXE answer and iPXE script…",
         "validation_result": "Validation result",
         "unattended_pxe_answers": "Unattended PXE answers",
         "pxe_answers_description": "Validate, publish and revoke installation answers",
@@ -1817,7 +1817,7 @@ GTK_MESSAGES = {
         "pxe_answer_publish_wait": "El backend validará la respuesta y el estado activo de PXE antes de publicarla…",
         "pxe_answer_operation_error": "No se pudo completar la operación de respuesta PXE: ",
         "pxe_answer_revoke_id_required": "Indica el UUID de la respuesta que quieres revocar.",
-        "pxe_answer_revoking": "Revocando la respuesta PXE y el script iPXE…"
+        "pxe_answer_revoking": "Revocando la respuesta PXE y el script iPXE…",
         "validation_result": "Resultado de validación",
         "unattended_pxe_answers": "Respuestas PXE desatendidas",
         "pxe_answers_description": "Validación, publicación y revocación de respuestas de instalación",
@@ -1958,7 +1958,7 @@ GTK_MESSAGES = {
         "pxe_answer_publish_wait": "El backend validarà la resposta i l'estat actiu de PXE abans de publicar-la…",
         "pxe_answer_operation_error": "No s'ha pogut completar l'operació de resposta PXE: ",
         "pxe_answer_revoke_id_required": "Indica l'UUID de la resposta que vols revocar.",
-        "pxe_answer_revoking": "S'està revocant la resposta PXE i l'script iPXE…"
+        "pxe_answer_revoking": "S'està revocant la resposta PXE i l'script iPXE…",
         "validation_result": "Resultat de la validació",
         "unattended_pxe_answers": "Respostes PXE desateses",
         "pxe_answers_description": "Validació, publicació i revocació de respostes d'instal·lació",
