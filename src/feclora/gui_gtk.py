@@ -5314,7 +5314,7 @@ class FecloraGTK:
 
         count = 0
         for device in devices:
-            path = str(device.get("path") or "Dispositivo sin ruta")
+            path = str(device.get("path") or self.tr("inv_no_path"))
             group = Adw.PreferencesGroup(
                 title=path,
                 description=self.tr("inv_device_desc"),
