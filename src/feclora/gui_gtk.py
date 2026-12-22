@@ -1626,7 +1626,7 @@ class FecloraGTK:
         window_generation = self._repository_window_page_generation
         self._repository_refresh_pending_parts = {"remote", "s3"}
         self._repository_refresh_failed = False
-        self.repositories_summary.set_text("Consultando repositorios de archivos y S3…")
+        self.repositories_summary.set_text(self.tr('repositories_loading'))
         self.api.submit(
             "remote_repositories",
             on_success=lambda response: self._populate_remote_repositories(response, refresh_generation=generation)
@@ -1701,17 +1701,17 @@ class FecloraGTK:
         source_image_id = self.p2v_source_image_id.get_text().strip()
         image_id = self.p2v_import_image_id.get_text().strip()
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", source_image_id) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-            self.p2v_result.set_text("Indica identificadores válidos para la imagen QCOW2 de origen y la nueva imagen.")
+            self.p2v_result.set_text(self.tr('p2v_image_ids_required'))
             return
         params = {"source_image_id": source_image_id, "image_id": image_id}
         selected = self.p2v_import_repository.get_selected()
         repositories = getattr(self, "p2v_import_repositories", [])
         if selected:
             if selected - 1 >= len(repositories):
-                self.p2v_result.set_text("Selecciona un repositorio de archivos válido.")
+                self.p2v_result.set_text(self.tr('p2v_file_repository_required'))
                 return
             params["repository_id"] = repositories[selected - 1][1]["id"]
-        self.p2v_result.set_text("Solicitando importación P2V…")
+        self.p2v_result.set_text(self.tr('p2v_import_starting'))
         self._submit_p2v_operation("import_p2v", params)
 
     def _export_legacy_p2v(self, _button: Gtk.Button) -> None:
@@ -1720,20 +1720,20 @@ class FecloraGTK:
         source_index = self.p2v_export_repository.get_selected()
         sources = getattr(self, "p2v_export_repositories", [])
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-            self.p2v_result.set_text("Indica un identificador QCOW2 heredado válido.")
+            self.p2v_result.set_text(self.tr('p2v_legacy_image_id_required'))
             return
         if source_index == 0 or source_index - 1 >= len(sources):
-            self.p2v_result.set_text("Selecciona un repositorio S3 de origen escribible.")
+            self.p2v_result.set_text(self.tr('p2v_s3_source_required'))
             return
         params = {"image_id": image_id, "source_repository_id": sources[source_index - 1]["id"]}
         destination_index = self.p2v_export_destination.get_selected()
         destinations = getattr(self, "p2v_export_destinations", [])
         if destination_index:
             if destination_index - 1 >= len(destinations):
-                self.p2v_result.set_text("Selecciona un repositorio de destino válido.")
+                self.p2v_result.set_text(self.tr('p2v_destination_required'))
                 return
             params["destination_repository_id"] = destinations[destination_index - 1][1]["id"]
-        self.p2v_result.set_text("Solicitando exportación P2V desde S3…")
+        self.p2v_result.set_text(self.tr('p2v_export_starting'))
         self._submit_p2v_operation("export_p2v_s3", params)
 
     def _submit_p2v_operation(self, action: str, params: dict[str, Any]) -> None:
@@ -1762,7 +1762,7 @@ class FecloraGTK:
             self._latest_p2v_operation_id = operation_id
         if page_generation != self._repository_page_generation or window_generation != self._page_generation or request_generation != self._p2v_action_generation:
             return
-        self.p2v_result.set_text("Operación P2V aceptada: " + operation_id + ". Consultando progreso…")
+        self.p2v_result.set_text(self.tr('p2v_operation_accepted') + operation_id + self.tr('p2v_checking_progress'))
         GLib.timeout_add_seconds(
             1, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
         )
@@ -1791,7 +1791,7 @@ class FecloraGTK:
         if status.get("operation_id") not in (None, operation_id):
             self._p2v_operation_errors = getattr(self, "_p2v_operation_errors", {})
             self._p2v_operation_errors[operation_id] = "El estado devuelto pertenece a otra operación."
-            self.p2v_result.set_text("El estado consultado no corresponde a la operación " + operation_id + "; se reintentará.")
+            self.p2v_result.set_text(self.tr('p2v_operation_mismatch') + operation_id + self.tr('p2v_retrying')")
             GLib.timeout_add_seconds(
                 5, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
             )
@@ -1820,7 +1820,7 @@ class FecloraGTK:
         self._p2v_operation_errors[operation_id] = "status: " + str(error)
         if not self._p2v_view_is_current(page_generation, window_generation, operation_id):
             return
-        self.p2v_result.set_text("No se pudo consultar el progreso P2V; se conserva el ID " + operation_id + ": " + str(error))
+        self.p2v_result.set_text(self.tr('p2v_progress_error') + operation_id + ': ' + str(error))
         GLib.timeout_add_seconds(
             5, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
         )
@@ -1833,7 +1833,7 @@ class FecloraGTK:
         self._p2v_operation_errors.append(str(error))
         if page_generation != self._repository_page_generation or window_generation != self._page_generation or request_generation != self._p2v_action_generation:
             return
-        self.p2v_result.set_text("No se pudo iniciar la operación P2V: " + str(error))
+        self.p2v_result.set_text(self.tr('p2v_start_error') + str(error))
 
     def _populate_repository_credentials(self, response: dict[str, Any]) -> None:
         self.repository_credentials = [item for item in response.get("credentials", []) if isinstance(item, dict)]
@@ -2187,7 +2187,7 @@ class FecloraGTK:
         self.repositories_summary.set_text(f"Repositorios disponibles: {len(rows)}")
 
     def _repositories_failed(self, error: Exception) -> None:
-        self.repositories_summary.set_text("No se pudieron consultar los repositorios: " + str(error))
+        self.repositories_summary.set_text(self.tr('repositories_load_error') + str(error))
 
     def _show_remote_jobs_page(self) -> None:
         self._remote_jobs_page_generation = getattr(self, "_remote_jobs_page_generation", 0) + 1
