@@ -128,7 +128,7 @@ class DdrescueRecoveryTests(unittest.TestCase):
             def run(command, **_kwargs):
                 commands.append(command)
                 with open(command[-1], "w", encoding="ascii") as stream:
-                    stream.write("0x0 0x80 +\\n0x80 0x80 -\\n")
+                    stream.write("0x0 0x80 +\n0x80 0x80 -\n")
                 return SimpleNamespace(returncode=0, stdout="", stderr="")
 
             identities = iter((
