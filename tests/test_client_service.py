@@ -99,31 +99,90 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 success, detail = kwargs["execute_job"](job, object(), approval)
                 return job, success, detail
 
-            with mock.patch.object(service, "_acquire_lock"), \
-                 mock.patch("feclora.deployment.service.recover_stale_runtime_artifacts"), \
-                 mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \
-                 mock.patch("feclora.deployment.client_service._ensure_directory"), \
-                 mock.patch("feclora.deployment.client_service._write_private_json",
-                            side_effect=lambda path, value: Path(path).write_text(json.dumps(value), encoding="utf-8")), \
-                 mock.patch("feclora.deployment.client_service._read_private_json", return_value={
-                     "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
-                     "device_path": DEVICE,
-                     "confirmation": f"ERASE {DEVICE}",
-                     "compression": "gzip", "network_interface": "enp1s0", "source_address": "192.0.2.20", "igmp_confirmed": False, "image_encrypt": False, "image_sign": False,
-                 }), \
-                 mock.patch("feclora.deployment.client_service.load_client_runtime_config", return_value=config), \
-                 mock.patch("feclora.deployment.client_service.create_tls_context", return_value=object()), \
-                 mock.patch.object(ClientDeploymentService, "_find_device", return_value={
-                     "model": "Test disk", "size_bytes": 1024,
-                    "serial": "SN-1", "wwn": "wwn-test-1",
-                 }), \
-                 mock.patch("feclora.deployment.client_service.check_capture_source_safe"), \
-                 mock.patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=[SimpleNamespace(address="192.0.2.20")]), \
-                 mock.patch("feclora.deployment.client_service.os.stat",
-                            side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == DEVICE else real_stat(path, *args, **kwargs)), \
-                 mock.patch("feclora.deployment.client_service.join_deployment", side_effect=fake_join), \
-                 mock.patch("feclora.deployment.client_service.execute_client_image_job",
-                            return_value=(True, "image restored and verified")) as execute:
+            from contextlib import ExitStack
+            with ExitStack() as stack:
+                patches = [
+                    mock.patch.object(service, "_acquire_lock"),
+                    mock.patch("feclora.deployment.service.recover_stale_runtime_artifacts"),
+                    mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root),
+                    mock.patch("feclora.deployment.client_service._ensure_directory"),
+                    mock.patch(
+                        "feclora.deployment.client_service._write_private_json",
+                        side_effect=lambda path, value: Path(path).write_text(
+                            json.dumps(value), encoding="utf-8",
+                        ),
+                    ),
+                    mock.patch(
+                        "feclora.deployment.client_service._read_private_json",
+                        return_value={
+                            "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
+                            "device_path": DEVICE, "confirmation": f"ERASE {DEVICE}",
+                            "compression": "none", "network_interface": "enp1s0",
+                            "igmp_confirmed": True,
+                        },
+                    ),
+                    mock.patch(
+                        "feclora.deployment.client_service.load_client_runtime_config",
+                        return_value=config,
+                    ),
+                    mock.patch(
+                        "feclora.deployment.client_service.create_tls_context",
+                        return_value=object(),
+                    ),
+                    mock.patch.object(
+                        ClientDeploymentService, "_find_device",
+                        return_value={
+                            "path": DEVICE, "type": "disk", "model": "Test disk",
+                            "size_bytes": 8192, "serial": "serial-target", "wwn": "wwn-target",
+                        },
+                    ),
+                    mock.patch(
+                        "feclora.deployment.client_service.os.stat",
+                        side_effect=lambda path, *args, **kwargs: (
+                            block_info if os.fspath(path) == DEVICE
+                            else real_stat(path, *args, **kwargs)
+                        ),
+                    ),
+                    mock.patch("feclora.deployment.client_service.check_capture_source_safe"),
+                    mock.patch(
+                        "feclora.deployment.client_service.inspect_multicast_interface",
+                        return_value=SimpleNamespace(warnings=()),
+                    ),
+                    mock.patch(
+                        "feclora.network.physical_multicast.build_physical_device_record",
+                        return_value=destination_identity,
+                    ),
+                    mock.patch(
+                        "feclora.network.physical_multicast.assert_device_identity_unchanged",
+                    ),
+                    mock.patch(
+                        "feclora.network.physical_multicast.open_approved_block_device",
+                        return_value=77,
+                    ),
+                    mock.patch(
+                        "feclora.network.physical_multicast.block_device_stream_callbacks",
+                        return_value=(mock.Mock(), mock.Mock(), mock.Mock()),
+                    ),
+                    mock.patch(
+                        "feclora.deployment.multicast_runtime.udpcast_config_for_job",
+                        return_value=object(),
+                    ),
+                    mock.patch(
+                        "feclora.network.udpcast.receive_physical_multicast_stream",
+                        side_effect=receive_stream,
+                    ),
+                    mock.patch("feclora.deployment.control.send_control_message"),
+                    mock.patch("feclora.deployment.client_service.os.close"),
+                    mock.patch(
+                        "feclora.deployment.client_service.join_deployment",
+                        side_effect=fake_join,
+                    ),
+                ]
+                entered = [stack.enter_context(patcher) for patcher in patches]
+                identity_check = entered[12]
+                open_target = entered[13]
+                receive = entered[17]
+                send_control = entered[18]
                 service.run()
 
             status = json.loads(service.status_path.read_text(encoding="utf-8"))
