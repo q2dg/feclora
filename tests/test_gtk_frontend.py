@@ -990,6 +990,39 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
+    def test_system_refresh_retries_ignore_stale_results_and_surface_current_errors(self):
+        from types import MethodType, SimpleNamespace
+        requests = []
+        shown = []
+        errors = []
+        def submit(action, **callbacks):
+            requests.append((action, callbacks))
+        fake = SimpleNamespace(
+            _status_refresh_generation=0, _page_generation=2,
+            api=SimpleNamespace(submit=submit),
+            status_summary=SimpleNamespace(set_text=lambda value: None),
+            _show_status=lambda status, generation, page: shown.append((status, generation, page)),
+            _show_error=lambda error: errors.append(str(error)),
+        )
+        node = self.methods["_refresh_status"]
+        namespace = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]), "<gtk-refresh-status>", "exec"), namespace)
+        refresh = MethodType(namespace["_refresh_status"], fake)
+        refresh(None)
+        refresh(None)
+        self.assertEqual([action for action, _callbacks in requests], ["status", "status"])
+        old_callbacks = requests[0][1]
+        new_callbacks = requests[1][1]
+        old_callbacks["on_success"]({"hostname": "stale"})
+        old_callbacks["on_error"](RuntimeError("stale backend failure"))
+        self.assertEqual(shown, [])
+        self.assertEqual(errors, [])
+        new_callbacks["on_success"]({"hostname": "current"})
+        self.assertEqual(len(shown), 1)
+        self.assertEqual(shown[0][0]["hostname"], "current")
+        new_callbacks["on_error"](RuntimeError("current backend failure"))
+        self.assertEqual(errors, ["current backend failure"])
+
     def test_history_refresh_discards_callbacks_after_page_replacement(self):
         from types import MethodType, SimpleNamespace
         captured = {}
