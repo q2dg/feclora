@@ -3061,58 +3061,58 @@ class FecloraGTK:
 
     def _show_operation_log_page(self) -> None:
         self._operation_log_page_generation = self._page_generation
-        self.page_description.set_text("Historial persistente de operaciones locales, incluidos errores y estados terminales.")
+        self.page_description.set_text(self.tr("oplog_description"))
 
         status_group = Adw.PreferencesGroup(
-            title="Estado del registro",
-            description="Consulta el historial persistido de operaciones locales",
+            title=self.tr("oplog_status"),
+            description=self.tr("oplog_status_desc"),
         )
         self.page_body.append(status_group)
-        self.operation_log_summary = Gtk.Label(label="Consultando operaciones…", xalign=0)
+        self.operation_log_summary = Gtk.Label(label=self.tr("oplog_querying"), xalign=0)
         self.operation_log_summary.set_selectable(True)
-        summary_row = Adw.ActionRow(title="Resumen de operaciones")
+        summary_row = Adw.ActionRow(title=self.tr("oplog_summary"))
         summary_row.add_suffix(self.operation_log_summary)
         status_group.add(summary_row)
-        refresh = Gtk.Button(label="Actualizar registro")
+        refresh = Gtk.Button(label=self.tr("oplog_refresh_button"))
         refresh.connect("clicked", self._refresh_operation_log)
-        refresh_row = Adw.ActionRow(title="Actualizar historial")
+        refresh_row = Adw.ActionRow(title=self.tr("oplog_refresh_title"))
         refresh_row.add_suffix(refresh)
         refresh_row.set_activatable_widget(refresh)
         status_group.add(refresh_row)
 
         cancel_group = Adw.PreferencesGroup(
-            title="Cancelación controlada",
-            description="La solicitud solo se acepta con la frase exacta CANCEL <operation_id>",
+            title=self.tr("oplog_cancel_group"),
+            description=self.tr("oplog_cancel_desc"),
         )
         self.page_body.append(cancel_group)
-        self.operation_select = Gtk.DropDown.new_from_strings(["Selecciona operación…"])
+        self.operation_select = Gtk.DropDown.new_from_strings([self.tr("oplog_select")])
         self.operation_select.connect("notify::selected", self._operation_cancel_selection_changed)
-        select_row = Adw.ActionRow(title="Operación local")
+        select_row = Adw.ActionRow(title=self.tr("oplog_local_operation"))
         select_row.add_suffix(self.operation_select)
         select_row.set_activatable_widget(self.operation_select)
         cancel_group.add(select_row)
         self.operation_confirmation = Gtk.Entry()
-        self.operation_confirmation.set_placeholder_text("CANCEL <operation_id>")
-        confirmation_row = Adw.ActionRow(title="Confirmación exacta")
+        self.operation_confirmation.set_placeholder_text(self.tr("oplog_confirmation_hint"))
+        confirmation_row = Adw.ActionRow(title=self.tr("oplog_exact_confirmation"))
         confirmation_row.add_suffix(self.operation_confirmation)
         cancel_group.add(confirmation_row)
-        cancel = Gtk.Button(label="Solicitar cancelación")
+        cancel = Gtk.Button(label=self.tr("oplog_request_cancel"))
         cancel.set_sensitive(False)
         self.operation_cancel_button = cancel
         cancel.connect("clicked", self._cancel_selected_logged_operation)
-        cancel_row = Adw.ActionRow(title="Cancelar operación seleccionada")
+        cancel_row = Adw.ActionRow(title=self.tr("oplog_cancel_selected"))
         cancel_row.add_suffix(cancel)
         cancel_row.set_activatable_widget(cancel)
         cancel_group.add(cancel_row)
 
         history_group = Adw.PreferencesGroup(
-            title="Operaciones registradas",
-            description="Los estados vacíos y los resultados se muestran por separado",
+            title=self.tr("oplog_registered"),
+            description=self.tr("oplog_registered_desc"),
         )
         self.page_body.append(history_group)
         self.operation_log_inspection_group = Adw.PreferencesGroup(
-            title="Errores de inspección",
-            description="Registros que el backend no pudo inspeccionar de forma completa.",
+            title=self.tr("oplog_inspection_errors"),
+            description=self.tr("oplog_inspection_desc"),
         )
         self.page_body.append(self.operation_log_inspection_group)
         scroller = Gtk.ScrolledWindow()
@@ -3121,8 +3121,8 @@ class FecloraGTK:
         self.operation_log_grid = Gtk.Grid(column_spacing=14, row_spacing=8)
         self.operation_log_stack.add_named(self.operation_log_grid, "records")
         self.operation_log_empty = Adw.StatusPage(
-            title="Sin operaciones registradas",
-            description="Las operaciones locales aparecerán aquí cuando se ejecuten.",
+            title=self.tr("oplog_empty"),
+            description=self.tr("oplog_empty_desc"),
             icon_name="view-list-symbolic",
         )
         self.operation_log_stack.add_named(self.operation_log_empty, "empty")
@@ -3134,7 +3134,7 @@ class FecloraGTK:
         self._operation_log_refresh_generation = getattr(self, "_operation_log_refresh_generation", 0) + 1
         generation = self._operation_log_refresh_generation
         page_generation = self._operation_log_page_generation
-        self.operation_log_summary.set_text("Leyendo el registro duradero…")
+        self.operation_log_summary.set_text(self.tr("oplog_reading"))
         self.api.submit(
             "local_operations",
             on_success=lambda response: self._show_operation_log(response)
@@ -3147,14 +3147,14 @@ class FecloraGTK:
         grid = self.operation_log_grid
         while child := grid.get_first_child():
             grid.remove(child)
-        headers = ("ID", "Acción", "Estado", "Último evento", "Progreso", "Detalles")
+        headers = tuple(self.tr(key) for key in ("oplog_id", "oplog_action", "oplog_state", "oplog_last_event", "oplog_progress", "oplog_details"))
         for column, heading in enumerate(headers):
             label = Gtk.Label(label=heading, xalign=0)
             label.add_css_class("heading")
             grid.attach(label, column, 0, 1, 1)
         operations = response.get("operations") or []
         self.operation_log_records = [item for item in operations if isinstance(item, dict) and item.get("operation_id")]
-        options = [str(item["operation_id"]) + " · " + str(item.get("action") or "—") + " · " + str(item.get("state") or "unknown") for item in self.operation_log_records]
+        options = [str(item["operation_id"]) + " · " + str(item.get("action") or "—") + " · " + str(item.get("state") or self.tr("oplog_unknown_state")) for item in self.operation_log_records]
         self.operation_select.set_model(Gtk.StringList.new(options or ["No hay operaciones registradas"]))
         self.operation_select.set_selected(0)
         self._operation_cancel_selection_changed(self.operation_select, None)
@@ -3165,7 +3165,7 @@ class FecloraGTK:
             progress = next((event.get("details") or {} for event in reversed(events) if event.get("state") == "progress"), {})
             total, done = progress.get("bytes_total"), progress.get("bytes_done", 0)
             progress_text = f"{done} / {total} bytes" if isinstance(total, int) and isinstance(done, int) else "—"
-            detail_text = details.get("error") or details.get("reason") or ("Destino posiblemente parcial" if details.get("destination_may_be_partial") else "—")
+            detail_text = details.get("error") or details.get("reason") or (self.tr("oplog_partial_destination") if details.get("destination_may_be_partial") else "—")
             values = (item.get("operation_id") or "—", item.get("action") or "—", item.get("state") or "unknown", latest.get("timestamp") or "—", progress_text, detail_text)
             for column, value in enumerate(values):
                 label = Gtk.Label(label=str(value), xalign=0)
@@ -3173,18 +3173,18 @@ class FecloraGTK:
                 label.set_wrap(True)
                 grid.attach(label, column, row, 1, 1)
         errors = response.get("inspection_errors") or []
-        self.operation_log_empty.set_title("Sin operaciones registradas")
-        self.operation_log_empty.set_description("Las operaciones locales aparecerán aquí cuando se ejecuten.")
+        self.operation_log_empty.set_title(self.tr("oplog_no_records"))
+        self.operation_log_empty.set_description(self.tr("oplog_empty_desc"))
         self.operation_log_stack.set_visible_child_name("records" if operations else "empty")
         if errors:
-            self.operation_log_empty.set_title("Hay registros que requieren inspección manual")
+            self.operation_log_empty.set_title(self.tr("oplog_manual_review"))
             self.operation_log_empty.set_description(
-                "No repitas operaciones afectadas hasta revisar los errores de inspección."
+                self.tr("oplog_do_not_repeat")
             )
             self.operation_log_stack.set_visible_child_name("records" if operations else "empty")
         self.operation_log_summary.set_text(
-            f"Operaciones registradas: {len(operations)} · errores de inspección: {len(errors)}"
-            + (" · ATENCIÓN: no repitas operaciones afectadas hasta inspección manual." if errors else "")
+            f"{self.tr('oplog_registered_count')}: {len(operations)} · {self.tr('oplog_inspection_errors')}: {len(errors)}"
+            + (" · " + self.tr("oplog_attention") if errors else "")
         )
         self.operation_log_inspection_errors = [
             item for item in errors if isinstance(item, dict)
@@ -3195,11 +3195,11 @@ class FecloraGTK:
         error_group.set_description(
             "No repitas operaciones afectadas hasta revisar estos errores."
             if self.operation_log_inspection_errors
-            else "No hay errores de inspección comunicados por el backend."
+            else self.tr("oplog_no_inspection")
         )
         for item in self.operation_log_inspection_errors:
-            path = item.get("path") or item.get("operation_id") or "Registro desconocido"
-            reason = item.get("error") or item.get("reason") or "Error de inspección sin detalle"
+            path = item.get("path") or item.get("operation_id") or self.tr("oplog_unknown_record")
+            reason = item.get("error") or item.get("reason") or self.tr("oplog_unknown_inspection_error")
             error_group.add(Adw.ActionRow(title=str(path), subtitle=str(reason)))
 
     def _operation_cancel_selection_changed(
@@ -3216,25 +3216,25 @@ class FecloraGTK:
         self.operation_cancel_button.set_sensitive(cancellable)
         self.operation_confirmation.set_placeholder_text(
             "CANCEL " + str(operation["operation_id"])
-            if cancellable else "La operación seleccionada no se puede cancelar"
+            if cancellable else self.tr("oplog_not_cancellable")
         )
 
     def _cancel_selected_logged_operation(self, _button: Gtk.Button) -> None:
         index = self.operation_select.get_selected()
         records = getattr(self, "operation_log_records", [])
         if index >= len(records):
-            self.operation_log_summary.set_text("Selecciona una operación registrada.")
+            self.operation_log_summary.set_text(self.tr("oplog_select_record"))
             return
         operation = records[index]
         if (operation.get("state") not in {"queued", "preflight", "running"}
                 or operation.get("cancellable", True) is False):
             self._operation_cancel_selection_changed(self.operation_select, None)
-            self.operation_log_summary.set_text("La operación seleccionada no admite cancelación.")
+            self.operation_log_summary.set_text(self.tr("oplog_cannot_cancel"))
             return
         operation_id = operation["operation_id"]
         expected = "CANCEL " + operation_id
         if self.operation_confirmation.get_text() != expected:
-            self.operation_log_summary.set_text("Escribe exactamente: " + expected)
+            self.operation_log_summary.set_text(self.tr("oplog_type_exact") + expected)
             return
         page_generation = self._operation_log_page_generation
         self.api.submit(
@@ -3256,13 +3256,13 @@ class FecloraGTK:
         if (not operation_id or not isinstance(result, dict)
                 or result.get("operation_id") != operation_id):
             self._operation_log_failed(
-                RuntimeError("La respuesta de cancelación no corresponde a la operación solicitada."),
+                RuntimeError(self.tr("oplog_cancel_response_mismatch")),
                 page_generation, operation_id,
             )
             return
         self.operation_confirmation.set_text("")
         if result.get("state") == "cancelled":
-            message = "La operación " + operation_id + " está cancelada."
+            message = self.tr("oplog_cancelled") + operation_id + self.tr("oplog_cancelled_suffix")
         elif result.get("requested") is True:
             message = (
                 "Solicitud de cancelación enviada para " + operation_id
