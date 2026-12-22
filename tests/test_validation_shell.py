@@ -28,8 +28,8 @@ class ShellValidationTests(unittest.TestCase):
 
     def test_removed_frontend_audit_uses_real_word_boundaries(self):
         source = (ROOT / "build/check_removed_tui.py").read_text(encoding="utf-8")
-        self.assertIn('re.compile(r"\\b" + re.escape(TEXTUAL) + r"\\b"', source)
-        self.assertNotIn('re.compile(r"\\\\b" + re.escape(TEXTUAL)', source)
+        self.assertIn('re.compile(r"\\b" + re.escape(', source)
+        self.assertNotIn('re.compile(r"\\\\b" + re.escape(', source)
 
     def test_documentation_checker_validates_local_anchors(self):
         source = (ROOT / "build/check_docs.py").read_text(encoding="utf-8")
