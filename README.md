@@ -9,10 +9,11 @@ The target graphical stack is strict native Wayland: Weston DRM/KMS with
 kiosk-shell and GTK4/libadwaita using GDK's Wayland backend only. XWayland,
 Xorg, Openbox, Weston X11 backend, GDK X11 backend and X11 libraries are
 excluded by design. Stock Fedora 45 Weston and GTK4 RPMs are not acceptable:
-Feclora must rebuild Weston 15.0.1, GTK 4.24.1 and libadwaita 1.10.0 from
-Fedora 45 sources, inspect every RPM payload and dependency, then complete
-semantic UI, VM and BIOS/UEFI acceptance before changing the production boot
-route. The GTK unit is staged for testing but is not enabled in the Live image.
+Feclora rebuilds Weston 15.0.1, GTK 4.24.1 and libadwaita 1.10.0 from
+Fedora 45 sources. The six custom runtime RPMs must be built and audited by
+the maintainer before an ISO can be assembled. GTK is enabled as the Live
+image operator interface; VM, BIOS/UEFI and physical-hardware acceptance are
+tracked separately from source-level validation.
 See [the GTK4 migration record](docs/GTK4-MIGRATION.md), [the Fedora
 compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 [the build and acceptance runbook](docs/BUILD.md).
