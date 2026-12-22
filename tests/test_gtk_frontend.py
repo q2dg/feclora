@@ -765,7 +765,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('credential_management', self.source)
         self.assertIn('repository_management_rows', self.source)
         self.assertIn('f"Definición {provider} cargada; guarda los cambios en el formulario."', self.source)
-        self.assertIn('f"Definición {provider} cargada; guarda los cambios en el formulario."', self.source)
         self.assertIn('self.remote_id.set_editable(False)', self.source)
         self.assertIn('self.s3_id.set_editable(False)', self.source)
         self.assertIn('self.remote_id.set_editable(True)', self.source)
@@ -1162,6 +1161,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         remote = self.source[start:end]
         for key in ("remote_job_definition", "remote_job_import_definition", "remote_job_deployment_service"):
             self.assertIn(f"self.tr('{key}')", remote)
+        self.assertIn("self.tr('remote_job_repository')", remote)
+        self.assertIn("self.tr('remote_job_select_repository')", remote)
         self.assertIn("job_row.set_activatable_widget(self.remote_job_select)", remote)
         self.assertIn("confirmation_row.set_activatable_widget(self.remote_job_confirmation)", remote)
         self.assertIn('"deployment_jobs"', remote)
