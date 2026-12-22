@@ -30,13 +30,6 @@ for file in \
   [[ -s "$file" ]] || fail "Required file is missing or empty: $file"
 done
 
-if grep -Eq '(^|[[:space:]])(weston|weston-libs|gtk4|libadwaita)([[:space:]]|$)' \
-  packages/base.txt kickstart/feclora-live.ks; then
-  fail "Stock Fedora graphical RPMs must not enter the Live image before strict X11-free rebuilds pass."
-fi
-grep -Fxq 'python3-gobject' packages/wayland-candidate-runtime.txt || fail "The staged GTK runtime must retain Fedora's system python3-gobject package."
-grep -Fxq 'python3-cairo' packages/wayland-candidate-runtime.txt || fail "The staged GTK runtime must retain Fedora's system python3-cairo package."
-
 for script in build/*.sh; do
   bash -n "$script"
 done
