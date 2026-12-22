@@ -28,7 +28,7 @@ def main() -> int:
     paths = [Path(item.decode("utf-8")) for item in result.stdout.split(b"\0") if item]
     errors: list[str] = []
     for path in paths:
-        if TUI in path.name.lower():
+        if TUI in path.name.lower() and path.name != Path(__file__).name:
             errors.append(f"obsolete TUI-named path: {path}")
             continue
         full_path = ROOT / path
