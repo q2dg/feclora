@@ -77,6 +77,15 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('icon.set_from_icon_name("emblem-ok-symbolic" if selected else "go-next-symbolic")', select)
         self.assertIn("for navigation_id, row in self.navigation_rows.items()", select)
 
+    def test_async_callbacks_are_guarded_against_replaced_views(self):
+        apply_method = ast.get_source_segment(self.source, self.methods["_apply_keyboard"])
+        applied_method = ast.get_source_segment(self.source, self.methods["_keyboard_layout_applied"])
+        select_method = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertIn("welcome_generation = self._welcome_generation", apply_method)
+        self.assertIn("welcome_generation != self._welcome_generation", applied_method)
+        self.assertIn("self._page_generation = getattr(self, \"_page_generation\", 0) + 1", select_method)
+        self.assertIn("page_generation != self._page_generation", self.source)
+
     def test_frontend_fails_closed_to_native_wayland(self):
         self.assertIn('os.environ["GDK_BACKEND"] = "wayland"', self.source)
         self.assertIn('os.environ["GSK_RENDERER"] = "cairo"', self.source)
