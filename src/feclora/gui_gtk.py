@@ -3302,38 +3302,38 @@ class FecloraGTK:
 
     def _show_recovery_jobs_page(self) -> None:
         self._recovery_jobs_page_generation = self._page_generation
-        self.page_description.set_text("Trabajos ddrescue persistentes. Los mapfiles permiten reanudar recuperaciones interrumpidas.")
+        self.page_description.set_text(self.tr("recovery_description"))
 
         status_group = Adw.PreferencesGroup(
-            title="Estado de recuperación",
-            description="Trabajos persistentes de ddrescue y sus mapfiles",
+            title=self.tr("recovery_status"),
+            description=self.tr("recovery_status_desc"),
         )
         self.page_body.append(status_group)
-        self.recovery_jobs_summary = Gtk.Label(label="Consultando trabajos…", xalign=0)
+        self.recovery_jobs_summary = Gtk.Label(label=self.tr("recovery_querying"), xalign=0)
         self.recovery_jobs_summary.set_selectable(True)
-        summary_row = Adw.ActionRow(title="Resumen de trabajos")
+        summary_row = Adw.ActionRow(title=self.tr("recovery_summary"))
         summary_row.add_suffix(self.recovery_jobs_summary)
         status_group.add(summary_row)
-        refresh = Gtk.Button(label="Actualizar recuperaciones")
+        refresh = Gtk.Button(label=self.tr("recovery_refresh_button"))
         refresh.connect("clicked", self._refresh_recovery_jobs)
-        refresh_row = Adw.ActionRow(title="Actualizar historial")
+        refresh_row = Adw.ActionRow(title=self.tr("recovery_refresh_title"))
         refresh_row.add_suffix(refresh)
         refresh_row.set_activatable_widget(refresh)
         status_group.add(refresh_row)
 
         history_group = Adw.PreferencesGroup(
-            title="Trabajos ddrescue",
-            description="Progreso, bytes pendientes y resultados parciales de recuperación",
+            title=self.tr("recovery_jobs"),
+            description=self.tr("recovery_jobs_desc"),
         )
         self.page_body.append(history_group)
         self.recovery_jobs_inspection_group = Adw.PreferencesGroup(
-            title="Errores de inspección",
-            description="No reanudes ni repitas los trabajos afectados hasta una inspección manual.",
+            title=self.tr("recovery_inspection_errors"),
+            description=self.tr("recovery_inspection_desc"),
         )
         self.recovery_jobs_inspection_summary = Gtk.Label(label="", xalign=0)
         self.recovery_jobs_inspection_summary.set_wrap(True)
         self.recovery_jobs_inspection_summary.set_selectable(True)
-        inspection_row = Adw.ActionRow(title="Registros afectados")
+        inspection_row = Adw.ActionRow(title=self.tr("recovery_affected_records"))
         inspection_row.add_suffix(self.recovery_jobs_inspection_summary)
         self.recovery_jobs_inspection_group.add(inspection_row)
         self.recovery_jobs_inspection_group.set_visible(False)
@@ -3344,8 +3344,8 @@ class FecloraGTK:
         self.recovery_jobs_grid = Gtk.Grid(column_spacing=14, row_spacing=8)
         self.recovery_jobs_stack.add_named(self.recovery_jobs_grid, "jobs")
         self.recovery_jobs_empty = Adw.StatusPage(
-            title="Sin trabajos de recuperación",
-            description="Los trabajos ddrescue persistentes aparecerán aquí.",
+            title=self.tr("recovery_empty"),
+            description=self.tr("recovery_empty_desc"),
             icon_name="drive-harddisk-symbolic",
         )
         self.recovery_jobs_stack.add_named(self.recovery_jobs_empty, "empty")
