@@ -17,16 +17,10 @@ class KioskBootConfigurationTests(unittest.TestCase):
         self.assertIn("ExecStart=/usr/bin/weston --no-config -B drm --renderer=pixman --shell=kiosk-shell.so --idle-time=0 -- /usr/bin/python3 -m feclora.gui_gtk", service)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
 
-    def test_stock_graphical_packages_are_not_in_the_live_image_manifest(self):
+    def test_official_fedora_graphical_packages_are_in_the_live_image(self):
         kickstart = self.read("kickstart/feclora-live.ks")
-        base = self.read("packages/base.txt")
-        runtime = self.read("packages/wayland-candidate-runtime.txt")
-        for package in ("weston", "weston-libs", "gtk4", "libadwaita"):
-            self.assertNotIn(f"\n{package}\n", kickstart)
-            self.assertNotIn(f"\n{package}\n", base)
-            self.assertIn(f"\n{package}\n", runtime)
-        self.assertIn("\npython3-gobject\n", runtime)
-        self.assertIn("\npython3-cairo\n", runtime)
+        for package in ("weston", "gtk4", "libadwaita", "python3-gobject", "python3-cairo"):
+            self.assertIn(f"\\n{package}\\n", kickstart)
         self.assertIn("-xorg-x11-server-Xwayland", kickstart)
         self.assertIn("-xorg-x11-server-Xorg", kickstart)
         self.assertIn("-openbox", kickstart)
