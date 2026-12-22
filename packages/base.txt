@@ -1,4 +1,4 @@
-# Explicit Feclora runtime packages for the Fedora 45 Live appliance (x86_64). Textual remains production until GTK/Weston acceptance.
+# Explicit Feclora runtime packages for the Fedora 45 Live appliance (x86_64).
 # The Kickstart also selects @core; this file documents the additional runtime set.
 # Keep this list aligned with kickstart/feclora-live.ks.
 kernel
@@ -6,7 +6,6 @@ tar
 sudo
 python3
 python3-boto3
-python3-textual
 kbd
 psmisc
 NetworkManager
