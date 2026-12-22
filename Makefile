@@ -8,7 +8,6 @@ help:
 	@echo 'validate Run static project checks, documentation checks and unit tests'
 	@echo 'test     Run hardware-independent Python unit tests only'
 	@echo 'build    Build the ISO (requires FEDORA_INSTALL_ISO and root)'
-	@echo 'wayland-rpms Rebuild and strictly audit Fedora 45 Wayland-only RPMs (requires mock group)'
 	@echo 'clean    Remove generated build output'
 
 deps:
