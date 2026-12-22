@@ -9,11 +9,11 @@ as a test target.
 
 ## Automated BIOS/UEFI readiness test
 
-Prerequisites: a built `out/feclora-live.iso`, QEMU, KVM (optional but
+Prerequisites: a built `out/iso/feclora-live.iso`, QEMU, KVM (optional but
 recommended), and OVMF for UEFI. Run:
 
 ```bash
-python3 tests/vm/run-boot-smoke.py --iso out/feclora-live.iso
+python3 tests/vm/run-boot-smoke.py --iso out/iso/feclora-live.iso
 ```
 
 The headless test boots both firmware variants without attaching host disks or
