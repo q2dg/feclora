@@ -1,99 +1,57 @@
 # Fedora 45 compatibility baseline
 
-Feclora targets Fedora Linux 45 x86_64 for the ISO build host and Live
-runtime. Build against Fedora 45 source packages; do not substitute Rawhide,
-a later Fedora branch or arbitrary upstream snapshots.
+Feclora targets Fedora Linux 45 x86_64 for the Live runtime and ISO build
+host. The base system is installed from Fedora's official repositories using
+the Kickstart package manifest and DNF dependency resolution.
 
-## Production interface
+## Official graphical runtime
 
-The Live image uses GTK4/PyGObject/libadwaita with Weston DRM/KMS and
-kiosk-shell on tty1. The independent root maintenance shell stays on tty2.
-The custom X11-free Fedora 45 RPM build and audit must be completed before
-the ISO build.
+The production operator interface is GTK4/libadwaita on Weston, running on
+tty1. The image installs the distribution packages directly:
 
-## Strict Wayland-only target
+- `weston` (which brings its required Weston libraries and compositor runtime)
+- `gtk4`
+- `libadwaita`
+- `python3-gobject`
+- `python3-cairo`
 
-The target must not install, include, start or expose XWayland, Xorg, Openbox,
-the Weston X11 backend, the GDK X11 backend or X11 libraries. The GTK process
-must set `GDK_BACKEND=wayland`, remove `DISPLAY`, set `GSK_RENDERER=cairo`,
-and fail before importing GTK if `WAYLAND_DISPLAY` is absent. Weston must run
-with `--no-config -B drm --renderer=pixman --shell=kiosk-shell.so`, without
-`--xwayland`.
+Cairo and its supporting libraries are resolved through Fedora package
+dependencies. Feclora does not build, patch, re-version, or stage custom RPMs
+for Cairo, Weston, GTK4 or libadwaita. There is no Mock/dist-git source
+rebuild prerequisite and no custom RPM audit gate.
 
-Stock Fedora 45 graphical RPMs are not admissible. The recorded source
-baselines are:
+The application source is copied into
+`/usr/share/feclora/python/feclora` by the Kickstart post-install stage.
+Python GTK bindings are provided by Fedora's system packages, not pip.
 
-| Package | Fedora 45 source baseline | Required Feclora build |
-| --- | --- | --- |
-| Cairo / cairo-gobject | 1.18.6 | `-Dxlib=disabled -Dxcb=disabled -Dxlib-xcb=disabled`; remove Xlib/XCB headers and pkg-config metadata |
-| Weston / weston-libs | 15.0.1 | `-Dxwayland=false -Dbackend-x11=false -Dbackend-drm=true -Dshell-kiosk=true -Dsystemd=true -Drenderer-gl=false -Drenderer-vulkan=false`; DRM and kiosk-shell stay enabled; run `--renderer=pixman` |
-| GTK4 | 4.24.1 | `-Dx11-backend=false -Dwayland-backend=true -Dvulkan=disabled`; run with `GSK_RENDERER=cairo` |
-| libadwaita | 1.10.0 | Rebuild against the custom GTK4 and Cairo packages |
-| PyGObject | Fedora 45 system package | Keep `python3-gobject` and `python3-cairo` in the GTK runtime manifest; do not pip-install bindings |
+## Native Wayland session
 
-Fedora's package overview currently lists GTK 4.24.2-1.fc45 as stable and
-4.24.1-1.fc45 as updates-testing (checked 2026-11-28). The 4.24.1 pin is
-intentional because it is the requested baseline; do not silently replace it.
+The GTK service starts Weston on DRM/KMS with kiosk-shell on tty1. The
+application selects GDK's Wayland backend, clears inherited X11 display
+variables and refuses to start without `WAYLAND_DISPLAY`. The service uses
+a dedicated PAM/logind session and libseat's logind backend. The independent
+root maintenance terminal remains on tty2.
 
-The GTK runtime requires `python3-gobject` and `python3-cairo`, which link to
-the Cairo runtime. Fedora's stock Cairo runtime has Xlib/XCB surface support
-and corresponding X11 dependencies. Therefore Cairo and cairo-gobject must be
-rebuilt first, with Xlib/XCB disabled, before the system PyGObject bindings
-are installed in the appliance.
+Kickstart explicitly excludes Xorg, XWayland and Openbox server packages.
+This policy concerns the graphical servers and runtime path; it does not
+attempt to rebuild Fedora's official libraries or reject every transitive
+library that may mention X11. Fedora's normal dependency closure is accepted.
 
-The stock Weston runtime libraries contain XWayland and X11 backend modules
-and link to X11 client libraries. The stock GTK4 package exposes the GDK X11
-backend and X11 library dependencies. Therefore, excluding only the X server
-packages or setting a Wayland environment variable is insufficient for this
-appliance's no-X11 policy.
+## Validation and release gates
 
-The stock Weston package also depends on `mesa-dri-drivers`. Fedora 45's Mesa
-DRI 26.2.6 metadata included `libX11-xcb`, `libxcb` and `libxshmfence`, while
-the 26.2.7 metadata no longer listed those X11 dependencies. Mesa EGL 26.2.6
-still advertised `libX11` and `libX11-xcb`. The candidate rejects the DRI and
-EGL packages regardless of those version-specific changes because the
-software-composited kiosk does not need them. It disables Weston's GL and
-Vulkan renderers and explicitly uses Pixman, retaining the DRM/KMS backend
-and its GBM dependency. GTK's Vulkan renderer is disabled and GSK is pinned
-to Cairo. This trades GPU compositing for CPU rendering and must be
-performance-tested on target hardware. The final installed-root audit is
-required to prove the resolved Fedora 45 dependency closure is X11-free.
+1. Confirm the selected Fedora 45 repositories resolve the official
+   `weston`, `gtk4`, `libadwaita`, `python3-gobject` and
+   `python3-cairo` packages.
+2. Run `make validate` for static configuration checks and
+   hardware-independent tests.
+3. Build the Live ISO on a Fedora 45 x86_64 host with KVM and the official
+   Fedora DVD installer ISO.
+4. Inspect the installed package set and the build logs.
+5. Boot BIOS and UEFI guests and verify the GTK first-render marker, tty1
+   ownership, tty2 maintenance access and recovery behavior.
+6. Complete physical hardware acceptance separately.
 
-Before any custom RPM is added to Kickstart, run
-`build/verify-wayland-rpms.sh` against the actual binary RPMs. It rejects
-`xwayland.so`, `x11-backend.so`, `GdkX11-4.0.typelib`, X11 headers and
-pkg-config metadata, X11 shared libraries, X11 package names and X11 runtime
-or build dependencies. The installed-root mode audits the complete RPM
-database and payload. Fedora 45 source-RPM provenance and the exact source
-versions are mandatory.
-
-## Build and acceptance gates
-
-1. Fetch the exact Fedora 45 dist-git release tags, not a moving branch head:
-   `cairo-1.18.6-1.fc45`, `weston-15.0.1-3.fc45`,
-   `gtk4-4.24.1-1.fc45` and `libadwaita-1.10.0-2.fc45`; record each resolved
-   Git commit.
-2. Rebuild Cairo 1.18.6 first with Xlib/XCB surfaces disabled, then install
-   only its audited runtime/development subpackages into the persistent Mock
-   build root.
-3. Rebuild Weston 15.0.1 with XWayland and its X11 backend disabled, retaining
-   DRM, kiosk-shell and systemd integration. This release has no
-   `launcher-libseat` Meson option; the Fedora 45 DRM build must retain its
-   libseat support, which is checked in the generated `weston-libs` RPM.
-4. Rebuild GTK 4.24.1 with its X11 backend disabled and Wayland enabled.
-5. Rebuild libadwaita 1.10.0 against the custom GTK4/Cairo stack; retain
-   Fedora's `python3-gobject` and `python3-cairo` system packages.
-6. Inspect every generated RPM's file list and dependency metadata with the
-   strict verifier before adding any of them to the Live image.
-7. Complete semantic validation of GTK forms and workflows: parameters,
-   validation, destructive confirmation, progress, cancellation, errors,
-   retries and recovery.
-8. Validate the Weston systemd/logind/libseat session, DRM ownership, VT
-   transitions and tty2 recovery.
-9. Run automated tests, build the ISO, boot BIOS and UEFI guests, and complete
-   physical hardware acceptance before changing the production boot route.
-
-A source-level test, static RPM fixture or GTK window does not prove that the
-custom packages build or that the complete appliance works. No graphical RPM
-is considered admitted until the actual Fedora 45 build artifacts pass the
-strict audit.
+A passing source test does not prove that Fedora's package transaction
+resolves, that the ISO builds, or that Weston acquires DRM/logind correctly.
+Do not claim ISO or boot acceptance without running those operations on the
+target environment.
