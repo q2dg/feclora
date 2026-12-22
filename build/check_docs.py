@@ -70,6 +70,24 @@ def source_candidate(source: Path, raw: str) -> Path | None:
     return candidate
 
 
+HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.MULTILINE)
+
+
+def heading_anchors(text: str) -> set[str]:
+    """Return common Markdown heading slugs."""
+    anchors: set[str] = set()
+    counts: dict[str, int] = {}
+    for match in HEADING.finditer(text):
+        heading = re.sub(r"<[^>]+>", "", match.group(1))
+        slug = re.sub(r"[^\w\- ]", "", heading.lower(), flags=re.UNICODE)
+        slug = re.sub(r"\s+", "-", slug.strip())
+        if slug:
+            count = counts.get(slug, 0)
+            counts[slug] = count + 1
+            anchors.add(slug if count == 0 else f"{slug}-{count}")
+    return anchors
+
+
 def main() -> int:
     errors: list[str] = []
     markdown_files = sorted(DOCS.rglob("*.md"))
@@ -80,13 +98,24 @@ def main() -> int:
         targets += [m.group(1) for m in REFERENCE_LINK.finditer(text)]
         targets += [m.group(2) for m in HTML_ATTR.finditer(text)]
         for raw in targets:
-            candidate = source_candidate(source, raw)
+            cleaned = raw.strip().strip("<>")
+            liquid = LIQUID_PATH.search(cleaned)
+            if liquid:
+                cleaned = liquid.group(1)
+            parsed = urlsplit(cleaned)
+            candidate = source if not parsed.path and parsed.fragment else source_candidate(source, cleaned)
             if candidate is None:
                 continue
             checked_links += 1
             if not candidate.is_file():
                 relative = source.relative_to(ROOT)
                 errors.append(f"{relative}: broken local link/asset: {raw}")
+                continue
+            if parsed.fragment and candidate.suffix.lower() in {".md", ".html"}:
+                target_text = without_code(candidate.read_text(encoding="utf-8"))
+                if unquote(parsed.fragment) not in heading_anchors(target_text):
+                    relative = source.relative_to(ROOT)
+                    errors.append(f"{relative}: broken local anchor: {raw}")
 
     guide_index = DOCS / "GUIDES.md"
     if guide_index.is_file():
