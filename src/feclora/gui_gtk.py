@@ -1204,7 +1204,7 @@ class FecloraGTK:
         ):
             return
         self._pxe_answer_repository_failed = True
-        self.pxe_answer_result.set_text("No se pudieron cargar los repositorios para respuestas PXE: " + str(error))
+        self.pxe_answer_result.set_text(self.tr("pxe_answer_repositories_error") + str(error))
 
     def _render_pxe_answer_repositories(self) -> None:
         rows = getattr(self, "_pxe_answer_remote_rows", []) + getattr(self, "_pxe_answer_s3_rows", [])
@@ -1254,10 +1254,10 @@ class FecloraGTK:
             else:
                 raise ValueError("Selecciona un origen válido.")
         except (OSError, ValueError) as error:
-            self.pxe_answer_result.set_text("No se puede preparar la publicación: " + str(error))
+            self.pxe_answer_result.set_text(self.tr("pxe_answer_publish_error") + str(error))
             return
         request["job_id"] = job_id
-        self.pxe_answer_result.set_text("El backend validará la respuesta y el estado activo de PXE antes de publicarla…")
+        self.pxe_answer_result.set_text(self.tr("pxe_answer_publish_wait"))
         self._pxe_answer_action_generation = getattr(self, "_pxe_answer_action_generation", 0) + 1
         request_generation = self._pxe_answer_action_generation
         page_generation = self._server_status_page_generation
@@ -1295,14 +1295,14 @@ class FecloraGTK:
             or request_generation != getattr(self, "_pxe_answer_action_generation", None)
         ):
             return
-        self.pxe_answer_result.set_text("No se pudo completar la operación de respuesta PXE: " + str(error))
+        self.pxe_answer_result.set_text(self.tr("pxe_answer_operation_error") + str(error))
 
     def _revoke_pxe_answer(self, _button: Gtk.Button) -> None:
         job_id = self.pxe_answer_revoke_id.get_text().strip()
         if not job_id:
-            self.pxe_answer_result.set_text("Indica el UUID de la respuesta que quieres revocar.")
+            self.pxe_answer_result.set_text(self.tr("pxe_answer_revoke_id_required"))
             return
-        self.pxe_answer_result.set_text("Revocando respuesta y script iPXE…")
+        self.pxe_answer_result.set_text(self.tr("pxe_answer_revoking"))
         self._pxe_answer_action_generation = getattr(self, "_pxe_answer_action_generation", 0) + 1
         request_generation = self._pxe_answer_action_generation
         page_generation = self._server_status_page_generation
