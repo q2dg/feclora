@@ -12,7 +12,7 @@ fail() {
 
 for file in \
   build/build-iso.sh build/preflight.sh build/install-host-deps.sh \
-  build/check_docs.py build/check_feature_traceability.py build/validate-gtk-candidate.sh \
+  build/check_docs.py build/check_feature_traceability.py build/check_removed_tui.py build/validate-gtk-candidate.sh \
   build/build-wayland-rpms.sh build/patch-fedora-wayland-spec.py \
   build/verify-iso-text-boot.sh build/verify-wayland-rpms.sh \
   kickstart/feclora-live.ks packages/base.txt packages/build-host.txt packages/wayland-candidate-runtime.txt \
@@ -43,6 +43,7 @@ done
 bash build/validate-gtk-candidate.sh
 python3 build/check_docs.py
 python3 build/check_feature_traceability.py
+python3 build/check_removed_tui.py
 python3 -m compileall -q src tests build
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
