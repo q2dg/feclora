@@ -15,7 +15,8 @@ path.
 
 The Live interface is implemented in Python with GTK. There is no separate
 frontend build or JavaScript runtime dependency; `build/build-iso.sh` stages the
-Python package directly.
+Python package directly. Weston, GTK4, libadwaita, PyGObject and Cairo are
+installed from Fedora's official repositories; no custom RPM build is needed.
 
 QEMU resources are selected from the build host by default: up to 8 vCPUs and
 approximately half of host RAM (bounded to 4–16 GiB). Override them when
