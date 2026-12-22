@@ -939,7 +939,7 @@ class APITests(unittest.TestCase):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         payload = {
             "schema_version": 1, "job_id": job_id,
-            "operation": "clone",
+            "operation": "clone", "image_id": None,
             "target_type": "disk", "source_device": "/dev/sda",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": "multicast",
