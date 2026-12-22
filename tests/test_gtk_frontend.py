@@ -1090,21 +1090,21 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_operation_and_recovery_histories_use_libadwaita_empty_states(self):
         self.assertIn("self.operation_log_stack = Gtk.Stack()", self.source)
-        self.assertIn('Adw.StatusPage(\n            title="Sin operaciones registradas"', self.source)
+        self.assertIn('Adw.StatusPage(\n            title=self.tr("oplog_empty")', self.source)
         self.assertIn('self.operation_log_stack.set_visible_child_name("records" if operations else "empty")', self.source)
         self.assertIn("self.recovery_jobs_stack = Gtk.Stack()", self.source)
         self.assertIn('Adw.StatusPage(\n            title="Sin trabajos de recuperación"', self.source)
         self.assertIn('self.recovery_jobs_stack.set_visible_child_name("jobs" if jobs else "empty")', self.source)
-        self.assertIn('self.operation_log_empty.set_title("No se pudo consultar el registro")', self.source)
-        self.assertIn('self.operation_log_empty.set_title("Sin operaciones registradas")', self.source)
+        self.assertIn('self.operation_log_empty.set_title(self.tr("oplog_read_failed_title"))', self.source)
+        self.assertIn('self.operation_log_empty.set_title(self.tr("oplog_no_records"))', self.source)
         self.assertIn('self.recovery_jobs_empty.set_title("No se pudieron consultar los trabajos")', self.source)
         self.assertIn('self.recovery_jobs_empty.set_title("Sin trabajos de recuperación")', self.source)
 
     def test_operation_cancel_failure_keeps_history_visible_and_allows_retry(self):
         failure = ast.get_source_segment(self.source, self.methods["_operation_log_failed"])
         self.assertIn("if operation_id is not None:", failure)
-        self.assertIn("La operación puede seguir activa; puedes reintentar.", failure)
-        self.assertIn("return", failure[failure.index("La operación puede seguir activa"):])
+        self.assertIn('self.tr("oplog_cancel_retry")', failure)
+        self.assertIn("return", failure[failure.index('self.tr("oplog_cancel_retry")'):])
         self.assertLess(
             failure.index("La operación puede seguir activa"),
             failure.index('self.operation_log_stack.set_visible_child_name("empty")'),
