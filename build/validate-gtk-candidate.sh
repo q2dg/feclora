@@ -63,10 +63,9 @@ grep -Fq 'mesa-dri-drivers' "$ROOT_DIR/build/verify-wayland-rpms.sh" || fail "Th
 grep -Fq 'mesa-libEGL' "$ROOT_DIR/build/verify-wayland-rpms.sh" || fail "The RPM audit must reject Mesa EGL packages."
 grep -Fq 'if not os.environ.get("WAYLAND_DISPLAY")' "$GUI" || fail "GTK must fail closed without WAYLAND_DISPLAY."
 # shellcheck disable=SC2016
-if grep -Fq 'systemctl --root="$TARGET_ROOT" enable feclora-gtk.service' "$KS"; then
-  fail "The GTK candidate is not eligible for production activation yet."
-fi
-# shellcheck disable=SC2016
 grep -Fq 'systemctl --root="$TARGET_ROOT" enable feclora-gtk.service feclora-root-terminal.service' "$KS" || fail "GTK and tty2 maintenance must be enabled."
+grep -Fq 'dnf --installroot="$TARGET_ROOT" --releasever=45' "$KS" || fail "The Live image must install the audited custom RPMs and system PyGObject bindings."
+grep -Fq 'python3-gobject python3-cairo' "$KS" || fail "The GTK runtime must install Fedora's system PyGObject/Cairo bindings."
+grep -Fq 'FECLORA_WAYLAND_RPM_DIR' "$ROOT_DIR/build/build-iso.sh" || fail "The ISO builder must consume the audited RPM output directory."
 
-printf 'GTK candidate is Wayland-only by configuration and is not enabled in production.\n'
+printf 'GTK production boot configuration and audited RPM integration verified.\\n'
