@@ -34,7 +34,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             self.assertIn(f'self.tr("{key}")', history)
         self.assertIn('self.tr("querying")', refresh_history)
         for key in ("readable_records", "inspection_errors_count", "records"):
-            self.assertRegex(show_history, rf'self\\.tr\\(["\\']{key}["\\']\\)')
+            self.assertIn(f"self.tr('{key}')", show_history)
         self.assertIn('self.tr("history_query_failed")', history_failed)
         for key in ("system_description", "system_status", "system_read_only", "querying_system",
                     "system_summary", "host_platform_services_certificates", "refresh",
