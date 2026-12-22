@@ -766,9 +766,9 @@ class FecloraGTK:
         status_row.set_subtitle(self.tr("privileged_api_status"))
         status_row.add_suffix(self.server_status)
         status_group.add(status_row)
-        refresh = Gtk.Button(label="Actualizar")
+        refresh = Gtk.Button(label=self.tr("refresh"))
         refresh.connect("clicked", self._refresh_server_status)
-        add_row(status_group, "Actualizar estado", refresh)
+        add_row(status_group, self.tr("refresh_status"), refresh)
 
         server_group = Adw.PreferencesGroup(
             title=self.tr("server_identity_tls"),
@@ -880,7 +880,7 @@ class FecloraGTK:
         self.pxe_answer_result = Gtk.Label(label=self.tr("no_publication_requested"), xalign=0)
         self.pxe_answer_result.set_wrap(True)
         self.pxe_answer_result.set_selectable(True)
-        answer_result_row = Adw.ActionRow(title="Resultado")
+        answer_result_row = Adw.ActionRow(title=self.tr("result"))
         answer_result_row.add_suffix(self.pxe_answer_result)
         answer_group.add(answer_result_row)
 
@@ -906,7 +906,7 @@ class FecloraGTK:
         passphrase_status_row = Adw.ActionRow(title=self.tr("age_passphrase_request"))
         passphrase_status_row.add_suffix(self.pxe_passphrase_status)
         age_group.add(passphrase_status_row)
-        refresh_passphrase = Gtk.Button(label="Actualizar estado")
+        refresh_passphrase = Gtk.Button(label=self.tr("refresh_status"))
         refresh_passphrase.connect("clicked", lambda _button: self._refresh_pxe_passphrase_status())
         add_row(age_group, self.tr("request_status"), refresh_passphrase)
         self.pxe_passphrase = Gtk.Entry()
@@ -5180,7 +5180,8 @@ class FecloraGTK:
             self.overview_services.set_text("Consultando servicios…")
         self.api.submit(
             "status",
-            on_success=lambda status: self._show_status(status, generation, page_generation),
+            on_success=lambda status: self._show_status(status, generation, page_generation)
+            if generation == self._status_refresh_generation and page_generation == self._page_generation else None,
             on_error=lambda error: self._show_error(error)
             if generation == self._status_refresh_generation and page_generation == self._page_generation else None,
         )
