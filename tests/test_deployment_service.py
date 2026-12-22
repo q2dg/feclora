@@ -134,7 +134,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         with mock.patch(
             "feclora.deployment.service.udpcast_config_for_job", return_value=udpcast,
         ) as config_for_job, mock.patch.object(
-            service.control, "run_physical_multicast_clone_job",
+            service.control, "run_physical_multicast_clone_job", create=True,
         ) as run_clone:
             service._run_job()
         config_for_job.assert_called_once_with(
