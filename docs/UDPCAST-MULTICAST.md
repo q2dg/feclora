@@ -97,9 +97,11 @@ Server-authenticated TLS control channel.
   an operator check.
 - Per-client live byte progress and streamed UDPcast metrics remain pending.
   Terminal per-client results, cancellation and cleanup are implemented.
-- Sender/receiver behavior still needs automated integration execution and
-  real BIOS/UEFI multi-VM acceptance. This document is not evidence that those
-  tests passed.
+- Automated unit, protocol and fake-I/O tests exercise sender/receiver
+  behavior, but they do not execute interoperable `udp-sender`/`udp-receiver`
+  processes across a real multicast network. Automated process-level integration
+  execution and real BIOS/UEFI multi-VM acceptance remain outstanding. This
+  document is not evidence that those tests passed.
 
 
 ## Optional encryption and integrity
