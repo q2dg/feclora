@@ -1582,14 +1582,26 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index("    def _show_recovery_jobs_page", start)
         page = self.source[start:end]
         self.assertEqual(page.count("Adw.PreferencesGroup("), 4)
-        self.assertIn('title="Estado del registro"', page)
-        self.assertIn('title="Cancelación controlada"', page)
-        self.assertIn('title="Operaciones registradas"', page)
+        self.assertIn('title=self.tr("oplog_status")', page)
+        self.assertIn('title=self.tr("oplog_cancel_group")', page)
+        self.assertIn('title=self.tr("oplog_registered")', page)
         self.assertIn("row.set_activatable_widget(self.operation_select)", page)
         self.assertIn("row.set_activatable_widget(cancel)", page)
-        self.assertIn('self.operation_confirmation.set_placeholder_text("CANCEL <operation_id>")', page)
-        self.assertIn('title="Sin operaciones registradas"', page)
+        self.assertIn('self.operation_confirmation.set_placeholder_text(self.tr("oplog_confirmation_hint"))', page)
+        self.assertIn('title=self.tr("oplog_empty")', page)
         self.assertIn("self._refresh_operation_log(None)", page)
+
+    def test_operation_log_catalog_covers_three_locales(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {"oplog_description", "oplog_status", "oplog_cancel_group",
+                    "oplog_cancel_desc", "oplog_confirmation_hint", "oplog_request_cancel",
+                    "oplog_registered", "oplog_inspection_errors", "oplog_empty",
+                    "oplog_manual_review", "oplog_do_not_repeat", "oplog_not_cancellable",
+                    "oplog_select_record", "oplog_cannot_cancel", "oplog_cancel_response_mismatch",
+                    "oplog_cancel_requested", "oplog_cancel_failed", "oplog_read_failed"}
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
 
     def test_restore_profile_callbacks_are_page_and_request_scoped(self):
         page = self.source[self.source.index("    def _show_restore_profiles_page"):self.source.index("    def _populate_profile_inventory")]
