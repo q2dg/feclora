@@ -414,7 +414,7 @@ class FecloraGTK:
             status_row.add_suffix(self.inventory_summary)
             status_group.add(status_row)
 
-            actions_group = Adw.PreferencesGroup(title="Acciones")
+            actions_group = Adw.PreferencesGroup(title=self.tr("actions"))
             self.page_body.append(actions_group)
             refresh = Gtk.Button(label=self.tr("refresh_inventory"))
             refresh_row = Adw.ActionRow(title=self.tr("storage_detection"))
@@ -607,7 +607,7 @@ class FecloraGTK:
                 self._poll_capture_status(active_operation_id, operations_page_generation)
 
         else:
-            self.page_description.set_text("Esta pantalla aún no se ha migrado. Sus operaciones permanecen disponibles en la interfaz de producción.")
+            self.page_description.set_text(self.tr("screen_not_migrated"))
 
     @staticmethod
     def _inspection_error_identifiers(response: dict[str, Any]) -> list[str]:
