@@ -8,11 +8,11 @@ title: Build and validate the live ISO
 
 # Build and validate the Live ISO
 
-This runbook covers the Fedora 45 x86_64 Live appliance. **Textual remains the
-production operator interface on tty1.** GTK4/libadwaita on Weston is a staged
-candidate only. Do not enable it or remove Textual until the strict X11-free
-RPM build, semantic parity, automated tests and BIOS/UEFI acceptance gates in
-[GTK4-MIGRATION.md](GTK4-MIGRATION.md) are complete.
+This runbook covers the Fedora 45 x86_64 Live appliance. GTK4/libadwaita on
+Weston is the sole operator interface on tty1. tty2 remains the independent
+root maintenance terminal. The custom Fedora 45 X11-free graphics RPMs must
+be built and audited by the maintainer before the ISO build; stock Fedora
+graphics RPMs are not an acceptable substitute.
 
 Static checks and unit tests do not establish that an ISO builds or boots.
 Keep BIOS, UEFI and physical-hardware acceptance results separate from
@@ -28,7 +28,7 @@ Install dependencies with:
 make deps
 ```
 
-Create a test environment for the pinned Textual UI dependency:
+Create the standard-library test environment:
 
 ```bash
 python3 -m venv .venv
@@ -57,17 +57,15 @@ make preflight FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 ```
 
-`make validate` checks that Textual remains installed and enabled on tty1,
-tty2 remains a separate maintenance shell, the GTK candidate is not enabled,
-the candidate requires native Wayland, Python sources compile and the
-hardware-independent unit tests pass. It also runs the strict RPM verifier's
+`make validate` checks native Wayland configuration, tty1/tty2 ownership,
+Python source compilation and hardware-independent unit tests. It also runs the strict RPM verifier's
 test suite. It does not build or certify the custom graphical RPMs.
 
 The ISO build stages the Python application, adds it to a temporary installer
 ISO, and runs `livemedia-creator` with QEMU virtualization. The resulting
 `out/feclora-live.iso` is checked for BIOS and UEFI console arguments and
 absence of Plymouth from the shipped boot initramfs. The Live image starts the
-unprivileged Textual interface on tty1 after visible kernel/systemd messages.
+unprivileged GTK/Weston interface on tty1 after visible kernel/systemd messages.
 The independent root maintenance terminal remains on tty2. KMSCON is masked
 on tty1–tty6 so it cannot retain DRM while the appliance owns those VTs.
 
@@ -110,9 +108,9 @@ tty2 and service recovery.
 ## Manual boot acceptance
 
 - [ ] BIOS and UEFI select the first GRUB entry without a visible menu.
-- [ ] System boot messages remain visible until Textual takes over tty1; no
+- [ ] System boot messages remain visible until GTK takes over tty1; no
       persistent black screen or boot splash appears.
-- [ ] `feclora-tui.service` runs Textual on tty1 as the locked, unprivileged
+- [ ] `feclora-gtk.service` runs GTK on tty1 as the locked, unprivileged
       `feclora` account.
 - [ ] The first-boot language and keyboard-layout selectors work.
 - [ ] Tab, Shift+Tab, arrows, Enter and Space reach and activate the operator
@@ -127,13 +125,13 @@ tty2 and service recovery.
 - [ ] Server/PXE preflight, local storage confirmation and error states are
       visible without relying on mouse input.
 - [ ] A reboot recovers unfinished local operations as interrupted and starts
-      Textual on tty1.
+      GTK on tty1.
 - [ ] Kernel command line, firmware details, ISO checksum and test results are
       recorded.
 
 Only use disposable virtual disks for destructive-workflow acceptance.
 Never attach a host system disk to a test VM.
 
-Passing a Textual boot smoke test is not GTK acceptance. GTK activation remains
-blocked on the separate source rebuild, strict RPM audit, semantic workflow
-parity, Weston/logind/libseat session validation and BIOS/UEFI acceptance.
+The GTK service is the configured production interface. The custom RPM
+build/audit and owner-run BIOS/UEFI and physical acceptance remain separate
+release gates.
