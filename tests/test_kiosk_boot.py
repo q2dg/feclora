@@ -23,8 +23,8 @@ class KioskBootConfigurationTests(unittest.TestCase):
         runtime = self.read("packages/wayland-candidate-runtime.txt")
         for package in ("weston", "weston-libs", "gtk4", "libadwaita"):
             self.assertNotIn(f"\n{package}\n", kickstart)
-            self.assertNotIn(f"\\n{package}\\n", base)
-            self.assertIn(f"\\n{package}\\n", runtime)
+            self.assertNotIn(f"\n{package}\n", base)
+            self.assertIn(f"\n{package}\n", runtime)
         self.assertIn("\npython3-gobject\n", runtime)
         self.assertIn("\npython3-cairo\n", runtime)
         self.assertIn("-xorg-x11-server-Xwayland", kickstart)
