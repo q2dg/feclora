@@ -1093,12 +1093,26 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('Adw.StatusPage(\n            title=self.tr("oplog_empty")', self.source)
         self.assertIn('self.operation_log_stack.set_visible_child_name("records" if operations else "empty")', self.source)
         self.assertIn("self.recovery_jobs_stack = Gtk.Stack()", self.source)
-        self.assertIn('Adw.StatusPage(\n            title="Sin trabajos de recuperación"', self.source)
+        self.assertIn('Adw.StatusPage(\n            title=self.tr("recovery_empty")', self.source)
         self.assertIn('self.recovery_jobs_stack.set_visible_child_name("jobs" if jobs else "empty")', self.source)
         self.assertIn('self.operation_log_empty.set_title(self.tr("oplog_read_failed_title"))', self.source)
         self.assertIn('self.operation_log_empty.set_title(self.tr("oplog_no_records"))', self.source)
-        self.assertIn('self.recovery_jobs_empty.set_title("No se pudieron consultar los trabajos")', self.source)
-        self.assertIn('self.recovery_jobs_empty.set_title("Sin trabajos de recuperación")', self.source)
+        self.assertIn('self.recovery_jobs_empty.set_title(self.tr("recovery_read_failed"))', self.source)
+        self.assertIn('self.recovery_jobs_empty.set_title(self.tr("recovery_empty"))', self.source)
+
+    def test_recovery_jobs_catalog_covers_three_locales(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {"recovery_description", "recovery_status", "recovery_status_desc",
+                    "recovery_querying", "recovery_jobs", "recovery_jobs_desc",
+                    "recovery_inspection_errors", "recovery_inspection_desc",
+                    "recovery_empty", "recovery_empty_desc", "recovery_reading",
+                    "recovery_col_job", "recovery_col_state", "recovery_col_source",
+                    "recovery_col_recovered", "recovery_col_pending", "recovery_col_progress",
+                    "recovery_summary_count", "recovery_interrupted_hint",
+                    "recovery_read_failed", "recovery_read_failed_desc"}
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
 
     def test_operation_cancel_failure_keeps_history_visible_and_allows_retry(self):
         failure = ast.get_source_segment(self.source, self.methods["_operation_log_failed"])
