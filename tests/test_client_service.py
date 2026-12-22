@@ -336,7 +336,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                         "feclora.network.udpcast.receive_physical_multicast_stream",
                         side_effect=receive_stream,
                     ),
-                    mock.patch("feclora.deployment.control.send_control_message"),
+                    mock.patch("feclora.deployment.client_service.send_control_message"),
                     mock.patch("feclora.deployment.client_service.os.close"),
                     mock.patch(
                         "feclora.deployment.client_service.join_deployment",
