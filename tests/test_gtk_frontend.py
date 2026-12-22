@@ -1512,7 +1512,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             'self.tr("client_transfer_protection")',
             'self.tr("client_execution_tracking")',
         ):
-            self.assertIn(f'title="{title}"', page)
+            self.assertIn(f"title={title}", page)
         for widget in (
             "self.client_server_host", "self.client_job_id", "self.client_interface",
             "self.client_target", "self.client_compression", "self.client_encrypt",
