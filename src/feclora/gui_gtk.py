@@ -1587,7 +1587,7 @@ class FecloraGTK:
         self.s3_prefix = Gtk.Entry()
         self.s3_prefix.set_placeholder_text(self.tr("repo_prefix_hint"))
         add_row(s3_group, self.tr("repo_prefix"), self.s3_prefix)
-        self.s3_credential = Gtk.DropDown.new_from_strings([self.tr("repo_select_s3_credential")] )
+        self.s3_credential = Gtk.DropDown.new_from_strings([self.tr("repo_select_s3_credential")])
         add_row(s3_group, self.tr("repo_s3_credential"), self.s3_credential)
         self.s3_read_only = Gtk.CheckButton(label=self.tr("repo_s3_read_only"))
         add_row(s3_group, self.tr("repo_permissions"), self.s3_read_only)
