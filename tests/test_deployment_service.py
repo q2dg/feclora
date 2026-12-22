@@ -136,7 +136,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         ) as config_for_job, mock.patch.object(
             service.control, "run_physical_multicast_clone_job", create=True,
         ) as run_clone:
-            service._run_job()
+            DeploymentService._run_job(service)
         config_for_job.assert_called_once_with(
             service.job, min_receivers=2, network_interface="enp1s0",
         )
