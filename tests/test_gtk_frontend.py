@@ -1006,7 +1006,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         )
         node = self.methods["_refresh_status"]
         namespace = {}
-        exec(compile(ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), node], type_ignores=[]), "<gtk-refresh-status>", "exec"), namespace)
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), node], type_ignores=[])), "<gtk-refresh-status>", "exec"), namespace)
         refresh = MethodType(namespace["_refresh_status"], fake)
         refresh(None)
         refresh(None)
@@ -1036,7 +1036,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         )
         node = self.methods["_refresh_history"]
         namespace = {}
-        exec(compile(ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), node], type_ignores=[]), "<gtk-refresh-history>", "exec"), namespace)
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), node], type_ignores=[])), "<gtk-refresh-history>", "exec"), namespace)
         callback = MethodType(namespace["_refresh_history"], fake)
         callback("history_action", "records", lambda item: ())
         self.assertEqual(captured["action"], "history_action")
