@@ -1685,7 +1685,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index("    def _refresh_recovery_jobs", start)
         page = self.source[start:end]
         self.assertEqual(page.count("Adw.PreferencesGroup("), 3)
-        self.assertIn('title="Estado de recuperación"', page)
+        self.assertIn('title=self.tr("recovery_status")', page)
         self.assertIn('title="Trabajos ddrescue"', page)
         self.assertIn('title="Errores de inspección"', page)
         self.assertIn('title="Sin trabajos de recuperación"', page)
