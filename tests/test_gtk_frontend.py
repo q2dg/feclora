@@ -1170,7 +1170,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             'self.tr("cap_summary_group")',
             'self.tr("cap_source_target_image")',
             'self.tr("cap_confirmation_generation")',
-            "Btrfs",
+            'self.tr("cap_btrfs")',
             'self.tr("cap_format_protection")',
             'self.tr("cap_ddrescue")',
             'self.tr("cap_execution_tracking")',
