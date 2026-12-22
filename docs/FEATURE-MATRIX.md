@@ -10,11 +10,15 @@ title: Feature and compatibility matrix
 
 Remote-service boundary: SSH, NFS, SMB/CIFS and S3-compatible storage are external services operated by their owners.
 
-Status meanings:
-- **Implemented**: code path exists.
+Status meanings are independent and must not be conflated:
+- **Implemented**: the code path exists.
+- **Integrated**: the normal GTK/API workflow reaches that code path.
 - **GTK**: exposed through the keyboard-first operator interface.
-- **Automated**: covered by hardware-independent tests or CI checks.
-- **Operator validation**: maintainer-run checks requiring ISO boot, physical media, network equipment, laboratory machines or live external services. These are separate from software CI, but they are required release-acceptance gates and must be recorded by the repository owner.
+- **Automated**: the named hardware-independent tests pass on the exact commit.
+- **Owner-accepted**: the owner has completed the corresponding real-world procedure and recorded evidence against the exact commit.
+- **Operator validation**: a maintainer-run check requiring ISO boot, physical media, network equipment, laboratory machines or live external services. This is separate from software CI and must be recorded by the repository owner.
+
+The source-to-test index is maintained in [Feature traceability](FEATURE-TRACEABILITY.md). A feature being implemented or exposed in GTK does not imply that it is automated or owner-accepted. Test-file presence is not a passing test result.
 
 | Area | Capability | Implementation | GTK interface | Verification |
 |---|---|---|---|---|
