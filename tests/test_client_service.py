@@ -201,6 +201,114 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             self.assertEqual(status["multicast_warnings"], list(preflight.warnings))
             self.assertEqual(status["phase"], "completed")
 
+    def test_physical_multicast_clone_uses_approved_block_receiver_and_readback(self):
+        from dataclasses import replace
+        from feclora.deployment.job import DeploymentJob
+
+        source_identity = {
+            "path": "/dev/sda", "major_minor": "8:0", "sysfs_path": "/sys/devices/source",
+            "wwn": "wwn-source", "serial": "serial-source", "size_bytes": 4096,
+            "logical_sector_size": 512, "physical_sector_size": 4096,
+            "read_only": True, "mountpoints": [], "holders": [],
+            "backs_system": False, "busy": False,
+        }
+        destination_identity = {
+            "path": DEVICE, "major_minor": "8:16", "sysfs_path": "/sys/devices/target",
+            "wwn": "wwn-target", "serial": "serial-target", "size_bytes": 8192,
+            "logical_sector_size": 512, "physical_sector_size": 4096,
+            "read_only": False, "mountpoints": [], "holders": [],
+            "backs_system": False, "busy": False,
+        }
+        job = DeploymentJob.from_dict({
+            "schema_version": 1, "job_id": JOB_ID, "operation": "clone",
+            "image_id": "physical-clone", "target_type": "disk",
+            "source_device": "/dev/sda",
+            "source_identity": source_identity,
+            "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
+            "network_interface": "enp1s0", "transport": "multicast",
+            "multicast_group": "239.10.10.10", "multicast_port": 9000,
+            "start_policy": "manual", "expected_clients": None, "start_deadline": None,
+        })
+        digest = "a" * 64
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            request = root / (JOB_ID + ".request.json")
+            request.write_text(json.dumps({
+                "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
+                "device_path": DEVICE, "confirmation": f"ERASE {DEVICE}",
+                "compression": "none", "network_interface": "enp1s0",
+                "igmp_confirmed": True,
+            }), encoding="utf-8")
+            request.chmod(0o600)
+            service = ClientDeploymentService(JOB_ID)
+            service.request_path = request
+            service.status_path = root / (JOB_ID + ".status.json")
+            service.lock_path = root / (JOB_ID + ".lock")
+            config = SimpleNamespace(
+                host="192.0.2.10", port=9443, local_identity="URI:client",
+                server_identity=SERVER_IDENTITY, mac_address="52:54:00:12:34:56",
+                ca_file="/ca.crt", age_identity_file=None, age_recipients_file=None,
+                repository=str(root),
+            )
+            block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
+            real_stat = os.stat
+
+            def fake_join(host, port, context, **kwargs):
+                approval = kwargs["prepare_local_target"](job)
+                approval = replace(approval, physical_stream={
+                    "expected_bytes": 4096, "sha256": digest,
+                })
+                return job, *kwargs["execute_job"](job, object(), approval)
+
+            def receive_stream(*args, **kwargs):
+                kwargs["ready_callback"]()
+                return {"bytes_verified": 4096, "readback_sha256": digest}
+
+            with mock.patch.object(service, "_acquire_lock"), \
+                 mock.patch("feclora.deployment.service.recover_stale_runtime_artifacts"), \
+                 mock.patch("feclora.deployment.client_service._read_private_json", return_value={
+                     "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
+                     "device_path": DEVICE, "confirmation": f"ERASE {DEVICE}",
+                     "compression": "none", "network_interface": "enp1s0",
+                     "igmp_confirmed": True,
+                 }), \
+                 mock.patch("feclora.deployment.client_service.load_client_runtime_config", return_value=config), \
+                 mock.patch("feclora.deployment.client_service.create_tls_context", return_value=object()), \
+                 mock.patch.object(ClientDeploymentService, "_find_device", return_value={
+                     "path": DEVICE, "type": "disk", "model": "Test disk",
+                     "size_bytes": 8192, "serial": "serial-target", "wwn": "wwn-target",
+                 }), \
+                 mock.patch("feclora.deployment.client_service.os.stat",
+                            side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == DEVICE else real_stat(path, *args, **kwargs)), \
+                 mock.patch("feclora.deployment.client_service.check_capture_source_safe"), \
+                 mock.patch("feclora.deployment.client_service.inspect_multicast_interface",
+                            return_value=SimpleNamespace(warnings=())), \
+                 mock.patch("feclora.network.physical_multicast.build_physical_device_record",
+                            return_value=destination_identity), \
+                 mock.patch("feclora.network.physical_multicast.assert_device_identity_unchanged") as identity_check, \
+                 mock.patch("feclora.network.physical_multicast.open_approved_block_device", return_value=77) as open_target, \
+                 mock.patch("feclora.network.physical_multicast.block_device_stream_callbacks",
+                            return_value=(mock.Mock(), mock.Mock(), mock.Mock())), \
+                 mock.patch("feclora.deployment.multicast_runtime.udpcast_config_for_job", return_value=object()), \
+                 mock.patch("feclora.network.udpcast.receive_physical_multicast_stream",
+                            side_effect=receive_stream) as receive, \
+                 mock.patch("feclora.deployment.control.send_control_message") as send_control, \
+                 mock.patch("feclora.deployment.client_service.os.close"), \
+                 mock.patch("feclora.deployment.client_service.join_deployment", side_effect=fake_join):
+                service.run()
+
+            status = json.loads(service.status_path.read_text(encoding="utf-8"))
+            self.assertEqual(status["phase"], "completed")
+            self.assertTrue(status["success"])
+            self.assertIn("4096 bytes", status["detail"])
+            identity_check.assert_called_once()
+            open_target.assert_called_once_with(
+                destination_identity, destination_identity, role="Client destination",
+            )
+            receive.assert_called_once()
+            send_control.assert_called_once()
+            self.assertFalse(request.exists())
+
     def test_multicast_insufficient_staging_capacity_fails_before_ready(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
