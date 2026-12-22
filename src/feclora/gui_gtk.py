@@ -5173,11 +5173,11 @@ class FecloraGTK:
         generation = self._status_refresh_generation
         page_generation = self._page_generation
         if hasattr(self, "status_summary"):
-            self.status_summary.set_text("Consultando el estado del sistema…")
+            self.status_summary.set_text(self.tr("sys_querying"))
         if hasattr(self, "overview_configuration"):
-            self.overview_configuration.set_text("Consultando configuración…")
+            self.overview_configuration.set_text(self.tr("sys_querying_configuration"))
         if hasattr(self, "overview_services"):
-            self.overview_services.set_text("Consultando servicios…")
+            self.overview_services.set_text(self.tr("sys_querying_services"))
         self.api.submit(
             "status",
             on_success=lambda status: self._show_status(status, generation, page_generation)
@@ -5200,35 +5200,35 @@ class FecloraGTK:
         )
         if hasattr(self, "overview_configuration"):
             self.overview_configuration.set_text(
-                f"Servidor: {'configurado' if status.get('server_configured') else 'no configurado'}\n"
-                f"Cliente: {'configurado' if status.get('client_configured') else 'no configurado'}"
+                f"{self.tr('sys_server_configured') if status.get('server_configured') else self.tr('sys_server_not_configured')}\n"
+                f"{self.tr('sys_client_configured') if status.get('client_configured') else self.tr('sys_client_not_configured')}"
             )
         if hasattr(self, "overview_services"):
             services = status.get("services") or {}
             self.overview_services.set_text(
                 "\n".join(f"{name}: {state}" for name, state in services.items())
-                or "La API no ha comunicado servicios."
+                or self.tr("sys_no_services")
             )
         if hasattr(self, "system_details_group"):
             while child := self.system_details_group.get_first_child():
                 self.system_details_group.remove(child)
             components = [
-                ("Servidor configurado", "Sí" if status.get("server_configured") else "No"),
-                ("Cliente configurado", "Sí" if status.get("client_configured") else "No"),
+                (self.tr("sys_server_detail"), self.tr("sys_yes") if status.get("server_configured") else self.tr("sys_no")),
+                (self.tr("sys_client_detail"), self.tr("sys_yes") if status.get("client_configured") else self.tr("sys_no")),
             ]
             components.extend(
-                (f"Servicio {name}", str(state or "—"))
+                (f"{self.tr('sys_service_prefix')} {name}", str(state or "—"))
                 for name, state in (status.get("services") or {}).items()
             )
             components.extend(
-                (f"Certificado {item.get('role', '')}", str(item.get("status") or "—"))
+                (f"{self.tr('sys_certificate_prefix')} {item.get('role', '')}", str(item.get("status") or "—"))
                 for item in status.get("certificate_status") or []
                 if isinstance(item, dict)
             )
             if not components:
                 self.system_details_group.add(Adw.ActionRow(
-                    title="Sin detalles adicionales",
-                    subtitle="La API no ha comunicado servicios ni certificados.",
+                    title=self.tr("sys_no_details"),
+                    subtitle=self.tr("sys_no_services_or_certs"),
                 ))
             for name, value in components:
                 row = Adw.ActionRow(title=name, subtitle=value)
@@ -5250,7 +5250,7 @@ class FecloraGTK:
         self._inventory_refresh_generation = getattr(self, "_inventory_refresh_generation", 0) + 1
         generation = self._inventory_refresh_generation
         page_generation = self._page_generation
-        self.inventory_summary.set_text("Leyendo inventario de almacenamiento…")
+        self.inventory_summary.set_text(self.tr("inv_reading"))
         self.api.submit(
             "inventory",
             on_success=lambda response: self._show_inventory(response, generation, page_generation),
@@ -5258,23 +5258,22 @@ class FecloraGTK:
             if generation == self._inventory_refresh_generation and page_generation == self._page_generation else None,
         )
 
-    @staticmethod
-    def _inventory_device_subtitle(device: dict[str, Any]) -> str:
+    def _inventory_device_subtitle(self, device: dict[str, Any]) -> str:
         size = device.get("size_bytes")
         mountpoints = device.get("mountpoints") or []
         values = (
-            f"Tipo: {device.get('type') or '—'}",
-            f"Tamaño: {size if size is not None else '—'} bytes",
-            f"Modelo: {device.get('model') or '—'}",
-            f"Sistema de archivos: {device.get('filesystem') or '—'}",
-            f"Montajes: {', '.join(str(point) for point in mountpoints) if mountpoints else '—'}",
+            f"{self.tr('inv_type')}: {device.get('type') or '—'}",
+            f"{self.tr('inv_size')}: {size if size is not None else '—'} bytes",
+            f"{self.tr('inv_model')}: {device.get('model') or '—'}",
+            f"{self.tr('inv_filesystem')}: {device.get('filesystem') or '—'}",
+            f"{self.tr('inv_mounts')}: {', '.join(str(point) for point in mountpoints) if mountpoints else '—'}",
         )
         return " · ".join(values)
 
     def _append_inventory_device(
         self, group: Adw.PreferencesGroup, device: dict[str, Any], depth: int = 0
     ) -> int:
-        path = str(device.get("path") or "Dispositivo sin ruta")
+        path = str(device.get("path") or self.tr("inv_no_path"))
         title = f"{'↳ ' if depth else ''}{path}"
         row = Adw.ActionRow(
             title=title,
@@ -5306,11 +5305,11 @@ class FecloraGTK:
         devices = [device for device in roots if isinstance(device, dict)]
         if not devices:
             self.inventory_content.append(Adw.StatusPage(
-                title="No se detectaron dispositivos",
-                description="La API de inventario no ha comunicado dispositivos de almacenamiento.",
+                title=self.tr("inv_no_devices"),
+                description=self.tr("inv_api_no_devices"),
                 icon_name="drive-harddisk-symbolic",
             ))
-            self.inventory_summary.set_text("Dispositivos detectados: 0")
+            self.inventory_summary.set_text(f"{self.tr('inv_count')}: 0")
             return
 
         count = 0
@@ -5318,11 +5317,11 @@ class FecloraGTK:
             path = str(device.get("path") or "Dispositivo sin ruta")
             group = Adw.PreferencesGroup(
                 title=path,
-                description="Dispositivo y componentes subordinados detectados.",
+                description=self.tr("inv_device_desc"),
             )
             self.inventory_content.append(group)
             count += self._append_inventory_device(group, device)
-        self.inventory_summary.set_text(f"Dispositivos detectados: {count}")
+        self.inventory_summary.set_text(f"{self.tr('inv_count')}: {count}")
 
     def _select_placeholder(self, _button: Gtk.Button, page_id: str) -> None:
         self._select_page(_button, page_id)
