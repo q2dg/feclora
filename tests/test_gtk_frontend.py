@@ -1740,6 +1740,31 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("window=window_generation", stop)
 
 
+    def test_system_and_inventory_catalog_cover_three_locales(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {
+            "sys_querying", "sys_querying_configuration", "sys_querying_services",
+            "sys_server_configured", "sys_server_not_configured", "sys_client_configured",
+            "sys_client_not_configured", "sys_no_services", "sys_server_detail",
+            "sys_client_detail", "sys_yes", "sys_no", "sys_service_prefix",
+            "sys_certificate_prefix", "sys_no_details", "sys_no_services_or_certs",
+            "inv_reading", "inv_no_devices", "inv_api_no_devices", "inv_count",
+            "inv_no_path", "inv_device_desc", "inv_type", "inv_size", "inv_model",
+            "inv_filesystem", "inv_mounts",
+        }
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
+
+    def test_system_and_inventory_dynamic_labels_use_translation_catalog(self):
+        status = self.source[self.source.index("    def _show_status"):self.source.index("    @staticmethod", self.source.index("    def _show_status"))]
+        inventory = self.source[self.source.index("    def _inventory_device_subtitle"):self.source.index("    def _select_placeholder")]
+        for key in ("sys_no_services", "sys_server_detail", "sys_client_detail",
+                    "sys_no_details", "sys_no_services_or_certs"):
+            self.assertIn(f'self.tr("{key}")', status)
+        for key in ("inv_type", "inv_size", "inv_model", "inv_filesystem", "inv_mounts"):
+            self.assertIn(f'self.tr("{key}")', inventory)
+
     def test_credential_removal_checks_repository_references_and_clears_confirmation(self):
         remove = ast.get_source_segment(self.source, self.methods["_remove_repository_credential"])
         self.assertIn("credentials_by_identity", remove)
