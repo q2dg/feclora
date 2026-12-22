@@ -1,8 +1,6 @@
-"""GTK4 candidate frontend for Feclora's native Wayland kiosk.
+"""GTK4 production frontend for Feclora's native Wayland kiosk.
 
-This frontend is under behavioral parity review. Textual remains the production
-tty1 interface until GTK/Weston behavioral, package, session and boot acceptance
-gates pass. The candidate compositor is Weston DRM/KMS with kiosk-shell; no
+The compositor is Weston DRM/KMS with kiosk-shell; no
 X11 compatibility path or Cage-based launch path is supported.
 """
 from __future__ import annotations
