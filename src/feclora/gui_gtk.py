@@ -373,29 +373,29 @@ class FecloraGTK:
             self.status_summary = Gtk.Label(label=self.tr("querying_system"), xalign=0)
             self.status_summary.set_wrap(True)
             self.status_summary.set_selectable(True)
-            overview_row(identity_group, "Host y plataforma", self.status_summary)
+            overview_row(identity_group, self.tr("host_platform"), self.status_summary)
 
             configuration_group = Adw.PreferencesGroup(
-                title="Configuración de Feclora",
-                description="Disponibilidad de los roles de servidor y cliente.",
+                title=self.tr("feclora_configuration"),
+                description=self.tr("server_client_roles_availability"),
             )
             self.page_body.append(configuration_group)
             self.overview_configuration = Gtk.Label(label=self.tr("querying_configuration"), xalign=0)
             self.overview_configuration.set_wrap(True)
             self.overview_configuration.set_selectable(True)
-            overview_row(configuration_group, "Roles configurados", self.overview_configuration)
+            overview_row(configuration_group, self.tr("configured_roles"), self.overview_configuration)
 
             services_group = Adw.PreferencesGroup(
-                title="Servicios del sistema",
-                description="Estado comunicado por la API local.",
+                title=self.tr("system_services"),
+                description=self.tr("status_reported_by_local_api"),
             )
             self.page_body.append(services_group)
             self.overview_services = Gtk.Label(label=self.tr("querying_services"), xalign=0)
             self.overview_services.set_wrap(True)
             self.overview_services.set_selectable(True)
-            overview_row(services_group, "Servicios", self.overview_services)
+            overview_row(services_group, self.tr("services"), self.overview_services)
 
-            actions_group = Adw.PreferencesGroup(title="Acciones")
+            actions_group = Adw.PreferencesGroup(title=self.tr("actions"))
             self.page_body.append(actions_group)
             refresh = Gtk.Button(label=self.tr("refresh_status"))
             refresh_row = overview_row(actions_group, self.tr("local_status_query"), refresh)
