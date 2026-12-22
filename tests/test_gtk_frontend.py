@@ -1182,7 +1182,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_local_operations_use_semantic_libadwaita_groups(self):
         start = self.source.index('elif page_id == "operations":')
-        end = self.source.index('        else:\n            self.page_description.set_text("Esta pantalla aún no se ha migrado.', start)
+        end = self.source.index('        else:\n            self.page_description.set_text(self.tr("screen_not_migrated")).', start)
         page = self.source[start:end]
         for title in (
             'self.tr("cap_summary_group")',
@@ -1547,7 +1547,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         accepted = self.source[self.source.index("    def _capture_accepted"):self.source.index("    def _capture_passphrase_delivered")]
         poll = ast.get_source_segment(self.source, self.methods["_poll_capture_status"])
         status = ast.get_source_segment(self.source, self.methods["_show_capture_status"])
-        page = self.source[self.source.index('elif page_id == "operations":'):self.source.index('        else:\n            self.page_description.set_text("Esta pantalla aún no se ha migrado', self.source.index('elif page_id == "operations":'))]
+        page = self.source[self.source.index('elif page_id == "operations":'):self.source.index('        else:\n            self.page_description.set_text(self.tr("screen_not_migrated"))', self.source.index('elif page_id == "operations":'))]
         self.assertIn("passphrase: str = ", submit)
         self.assertIn("request_generation", submit)
         self.assertIn("page_generation", submit)
@@ -1719,7 +1719,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.history_summary.set_text", history)
 
     def test_raw_disk_capture_preserves_exclusive_age_encryption_modes(self):
-        page = self.source[self.source.index('elif page_id == "operations":'):self.source.index('        else:\n            self.page_description.set_text("Esta pantalla aún no se ha migrado', self.source.index('elif page_id == "operations":'))]
+        page = self.source[self.source.index('elif page_id == "operations":'):self.source.index('        else:\n            self.page_description.set_text(self.tr("screen_not_migrated"))', self.source.index('elif page_id == "operations":'))]
         start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
         toggle = ast.get_source_segment(self.source, self.methods["_capture_encryption_changed"])
