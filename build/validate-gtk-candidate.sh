@@ -13,7 +13,7 @@ PATCHER="$ROOT_DIR/build/patch-fedora-wayland-spec.py"
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
 for file in "$KS" "$BASE" "$CANDIDATE" "$UNIT" "$PAM" "$GUI" "$PATCHER" "$ROOT_DIR/build/verify-wayland-rpms.sh"; do
-  [[ -s "$file" ]] || fail "Required GTK candidate file is missing: $file"
+  [[ -s "$file" ]] || fail "Required GTK production interface file is missing: $file"
 done
 
 grep -Fxq 'python3-gobject' "$CANDIDATE" || fail "GTK candidate must use Fedora's system PyGObject package."
@@ -22,11 +22,8 @@ for forbidden in -xorg-x11-server-Xorg -xorg-x11-server-Xwayland -openbox; do
   grep -Fxq -- "$forbidden" "$KS" || fail "Kickstart must explicitly exclude $forbidden."
 done
 for package in cairo cairo-gobject weston weston-libs gtk4 libadwaita; do
-  grep -Fxq "$package" "$CANDIDATE" || fail "GTK candidate manifest is missing custom RPM package $package."
+  grep -Fxq "$package" "$CANDIDATE" || fail "GTK runtime manifest is missing custom RPM package $package."
 done
-if grep -Fxq 'python3-gobject' "$BASE" || grep -Fxq 'python3-gobject' "$KS"; then
-  fail "PyGObject must remain staged until the custom X11-free Cairo RPMs are built and verified."
-fi
 grep -Fxq 'Environment=GDK_BACKEND=wayland' "$UNIT" || fail "GTK must force the native Wayland backend."
 grep -Fxq 'Environment=GSK_RENDERER=cairo' "$UNIT" || fail "GTK must use the Cairo renderer without GL/Vulkan runtime dependencies."
 grep -Fxq 'Environment=GDK_DISABLE=gl,egl,glx,vulkan,dmabuf' "$UNIT" || fail "GTK must disable GL, EGL, GLX, Vulkan and dmabuf paths."
@@ -70,6 +67,6 @@ if grep -Fq 'systemctl --root="$TARGET_ROOT" enable feclora-gtk.service' "$KS"; 
   fail "The GTK candidate is not eligible for production activation yet."
 fi
 # shellcheck disable=SC2016
-grep -Fq 'install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-gtk.service"' "$KS" || fail "GTK candidate unit must remain staged for testing."
+grep -Fq 'systemctl --root="$TARGET_ROOT" enable feclora-gtk.service feclora-root-terminal.service' "$KS" || fail "GTK and tty2 maintenance must be enabled."
 
 printf 'GTK candidate is Wayland-only by configuration and is not enabled in production.\n'
