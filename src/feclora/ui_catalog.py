@@ -100,7 +100,7 @@ MESSAGES = {
         "query_current_status": "Query the current status again",
         "system_details": "Configuration, services and certificates",
         "system_details_description": "Breakdown of system and service status.",
-        "apply_error": "Could not apply keyboard layout:"
+        "apply_error": "Could not apply keyboard layout:",
         "repo_description": "Remote file and S3 repositories available to operations.",
         "repo_status": "Repository status",
         "repo_querying": "Querying repositories…",
@@ -234,7 +234,7 @@ MESSAGES = {
         "query_current_status": "Consultar de nuevo el estado actual",
         "system_details": "Configuración, servicios y certificados",
         "system_details_description": "Desglose del estado del sistema y sus servicios.",
-        "apply_error": "No se pudo aplicar la distribución del teclado:"
+        "apply_error": "No se pudo aplicar la distribución del teclado:",
         "repo_description": "Repositorios de archivos remotos y S3 disponibles para las operaciones.",
         "repo_status": "Estado de los repositorios",
         "repo_querying": "Consultando repositorios…",
