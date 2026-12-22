@@ -15,7 +15,7 @@ for file in \
   build/check_docs.py build/check_feature_traceability.py build/check_removed_tui.py build/validate-gtk-candidate.sh \
   build/build-wayland-rpms.sh build/patch-fedora-wayland-spec.py \
   build/verify-iso-text-boot.sh build/verify-wayland-rpms.sh \
-  kickstart/feclora-live.ks packages/base.txt packages/build-host.txt packages/wayland-candidate-runtime.txt \
+  kickstart/feclora-live.ks packages/base.txt packages/build-host.txt \
   requirements-test.txt requirements-gui.txt \
   src/feclora/gui_gtk.py \
   src/feclora/gtk_api.py src/feclora/ui_api.py src/feclora/api.py \
