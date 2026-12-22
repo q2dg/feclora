@@ -1,9 +1,9 @@
 # Feclora
 
 Feclora is a Fedora-based Live appliance for disk and partition imaging,
-local and remote cloning, recovery and network deployment. **Textual remains
-the production operator interface on tty1** while the GTK4/PyGObject/libadwaita
-frontend is audited for complete behavioral parity.
+local and remote cloning, recovery and network deployment. **GTK4/PyGObject/
+libadwaita on Weston is the production operator interface on tty1.** The
+independent root maintenance terminal remains on tty2.
 
 The target graphical stack is strict native Wayland: Weston DRM/KMS with
 kiosk-shell and GTK4/libadwaita using GDK's Wayland backend only. XWayland,
@@ -73,7 +73,7 @@ automated tests and build instructions.
 
 ## Built on
 
-Fedora, Python, Textual, GTK4, PyGObject, Partclone, LVM2, cryptsetup, NetworkManager, UDPcast,
+Fedora, Python, GTK4, PyGObject, Partclone, LVM2, cryptsetup, NetworkManager, UDPcast,
 dnsmasq, iPXE, Caddy, age, zstd, LZ4, Lorax and QEMU/KVM.
 
 ## License
