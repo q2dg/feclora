@@ -20,7 +20,6 @@ Environment:
   FEDORA_INSTALL_ISO  Fedora 45 x86_64 DVD installation ISO (required).
   FECLORA_KS          Kickstart file (default: kickstart/feclora-live.ks).
   FECLORA_RESULT_DIR  ISO output directory (default: out/iso/).
-  FECLORA_WAYLAND_RPM_DIR  Directory containing the six audited custom runtime RPMs (default: out/wayland-rpms/).
   FECLORA_RELEASEVER  Fedora release version (default: 45).
   FECLORA_BUILD_RAM   QEMU installer RAM in MiB (default: 50% of host RAM, min 4096, max 16384).
   FECLORA_BUILD_VCPUS QEMU virtual CPUs (default: host CPUs, min 1, max 8).
