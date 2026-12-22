@@ -24,6 +24,29 @@ class UICatalogTests(unittest.TestCase):
         self.assertEqual(page_ids, set(PAGE_MESSAGE_KEYS))
         self.assertTrue(all(key for key in PAGE_MESSAGE_KEYS.values()))
 
+    def test_every_language_has_complete_english_fallback_keys(self):
+        required = set(MESSAGES["en"])
+        for _label, code in LANGUAGES:
+            with self.subTest(language=code):
+                self.assertTrue(required.issubset(MESSAGES[code]))
+                self.assertTrue(all(isinstance(value, str) and value for value in MESSAGES[code].values()))
+
+    def test_gtk_shell_translation_keys_are_present_for_every_language(self):
+        required = {
+            "back_to_navigation", "language_group_title", "language_group_description",
+            "keyboard_group_title", "keyboard_group_description", "configuration_status",
+            "actions", "apply_selected_layout", "save_continue", "maintenance",
+            "applying_keyboard", "terminal_request_sent", "save_language_error",
+            "sections", "current_page", "overview_description", "system_identity",
+            "host_platform_detected", "querying_system", "querying_configuration",
+            "querying_services", "refresh_status", "local_status_query",
+            "inventory_description", "inventory_status", "reading_inventory",
+            "detected_devices", "refresh_inventory", "storage_detection",
+        }
+        for _label, code in LANGUAGES:
+            with self.subTest(language=code):
+                self.assertTrue(required.issubset(MESSAGES[code]))
+
     def test_operator_choices_are_unique(self):
         operation_ids = [operation_id for _label, operation_id in OPERATIONS]
         keyboard_ids = [layout_id for _label, layout_id in KEYBOARD_LAYOUTS]
