@@ -1209,7 +1209,7 @@ class FecloraGTK:
     def _render_pxe_answer_repositories(self) -> None:
         rows = getattr(self, "_pxe_answer_remote_rows", []) + getattr(self, "_pxe_answer_s3_rows", [])
         self._pxe_answer_repository_rows = rows
-        labels = ["Selecciona repositorio…"] + [str(item.get("id")) for item in rows]
+        labels = self.tr('remote_job_select_repository').split('|') + [str(item.get("id")) for item in rows]
         self.pxe_answer_repository.set_model(Gtk.StringList.new(labels))
         self.pxe_answer_repository.set_selected(0)
 
@@ -1248,11 +1248,11 @@ class FecloraGTK:
                     raise ValueError("Selecciona repositorio, UUID y ruta relativa.")
                 repository = rows[selected - 1]
                 if source == "scp" and repository.get("provider") != "sshfs":
-                    raise ValueError("SCP requiere un repositorio SSHFS con credenciales SSH protegidas.")
+                    raise ValueError(self.tr('remote_job_scp_sshfs_required'))
                 request["repository_id"] = repository.get("id")
                 request["source_path"] = value
             else:
-                raise ValueError("Selecciona un origen válido.")
+                raise ValueError(self.tr('remote_job_source_required'))
         except (OSError, ValueError) as error:
             self.pxe_answer_result.set_text(self.tr("pxe_answer_publish_error") + str(error))
             return
@@ -1534,7 +1534,7 @@ class FecloraGTK:
 
         management_group = add_group(self.tr("repo_management"), self.tr("repo_management_desc"))
         self.repository_management = Gtk.DropDown.new_from_strings([self.tr("repo_select_refresh")])
-        add_row(management_group, "Repositorio", self.repository_management)
+        add_row(management_group, self.tr('remote_job_repository'), self.repository_management)
         self.repository_action = Gtk.DropDown.new_from_strings([self.tr("repo_check"), self.tr("repo_mount"), self.tr("repo_unmount"), self.tr("repo_remove"), self.tr("repo_edit")])
         add_row(management_group, self.tr("repo_action"), self.repository_action)
         self.repository_confirmation = Gtk.Entry()
@@ -2199,11 +2199,11 @@ class FecloraGTK:
                 item.get("source_device") if item.get("operation") == "clone" else item.get("image_id") or "—",
                 item.get("target_type") or "—", item.get("transport") or "—",
                 item.get("job_state") or "—",
-                ", ".join(f"{mac}: {state.get('state', '—')}" for mac, state in clients.items()) or "No conectados",
+                ", ".join(f"{mac}: {state.get('state', '—')}" for mac, state in clients.items()) or self.tr('remote_job_no_clients'),
                 item.get("event_count") or 0,
             )
-        self._history_page("Trabajos remotos persistidos y estado de sus clientes.", ("ID", "Operación", "Imagen/origen", "Destino", "Transporte", "Estado", "Clientes", "Eventos"), "deployment_jobs", "jobs", render)
-        title = Gtk.Label(label="Crear / importar definición de trabajo", xalign=0)
+        self._history_page(self.tr('remote_job_history_description'), ("ID", "Operación", "Imagen/origen", "Destino", "Transporte", "Estado", "Clientes", "Eventos"), "deployment_jobs", "jobs", render)
+        title = Gtk.Label(label=self.tr('remote_job_create_import_title'), xalign=0)
         title.add_css_class("heading")
         self.page_body.append(title)
         self.remote_job_json = Gtk.TextView()
@@ -2211,24 +2211,24 @@ class FecloraGTK:
         self.remote_job_json.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
         self.remote_job_json.set_size_request(-1, 180)
         self.page_body.append(self.remote_job_json)
-        create_group = Adw.PreferencesGroup(title="Definición del trabajo")
+        create_group = Adw.PreferencesGroup(title=self.tr('remote_job_definition'))
         self.page_body.append(create_group)
-        create = Gtk.Button(label="Validar y guardar definición JSON")
+        create = Gtk.Button(label=self.tr('remote_job_validate_save_json'))
         create.connect("clicked", self._create_remote_job)
-        create_row = Adw.ActionRow(title="Guardar definición", subtitle="Valida el JSON antes de persistirlo")
+        create_row = Adw.ActionRow(title=self.tr('remote_job_save_definition'), subtitle=self.tr('remote_job_validate_before_save'))
         create_row.add_suffix(create)
         create_row.set_activatable_widget(create)
         create_group.add(create_row)
-        import_group = Adw.PreferencesGroup(title="Importar definición")
+        import_group = Adw.PreferencesGroup(title=self.tr('remote_job_import_definition'))
         self.page_body.append(import_group)
-        self.remote_import_source = Gtk.DropDown.new_from_strings(["Archivo local", "URL HTTP/HTTPS", "Repositorio montado", "SCP · SSHFS"])
-        source_row = Adw.ActionRow(title="Origen de importación")
+        self.remote_import_source = Gtk.DropDown.new_from_strings(self.tr('remote_job_import_sources').split('|'))
+        source_row = Adw.ActionRow(title=self.tr('remote_job_import_source'))
         source_row.add_suffix(self.remote_import_source)
         source_row.set_activatable_widget(self.remote_import_source)
         import_group.add(source_row)
         self.remote_import_path = Gtk.Entry()
-        self.remote_import_path.set_placeholder_text("Ruta local / URL / ruta relativa")
-        path_row = Adw.ActionRow(title="Ruta o URL")
+        self.remote_import_path.set_placeholder_text(self.tr('remote_job_import_path_placeholder'))
+        path_row = Adw.ActionRow(title=self.tr('remote_job_path_url'))
         path_row.add_suffix(self.remote_import_path)
         path_row.set_activatable_widget(self.remote_import_path)
         import_group.add(path_row)
@@ -2237,40 +2237,40 @@ class FecloraGTK:
         repository_row.add_suffix(self.remote_import_repository)
         repository_row.set_activatable_widget(self.remote_import_repository)
         import_group.add(repository_row)
-        import_job = Gtk.Button(label="Importar y validar definición")
+        import_job = Gtk.Button(label=self.tr('remote_job_import_validate'))
         import_job.connect("clicked", self._import_remote_job)
         import_row = Adw.ActionRow(title="Importar definición")
         import_row.add_suffix(import_job)
         import_row.set_activatable_widget(import_job)
         import_group.add(import_row)
-        action_group = Adw.PreferencesGroup(title="Servicio de despliegue")
+        action_group = Adw.PreferencesGroup(title=self.tr('remote_job_deployment_service'))
         self.page_body.append(action_group)
-        self.remote_job_select = Gtk.DropDown.new_from_strings(["Actualizando trabajos…"])
-        job_row = Adw.ActionRow(title="Trabajo remoto")
+        self.remote_job_select = Gtk.DropDown.new_from_strings(self.tr('remote_job_loading').split('|'))
+        job_row = Adw.ActionRow(title=self.tr('remote_job_remote_job'))
         job_row.add_suffix(self.remote_job_select)
         job_row.set_activatable_widget(self.remote_job_select)
         action_group.add(job_row)
-        self.remote_job_action = Gtk.DropDown.new_from_strings(["Consultar estado", "Iniciar servicio", "Actualizar estado", "Autorizar trabajo", "Cancelar trabajo", "Detener servicio", "Reconciliar interrumpido"])
-        action_row = Adw.ActionRow(title="Acción")
+        self.remote_job_action = Gtk.DropDown.new_from_strings(self.tr('remote_job_actions').split('|'))
+        action_row = Adw.ActionRow(title=self.tr('remote_job_action'))
         action_row.add_suffix(self.remote_job_action)
         action_row.set_activatable_widget(self.remote_job_action)
         action_group.add(action_row)
         self.remote_job_confirmation = Gtk.Entry()
-        self.remote_job_confirmation.set_placeholder_text("Frase exacta requerida por la acción seleccionada")
-        confirmation_row = Adw.ActionRow(title="Confirmación")
+        self.remote_job_confirmation.set_placeholder_text(self.tr('remote_job_confirmation_placeholder'))
+        confirmation_row = Adw.ActionRow(title=self.tr('remote_job_confirmation'))
         confirmation_row.add_suffix(self.remote_job_confirmation)
         confirmation_row.set_activatable_widget(self.remote_job_confirmation)
         action_group.add(confirmation_row)
-        run_action = Gtk.Button(label="Ejecutar acción")
+        run_action = Gtk.Button(label=self.tr('remote_job_execute_action'))
         run_action.connect("clicked", self._run_remote_job_action)
-        run_row = Adw.ActionRow(title="Ejecutar")
+        run_row = Adw.ActionRow(title=self.tr('remote_job_execute'))
         run_row.add_suffix(run_action)
         run_row.set_activatable_widget(run_action)
         action_group.add(run_row)
-        self.remote_job_result = Gtk.Label(label="Sin acción ejecutada.", xalign=0)
+        self.remote_job_result = Gtk.Label(label=self.tr('remote_job_no_action'), xalign=0)
         self.remote_job_result.set_wrap(True)
         self.remote_job_result.set_selectable(True)
-        result_row = Adw.ActionRow(title="Resultado")
+        result_row = Adw.ActionRow(title=self.tr('remote_job_result'))
         result_row.add_suffix(self.remote_job_result)
         action_group.add(result_row)
         self._remote_jobs = []
@@ -2307,7 +2307,7 @@ class FecloraGTK:
             item for item in response.get("jobs", [])
             if isinstance(item, dict) and isinstance(item.get("job_id"), str) and item.get("job_id").strip()
         ]
-        labels = ["Selecciona trabajo…"] + [
+        labels = self.tr('remote_job_select_job').split('|') + [
             f"{item.get('job_id')} · {item.get('job_state')}" for item in self._remote_jobs
         ]
         self.remote_job_select.set_model(Gtk.StringList.new(labels))
@@ -2372,10 +2372,10 @@ class FecloraGTK:
             if not isinstance(job, dict):
                 raise ValueError("La definición debe ser un objeto JSON.")
         except (json.JSONDecodeError, ValueError) as error:
-            self.remote_job_result.set_text("JSON no válido: " + str(error))
+            self.remote_job_result.set_text(self.tr('remote_job_invalid_json') + str(error))
             return
         page_generation = self._remote_jobs_page_generation
-        self.remote_job_result.set_text("Validando y guardando definición; no se inicia ningún servicio…")
+        self.remote_job_result.set_text(self.tr('remote_job_validating_saving'))
         self.api.submit(
             "create_deployment_job", {"job": job},
             on_success=lambda result, generation=page_generation: self._remote_job_action_done(
@@ -2399,18 +2399,18 @@ class FecloraGTK:
                     raise ValueError("El archivo debe tener entre 1 byte y 64 KiB.")
                 params["answer_base64"] = base64.b64encode(payload).decode("ascii")
             except (OSError, ValueError) as error:
-                self.remote_job_result.set_text("No se pudo leer el archivo: " + str(error))
+                self.remote_job_result.set_text(self.tr('remote_job_file_read_error') + str(error))
                 return
         elif source == "url":
             if not value:
-                self.remote_job_result.set_text("Indica una URL HTTP o HTTPS.")
+                self.remote_job_result.set_text(self.tr('remote_job_url_required'))
                 return
             params["url"] = value
         elif source in {"repository", "scp"}:
             selected = self.remote_import_repository.get_selected()
             rows = getattr(self, "_remote_import_rows", [])
             if selected == 0 or selected - 1 >= len(rows) or not value:
-                self.remote_job_result.set_text("Selecciona repositorio y ruta relativa.")
+                self.remote_job_result.set_text(self.tr('remote_job_repository_path_required'))
                 return
             repository = rows[selected - 1]
             if source == "scp" and repository.get("provider") != "sshfs":
@@ -2422,7 +2422,7 @@ class FecloraGTK:
             self.remote_job_result.set_text("Selecciona un origen válido.")
             return
         page_generation = self._remote_jobs_page_generation
-        self.remote_job_result.set_text("Descargando y validando definición; no se iniciará ningún servicio…")
+        self.remote_job_result.set_text(self.tr('remote_job_downloading_validating'))
         self.api.submit(
             "import_deployment_job", params,
             on_success=lambda result, generation=page_generation: self._remote_job_imported(result, generation),
@@ -2437,10 +2437,10 @@ class FecloraGTK:
             return
         job = result.get("job")
         if not isinstance(job, dict):
-            self.remote_job_result.set_text("El backend no devolvió una definición válida.")
+            self.remote_job_result.set_text(self.tr('remote_job_backend_invalid_definition'))
             return
         self.remote_job_json.get_buffer().set_text(json.dumps(job, ensure_ascii=False, indent=2) + "\n")
-        self.remote_job_result.set_text(str(result.get("message") or "Definición importada; revísala y guárdala explícitamente."))
+        self.remote_job_result.set_text(str(result.get("message") or self.tr('remote_job_imported_review_save')))
 
     @staticmethod
     def _gtk_deployment_arm_phrase(job: dict[str, Any]) -> str:
@@ -2457,7 +2457,7 @@ class FecloraGTK:
         selected = self.remote_job_select.get_selected()
         jobs = getattr(self, "_remote_jobs", [])
         if selected == 0 or selected - 1 >= len(jobs):
-            self.remote_job_result.set_text("Selecciona un trabajo persistido.")
+            self.remote_job_result.set_text(self.tr('remote_job_select_persisted'))
             return
         job = jobs[selected - 1]
         job_id = str(job.get("job_id") or "")
@@ -2465,12 +2465,12 @@ class FecloraGTK:
         actions = ("status", "start", "refresh", "arm", "cancel", "stop", "reconcile")
         action_index = self.remote_job_action.get_selected()
         if not job_id or action_index >= len(actions):
-            self.remote_job_result.set_text("Trabajo o acción no válidos.")
+            self.remote_job_result.set_text(self.tr('remote_job_invalid_job_action'))
             return
         action = actions[action_index]
         if action == "start":
             if job.get("interrupted") or job.get("job_state") != "created":
-                self.remote_job_result.set_text("Solo se inicia el servicio de una definición nueva no interrumpida.")
+                self.remote_job_result.set_text(self.tr('remote_job_start_only_new'))
                 return
             self._submit_remote_job_action("start_deployment_service", {"job_id": job_id})
         elif action in {"status", "refresh"}:
@@ -2495,7 +2495,7 @@ class FecloraGTK:
             self._submit_remote_job_action("reconcile_deployment_job", {"job_id": job_id, "confirmation": confirmation})
         elif action == "stop":
             page_generation = self._remote_jobs_page_generation
-            self.remote_job_result.set_text("Comprobando que no haya workers ni clientes activos antes de detener…")
+            self.remote_job_result.set_text(self.tr('remote_job_checking_idle_before_stop'))
             self.api.submit(
                 "deployment_service_status", {"job_id": job_id},
                 on_success=lambda result, generation=page_generation: self._stop_remote_job_after_status(
@@ -2523,7 +2523,7 @@ class FecloraGTK:
         clients = status.get("clients") or []
         running_clients = any(isinstance(item, dict) and item.get("state") == "running" for item in clients)
         if status.get("worker_active") or status.get("job_state") == "running" or running_clients:
-            self.remote_job_result.set_text("No se detiene un worker ni una operación de cliente en curso.")
+            self.remote_job_result.set_text(self.tr('remote_job_stop_active_blocked'))
             return
         self._submit_remote_job_action("stop_deployment_service", {"job_id": job_id}, page_generation)
 
@@ -2564,7 +2564,7 @@ class FecloraGTK:
     ) -> None:
         if not self._remote_job_context_is_current(page_generation, job_id):
             return
-        self.remote_job_result.set_text("Acción remota no completada: " + str(error))
+        self.remote_job_result.set_text(self.tr('remote_job_action_failed') + str(error))
 
     def _show_deployments_page(self) -> None:
         def render(item: dict[str, Any]) -> tuple[str, ...]:
