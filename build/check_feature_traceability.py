@@ -23,8 +23,8 @@ def main() -> int:
         if not re.match(r"^\| F[0-9]{2} \|", line):
             continue
         cells = [cell.strip() for cell in line.strip("|").split("|")]
-        if len(cells) != 6:
-            errors.append(f"{INDEX.name}:{line_number}: expected six table columns")
+        if len(cells) != 5:
+            errors.append(f"{INDEX.name}:{line_number}: expected five table columns")
             continue
         identifier = cells[0]
         if identifier in identifiers:
