@@ -23,6 +23,39 @@ class GTKFrontendStructureTests(unittest.TestCase):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
         }
 
+    def test_history_and_system_pages_use_translation_catalog(self):
+        history = ast.get_source_segment(self.source, self.methods["_history_page"])
+        refresh_history = ast.get_source_segment(self.source, self.methods["_refresh_history"])
+        show_history = ast.get_source_segment(self.source, self.methods["_show_history_rows"])
+        history_failed = ast.get_source_segment(self.source, self.methods["_history_failed"])
+        system = ast.get_source_segment(self.source, self.methods["_show_system_page"])
+        for key in ("history_query", "querying_records", "status", "refresh", "refresh_history",
+                    "inspection_errors", "inspection_hold", "affected_records"):
+            self.assertIn(f'self.tr("{key}")', history)
+        self.assertIn('self.tr("querying")', refresh_history)
+        for key in ("readable_records", "inspection_errors_count", "records"):
+            self.assertIn(f'self.tr("{key}")', show_history)
+        self.assertIn('self.tr("history_query_failed")', history_failed)
+        for key in ("system_description", "system_status", "system_read_only", "querying_system",
+                    "system_summary", "host_platform_services_certificates", "refresh",
+                    "refresh_status", "query_current_status", "system_details",
+                    "system_details_description"):
+            self.assertIn(f'self.tr("{key}")', system)
+
+    def test_history_and_system_catalog_entries_cover_english_spanish_and_catalan(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {
+            "history_query", "querying_records", "status", "refresh", "refresh_history",
+            "inspection_errors", "inspection_hold", "affected_records", "querying",
+            "readable_records", "inspection_errors_count", "records", "history_query_failed",
+            "system_description", "system_status", "system_read_only", "querying_system",
+            "system_summary", "host_platform_services_certificates", "refresh_status",
+            "query_current_status", "system_details", "system_details_description",
+        }
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
+
     def test_frontend_uses_libadwaita_application_shell(self):
         self.assertIn('gi.require_version("Adw", "1")', self.source)
         self.assertIn("Adw.ApplicationWindow(application=application)", self.source)
