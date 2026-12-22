@@ -40,8 +40,8 @@ def main() -> int:
             if ROOT not in candidate.parents or not candidate.is_file():
                 errors.append(f"{INDEX.name}:{line_number}: referenced path does not exist: {value}")
         rows += 1
-    if rows < 13:
-        errors.append("Traceability index must contain at least thirteen feature rows.")
+    if rows < 15:
+        errors.append("Traceability index must contain at least fifteen feature rows.")
     matrix = MATRIX.read_text(encoding="utf-8")
     for term in ("Implemented", "Automated", "Operator validation"):
         if term not in matrix:
