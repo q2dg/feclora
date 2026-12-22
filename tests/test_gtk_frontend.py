@@ -34,7 +34,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             self.assertIn(f'self.tr("{key}")', history)
         self.assertIn('self.tr("querying")', refresh_history)
         for key in ("readable_records", "inspection_errors_count", "records"):
-            self.assertIn(f'self.tr("{key}")', show_history)
+            self.assertRegex(show_history, rf'self\\.tr\\(["\\']{key}["\\']\\)')
         self.assertIn('self.tr("history_query_failed")', history_failed)
         for key in ("system_description", "system_status", "system_read_only", "querying_system",
                     "system_summary", "host_platform_services_certificates", "refresh",
@@ -956,10 +956,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index("    def _show_server_status_page", start)
         page = self.source[start:end]
         self.assertIn("Adw.PreferencesGroup(", page)
-        self.assertIn('title="Estado del sistema"', page)
-        self.assertIn('status_row = Adw.ActionRow(title="Resumen del sistema")', page)
+        self.assertIn('title=self.tr("system_status")', page)
+        self.assertIn('status_row = Adw.ActionRow(title=self.tr("system_summary"))', page)
         self.assertIn("status_row.add_suffix(self.status_summary)", page)
-        self.assertIn('refresh_row = Adw.ActionRow(title="Actualizar estado")', page)
+        self.assertIn('refresh_row = Adw.ActionRow(title=self.tr("refresh_status"))', page)
         self.assertIn("refresh_row.set_activatable_widget(refresh)", page)
         self.assertIn("self._refresh_status(None)", page)
         refresh_status = ast.get_source_segment(self.source, self.methods["_refresh_status"])
@@ -1042,8 +1042,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = self.source.index("    def _history_page")
         end = self.source.index("    def _show_remote_jobs_page", start)
         history = self.source[start:end]
-        self.assertIn('title="Consulta del historial"', history)
-        self.assertIn('summary_row = Adw.ActionRow(title="Estado"', history)
+        self.assertIn('title=self.tr("history_query")', history)
+        self.assertIn('summary_row = Adw.ActionRow(title=self.tr("status")', history)
         self.assertIn('refresh_row.set_activatable_widget(refresh)', history)
 
         start = self.source.index("    def _show_remote_jobs_page")
