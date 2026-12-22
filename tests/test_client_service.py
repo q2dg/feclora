@@ -127,7 +127,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 service.run()
 
             status = json.loads(service.status_path.read_text(encoding="utf-8"))
-            self.assertEqual(status["phase"], "completed")
+            self.assertEqual(status["phase"], "completed", status)
             self.assertTrue(status["success"])
             self.assertEqual(status["target_description"], "Test disk 1024 SN-1")
             self.assertFalse(request.exists())
@@ -344,8 +344,8 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                     ),
                 ]
                 entered = [stack.enter_context(patcher) for patcher in patches]
-                identity_check = entered[12]
-                open_target = entered[13]
+                identity_check = entered[13]
+                open_target = entered[14]
                 receive = entered[17]
                 send_control = entered[18]
                 service.run()
