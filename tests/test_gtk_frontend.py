@@ -158,7 +158,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         validator = (ROOT / "build/validate.sh").read_text(encoding="utf-8")
         self.assertIn("bash build/validate-gtk-candidate.sh", validator)
         candidate_validator = (ROOT / "build/validate-gtk-candidate.sh").read_text(encoding="utf-8")
-        self.assertIn('PATCHER="$ROOT_DIR/build/patch-fedora-wayland-spec.py"', candidate_validator)
+        self.assertIn('grep -Fxq "$package" "$KS"', candidate_validator)
+        self.assertIn('weston gtk4 libadwaita python3-gobject python3-cairo', candidate_validator)
+        self.assertNotIn("wayland-rpms", candidate_validator)
         self.assertIn('os.environ["GSK_RENDERER"] = "cairo"', self.source)
         self.assertIn("python3 build/check_docs.py", validator)
         self.assertIn("python3 -m unittest discover", validator)
@@ -1686,9 +1688,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         page = self.source[start:end]
         self.assertEqual(page.count("Adw.PreferencesGroup("), 3)
         self.assertIn('title=self.tr("recovery_status")', page)
-        self.assertIn('title="Trabajos ddrescue"', page)
-        self.assertIn('title="Errores de inspección"', page)
-        self.assertIn('title="Sin trabajos de recuperación"', page)
+        self.assertIn('title=self.tr("recovery_jobs")', page)
+        self.assertIn('title=self.tr("recovery_inspection_errors")', page)
+        self.assertIn('title=self.tr("recovery_empty")', page)
         self.assertIn("row.set_activatable_widget(refresh)", page)
         self.assertIn("self._refresh_recovery_jobs(None)", page)
 
