@@ -14,7 +14,7 @@ because an implementation description exists.
 | F05 | Physical multicast clone | `src/feclora/deployment/service.py`, `src/feclora/deployment/client_service.py`, `src/feclora/network/physical_multicast.py` | `tests/test_api.py`, `tests/test_deployment_service.py`, `tests/test_physical_multicast.py` | Multiple isolated VMs, real IGMP/UDPcast, disposable physical disks and read-back |
 | F06 | GTK/Wayland RPM policy | `build/build-wayland-rpms.sh`, `build/patch-fedora-wayland-spec.py`, `build/verify-wayland-rpms.sh` | `tests/test_wayland_rpm_builder.py`, `tests/test_wayland_spec_patch.py`, `tests/test_wayland_rpm_guard.py` | Fedora 45 Mock builds, inspection of every RPM and complete installed-root dependency audit |
 | F07 | Live ISO assembly | `build/build-iso.sh`, `kickstart/feclora-live.ks` | `tests/test_kiosk_boot.py`, `tests/test_qemu_boot_smoke.py` | Build ISO and visible BIOS/UEFI boot |
-| F08 | Documentation and internal links | `docs/`, `build/check_docs.py` | `tests/test_validation_shell.py` | Periodic external-link review; external sites are not a blocking CI dependency |
+| F08 | Documentation and internal links | `docs/FEATURE-MATRIX.md`, `build/check_docs.py` | `tests/test_validation_shell.py` | Periodic external-link review; external sites are not a blocking CI dependency |
 
 ## Status vocabulary
 
