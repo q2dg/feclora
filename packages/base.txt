@@ -26,6 +26,13 @@ ipxe-bootimgs-x86
 caddy
 udpcast
 
+# Native Wayland GTK operator interface (official Fedora packages)
+weston
+gtk4
+libadwaita
+python3-gobject
+python3-cairo
+
 # Live-media boot support
 dracut-config-generic
 dracut-network
