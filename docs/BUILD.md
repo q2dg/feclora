@@ -63,7 +63,7 @@ test suite. It does not build or certify the custom graphical RPMs.
 
 The ISO build stages the Python application, adds it to a temporary installer
 ISO, and runs `livemedia-creator` with QEMU virtualization. The resulting
-`out/feclora-live.iso` is checked for BIOS and UEFI console arguments and
+`out/iso/feclora-live.iso` is checked for BIOS and UEFI console arguments and
 absence of Plymouth from the shipped boot initramfs. The Live image starts the
 unprivileged GTK/Weston interface on tty1 after visible kernel/systemd messages.
 The independent root maintenance terminal remains on tty2. KMSCON is masked
@@ -76,8 +76,9 @@ from Fedora 45 sources and admitted by
 `build/verify-wayland-rpms.sh`. `python3-gobject` remains a Fedora system
 package; no GTK bindings are installed through pip. The system PyGObject
 and python3-cairo packages are listed in packages/wayland-candidate-runtime.txt.
-The custom X11-free Cairo, Weston, GTK4 and libadwaita RPMs must be built and
-audited before the Live image is assembled.
+Run `make wayland-rpms` first; the ISO builder then installs the six audited
+custom runtime RPMs from `out/wayland-rpms/` and resolves the system PyGObject
+bindings after the custom Cairo packages are in place.
 
 SELinux permissive mode remains the diagnostic default and adds
 `enforcing=0` to the ISO boot arguments. Use
@@ -95,7 +96,7 @@ entries.
 With QEMU and OVMF installed, run:
 
 ```bash
-python3 tests/vm/run-boot-smoke.py --iso out/feclora-live.iso
+python3 tests/vm/run-boot-smoke.py --iso out/iso/feclora-live.iso
 ```
 
 This headless test verifies that both firmware variants boot and GTK
