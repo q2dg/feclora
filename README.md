@@ -23,9 +23,9 @@ compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 - Restore verified images to compatible disks or existing partitions, with
   explicit destructive confirmation.
 - Clone local disks and partitions, or deploy images to remote Clients using
-  unicast or UDPcast multicast restore. Physical-disk multicast cloning is
-  documented separately and remains blocked pending persistent service/API
-  integration and end-to-end acceptance.
+  unicast or UDPcast multicast restore. Whole-disk physical multicast cloning is integrated through the persistent
+  Server/API and Client service path; real multi-host UDPcast/IGMP and
+  disposable-media acceptance remain pending.
 - Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
 - Boot the same Live environment through PXE; optional unattended restore uses
   validated answer files and has a narrower scope than interactive PXE.
