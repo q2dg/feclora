@@ -1670,7 +1670,13 @@ GTK_MESSAGES = {
         "pxe_validate_before_start": "Validate a PXE profile before starting services.",
         "pxe_starting_services": "Starting PXE services…",
         "pxe_stopping_services": "Stopping PXE services…",
-        "pxe_services_error": "PXE services error: "
+        "pxe_services_error": "PXE services error: ",
+        "pxe_answer_repositories_error": "Could not load repositories for PXE answers: ",
+        "pxe_answer_publish_error": "Could not prepare publication: ",
+        "pxe_answer_publish_wait": "The backend will validate the answer and active PXE state before publication…",
+        "pxe_answer_operation_error": "Could not complete the PXE answer operation: ",
+        "pxe_answer_revoke_id_required": "Enter the UUID of the answer to revoke.",
+        "pxe_answer_revoking": "Revoking PXE answer and iPXE script…"
         "validation_result": "Validation result",
         "unattended_pxe_answers": "Unattended PXE answers",
         "pxe_answers_description": "Validate, publish and revoke installation answers",
@@ -1805,7 +1811,13 @@ GTK_MESSAGES = {
         "pxe_validate_before_start": "Valida un perfil PXE antes de iniciar los servicios.",
         "pxe_starting_services": "Iniciando los servicios PXE…",
         "pxe_stopping_services": "Deteniendo los servicios PXE…",
-        "pxe_services_error": "Error en los servicios PXE: "
+        "pxe_services_error": "Error en los servicios PXE: ",
+        "pxe_answer_repositories_error": "No se pudieron cargar los repositorios para las respuestas PXE: ",
+        "pxe_answer_publish_error": "No se puede preparar la publicación: ",
+        "pxe_answer_publish_wait": "El backend validará la respuesta y el estado activo de PXE antes de publicarla…",
+        "pxe_answer_operation_error": "No se pudo completar la operación de respuesta PXE: ",
+        "pxe_answer_revoke_id_required": "Indica el UUID de la respuesta que quieres revocar.",
+        "pxe_answer_revoking": "Revocando la respuesta PXE y el script iPXE…"
         "validation_result": "Resultado de validación",
         "unattended_pxe_answers": "Respuestas PXE desatendidas",
         "pxe_answers_description": "Validación, publicación y revocación de respuestas de instalación",
@@ -1940,7 +1952,13 @@ GTK_MESSAGES = {
         "pxe_validate_before_start": "Valida un perfil PXE abans d'iniciar els serveis.",
         "pxe_starting_services": "S'estan iniciant els serveis PXE…",
         "pxe_stopping_services": "S'estan aturant els serveis PXE…",
-        "pxe_services_error": "Error en els serveis PXE: "
+        "pxe_services_error": "Error en els serveis PXE: ",
+        "pxe_answer_repositories_error": "No s'han pogut carregar els repositoris per a les respostes PXE: ",
+        "pxe_answer_publish_error": "No es pot preparar la publicació: ",
+        "pxe_answer_publish_wait": "El backend validarà la resposta i l'estat actiu de PXE abans de publicar-la…",
+        "pxe_answer_operation_error": "No s'ha pogut completar l'operació de resposta PXE: ",
+        "pxe_answer_revoke_id_required": "Indica l'UUID de la resposta que vols revocar.",
+        "pxe_answer_revoking": "S'està revocant la resposta PXE i l'script iPXE…"
         "validation_result": "Resultat de la validació",
         "unattended_pxe_answers": "Respostes PXE desateses",
         "pxe_answers_description": "Validació, publicació i revocació de respostes d'instal·lació",
