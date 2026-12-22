@@ -1,0 +1,36 @@
+# Feature traceability
+
+This file is the review index connecting user-visible capabilities to source,
+automated checks and owner-run acceptance. It is intentionally separate from
+the descriptive feature matrix: a feature is not considered verified merely
+because an implementation description exists.
+
+| ID | Capability | Source of implementation | Automated verification | Owner-run acceptance |
+|---|---|---|---|---|
+| F01 | GTK/Weston kiosk and VT ownership | `src/feclora/gui_gtk.py`, `src/feclora/data/feclora-gtk.service`, `kickstart/feclora-live.ks` | `tests/test_kiosk_boot.py`, `tests/test_gtk_frontend.py` | Visible BIOS/UEFI boot, physical keyboard, DRM recovery, tty2 handoff |
+| F02 | GTK language catalog and RTL shell | `src/feclora/ui_catalog.py`, `src/feclora/gui_gtk.py` | `tests/test_ui_catalog.py`, `tests/test_gtk_frontend.py` | Review all visible strings in each shipped locale; physical RTL and keyboard-layout acceptance |
+| F03 | Privileged API contract | `src/feclora/api.py`, `src/feclora/ui_api.py`, `src/feclora/gtk_api.py` | `tests/test_api.py`, `tests/test_gtk_api.py`, `tests/test_ui_api.py` | Fedora Live permissions, sudo allowlist and real device/service integration |
+| F04 | Persistent Server deployment lifecycle | `src/feclora/deployment/service.py`, `src/feclora/deployment/coordinator.py`, `src/feclora/deployment/journal.py` | `tests/test_deployment_service.py` | Multi-host deployment, network loss and restart/recovery behavior |
+| F05 | Physical multicast clone | `src/feclora/deployment/service.py`, `src/feclora/deployment/client_service.py`, `src/feclora/network/physical_multicast.py` | `tests/test_api.py`, `tests/test_deployment_service.py`, `tests/test_physical_multicast.py` | Multiple isolated VMs, real IGMP/UDPcast, disposable physical disks and read-back |
+| F06 | GTK/Wayland RPM policy | `build/build-wayland-rpms.sh`, `build/patch-fedora-wayland-spec.py`, `build/verify-wayland-rpms.sh` | `tests/test_wayland_rpm_builder.py`, `tests/test_wayland_spec_patch.py`, `tests/test_wayland_rpm_guard.py` | Fedora 45 Mock builds, inspection of every RPM and complete installed-root dependency audit |
+| F07 | Live ISO assembly | `build/build-iso.sh`, `kickstart/feclora-live.ks` | `tests/test_kiosk_boot.py`, `tests/test_qemu_boot_smoke.py` | Build ISO and visible BIOS/UEFI boot |
+| F08 | Documentation and internal links | `docs/`, `build/check_docs.py` | `tests/test_validation_shell.py` | Periodic external-link review; external sites are not a blocking CI dependency |
+
+## Status vocabulary
+
+Use these terms consistently in this index and the feature matrix:
+
+- **Implemented** — the relevant code exists.
+- **Integrated** — the normal GTK/API workflow reaches the implementation.
+- **Automated** — the named automated tests pass on the exact commit.
+- **Owner-accepted** — the owner has run the listed real-world procedure and
+  recorded evidence against the exact commit.
+
+These are independent states. A feature can be implemented and integrated
+without being automated or owner-accepted. A test file existing is not a
+passing test result. Owner acceptance must never be inferred from CI.
+
+## Maintenance rule
+
+When a feature's source or tests move, update this index in the same commit.
+The validation script checks that every referenced source and test path exists.
