@@ -1009,7 +1009,7 @@ class FecloraGTK:
         self._pxe_profile = None
         self._pxe_pending_profile = None
         self.pxe_start.set_sensitive(False)
-        self.pxe_result.set_text("Perfil PXE no validado.")
+        self.pxe_result.set_text(self.tr("pxe_unvalidated"))
 
     def _pxe_inputs_changed(self, *_args: Any) -> None:
         self._invalidate_pxe_validation()
@@ -1048,11 +1048,11 @@ class FecloraGTK:
                 "max_duration_seconds": int(max_duration_text) if max_duration_text else None,
             }
         except ValueError:
-            self.pxe_result.set_text("Puerto, límite de clientes y duración deben ser números enteros.")
+            self.pxe_result.set_text(self.tr("pxe_integer_fields_required"))
             self.pxe_start.set_sensitive(False)
             self._pxe_profile = None
             return
-        self.pxe_result.set_text("Validando perfil PXE…")
+        self.pxe_result.set_text(self.tr("pxe_validation_in_progress"))
         self.pxe_start.set_sensitive(False)
         self._pxe_profile = None
         self._pxe_validation_generation = getattr(self, "_pxe_validation_generation", 0) + 1
@@ -1071,7 +1071,7 @@ class FecloraGTK:
             return
         self._pxe_profile = profile
         if self._pxe_profile is None:
-            self.pxe_result.set_text("No se conservó el perfil validado; vuelve a validarlo.")
+            self.pxe_result.set_text(self.tr("pxe_validated_profile_lost"))
             return
         self.pxe_start.set_sensitive(True)
         self.pxe_result.set_text(str(result.get("message") or result))
@@ -1081,13 +1081,13 @@ class FecloraGTK:
             return
         self._pxe_profile = None
         self.pxe_start.set_sensitive(False)
-        self.pxe_result.set_text("El perfil PXE no pasó la validación: " + str(error))
+        self.pxe_result.set_text(self.tr("pxe_profile_validation_failed") + str(error))
 
     def _start_pxe_services(self, _button: Gtk.Button) -> None:
         if self._pxe_profile is None:
-            self.pxe_result.set_text("Valida un perfil PXE antes de iniciar servicios.")
+            self.pxe_result.set_text(self.tr("pxe_validate_before_start"))
             return
-        self.pxe_result.set_text("Iniciando servicios PXE…")
+        self.pxe_result.set_text(self.tr("pxe_starting_services"))
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
         profile = dict(self._pxe_profile)
@@ -1098,7 +1098,7 @@ class FecloraGTK:
         )
 
     def _stop_pxe_services(self, _button: Gtk.Button) -> None:
-        self.pxe_result.set_text("Deteniendo servicios PXE…")
+        self.pxe_result.set_text(self.tr("pxe_stopping_services"))
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
         self.api.submit(
@@ -1127,7 +1127,7 @@ class FecloraGTK:
         self._pxe_action_errors.append(str(error))
         if page_generation is not None and (page_generation != self._server_status_page_generation or window_generation != self._page_generation):
             return
-        self.pxe_result.set_text("Error en servicios PXE: " + str(error))
+        self.pxe_result.set_text(self.tr("pxe_services_error") + str(error))
 
     def _refresh_pxe_answer_repositories(self) -> None:
         page_generation = self._server_status_page_generation
