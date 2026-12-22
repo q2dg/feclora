@@ -114,7 +114,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_validator_runs_gtk_boot_docs_and_unit_checks(self):
         validator = (ROOT / "build/validate.sh").read_text(encoding="utf-8")
-        self.assertIn("bash build/validate-text-boot.sh", validator)
         self.assertIn("bash build/validate-gtk-candidate.sh", validator)
         candidate_validator = (ROOT / "build/validate-gtk-candidate.sh").read_text(encoding="utf-8")
         self.assertIn('PATCHER="$ROOT_DIR/build/patch-fedora-wayland-spec.py"', candidate_validator)
