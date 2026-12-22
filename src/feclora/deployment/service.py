@@ -255,9 +255,11 @@ class DeploymentService:
                 and self.job.operation != "clone"):
             raise DeploymentServiceError("persistent unicast save/restore service requires exactly one selected Client")
         if self.job.transport == "multicast" and (
-            self.job.operation != "restore" or len(self.job.authorized_clients) < 2
+            self.job.operation not in {"restore", "clone"} or len(self.job.authorized_clients) < 2
         ):
-            raise DeploymentServiceError("persistent multicast service requires a multi-Client restore job")
+            raise DeploymentServiceError(
+                "persistent multicast service requires a multi-Client restore or physical clone job"
+            )
         if self.job.transport == "multicast":
             try:
                 inspect_multicast_interface(
