@@ -1693,8 +1693,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
         toggle = ast.get_source_segment(self.source, self.methods["_capture_encryption_changed"])
-        self.assertIn('Gtk.CheckButton(label="Cifrar con destinatarios age")', page)
-        self.assertIn('Gtk.CheckButton(label="Cifrar con frase secreta de un solo uso")', page)
+        self.assertIn('Gtk.CheckButton(label=self.tr("cap_age_encrypt"))', page)
+        self.assertIn('Gtk.CheckButton(label=self.tr("cap_passphrase_encrypt"))', page)
         self.assertIn('self.capture_encrypt.connect("toggled", self._capture_encryption_changed)', page)
         self.assertIn('self.capture_passphrase_toggle.connect("toggled", self._capture_encryption_changed)', page)
         self.assertIn("self.capture_passphrase_toggle.set_active(False)", toggle)
@@ -1705,6 +1705,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('if kind == 0 and not qcow2 and self.capture_passphrase_toggle.get_active():', start)
         self.assertIn('params["encrypt_passphrase"] = True', start)
         self.assertIn("capture_passphrase = self.capture_passphrase.get_text()", start)
+
+    def test_operation_catalog_covers_english_spanish_and_catalan(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {"cap_description", "cap_operation", "cap_capture_disk", "cap_restore_disk",
+                    "cap_clone_disk", "cap_confirmation_hint", "cap_age_encrypt",
+                    "cap_passphrase_encrypt", "cap_ddrescue", "cap_execution_tracking",
+                    "cap_start_capture", "cap_cancel_active"}
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
 
 
 
