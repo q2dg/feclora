@@ -1789,7 +1789,7 @@ class FecloraGTK:
             return
         if status.get("operation_id") not in (None, operation_id):
             self._p2v_operation_errors = getattr(self, "_p2v_operation_errors", {})
-            self._p2v_operation_errors[operation_id] = "El estado devuelto pertenece a otra operación."
+            self._p2v_operation_errors[operation_id] = self.tr("p2v_operation_mismatch")
             self.p2v_result.set_text(self.tr('p2v_operation_mismatch') + operation_id + self.tr('p2v_retrying'))
             GLib.timeout_add_seconds(
                 5, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
@@ -2202,7 +2202,7 @@ class FecloraGTK:
                 ", ".join(f"{mac}: {state.get('state', '—')}" for mac, state in clients.items()) or self.tr('remote_job_no_clients'),
                 item.get("event_count") or 0,
             )
-        self._history_page(self.tr('remote_job_history_description'), ("ID", "Operación", "Imagen/origen", "Destino", "Transporte", "Estado", "Clientes", "Eventos"), "deployment_jobs", "jobs", render)
+        self._history_page(self.tr('remote_job_history_description'), ("ID",) + tuple(self.tr(key) for key in ("remote_job_history_column_operation", "remote_job_history_column_image_source", "remote_job_history_column_destination", "remote_job_history_column_transport", "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events")), "deployment_jobs", "jobs", render)
         title = Gtk.Label(label=self.tr('remote_job_create_import_title'), xalign=0)
         title.add_css_class("heading")
         self.page_body.append(title)

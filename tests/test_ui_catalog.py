@@ -226,7 +226,10 @@ class UICatalogTests(unittest.TestCase):
             "remote_job_definition_object_required", "pxe_answer_local_path_required", "pxe_answer_size_invalid",
             "pxe_answer_url_and_job_required", "pxe_answer_repository_fields_required",
             "server_select_active_interface", "capture_no_compatible_images", "sys_host_label",
-            "sys_platform_label", "sys_pxe_label", "sys_interface_prefix", "server_status_failed_prefix",
+            "sys_platform_label", "sys_pxe_label", "sys_interface_prefix",
+            "remote_job_history_column_operation", "remote_job_history_column_image_source",
+            "remote_job_history_column_destination", "remote_job_history_column_transport",
+            "server_status_failed_prefix",
         }
         for _label, code in LANGUAGES:
             with self.subTest(language=code):

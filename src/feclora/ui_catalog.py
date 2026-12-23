@@ -3007,6 +3007,10 @@ GTK_MESSAGES = {
         "sys_platform_label": "System",
         "sys_pxe_label": "PXE",
         "sys_interface_prefix": "Interface",
+        "remote_job_history_column_operation": "Operation",
+        "remote_job_history_column_image_source": "Image/source",
+        "remote_job_history_column_destination": "Destination",
+        "remote_job_history_column_transport": "Transport",
         "screen_not_migrated": "This screen has not been migrated yet. Its operations remain available in the production interface.",
     },
     "es": {
@@ -3184,6 +3188,10 @@ GTK_MESSAGES = {
         "sys_platform_label": "Sistema",
         "sys_pxe_label": "PXE",
         "sys_interface_prefix": "Interfaz",
+        "remote_job_history_column_operation": "Operación",
+        "remote_job_history_column_image_source": "Imagen/origen",
+        "remote_job_history_column_destination": "Destino",
+        "remote_job_history_column_transport": "Transporte",
         "screen_not_migrated": "Esta pantalla aún no se ha migrado. Sus operaciones siguen disponibles en la interfaz de producción.",
     },
     "ca": {
@@ -3361,6 +3369,10 @@ GTK_MESSAGES = {
         "sys_platform_label": "Sistema",
         "sys_pxe_label": "PXE",
         "sys_interface_prefix": "Interfície",
+        "remote_job_history_column_operation": "Operació",
+        "remote_job_history_column_image_source": "Imatge/origen",
+        "remote_job_history_column_destination": "Destinació",
+        "remote_job_history_column_transport": "Transport",
         "screen_not_migrated": "Aquesta pantalla encara no s'ha migrat. Les operacions continuen disponibles a la interfície de producció.",
     },
 }

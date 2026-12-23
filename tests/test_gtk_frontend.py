@@ -234,7 +234,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_capture_completion_refreshes_inventory_and_image_catalog(self):
         status = ast.get_source_segment(self.source, self.methods["_show_capture_status"])
         self.assertIn('status.get("operation_id") not in (None, operation_id)', status)
-        self.assertIn('message = "El estado devuelto pertenece a otra operación; se reintentará la consulta."', status)
+        self.assertIn('message = self.tr("capture_status_wrong_operation")', status)
         self.assertIn("self._capture_action_errors[operation_id] = message", status)
         terminal = status[status.index('if state in {"completed", "failed", "cancelled", "interrupted"}:'):]
         self.assertIn('if state == "completed":', terminal)
@@ -404,7 +404,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_disk_capture_status_identity_mismatch_retries_original_operation(self):
         status = ast.get_source_segment(self.source, self.methods["_show_capture_status"])
         self.assertIn('status.get("operation_id") not in (None, operation_id)', status)
-        self.assertIn("se reintentará la consulta", status)
+        self.assertIn('self.tr("capture_status_wrong_operation")', status)
         self.assertIn("self._poll_capture_status(operation_id, page_generation)", status)
         self.assertIn("self._capture_view_is_current(page_generation, operation_id)", status)
 
@@ -504,7 +504,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         server_part = ast.get_source_segment(self.source, self.methods["_server_status_part"])
         self.assertIn("selected == 0", selected_server)
         self.assertIn("interfaces[selected - 1]", selected_server)
-        self.assertIn('"Selecciona interfaz/dirección activa…"', server_part)
+        self.assertIn('self.tr("server_select_active_interface")', server_part)
 
     def test_repository_page_lists_remote_and_s3_storage_state(self):
         self.assertIn('"remote_repositories"', self.source)
