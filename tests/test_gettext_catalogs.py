@@ -40,6 +40,20 @@ class GettextCatalogTests(unittest.TestCase):
                 self.assertTrue(set(TRANSLATION_SOURCES[code]).issubset(english_keys))
                 self.assertNotEqual(TRANSLATION_SOURCES[code], TRANSLATION_SOURCES["en"])
 
+    def test_catalog_refresh_preserves_existing_po_translations(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fr.po"
+            path.write_text(
+                'msgid ""\nmsgstr ""\n\n'
+                'msgid "sample_key"\nmsgstr "Traduction existante"\n',
+                encoding="utf-8",
+            )
+            values = EXPORTER.translation_values(
+                "fr", path, {"sample_key": "Seed value", "new_key": "New seed"}
+            )
+        self.assertEqual(values["sample_key"], "Traduction existante")
+        self.assertEqual(values["new_key"], "New seed")
+
     def test_po_export_round_trips_quotes_and_newlines(self):
         source = {"sample_key": 'A "quoted" value\nwith a second line'}
         rendered = EXPORTER.render_catalog("en", source, {})
