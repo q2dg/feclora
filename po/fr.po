@@ -3541,20 +3541,20 @@ msgstr "Renouvellement TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Saisissez exactement RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Saisissez exactement ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Réponses PXE sans surveillance"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Valider le profil"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Résultat de la validation"
