@@ -1265,7 +1265,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         required = {"repo_description", "repo_status", "repo_querying", "repo_inventory",
                     "repo_legacy_p2v", "repo_management", "repo_remote_types",
                     "repo_s3_repositories", "repo_systemd_credentials", "repo_remove_phrase",
-                    "repo_save_sshfs", "repo_save_s3", "repo_remove_credential"}
+                    "repo_save_sshfs", "repo_save_s3", "repo_remove_credential",
+                    "repo_s3_required_fields", "remote_job_scp_sshfs_required",
+                    "remote_job_select_valid_source"}
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
@@ -1834,6 +1836,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("credential_refs", remove)
         self.assertIn('credentials_by_identity[0].get("path") in refs', remove)
         self.assertIn("self.tr('repo_credential_in_use')", remove)
+        self.assertIn('self.tr("repo_s3_required_fields")', self.source)
+        self.assertIn('self.tr("remote_job_scp_sshfs_required")', self.source)
+        self.assertIn('self.tr("remote_job_select_valid_source")', self.source)
         completed = ast.get_source_segment(self.source, self.methods["_repository_action_done"])
         self.assertIn("self.credential_confirmation.set_text", completed)
 
