@@ -2761,63 +2761,63 @@ msgstr "유효한 작업을 선택하세요."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "이 작업을 수행하려면 마운트가 해제된 상태여야 합니다."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "{identifier}에 대해 {action} 실행 중…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "적용"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "버킷"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "확인"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "유효한 ID, 유형 및 원본 파일 경로를 입력하세요."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "자격 증명 ID"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "암호화된 자격 증명 가져오는 중…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "제거할 수 없습니다. 자격 증명이 저장소에서 참조되고 있습니다."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "선택한 자격 증명이 유효하지 않습니다."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "자격 증명 유형"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "자격 증명 제거 중; 백엔드가 참조를 다시 확인합니다…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "자격 증명을 선택하세요."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "자격 증명을 더 이상 사용할 수 없습니다."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "보호된 자격 증명 파일을 가져오고 수명 주기를 관리합니다."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
