@@ -63,6 +63,27 @@ class KeyboardLayoutTests(unittest.TestCase):
                  patch("feclora.system_preferences.os.lstat", side_effect=trusted_lstat):
                 self.assertEqual(get_keyboard_layout()["layout"], "ca")
 
+    def test_reads_saved_brazilian_portuguese_keyboard_layout_id(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config = Path(directory) / "keyboard-layout.conf"
+            config.write_text("FECLORA_KEYBOARD_LAYOUT=pt_BR\\n")
+            original_lstat = os.lstat
+
+            def trusted_lstat(path):
+                info = original_lstat(path)
+                if Path(path) == config:
+                    return type("TrustedStat", (), {
+                        "st_mode": stat.S_IFREG | 0o644,
+                        "st_uid": 0,
+                        "st_size": info.st_size,
+                    })()
+                return info
+
+            with patch("feclora.system_preferences.KEYBOARD_CONFIG", config), \\
+                 patch("feclora.system_preferences.VCONSOLE_CONFIG", config.parent / "missing-vconsole.conf"), \\
+                 patch("feclora.system_preferences.os.lstat", side_effect=trusted_lstat):
+                self.assertEqual(get_keyboard_layout()["layout"], "pt_BR")
+
     def test_reports_command_failure(self):
         result = Mock(returncode=1, stdout="", stderr="missing keymap")
         with patch("feclora.system_preferences.subprocess.run", return_value=result):
