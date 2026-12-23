@@ -1237,7 +1237,7 @@ msgstr "Нет доступных образов"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Не удалось выполнить операцию с образом: "
 
 #. English source: Operation status
 msgid "image_operation_status"
@@ -1253,7 +1253,7 @@ msgstr "Раздел"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
@@ -1261,15 +1261,15 @@ msgstr "Путь внутри файловой системы"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Не удалось запросить ход выполнения; задание сохраняет свой идентификатор: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "только для чтения"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "Восстановление отслеживания извлечения "
 
 #. English source: Repository
 msgid "image_repository"
@@ -1277,7 +1277,7 @@ msgstr "Репозиторий"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Не удалось запросить выбранный репозиторий: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
@@ -1293,7 +1293,7 @@ msgstr "Состояние операций и содержимое провер
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
@@ -1333,7 +1333,7 @@ msgstr "Возвращённое состояние относится к дру
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Результат проверки: "
 
 #. English source: Verified table
 msgid "image_verified_table"
@@ -1341,7 +1341,7 @@ msgstr "Проверенная таблица"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Проверка всех артефактов и хешей…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
@@ -1349,7 +1349,7 @@ msgstr "Проверить целостность полностью"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Проверка манифеста и таблицы разделов…"
 
 #. English source: Images
 msgid "images"
@@ -1361,15 +1361,15 @@ msgstr "Первоначальная настройка"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Ошибки проверки"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "ошибки проверки"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "Затронутые записи нельзя возобновлять или повторять до ручной проверки."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
