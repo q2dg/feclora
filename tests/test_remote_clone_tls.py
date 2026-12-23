@@ -51,6 +51,18 @@ class ServerAuthenticatedTlsTests(unittest.TestCase):
                         )
                 connect.assert_not_called()
 
+    def test_client_rejects_invalid_connect_poll_interval_before_connecting(self):
+        for interval in (float("nan"), float("inf"), 0.01, 5.01, 10 ** 1000, True):
+            with self.subTest(interval=interval):
+                with patch("feclora.network.tls.socket.create_connection") as connect:
+                    with self.assertRaises(ValueError):
+                        connect_tls(
+                            Mock(), "source.example", 9443,
+                            expected_peer_identity="DNS:source.example",
+                            connect_poll_interval=interval,
+                        )
+                connect.assert_not_called()
+
     def test_client_rejects_invalid_port_before_connecting(self):
         for port in (0, 65536, True, "9443"):
             with self.subTest(port=port):
