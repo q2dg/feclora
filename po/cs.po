@@ -2941,63 +2941,63 @@ msgstr "Připojit"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Režim připojení"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Připojeno"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "připojeno a ověřeno"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Název"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "ID nového obrazu Feclora"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Cíl (volitelné; prázdné = místní úložiště)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "Výsledek P2V"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Oprávnění"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Port"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Port musí být celé číslo."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Port musí být v rozsahu 1 až 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Předpona"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Předpona (volitelné)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Poskytovatel"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Neznámý poskytovatel úložiště."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
