@@ -652,15 +652,11 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
                 st_dev=info.st_dev, st_ino=info.st_ino,
             )
-            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \
-            def fake_lstat(path):
-                if Path(path) == request_path:
-                    return root_owned_info
-                raise FileNotFoundError(path)
-            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \\
-                 mock.patch("feclora.deployment.client_service._ensure_directory"), \\
-                 mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
-                mark_client_job_interrupted(JOB_ID)
+            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
+                with mock.patch("feclora.deployment.client_service._ensure_directory"):
+                    with mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info):
+                        with mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
+                            mark_client_job_interrupted(JOB_ID)
             status = json.loads(status_path.read_text(encoding="utf-8"))
             self.assertEqual(status["phase"], "interrupted")
             self.assertFalse(status["success"])
@@ -683,11 +679,11 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
                 st_dev=info.st_dev, st_ino=info.st_ino,
             )
-            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \
-                 mock.patch("feclora.deployment.client_service._ensure_directory"), \
-                 mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info), \
-                 mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
-                mark_client_job_interrupted(JOB_ID)
+            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
+                with mock.patch("feclora.deployment.client_service._ensure_directory"):
+                    with mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info):
+                        with mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
+                            mark_client_job_interrupted(JOB_ID)
             self.assertEqual(json.loads(status_path.read_text(encoding="utf-8")), original)
 
     def test_process_exit_marks_request_interrupted_if_service_never_wrote_status(self):
@@ -701,10 +697,16 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
                 st_dev=info.st_dev, st_ino=info.st_ino,
             )
-            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \
-                 mock.patch("feclora.deployment.client_service._ensure_directory"), \
-                 mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info):
-                mark_client_job_interrupted(JOB_ID)
+
+            def fake_lstat(candidate):
+                if Path(candidate) == request_path:
+                    return root_owned_info
+                raise FileNotFoundError(candidate)
+
+            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
+                with mock.patch("feclora.deployment.client_service._ensure_directory"):
+                    with mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
+                        mark_client_job_interrupted(JOB_ID)
             status_path = root / f"{JOB_ID}.status.json"
             status = json.loads(status_path.read_text(encoding="utf-8"))
             self.assertEqual(status["phase"], "interrupted")
