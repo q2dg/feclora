@@ -2501,63 +2501,63 @@ msgstr "Обновить состояние"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "Действие"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "Активировать задание"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "Отменить задание"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "Удалённое действие не завершилось: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "Согласовать задание"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "Выполнение {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "Запустить службу"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "Запросить состояние"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "Остановить службу"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "Проверить состояние|Запустить службу|Обновить состояние|Активировать задание|Отменить задание|Остановить службу|Согласовать прерванную операцию"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "Задание должно быть создано; введите точно: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "Бэкенд не вернул допустимое определение."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "Проверка активных обработчиков и клиентов перед остановкой…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "Подтверждение"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "Точная фраза, требуемая для выбранного действия"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
