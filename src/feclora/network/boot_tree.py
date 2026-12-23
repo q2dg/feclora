@@ -143,14 +143,14 @@ def render_unattended_answer_ipxe_script(
         raise LiveBootAssetError("PXE answer URL is not a plain Caddy answer URL")
     live_base = f"http://{parsed}:{http_port}/live"
     return (
-        "#!ipxe\\n"
+        "#!ipxe\n"
         f"kernel {live_base}/vmlinuz root=live:{live_base}/squashfs.img ro rd.live.image "
         f"ip=dhcp rd.neednet=1 feclora.pxe_mode=unattended-answer "
         f"feclora.pxe_job_id={canonical_job_id} "
         "feclora.pxe_client_mac=${net0/mac} "
-        f"feclora.pxe_answer_url={answer_url}\\n"
-        f"initrd {live_base}/initrd.img\\n"
-        "boot\\n"
+        f"feclora.pxe_answer_url={answer_url}\n"
+        f"initrd {live_base}/initrd.img\n"
+        "boot\n"
     )
 
 
@@ -168,13 +168,13 @@ def render_unattended_answer_admission_ipxe_script(
         raise LiveBootAssetError("PXE HTTP port is invalid")
     admission_url = f"http://{parsed}:{http_port}/pxe/admit/${{net0/mac}}"
     return (
-        "#!ipxe\\n"
-        "dhcp\\n"
-        f"chain {admission_url} || goto admission_denied\\n"
-        "exit\\n"
-        ":admission_denied\\n"
-        "echo PXE Server refused this client or its admission window has closed.\\n"
-        "shell\\n"
+        "#!ipxe\n"
+        "dhcp\n"
+        f"chain {admission_url} || goto admission_denied\n"
+        "exit\n"
+        ":admission_denied\n"
+        "echo PXE Server refused this client or its admission window has closed.\n"
+        "shell\n"
     )
 
 
@@ -284,7 +284,7 @@ def revoke_unattended_answer_ipxe_script(http_root: str, job_id: str) -> bool:
         wrapper_content = contents["unattended-answer.ipxe"]
         if (boot_content.count(f"feclora.pxe_job_id={canonical_job_id}") != 1
                 or f"/answers/{canonical_job_id}/answer.json" not in boot_content
-                or not wrapper_content.startswith("#!ipxe\\n")
+                or not wrapper_content.startswith("#!ipxe\n")
                 or "/pxe/admit/${net0/mac}" not in wrapper_content):
             raise LiveBootAssetError("unattended answer boot scripts belong to a different job; refusing to revoke them")
         wrapper.unlink()
