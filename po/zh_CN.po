@@ -1625,235 +1625,235 @@ msgstr "操作"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "注意：在手动检查之前，请勿重复受影响的操作。"
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " 字节"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "只有输入准确短语 CANCEL <operation_id> 后，请求才会被接受。"
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "无法请求取消 "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "受控取消"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "已请求取消 "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "取消响应与请求的操作不匹配。"
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · 操作可能仍处于活动状态；可以重试。"
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "取消所选操作"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "未能确认取消 "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "；worker 可能需要一些时间才能停止。系统将检查最终状态。"
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "操作 "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " 已取消。"
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "所选操作不支持取消。"
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "本地操作的持久历史记录，包括错误和终止状态。"
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "详细信息"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "在检查错误得到审查之前，请勿重复受影响的操作。"
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "没有已注册的操作"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "执行本地操作后，它们将显示在此处。"
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "准确确认"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "在审查这些错误之前，请勿重复受影响的操作。"
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "后端无法完整检查的记录。"
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "检查错误"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "最近事件"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "本地操作"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "部分记录需要手动检查"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "后端未报告检查错误。"
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "没有已注册的操作"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "所选操作无法取消"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "目标位置可能已被部分修改"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "进度"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "正在查询操作…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "无法读取操作日志："
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "无法读取日志"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "正在读取持久日志…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "刷新日志"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "刷新历史记录"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "已注册的操作"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "已注册的操作"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "空状态和结果将分别显示。"
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "请求取消"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "选择操作…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "没有已注册的操作"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "请选择一项已注册的操作。"
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "状态"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "日志状态"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "查询本地操作的持久历史记录。"
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "操作摘要"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "请准确输入："
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "没有详细信息的检查错误"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "未知记录"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "未知"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "可选 IPv4 DNS 服务器"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "可选 IPv4 网关"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "最大客户端数（可选）"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "最长持续时间（秒，可选）"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,31 +1861,31 @@ msgstr "概览"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "系统状态、角色配置和本地服务。"
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr "。正在检查进度…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "请选择有效的目标仓库。"
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "正在请求从 S3 导出 P2V…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "请选择有效的文件仓库。"
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "请输入源 QCOW2 映像和新映像的有效 ID。"
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "正在请求导入 P2V…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
