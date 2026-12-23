@@ -3894,7 +3894,7 @@ class FecloraGTK:
         self.image_catalog = []
         self.image_layout = None
         self.image_session_id = ""
-        self.page_description.set_text("Inspección verificada de imágenes de disco, exploración de archivos y extracción de particiones.")
+        self.page_description.set_text(self.tr("image_page_description"))
 
         def add_image_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget, subtitle: str = "") -> Adw.ActionRow:
             row = Adw.ActionRow(title=title, subtitle=subtitle)
@@ -3904,32 +3904,32 @@ class FecloraGTK:
             return row
 
         catalog_group = Adw.PreferencesGroup(
-            title="Repositorio e imagen",
-            description="Selecciona el repositorio y una imagen de disco disponible.",
+            title=self.tr("image_catalog_group"),
+            description=self.tr("image_catalog_group_desc"),
         )
         self.page_body.append(catalog_group)
-        self.image_repository = Gtk.DropDown.new_from_strings(["Cargando repositorios…"])
-        add_image_row(catalog_group, "Repositorio", self.image_repository)
-        self.image_select = Gtk.DropDown.new_from_strings(["Cargando imágenes de disco…"])
-        add_image_row(catalog_group, "Imagen de disco", self.image_select)
+        self.image_repository = Gtk.DropDown.new_from_strings([self.tr("image_loading_repositories")])
+        add_image_row(catalog_group, self.tr("image_repository"), self.image_repository)
+        self.image_select = Gtk.DropDown.new_from_strings([self.tr("image_loading_images")])
+        add_image_row(catalog_group, self.tr("image_disk_image"), self.image_select)
         self.image_catalog_stack = Gtk.Stack()
         self.image_catalog_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         self.image_catalog_stack.add_named(self.image_select, "images")
         self.image_catalog_empty = Adw.StatusPage(
-            title="No hay imágenes de disco",
-            description="Este repositorio todavía no contiene imágenes de disco inspeccionables.",
+            title=self.tr("image_no_disk_images"),
+            description=self.tr("image_no_disk_images_desc"),
             icon_name="drive-harddisk-symbolic",
         )
         self.image_catalog_stack.add_named(self.image_catalog_empty, "empty")
         self.image_catalog_loading = Adw.StatusPage(
-            title="Cargando catálogo",
-            description="Consultando las imágenes disponibles en el repositorio seleccionado.",
+            title=self.tr("image_loading_catalog"),
+            description=self.tr("image_loading_catalog_desc"),
             icon_name="content-loading-symbolic",
         )
         self.image_catalog_stack.add_named(self.image_catalog_loading, "loading")
         self.image_catalog_error = Adw.StatusPage(
-            title="No se pudo cargar el catálogo",
-            description="Comprueba el repositorio y vuelve a seleccionarlo para reintentar.",
+            title=self.tr("image_catalog_load_error"),
+            description=self.tr("image_catalog_load_error_desc"),
             icon_name="dialog-error-symbolic",
         )
         self.image_catalog_stack.add_named(self.image_catalog_error, "error")
@@ -3937,59 +3937,59 @@ class FecloraGTK:
         catalog_group.add(self.image_catalog_stack)
 
         inspect_group = Adw.PreferencesGroup(
-            title="Inspección y verificación",
-            description="Verifica el manifiesto, la tabla de particiones y los hashes de la imagen.",
+            title=self.tr("image_inspection_group"),
+            description=self.tr("image_inspection_group_desc"),
         )
         self.page_body.append(inspect_group)
-        inspect = Gtk.Button(label="Inspeccionar tabla de particiones")
-        add_image_row(inspect_group, "Inspección de estructura", inspect)
+        inspect = Gtk.Button(label=self.tr("image_inspect_partition_table"))
+        add_image_row(inspect_group, self.tr("image_inspect_structure"), inspect)
         inspect.connect("clicked", self._inspect_selected_image)
-        self.image_partition = Gtk.DropDown.new_from_strings(["Inspecciona primero la imagen…"])
-        add_image_row(inspect_group, "Partición", self.image_partition)
-        verify = Gtk.Button(label="Verificar integridad completa")
-        add_image_row(inspect_group, "Verificación de integridad", verify)
+        self.image_partition = Gtk.DropDown.new_from_strings([self.tr("image_select_partition_first")])
+        add_image_row(inspect_group, self.tr("image_partition"), self.image_partition)
+        verify = Gtk.Button(label=self.tr("image_verify_integrity"))
+        add_image_row(inspect_group, self.tr("image_integrity"), verify)
         verify.connect("clicked", self._verify_selected_image)
 
         browse_group = Adw.PreferencesGroup(
-            title="Exploración y descarga",
-            description="Explora el filesystem de una partición verificada y guarda archivos en ~/Downloads.",
+            title=self.tr("image_browse_group"),
+            description=self.tr("image_browse_desc"),
         )
         self.page_body.append(browse_group)
         self.image_browse_path = Gtk.Entry()
         self.image_browse_path.set_text("/")
-        add_image_row(browse_group, "Ruta dentro del filesystem", self.image_browse_path)
-        browse = Gtk.Button(label="Explorar directorio")
-        add_image_row(browse_group, "Exploración", browse)
+        add_image_row(browse_group, self.tr("image_path_inside_fs"), self.image_browse_path)
+        browse = Gtk.Button(label=self.tr("image_browse_directory"))
+        add_image_row(browse_group, self.tr("image_browsing"), browse)
         browse.connect("clicked", self._browse_selected_image)
         self.image_download_path = Gtk.Entry()
-        self.image_download_path.set_placeholder_text("/ruta/al/archivo")
-        add_image_row(browse_group, "Archivo de origen (ruta absoluta)", self.image_download_path)
-        download = Gtk.Button(label="Descargar en ~/Downloads")
-        add_image_row(browse_group, "Descarga segura", download)
+        self.image_download_path.set_placeholder_text(self.tr("image_file_path_hint"))
+        add_image_row(browse_group, self.tr("image_source_file_absolute"), self.image_download_path)
+        download = Gtk.Button(label=self.tr("image_download"))
+        add_image_row(browse_group, self.tr("image_safe_download"), download)
         download.connect("clicked", self._download_selected_image_file)
 
         extraction_group = Adw.PreferencesGroup(
-            title="Extracción de particiones",
-            description="Extrae una partición como imagen en un repositorio montado, verificado y escribible.",
+            title=self.tr("image_extraction_group"),
+            description=self.tr("image_extraction_desc"),
         )
         self.page_body.append(extraction_group)
-        extract = Gtk.Button(label="Extraer partición como imagen")
-        add_image_row(extraction_group, "Iniciar extracción", extract)
+        extract = Gtk.Button(label=self.tr("image_extract_partition"))
+        add_image_row(extraction_group, self.tr("image_start_extraction"), extract)
         extract.connect("clicked", self._extract_selected_partition)
-        self.image_cancel = Gtk.Button(label="Cancelar extracción")
+        self.image_cancel = Gtk.Button(label=self.tr("image_cancel_extraction"))
         self.image_cancel.set_sensitive(False)
-        add_image_row(extraction_group, "Cancelación", self.image_cancel)
+        add_image_row(extraction_group, self.tr("image_cancel"), self.image_cancel)
         self.image_cancel.connect("clicked", self._cancel_image_extraction)
 
         result_group = Adw.PreferencesGroup(
-            title="Resultado y actividad",
+            title=self.tr("image_result_activity"),
             description="Estado de las operaciones y contenido del directorio inspeccionado.",
         )
         self.page_body.append(result_group)
         self.image_result = Gtk.Label(label="", xalign=0)
         self.image_result.set_wrap(True)
         self.image_result.set_selectable(True)
-        result_row = Adw.ActionRow(title="Estado de la operación")
+        result_row = Adw.ActionRow(title=self.tr("image_operation_status"))
         result_row.add_suffix(self.image_result)
         result_group.add(result_row)
         scroller = Gtk.ScrolledWindow()
@@ -4022,7 +4022,7 @@ class FecloraGTK:
         if pending_operation_id:
             self.image_operation_id = pending_operation_id
             self.image_cancel.set_sensitive(True)
-            self.image_result.set_text("Recuperando seguimiento de extracción " + pending_operation_id + "…")
+            self.image_result.set_text(self.tr("image_recover_tracking_prefix") + pending_operation_id + "…")
             self._poll_image_extraction(pending_operation_id, page_generation, window_generation)
 
     def _populate_image_repositories(self, result: dict[str, Any]) -> None:
@@ -4046,11 +4046,11 @@ class FecloraGTK:
             return
         self.image_repositories = self._image_remote_repositories + self._image_s3_repositories
         labels = [
-            str(item.get("id")) + (" · S3" if item.get("_repository_kind") == "s3" else " · " + str(item.get("provider")))
-            + (" · solo lectura" if item.get("read_only") else "")
+            str(item.get("id")) + (" · " + self.tr("image_s3_suffix") if item.get("_repository_kind") == "s3" else " · " + str(item.get("provider")))
+            + (" · " + self.tr("image_read_only_suffix") if item.get("read_only") else "")
             for item in self.image_repositories
         ]
-        self.image_repository.set_model(Gtk.StringList.new(["Repositorio local"] + labels))
+        self.image_repository.set_model(Gtk.StringList.new([self.tr("image_local_repository")] + labels))
         self.image_repository.set_selected(0)
         self.image_repository.connect("notify::selected", self._image_repository_changed)
         self._load_image_catalog()
@@ -4070,7 +4070,7 @@ class FecloraGTK:
         page_generation = self._image_page_generation
         window_generation = self._image_window_page_generation
         self.image_catalog = []
-        self.image_select.set_model(Gtk.StringList.new(["Cargando imágenes…"]))
+        self.image_select.set_model(Gtk.StringList.new([self.tr("image_loading_images")]))
         self.image_select.set_selected(0)
         self._reset_image_layout()
         self.image_catalog_stack.set_visible_child_name("loading")
@@ -4119,13 +4119,13 @@ class FecloraGTK:
     def _verify_selected_image(self, _button: Gtk.Button) -> None:
         image = self._selected_image()
         if not image:
-            self.image_result.set_text("Selecciona una imagen de disco.")
+            self.image_result.set_text(self.tr("image_select_image"))
             return
         params = {"image_id": image["image_id"]}
         repository_id = self._image_repository_id()
         if repository_id:
             params["repository_id"] = repository_id
-        self.image_result.set_text("Verificando todos los artefactos y sus hashes…")
+        self.image_result.set_text(self.tr("image_verify_artifacts"))
         self._image_verification_generation = getattr(self, "_image_verification_generation", 0) + 1
         request_generation = self._image_verification_generation
         page_generation = self._image_page_generation
@@ -4155,7 +4155,7 @@ class FecloraGTK:
         ):
             return
         import json
-        self.image_result.set_text("Resultado de verificación: " + json.dumps(result, ensure_ascii=False))
+        self.image_result.set_text(self.tr("image_verification_result_prefix") + json.dumps(result, ensure_ascii=False))
 
     def _inspect_selected_image(self, _button: Gtk.Button) -> None:
         image = self._selected_image()
@@ -4174,7 +4174,7 @@ class FecloraGTK:
         image_id = image["image_id"]
         # Never leave a previously verified partition table usable when re-inspection starts.
         self._reset_image_layout()
-        self.image_result.set_text("Verificando manifiesto y tabla de particiones…")
+        self.image_result.set_text(self.tr("image_verify_manifest"))
         self.api.submit(
             "inspect_image_layout", params,
             on_success=lambda layout: self._show_image_layout(layout, image_id, repository_id, page_generation, window_generation, catalog_generation, request_generation),
@@ -4266,7 +4266,7 @@ class FecloraGTK:
             return
         self.image_session_id = ""
         self.image_listing.set_text("")
-        self.image_result.set_text("No se pudo explorar la imagen: " + str(error))
+        self.image_result.set_text(self.tr("image_browse_error_prefix") + str(error))
 
     def _show_image_directory(self, result: dict[str, Any]) -> None:
         self.image_session_id = result.get("session_id", "")
@@ -4281,7 +4281,7 @@ class FecloraGTK:
     def _download_selected_image_file(self, _button: Gtk.Button) -> None:
         path = self.image_download_path.get_text().strip()
         if not path.startswith("/") or "\x00" in path:
-            self.image_result.set_text("Indica una ruta absoluta de archivo dentro de la imagen.")
+            self.image_result.set_text(self.tr("image_absolute_path_required"))
             return
         try:
             params = self._image_browse_params(download=True)
@@ -4321,7 +4321,7 @@ class FecloraGTK:
         self._image_download_errors = getattr(self, "_image_download_errors", [])
         self._image_download_errors.append(str(error))
         if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-            self.image_result.set_text("No se pudo descargar el archivo: " + str(error))
+            self.image_result.set_text(self.tr("image_download_error_prefix") + str(error))
 
     def _save_image_download(
         self, result: dict[str, Any], page_generation: int | None = None,
@@ -4335,7 +4335,7 @@ class FecloraGTK:
             self._image_download_errors = getattr(self, "_image_download_errors", [])
             self._image_download_errors.append("El backend devolvió datos de descarga no válidos.")
             if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-                self.image_result.set_text("El backend devolvió datos de descarga no válidos.")
+                self.image_result.set_text(self.tr("image_download_data_invalid"))
             return
         try:
             data = base64.b64decode(encoded, validate=True)
@@ -4381,15 +4381,15 @@ class FecloraGTK:
         repository_id = self._image_repository_id()
         repository = next((item for item in getattr(self, "image_repositories", []) if item.get("id") == repository_id), None)
         if repository and repository.get("read_only"):
-            self.image_result.set_text("La extracción no admite repositorios de solo lectura.")
+            self.image_result.set_text(self.tr("image_extract_readonly"))
             return
         if repository and repository.get("_repository_kind") == "remote" and (not repository.get("mounted") or not repository.get("verified")):
-            self.image_result.set_text("La extracción en un repositorio de archivos requiere montaje e identidad verificados.")
+            self.image_result.set_text(self.tr("image_extract_remote_unverified"))
             return
         params = {"image_id": image["image_id"], "selector": selector}
         if repository_id:
             params["repository_id"] = repository_id
-        self.image_result.set_text("Solicitando extracción de partición…")
+        self.image_result.set_text(self.tr("image_request_extract"))
         self._image_action_generation = getattr(self, "_image_action_generation", 0) + 1
         request_generation = self._image_action_generation
         page_generation = self._image_page_generation
@@ -4417,7 +4417,7 @@ class FecloraGTK:
             return
         self.image_operation_id = operation_id
         self.image_cancel.set_sensitive(True)
-        self.image_result.set_text("Extracción aceptada: " + operation_id)
+        self.image_result.set_text(self.tr("image_extraction_accepted") + operation_id)
         GLib.timeout_add_seconds(1, lambda: self._poll_image_extraction(operation_id, page_generation, window_generation))
 
     def _poll_image_extraction(self, operation_id: str | None = None, page_generation: int | None = None, window_generation: int | None = None) -> bool:
@@ -4437,8 +4437,8 @@ class FecloraGTK:
             return
         if status.get("operation_id") not in (None, operation_id):
             self._image_extraction_errors = getattr(self, "_image_extraction_errors", [])
-            self._image_extraction_errors.append("El estado devuelto pertenece a otra operación.")
-            self.image_result.set_text("El estado consultado no corresponde a la extracción " + operation_id + "; se reintentará.")
+            self._image_extraction_errors.append(self.tr("image_status_mismatch_error"))
+            self.image_result.set_text(self.tr("image_status_mismatch").format(operation_id=operation_id))
             GLib.timeout_add_seconds(
                 5, lambda: self._poll_image_extraction(operation_id, page_generation, window_generation)
             )
@@ -4467,7 +4467,7 @@ class FecloraGTK:
         self._image_extraction_errors.append(str(error))
         if not self._image_view_is_current(page_generation, window_generation) or operation_id != getattr(self, "image_operation_id", None):
             return
-        self.image_result.set_text("No se pudo consultar el progreso; el trabajo conserva su ID: " + str(error))
+        self.image_result.set_text(self.tr("image_progress_query_failed_prefix") + str(error))
         GLib.timeout_add_seconds(5, lambda: self._poll_image_extraction(operation_id, page_generation, window_generation))
 
     def _cancel_image_extraction(self, _button: Gtk.Button) -> None:
@@ -4495,7 +4495,7 @@ class FecloraGTK:
             )
             self.image_catalog_stack.set_visible_child_name("error")
         if hasattr(self, "image_result"):
-            self.image_result.set_text("Operación de imagen fallida: " + str(error))
+            self.image_result.set_text(self.tr("image_operation_failed_prefix") + str(error))
 
     def _populate_capture_devices(self, inventory: dict[str, Any]) -> None:
         self.capture_inventory = inventory
