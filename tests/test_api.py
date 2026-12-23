@@ -1778,6 +1778,25 @@ class APITests(unittest.TestCase):
         self.assertEqual(str(result), "/var/lib/feclora/repositories/images")
         manager.resolve.assert_called_once_with("images", write=True)
 
+    def test_pxe_answer_source_rejects_repository_id_shared_by_filesystem_and_s3(self):
+        from feclora.api import _read_pxe_answer_source
+        s3_manager = Mock()
+        s3_manager.list.return_value = [{"id": "archive"}]
+        filesystem_manager = Mock()
+        filesystem_manager.contains.return_value = True
+        with patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3_manager) as s3, \
+             patch("feclora.api._remote_repository_manager", return_value=filesystem_manager):
+            with self.assertRaisesRegex(APIError, "ambiguous.*filesystem and S3"):
+                _read_pxe_answer_source({
+                    "job_id": "00000000-0000-4000-8000-000000000000",
+                    "source": "repository",
+                    "repository_id": "archive",
+                    "source_path": "answer.json",
+                })
+        filesystem_manager.contains.assert_called_once_with("archive")
+        s3_manager.acquire_usage_lock.assert_not_called()
+        s3_manager.repository.assert_not_called()
+
     def test_pxe_answer_source_rejects_invalid_repository_id_before_provider_io(self):
         from feclora.api import _read_pxe_answer_source
         with patch("feclora.storage.s3_repository_manager.S3RepositoryManager") as manager:
