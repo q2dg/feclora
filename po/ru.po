@@ -185,35 +185,35 @@ msgstr "Выберите совместимый образ."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "Выберите совместимое назначение."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "Сжатие"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "Подтверждение и создание"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "Для разрушительных действий требуется точно ввести фразу, связанную с назначением."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "Введите точно: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "Выберите назначение или образ, чтобы увидеть точную фразу"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "Восстановление ddrescue"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "Создать пакет развертывания"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
@@ -221,11 +221,11 @@ msgstr ""
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "Недопустимый JSON DeploymentJob: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob должен быть объектом JSON."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
@@ -233,23 +233,23 @@ msgstr "Локальное создание образов, восстановл
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "Подтверждение разрушительного действия"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "Обнаружено ({label}): {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "Поддерживаемые устройства"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "Выберите весь диск и введите действительный идентификатор восстановления."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "Диски"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
