@@ -2821,63 +2821,63 @@ msgstr "Εισαγωγή προστατευμένων αρχείων διαπι�
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "Ο ορισμός {provider} φορτώθηκε· αποθηκεύστε τις αλλαγές στη φόρμα."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "Αποθήκευση ορισμού {provider}…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "Απομακρυσμένα αποθετήρια αρχείων και S3 διαθέσιμα στις λειτουργίες."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "Επεξεργασία ορισμού"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "Τελικό σημείο"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "URL τελικού σημείου (προαιρετικό)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "Εξαγωγή"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "Εικόνα QCOW2 προς εξαγωγή"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "Εξαγωγή παλαιού πακέτου P2V από το S3"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "Αποθετήριο S3 προέλευσης για εξαγωγή"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "Εξαγόμενη διαδρομή NFS, κοινόχρηστος πόρος SMB ή διαδρομή SSHFS"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "Εξαγόμενη διαδρομή ή πόρος"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "ID: πεζά γράμματα, αριθμοί και παύλες"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "Αναγνωριστικό"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "Εισαγωγή"
 
 #. English source: Import credential
 msgid "repo_import_credential"
