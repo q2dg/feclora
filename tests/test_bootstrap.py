@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from feclora.deployment.bootstrap import ensure_server_deployment_config
+from feclora.deployment.bootstrap import BootstrapError, ensure_server_deployment_config
 
 
 class OptionalImageSecurityBootstrapTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
                 patch("feclora.deployment.bootstrap.initialize_server_pki", return_value=tls),
                 patch("feclora.deployment.bootstrap.shutil.which", return_value="/usr/bin/age-keygen"),
             ):
-                with self.assertRaisesRegex(Exception, "valid Server recipient"):
+                with self.assertRaisesRegex(BootstrapError, "valid Server recipient"):
                     ensure_server_deployment_config(
                         "192.0.2.10", config_path=str(config), pki_directory=str(pki),
                         repository=str(repository), runner=runner,
