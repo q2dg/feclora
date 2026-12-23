@@ -2289,6 +2289,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         from feclora.storage.s3_repository_manager import S3RepositoryManager
         s3_manager = S3RepositoryManager()
         is_s3 = repository_id is not None and any(item["id"] == repository_id for item in s3_manager.list())
+        if is_s3:
+            _assert_unambiguous_repository_id(repository_id)
         s3_lease = None
         temporary_context = None
         if is_s3:
