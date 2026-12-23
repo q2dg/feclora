@@ -1609,7 +1609,7 @@ msgstr "ワンタイム age パスフレーズ"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "バックエンドから operation_id が返されませんでした。"
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,27 +1621,27 @@ msgstr "操作"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "アクション"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "注意: 手動で検査するまで、影響を受けた操作を繰り返さないでください。"
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " バイト"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "要求は CANCEL <operation_id> という正確なフレーズでのみ受け付けられます。"
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "次の操作のキャンセルを要求できませんでした: "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "制御されたキャンセル"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
@@ -1725,35 +1725,35 @@ msgstr "検査エラー"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "最後のイベント"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "ローカル操作"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "一部のレコードは手動での検査が必要です"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "バックエンドから検査エラーは報告されていません。"
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "登録済みの操作はありません"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "選択した操作はキャンセルできません"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "宛先が部分的に変更されている可能性があります"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "進行状況"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
