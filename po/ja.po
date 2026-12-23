@@ -2881,63 +2881,63 @@ msgstr "インポート"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "認証情報をインポート"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "旧 P2V バンドルをインポート"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "インポート元リポジトリ"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "インストール済み認証情報"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "選択したリポジトリに有効な ID がありません。"
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "リモートインベントリ"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "保護された known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "known_hosts を選択…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "旧 P2V 互換性"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "ファイルリポジトリから旧 QCOW2 バンドルをインポートし、S3 から旧バンドルをエクスポートします。"
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "旧 QCOW2 ID"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "ローカルリポジトリ"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "リポジトリ管理"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "既存の定義を確認、マウント、アンマウント、編集、または削除します。"
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "マウント"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
