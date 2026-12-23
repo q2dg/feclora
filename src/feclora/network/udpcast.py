@@ -740,7 +740,9 @@ def receive_physical_multicast_stream(
             raise
         finally:
             if process is not None and getattr(process, "stdout", None) is not None:
-                try:
-                    process.stdout.close()
-                except OSError:
-                    pass
+                close_stdout = getattr(process.stdout, "close", None)
+                if callable(close_stdout):
+                    try:
+                        close_stdout()
+                    except OSError:
+                        pass
