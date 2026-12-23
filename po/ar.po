@@ -3157,47 +3157,47 @@ msgstr "الخادم أو العنوان"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "بيانات اعتماد SMB محمية"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "اختر بيانات اعتماد SMB…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "يتطلب SMB/CIFS اسم مستخدم وبيانات اعتماد مشفّرة."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "ملف المصدر"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "مسار ملف مصدر محمي"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "صورة QCOW2 المصدر"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "مفتاح SSH محمي"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "اختر مفتاح SSH…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "منفذ SSH/SMB (اختياري)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "مستخدم SSH/SMB"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "يتطلب SSHFS اسم مستخدم ومفتاحًا خاصًا وملف known_hosts محميًا."
 
 #. English source: Repository status
 msgid "repo_status"
@@ -3209,7 +3209,7 @@ msgstr ""
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "بيانات اعتماد systemd مشفّرة"
 
 #. English source: Type
 msgid "repo_type_column"
@@ -3221,15 +3221,15 @@ msgstr "إلغاء التركيب"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "ألغِ التركيب وتحقق من حالة إلغاء التركيب قبل التعديل."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "لا يمكن تعديل تعريف مركّب؛ ألغِ تركيبه أولًا."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "لا يمكن إلغاء تركيب مستودع إلا بعد التحقق من هوية تركيبه."
 
 #. English source: User
 msgid "repo_user"
@@ -3345,23 +3345,23 @@ msgstr ""
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "خدمات PXE وهوية TLS والسلامة التشغيلية"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "عمليات الإعداد الأولي والصيانة المحمية بتأكيد مطابق تمامًا"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "الهوية وشهادات TLS"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "واجهة الخادم"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "جارٍ تحميل الواجهات…"
 
 #. English source: Server recipients
 msgid "server_recipients"
