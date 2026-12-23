@@ -227,6 +227,46 @@ class S3RepositoryTests(unittest.TestCase):
                 )
             self.assertEqual(client.objects, {})
 
+    def test_concurrent_download_publication_accepts_only_identical_existing_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            temporary_file = root / ".artifact.part"
+            destination = root / "artifact.raw"
+            payload = b"same bytes"
+            temporary_file.write_bytes(payload)
+            destination.write_bytes(payload)
+            S3ObjectRepository._link_verified_file(
+                temporary_file, destination, expected_size=len(payload),
+                expected_sha256=hashlib.sha256(payload).hexdigest(),
+                description="artifact",
+            )
+            destination.write_bytes(b"different")
+            with self.assertRaisesRegex(S3RepositoryError, "concurrently created with different content"):
+                S3ObjectRepository._link_verified_file(
+                    temporary_file, destination, expected_size=len(payload),
+                    expected_sha256=hashlib.sha256(payload).hexdigest(),
+                    description="artifact",
+                )
+
+    def test_concurrent_sidecar_publication_accepts_only_identical_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            temporary_file = root / ".metadata.part"
+            destination = root / "image.p2v.json"
+            expected = b'{"image_id":"image"}'
+            temporary_file.write_bytes(expected)
+            destination.write_bytes(expected)
+            S3ObjectRepository._link_verified_bytes(
+                temporary_file, destination, expected,
+                max_bytes=1024, description="local P2V sidecar",
+            )
+            destination.write_bytes(b'{"image_id":"other"}')
+            with self.assertRaisesRegex(S3RepositoryError, "concurrently created with different content"):
+                S3ObjectRepository._link_verified_bytes(
+                    temporary_file, destination, expected,
+                    max_bytes=1024, description="local P2V sidecar",
+                )
+
     def test_s3_download_refuses_insecure_existing_directory_without_chmod(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
