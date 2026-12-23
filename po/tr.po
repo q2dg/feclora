@@ -3125,23 +3125,23 @@ msgstr "SSHFS tanımını kaydet"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "Kimlik bilgisi seç…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "Seçmek için yenile…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "Depo seç…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "Bir depo seçin."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "S3 deposu seç…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
@@ -3149,11 +3149,11 @@ msgstr ""
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "Sunucu"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "Sunucu veya adres"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
@@ -3201,7 +3201,7 @@ msgstr ""
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "Depo durumu"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
@@ -3213,11 +3213,11 @@ msgstr ""
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "Tür"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "Bağlantıyı kaldır"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
@@ -3233,11 +3233,11 @@ msgstr ""
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "Kullanıcı"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "Doğrulandı"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3249,15 +3249,15 @@ msgstr ""
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "Dosya ve S3 depoları yükleniyor…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "Depo"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "İstek durumu"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,7 +3265,7 @@ msgstr "Geri yükleme profilleri"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "Sonuç"
 
 #. English source: Revocation
 msgid "revocation"
@@ -3381,7 +3381,7 @@ msgstr ""
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Hizmetler"
 
 #. English source: Start PXE services
 msgid "start_pxe"
@@ -3389,7 +3389,7 @@ msgstr ""
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Durum"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
@@ -3405,7 +3405,7 @@ msgstr ""
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Özet"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
@@ -3557,4 +3557,4 @@ msgstr ""
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Doğrulama sonucu"
