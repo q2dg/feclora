@@ -185,8 +185,28 @@ def _write_private_json(path: Path, value: dict[str, Any]) -> None:
 def mark_client_job_interrupted(job_id: str) -> None:
     """Mark a nonterminal Client record after its systemd process has exited."""
     _ensure_directory()
-    _request_path, status_path, _lock_path = _job_paths(job_id)
+    request_path, status_path, _lock_path = _job_paths(job_id)
     if not os.path.lexists(status_path):
+        # systemd can fail before ExecStart creates the first status document
+        # (for example, an ExecStartPre or interpreter failure). Do not leave
+        # the durable request looking queued or let O_EXCL block a later retry.
+        try:
+            request_info = os.lstat(request_path)
+        except FileNotFoundError:
+            return
+        if (not stat.S_ISREG(request_info.st_mode) or stat.S_ISLNK(request_info.st_mode)
+                or request_info.st_uid != 0 or request_info.st_mode & 0o077
+                or request_info.st_size > 8192):
+            raise ClientJobServiceError("pending Client job request is unsafe during interruption recovery")
+        status = {
+            "schema_version": 1, "job_id": job_id, "phase": "interrupted",
+            "target_description": None, "progress": None, "network_interface": None,
+            "multicast_warnings": [], "success": False,
+            "detail": "Client service exited before its initial status was written. No automatic reconnect or storage resume was attempted.",
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+        }
+        _write_private_json(status_path, status)
+        request_path.unlink()
         return
     status = _read_private_json(status_path, limit=16384)
     if status.get("phase") not in TERMINAL_PHASES:
