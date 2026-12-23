@@ -383,6 +383,40 @@ class PhysicalMulticastProcessTests(unittest.TestCase):
         self.assertTrue(result["verified"])
         self.assertEqual(ready, [True])
 
+    def test_receiver_times_out_when_multicast_stream_stalls(self):
+        read_fd, write_fd = os.pipe()
+        stdout = os.fdopen(read_fd, "rb", buffering=0)
+        state = {"returncode": None, "terminated": False}
+        class Process:
+            def __init__(self, **kwargs):
+                self.stdout = stdout
+            def poll(self):
+                return state["returncode"]
+            def terminate(self):
+                state["terminated"] = True
+                state["returncode"] = -15
+                os.close(write_fd)
+            def wait(self, **kwargs):
+                return state["returncode"]
+            def kill(self):
+                state["returncode"] = -9
+        self.addCleanup(lambda: stdout.close() if not stdout.closed else None)
+        with self.assertRaisesRegex(UDPcastError, "idle for 1 seconds"):
+            receive_physical_multicast_stream(
+                lambda view: len(view), lambda: None, lambda count: b"",
+                expected_bytes=4, expected_sha256=hashlib.sha256(b"data").hexdigest(),
+                config=UDPcastConfig(
+                    self.config.interface, self.config.data_group, self.config.rendezvous_group,
+                    portbase=self.config.portbase, ttl=self.config.ttl,
+                    max_bitrate=self.config.max_bitrate, fec=self.config.fec,
+                    min_receivers=self.config.min_receivers, max_wait_seconds=1,
+                ),
+                udp_receiver="/usr/bin/udp-receiver",
+                runner_popen=lambda argv, **kwargs: Process(**kwargs),
+                firewall=self.firewall,
+            )
+        self.assertTrue(state["terminated"])
+
     def test_receiver_terminates_process_when_progress_callback_fails(self):
         payload = b"receiver-callback-failure"
         state = {"returncode": None, "terminated": False}
