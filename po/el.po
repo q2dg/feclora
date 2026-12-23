@@ -421,39 +421,39 @@ msgstr "Αναλογική επαναφορά σε μικρότερο δίσκο
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "Δίσκοι προέλευσης για αναλογική επαναφορά"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "Ερώτημα απογραφής…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Λήψη ροής Btrfs"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "Ληφθέν γονικό στοιχείο (προαιρετικό)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "Διαδρομή ληφθέντος υποτόμου (προαιρετική)"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "Ανάκτηση δίσκου με ddrescue"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "Δημιουργία τεχνουργημάτων ανάκτησης και ανάπτυξης"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "Οριστικοποίηση ανάκτησης"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "Αναγνωριστικό ανάκτησης"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"

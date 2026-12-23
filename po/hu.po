@@ -421,39 +421,39 @@ msgstr "Arányos visszaállítás kisebb lemezre"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "Forráslemezek arányos visszaállításhoz"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "Leltár lekérdezése…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Btrfs-adatfolyam fogadása"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "Fogadott szülő (nem kötelező)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "Fogadott alkötet útvonala (nem kötelező)"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "Lemez helyreállítása ddrescue használatával"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "Helyreállítási és telepítési összetevők létrehozása"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "Helyreállítás véglegesítése"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "Helyreállítási azonosító"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
