@@ -3157,47 +3157,47 @@ msgstr "Сървър или адрес"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Защитени идентификационни данни за SMB"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "Изберете SMB идентификационни данни…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS изисква потребителско име и криптирани идентификационни данни."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Файл източник"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Защитен път до изходния файл"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "Изходен QCOW2 образ"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Защитен SSH ключ"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "Изберете SSH ключ…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB порт (незадължителен)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB потребител"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS изисква потребителско име, частен ключ и защитен known_hosts."
 
 #. English source: Repository status
 msgid "repo_status"
@@ -3209,7 +3209,7 @@ msgstr ""
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Криптирани идентификационни данни на systemd"
 
 #. English source: Type
 msgid "repo_type_column"
@@ -3221,15 +3221,15 @@ msgstr "Демонтиране"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Демонтирайте и проверете състоянието преди редактиране."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "Монтирана дефиниция не може да се редактира; първо я демонтирайте."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Хранилище може да се демонтира само след проверка на идентичността на монтирането."
 
 #. English source: User
 msgid "repo_user"
@@ -3345,23 +3345,23 @@ msgstr ""
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE услуги, TLS идентичност и оперативно състояние"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Първоначална настройка и поддръжка, защитени с точно потвърждение"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Идентичност и TLS сертификати"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Сървърен интерфейс"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Зареждане на интерфейсите…"
 
 #. English source: Server recipients
 msgid "server_recipients"
