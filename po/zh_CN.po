@@ -2673,63 +2673,63 @@ msgstr "仓库"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "请选择仓库和相对路径。"
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "结果"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "保存定义"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "SCP 需要具有受保护 SSH 凭据的 SSHFS 仓库。"
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "选择作业…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr ""
+msgstr "请选择已持久化的作业。"
 
 #. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr ""
+msgstr "选择仓库…"
 
 #. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr ""
+msgstr "请选择有效的来源。"
 
 #. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr ""
+msgstr "请选择有效的来源。"
 
 #. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr ""
+msgstr "只有新的、未中断的定义才能启动服务。"
 
 #. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr ""
+msgstr "无法停止活动的 worker 或客户端操作。"
 
 #. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr ""
+msgstr "请输入 HTTP 或 HTTPS URL。"
 
 #. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr ""
+msgstr "保存前验证 JSON"
 
 #. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr ""
+msgstr "验证并保存 JSON 定义"
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr ""
+msgstr "正在验证并保存定义；不会启动任何服务…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2737,203 +2737,203 @@ msgstr "远程任务"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "续订证书"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "续订确认"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "操作"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "仓库操作已完成："
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "仓库操作失败："
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "请选择有效的操作。"
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "此操作要求仓库处于已卸载状态。"
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "正在为 {identifier} 执行 {action}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "应用"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "存储桶"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "检查"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "请输入有效的 ID、类型和源文件路径。"
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "凭据 ID"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "正在导入加密凭据…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "无法删除：某个仓库正在引用此凭据。"
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "所选凭据无效。"
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "凭据类型"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "正在删除凭据；后端将再次检查其引用…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "请选择凭据。"
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "该凭据已不可用。"
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "导入受保护的凭据文件并管理其生命周期。"
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "已加载 {provider} 定义；请在表单中保存更改。"
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "正在保存 {provider} 定义…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "供操作使用的远程文件仓库和 S3 仓库。"
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "编辑定义"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "端点"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "端点 URL（可选）"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "导出"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "要导出的 QCOW2 映像"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "从 S3 导出旧版 P2V 包"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "用于导出的源 S3 仓库"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "导出的 NFS 路径、SMB 共享或 SSHFS 路径"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "导出的路径或资源"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "ID：小写字母、数字和连字符"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "标识符"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "导入"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "导入凭据"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "导入旧版 P2V 包"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "用于导入的源仓库"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "已安装的凭据"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "所选仓库没有有效的 ID。"
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "远程清单"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "受保护的 known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "选择 known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "旧版 P2V 兼容性"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "从文件仓库导入旧版 QCOW2 包；从 S3 导出旧版包。"
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "旧版 QCOW2 标识符"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "本地仓库"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "仓库管理"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "检查、挂载、卸载、编辑或删除现有定义。"
 
 #. English source: Mount
 msgid "repo_mount"
