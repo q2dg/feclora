@@ -17,7 +17,7 @@ def feature_table_errors(lines: list[str]) -> list[str]:
     errors: list[str] = []
     previous_row: int | None = None
     for line_number, line in enumerate(lines, 1):
-        if not re.match(r"^\\| F[0-9]{2} \\|", line):
+        if not re.match(r"^\| F[0-9]{2} \|", line):
             continue
         if previous_row is not None and line_number != previous_row + 1:
             errors.append(
