@@ -3355,9 +3355,15 @@ for _code, _messages in MESSAGES.items():
 for _code, _messages in GTK_MESSAGES.items():
     TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 
-# Every advertised locale has a complete, validated gettext catalog.
-# Keep the operator language selector aligned with the full translation set.
-UI_LANGUAGES = LANGUAGES
+# Only native-speaker-reviewed locales are shipped in the production UI.
+# Other complete PO catalogs remain drafts until their translations are reviewed.
+_SHIPPED_UI_LOCALES = frozenset({
+    "en", "es", "ca", "gl", "eu", "fr", "de", "it", "pt", "pt_BR",
+    "zh_CN", "pl", "nl", "sv", "fi",
+})
+UI_LANGUAGES = tuple(
+    (label, code) for label, code in LANGUAGES if code in _SHIPPED_UI_LOCALES
+)
 
 for _code, _messages in MESSAGES.items():
     MESSAGES[_code] = {
