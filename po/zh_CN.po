@@ -1889,263 +1889,263 @@ msgstr "正在请求导入 P2V…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "请输入有效的旧版 QCOW2 映像 ID。"
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "P2V 操作已接受："
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "返回的状态与操作不匹配："
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "P2V 操作 "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "P2V 操作 "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "无法查询 P2V 进度；保留操作 ID "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "；正在重试。"
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "请选择可写的 S3 源仓库。"
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "无法启动 P2V 操作："
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "路径或 URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "不进行更改的预检"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "准备 TLS 身份"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "通过特权 API 查询的状态"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "可用"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "后端未返回 operation_id。"
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "取消活动操作"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "请求取消恢复"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "准确确认"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "必须与所选目标位置匹配。"
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "已使用"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "创建配置"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "配置定义"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "创建配置不会启动恢复操作。"
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "磁盘"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "请输入配置名称和到期时间。"
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "执行恢复配置"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "正在请求执行一次性配置…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "受控执行"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "执行前必须准确确认检测到的物理磁盘。"
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "到期时间"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "日期必须在未来，并包含时区。"
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "ISO-8601 到期时间无效："
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "带时区的 ISO-8601 日期。"
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "正在加载磁盘…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "正在加载配置…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "正在加载仓库…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "配置名称"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "描述性配置名称"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "没有匹配项"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "没有可用配置"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "没有 RAW 磁盘映像"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "没有具有稳定身份的磁盘"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "没有有效的仓库"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "请选择有效的仓库。"
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "配置必须可用，并且必须准确确认检测到的磁盘："
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "配置操作失败："
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "与物理磁盘身份和到期时间绑定的一次性恢复配置。"
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "请选择配置的持久化仓库。"
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "RAW 磁盘映像"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "正在恢复恢复操作跟踪 "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "持久化仓库"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "必须已挂载、已验证且可写。"
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
-msgstr ""
+msgstr "持久化 worker 已接受恢复请求："
 
 #. English source: Restore 
 msgid "profile_restore_status_prefix"
-msgstr ""
+msgstr "恢复 "
 
 #. English source: Restore 
 msgid "profile_restore_terminal_prefix"
-msgstr ""
+msgstr "恢复 "
 
 #. English source: Result
 msgid "profile_result"
-msgstr ""
+msgstr "结果"
 
 #. English source: Save single-use profile
 msgid "profile_save_one_time"
-msgstr ""
+msgstr "保存一次性配置"
 
 #. English source: Saved profile
 msgid "profile_saved"
-msgstr ""
+msgstr "已保存的配置"
 
 #. English source: Persisted profiles: {count}. They are single-use and are not executed when created.
 msgid "profile_saved_count"
-msgstr ""
+msgstr "已保存的配置：{count}。这些配置只能使用一次，创建时不会执行。"
 
 #. English source: Profile saved, not armed or executed: 
 msgid "profile_saved_not_armed_prefix"
-msgstr ""
+msgstr "配置已保存，尚未启用或执行："
 
 #. English source: Saving profile; it is not armed or executed yet…
 msgid "profile_saving"
-msgstr ""
+msgstr "正在保存配置；尚未启用或执行…"
 
 #. English source: Select a RAW disk image…
 msgid "profile_select_raw_image"
-msgstr ""
+msgstr "选择 RAW 磁盘映像…"
 
 #. English source: Select a saved profile.
 msgid "profile_select_saved"
-msgstr ""
+msgstr "请选择已保存的配置。"
 
 #. English source: Select a repository, RAW image and disk with stable identity.
 msgid "profile_select_source_target"
