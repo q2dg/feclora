@@ -1757,63 +1757,63 @@ msgstr "Πρόοδος"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Αναζήτηση λειτουργιών…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου καταγραφής λειτουργιών: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου καταγραφής"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Ανάγνωση μόνιμου αρχείου καταγραφής…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Ανανέωση αρχείου καταγραφής"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Ανανέωση ιστορικού"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Καταχωρισμένες λειτουργίες"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Καταχωρισμένες λειτουργίες"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Οι κενές καταστάσεις και τα αποτελέσματα εμφανίζονται ξεχωριστά."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Αίτημα ακύρωσης"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Επιλέξτε λειτουργία…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Δεν υπάρχουν καταχωρισμένες λειτουργίες"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Επιλέξτε καταχωρισμένη λειτουργία."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Κατάσταση"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Κατάσταση αρχείου καταγραφής"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
