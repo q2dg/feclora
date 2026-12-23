@@ -184,7 +184,13 @@ install -m 0755 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-api"
 chroot "$TARGET_ROOT" /usr/sbin/restorecon -F /usr/libexec/feclora/feclora-api
 cat > "$TARGET_ROOT/usr/local/bin/feclora-restore-profile" <<'EOF'
 #!/bin/sh
-export PYTHONPATH="/usr/share/feclora/python${PYTHONPATH:+:$PYTHONPATH}"
+set -eu
+
+# Do not import root-privileged code from the caller's working directory
+# or inherited Python environment.
+cd /
+unset PYTHONHOME PYTHONPATH
+export PYTHONPATH=/usr/share/feclora/python
 exec /usr/bin/python3 -m feclora.storage.profile_executor "$@"
 EOF
 chmod 0755 "$TARGET_ROOT/usr/local/bin/feclora-restore-profile"
