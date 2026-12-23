@@ -3409,31 +3409,31 @@ msgstr "Özet"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Sertifika"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "İstemci: yapılandırıldı"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "İstemci yapılandırıldı"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "İstemci: yapılandırılmadı"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Ana makine"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Arayüz"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Hayır"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Sistem"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Sistem durumu sorgulanıyor…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Yapılandırma sorgulanıyor…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Hizmetler sorgulanıyor…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Sunucu: yapılandırıldı"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Sunucu yapılandırıldı"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Sunucu: yapılandırılmadı"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Hizmet"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Evet"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "Sistem"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Yetkili arka uç tarafından algılanan sistem, hizmet ve sertifika durumu."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Yapılandırma, hizmetler ve sertifikalar"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Sistem durumu"
 
 #. English source: System summary
 msgid "system_summary"
