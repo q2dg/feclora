@@ -33,6 +33,8 @@ feature inventory or a release-acceptance checklist:
   tests and Server-side result reconciliation where required by the product
   contract. Interactive Live PXE, unattended answer-file restore and multicast
   remain separate workflows.
+  Client-authenticated TLS and UDPcast payload encryption are explicitly out of
+  scope by owner decision; do not treat their absence as an outstanding task.
 - **Cross-component failure tests:** keep exact-commit CI green for the
   regression suite; perform live service-restart and real two-host
   receiver-loss acceptance separately.
