@@ -3409,31 +3409,31 @@ msgstr "Sammendrag"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Sertifikat"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Klient: konfigurert"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Klienten er konfigurert"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Klient: ikke konfigurert"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Vert"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Grensesnitt"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Nei"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "System"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Henter systemstatus…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Henter konfigurasjon…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Henter tjenester…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Server: konfigurert"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Serveren er konfigurert"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Server: ikke konfigurert"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Tjeneste"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Ja"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "System"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Systemstatus, tjenester og sertifikater oppdaget av den privilegerte bakendetjenesten."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Konfigurasjon, tjenester og sertifikater"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Systemstatus"
 
 #. English source: System summary
 msgid "system_summary"
