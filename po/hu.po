@@ -281,7 +281,7 @@ msgstr "ddrescue-helyreállítás véglegesítése"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "ddrescue-helyreállítás véglegesítése"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
@@ -309,11 +309,11 @@ msgstr "Lemezkép-azonosító"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Lemezkép-azonosító"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Lemezkép-azonosító"
 
 #. English source: Image repository
 msgid "cap_image_repository"
@@ -3145,7 +3145,7 @@ msgstr "S3-tároló kiválasztása…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "S3-tároló hitelesítő adatának kiválasztása…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "Kiszolgáló állapota"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "A kiszolgáló állapotának lekérdezése nem sikerült: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "Szolgáltatások"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "PXE-szolgáltatások indítása"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "Állapot"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "A helyi API által jelentett állapot."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "PXE-szolgáltatások leállítása"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Tárolófelderítés"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "Nem"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Nincsenek további részletek"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "Az API nem jelentett szolgáltatásokat."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "Az API nem jelentett szolgáltatásokat vagy tanúsítványokat."
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "Konfiguráció, szolgáltatások és tanúsítványok"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "A rendszer és a szolgáltatások állapotának részletes bontása."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Rendszerazonosság"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "A jogosultságokkal rendelkező háttérszolgáltatás adatai; ez a nézet nem módosítja a konfigurációt."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Rendszerszolgáltatások"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "Rendszerállapot"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Rendszerösszegzés"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "Root terminál megnyitása"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "A terminálkérelem elküldve."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS megújítása"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Pontosan ezt írja be: RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Pontosan ezt írja be: ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Felügyelet nélküli PXE-válaszok"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Profil ellenőrzése"
 
 #. English source: Validation result
 msgid "validation_result"
