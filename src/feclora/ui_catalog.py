@@ -2602,6 +2602,10 @@ GTK_MESSAGES = {
         "repo_credential_invalid": "The selected credential is invalid.",
         "repo_credential_unavailable": "The credential is no longer available.",
         "repo_credential_in_use": "Cannot remove: the credential is referenced by a repository.",
+
+        "repo_s3_required_fields": "S3 ID, region, bucket and credential are required and must be valid.",
+        "remote_job_scp_sshfs_required": "SCP requires an SSHFS repository with protected SSH credentials.",
+        "remote_job_select_valid_source": "Select a valid source.",
         "repo_credential_removing": "Removing credential; the backend will check its references again…",
         "repo_action_complete": "Acción completada: ",
         "repo_action_failed": "La operación del repositorio ha fallado: ",
@@ -2627,6 +2631,10 @@ GTK_MESSAGES = {
         "repo_credential_invalid": "La credencial seleccionada no es válida.",
         "repo_credential_unavailable": "La credencial ya no está disponible.",
         "repo_credential_in_use": "No se puede eliminar: la credencial está referenciada por un repositorio.",
+
+        "repo_s3_required_fields": "ID, región, bucket y credencial S3 son obligatorios y deben ser válidos.",
+        "remote_job_scp_sshfs_required": "SCP requiere un repositorio SSHFS con credenciales SSH protegidas.",
+        "remote_job_select_valid_source": "Selecciona un origen válido.",
         "repo_credential_removing": "Eliminando credencial; el backend volverá a comprobar sus referencias…",
         "repo_action_complete": "Acció completada: ",
         "repo_action_failed": "L'operació del repositori ha fallat: ",
@@ -2652,6 +2660,10 @@ GTK_MESSAGES = {
         "repo_credential_invalid": "La credencial seleccionada no és vàlida.",
         "repo_credential_unavailable": "La credencial ja no està disponible.",
         "repo_credential_in_use": "No es pot eliminar: la credencial està referenciada per un repositori.",
+
+        "repo_s3_required_fields": "L'ID S3, la regió, el bucket i la credencial són obligatoris i han de ser vàlids.",
+        "remote_job_scp_sshfs_required": "SCP requereix un repositori SSHFS amb credencials SSH protegides.",
+        "remote_job_select_valid_source": "Selecciona un origen vàlid.",
         "repo_credential_removing": "S'està eliminant la credencial; el backend tornarà a comprovar-ne les referències…",
         "remote_job_create_import_title": "Create / import deployment job definition",
         "remote_job_definition": "Job definition",
