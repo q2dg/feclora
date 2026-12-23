@@ -195,6 +195,32 @@ class RemoteRepositoryManager:
         self.owner_uid = owner_uid
         self.credential_root = Path(credential_root)
 
+    @contextmanager
+    def _credential_reference_lock(self, definition: dict[str, Any]):
+        """Lock credential deletion only when this definition references encrypted-store paths."""
+        fields = ("credential_file", "identity_file", "known_hosts_file")
+        references_encrypted_store = False
+        for field in fields:
+            value = definition.get(field)
+            if value is None:
+                continue
+            try:
+                Path(value).relative_to(self.credential_root)
+                references_encrypted_store = True
+                break
+            except (TypeError, ValueError):
+                continue
+        if not references_encrypted_store:
+            yield
+            return
+        from feclora.storage.systemd_credential_store import SystemdCredentialStore
+        store = SystemdCredentialStore(
+            self.credential_root, effective_uid=self.effective_uid,
+            owner_uid=self.owner_uid,
+        )
+        with store.lifecycle_lock():
+            yield
+
     def _root(self) -> None:
         if self.effective_uid() != 0:
             raise RepositoryManagerError("remote repository management requires root")
@@ -305,10 +331,7 @@ class RemoteRepositoryManager:
         from feclora.storage.systemd_credential_store import SystemdCredentialStore
         lock_fd = self._acquire_usage_lock(identifier, exclusive=True)
         try:
-            with SystemdCredentialStore(
-                self.credential_root, effective_uid=self.effective_uid,
-                owner_uid=self.owner_uid,
-            ).lifecycle_lock():
+            with self._credential_reference_lock(definition):
                 repo = _repository(identifier, definition, owner_uid=self.owner_uid)
                 with self._registry_lock():
                     entries = self._load()
@@ -346,11 +369,7 @@ class RemoteRepositoryManager:
             raise RepositoryManagerError("repository ID must contain 1-48 lowercase letters, digits or hyphens")
         if not isinstance(definition, dict):
             raise RepositoryManagerError("repository definition must be an object")
-        from feclora.storage.systemd_credential_store import SystemdCredentialStore
-        with SystemdCredentialStore(
-            self.credential_root, effective_uid=self.effective_uid,
-            owner_uid=self.owner_uid,
-        ).lifecycle_lock():
+        with self._credential_reference_lock(definition):
             repo = _repository(identifier, definition, owner_uid=self.owner_uid)
             mountpoint = self.mount_root / identifier
             with self._registry_lock():
