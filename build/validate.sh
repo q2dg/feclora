@@ -24,6 +24,7 @@ for file in \
   src/feclora/data/feclora-local-operation-recovery.service \
   tests/test_gtk_api.py tests/test_gtk_frontend.py tests/test_kiosk_boot.py \
   tests/test_ui_api.py tests/test_ui_catalog.py tests/test_gettext_catalogs.py tests/test_validation_shell.py \
+  tests/test_remote_clone_tls.py tests/test_docs_validator.py \
   docs/GTK4-MIGRATION.md docs/FEDORA-45-COMPATIBILITY.md; do
   [[ -s "$file" ]] || fail "Required file is missing or empty: $file"
 done
