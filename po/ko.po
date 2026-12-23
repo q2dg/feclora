@@ -1073,47 +1073,47 @@ msgstr "디렉터리 탐색"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "이미지를 탐색할 수 없습니다: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "탐색 및 다운로드"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "탐색 중"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "취소"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "추출 취소"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "저장소 및 이미지"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "저장소와 사용 가능한 디스크 이미지를 선택하세요."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "카탈로그를 불러오지 못했습니다"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "저장소를 확인한 후 다시 선택하여 재시도하세요."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "디스크 이미지"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "~/Downloads에 다운로드"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
