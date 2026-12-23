@@ -42,11 +42,11 @@ def plural_forms(language: str) -> str:
 
 def header(language: str) -> str:
     return (
-        f"Language: {language}\\n"
-        "MIME-Version: 1.0\\n"
-        "Content-Type: text/plain; charset=UTF-8\\n"
-        "Content-Transfer-Encoding: 8bit\\n"
-        f"Plural-Forms: {plural_forms(language)}\\n"
+        f"Language: {language}\n"
+        "MIME-Version: 1.0\n"
+        "Content-Type: text/plain; charset=UTF-8\n"
+        "Content-Transfer-Encoding: 8bit\n"
+        f"Plural-Forms: {plural_forms(language)}\n"
     )
 
 
@@ -62,12 +62,12 @@ def render_catalog(language: str, english: dict[str, str], translated: dict[str,
         source = english[key]
         value = source if language == "en" else translated.get(key, "")
         lines.extend([
-            '#. English source: ' + source.replace("\\n", " "),
+            '#. English source: ' + source.replace("\n", " "),
             'msgid ' + quote(key),
             'msgstr ' + quote(value),
             '',
         ])
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def parse_po(path: Path) -> dict[str, str]:
@@ -90,13 +90,15 @@ def parse_po(path: Path) -> dict[str, str]:
             value = json.loads(line[7:])
             if current is not None and current:
                 entries[current] = value
-            active = None
+            active = "msgstr"
             continue
         if line.startswith('"') and active == "msgid":
             current = (current or "") + json.loads(line)
             continue
-        if line.startswith('"') and active == "msgstr" and current:
-            entries[current] = entries.get(current, "") + json.loads(line)
+        if line.startswith('"') and active == "msgstr":
+            if current:
+                entries[current] = entries.get(current, "") + json.loads(line)
+            continue
     return entries
 
 
@@ -130,7 +132,7 @@ def main() -> int:
     if args.write:
         args.po_dir.mkdir(parents=True, exist_ok=True)
         pot = render_catalog("en", english, {})
-        pot = pot.replace("Language: en\\n", "")
+        pot = pot.replace("Language: en\n", "")
         (args.po_dir / "feclora.pot").write_text(pot, encoding="utf-8")
         for _label, language in LANGUAGES:
             content = render_catalog(language, english, TRANSLATION_SOURCES.get(language, {}))
@@ -146,10 +148,10 @@ def main() -> int:
             print(f"{language}: {translated}/{len(keys)} ({100 * translated / max(1, len(keys)):.1f}%)")
         errors.extend(problems)
     if args.check and errors:
-        print("\\n".join(errors), file=sys.stderr)
+        print("\n".join(errors), file=sys.stderr)
         return 1
     if errors and not args.report and not args.write:
-        print("\\n".join(errors), file=sys.stderr)
+        print("\n".join(errors), file=sys.stderr)
         return 1
     return 0
 
