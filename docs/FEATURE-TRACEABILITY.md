@@ -20,7 +20,6 @@ because an implementation description exists.
 | F11 | Remote repository identity and mount lifecycle | `src/feclora/storage/repository_manager.py`, `src/feclora/storage/repository_mount_service.py` | `tests/test_repository_manager.py`, `tests/test_repository_mount_service.py`, `tests/test_remote_repository_operation_lease.py` | Live SSHFS/NFS/SMB servers, outage behavior, NFS root-squash and concurrent operator acceptance |
 | F12 | S3 object repository publication and retrieval | `src/feclora/storage/s3_repository.py`, `src/feclora/storage/s3_repository_manager.py` | `tests/test_s3_repository.py`, `tests/test_s3_repository_manager.py` | Optional live Garage/R2/AWS credentials, provider policy and failure-recovery acceptance |
 | F13 | GTK history and system-page localization | `src/feclora/ui_catalog.py`, `src/feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_ui_catalog.py` | Visual review in all 25 enabled locales; remaining operational screens and RTL acceptance |
-
 | F14 | GTK server, PXE and age-recipient administration localization | `src/feclora/ui_catalog.py`, `src/feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_ui_catalog.py` | Review all PXE/server workflows in the 25 shipped UI locales; execute DHCP/PXE only on an isolated test network |
 | F15 | GTK stale asynchronous callback protection | `src/feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_gtk_api.py` | Interactive review under rapid page switching, API delay and cancellation on the appliance |
 
