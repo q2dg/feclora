@@ -87,7 +87,7 @@ class GettextCatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "fr.po"
             path.write_text(
-                'msgid ""\\nmsgstr ""\\n\\nmsgid "count_message"\\nmsgstr "Articles"\\n',
+                'msgid ""\nmsgstr ""\n\nmsgid "count_message"\nmsgstr "Articles"\n',
                 encoding="utf-8",
             )
             errors = EXPORTER.validate_catalog(path, english)
