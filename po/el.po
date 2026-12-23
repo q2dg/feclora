@@ -3409,31 +3409,31 @@ msgstr "Σύνοψη"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Πιστοποιητικό"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Πελάτης: ρυθμισμένος"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Ο πελάτης έχει ρυθμιστεί"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Πελάτης: μη ρυθμισμένος"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Κεντρικός υπολογιστής"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Διεπαφή"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Όχι"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Σύστημα"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Ερώτημα κατάστασης συστήματος…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Ερώτημα διαμόρφωσης…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Ερώτημα υπηρεσιών…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Διακομιστής: ρυθμισμένος"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Ο διακομιστής έχει ρυθμιστεί"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Διακομιστής: μη ρυθμισμένος"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Υπηρεσία"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Ναι"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "Σύστημα"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Κατάσταση συστήματος, υπηρεσιών και πιστοποιητικών που εντοπίστηκαν από το προνομιούχο backend."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Διαμόρφωση, υπηρεσίες και πιστοποιητικά"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Κατάσταση συστήματος"
 
 #. English source: System summary
 msgid "system_summary"
