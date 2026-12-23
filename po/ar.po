@@ -3001,63 +3001,63 @@ msgstr "موفّر المستودع غير معروف."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "جارٍ الاستعلام عن المستودعات…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "للقراءة فقط"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "تركيب للقراءة فقط"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "جارٍ استرداد تتبع P2V "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "تحديث المستودعات"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "تحديث الجرد"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "المنطقة"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "يتم اختيار مفاتيح SSH وملف known_hosts وبيانات اعتماد SMB من بيانات الاعتماد المحمية."
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "المعرّف غير صالح؛ الخادم والمسار البعيد مطلوبان."
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "مستودعات SSHFS وNFS وSMB/CIFS"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "إزالة"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "تأكيد الإزالة"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "للإزالة، اكتب تمامًا: REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "إزالة بيانات الاعتماد غير المشار إليها"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "للإزالة: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
