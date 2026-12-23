@@ -2561,71 +2561,71 @@ msgstr "Η ακριβής φράση που απαιτείται από την �
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Δημιουργία / εισαγωγή ορισμού εργασίας ανάπτυξης"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "Ορισμός εργασίας"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "Ο ορισμός πρέπει να είναι αντικείμενο JSON."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Υπηρεσία ανάπτυξης"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Λήψη και επικύρωση ορισμού· δεν θα ξεκινήσει καμία υπηρεσία…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Εκτέλεση"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "Εκτέλεση ενέργειας"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Προορισμός"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "Εικόνα / πηγή"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "Λειτουργία"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Μεταφορά"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Αποθηκευμένες απομακρυσμένες εργασίες και η κατάσταση των πελατών τους."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Εισαγωγή ορισμού"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Τοπική διαδρομή / URL / σχετική διαδρομή"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "Πηγή εισαγωγής"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Τοπικό αρχείο|URL HTTP/HTTPS|Προσαρτημένο αποθετήριο|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
