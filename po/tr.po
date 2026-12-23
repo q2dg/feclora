@@ -697,79 +697,79 @@ msgstr "Görüntüyü age ile şifrele"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "Kesin onay"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "Yürütme ve izleme"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "Kayıtlı istemciler: {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "Kayıtlı istemciler: {count} · inceleme hataları: {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "İstemci geçmişi"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr ""
+msgstr "Kimliği doğrulanmış kimlik ve ayrıntılar"
 
 #. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr ""
+msgstr "Çok noktaya yayın başlatmadan önce IGMP'yi ve yalıtılmış ağı açıkça onaylayın."
 
 #. English source: Image encryption
 msgid "client_image_encryption"
-msgstr ""
+msgstr "Görüntü şifreleme"
 
 #. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr ""
+msgstr "Önce uzak işi inceleyin…"
 
 #. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr ""
+msgstr "TLS ile kimlik doğrula ve işi incele"
 
 #. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr ""
+msgstr "İnceleme hataları"
 
 #. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr ""
+msgstr "Kimliği doğrulanmış inceleme bekleniyor…"
 
 #. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr ""
+msgstr "Etkin IPv4 arayüzleri yükleniyor…"
 
 #. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr ""
+msgstr "Sunucu geçerli bir iş tanımı döndürmedi."
 
 #. English source: Client inventory
 msgid "client_inventory"
-msgstr ""
+msgstr "İstemci envanteri"
 
 #. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr ""
+msgstr "Yerel envanter sorgulanıyor…"
 
 #. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr ""
+msgstr "Yerel aygıtlar: {devices} · uygun LVM birimleri: {volumes} · etkin arayüzler: {interfaces}"
 
 #. English source: Job identifier
 msgid "client_job_identifier"
-msgstr ""
+msgstr "İş tanımlayıcısı"
 
 #. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr ""
+msgstr "DeploymentJob UUID"
 
 #. English source: Client jobs
 msgid "client_jobs"
