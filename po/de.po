@@ -3313,11 +3313,11 @@ msgstr "Eine Schnittstelle mit IPv4-Adresse auswählen."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Repository auswählen…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Serverschnittstelle und IPv4-Adresse auswählen."
 
 #. English source: Server configuration
 msgid "server"
@@ -3325,167 +3325,167 @@ msgstr "Serverkonfiguration"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Serververwaltung, TLS, PXE, Veröffentlichung und Widerruf von Antworten sowie Verwaltung der age-Empfänger."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Serververwaltungsfehler:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Pfad zum Client-Empfängerinventar eingeben."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Geschütztes Exportverzeichnis eingeben."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Verfügbarkeit der Server- und Client-Rollen."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE-Dienste, TLS-Identität und Betriebszustand"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Ersteinrichtung und Wartungsvorgänge, geschützt durch exakte Bestätigung"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Identität und TLS-Zertifikate"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Serverschnittstelle"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Schnittstellen werden geladen…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Server-Empfänger"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Aktive Schnittstelle/Adresse auswählen…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Serverstatus"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Serverstatus konnte nicht abgefragt werden: "
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Dienste"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "PXE-Dienste starten"
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Status"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Von der lokalen API gemeldeter Status."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "PXE-Dienste stoppen"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Speichererkennung"
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Zusammenfassung"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Zertifikat"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Client: konfiguriert"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Client konfiguriert"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Client: nicht konfiguriert"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Host"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Schnittstelle"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Nein"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Keine weiteren Details"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "Die API hat keine Dienste gemeldet."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "Die API hat keine Dienste oder Zertifikate gemeldet."
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "System"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Systemstatus wird abgefragt…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Konfiguration wird abgefragt…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Dienste werden abgefragt…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Server: konfiguriert"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Server konfiguriert"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Server: nicht konfiguriert"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Dienst"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Ja"
 
 #. English source: System
 msgid "system"
@@ -3493,35 +3493,35 @@ msgstr "System"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Systemstatus, Dienste und Zertifikate, die vom privilegierten Backend erkannt wurden."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Konfiguration, Dienste und Zertifikate"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Aufschlüsselung des System- und Dienststatus."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Systemidentität"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Informationen aus dem privilegierten Backend; diese Ansicht ändert keine Konfiguration."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Systemdienste"
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Systemstatus"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Systemübersicht"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,28 +3533,28 @@ msgstr "Root-Terminal öffnen"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Root-Terminalanfrage gesendet."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS-Erneuerung"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Exakt RENEW SERVER CERTIFICATE eingeben."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Exakt ROTATE SERVER TLS KEYPAIR eingeben."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Unbeaufsichtigte PXE-Antworten"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Profil validieren"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Validierungsergebnis"
