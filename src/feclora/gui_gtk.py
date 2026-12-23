@@ -1507,7 +1507,7 @@ class FecloraGTK:
         add_row(p2v_group, self.tr("repo_source_image"), self.p2v_source_image_id)
         self.p2v_import_image_id = Gtk.Entry()
         self.p2v_import_image_id.set_placeholder_text(self.tr("repo_new_image_id"))
-        add_row(p2v_group, "Nuevo identificador Feclora", self.p2v_import_image_id)
+        add_row(p2v_group, self.tr("repo_new_image_id"), self.p2v_import_image_id)
         add_action(p2v_group, self.tr("repo_import"), self.tr("repo_import_legacy"), self._import_legacy_p2v)
         self.p2v_export_repository = Gtk.DropDown.new_from_strings([self.tr("repo_select_s3")])
         add_row(p2v_group, self.tr("repo_export_source"), self.p2v_export_repository)
@@ -4499,7 +4499,7 @@ class FecloraGTK:
             return
         if hasattr(self, "image_catalog_stack"):
             self.image_catalog_error.set_description(
-                "No se pudo consultar el repositorio seleccionado. " + str(error)
+                self.tr("image_repository_query_failed_prefix") + str(error)
             )
             self.image_catalog_stack.set_visible_child_name("error")
         if hasattr(self, "image_result"):
