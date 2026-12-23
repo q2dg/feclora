@@ -255,7 +255,6 @@ class S3ObjectRepository:
             metadata = existing.get("Metadata", {})
             if (existing.get("ContentLength") == expected_size
                     and metadata.get("sha256") == expected_sha256):
-                self._verify_remote_object(key, expected_sha256, expected_size)
                 return
             raise S3RepositoryError(f"refusing to overwrite a different existing S3 object: {key}")
         if path.stat().st_size != expected_size:
@@ -359,6 +358,7 @@ class S3ObjectRepository:
             if (uploaded is None or uploaded.get("ContentLength") != size
                     or uploaded.get("Metadata", {}).get("sha256") != digest):
                 raise S3RepositoryError(f"S3 object failed post-upload verification: {artifact.filename}")
+            self._verify_remote_object(key, digest, size)
             completed += size
             self._report(completed, total)
 
@@ -423,6 +423,7 @@ class S3ObjectRepository:
         if (uploaded is None or uploaded.get("ContentLength") != size
                 or uploaded.get("Metadata", {}).get("sha256") != digest):
             raise S3RepositoryError("QCOW2 object failed post-upload verification")
+        self._verify_remote_object(object_key, digest, size)
         metadata_bytes = metadata_file.read_bytes()
         try:
             self.client.put_object(
