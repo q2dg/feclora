@@ -344,7 +344,7 @@ class PhysicalMulticastProcessTests(unittest.TestCase):
         self.addCleanup(lambda: stdin.close() if not stdin.closed else None)
         with self.assertRaisesRegex(UDPcastError, "sender pipe was blocked for 1 seconds"):
             send_physical_multicast_stream(
-                io.BytesIO(b"x" * (1024 * 1024)), 1024 * 1024,
+                io.BytesIO(b"x" * (16 * 1024 * 1024)), 16 * 1024 * 1024,
                 UDPcastConfig(
                     self.config.interface, self.config.data_group, self.config.rendezvous_group,
                     portbase=self.config.portbase, ttl=self.config.ttl,
