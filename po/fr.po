@@ -1429,15 +1429,15 @@ msgstr "État de l’inventaire"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "Passerelle IPv4"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Réseau isolé (DHCP faisant autorité)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Rotation des clés"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "Disposition du clavier"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "La disposition sélectionnée est appliquée via l’API système locale."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Disposition du clavier"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Langue de l’interface"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Choisissez la langue utilisée par Feclora."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Langue de l’interface"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,31 +1469,31 @@ msgstr "Les autres écrans opérationnels seront traduits dans les prochaines mi
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Durée du bail"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Fichier local"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Interrogation de l’état local"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Chemin de fichier local / URL / chemin relatif au dépôt"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Maintenance"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Durée maximale"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1501,115 +1501,115 @@ msgstr "Réseau"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Profil NetworkManager actif"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "Adresse IPv4"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Profil appliqué et vérifié ; point de contrôle confirmé."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "Application du profil avec un point de contrôle de 120 secondes…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "Appliquer la configuration (retour automatique en cas d’échec)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "Adresse IPv4 actuellement associée"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "Automatique (DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "Serveurs DNS IPv4 séparés par des virgules"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "Passerelle IPv4 (facultatif)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "Adresse, préfixe, passerelle ou DNS non valide : "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "Sélectionnez un profil actif et configurez DHCP ou une adresse statique."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "Connexion IPv4"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "Manuel (IPv4 statique)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "Méthode IPv4"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Mode réseau"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "L’opération réseau n’a pas pu aboutir : "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "Configuration IPv4 des profils NetworkManager actifs, protégée par un point de contrôle et un retour automatique."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "Préfixe CIDR (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "Le préfixe doit être compris entre 1 et 32."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "Le profil doit être actif et correspondre à l’interface sélectionnée."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Chargement des profils…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Sélectionnez une interface et une adresse…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Sélectionnez une interface et une adresse…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Sélectionnez un profil actif…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Sélectionnez un profil actif et une adresse IPv4 sur son interface."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Aucune publication demandée."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Phrase secrète age à usage unique"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "Le backend n’a pas renvoyé operation_id."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,155 +1621,155 @@ msgstr "Opérations"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Action"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "ATTENTION : ne répétez pas les opérations concernées avant une inspection manuelle."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " octets"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "La demande n’est acceptée qu’avec la phrase exacte CANCEL <operation_id>."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Impossible de demander l’annulation de "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Annulation contrôlée"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Annulation demandée pour "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "La réponse d’annulation ne correspond pas à l’opération demandée."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · L’opération est peut-être toujours active ; vous pouvez réessayer."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Annuler l’opération sélectionnée"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "L’annulation n’a pas été confirmée pour "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr " ; le worker peut mettre du temps à s’arrêter. L’état final sera vérifié."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Opération "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " annulée."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "L’opération sélectionnée ne prend pas en charge l’annulation."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Historique persistant des opérations locales, y compris les erreurs et les états terminaux."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Détails"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Ne répétez pas les opérations concernées avant d’avoir examiné les erreurs d’inspection."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Aucune opération enregistrée"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "Les opérations locales apparaîtront ici lorsqu’elles seront exécutées."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Confirmation exacte"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Ne répétez pas les opérations concernées avant d’avoir examiné ces erreurs."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Enregistrements que le backend n’a pas pu inspecter complètement."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Erreurs d’inspection"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Dernier événement"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Opération locale"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Certains enregistrements nécessitent une inspection manuelle."
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "Le backend n’a signalé aucune erreur d’inspection."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Aucune opération enregistrée"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "L’opération sélectionnée ne peut pas être annulée"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "La destination peut être partiellement modifiée"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Progression"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Interrogation des opérations…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Impossible de lire le journal des opérations : "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Impossible de lire le journal"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Lecture du journal persistant…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
