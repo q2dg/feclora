@@ -2693,43 +2693,43 @@ msgstr "ジョブを選択…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr ""
+msgstr "保存済みジョブを選択してください。"
 
 #. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr ""
+msgstr "リポジトリを選択…"
 
 #. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr ""
+msgstr "有効なソースを選択してください。"
 
 #. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr ""
+msgstr "有効なソースを選択してください。"
 
 #. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr ""
+msgstr "新規かつ中断されていない定義のみがサービスを開始できます。"
 
 #. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr ""
+msgstr "アクティブなワーカーまたはクライアントの操作は停止できません。"
 
 #. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr ""
+msgstr "有効な HTTP または HTTPS URL を入力してください。"
 
 #. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr ""
+msgstr "保存前に JSON を検証"
 
 #. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr ""
+msgstr "JSON 定義を検証して保存"
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr ""
+msgstr "定義を検証して保存中。サービスは起動しません…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2737,27 +2737,27 @@ msgstr "リモートジョブ"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "証明書を更新"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "更新の確認"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "アクション"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "リポジトリ操作が完了しました: "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "リポジトリ操作に失敗しました: "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "有効な操作を選択してください。"
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
