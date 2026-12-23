@@ -2469,267 +2469,267 @@ msgstr "Tâches ddrescue persistantes et leurs mapfiles."
 
 #. English source: Job summary
 msgid "recovery_summary"
-msgstr ""
+msgstr "Résumé de la tâche"
 
 #. English source: Recovery jobs
 msgid "recovery_summary_count"
-msgstr ""
+msgstr "Tâches de récupération"
 
 #. English source: Refresh
 msgid "refresh"
-msgstr ""
+msgstr "Actualiser"
 
 #. English source: Refresh age inventory
 msgid "refresh_age_inventory"
-msgstr ""
+msgstr "Actualiser l’inventaire age"
 
 #. English source: Refresh history
 msgid "refresh_history"
-msgstr ""
+msgstr "Actualiser l’historique"
 
 #. English source: Refresh inventory
 msgid "refresh_inventory"
-msgstr ""
+msgstr "Actualiser l’inventaire"
 
 #. English source: Refresh recipients
 msgid "refresh_recipients"
-msgstr ""
+msgstr "Actualiser les destinataires"
 
 #. English source: Refresh status
 msgid "refresh_status"
-msgstr ""
+msgstr "Actualiser l’état"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "Action"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "armer la tâche"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "annuler la tâche"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "L’action distante n’a pas abouti : "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "réconcilier la tâche"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "Exécution de {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "démarrer le service"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "interroger l’état"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "arrêter le service"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "Vérifier l’état|Démarrer le service|Actualiser l’état|Armer la tâche|Annuler la tâche|Arrêter le service|Réconcilier l’interruption"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "La tâche doit être créée ; saisissez exactement : {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "Le backend n’a pas renvoyé de définition valide."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "Vérification des workers et clients actifs avant l’arrêt…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "Confirmation"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "Phrase exacte requise par l’action sélectionnée"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Créer / importer une définition de tâche de déploiement"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "Définition de la tâche"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "La définition doit être un objet JSON."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Service de déploiement"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Téléchargement et validation de la définition ; aucun service ne sera démarré…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Exécuter"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "Exécuter l’action"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Impossible de lire le fichier : "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Destination"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "Image/source"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "Opération"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Transport"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Tâches distantes persistées et état de leurs clients."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Importer une définition"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Chemin local / URL / chemin relatif"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "Source d’importation"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Fichier local|URL HTTP/HTTPS|Dépôt monté|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "Importer et valider la définition"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "Définition importée ; examinez-la et enregistrez-la explicitement."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "La tâche doit être interrompue ; saisissez exactement : {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "Tâche ou action non valide."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "JSON non valide : "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "Chargement des tâches…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "Aucune action exécutée."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "Aucun client connecté"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "Chemin ou URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "Tâche distante"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "Dépôt"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "Sélectionnez un dépôt et un chemin relatif."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "Résultat"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "Enregistrer la définition"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "SCP nécessite un dépôt SSHFS avec des identifiants SSH protégés."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "Sélectionnez une tâche…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr ""
+msgstr "Sélectionnez une tâche persistée."
 
 #. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr ""
+msgstr "Sélectionnez un dépôt…"
 
 #. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr ""
+msgstr "Sélectionnez une source valide."
 
 #. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr ""
+msgstr "Sélectionnez une source valide."
 
 #. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr ""
+msgstr "Seule une définition nouvelle et non interrompue peut démarrer le service."
 
 #. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr ""
+msgstr "Un worker actif ou une opération client ne peut pas être arrêté."
 
 #. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr ""
+msgstr "Saisissez une URL HTTP ou HTTPS."
 
 #. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr ""
+msgstr "Valider le JSON avant l’enregistrement"
 
 #. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr ""
+msgstr "Valider et enregistrer la définition JSON"
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr ""
+msgstr "Validation et enregistrement de la définition ; aucun service ne sera démarré…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2737,75 +2737,75 @@ msgstr "Tâches distantes"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "Renouveler le certificat"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "Confirmation du renouvellement"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "Action"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "Action sur le dépôt terminée : "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "Échec de l’action sur le dépôt : "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "Sélectionnez une action valide."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "L’action nécessite que le dépôt soit démonté."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "Exécution de {action} pour {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "Appliquer"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "Bucket"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "Vérifier"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "Saisissez un ID, un type et un chemin de fichier source valides."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "ID de l’identifiant"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "Importation de l’identifiant chiffré…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "Suppression impossible : cet identifiant est référencé par un dépôt."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "L’identifiant sélectionné n’est pas valide."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "Type d’identifiant"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "Suppression de l’identifiant ; le backend vérifiera à nouveau ses références…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
