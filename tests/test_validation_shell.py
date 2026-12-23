@@ -40,6 +40,14 @@ class ShellValidationTests(unittest.TestCase):
         self.assertNotIn("host-packages.txt", installer)
         self.assertFalse((ROOT / "build/host-packages.txt").exists())
 
+    def test_kickstart_is_owned_by_the_build_tree_and_override_is_preserved(self):
+        self.assertTrue((ROOT / "build/kickstarts/feclora-live.ks").is_file())
+        self.assertFalse((ROOT / "kickstart").exists())
+        for relative in ("build/build-iso.sh", "build/preflight.sh"):
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn('FECLORA_KS:-${ROOT_DIR}/build/kickstarts/feclora-live.ks', source)
+        self.assertIn("FECLORA_KS", (ROOT / "build/build-iso.sh").read_text(encoding="utf-8"))
+
     def test_privileged_shell_allowlist_matches_python_api_dispatch(self):
         helper = (ROOT / "feclora/data/feclora-api").read_text(encoding="utf-8")
         api = (ROOT / "feclora/api.py").read_text(encoding="utf-8")
