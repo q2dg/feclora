@@ -2040,6 +2040,33 @@ class APITests(unittest.TestCase):
             with self.assertRaisesRegex(APIError, "read-only"):
                 dispatch({"action": "create_deployment_job", "params": {"job": payload}})
 
+    def test_create_deployment_job_rejects_ambiguous_s3_repository_ids(self):
+        from feclora.api import APIError
+
+        config = SimpleNamespace(repository="/repo")
+        s3_manager = SimpleNamespace(
+            list=lambda: [{"id": "s3-archive", "read_only": False}],
+        )
+        for operation in ("save", "restore"):
+            with self.subTest(operation=operation):
+                payload = self._valid_deployment_payload(operation=operation)
+                payload["repository_id"] = "s3-archive"
+                with patch(
+                    "feclora.deployment.runtime_config.load_server_runtime_config",
+                    return_value=config,
+                ), patch(
+                    "feclora.api.socket.if_nameindex", return_value=[(1, "lo")],
+                ), patch(
+                    "feclora.storage.s3_repository_manager.S3RepositoryManager",
+                    return_value=s3_manager,
+                ), patch(
+                    "feclora.api._assert_unambiguous_repository_id",
+                    side_effect=APIError("repository ID is ambiguous"),
+                ) as assert_unambiguous:
+                    with self.assertRaisesRegex(APIError, "ambiguous"):
+                        dispatch({"action": "create_deployment_job", "params": {"job": payload}})
+                assert_unambiguous.assert_called_once_with("s3-archive")
+
     def _valid_deployment_payload(self, *, operation="restore", transport="unicast"):
         return {
             "schema_version": 1,
