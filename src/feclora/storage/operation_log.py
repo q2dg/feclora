@@ -105,25 +105,34 @@ def append_event(path: str | os.PathLike[str], event: dict) -> None:
             flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
             fd = os.open(destination.name, flags, 0o600, dir_fd=directory_fd)
             try:
+                fcntl.flock(fd, fcntl.LOCK_EX)
                 metadata = os.fstat(fd)
-                if not stat.S_ISREG(metadata.st_mode):
-                    raise OperationLogError("operation log must be a regular file")
-                if metadata.st_uid != os.geteuid():
-                    raise OperationLogError("operation log must be owned by the current user")
+                if (not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.geteuid()
+                        or metadata.st_nlink != 1):
+                    raise OperationLogError("operation log must be a regular, singly linked file owned by the current user")
                 os.fchmod(fd, 0o600)
                 payload = (json.dumps(event, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
-                fcntl.flock(fd, fcntl.LOCK_EX)
-                view = memoryview(payload)
-                while view:
-                    written = os.write(fd, view)
-                    if written <= 0:
-                        raise OperationLogError("short write while appending operation log")
-                    view = view[written:]
-                os.fsync(fd)
+                try:
+                    view = memoryview(payload)
+                    while view:
+                        written = os.write(fd, view)
+                        if written <= 0:
+                            raise OperationLogError("short write while appending operation log")
+                        view = view[written:]
+                    os.fsync(fd)
+                    # Persist creation of the log entry as well as its contents.
+                    os.fsync(directory_fd)
+                except Exception as exc:
+                    try:
+                        os.ftruncate(fd, metadata.st_size)
+                        os.fsync(fd)
+                        os.fsync(directory_fd)
+                    except OSError as rollback_exc:
+                        if hasattr(exc, "add_note"):
+                            exc.add_note(f"operation log append rollback also failed: {rollback_exc}")
+                    raise
             finally:
                 os.close(fd)
-            # Persist creation of the log entry as well as its contents.
-            os.fsync(directory_fd)
         finally:
             os.close(directory_fd)
     except OperationLogError:
