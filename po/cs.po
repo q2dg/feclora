@@ -1117,11 +1117,11 @@ msgstr "Stáhnout do ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Backend vrátil neplatná data ke stažení."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Soubor nelze stáhnout: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
@@ -1205,35 +1205,35 @@ msgstr "Načítání katalogu"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Zjišťování dostupných obrazů ve vybraném úložišti."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Načítání obrazů disků…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Načítání úložišť…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Místní úložiště"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Backend nevrátil operation_id."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Žádné obrazy disků"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Toto úložiště zatím neobsahuje obrazy disků, které lze prohlížet."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Nejsou k dispozici žádné obrazy"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
