@@ -885,10 +885,48 @@ class APITests(unittest.TestCase):
 
     def test_deployment_jobs_action_is_read_only(self):
         expected = [{"job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479"}]
-        with patch("feclora.api._deployment_jobs", return_value=expected):
-            self.assertEqual(dispatch({"action": "deployment_jobs"}), {"jobs": expected})
+        inspection_errors = []
+        with patch("feclora.api._deployment_jobs", return_value=expected) as list_jobs:
+            result = dispatch({"action": "deployment_jobs"})
+        self.assertEqual(result, {"jobs": expected, "inspection_errors": []})
+        list_jobs.assert_called_once()
         with self.assertRaisesRegex(APIError, "does not accept parameters"):
             dispatch({"action": "deployment_jobs", "params": {"x": 1}})
+
+    def test_deployment_history_keeps_valid_jobs_when_one_journal_is_unreadable(self):
+        import tempfile
+        from pathlib import Path
+        from feclora.deployment.journal import DeploymentJournalError
+
+        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, job_id + ".jsonl").touch()
+            Path(directory, "bad-journal.jsonl").touch()
+            valid_report = SimpleNamespace(recovery_report=lambda: {
+                "job_id": job_id,
+                "job": {
+                    "operation": "save", "image_id": "capture-1",
+                    "transport": "unicast", "authorized_clients": [],
+                },
+                "job_state": "created", "interrupted": False, "clients": {},
+                "progress": {}, "event_count": 1, "last_event": "job_created",
+            })
+
+            def inspect(path):
+                if Path(path).stem == "bad-journal":
+                    raise DeploymentJournalError("journal hash mismatch")
+                return valid_report
+
+            with patch("feclora.api.os.path.lexists", return_value=True), \
+                 patch("feclora.api._deployment_journal_directory", return_value=Path(directory)), \
+                 patch("feclora.deployment.local_control.local_control_request", return_value=None), \
+                 patch("feclora.deployment.journal.DeploymentJournal.inspect", side_effect=inspect):
+                result = dispatch({"action": "deployment_jobs"})
+
+        self.assertEqual([item["job_id"] for item in result["jobs"]], [job_id])
+        self.assertEqual(result["inspection_errors"], [{
+            "job_id": "bad-journal", "error": "journal hash mismatch",
+        }])
 
     def test_deployment_job_creation_lock_serializes_processes(self):
         import tempfile
