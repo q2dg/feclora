@@ -176,6 +176,28 @@ class S3ObjectRepository:
             raise S3RepositoryError(f"local image component is not a regular file: {path.name}")
 
     @staticmethod
+    def _open_regular_file(path: Path):
+        """Open a regular file without following a symlink at the final path component."""
+        fd = -1
+        try:
+            fd = os.open(
+                path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+                | getattr(os, "O_CLOEXEC", 0),
+            )
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise S3RepositoryError(f"local image component is not a regular file: {path.name}")
+            stream = os.fdopen(fd, "rb")
+            fd = -1
+            return stream
+        except S3RepositoryError:
+            raise
+        except OSError as exc:
+            raise S3RepositoryError(f"local image component is unavailable: {path.name}") from exc
+        finally:
+            if fd >= 0:
+                os.close(fd)
+
+    @staticmethod
     def _read_regular_file_bounded(path: Path, max_bytes: int, description: str) -> bytes:
         """Read a regular, non-symlink file through one bounded file descriptor."""
         fd = -1
@@ -293,31 +315,33 @@ class S3ObjectRepository:
                     and metadata.get("sha256") == expected_sha256):
                 return
             raise S3RepositoryError(f"refusing to overwrite a different existing S3 object: {key}")
-        if path.stat().st_size != expected_size:
-            raise S3RepositoryError(f"local artifact size changed before upload: {path.name}")
-        if expected_size < self.multipart_threshold:
-            with path.open("rb") as source:
-                try:
-                    self.client.put_object(
-                        Bucket=self.config.bucket, Key=key, Body=source,
-                        ContentLength=expected_size,
-                        Metadata={"sha256": expected_sha256},
-                        IfNoneMatch="*",
-                    )
-                except Exception as exc:
-                    raise S3RepositoryError(f"cannot upload S3 object {key}: {exc}") from exc
-            return
 
         upload_id = None
         completed = False
-        parts = []
         try:
-            response = self.client.create_multipart_upload(
-                Bucket=self.config.bucket, Key=key,
-                Metadata={"sha256": expected_sha256},
-            )
-            upload_id = response["UploadId"]
-            with path.open("rb") as source:
+            with self._open_regular_file(path) as source:
+                if os.fstat(source.fileno()).st_size != expected_size:
+                    raise S3RepositoryError(
+                        f"local artifact size changed before upload: {path.name}"
+                    )
+                if expected_size < self.multipart_threshold:
+                    try:
+                        self.client.put_object(
+                            Bucket=self.config.bucket, Key=key, Body=source,
+                            ContentLength=expected_size,
+                            Metadata={"sha256": expected_sha256},
+                            IfNoneMatch="*",
+                        )
+                    except Exception as exc:
+                        raise S3RepositoryError(f"cannot upload S3 object {key}: {exc}") from exc
+                    return
+
+                response = self.client.create_multipart_upload(
+                    Bucket=self.config.bucket, Key=key,
+                    Metadata={"sha256": expected_sha256},
+                )
+                upload_id = response["UploadId"]
+                parts = []
                 number = 1
                 while True:
                     chunk = source.read(self.part_size)
@@ -329,14 +353,18 @@ class S3ObjectRepository:
                     )
                     parts.append({"PartNumber": number, "ETag": result["ETag"]})
                     number += 1
-            # Conditional completion is required to preserve immutable keys.
-            self.client.complete_multipart_upload(
-                Bucket=self.config.bucket, Key=key, UploadId=upload_id,
-                MultipartUpload={"Parts": parts}, IfNoneMatch="*",
-            )
-            completed = True
+                # Conditional completion is required to preserve immutable keys.
+                self.client.complete_multipart_upload(
+                    Bucket=self.config.bucket, Key=key, UploadId=upload_id,
+                    MultipartUpload={"Parts": parts}, IfNoneMatch="*",
+                )
+                completed = True
+        except S3RepositoryError:
+            raise
         except Exception as exc:
-            raise S3RepositoryError(f"multipart upload failed for {key}: {exc}") from exc
+            if upload_id is not None:
+                raise S3RepositoryError(f"multipart upload failed for {key}: {exc}") from exc
+            raise S3RepositoryError(f"cannot upload S3 object {key}: {exc}") from exc
         finally:
             if upload_id is not None and not completed:
                 try:
@@ -350,7 +378,7 @@ class S3ObjectRepository:
     def _digest(path: Path) -> tuple[int, str]:
         digest = hashlib.sha256()
         size = 0
-        with path.open("rb") as source:
+        with S3ObjectRepository._open_regular_file(path) as source:
             while True:
                 chunk = source.read(_CHUNK)
                 if not chunk:
@@ -363,6 +391,8 @@ class S3ObjectRepository:
         """Upload every payload first and publish its manifest as the commit marker."""
         if self.config.read_only:
             raise S3RepositoryError("S3 repository is configured read-only")
+        if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
+            raise S3RepositoryError("image identifier is invalid")
         root = Path(repository)
         self._require_directory(root)
         manifest_path = root / f"{image_id}.manifest.json"
@@ -730,6 +760,8 @@ class S3ObjectRepository:
         self, image_id: str, destination: str | os.PathLike[str],
     ) -> Path:
         """Download and verify a committed image set into a private local directory."""
+        if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
+            raise S3RepositoryError("image identifier is invalid")
         root = Path(destination)
         root.mkdir(mode=0o700, parents=True, exist_ok=True)
         self._require_directory(root)
