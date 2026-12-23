@@ -89,7 +89,7 @@ msgstr "Absolutní cesta k základnímu ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr " /absolutní/cesta/feclora-live.iso"
+msgstr "/absolutní/cesta/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
