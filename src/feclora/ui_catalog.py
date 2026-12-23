@@ -112,6 +112,9 @@ MESSAGES = {
         "repo_legacy_p2v": "Legacy P2V compatibility",
         "repo_legacy_p2v_desc": "Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.",
         "repo_local": "Local repository",
+
+        "repo_select_repository": "Select repository…",
+        "repo_select_credential": "Select credential…",
         "repo_import_source": "Source repository for import",
         "repo_legacy_qcow2_id": "Legacy QCOW2 identifier",
         "repo_source_image": "Source QCOW2 image",
@@ -505,6 +508,9 @@ MESSAGES = {
         "repo_legacy_p2v": "Compatibilidad P2V heredada",
         "repo_legacy_p2v_desc": "Importa bundles QCOW2 heredados desde un repositorio de archivos; exporta bundles heredados desde S3.",
         "repo_local": "Repositorio local",
+
+        "repo_select_repository": "Selecciona repositorio…",
+        "repo_select_credential": "Selecciona credencial…",
         "repo_import_source": "Repositorio de origen para importar",
         "repo_legacy_qcow2_id": "Identificador QCOW2 heredado",
         "repo_source_image": "Imagen QCOW2 de origen",
@@ -898,6 +904,9 @@ MESSAGES = {
         "repo_legacy_p2v": "Compatibilitat P2V heretada",
         "repo_legacy_p2v_desc": "Importa paquets QCOW2 heretats des d'un repositori de fitxers; exporta paquets heretats des de S3.",
         "repo_local": "Repositori local",
+
+        "repo_select_repository": "Selecciona un repositori…",
+        "repo_select_credential": "Selecciona una credencial…",
         "repo_import_source": "Repositori d'origen per importar",
         "repo_legacy_qcow2_id": "Identificador QCOW2 heretat",
         "repo_source_image": "Imatge QCOW2 d'origen",
