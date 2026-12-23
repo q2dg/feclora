@@ -321,6 +321,22 @@ class DeploymentJournalTests(unittest.TestCase):
             with self.assertRaisesRegex(DeploymentJournalError, "not authorized"):
                 journal.recovery_report()
 
+    def test_recovery_report_rejects_client_event_without_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
+            journal({
+                "timestamp": "2026-11-08T12:00:00+00:00",
+                "job_id": JOB_ID, "event": "job_created", "job_state": "created",
+                "job": make_job().to_dict(),
+            })
+            journal({
+                "timestamp": "2026-11-08T12:00:01+00:00",
+                "job_id": JOB_ID, "event": "client_connected", "job_state": "created",
+                "client_state": "connected",
+            })
+            with self.assertRaisesRegex(DeploymentJournalError, "no client identity"):
+                journal.recovery_report()
+
     def test_recovery_report_rejects_non_text_client_detail(self):
         with tempfile.TemporaryDirectory() as directory:
             journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
