@@ -9,6 +9,7 @@ import fcntl
 import http.server
 import ipaddress
 import json
+import math
 import os
 import re
 import stat
@@ -21,6 +22,15 @@ from urllib.parse import urlsplit
 
 
 _MAC_RE = re.compile(r"^(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$")
+
+
+def _unique_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate admission state field")
+        result[key] = value
+    return result
 
 
 class PXEAdmissionError(RuntimeError):
@@ -50,8 +60,13 @@ class PXEAdmission:
         self.http_root = Path(http_root)
         self.report_log_path = Path(report_log_path)
         self.state_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        if self.state_path.parent.is_symlink() or not self.state_path.parent.is_dir():
-            raise PXEAdmissionError("PXE admission state directory must be a real directory")
+        try:
+            directory_info = self.state_path.parent.lstat()
+        except OSError as exc:
+            raise PXEAdmissionError("PXE admission state directory is unavailable") from exc
+        if (not stat.S_ISDIR(directory_info.st_mode) or stat.S_ISLNK(directory_info.st_mode)
+                or directory_info.st_uid != os.geteuid() or directory_info.st_mode & 0o077):
+            raise PXEAdmissionError("PXE admission state directory must be private and owned by the service user")
         self._initialize()
 
     @staticmethod
@@ -78,7 +93,20 @@ class PXEAdmission:
         return value
 
     def _locked(self) -> int:
-        return os.open(self.lock_path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
+        try:
+            fd = os.open(
+                self.lock_path,
+                os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0),
+                0o600,
+            )
+        except OSError as exc:
+            raise PXEAdmissionError("PXE admission lock is unavailable or unsafe") from exc
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                or info.st_nlink != 1 or info.st_mode & 0o077):
+            os.close(fd)
+            raise PXEAdmissionError("PXE admission lock file is unsafe")
+        return fd
 
     def _initialize(self) -> None:
         fd = self._locked()
@@ -96,21 +124,42 @@ class PXEAdmission:
 
     def _read(self) -> dict:
         try:
-            info = self.state_path.lstat()
+            fd = os.open(
+                self.state_path,
+                os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0),
+            )
         except FileNotFoundError:
             return {"schema_version": 1, "started_at": self.clock(), "macs": []}
-        if (not self.state_path.is_file() or self.state_path.is_symlink()
-                or info.st_uid != os.geteuid() or info.st_mode & 0o077 or info.st_size > 65536):
-            raise PXEAdmissionError("PXE admission state file is unsafe")
+        except OSError as exc:
+            raise PXEAdmissionError("PXE admission state file is unavailable or unsafe") from exc
         try:
-            state = json.loads(self.state_path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            info = os.fstat(fd)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                    or info.st_nlink != 1 or info.st_mode & 0o077 or info.st_size > 65536):
+                raise PXEAdmissionError("PXE admission state file is unsafe")
+            raw = bytearray()
+            while len(raw) <= 65536:
+                chunk = os.read(fd, min(8192, 65537 - len(raw)))
+                if not chunk:
+                    break
+                raw.extend(chunk)
+            if len(raw) > 65536:
+                raise PXEAdmissionError("PXE admission state file exceeds the size limit")
+        finally:
+            os.close(fd)
+        try:
+            state = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_json_object,
+                               parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+        except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
             raise PXEAdmissionError("PXE admission state file is unreadable") from exc
         if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs"}
-                or state["schema_version"] != 1 or isinstance(state["started_at"], bool)
+                or state["schema_version"] != 1 or isinstance(state["schema_version"], bool)
+                or isinstance(state["started_at"], bool)
                 or not isinstance(state["started_at"], (int, float))
+                or not math.isfinite(state["started_at"])
                 or not isinstance(state["macs"], list) or len(state["macs"]) > 4096
-                or any(not isinstance(mac, str) or not _MAC_RE.fullmatch(mac) for mac in state["macs"])
+                or any(not isinstance(mac, str) or not _MAC_RE.fullmatch(mac)
+                       or mac != mac.lower() for mac in state["macs"])
                 or len(set(state["macs"])) != len(state["macs"])):
             raise PXEAdmissionError("PXE admission state file has an invalid schema")
         return state

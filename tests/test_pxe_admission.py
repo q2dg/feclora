@@ -6,6 +6,38 @@ from feclora.network.pxe_admission import PXEAdmission, PXEAdmissionError
 
 
 class PXEAdmissionTests(unittest.TestCase):
+    def test_admission_state_rejects_symlink_and_duplicate_json_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            state = root / "state.json"
+            state.write_text('{"schema_version":1,"started_at":1,"macs":[],"macs":[]}', encoding="utf-8")
+            admission = PXEAdmission.__new__(PXEAdmission)
+            admission.state_path = state
+            with self.assertRaisesRegex(PXEAdmissionError, "unreadable"):
+                admission._read()
+            state.unlink()
+            target = root / "target.json"
+            target.write_text('{"schema_version":1,"started_at":1,"macs":[]}', encoding="utf-8")
+            state.symlink_to(target)
+            with self.assertRaisesRegex(PXEAdmissionError, "unavailable or unsafe"):
+                admission._read()
+
+    def test_admission_lock_rejects_symlink_and_hard_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            admission = PXEAdmission(
+                str(root / "state.json"),
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(root / "boot.ipxe"),
+                max_clients=None, max_duration_seconds=None,
+            )
+            admission.lock_path.unlink()
+            target = root / "lock-target"
+            target.write_text("", encoding="utf-8")
+            admission.lock_path.symlink_to(target)
+            with self.assertRaisesRegex(PXEAdmissionError, "lock is unavailable or unsafe"):
+                admission._locked()
+
     def test_boot_script_is_read_from_a_regular_non_symlink_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
