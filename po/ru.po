@@ -1373,15 +1373,15 @@ msgstr "Затронутые записи нельзя возобновлять 
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "API инвентаризации не сообщило ни об одном устройстве хранения."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Обнаруженные устройства"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Обнаруженное устройство и его дочерние компоненты."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "Остальные рабочие экраны будут перевед
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Срок аренды"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Локальный файл"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Запрос локального состояния"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Локальный путь / URL / относительный путь в репозитории"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Обслуживание"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Максимальная продолжительность"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Многоадресная рассылка"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "Профиль должен быть активным и соответ�
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Загрузка профилей…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Выберите интерфейс и адрес…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Выберите интерфейс и адрес…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Выберите активный профиль…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Выберите активный профиль и IPv4-адрес на его интерфейсе."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Публикация не запрашивалась."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Одноразовая парольная фраза age"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
