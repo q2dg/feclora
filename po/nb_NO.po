@@ -421,39 +421,39 @@ msgstr "Proporsjonal gjenoppretting til mindre disk"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "Kildedisker for proporsjonal gjenoppretting"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "Spør etter inventar…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Motta Btrfs-strøm"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "Mottatt forelder (valgfritt)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "Bane til mottatt underområde (valgfritt)"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "Gjenopprett disk med ddrescue"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "Bygg gjenopprettings- og distribusjonsartefakter"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "Fullfør gjenoppretting"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "Gjenopprettings-ID"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
