@@ -40,6 +40,8 @@ class FecloraGTK:
         self._gettext = self._load_gettext(self.language)
         self.keyboard_layout = "us"
         self.keyboard_selection = "us"
+        self._keyboard_selection_touched = False
+        self._keyboard_layout_loading = False
         self.api = GtkAPIClient()
         self.window = Adw.ApplicationWindow(application=application)
         self.toast_overlay = Adw.ToastOverlay()
@@ -127,14 +129,27 @@ class FecloraGTK:
         if hasattr(self, "toast_overlay"):
             self.toast_overlay.add_toast(Adw.Toast.new(message))
 
+    def _keyboard_selection_changed(self, dropdown: Gtk.DropDown, _param: Any) -> None:
+        if self._keyboard_layout_loading:
+            return
+        index = dropdown.get_selected()
+        if index < len(KEYBOARD_LAYOUTS):
+            self.keyboard_selection = KEYBOARD_LAYOUTS[index][1]
+            self._keyboard_selection_touched = True
+
     def _accept_keyboard_layout(self, result: dict[str, Any]) -> None:
         layout = result.get("layout")
         values = [value for _label, value in KEYBOARD_LAYOUTS]
         if layout in values:
             self.keyboard_layout = layout
-            self.keyboard_selection = layout
-            if hasattr(self, "keyboard_dropdown"):
-                self.keyboard_dropdown.set_selected(values.index(layout))
+            if not self._keyboard_selection_touched:
+                self.keyboard_selection = layout
+                if hasattr(self, "keyboard_dropdown"):
+                    self._keyboard_layout_loading = True
+                    try:
+                        self.keyboard_dropdown.set_selected(values.index(layout))
+                    finally:
+                        self._keyboard_layout_loading = False
 
     @staticmethod
     def _box(orientation: Gtk.Orientation, spacing: int = 12) -> Gtk.Box:
@@ -196,6 +211,7 @@ class FecloraGTK:
         self.keyboard_dropdown = Gtk.DropDown.new_from_strings([label for label, _value in KEYBOARD_LAYOUTS])
         keyboard_values = [value for _label, value in KEYBOARD_LAYOUTS]
         self.keyboard_dropdown.set_selected(keyboard_values.index(self.keyboard_selection) if self.keyboard_selection in keyboard_values else 0)
+        self.keyboard_dropdown.connect("notify::selected", self._keyboard_selection_changed)
         self.keyboard_dropdown.set_valign(Gtk.Align.CENTER)
         keyboard_row = Adw.ActionRow(title=self.tr("keyboard"))
         keyboard_row.add_suffix(self.keyboard_dropdown)
