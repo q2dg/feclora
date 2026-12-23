@@ -1645,83 +1645,83 @@ msgstr ""
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Megszakítási kérés ehhez: "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "A megszakítási válasz nem egyezik a kért művelettel."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · A művelet még aktív lehet; újra próbálkozhat."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Kiválasztott művelet megszakítása"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "A megszakítás nem lett megerősítve ennél: "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; a munkafolyamat leállítása időt vehet igénybe. A végső állapot ellenőrzésre kerül."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Művelet "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " megszakítva."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "A kiválasztott művelet nem támogatja a megszakítást."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "A helyi műveletek tartós előzményei, beleértve a hibákat és a terminális állapotokat."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Részletek"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Ne ismételje meg az érintett műveleteket, amíg a vizsgálati hibákat nem tekintette át."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Nincs regisztrált művelet"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "A helyi műveletek végrehajtás után itt jelennek meg."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Pontos megerősítés"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Ne ismételje meg az érintett műveleteket, amíg ezeket a hibákat nem tekintette át."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "Azonosító"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Rekordok, amelyeket a háttérrendszer nem tudott teljesen megvizsgálni."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Vizsgálati hibák"
 
 #. English source: Last event
 msgid "oplog_last_event"

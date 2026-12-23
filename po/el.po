@@ -1645,83 +1645,83 @@ msgstr ""
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Ζητήθηκε ακύρωση για "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "Η απόκριση ακύρωσης δεν αντιστοιχεί στην αιτούμενη λειτουργία."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · Η λειτουργία μπορεί να παραμένει ενεργή· μπορείτε να δοκιμάσετε ξανά."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Ακύρωση επιλεγμένης λειτουργίας"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "Η ακύρωση δεν επιβεβαιώθηκε για "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "· ο worker μπορεί να χρειαστεί χρόνο για να σταματήσει. Θα ελεγχθεί η τελική κατάσταση."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Λειτουργία "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " ακυρώθηκε."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "Η επιλεγμένη λειτουργία δεν υποστηρίζει ακύρωση."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Μόνιμο ιστορικό τοπικών λειτουργιών, συμπεριλαμβανομένων σφαλμάτων και τελικών καταστάσεων."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Λεπτομέρειες"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Μην επαναλαμβάνετε επηρεαζόμενες λειτουργίες μέχρι να εξεταστούν τα σφάλματα επιθεώρησης."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Δεν υπάρχουν καταχωρισμένες λειτουργίες"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "Οι τοπικές λειτουργίες θα εμφανίζονται εδώ όταν εκτελούνται."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Ακριβής επιβεβαίωση"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Μην επαναλαμβάνετε επηρεαζόμενες λειτουργίες μέχρι να εξεταστούν αυτά τα σφάλματα."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Εγγραφές που το backend δεν μπόρεσε να επιθεωρήσει πλήρως."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Σφάλματα επιθεώρησης"
 
 #. English source: Last event
 msgid "oplog_last_event"
