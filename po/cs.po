@@ -185,47 +185,47 @@ msgstr "Vyberte kompatibilní obraz."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "Vyberte kompatibilní cíl."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "Komprese"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "Potvrzení a generování"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "Destruktivní akce vyžadují přesnou frázi přiřazenou k cíli."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "Zadejte přesně: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "Vyberte cíl nebo obraz a zobrazte přesnou frázi"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "Obnova pomocí ddrescue"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "Vytvořit balíček nasazení"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "Neplatný JSON DeploymentJob: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob musí být objekt JSON."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
@@ -233,35 +233,35 @@ msgstr ""
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "Potvrzení destruktivní akce"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "Zjištěno {label}: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "Podporovaná zařízení"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "Vyberte celý disk a zadejte platný identifikátor obnovy."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "Disky"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "Disky pro obnovu pomocí ddrescue"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "Vyberte dvě různá zařízení."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "Zadejte tajnou přístupovou frázi pro šifrování RAW obrazu."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
@@ -269,15 +269,15 @@ msgstr ""
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "Provádění a sledování"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "Existující obraz"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "Dokončit obnovu pomocí ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
@@ -285,15 +285,15 @@ msgstr ""
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "Formát a ochrana"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "Generování balíčku vyžaduje obraz celého disku."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
