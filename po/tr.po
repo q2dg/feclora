@@ -1757,63 +1757,63 @@ msgstr "İlerleme"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "İşlemler sorgulanıyor…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "İşlem günlüğü okunamadı: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Günlük okunamadı"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Kalıcı günlük okunuyor…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Günlüğü yenile"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Geçmişi yenile"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Kayıtlı işlemler"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Kayıtlı işlemler"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Boş durumlar ve sonuçlar ayrı gösterilir."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "İptal iste"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "İşlem seçin…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Kayıtlı işlem yok"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Kayıtlı bir işlem seçin."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Durum"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Günlük durumu"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
