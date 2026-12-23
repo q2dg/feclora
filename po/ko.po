@@ -1645,83 +1645,83 @@ msgstr ""
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "다음 작업의 취소가 요청되었습니다: "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "취소 응답이 요청한 작업과 일치하지 않습니다."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · 작업이 아직 활성 상태일 수 있습니다. 다시 시도할 수 있습니다."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "선택한 작업 취소"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "다음 작업의 취소가 확인되지 않았습니다: "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; 작업자가 중지하는 데 시간이 걸릴 수 있습니다. 최종 상태를 확인합니다."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "작업 "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr "이(가) 취소되었습니다."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "선택한 작업은 취소를 지원하지 않습니다."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "오류 및 종료 상태를 포함한 로컬 작업의 영구 기록."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "세부 정보"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "검사 오류를 검토하기 전까지 해당 작업을 반복하지 마세요."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "등록된 작업이 없습니다"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "로컬 작업을 실행하면 여기에 표시됩니다."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "정확한 확인"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "이 오류를 검토하기 전까지 해당 작업을 반복하지 마세요."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "백엔드가 완전히 검사하지 못한 레코드."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "검사 오류"
 
 #. English source: Last event
 msgid "oplog_last_event"
