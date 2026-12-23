@@ -89,7 +89,7 @@ msgstr "Absolutt bane til basis-ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr " /absolutt/sti/feclora-live.iso"
+msgstr "/absolutt/sti/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
