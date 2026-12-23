@@ -286,6 +286,23 @@ class DeploymentJournalTests(unittest.TestCase):
             with self.assertRaises(DeploymentJournalError):
                 DeploymentJournal(path, JOB_ID)
 
+    def test_coordinator_rejects_non_boolean_result_and_normalizes_detail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
+            coordinator = DeploymentCoordinator(make_job(), event_sink=journal)
+            coordinator.register_client(MAC)
+            coordinator.mark_ready(MAC)
+            coordinator.arm()
+            coordinator.mark_running(MAC)
+            with self.assertRaisesRegex(CoordinatorError, "must be boolean"):
+                coordinator.report_result(MAC, success=1)
+            with self.assertRaisesRegex(CoordinatorError, "must be text"):
+                coordinator.report_result(MAC, success=True, detail={"unexpected": True})
+            detail = "x" * 600
+            result = coordinator.report_result(MAC, success=False, detail=detail)
+            self.assertEqual(len(result.detail), 512)
+            self.assertEqual(journal.latest_state()["detail"], "x" * 512)
+
     def test_coordinator_persists_every_transition_before_mutation(self):
         with tempfile.TemporaryDirectory() as directory:
             journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
