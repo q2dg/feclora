@@ -81,6 +81,7 @@ class ServerAuthenticatedTlsTests(unittest.TestCase):
                 expected_peer_identity="DNS:source.example",
             )
         self.assertIs(result, wrapped)
+        raw.settimeout.assert_called_once_with(120.0)
         context.wrap_socket.assert_called_once_with(raw, server_hostname="source.example")
 
     def test_client_binds_tcp_connection_to_selected_source_address(self):
