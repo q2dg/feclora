@@ -365,7 +365,8 @@ class S3RepositoryTests(unittest.TestCase):
                 remote.to_json().encode("utf-8"), {},
             )
             destination = root / "download"
-            destination.mkdir()
+            destination.mkdir(mode=0o700)
+            destination.chmod(0o700)
             # Same image_id, but different content metadata. The previous
             # implementation accepted this and returned the stale manifest.
             stale = ImageManifest(
