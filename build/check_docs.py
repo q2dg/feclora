@@ -6,10 +6,13 @@ so a transient provider outage cannot make the documentation build flaky.
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -89,13 +92,48 @@ def heading_anchors(text: str) -> set[str]:
     return anchors
 
 
-def main() -> int:
+def check_external_url(url: str, *, timeout: float = 10.0) -> tuple[str, str]:
+    """Check an external URL; only definitive missing-resource responses fail CI."""
+    headers = {"User-Agent": "Feclora-documentation-link-check/1.0"}
+    try:
+        with urlopen(Request(url, headers=headers, method="HEAD"), timeout=timeout):
+            return "ok", "reachable"
+    except HTTPError as exc:
+        if exc.code in {404, 410}:
+            return "broken", f"HTTP {exc.code}"
+        if exc.code in {405, 501}:
+            # Some otherwise healthy documentation hosts do not implement HEAD.
+            try:
+                request = Request(url, headers={**headers, "Range": "bytes=0-0"}, method="GET")
+                with urlopen(request, timeout=timeout):
+                    return "ok", "reachable via GET"
+            except HTTPError as get_exc:
+                if get_exc.code in {404, 410}:
+                    return "broken", f"HTTP {get_exc.code}"
+                return "warning", f"GET inconclusive (HTTP {get_exc.code})"
+            except (OSError, URLError, TimeoutError) as get_exc:
+                return "warning", f"GET inconclusive ({get_exc})"
+        return "warning", f"inconclusive (HTTP {exc.code})"
+    except (OSError, URLError, TimeoutError) as exc:
+        return "warning", f"inconclusive ({exc})"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check-external", action="store_true",
+        help="probe external HTTP(S) links; transient/network errors are warnings",
+    )
+    parser.add_argument("--external-timeout", type=float, default=10.0)
+    args = parser.parse_args(argv)
     errors: list[str] = []
+    warnings: list[str] = []
+    external_urls: set[str] = set()
     # Validate root-level project guidance as well as the published site.
     # README and contributor instructions frequently contain the links operators use first.
-    markdown_files = sorted({*DOCS.rglob("*.md"), *ROOT.glob("*.md")})
+    documentation_files = sorted({*DOCS.rglob("*.md"), *DOCS.rglob("*.html"), *ROOT.glob("*.md")})
     checked_links = 0
-    for source in markdown_files:
+    for source in documentation_files:
         text = without_code(source.read_text(encoding="utf-8"))
         targets = [m.group(1) for m in MARKDOWN_LINK.finditer(text)]
         targets += [m.group(1) for m in REFERENCE_LINK.finditer(text)]
@@ -106,6 +144,12 @@ def main() -> int:
             if liquid:
                 cleaned = liquid.group(1)
             parsed = urlsplit(cleaned)
+            if args.check_external and parsed.scheme in {"http", "https"} and parsed.netloc:
+                # The project's own Pages URLs are checked after deployment, not
+                # during the pre-deployment build that necessarily sees the old site.
+                if parsed.hostname != "q2dg.github.io":
+                    external_urls.add(cleaned)
+                continue
             candidate = source if not parsed.path and parsed.fragment else source_candidate(source, cleaned)
             if candidate is None:
                 continue
@@ -137,13 +181,29 @@ def main() -> int:
         if not cards:
             errors.append("docs/GUIDES.md: no guide cards found")
 
+    external_checked = 0
+    if args.check_external:
+        for url in sorted(external_urls):
+            status, detail = check_external_url(url, timeout=args.external_timeout)
+            if status == "broken":
+                errors.append(f"external link returns {detail}: {url}")
+            elif status == "warning":
+                warnings.append(f"external link could not be verified ({detail}): {url}")
+            else:
+                external_checked += 1
+
+    for warning in warnings:
+        print(f"Documentation link warning: {warning}")
+
     if errors:
         print("Documentation validation failed:")
         for error in errors:
             print(f"  - {error}")
         return 1
-    print(f"Documentation validation passed: {len(markdown_files)} Markdown files, "
-          f"{checked_links} local links/assets, and {len(cards) if guide_index.is_file() else 0} illustrated guide cards.")
+    print(f"Documentation validation passed: {len(documentation_files)} documentation files, "
+          f"{checked_links} local links/assets, {external_checked} verified external links, "
+          f"{len(warnings)} external-link warnings, and "
+          f"{len(cards) if guide_index.is_file() else 0} illustrated guide cards.")
     return 0
 
 
