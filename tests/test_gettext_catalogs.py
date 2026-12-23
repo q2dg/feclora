@@ -127,6 +127,14 @@ class GettextCatalogTests(unittest.TestCase):
                 errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
                 self.assertEqual(errors, [])
 
+    def test_all_25_catalogs_are_complete(self):
+        english = TRANSLATION_SOURCES["en"]
+        self.assertEqual(len(LANGUAGES), 25)
+        for _label, language in LANGUAGES:
+            with self.subTest(language=language):
+                errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
+                self.assertEqual(errors, [])
+
     def test_report_mode_allows_incomplete_catalogs_but_checks_placeholders(self):
         english = {"count_message": "{count} items", "plain": "Ready"}
         with tempfile.TemporaryDirectory() as temporary:
