@@ -241,7 +241,34 @@ class DeploymentJournal:
             "succeeded": set(),
             "failed": set(),
         }
-        for event in events:
+        allowed_job_states = {
+            "job_created": {"created"},
+            "service_started": {"created"},
+            # Older interrupted journals may contain a stop marker whose
+            # state is stale; was_armed below preserves the destructive barrier.
+            "service_stopped": {"created", "armed", "running", "completed", "failed", "cancelled"},
+            "client_connected": {"created"},
+            "client_ready": {"created"},
+            "job_armed": {"armed"},
+            "client_running": {"running"},
+            "client_progress": {"running"},
+            "server_progress": {"running"},
+            "client_result": {"running", "completed", "failed"},
+            "client_disconnected": {"created", "armed", "running", "completed", "failed", "cancelled"},
+            "job_cancelled": {"cancelled"},
+            # Retained for semantic validation of older/forged records.
+            "job_failed": {"failed"},
+            "operator_reconciled": {"failed"},
+        }
+        for index, event in enumerate(events):
+            event_kind = event.get("event")
+            recorded_job_state = event.get("job_state")
+            if (event_kind not in allowed_job_states
+                    or recorded_job_state not in allowed_job_states[event_kind]
+                    or (event_kind == "job_created") != (index == 0)):
+                raise DeploymentJournalError(
+                    f"journal event {event_kind!r} has an invalid job state {recorded_job_state!r}"
+                )
             if event.get("event") == "server_progress":
                 snapshot = event.get("progress")
                 if (event.get("client_mac") is not None
@@ -308,6 +335,12 @@ class DeploymentJournal:
             raise DeploymentJournalError("journal contains an unknown job state")
         operator_reconciled = events[-1].get("event") == "operator_reconciled"
         client_states = [record["state"] for record in clients.values()]
+        if job_state == "running" and (
+            not client_states or all(state in _TERMINAL_CLIENT_STATES for state in client_states)
+        ):
+            raise DeploymentJournalError(
+                "running deployment job must have at least one nonterminal Client"
+            )
         if job_state == "completed" and (
             not client_states or any(state != "succeeded" for state in client_states)
         ):
