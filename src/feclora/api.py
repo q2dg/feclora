@@ -3502,18 +3502,23 @@ def _deployment_service_command(action: str, params: dict[str, Any]) -> dict[str
     except (OSError, LocalControlError) as exc:
         raise APIError(f"deployment service rejected the command: {exc}") from exc
     if action == "cancel_deployment_job" and isinstance(result, dict) and result.get("accepted") is True:
-        # A cancelled deployment must no longer expose its destructive PXE answer.
-        try:
-            from feclora.network.pxe_answer_store import revoke_pxe_answer
-            from feclora.network.boot_tree import revoke_unattended_answer_ipxe_script
-            scripts_revoked = revoke_unattended_answer_ipxe_script("/srv/feclora/http", job_id)
-            revoked = revoke_pxe_answer("/srv/feclora/http", job_id)
-        except Exception as exc:
+        # Try both independent cleanups even if one of them fails.
+        from feclora.network.pxe_answer_store import revoke_pxe_answer
+        from feclora.network.boot_tree import revoke_unattended_answer_ipxe_script
+        cleanup_errors = []
+        for key, revoke in (
+            ("pxe_answer_revoked", revoke_pxe_answer),
+            ("pxe_boot_scripts_revoked", revoke_unattended_answer_ipxe_script),
+        ):
+            try:
+                result[key] = revoke("/srv/feclora/http", job_id)
+            except Exception as exc:
+                cleanup_errors.append(f"{key}: {exc}")
+        if cleanup_errors:
             raise APIError(
-                f"deployment cancellation was accepted, but its PXE answer could not be revoked: {exc}"
-            ) from exc
-        result["pxe_answer_revoked"] = revoked
-        result["pxe_boot_scripts_revoked"] = scripts_revoked
+                "deployment cancellation was accepted, but PXE cleanup could not be completed: "
+                + "; ".join(cleanup_errors)
+            )
     return result
 
 
