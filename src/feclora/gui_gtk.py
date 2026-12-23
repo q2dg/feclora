@@ -3407,10 +3407,10 @@ class FecloraGTK:
         self._network_page_generation = getattr(self, "_network_page_generation", 0) + 1
         page_generation = self._network_page_generation
         window_generation = self._page_generation
-        self.page_description.set_text("Configuración IPv4 de perfiles activos de NetworkManager, con aplicación protegida por checkpoint y rollback.")
+        self.page_description.set_text(self.tr("network_page_description"))
         network_group = Adw.PreferencesGroup(
-            title="Conexión IPv4",
-            description="Selecciona un perfil activo y configura DHCP o una dirección estática.",
+            title=self.tr("network_ipv4_group"),
+            description=self.tr("network_ipv4_description"),
         )
         self.page_body.append(network_group)
 
@@ -3425,20 +3425,20 @@ class FecloraGTK:
             network_group.add(row)
             return row
 
-        self.network_profile = add_network_combo("Perfil activo de NetworkManager", ["Cargando perfiles…"])
+        self.network_profile = add_network_combo(self.tr("network_active_profile"), [self.tr("network_profiles_loading")])
         self.network_profile.connect("notify::selected", self._network_profile_changed)
-        self.network_interface = add_network_combo("Dirección IPv4 actualmente asociada", ["Selecciona interfaz y dirección…"])
-        self.network_method = add_network_combo("Método IPv4", ["Automática (DHCP)", "Manual (IPv4 estática)"])
+        self.network_interface = add_network_combo(self.tr("network_associated_ipv4"), [self.tr("network_select_interface_address")])
+        self.network_method = add_network_combo(self.tr("network_method"), [self.tr("network_dhcp_auto"), self.tr("network_manual_static")])
         self.network_method.connect("notify::selected", self._network_method_changed)
-        self.network_address = add_network_entry("Dirección IPv4")
+        self.network_address = add_network_entry(self.tr("network_address"))
         self.network_address_row = self.network_address
-        self.network_prefix = add_network_entry("Prefijo CIDR (1–32)")
+        self.network_prefix = add_network_entry(self.tr("network_prefix_cidr"))
         self.network_prefix_row = self.network_prefix
-        self.network_gateway = add_network_entry("Gateway IPv4 (opcional)")
+        self.network_gateway = add_network_entry(self.tr("network_gateway_optional"))
         self.network_gateway_row = self.network_gateway
-        self.network_dns = add_network_entry("DNS IPv4 separados por comas")
+        self.network_dns = add_network_entry(self.tr("network_dns_comma_separated"))
         self.network_dns_row = self.network_dns
-        apply = Gtk.Button(label="Aplicar configuración (rollback automático si falla)")
+        apply = Gtk.Button(label=self.tr("network_apply_rollback"))
         apply.set_halign(Gtk.Align.START)
         apply.connect("clicked", self._apply_network_profile)
         self.page_body.append(apply)
@@ -3467,7 +3467,7 @@ class FecloraGTK:
     def _populate_network_profiles(self, result: dict[str, Any]) -> None:
         self.network_profiles = [item for item in result.get("profiles", []) if isinstance(item, dict)]
         active = [item for item in self.network_profiles if item.get("uuid") and item.get("active") and item.get("device")]
-        labels = ["Selecciona perfil activo…"] + [
+        labels = [self.tr("network_select_profile")] + [
             f"{item.get('name') or item.get('id')} · {item.get('device')}" for item in active
         ]
         self.network_active_profiles = active
@@ -3487,7 +3487,7 @@ class FecloraGTK:
         profile = self.network_active_profiles[index - 1] if 0 < index <= len(getattr(self, "network_active_profiles", [])) else None
         interface_name = profile.get("device") if profile else None
         candidates = [item for item in getattr(self, "network_interfaces", []) if item.get("binding") and item.get("interface") == interface_name]
-        labels = ["Selecciona interfaz y dirección…"] + [
+        labels = [self.tr("network_select_interface")] + [
             f"{item.get('interface')} · {item.get('address')}/{item.get('prefix_length')}" for item in candidates
         ]
         self.network_interface_records = candidates
@@ -3505,12 +3505,12 @@ class FecloraGTK:
         interface_index = self.network_interface.get_selected()
         if (profile_index == 0 or profile_index > len(getattr(self, "network_active_profiles", []))
                 or interface_index == 0 or interface_index > len(getattr(self, "network_interface_records", []))):
-            self.network_result.set_text("Selecciona un perfil activo y una dirección IPv4 de su interfaz.")
+            self.network_result.set_text(self.tr("network_select_profile_active"))
             return
         profile = self.network_active_profiles[profile_index - 1]
         interface = self.network_interface_records[interface_index - 1]
         if not profile.get("active") or not profile.get("device") or interface.get("interface") != profile.get("device"):
-            self.network_result.set_text("El perfil debe estar activo y coincidir con la interfaz seleccionada.")
+            self.network_result.set_text(self.tr("network_profile_active_match"))
             return
         method = "manual" if self.network_method.get_selected() == 1 else "auto"
         params: dict[str, Any] = {
@@ -3523,19 +3523,19 @@ class FecloraGTK:
                 address = ipaddress.IPv4Address(self.network_address.get_text().strip())
                 prefix = int(self.network_prefix.get_text().strip())
                 if not 1 <= prefix <= 32:
-                    raise ValueError("el prefijo debe estar entre 1 y 32")
+                    raise ValueError(self.tr("network_prefix_range_error"))
                 gateway_text = self.network_gateway.get_text().strip()
                 gateway = ipaddress.IPv4Address(gateway_text) if gateway_text else None
                 dns = [str(ipaddress.IPv4Address(value.strip())) for value in self.network_dns.get_text().split(",") if value.strip()]
             except ValueError as exc:
-                self.network_result.set_text("Dirección, prefijo, gateway o DNS no válido: " + str(exc))
+                self.network_result.set_text(self.tr("network_invalid_address_settings_prefix") + str(exc))
                 return
             params.update(address=str(address), prefix_length=prefix, gateway=str(gateway) if gateway else None, dns=dns)
         page_generation = self._network_page_generation
         window_generation = self._page_generation
         self._network_apply_generation = getattr(self, "_network_apply_generation", 0) + 1
         apply_generation = self._network_apply_generation
-        self.network_result.set_text("Aplicando perfil con checkpoint de 120 segundos…")
+        self.network_result.set_text(self.tr("network_apply_checkpoint"))
         self.api.submit(
             "apply_network_profile", params,
             on_success=lambda result, page=page_generation, window=window_generation, request=apply_generation: self._network_applied(result, page, window, request)
@@ -3547,13 +3547,13 @@ class FecloraGTK:
     def _network_applied(self, result: dict[str, Any], page_generation: int | None = None, window_generation: int | None = None, apply_generation: int | None = None) -> None:
         if page_generation is not None and (page_generation != self._network_page_generation or window_generation != self._page_generation or apply_generation != getattr(self, "_network_apply_generation", None)):
             return
-        self.network_result.set_text(str(result.get("message") or "Perfil aplicado y verificado; checkpoint confirmado."))
+        self.network_result.set_text(str(result.get("message") or self.tr("network_applied_verified")))
         self.network_active_profiles = []
         self.network_interfaces = []
         self.network_interface_records = []
-        self.network_profile.set_model(Gtk.StringList.new(["Cargando perfiles…"]))
+        self.network_profile.set_model(Gtk.StringList.new([self.tr("network_profiles_loading")]))
         self.network_profile.set_selected(0)
-        self.network_interface.set_model(Gtk.StringList.new(["Selecciona interfaz y dirección…"]))
+        self.network_interface.set_model(Gtk.StringList.new([self.tr("network_select_interface")]))
         self.network_interface.set_selected(0)
         current_generation = self._network_page_generation
         current_window_generation = self._page_generation
@@ -3578,7 +3578,7 @@ class FecloraGTK:
         self._network_action_errors = getattr(self, "_network_action_errors", [])
         self._network_action_errors.append(str(error))
         if hasattr(self, "network_result"):
-            self.network_result.set_text("No se pudo completar la operación de red: " + str(error))
+            self.network_result.set_text(self.tr("network_operation_failed_prefix") + str(error))
 
     def _show_restore_profiles_page(self) -> None:
         self._profile_page_generation = self._page_generation
