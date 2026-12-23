@@ -80,7 +80,7 @@ def consume(operation_id: str, *, timeout: float = 120.0, poll_interval: float =
     deadline = time.monotonic() + timeout
     while True:
         try:
-            fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+            fd = os.open(path, os.O_RDWR | getattr(os, "O_NOFOLLOW", 0))
         except FileNotFoundError:
             if time.monotonic() >= deadline:
                 raise CapturePassphraseError("timed out waiting for the capture passphrase")
