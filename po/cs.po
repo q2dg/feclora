@@ -2005,83 +2005,83 @@ msgstr "Řízené provedení"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "Provedení vyžaduje přesné potvrzení zjištěného fyzického disku."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Vypršení platnosti"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "Datum musí být v budoucnosti a musí obsahovat časové pásmo."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Neplatné datum vypršení ISO-8601: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "Datum ISO-8601 s časovým pásmem."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Načítání disků…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Načítání profilů…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Načítání úložišť…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Název profilu"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Popisný název profilu"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Žádná shoda"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Nejsou dostupné žádné profily"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Žádné obrazy disků RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Žádné disky se stabilní identitou"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Žádná platná úložiště"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Vyberte platné úložiště."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "Profil musí být dostupný a zjištěný disk musí být přesně potvrzen: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Operace profilu selhala: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Jednorázové profily obnovy svázané s fyzickou identitou disku a dobou platnosti."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"

@@ -2005,83 +2005,83 @@ msgstr "تنفيذ مضبوط"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "يتطلب التنفيذ تأكيدًا دقيقًا للقرص الفعلي المكتشف."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "انتهاء الصلاحية"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "يجب أن يكون التاريخ في المستقبل وأن يتضمن منطقة زمنية."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "انتهاء ISO-8601 غير صالح: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "تاريخ ISO-8601 مع منطقة زمنية."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "جارٍ تحميل الأقراص…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "جارٍ تحميل الملفات الشخصية…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "جارٍ تحميل المستودعات…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "اسم الملف الشخصي"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "اسم وصفي للملف الشخصي"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "لا يوجد تطابق"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "لا توجد ملفات تعريف متاحة"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "لا توجد صور أقراص RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "لا توجد أقراص بهوية ثابتة"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "لا توجد مستودعات صالحة"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "اختر مستودعًا صالحًا."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "يجب أن يكون الملف الشخصي متاحًا ويجب تأكيد القرص المكتشف حرفيًا: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "فشلت عملية الملف الشخصي: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "ملفات استعادة أحادية الاستخدام مرتبطة بهوية القرص الفعلية وتاريخ انتهاء الصلاحية."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
