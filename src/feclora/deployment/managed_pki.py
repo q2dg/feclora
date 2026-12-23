@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import re
 import fcntl
+from contextlib import contextmanager
 import shutil
 import stat
 import subprocess
@@ -75,14 +76,9 @@ def _atomic_copy(source: str, destination: str, mode: int = 0o644) -> None:
         raise
 
 
-def initialize_server_pki(
-    directory: str | os.PathLike[str] = "/etc/feclora/pki",
-    *,
-    runner: Callable[..., Any] | None = None,
-    openssl: str = "/usr/bin/openssl",
-) -> dict[str, str]:
-    """Create a local CA and TLS Server identity exactly once, under a process lock."""
-    root = _root_only_directory(directory)
+@contextmanager
+def _pki_lifecycle_lock(root: str):
+    """Serialize initialization, renewal, and key rotation for one PKI directory."""
     lock_path = os.path.join(root, ".pki-initialize.lock")
     try:
         lock_fd = os.open(
@@ -91,19 +87,31 @@ def initialize_server_pki(
             0o600,
         )
     except OSError as exc:
-        raise PKIError(f"cannot safely open PKI initialization lock: {exc}") from exc
+        raise PKIError(f"cannot safely open PKI lifecycle lock: {exc}") from exc
     try:
         lock_info = os.fstat(lock_fd)
         if (not stat.S_ISREG(lock_info.st_mode) or lock_info.st_uid != os.geteuid()
                 or lock_info.st_nlink != 1 or lock_info.st_mode & 0o077):
-            raise PKIError("PKI initialization lock must be a private, singly linked regular file")
+            raise PKIError("PKI lifecycle lock must be a private, singly linked regular file")
         fcntl.flock(lock_fd, fcntl.LOCK_EX)
-        return _initialize_server_pki_locked(root, runner=runner, openssl=openssl)
+        yield
     finally:
         try:
             fcntl.flock(lock_fd, fcntl.LOCK_UN)
         finally:
             os.close(lock_fd)
+
+
+def initialize_server_pki(
+    directory: str | os.PathLike[str] = "/etc/feclora/pki",
+    *,
+    runner: Callable[..., Any] | None = None,
+    openssl: str = "/usr/bin/openssl",
+) -> dict[str, str]:
+    """Create a local CA and TLS Server identity exactly once, under a process lock."""
+    root = _root_only_directory(directory)
+    with _pki_lifecycle_lock(root):
+        return _initialize_server_pki_locked(root, runner=runner, openssl=openssl)
 
 
 def _initialize_server_pki_locked(
@@ -209,6 +217,20 @@ def renew_server_certificate(
     openssl: str = "/usr/bin/openssl",
     validity_days: int = 825,
 ) -> dict[str, Any]:
+    root = _root_only_directory(pki_directory)
+    with _pki_lifecycle_lock(root):
+        return _renew_server_certificate_locked(
+            root, runner=runner, openssl=openssl, validity_days=validity_days,
+        )
+
+
+def _renew_server_certificate_locked(
+    pki_directory: str | os.PathLike[str] = "/etc/feclora/pki",
+    *,
+    runner: Callable[..., Any] | None = None,
+    openssl: str = "/usr/bin/openssl",
+    validity_days: int = 825,
+) -> dict[str, Any]:
     """Renew the Server TLS certificate using the existing CA and private key."""
     if isinstance(validity_days, bool) or not isinstance(validity_days, int) or not 1 <= validity_days <= 825:
         raise PKIError("Server certificate validity must be between 1 and 825 days")
@@ -292,6 +314,20 @@ def renew_server_certificate(
 
 
 def rotate_server_keypair(
+    pki_directory: str | os.PathLike[str] = "/etc/feclora/pki",
+    *,
+    runner: Callable[..., Any] | None = None,
+    openssl: str = "/usr/bin/openssl",
+    validity_days: int = 825,
+) -> dict[str, Any]:
+    root = _root_only_directory(pki_directory)
+    with _pki_lifecycle_lock(root):
+        return _rotate_server_keypair_locked(
+            root, runner=runner, openssl=openssl, validity_days=validity_days,
+        )
+
+
+def _rotate_server_keypair_locked(
     pki_directory: str | os.PathLike[str] = "/etc/feclora/pki",
     *,
     runner: Callable[..., Any] | None = None,
