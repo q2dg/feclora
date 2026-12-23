@@ -1564,6 +1564,26 @@ class APITests(unittest.TestCase):
             dispatch({"action": "systemd_credentials", "params": {"secret": "must-not-be-accepted"}})
 
 
+    def test_s3_inventory_and_connection_check_hold_usage_leases(self):
+        manager = Mock()
+        manager.acquire_usage_lock.return_value = 41
+        manager.repository.return_value.list_images.return_value = [
+            {"image_id": "golden", "image_type": "disk"},
+        ]
+        manager.check.return_value = {"id": "archive", "reachable": True}
+        with patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=manager), \
+             patch("feclora.api.os.close") as close:
+            self.assertEqual(dispatch({
+                "action": "check_s3_repository", "params": {"id": "archive"},
+            }), {"id": "archive", "reachable": True})
+            self.assertEqual(dispatch({
+                "action": "s3_repository_images", "params": {"repository_id": "archive"},
+            }), {"images": [{"image_id": "golden", "image_type": "disk"}]})
+        self.assertEqual(manager.acquire_usage_lock.call_count, 2)
+        manager.check.assert_called_once_with("archive")
+        manager.repository.assert_called_once_with("archive")
+        self.assertEqual([call.args[0] for call in close.call_args_list], [41, 41])
+
     def test_remote_repository_actions_are_exposed_through_allowlisted_dispatch(self):
         manager = Mock()
         manager.list.return_value = [{"id": "images", "mounted": False}]
