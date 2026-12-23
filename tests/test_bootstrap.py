@@ -34,9 +34,11 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
                 return type("Result", (), {"returncode": 1, "stdout": "", "stderr": ""})()
 
             original_lstat = os.lstat
-            def root_owned_staged_identity(path):
-                info = original_lstat(path)
-                if Path(path).name == "server.age" and Path(path).parent.name.startswith(".feclora-age-bootstrap-"):
+            def root_owned_staged_identity(path, *args, **kwargs):
+                info = original_lstat(path, *args, **kwargs)
+                if (not args and not kwargs
+                        and Path(path).name == "server.age"
+                        and Path(path).parent.name.startswith(".feclora-age-bootstrap-")):
                     return SimpleNamespace(st_mode=info.st_mode, st_uid=0)
                 return info
 
