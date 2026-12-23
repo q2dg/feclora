@@ -1385,35 +1385,35 @@ msgstr ""
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "파일 시스템"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "모델"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "마운트 지점"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "저장 장치가 감지되지 않았습니다"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "경로가 없는 장치"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "저장 장치 인벤토리 읽는 중…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "크기"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "유형"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "장치 목록"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "감지된 장치, 파티션 및 볼륨의 계층형 인벤토리."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "인벤토리 상태"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "IPv4 게이트웨이"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "격리된 네트워크(권한 있는 DHCP)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "키 교체"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "키보드 배열"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "선택한 레이아웃은 로컬 시스템 API를 통해 적용됩니다."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "키보드 레이아웃"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "인터페이스 언어"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Feclora에서 사용할 언어를 선택하세요."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "인터페이스 언어"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
