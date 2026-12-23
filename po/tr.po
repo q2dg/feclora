@@ -857,67 +857,67 @@ msgstr "Sunucuyu inceledikten sonra yerel hedef seçin"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Yerel bir hedef ve etkin bir IPv4 arayüzü seçin."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Feclora Sunucusu"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Feclora Sunucusu ana bilgisayarı veya adresi"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Sunucu incelemesi"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Sunucuyu, iş UUID'sini ve etkin bir IPv4 arayüzünü girin."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "İstemci işlemini başlat"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "İstemci başlatılıyor; arka uç kimliği, hedefi ve onayı yeniden denetleyecek…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Durum"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "İstemci durumu sorgulanıyor…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "İstemci"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "İş"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Durum"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "Sunucu TLS'si ve kimliği doğrulandı; hiçbir işlem başlatılmadı."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "TLS ve Sunucu kimliği doğrulanıyor…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Aktarım ve koruma"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Tam olarak şunu yazın: "
 
 #. English source: Configuration status
 msgid "configuration_status"

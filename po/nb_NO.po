@@ -857,67 +857,67 @@ msgstr "Velg et lokalt mål etter inspeksjon av Server"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Velg et lokalt mål og et aktivt IPv4-grensesnitt."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Feclora Server"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Feclora Server-vert eller adresse"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Serverinspeksjon"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Angi Server, jobb-UUID og et aktivt IPv4-grensesnitt."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Start klientoperasjon"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Starter klienten; backend kontrollerer identitet, mål og bekreftelse på nytt…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Status"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Forespør klientstatus…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Klient"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Jobb"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Tilstand"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "Serverens TLS og identitet er bekreftet; ingen operasjon ble startet."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "Verifiserer TLS og Server-identitet…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Overføring og beskyttelse"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Skriv nøyaktig: "
 
 #. English source: Configuration status
 msgid "configuration_status"
