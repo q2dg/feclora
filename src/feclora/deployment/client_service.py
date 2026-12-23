@@ -245,8 +245,8 @@ def mark_client_job_interrupted(job_id: str) -> None:
         return
     status = _read_private_json(status_path, limit=16384)
     schema_version = status.get("schema_version")
-    if (isinstance(schema_version, bool) or schema_version != 1
-            or status.get("job_id") != job_id
+    if (isinstance(schema_version, bool) or not isinstance(schema_version, int)
+            or schema_version != 1 or status.get("job_id") != job_id
             or not isinstance(status.get("phase"), str)):
         raise ClientJobServiceError(
             "Client job status identity or schema does not match the interrupted job"
