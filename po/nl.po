@@ -3177,67 +3177,67 @@ msgstr "Beveiligd bronbestandspad"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "QCOW2-bronimage"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Beveiligde SSH-sleutel"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "SSH-sleutel selecteren…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB-poort (optioneel)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB-gebruiker"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS vereist een gebruikersnaam, privésleutel en beveiligde known_hosts."
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "Repositorystatus"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Beschikbare repositories: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Versleutelde systemd-referenties"
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "Type"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "Ontkoppelen"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Ontkoppel en controleer de ontkoppelde status voordat u bewerkt."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "Een gekoppelde definitie kan niet worden bewerkt; ontkoppel deze eerst."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Een repository kan alleen worden ontkoppeld wanneer de koppelidentiteit is geverifieerd."
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "Gebruiker"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "Geverifieerd"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3245,19 +3245,19 @@ msgstr "Opslaglocaties"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Repositories konden niet worden geladen: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "Bestands- en S3-repositories laden…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "Repository"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "Verzoekstatus"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,59 +3265,59 @@ msgstr "Herstelprofielen"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "Resultaat"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Intrekking"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "PXE-antwoord intrekken"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Bevestiging van rotatie"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "TLS-sleutel roteren"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Voorkeuren opslaan en doorgaan"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Taal kon niet worden opgeslagen:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Dit scherm is nog niet gemigreerd. De bijbehorende bewerkingen blijven beschikbaar in de productie-interface."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Geheime gegevens afleveren"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Secties"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Selecteer een interface met een IPv4-adres."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Repository selecteren…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Selecteer de serverinterface en het IPv4-adres."
 
 #. English source: Server configuration
 msgid "server"
@@ -3325,167 +3325,167 @@ msgstr "Serverconfiguratie"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Serverbeheer, TLS, PXE, publicatie/intrekking van antwoorden en beheer van age-ontvangers."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Serverbeheerfout:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Voer het pad naar de inventaris van clientontvangers in."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Voer de beveiligde exportmap in."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Beschikbaarheid van de rollen Server en Client."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE-services, TLS-identiteit en operationele status"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Eerste configuratie en onderhoudsbewerkingen beschermd door exacte bevestiging"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Identiteit en TLS-certificaten"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Serverinterface"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Interfaces laden…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Serverontvangers"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Selecteer een actieve interface/een actief adres…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Serverstatus"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Serverstatus kon niet worden opgevraagd: "
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Services"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "PXE-services starten"
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Status"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Status gemeld door de lokale API."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "PXE-services stoppen"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Opslagdetectie"
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Samenvatting"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Certificaat"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Client: geconfigureerd"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Client geconfigureerd"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Client: niet geconfigureerd"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Host"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Interface"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Nee"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Geen aanvullende details"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "De API heeft geen services gemeld."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "De API heeft geen services of certificaten gemeld."
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Systeem"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Systeemstatus opvragen…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Configuratie opvragen…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Services opvragen…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Server: geconfigureerd"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Server geconfigureerd"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Server: niet geconfigureerd"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Service"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Ja"
 
 #. English source: System
 msgid "system"
@@ -3493,35 +3493,35 @@ msgstr "Systeem"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Systeemstatus, services en certificaten gedetecteerd door de geprivilegieerde backend."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Configuratie, services en certificaten"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Overzicht van systeem- en servicestatus."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Systeemidentiteit"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Informatie van de geprivilegieerde backend; deze weergave wijzigt de configuratie niet."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Systeemservices"
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Systeemstatus"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Systeemoverzicht"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,28 +3533,28 @@ msgstr "Rootterminal openen"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Verzoek voor rootterminal verzonden."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS-vernieuwing"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Typ exact RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Typ exact ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "PXE-antwoorden zonder toezicht"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Profiel valideren"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Validatieresultaat"
