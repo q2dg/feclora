@@ -305,6 +305,18 @@ class DeploymentJournalTests(unittest.TestCase):
             )
             self.assertEqual(journal.latest_state()["job_state"], "completed")
 
+    def test_recovery_report_rejects_invalid_or_timezone_naive_event_timestamp(self):
+        for timestamp in ("not-a-timestamp", "2026-11-08T12:00:01"):
+            with self.subTest(timestamp=timestamp), tempfile.TemporaryDirectory() as directory:
+                journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
+                DeploymentCoordinator(make_job(), event_sink=journal)
+                journal({
+                    "timestamp": timestamp,
+                    "job_id": JOB_ID, "event": "service_started", "job_state": "created",
+                })
+                with self.assertRaisesRegex(DeploymentJournalError, "timestamp"):
+                    journal.recovery_report()
+
     def test_recovery_report_rejects_client_not_authorized_by_job(self):
         with tempfile.TemporaryDirectory() as directory:
             journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
