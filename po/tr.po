@@ -1881,47 +1881,47 @@ msgstr "Geçerli bir dosya deposu seçin."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Kaynak QCOW2 imajı ve yeni imaj için geçerli kimlikleri girin."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "P2V içe aktarımı isteniyor…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Eski QCOW2 imajı için geçerli bir kimlik girin."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "P2V işlemi kabul edildi: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "Döndürülen durum şu işlemle eşleşmiyor: "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "P2V işlemi "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "P2V işlemi tamamlandı "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "P2V ilerlemesi sorgulanamadı; işlem kimliği korunuyor "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "; yeniden deneniyor."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Yazılabilir bir S3 kaynak deposu seçin."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "P2V işlemi başlatılamadı: "
 
 #. English source: Path or URL
 msgid "path_or_url"
@@ -2085,23 +2085,23 @@ msgstr "Fiziksel disk kimliğine ve sona erme zamanına bağlı tek kullanımlı
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "Profilin kalıcı deposunu seçin."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "RAW disk imajı"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "Geri yükleme izleme bilgisi kurtarılıyor "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "Kalıcı depo"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "Bağlanmış, doğrulanmış ve yazılabilir olmalıdır."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
