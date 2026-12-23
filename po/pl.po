@@ -3097,147 +3097,147 @@ msgstr "Wczytano definicję S3; zapisz zmiany w formularzu S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Repozytorium S3 tylko do odczytu"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "Repozytoria S3"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "Identyfikator S3, region, bucket i poświadczenie są wymagane i muszą być prawidłowe."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Zapisywanie definicji S3…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Zapisz definicję"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Zapisz definicję S3"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Zapisz definicję SSHFS"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "Wybierz poświadczenie…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "Odśwież, aby wybrać…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "Wybierz repozytorium…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "Wybierz repozytorium."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "Wybierz repozytorium S3…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Wybierz poświadczenie S3…"
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "Serwer"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "Serwer lub adres"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Chronione poświadczenie SMB"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "Wybierz poświadczenie SMB…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS wymaga nazwy użytkownika i zaszyfrowanego poświadczenia."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Plik źródłowy"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Chroniona ścieżka pliku źródłowego"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "Źródłowy obraz QCOW2"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Chroniony klucz SSH"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "Wybierz klucz SSH…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "Port SSH/SMB (opcjonalnie)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "Użytkownik SSH/SMB"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS wymaga nazwy użytkownika, klucza prywatnego i chronionego pliku known_hosts."
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "Stan repozytorium"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Dostępne repozytoria: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Zaszyfrowane poświadczenia systemd"
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "Typ"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "Odmontuj"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Przed edycją odmontuj i zweryfikuj stan odmontowania."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "Nie można edytować zamontowanej definicji; najpierw ją odmontuj."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Repozytorium można odmontować tylko wtedy, gdy jego tożsamość montowania została zweryfikowana."
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "Użytkownik"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "Zweryfikowane"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3245,19 +3245,19 @@ msgstr "Repozytoria"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Nie można wczytać repozytoriów: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "Wczytywanie repozytoriów plików i S3…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "Repozytorium"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "Stan żądania"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,59 +3265,59 @@ msgstr "Profile przywracania"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "Wynik"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Unieważnienie"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "Unieważnij odpowiedź PXE"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Potwierdzenie rotacji"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "Obróć klucz TLS"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Zapisz preferencje i kontynuuj"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Nie można zapisać języka:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Ten ekran nie został jeszcze przeniesiony. Jego operacje pozostają dostępne w interfejsie produkcyjnym."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Dostarczanie sekretu"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Sekcje"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Wybierz interfejs z adresem IPv4."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Wybierz repozytorium…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Wybierz interfejs serwera i adres IPv4."
 
 #. English source: Server configuration
 msgid "server"
@@ -3325,167 +3325,167 @@ msgstr "Konfiguracja serwera"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Administracja serwerem, TLS, PXE, publikowanie/unieważnianie odpowiedzi i zarządzanie odbiorcami age."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Błąd administracji serwerem:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Podaj ścieżkę inwentarza odbiorców klienta."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Podaj chroniony katalog eksportu."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Dostępność ról serwera i klienta."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "Usługi PXE, tożsamość TLS i stan operacyjny"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Konfiguracja początkowa i operacje konserwacyjne chronione dokładnym potwierdzeniem"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Tożsamość i certyfikaty TLS"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Interfejs serwera"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Wczytywanie interfejsów…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Odbiorcy serwera"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Wybierz aktywny interfejs/adres…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Stan serwera"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Nie można sprawdzić stanu serwera: "
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Usługi"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Uruchom usługi PXE"
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Stan"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Stan zgłoszony przez lokalne API."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Zatrzymaj usługi PXE"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Wykrywanie pamięci masowej"
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Podsumowanie"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Certyfikat"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Klient: skonfigurowany"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Klient skonfigurowany"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Klient: nieskonfigurowany"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Host"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Interfejs"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Nie"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Brak dodatkowych szczegółów"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API nie zgłosiło żadnych usług."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API nie zgłosiło usług ani certyfikatów."
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "System"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Sprawdzanie stanu systemu…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Sprawdzanie konfiguracji…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Sprawdzanie usług…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Serwer: skonfigurowany"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Serwer skonfigurowany"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Serwer: nieskonfigurowany"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Usługa"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Tak"
 
 #. English source: System
 msgid "system"
@@ -3493,35 +3493,35 @@ msgstr "System"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Stan systemu, usługi i certyfikaty wykryte przez uprzywilejowany backend."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Konfiguracja, usługi i certyfikaty"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Podział stanu systemu i usług."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Tożsamość systemu"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Informacje z uprzywilejowanego backendu; ten widok nie zmienia konfiguracji."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Usługi systemowe"
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Stan systemu"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Podsumowanie systemu"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,28 +3533,28 @@ msgstr "Otwórz terminal root"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Wysłano żądanie terminala root."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "Odnowienie TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Wpisz dokładnie RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Wpisz dokładnie ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Bezobsługowe odpowiedzi PXE"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Zweryfikuj profil"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Wynik weryfikacji"
