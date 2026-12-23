@@ -1473,27 +1473,27 @@ msgstr "Vuokra-aika"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Paikallinen tiedosto"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Paikallisen tilan kysely"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Paikallinen polku / URL / suhteellinen varastopolku"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Ylläpito"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Enimmäiskesto"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1501,115 +1501,115 @@ msgstr "Verkko"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Aktiivinen NetworkManager-profiili"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "IPv4-osoite"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Profiili otettu käyttöön ja varmennettu; tarkistuspiste vahvistettu."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "Otetaan profiili käyttöön 120 sekunnin tarkistuspisteellä…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "Ota määritys käyttöön (automaattinen palautus virhetilanteessa)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "Tällä hetkellä liitetty IPv4-osoite"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "Automaattinen (DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "Pilkuilla erotetut IPv4-DNS-palvelimet"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "IPv4-yhdyskäytävä (valinnainen)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "Virheellinen osoite, etuliite, yhdyskäytävä tai DNS: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "Valitse aktiivinen profiili ja määritä DHCP tai staattinen osoite."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "IPv4-yhteys"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "Manuaalinen (staattinen IPv4)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "IPv4-menetelmä"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Verkkotila"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "Verkkotoimintoa ei voitu suorittaa: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "Aktiivisten NetworkManager-profiilien IPv4-määritys, jota suojaavat tarkistuspiste ja automaattinen palautus."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "CIDR-etuliite (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "Etuliitteen on oltava välillä 1–32."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "Profiilin on oltava aktiivinen ja vastattava valittua liitäntää."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Ladataan profiileja…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Valitse liitäntä ja osoite…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Valitse liitäntä ja osoite…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Valitse aktiivinen profiili…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Valitse aktiivinen profiili ja sen liitännän IPv4-osoite."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Julkaisua ei pyydetty."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Kertakäyttöinen age-tunnuslause"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "Taustajärjestelmä ei palauttanut operation_id-arvoa."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,239 +1621,239 @@ msgstr "Toiminnot"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Toiminto"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "HUOMIO: älä toista vaikuttavia toimintoja ennen manuaalista tarkastusta."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " tavua"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "Pyyntö hyväksytään vain täsmällisellä lauseella CANCEL <operation_id>."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Peruutusta ei voitu pyytää toiminnolle "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Hallittu peruutus"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Peruutusta pyydetty toiminnolle "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "Peruutusvastaus ei vastaa pyydettyä toimintoa."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · Toiminto saattaa yhä olla aktiivinen; voit yrittää uudelleen."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Peruuta valittu toiminto"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "Peruutusta ei vahvistettu toiminnolle "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; työntekijän pysähtyminen voi kestää. Lopullinen tila tarkistetaan."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Toiminto "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " peruutettu."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "Valittua toimintoa ei voi peruuttaa."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Paikallisten toimintojen pysyvä historia, mukaan lukien virheet ja lopputilat."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Tiedot"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Älä toista vaikuttavia toimintoja ennen tarkastusvirheiden arviointia."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Ei rekisteröityjä toimintoja"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "Paikalliset toiminnot näkyvät täällä, kun ne suoritetaan."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Täsmällinen vahvistus"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Älä toista vaikuttavia toimintoja ennen näiden virheiden arviointia."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "Tunnus"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Tietueet, joita taustajärjestelmä ei voinut tarkastaa kokonaan."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Tarkastusvirheet"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Viimeisin tapahtuma"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Paikallinen toiminto"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Jotkin tietueet vaativat manuaalisen tarkastuksen"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "Taustajärjestelmä ei ilmoittanut tarkastusvirheitä."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Ei rekisteröityjä toimintoja"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "Valittua toimintoa ei voi peruuttaa"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "Kohde saattaa muuttua osittain"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Edistyminen"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Haetaan toimintoja…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Toimintalokia ei voitu lukea: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Lokia ei voitu lukea"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Luetaan pysyvää lokia…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Päivitä loki"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Päivitä historia"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Rekisteröidyt toiminnot"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Rekisteröidyt toiminnot"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Tyhjät tilat ja tulokset näytetään erikseen."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Pyydä peruutusta"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Valitse toiminto…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Toimintoja ei ole rekisteröity"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Valitse rekisteröity toiminto."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Tila"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Lokin tila"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Hae paikallisten toimintojen tallennettu historia."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Toiminnon yhteenveto"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Kirjoita täsmälleen: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Tarkastusvirhe ilman lisätietoja"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Tuntematon tietue"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "tuntematon"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Valinnainen IPv4-DNS-palvelin"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Valinnainen IPv4-yhdyskäytävä"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Asiakkaiden enimmäismäärä (valinnainen)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Enimmäiskesto sekunteina (valinnainen)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,7 +1861,7 @@ msgstr "Yleiskatsaus"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Järjestelmän tila, roolien määritys ja paikalliset palvelut."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
