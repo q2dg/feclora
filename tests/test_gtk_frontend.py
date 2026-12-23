@@ -1783,6 +1783,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
                     "cap_operation_accepted_prefix", "cap_operation_failed_prefix",
                     "cap_age_phrase_delivered", "cap_age_delivery_failed_prefix",
                     "cap_no_compression", "credential_source_path_hint",
+                    "cap_disks", "cap_disks_for_ddrescue", "cap_proportional_source_disks",
+                    "cap_p2v_source_disks", "cap_clone_source_disks", "cap_partitions",
+                    "cap_healthy_lvm_volumes", "cap_stratis_xfs", "cap_btrfs_subvolumes_manual",
+                    "cap_restore_target_disks", "cap_restore_target_partitions",
+                    "cap_recovery_deployment_artifacts", "cap_recovery_finalization",
+                    "cap_no_compatible_devices", "cap_no_compatible_targets", "cap_detected_count",
+                    "cap_stream_id_title", "cap_recovery_job_id_title", "cap_recovery_id_title",
+                    "cap_image_id_title", "cap_start_ddrescue_recovery", "cap_finalize_ddrescue_recovery",
+                    "cap_start_restore", "cap_start_clone", "cap_build_recovery_iso",
+                    "cap_build_deployment_bundle", "cap_start_capture_label",
                     "cap_operation_status_prefix", "cap_operation_terminal_prefix",
                     "cap_progress_query_failed_prefix", "cap_cancel_requested_warning"}
         for language in ("en", "es", "ca"):
