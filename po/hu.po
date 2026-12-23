@@ -3409,31 +3409,31 @@ msgstr "Összegzés"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Tanúsítvány"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Kliens: beállítva"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "A kliens be van állítva"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Kliens: nincs beállítva"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Gépnév"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Hálózati csatoló"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Nem"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Rendszer"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Rendszerállapot lekérdezése…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Konfiguráció lekérdezése…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Szolgáltatások lekérdezése…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Kiszolgáló: beállítva"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "A kiszolgáló be van állítva"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Kiszolgáló: nincs beállítva"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Szolgáltatás"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Igen"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "Rendszer"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "A jogosultságokkal rendelkező háttérszolgáltatás által észlelt rendszerállapot, szolgáltatások és tanúsítványok."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Konfiguráció, szolgáltatások és tanúsítványok"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Rendszerállapot"
 
 #. English source: System summary
 msgid "system_summary"
