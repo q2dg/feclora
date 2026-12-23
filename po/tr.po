@@ -617,83 +617,83 @@ msgstr "Stratis XFS dosya sistemleri"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "Bir akış tanımlayıcısı ve mutlak hedef dizini girin; üst dizin belirtilmişse onun da mutlak olması gerekir."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Btrfs akış tanımlayıcısı başlığı"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Btrfs akış tanımlayıcısı"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/path/to/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "Envanter ve işlem seçimi"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "Hedef"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "Yetkilendirilmiş hedefin WWN ve/veya seri numarasını girin."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "Hedef seri numarası (isteğe bağlı)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "Hedef, referans kaynak diskten kesinlikle daha küçük olmalıdır."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "Hedef WWN (isteğe bağlı)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "Uyumlu görüntü yok"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "Döndürülen durum başka bir işleme ait; sorgu yeniden denenecek."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "İstemci age envanter yolu"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "Önce kimlik doğrulaması yapın ve Sunucu işini inceleyin."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "Sıkıştırma"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "Tam olarak ERASE destination veya READ destination yazın"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "Kesin onay: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "Kimliği doğrulanmış bağlantı ve inceleme"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "Uygun envanter"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "Görüntüyü age ile şifrele"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
