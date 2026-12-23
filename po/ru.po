@@ -3061,67 +3061,67 @@ msgstr "Для удаления: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Заменить существующие учётные данные"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Замена"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Результат"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Выполнить действие с репозиторием"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 поддерживает только проверку или удаление своего определения."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "Учётные данные S3"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Для аутентификации используются ранее импортированные учётные данные S3; здесь секрет не вводится."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "Идентификатор репозитория S3"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "Определение S3 загружено; сохраните изменения в форме S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Репозиторий S3 только для чтения"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "Репозитории S3"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "Идентификатор S3, регион, бакет и учётные данные обязательны и должны быть допустимыми."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Сохранение определения S3…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Сохранить определение"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Сохранить определение S3"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Сохранить определение SSHFS"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
