@@ -171,7 +171,7 @@ class S3RepositoryTests(unittest.TestCase):
             # The object metadata claims the expected digest, but its body is
             # corrupt. Metadata alone must never authorize manifest commit.
             client.objects[object_key] = (
-                b"corrupt payload", {"sha256": artifact.sha256},
+                b"x" * len(payload), {"sha256": artifact.sha256},
             )
             repository = S3ObjectRepository(_config(), client=client)
 
