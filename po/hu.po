@@ -89,11 +89,11 @@ msgstr "Az alap ISO abszolút elérési útja"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr " /abszolút/elérési/út/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
@@ -229,7 +229,7 @@ msgstr "A DeploymentJob értékének JSON-objektumnak kell lennie."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "Helyi mentés, visszaállítás és klónozás. A destruktív írásokhoz a cél pontos megerősítése szükséges."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
@@ -265,7 +265,7 @@ msgstr "Adjon meg titkos jelmondatot a RAW mentés titkosításához."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… vagy BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
@@ -297,15 +297,15 @@ msgstr "A csomag létrehozásához teljes lemezkép szükséges."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "Ép LVM logikai kötetek"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "Lemezképformátum"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "Lemezkép-azonosító"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
@@ -317,11 +317,11 @@ msgstr ""
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "Lemezkép-tároló"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "A kiválasztott lemezkép nem felel meg a visszaállítás típusának."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
@@ -349,7 +349,7 @@ msgstr "Tárolók betöltése…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/csatolt/cél/elérési/út"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
@@ -385,15 +385,15 @@ msgstr "Művelet "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "P2V-forráslemezek"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "Nem kötelező: szülő rész-kötet elérési útja"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Partíciók"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
@@ -1029,47 +1029,47 @@ msgstr "FIGYELMEZTETÉS: {count} rekord kézi vizsgálatot igényel: {identifier
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Előzmények lekérdezése"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "A rekordok lekérdezése nem sikerült:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Ismeretlen rekord"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Gazdagép és platform"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "A gazdagép neve és a platform észlelve."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "Gazdagép, platform, szolgáltatások és tanúsítványok"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "HTTP/HTTPS URL"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "HTTP-port"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "Adjon meg abszolút fájlútvonalat a lemezképen belül."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Böngésszen egy ellenőrzött partíció fájlrendszerében, és mentse a fájlokat a ~/Downloads mappába."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Könyvtár tallózása"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
