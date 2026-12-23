@@ -70,6 +70,12 @@ class APIClientTests(unittest.TestCase):
                 self.assertIn(expected, result.stderr)
 
 
+    def test_root_helper_changes_to_trusted_directory_before_python_import(self):
+        helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
+        change_directory = helper.index("\\ncd /\\n")
+        python_exec = helper.index("exec /usr/bin/python3 -m feclora.api")
+        self.assertLess(change_directory, python_exec)
+
     def test_root_helper_authorizes_every_privileged_api_action(self):
         helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
         api = (ROOT / "src/feclora/api.py").read_text(encoding="utf-8")
