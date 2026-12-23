@@ -356,13 +356,15 @@ class DeploymentJournal:
             raise DeploymentJournalError("journal contains an unknown job state")
         operator_reconciled = events[-1].get("event") == "operator_reconciled"
         client_states = [record["state"] for record in clients.values()]
-        if job_state == "running" and (
-            not client_states or all(
-                state in {"succeeded", "failed", "disconnected"} for state in client_states
-            )
+        # A crash can occur after the Server records RUNNING but before the
+        # first per-Client RUNNING event is durably appended. An empty client
+        # snapshot is therefore an interrupted state, not proof of a forged
+        # terminal client set. Reject only when every known Client is terminal.
+        if job_state == "running" and client_states and all(
+            state in {"succeeded", "failed", "disconnected"} for state in client_states
         ):
             raise DeploymentJournalError(
-                "running deployment job must have at least one nonterminal Client"
+                "running deployment job cannot have only terminal Clients"
             )
         if job_state == "completed" and (
             not client_states or any(state != "succeeded" for state in client_states)
