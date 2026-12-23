@@ -821,111 +821,111 @@ msgstr "Ispezione TLS del server, selezione sicura della destinazione locale ed 
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "Interroga stato del client"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "Interrogazione dei client…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "Aggiorna"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "Aggiorna cronologia client"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "Risultato"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "Selezionare un metodo di compressione valido."
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "Selezionare un'interfaccia IPv4 attiva…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "Selezionare una destinazione locale…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "Selezionare una destinazione locale dopo aver ispezionato il server"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Selezionare una destinazione locale e un'interfaccia IPv4 attiva."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Server Feclora"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Host o indirizzo del server Feclora"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Ispezione del server"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Inserire il server, l'UUID dell'attività e un'interfaccia IPv4 attiva."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Avvia operazione client"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Avvio del client; il backend verificherà nuovamente identità, destinazione e conferma…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Stato"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Interrogazione dello stato del client…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Client"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Attività"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Stato"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "TLS e identità del server verificati; non è stata avviata alcuna operazione."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "Verifica di TLS e dell'identità del server…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Trasferimento e protezione"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Digitare esattamente: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "Stato della configurazione"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "Ruoli configurati"
 
 #. English source: Continue
 msgid "continue"
@@ -933,43 +933,43 @@ msgstr "Continua"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "Percorso del file sorgente protetto"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "Pagina corrente"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "Consegna passphrase al worker PXE"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "Client"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "Distribuzione"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "Eventi"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "Stato"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "Cronologia delle distribuzioni ed eventi persistenti."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "UUID DeploymentJob (facoltativo per il file locale)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -977,43 +977,43 @@ msgstr "Cronologia distribuzioni"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Dispositivi rilevati"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Confermo che questa interfaccia/rete può fornire DHCP autorevole"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "Autorizzazione DHCP"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "Fine intervallo DHCP"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "Inizio intervallo DHCP"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "Server DNS"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "I download devono rimanere all'interno della directory home."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "Esporta destinatari age"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Directory di esportazione"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Configurazione Feclora"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,215 +1021,215 @@ msgstr "Benvenuto in Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "e altri {count}"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "ATTENZIONE: {count} record richiedono un'ispezione manuale: {identifiers}{remainder}. Non riprendere né ripetere le operazioni interessate finché l'ispezione non è completata."
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Interrogazione della cronologia"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "Impossibile interrogare i record:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Record sconosciuto"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Host e piattaforma"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "Nome host e piattaforma rilevati."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "Host, piattaforma, servizi e certificati"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "URL HTTP/HTTPS"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "Porta HTTP"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "Inserire un percorso assoluto del file all'interno dell'immagine."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Esplorare il filesystem di una partizione verificata e salvare i file in ~/Downloads."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Esplora directory"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "Impossibile esplorare l'immagine: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "Esplorazione e download"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "Esplorazione in corso"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "Annullamento"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "Annulla estrazione"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "Repository e immagine"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "Selezionare un repository e un'immagine disco disponibile."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "Impossibile caricare il catalogo"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Verificare il repository e selezionarlo di nuovo per riprovare."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Immagine disco"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Scarica in ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Il backend ha restituito dati di download non validi."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Impossibile scaricare il file: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Impossibile salvare il file: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(directory vuota)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Estrai partizione come immagine"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "L'estrazione non supporta i repository in sola lettura."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "L'estrazione in un repository di file richiede un montaggio e un'identità verificati."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Estrazione accettata: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Estrarre una partizione come immagine in un repository montato, verificato e scrivibile."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Estrazione della partizione"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Estrazione "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Estrazione "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "/percorso/del/file"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "File salvato: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Ispeziona tabella delle partizioni"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Ispezionare l'immagine disco selezionata prima di continuare."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Ispezione della struttura"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Ispezione e verifica"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Verificare il manifest, la tabella delle partizioni e gli hash dell'immagine."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Verifica dell'integrità"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} partizioni · {bytes} byte · settore logico {sector} byte"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Caricamento del catalogo"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Interrogazione delle immagini disponibili nel repository selezionato."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Caricamento delle immagini disco…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Caricamento dei repository…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Repository locale"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Il backend non ha restituito operation_id."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Nessuna immagine disco"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Questo repository non contiene ancora immagini disco ispezionabili."
 
 #. English source: No images available
 msgid "image_no_images_available"
