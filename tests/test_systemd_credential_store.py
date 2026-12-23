@@ -87,6 +87,17 @@ class SystemdCredentialStoreTests(unittest.TestCase):
         with self.assertRaises(SystemdCredentialStoreError):
             self.store.remove("nas", "ssh-key")
 
+    def test_lifecycle_lock_is_private_and_rejects_hard_links(self):
+        with self.store.lifecycle_lock():
+            lock_path = self.root / ".credentials.lock"
+            self.assertTrue(lock_path.exists())
+            self.assertEqual(lock_path.stat().st_mode & 0o777, 0o600)
+        alias = Path(self.temp.name) / "credential-lock-alias"
+        os.link(lock_path, alias)
+        with self.assertRaisesRegex(SystemdCredentialStoreError, "lifecycle lock is unsafe"):
+            with self.store.lifecycle_lock():
+                self.fail("hard-linked lifecycle lock must not be acquired")
+
     def test_rejects_nul_and_failed_encryption_without_publishing(self):
         with self.assertRaises(SystemdCredentialStoreError):
             self.store.put("nas", "smb", b"bad\x00secret")
