@@ -2629,67 +2629,67 @@ msgstr "Lokal fil|HTTP/HTTPS-URL|Montert kodelager|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "Importer og valider definisjon"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "Definisjonen er importert; gjennomgå den og lagre uttrykkelig."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "Jobben må være avbrutt; skriv nøyaktig: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "Ugyldig jobb eller handling."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "Ugyldig JSON: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "Laster jobber…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "Ingen handling utført."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "Ingen tilkoblede klienter"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "Bane eller URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "Ekstern jobb"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "Kodelager"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "Velg et kodelager og en relativ bane."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "Resultat"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "Lagre definisjon"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "SCP krever et SSHFS-kodelager med beskyttet SSH-legitimasjon."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "Velg jobb…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
