@@ -697,79 +697,79 @@ msgstr "Lemezkép titkosítása age használatával"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "Pontos megerősítés"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "Végrehajtás és nyomon követés"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "Regisztrált kliensek: {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "Regisztrált kliensek: {count} · ellenőrzési hibák: {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "Ügyfélelőzmények"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr ""
+msgstr "Hitelesített identitás és részletek"
 
 #. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr ""
+msgstr "A multicast indítása előtt kifejezetten erősítse meg az IGMP-t és az izolált hálózatot."
 
 #. English source: Image encryption
 msgid "client_image_encryption"
-msgstr ""
+msgstr "Lemezkép titkosítása"
 
 #. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr ""
+msgstr "Először vizsgálja meg a távoli feladatot…"
 
 #. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr ""
+msgstr "TLS-hitelesítés és feladatvizsgálat"
 
 #. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr ""
+msgstr "Vizsgálati hibák"
 
 #. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr ""
+msgstr "Várakozás a hitelesített vizsgálatra…"
 
 #. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr ""
+msgstr "Aktív IPv4-interfészek betöltése…"
 
 #. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr ""
+msgstr "A Kiszolgáló nem adott vissza érvényes feladatdefiníciót."
 
 #. English source: Client inventory
 msgid "client_inventory"
-msgstr ""
+msgstr "Ügyfélleltár"
 
 #. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr ""
+msgstr "Helyi leltár lekérdezése…"
 
 #. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr ""
+msgstr "Helyi eszközök: {devices} · jogosult LVM-kötetek: {volumes} · aktív interfészek: {interfaces}"
 
 #. English source: Job identifier
 msgid "client_job_identifier"
-msgstr ""
+msgstr "Feladatazonosító"
 
 #. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr ""
+msgstr "DeploymentJob UUID"
 
 #. English source: Client jobs
 msgid "client_jobs"

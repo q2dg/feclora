@@ -697,79 +697,79 @@ msgstr "Κρυπτογράφηση εικόνας με age"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "Ακριβής επιβεβαίωση"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "Εκτέλεση και παρακολούθηση"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "Εγγεγραμμένοι πελάτες: {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "Εγγεγραμμένοι πελάτες: {count} · σφάλματα επιθεώρησης: {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "Ιστορικό πελατών"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr ""
+msgstr "Πιστοποιημένη ταυτότητα και λεπτομέρειες"
 
 #. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr ""
+msgstr "Επιβεβαιώστε ρητά το IGMP και το απομονωμένο δίκτυο πριν από την έναρξη multicast."
 
 #. English source: Image encryption
 msgid "client_image_encryption"
-msgstr ""
+msgstr "Κρυπτογράφηση εικόνας"
 
 #. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr ""
+msgstr "Επιθεωρήστε πρώτα την απομακρυσμένη εργασία…"
 
 #. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr ""
+msgstr "Πιστοποίηση TLS και επιθεώρηση εργασίας"
 
 #. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr ""
+msgstr "Σφάλματα επιθεώρησης"
 
 #. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr ""
+msgstr "Αναμονή πιστοποιημένης επιθεώρησης…"
 
 #. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr ""
+msgstr "Φόρτωση ενεργών διεπαφών IPv4…"
 
 #. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr ""
+msgstr "Ο διακομιστής δεν επέστρεψε έγκυρο ορισμό εργασίας."
 
 #. English source: Client inventory
 msgid "client_inventory"
-msgstr ""
+msgstr "Απογραφή πελάτη"
 
 #. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr ""
+msgstr "Ερώτημα τοπικής απογραφής…"
 
 #. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr ""
+msgstr "Τοπικές συσκευές: {devices} · επιλέξιμοι τόμοι LVM: {volumes} · ενεργές διεπαφές: {interfaces}"
 
 #. English source: Job identifier
 msgid "client_job_identifier"
-msgstr ""
+msgstr "Αναγνωριστικό εργασίας"
 
 #. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr ""
+msgstr "UUID DeploymentJob"
 
 #. English source: Client jobs
 msgid "client_jobs"
