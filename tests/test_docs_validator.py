@@ -1,4 +1,7 @@
 import unittest
+from io import BytesIO
+from unittest.mock import patch
+from urllib.error import HTTPError
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
@@ -11,6 +14,7 @@ SPEC.loader.exec_module(VALIDATOR)
 heading_anchors = VALIDATOR.heading_anchors
 source_candidate = VALIDATOR.source_candidate
 without_code = VALIDATOR.without_code
+check_external_url = VALIDATOR.check_external_url
 
 
 class DocumentationValidatorTests(unittest.TestCase):
@@ -22,6 +26,24 @@ class DocumentationValidatorTests(unittest.TestCase):
     def test_external_links_are_not_treated_as_local_paths(self):
         self.assertIsNone(source_candidate(ROOT / "README.md", "https://example.com/docs"))
         self.assertIsNone(source_candidate(ROOT / "README.md", "mailto:maintainer@example.com"))
+
+    @patch.object(VALIDATOR, "urlopen", side_effect=HTTPError("https://example.test/missing", 404, "Not Found", {}, BytesIO()))
+    def test_external_http_404_is_reported_as_broken(self, _urlopen):
+        self.assertEqual(check_external_url("https://example.test/missing")[0], "broken")
+
+    @patch.object(VALIDATOR, "urlopen", side_effect=HTTPError("https://example.test/unavailable", 503, "Unavailable", {}, BytesIO()))
+    def test_external_server_error_is_inconclusive_not_a_broken_link(self, _urlopen):
+        self.assertEqual(check_external_url("https://example.test/unavailable")[0], "warning")
+
+    @patch.object(VALIDATOR, "urlopen", side_effect=HTTPError("https://example.test/head-disabled", 405, "Method Not Allowed", {}, BytesIO()))
+    def test_external_head_method_rejection_is_not_misclassified_as_404(self, urlopen_mock):
+        from contextlib import closing
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *_args): return False
+        urlopen_mock.side_effect = [HTTPError("https://example.test/head-disabled", 405, "Method Not Allowed", {}, BytesIO()), Response()]
+        self.assertEqual(check_external_url("https://example.test/head-disabled")[0], "ok")
+        self.assertEqual(urlopen_mock.call_count, 2)
 
     def test_parent_traversal_outside_repository_is_ignored(self):
         self.assertIsNone(source_candidate(ROOT / "README.md", "../../etc/passwd"))
