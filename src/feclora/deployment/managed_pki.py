@@ -165,10 +165,28 @@ def _initialize_server_pki_locked(
             "-days", "825", "-sha256", "-extfile", ext_tmp,
         ], runner)
         _run([openssl, "verify", "-CAfile", cert_tmp, server_cert_tmp], runner)
-        os.replace(ca_tmp, paths["ca_key"])
-        os.replace(cert_tmp, paths["ca_file"])
-        os.replace(server_key_tmp, paths["server_key"])
-        os.replace(server_cert_tmp, paths["server_certificate"])
+        published: list[str] = []
+        try:
+            for temporary, destination in (
+                (ca_tmp, paths["ca_key"]),
+                (cert_tmp, paths["ca_file"]),
+                (server_key_tmp, paths["server_key"]),
+                (server_cert_tmp, paths["server_certificate"]),
+            ):
+                os.replace(temporary, destination)
+                published.append(destination)
+            directory_fd = os.open(root, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+        except Exception:
+            for destination in reversed(published):
+                try:
+                    os.unlink(destination)
+                except OSError:
+                    pass
+            raise
         for path in (csr_tmp, ext_tmp):
             try:
                 os.unlink(path)
