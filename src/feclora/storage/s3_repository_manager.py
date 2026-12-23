@@ -172,36 +172,38 @@ class S3RepositoryManager:
 
     def add(self, identifier, definition):
         self._validate(identifier, definition)
-        try:
-            self.credentials._validate_existing(
-                self.credentials._path(definition["credential_id"], "s3")
-            )
-        except Exception as exc:
-            raise S3RepositoryManagerError("selected encrypted S3 credential is unavailable") from exc
-        with self._lock():
-            entries = self._load()
-            if identifier in entries:
-                raise S3RepositoryManagerError("S3 repository ID already exists")
-            entries[identifier] = dict(definition)
-            self._save(entries)
+        with self.credentials.lifecycle_lock():
+            try:
+                self.credentials._validate_existing(
+                    self.credentials._path(definition["credential_id"], "s3")
+                )
+            except Exception as exc:
+                raise S3RepositoryManagerError("selected encrypted S3 credential is unavailable") from exc
+            with self._lock():
+                entries = self._load()
+                if identifier in entries:
+                    raise S3RepositoryManagerError("S3 repository ID already exists")
+                entries[identifier] = dict(definition)
+                self._save(entries)
         return {"id": identifier, "provider": "s3"}
 
     def update(self, identifier, definition):
         self._validate(identifier, definition)
-        try:
-            self.credentials._validate_existing(
-                self.credentials._path(definition["credential_id"], "s3")
-            )
-        except Exception as exc:
-            raise S3RepositoryManagerError("selected encrypted S3 credential is unavailable") from exc
         usage_fd = self._acquire_usage_lock(identifier, exclusive=True)
         try:
-            with self._lock():
-                entries = self._load()
-                if identifier not in entries:
-                    raise S3RepositoryManagerError("unknown S3 repository ID")
-                entries[identifier] = dict(definition)
-                self._save(entries)
+            with self.credentials.lifecycle_lock():
+                try:
+                    self.credentials._validate_existing(
+                        self.credentials._path(definition["credential_id"], "s3")
+                    )
+                except Exception as exc:
+                    raise S3RepositoryManagerError("selected encrypted S3 credential is unavailable") from exc
+                with self._lock():
+                    entries = self._load()
+                    if identifier not in entries:
+                        raise S3RepositoryManagerError("unknown S3 repository ID")
+                    entries[identifier] = dict(definition)
+                    self._save(entries)
         finally:
             os.close(usage_fd)
         return {"id": identifier, "provider": "s3", "updated": True}
