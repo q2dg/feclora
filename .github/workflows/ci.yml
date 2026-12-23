@@ -20,7 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.15"]
+        # Keep the compatibility floor and Fedora 45's system Python covered.
+        python-version: ["3.12", "3.14"]
     steps:
       - name: Check out source
         uses: actions/checkout@v7
