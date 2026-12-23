@@ -623,14 +623,14 @@ class FecloraGTK:
                 identifiers.append("Registro desconocido")
         return identifiers
 
-    @staticmethod
-    def _set_inspection_warning(label: Gtk.Label, identifiers: list[str]) -> None:
+    def _set_inspection_warning(self, label: Gtk.Label, identifiers: list[str]) -> None:
         if identifiers:
             label.set_text(
-                "ATENCIÓN: " + str(len(identifiers)) + " registro(s) requieren inspección manual: "
-                + ", ".join(identifiers[:10])
-                + (f" y {len(identifiers) - 10} más" if len(identifiers) > 10 else "")
-                + ". No reanudes ni repitas las operaciones afectadas hasta completar la inspección."
+                self.tr("history_inspection_warning").format(
+                    count=len(identifiers),
+                    identifiers=", ".join(identifiers[:10]),
+                    remainder=(f" {self.tr('history_inspection_remainder').format(count=len(identifiers) - 10)}" if len(identifiers) > 10 else ""),
+                )
             )
         else:
             label.set_text("")
@@ -4714,7 +4714,7 @@ class FecloraGTK:
                             if source:
                                 phrase += " FROM " + source
         self.capture_confirmation.set_placeholder_text(
-            phrase if phrase else "Selecciona destino o imagen para ver la frase exacta"
+            phrase if phrase else self.tr("cap_confirmation_select_target")
         )
 
     def _capture_encryption_changed(self, widget: Gtk.CheckButton) -> None:
@@ -5165,7 +5165,7 @@ class FecloraGTK:
             return
         if operation_id is not None:
             self.capture_result.set_text(
-                "No se pudo solicitar la cancelación; la operación puede seguir activa: " + str(error)
+                self.tr("cap_cancel_request_failed_prefix") + str(error)
             )
             self.capture_cancel.set_sensitive(True)
             return
