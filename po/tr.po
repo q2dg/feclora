@@ -3061,67 +3061,67 @@ msgstr "Kaldırmak için: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Mevcut kimlik bilgisini değiştir"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Değiştirme"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Sonuç"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Depo işlemini çalıştır"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 yalnızca tanımının denetlenmesini veya kaldırılmasını destekler."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3 kimlik bilgisi"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Kimlik doğrulama, daha önce içe aktarılmış bir S3 kimlik bilgisine başvurur; buraya gizli bilgi girilmez."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3 depo kimliği"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "S3 tanımı yüklendi; değişiklikleri S3 formunda kaydedin."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Salt okunur S3 deposu"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3 depoları"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3 kimliği, bölge, bucket ve kimlik bilgisi gereklidir ve geçerli olmalıdır."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "S3 tanımı kaydediliyor…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Tanımı kaydet"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "S3 tanımını kaydet"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "SSHFS tanımını kaydet"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
