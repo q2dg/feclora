@@ -550,11 +550,16 @@ class RemoteRepositoryManager:
         os.chmod(lock_dir, 0o700)
         path = lock_dir / (identifier + ".lock")
         try:
-            fd = os.open(path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600)
+            fd = os.open(
+                path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
+                | getattr(os, "O_CLOEXEC", 0), 0o600,
+            )
             info = os.fstat(fd)
             if (not stat.S_ISREG(info.st_mode) or info.st_uid != self.owner_uid
-                    or info.st_mode & 0o077):
-                raise RepositoryManagerError("repository usage lock is not a private root-owned regular file")
+                    or info.st_mode & 0o077 or info.st_nlink != 1):
+                raise RepositoryManagerError(
+                    "repository usage lock is not a private root-owned regular file without hard links"
+                )
             operation = fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH
             fcntl.flock(fd, operation | fcntl.LOCK_NB)
             return fd
