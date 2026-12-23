@@ -5,7 +5,7 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed commit:** [`8c5113ffced5f5bec70a8ed84ce5f3f6d68edc10`](https://github.com/q2dg/feclora/commit/8c5113ffced5f5bec70a8ed84ce5f3f6d68edc10)
+- **Reviewed commit:** [`9e10e8d4177df4e8814f9375c32809adab58a112`](https://github.com/q2dg/feclora/commit/9e10e8d4177df4e8814f9375c32809adab58a112)
 - **Review date:** 2026-12-23
 - **Confirmed defects from the reviews recorded below:** none.
 - **Open, actionable findings:** none currently established.
@@ -50,6 +50,7 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-23 · `8c5113f` | Privilege boundaries, systemd services, PXE answer import and translation integration | No actionable defect confirmed in the inspected paths. This was a targeted review, not a formal security audit. |
 | 2026-12-23 · `8c5113f` | Remote repositories and credentials: SSHFS, NFS, SMB, S3, mount leases, credential lifecycle and P2V staging | No reproducible defect confirmed in the inspected paths. |
 | 2026-12-23 · `8c5113f` | Persistent job creation/import, journal reconstruction, state transitions, start/stop/cancel, reconciliation and client runtime | No reproducible defect confirmed. Reconciliation marks interrupted work failed after explicit operator confirmation; it does not restart writes. |
+| 2026-12-23 · `9e10e8d` | PXE integration: DHCP/iPXE handoff, BIOS/UEFI TFTP assets, Live HTTP staging, admission limits, answer validation/publication/revocation, report ingestion and service lifecycle | No reproducible defect confirmed in the inspected paths. Failure paths and publication ordering were inspected; no real PXE network boot or multi-client run was performed. |
 
 ## CI and verification evidence
 
