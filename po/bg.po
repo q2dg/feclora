@@ -2941,63 +2941,63 @@ msgstr "Монтиране"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Режим на монтиране"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Монтирано"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "монтирано и проверено"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Име"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Идентификатор на новия Feclora образ"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Цел (незадължително; празно = локално хранилище)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "Резултат от P2V"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Права"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Порт"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Портът трябва да е цяло число."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Портът трябва да е между 1 и 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Префикс"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Префикс (незадължително)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Доставчик"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Неразпознат доставчик на хранилище."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
