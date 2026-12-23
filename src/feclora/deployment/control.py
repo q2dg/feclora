@@ -1231,13 +1231,24 @@ class DeploymentControlServer:
         # Persist the terminal transition before telling peers to stop.
         self.coordinator.cancel()
         with self._lock:
-            sessions = tuple(self._sessions.values())
-        for tls_socket in sessions:
+            sessions = tuple(self._sessions.items())
+            self._sessions.clear()
+            self._target_devices.clear()
+            self._target_identities.clear()
+        for mac, tls_socket in sessions:
             try:
                 send_control_message(tls_socket, {
                     "type": "cancel", "job_id": self.coordinator.job.job_id,
                 })
             except (OSError, DeploymentControlError):
+                pass
+            try:
+                self.coordinator.disconnect_client(
+                    mac, "Deployment job cancelled before arming",
+                )
+            except CoordinatorError:
+                # Cancellation is already durable; a stale/terminal session
+                # must not prevent notification and closure of peer sessions.
                 pass
             try:
                 tls_socket.close()
