@@ -621,12 +621,17 @@ class RemoteRepositoryManager:
             raise
 
     def unmount(self, identifier: str) -> dict[str, Any]:
-        entries = self._load()
-        if identifier not in entries:
-            raise RepositoryManagerError("unknown repository ID")
-        repo = _repository(identifier, entries[identifier], owner_uid=self.owner_uid)
+        # Resolve the definition only after taking the exclusive lease. Reading
+        # it before locking allowed update() to replace the provider/credentials
+        # while unmount() retained and acted on a stale definition.
         lock_fd = self._acquire_usage_lock(identifier, exclusive=True)
         try:
+            entries = self._load()
+            try:
+                definition = entries[identifier]
+            except KeyError as exc:
+                raise RepositoryManagerError("unknown repository ID") from exc
+            repo = _repository(identifier, definition, owner_uid=self.owner_uid)
             mountpoint = self.mount_root / identifier
             _private_directory(mountpoint, create=False, owner_uid=self.owner_uid)
             if not self._is_mounted(str(mountpoint)):
