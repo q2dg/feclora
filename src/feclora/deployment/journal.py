@@ -251,7 +251,9 @@ class DeploymentJournal:
             "client_ready": {"created"},
             "job_armed": {"armed"},
             "client_running": {"running"},
-            "client_progress": {"running"},
+            # Older journals used a separate job_running marker.
+            "job_running": {"running"},
+            "client_progress": {"running", "completed"},
             "server_progress": {"running"},
             "client_result": {"running", "completed", "failed"},
             "client_disconnected": {"created", "armed", "running", "completed", "failed", "cancelled"},
@@ -340,7 +342,9 @@ class DeploymentJournal:
         operator_reconciled = events[-1].get("event") == "operator_reconciled"
         client_states = [record["state"] for record in clients.values()]
         if job_state == "running" and (
-            not client_states or all(state in _TERMINAL_CLIENT_STATES for state in client_states)
+            not client_states or all(
+                state in {"succeeded", "failed", "disconnected"} for state in client_states
+            )
         ):
             raise DeploymentJournalError(
                 "running deployment job must have at least one nonterminal Client"
