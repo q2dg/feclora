@@ -637,3 +637,14 @@ def receive_physical_multicast_stream(
                     process.kill()
                     process.wait()
             raise UDPcastError(f"physical multicast receiver failed: {exc}") from exc
+        except Exception:
+            # Caller callbacks (e.g. durable progress journaling) can fail
+            # while the receiver is still streaming. Never orphan udp-receiver.
+            if process is not None and process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            raise
