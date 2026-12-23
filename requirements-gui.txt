@@ -1,5 +1,0 @@
-# GTK4/PyGObject/libadwaita runtime metadata.
-# Use Fedora's official system packages; do not install these bindings with pip.
-# Fedora's gtk4, libadwaita, weston, python3-gobject and python3-cairo
-# packages are selected directly by build/kickstarts/feclora-live.ks.
-# Feclora does not build or stage custom graphics RPMs.

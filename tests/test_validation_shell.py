@@ -30,9 +30,6 @@ class ShellValidationTests(unittest.TestCase):
         self.assertNotIn("FECLORA_WAYLAND_RPM_DIR", (ROOT / "build/build-iso.sh").read_text(encoding="utf-8"))
         self.assertNotIn("wayland-rpms", (ROOT / "build/Makefile").read_text(encoding="utf-8"))
         self.assertFalse((ROOT / "Makefile").exists())
-        gui_requirements = (ROOT / "requirements-gui.txt").read_text(encoding="utf-8").lower()
-        self.assertNotIn("custom fedora", gui_requirements)
-        self.assertNotIn("rebuilds", gui_requirements)
 
     def test_build_host_dependencies_have_one_source_of_truth(self):
         installer = (ROOT / "build/install-host-deps.sh").read_text(encoding="utf-8")

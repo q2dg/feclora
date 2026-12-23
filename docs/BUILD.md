@@ -28,14 +28,6 @@ Install dependencies with:
 make -f build/Makefile deps
 ```
 
-Create the standard-library test environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-test.txt
-```
-
 Obtain the official Fedora 45 x86_64 DVD ISO and verify its SHA-256 against
 Fedora's published checksum. Then set the input path:
 

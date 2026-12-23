@@ -16,7 +16,6 @@ for file in \
   build/export_gettext_catalogs.py build/compile_translations.py \
   build/verify-iso-text-boot.sh \
   build/kickstarts/feclora-live.ks \
-  requirements-test.txt requirements-gui.txt \
   feclora/gui_gtk.py \
   feclora/gtk_api.py feclora/ui_api.py feclora/api.py \
   feclora/data/feclora-api feclora/data/feclora-gtk.service \
