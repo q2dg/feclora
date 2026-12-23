@@ -167,6 +167,20 @@ class S3ObjectRepository:
             raise S3RepositoryError("local S3 staging path must be a real directory, not a symlink")
 
     @staticmethod
+    def _prepare_private_directory(path: Path) -> None:
+        """Create a private staging directory, but never chmod an existing user directory."""
+        try:
+            path.mkdir(mode=0o700, parents=True, exist_ok=True)
+            info = path.lstat()
+        except OSError as exc:
+            raise S3RepositoryError("local S3 staging directory is unavailable") from exc
+        if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid()
+                or info.st_mode & 0o077):
+            raise S3RepositoryError(
+                "local S3 staging directory must be a real directory owned by this process and private (0700)"
+            )
+
+    @staticmethod
     def _require_regular_file(path: Path) -> None:
         try:
             info = path.lstat()
@@ -571,12 +585,7 @@ class S3ObjectRepository:
         if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
             raise S3RepositoryError("P2V image identifier is invalid")
         root = Path(destination)
-        try:
-            root.mkdir(mode=0o700, parents=True, exist_ok=True)
-            self._require_directory(root)
-            os.chmod(root, 0o700)
-        except OSError as exc:
-            raise S3RepositoryError(f"cannot prepare private P2V download directory: {exc}") from exc
+        self._prepare_private_directory(root)
 
         metadata_key = self._key(f"{image_id}.p2v.json")
         object_key = self._artifact_key(image_id, f"{image_id}.qcow2")
@@ -763,9 +772,7 @@ class S3ObjectRepository:
         if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
             raise S3RepositoryError("image identifier is invalid")
         root = Path(destination)
-        root.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self._require_directory(root)
-        os.chmod(root, 0o700)
+        self._prepare_private_directory(root)
         manifest_key = self._manifest_key(image_id)
         try:
             response = self.client.get_object(Bucket=self.config.bucket, Key=manifest_key)
