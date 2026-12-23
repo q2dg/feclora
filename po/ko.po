@@ -2629,67 +2629,67 @@ msgstr "로컬 파일|HTTP/HTTPS URL|마운트된 저장소|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "정의 가져오기 및 검증"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "정의를 가져왔습니다. 검토한 후 명시적으로 저장하세요."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "작업이 중단되어야 합니다. 정확히 입력: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "잘못된 작업 또는 동작입니다."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "잘못된 JSON: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "작업 불러오는 중…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "실행된 작업이 없습니다."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "연결된 클라이언트가 없습니다"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "경로 또는 URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "원격 작업"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "저장소"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "저장소와 상대 경로를 선택하세요."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "결과"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "정의 저장"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "SCP를 사용하려면 SSH 자격 증명이 보호된 SSHFS 저장소가 필요합니다."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "작업 선택…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
