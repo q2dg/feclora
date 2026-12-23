@@ -312,7 +312,44 @@ class LocalOperationStore:
         for key in ("source", "target", "image_id"):
             if key in definition["params"]:
                 details[key] = definition["params"][key]
-        self.append(identifier, "queued", details)
+        try:
+            self.append(identifier, "queued", details)
+        except Exception as exc:
+            # The definition and its initial queued event form one submission.
+            # Remove both only when the journal is absent or was rolled back to
+            # empty; preserve non-empty evidence if append rollback itself failed.
+            cleanup_fd = -1
+            try:
+                cleanup_fd = _safe_directory(self.directory, create=False)
+                journal_name = self._name(identifier, "jsonl")
+                journal_empty = True
+                try:
+                    journal_fd = os.open(
+                        journal_name, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0),
+                        dir_fd=cleanup_fd,
+                    )
+                except FileNotFoundError:
+                    pass
+                else:
+                    try:
+                        journal_info = os.fstat(journal_fd)
+                        journal_empty = stat.S_ISREG(journal_info.st_mode) and journal_info.st_size == 0
+                    finally:
+                        os.close(journal_fd)
+                if journal_empty:
+                    for filename in (journal_name, self._name(identifier, "json")):
+                        try:
+                            os.unlink(filename, dir_fd=cleanup_fd)
+                        except FileNotFoundError:
+                            pass
+                    os.fsync(cleanup_fd)
+            except Exception as cleanup_exc:
+                if hasattr(exc, "add_note"):
+                    exc.add_note(f"local operation submission rollback also failed: {cleanup_exc}")
+            finally:
+                if cleanup_fd >= 0:
+                    os.close(cleanup_fd)
+            raise
         return identifier
 
     def definition(self, operation_id: str) -> dict[str, Any]:
