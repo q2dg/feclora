@@ -1101,255 +1101,255 @@ msgstr "Wählen Sie ein Repository und ein verfügbares Datenträger-Image aus."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "Katalog konnte nicht geladen werden"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Überprüfen Sie das Repository und wählen Sie es erneut aus, um es noch einmal zu versuchen."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Datenträger-Image"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Nach ~/Downloads herunterladen"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Das Backend hat ungültige Download-Daten zurückgegeben."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Datei konnte nicht heruntergeladen werden: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Datei konnte nicht gespeichert werden: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(leeres Verzeichnis)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Partition als Image extrahieren"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "Die Extraktion wird für schreibgeschützte Repositories nicht unterstützt."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "Die Extraktion in ein Datei-Repository erfordert einen überprüften Einhängepunkt und eine überprüfte Identität."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Extraktion angenommen: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Eine Partition als Image in ein eingehängtes, überprüftes und beschreibbares Repository extrahieren."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Partitionsextraktion"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Extraktion "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Extraktion "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "/pfad/zur/datei"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "Datei gespeichert: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Partitionstabelle prüfen"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Prüfen Sie das ausgewählte Datenträger-Image, bevor Sie fortfahren."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Struktur prüfen"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Prüfung und Verifizierung"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Manifest, Partitionstabelle und Image-Prüfsummen überprüfen."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Integritätsprüfung"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} Partitionen · {bytes} Byte · logischer Sektor {sector} Byte"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Katalog wird geladen"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Verfügbare Images im ausgewählten Repository werden abgefragt."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Datenträger-Images werden geladen…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Repositories werden geladen…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Lokales Repository"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Das Backend hat operation_id nicht zurückgegeben."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Keine Datenträger-Images"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Dieses Repository enthält noch keine prüfbaren Datenträger-Images."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Keine Images verfügbar"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Image-Vorgang fehlgeschlagen: "
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "Vorgangsstatus"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "Überprüfte Datenträger-Image-Prüfung, Dateisystemnavigation und Partitionsextraktion."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "Partition"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "Pfad innerhalb des Dateisystems"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Fortschritt konnte nicht abgefragt werden; der Auftrag behält seine ID: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "schreibgeschützt"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "Extraktionsnachverfolgung wird wiederhergestellt "
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "Repository"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Das ausgewählte Repository konnte nicht abgefragt werden: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "Partitionsextraktion wird angefordert…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "Ergebnis und Aktivität"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "Status der Vorgänge und Inhalt des geprüften Verzeichnisses."
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "Sicherer Download"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "Wählen Sie ein Datenträger-Image aus."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "Partition auswählen…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "Prüfen Sie zuerst das Image…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "Wählen Sie eine Partition aus der überprüften Tabelle aus."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "Quelldatei (absoluter Pfad)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "Extraktion starten"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "Der abgefragte Status gehört nicht zur Extraktion {operation_id}; die Abfrage wird wiederholt."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "Der zurückgegebene Status gehört zu einem anderen Vorgang."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Verifizierungsergebnis: "
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "Überprüfte Tabelle"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Alle Artefakte und Prüfsummen werden überprüft…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "Vollständige Integrität überprüfen"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Manifest und Partitionstabelle werden überprüft…"
 
 #. English source: Images
 msgid "images"
@@ -1357,63 +1357,63 @@ msgstr "Abbilder"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "Ersteinrichtung"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Prüfungsfehler"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "Prüfungsfehler"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "Betroffene Einträge dürfen erst nach manueller Prüfung fortgesetzt oder wiederholt werden."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "Die Inventar-API hat keine Speichergeräte gemeldet."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Erkannte Geräte"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Erkanntes Gerät und untergeordnete Komponenten."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "Dateisystem"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "Modell"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "Einhängepunkte"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "Keine Speichergeräte erkannt"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "Gerät ohne Pfad"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "Speicherinventar wird gelesen…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "Größe"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "Typ"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "Inventar"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "Hierarchisches Inventar der erkannten Geräte, Partitionen und Volumes."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "Inventarstatus"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "IPv4-Gateway"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Isoliertes Netzwerk (maßgebliches DHCP)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Schlüsselrotation"
 
 #. English source: Keyboard layout
 msgid "keyboard"
