@@ -3205,7 +3205,7 @@ msgstr "저장소 상태"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "사용 가능한 저장소: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
@@ -3245,7 +3245,7 @@ msgstr "저장소"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "저장소를 불러올 수 없습니다: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
@@ -3269,55 +3269,55 @@ msgstr "결과"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "폐기"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "PXE 응답 폐기"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "교체 확인"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "TLS 키 교체"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "설정을 저장하고 계속"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "언어를 저장할 수 없습니다:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "이 화면은 아직 마이그레이션되지 않았습니다. 해당 작업은 프로덕션 인터페이스에서 계속 사용할 수 있습니다."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "비밀 정보 전달"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "섹션"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "IPv4 주소가 있는 인터페이스를 선택하세요."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "저장소 선택…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "서버 인터페이스와 IPv4 주소를 선택하세요."
 
 #. English source: Server configuration
 msgid "server"
@@ -3337,11 +3337,11 @@ msgstr "클라이언트 수신자 인벤토리 경로를 입력하세요."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "보호된 내보내기 디렉터리를 입력하세요."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Server 및 Client 역할의 사용 가능 여부."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
@@ -3365,15 +3365,15 @@ msgstr "인터페이스를 불러오는 중…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "서버 수신자"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "활성 인터페이스/주소 선택…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "서버 상태"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
