@@ -1373,15 +1373,15 @@ msgstr "Οι επηρεαζόμενες εγγραφές δεν πρέπει ν�
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "Το API απογραφής δεν ανέφερε συσκευές αποθήκευσης."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Εντοπισμένες συσκευές"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Εντοπισμένη συσκευή και τα επιμέρους στοιχεία της."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "Οι υπόλοιπες λειτουργικές οθόνες θα με�
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Διάρκεια μίσθωσης"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Τοπικό αρχείο"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Ερώτημα τοπικής κατάστασης"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Τοπική διαδρομή / URL / σχετική διαδρομή αποθετηρίου"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Συντήρηση"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Μέγιστη διάρκεια"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Πολλαπλή διανομή (multicast)"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "Το προφίλ πρέπει να είναι ενεργό και να 
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Φόρτωση προφίλ…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Επιλέξτε διεπαφή και διεύθυνση…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Επιλέξτε διεπαφή και διεύθυνση…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Επιλέξτε ενεργό προφίλ…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Επιλέξτε ενεργό προφίλ και διεύθυνση IPv4 στη διεπαφή του."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Δεν ζητήθηκε δημοσίευση."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Εφάπαξ συνθηματική φράση age"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
