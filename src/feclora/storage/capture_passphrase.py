@@ -1,6 +1,7 @@
 """One-shot, volatile passphrase handoff for local capture workers."""
 from __future__ import annotations
 
+import fcntl
 import os
 import stat
 import tempfile
@@ -86,10 +87,21 @@ def consume(operation_id: str, *, timeout: float = 120.0, poll_interval: float =
             time.sleep(poll_interval)
             continue
         try:
+            # Lock the opened inode and verify it is still the operation's
+            # published path before reading or unlinking it. A second consumer
+            # that opened the same file waits, then observes the missing path.
+            fcntl.flock(fd, fcntl.LOCK_EX)
             info = os.fstat(fd)
+            try:
+                path_info = os.lstat(path)
+            except FileNotFoundError as exc:
+                raise CapturePassphraseError("volatile passphrase was concurrently consumed") from exc
+            if (path_info.st_dev, path_info.st_ino) != (info.st_dev, info.st_ino):
+                raise CapturePassphraseError("volatile passphrase changed while being consumed")
             if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
-                    or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024):
-                raise CapturePassphraseError("volatile passphrase file has unsafe type, owner, mode or size")
+                    or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024
+                    or info.st_nlink != 1):
+                raise CapturePassphraseError("volatile passphrase file has unsafe type, owner, links, mode or size")
             chunks = []
             total = 0
             while True:
@@ -106,13 +118,10 @@ def consume(operation_id: str, *, timeout: float = 120.0, poll_interval: float =
                 raise CapturePassphraseError("volatile passphrase is not valid UTF-8") from exc
             if (not value or any(char in value for char in "\r\n\x00")):
                 raise CapturePassphraseError("volatile passphrase is empty or contains a line break")
+            os.unlink(path)
+            return value
         finally:
             os.close(fd)
-        try:
-            os.unlink(path)
-        except FileNotFoundError as exc:
-            raise CapturePassphraseError("volatile passphrase was concurrently consumed") from exc
-        return value
 
 
 def discard(operation_id: str) -> None:
