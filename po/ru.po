@@ -2005,83 +2005,83 @@ msgstr "Контролируемое выполнение"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "Для выполнения требуется точное подтверждение обнаруженного физического диска."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Срок действия"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "Дата должна быть в будущем и содержать часовой пояс."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Недопустимый срок действия ISO-8601: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "Дата ISO-8601 с часовым поясом."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Загрузка дисков…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Загрузка профилей…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Загрузка репозиториев…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Имя профиля"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Описательное имя профиля"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Нет совпадений"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Нет доступных профилей"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Нет образов дисков RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Нет дисков со стабильной идентичностью"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Нет действительных репозиториев"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Выберите действительный репозиторий."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "Профиль должен быть доступен, а обнаруженный диск должен быть подтверждён точно: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Ошибка операции профиля: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Одноразовые профили восстановления, привязанные к физической идентичности диска и сроку действия."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
