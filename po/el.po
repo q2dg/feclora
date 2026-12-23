@@ -2005,83 +2005,83 @@ msgstr "Ελεγχόμενη εκτέλεση"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "Η εκτέλεση απαιτεί ακριβή επιβεβαίωση του εντοπισμένου φυσικού δίσκου."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Λήξη"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "Η ημερομηνία πρέπει να είναι στο μέλλον και να περιλαμβάνει ζώνη ώρας."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Μη έγκυρη λήξη ISO-8601: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "Ημερομηνία ISO-8601 με ζώνη ώρας."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Φόρτωση δίσκων…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Φόρτωση προφίλ…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Φόρτωση αποθετηρίων…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Όνομα προφίλ"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Περιγραφικό όνομα προφίλ"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Δεν υπάρχει αντιστοιχία"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Δεν υπάρχουν διαθέσιμα προφίλ"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Δεν υπάρχουν εικόνες δίσκων RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Δεν υπάρχουν δίσκοι με σταθερή ταυτότητα"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Δεν υπάρχουν έγκυρα αποθετήρια"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Επιλέξτε έγκυρο αποθετήριο."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "Το προφίλ πρέπει να είναι διαθέσιμο και ο εντοπισμένος δίσκος να επιβεβαιωθεί ακριβώς: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Αποτυχία λειτουργίας προφίλ: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Προφίλ επαναφοράς μίας χρήσης συνδεδεμένα με φυσική ταυτότητα δίσκου και λήξη."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"

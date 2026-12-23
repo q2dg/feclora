@@ -2005,83 +2005,83 @@ msgstr "Szabályozott végrehajtás"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "A végrehajtáshoz a felismert fizikai lemez pontos megerősítése szükséges."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Lejárat"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "A dátumnak jövőbelinek kell lennie, és időzónát kell tartalmaznia."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Érvénytelen ISO-8601 lejárat: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "ISO-8601 dátum időzónával."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Lemezek betöltése…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Profilok betöltése…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Tárolók betöltése…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Profil neve"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Leíró profilnév"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Nincs egyezés"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Nincs elérhető profil"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Nincs RAW lemezkép"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Nincs stabil identitású lemez"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Nincs érvényes tároló"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Válasszon érvényes tárolót."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "A profilnak elérhetőnek kell lennie, és a felismert lemezt pontosan meg kell erősíteni: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Profilművelet sikertelen: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Fizikai lemezazonossághoz és lejárathoz kötött egyszer használatos visszaállítási profilok."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
