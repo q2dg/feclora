@@ -29,11 +29,18 @@ minutes after the deployment job succeeds.
 
 ## Documentation integrity checks
 
-Before Jekyll builds the site, the Pages workflow runs `build/check_docs.py`.
-The same check runs in the general CI workflow. It validates local Markdown
-links and HTML asset references against the source tree, resolves Jekyll `.html`
-links to their Markdown source pages, and requires each operator-guide card to
+Before Jekyll builds the site, the Pages workflow runs
+`build/check_docs.py --check-external`. The general CI workflow runs the local
+source-tree checks through `make validate`. The validator checks Markdown and
+HTML links/assets, resolves Jekyll `.html` links to their Markdown source pages,
+validates local heading anchors, and requires each operator-guide card to
 include an illustration, descriptive alternative text and a destination link.
-External URLs are deliberately not probed, so transient third-party outages do
-not make CI or publication unreliable. A successful check is a source-tree
-integrity check; it does not replace browser review of the rendered site.
+
+The Pages-only external-link pass probes HTTP(S) references. Confirmed HTTP
+404/410 responses fail the build; transient network errors, rate limits and
+provider-side blocking are reported as inconclusive warnings rather than
+mistaken for missing pages. The project's own Pages URLs are excluded from this
+pre-deployment pass because they may still serve the previous revision. After
+deployment, the workflow requests the landing page and the primary operator
+and maintainer routes and fails if any of them is unavailable. This is a route
+smoke test, not a substitute for browser review of every rendered page.
