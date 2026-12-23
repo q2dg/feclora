@@ -89,11 +89,11 @@ msgstr "Απόλυτη διαδρομή βασικού ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr " /απόλυτη/διαδρομή/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
@@ -229,7 +229,7 @@ msgstr "Το DeploymentJob πρέπει να είναι αντικείμενο J
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "Τοπική λήψη, επαναφορά και κλωνοποίηση. Οι καταστροφικές εγγραφές απαιτούν ακριβή επιβεβαίωση προορισμού."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
@@ -265,7 +265,7 @@ msgstr "Εισαγάγετε μυστική φράση πρόσβασης για
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… ή BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
@@ -297,15 +297,15 @@ msgstr "Η δημιουργία πακέτου απαιτεί εικόνα ολ�
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "Υγιείς λογικοί τόμοι LVM"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "Μορφή εικόνας"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "Αναγνωριστικό εικόνας"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
@@ -317,11 +317,11 @@ msgstr ""
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "Αποθετήριο εικόνων"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "Η επιλεγμένη εικόνα δεν αντιστοιχεί στον τύπο επαναφοράς."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
@@ -349,7 +349,7 @@ msgstr "Φόρτωση αποθετηρίων…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/προσαρτημένη/διαδρομή/προορισμού"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
@@ -385,15 +385,15 @@ msgstr "Λειτουργία "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "Δίσκοι προέλευσης P2V"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "Προαιρετικό: διαδρομή γονικού υποτόμου"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Κατατμήσεις"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
@@ -1029,47 +1029,47 @@ msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: {count} εγγραφή(ές) απαιτού�
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Ερώτημα ιστορικού"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "Αποτυχία ερωτήματος εγγραφών:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Άγνωστη εγγραφή"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Κεντρικός υπολογιστής και πλατφόρμα"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "Εντοπίστηκαν το όνομα του κεντρικού υπολογιστή και η πλατφόρμα."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "Κεντρικός υπολογιστής, πλατφόρμα, υπηρεσίες και πιστοποιητικά"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "URL HTTP/HTTPS"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "Θύρα HTTP"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "Εισαγάγετε απόλυτη διαδρομή αρχείου μέσα στην εικόνα."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Περιηγηθείτε σε επαληθευμένο σύστημα αρχείων κατάτμησης και αποθηκεύστε αρχεία στο ~/Downloads."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Περιήγηση σε κατάλογο"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
