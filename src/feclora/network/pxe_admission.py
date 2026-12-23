@@ -424,6 +424,8 @@ class PXEAdmission:
                     except OSError as rollback_exc:
                         if hasattr(exc, "add_note"):
                             exc.add_note(f"PXE report journal rollback also failed: {rollback_exc}")
+                    if isinstance(exc, OSError):
+                        raise PXEAdmissionError(f"cannot append PXE report journal: {exc}") from exc
                     raise
             finally:
                 os.close(fd)
