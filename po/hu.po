@@ -2629,67 +2629,67 @@ msgstr "Helyi fájl|HTTP/HTTPS URL|Csatolt tároló|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "Definíció importálása és ellenőrzése"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "A definíció importálva; ellenőrizze, majd külön mentse el."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "A feladatnak megszakított állapotban kell lennie; pontosan ezt írja be: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "Érvénytelen feladat vagy művelet."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "Érvénytelen JSON: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "Feladatok betöltése…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "Nem történt műveletvégrehajtás."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "Nincsenek csatlakoztatott ügyfelek"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "Útvonal vagy URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "Távoli feladat"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "Tároló"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "Válasszon tárolót és relatív útvonalat."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "Eredmény"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "Definíció mentése"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "Az SCP használatához SSHFS-tároló és védett SSH-hitelesítő adatok szükségesek."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "Válasszon feladatot…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
