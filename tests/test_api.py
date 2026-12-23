@@ -1795,6 +1795,21 @@ class APITests(unittest.TestCase):
         with self.assertRaisesRegex(APIError, "repository_id is invalid"):
             _operation_repository({"repository_id": "../images"}, write=False)
 
+    def test_operation_repository_context_rejects_repository_id_shared_by_filesystem_and_s3(self):
+        from feclora.api import _operation_repository_context
+        s3_manager = Mock()
+        s3_manager.list.return_value = [{"id": "archive"}]
+        filesystem_manager = Mock()
+        filesystem_manager.contains.return_value = True
+        with patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3_manager), \\
+             patch("feclora.api._remote_repository_manager", return_value=filesystem_manager):
+            with self.assertRaisesRegex(APIError, "ambiguous.*filesystem and S3"):
+                with _operation_repository_context({"repository_id": "archive"}, write=False):
+                    self.fail("ambiguous repository IDs must not select either backend")
+        filesystem_manager.contains.assert_called_once_with("archive")
+        filesystem_manager.acquire_usage_lock.assert_not_called()
+        s3_manager.acquire_usage_lock.assert_not_called()
+
     def test_operation_repository_context_rejects_invalid_repository_id_before_provider_io(self):
         from feclora.api import _operation_repository_context
         with patch("feclora.storage.s3_repository_manager.S3RepositoryManager") as manager:
