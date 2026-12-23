@@ -1333,23 +1333,23 @@ msgstr "返回的状态属于其他操作。"
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "验证结果："
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "已验证的分区表"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "正在验证所有制品和哈希值…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "验证完整性"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "正在验证清单和分区表…"
 
 #. English source: Images
 msgid "images"
@@ -1357,63 +1357,63 @@ msgstr "映像"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "初始设置"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "检查错误"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "检查错误"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "在手动检查之前，不得恢复或重复受影响的记录。"
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "清单 API 未报告任何存储设备。"
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "检测到的设备"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "检测到的设备及其下级组件。"
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "文件系统"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "型号"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "挂载点"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "未检测到存储设备"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "没有路径的设备"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "正在读取存储清单…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "大小"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "类型"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "设备清单"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "检测到的设备、分区和卷的分层清单。"
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "清单状态"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "IPv4 网关"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "隔离网络（权威 DHCP）"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "密钥轮换"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "键盘布局"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "所选布局通过本地系统 API 应用。"
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "键盘布局"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "界面语言"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "选择 Feclora 将使用的语言。"
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "界面语言"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,31 +1469,31 @@ msgstr "其他操作界面将在后续更新中翻译。"
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "租约时长"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "本地文件"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "本地状态查询"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "本地路径 / URL / 仓库相对路径"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "维护"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "最长持续时间"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "组播"
 
 #. English source: Network
 msgid "network"
@@ -1501,115 +1501,115 @@ msgstr "网络"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "活动的 NetworkManager 配置"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "IPv4 地址"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "配置已应用并验证；检查点已确认。"
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "正在应用配置，设置 120 秒检查点…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "应用配置（失败时自动回滚）"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "当前关联的 IPv4 地址"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "自动（DHCP）"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "以逗号分隔的 IPv4 DNS 服务器"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "IPv4 网关（可选）"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "地址、前缀、网关或 DNS 无效："
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "选择活动配置并配置 DHCP 或静态地址。"
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "IPv4 连接"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "手动（静态 IPv4）"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "IPv4 方法"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "网络模式"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "网络操作未能完成："
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "为活动的 NetworkManager 配置设置 IPv4，并通过检查点和自动回滚提供保护。"
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "CIDR 前缀（1–32）"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "前缀必须介于 1 和 32 之间。"
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "配置必须处于活动状态并与所选接口匹配。"
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "正在加载配置…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "选择接口和地址…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "选择接口和地址…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "选择活动配置…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "选择活动配置及其接口上的 IPv4 地址。"
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "未请求发布。"
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "一次性 age 口令"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "后端未返回 operation_id。"
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,7 +1621,7 @@ msgstr "操作"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "操作"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
