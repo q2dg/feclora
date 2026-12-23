@@ -52,6 +52,7 @@ class RemoteRepositoryManagerTests(unittest.TestCase):
             registry=self.registry, mount_root=self.mount_root,
             runner=runner, which=lambda name: "/usr/bin/" + name,
             effective_uid=lambda: 0, owner_uid=os.getuid(),
+            credential_root=root / "encrypted-credentials",
         )
         self.definition = {
             "provider": "sshfs", "host": "nas.example.net",
