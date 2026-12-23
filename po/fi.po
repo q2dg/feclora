@@ -1865,339 +1865,339 @@ msgstr "Järjestelmän tila, roolien määritys ja paikalliset palvelut."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Tarkistetaan edistymistä…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Valitse kelvollinen kohdevarasto."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "Pyydetään P2V-vientiä S3:sta…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Valitse kelvollinen tiedostovarasto."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Anna kelvolliset tunnukset lähteen QCOW2-levykuvalle ja uudelle levykuvalle."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "Pyydetään P2V-tuontia…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Anna kelvollinen vanhan QCOW2-levykuvan tunnus."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "P2V-toiminto hyväksytty: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "Palautettu tila ei vastaa toimintoa "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "P2V-toiminto "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "P2V-toiminto "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "P2V-edistymistä ei voitu kysyä; toiminnon tunnus säilytetään "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "; yritetään uudelleen."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Valitse kirjoitettavissa oleva S3-lähdevarasto."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "P2V-toimintoa ei voitu käynnistää: "
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Polku tai URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Esitarkistus ilman muutoksia"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "Valmistele TLS-identiteetti"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "Tila haettu etuoikeutetun rajapinnan kautta"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "käytettävissä"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "Taustajärjestelmä ei palauttanut operation_id-arvoa."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Peruuta aktiivinen toiminto"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Pyydä palautuksen peruutusta"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Täsmällinen vahvistus"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Sen on vastattava valittua kohdetta."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "käytetty"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "Luo profiili"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "Profiilin määritys"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "Profiilin luominen ei käynnistä palautusta."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "Levy"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "Anna profiilin nimi ja vanhenemisaika."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "Suorita palautusprofiili"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "Pyydetään kertakäyttöisen profiilin suorittamista…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "Hallittu suoritus"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "Suoritus edellyttää havaitun fyysisen levyn täsmällistä vahvistamista."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Vanheneminen"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "Päivämäärän on oltava tulevaisuudessa ja sisällettävä aikavyöhyke."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Virheellinen ISO-8601-vanhenemisaika: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "ISO-8601-päivämäärä aikavyöhykkeellä."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Ladataan levyjä…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Ladataan profiileja…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Ladataan varastoja…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Profiilin nimi"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Kuvaava profiilin nimi"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Ei vastaavuutta"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Profiileja ei ole saatavilla"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Ei RAW-levykuvia"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Ei levyjä, joilla olisi vakaa identiteetti"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Ei kelvollisia varastoja"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Valitse kelvollinen varasto."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "Profiilin on oltava käytettävissä ja havaitun levyn täsmällisesti vahvistettu: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Profiilitoiminto epäonnistui: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Kertakäyttöiset palautusprofiilit, jotka on sidottu fyysisen levyn identiteettiin ja vanhenemisaikaan."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "Valitse profiilin pysyvä varasto."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "RAW-levykuva"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "Palautetaan palautuksen seurantaa "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "Pysyvä varasto"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "Sen on oltava liitetty, varmennettu ja kirjoitettavissa."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
-msgstr ""
+msgstr "Pysyvä työntekijä hyväksyi palautuksen: "
 
 #. English source: Restore 
 msgid "profile_restore_status_prefix"
-msgstr ""
+msgstr "Palautus "
 
 #. English source: Restore 
 msgid "profile_restore_terminal_prefix"
-msgstr ""
+msgstr "Palautus "
 
 #. English source: Result
 msgid "profile_result"
-msgstr ""
+msgstr "Tulos"
 
 #. English source: Save single-use profile
 msgid "profile_save_one_time"
-msgstr ""
+msgstr "Tallenna kertakäyttöinen profiili"
 
 #. English source: Saved profile
 msgid "profile_saved"
-msgstr ""
+msgstr "Profiili tallennettu"
 
 #. English source: Persisted profiles: {count}. They are single-use and are not executed when created.
 msgid "profile_saved_count"
-msgstr ""
+msgstr "Tallennetut profiilit: {count}. Ne ovat kertakäyttöisiä eikä niitä suoriteta luotaessa."
 
 #. English source: Profile saved, not armed or executed: 
 msgid "profile_saved_not_armed_prefix"
-msgstr ""
+msgstr "Profiili tallennettu, ei aktivoitu eikä suoritettu: "
 
 #. English source: Saving profile; it is not armed or executed yet…
 msgid "profile_saving"
-msgstr ""
+msgstr "Tallennetaan profiilia; sitä ei ole vielä aktivoitu eikä suoritettu…"
 
 #. English source: Select a RAW disk image…
 msgid "profile_select_raw_image"
-msgstr ""
+msgstr "Valitse RAW-levykuva…"
 
 #. English source: Select a saved profile.
 msgid "profile_select_saved"
-msgstr ""
+msgstr "Valitse tallennettu profiili."
 
 #. English source: Select a repository, RAW image and disk with stable identity.
 msgid "profile_select_source_target"
-msgstr ""
+msgstr "Valitse varasto, RAW-levykuva ja levy, jolla on vakaa identiteetti."
 
 #. English source: Source and destination
 msgid "profile_source_target"
-msgstr ""
+msgstr "Lähde ja kohde"
 
 #. English source: Select a persisted RAW image and a disk with stable physical identity.
 msgid "profile_source_target_desc"
-msgstr ""
+msgstr "Valitse tallennettu RAW-levykuva ja levy, jolla on vakaa fyysinen identiteetti."
 
 #. English source: Start restore
 msgid "profile_start_restore"
-msgstr ""
+msgstr "Aloita palautus"
 
 #. English source: Returned status belongs to another operation; the query will be retried.
 msgid "profile_status_mismatch"
-msgstr ""
+msgstr "Palautettu tila kuuluu toiseen toimintoon; kysely yritetään uudelleen."
 
 #. English source: Could not query status; keep the job ID: 
 msgid "profile_status_query_failed_prefix"
-msgstr ""
+msgstr "Tilaa ei voitu kysyä; säilytä työn tunnus: "
 
 #. English source: Destination disk
 msgid "profile_target_disk"
-msgstr ""
+msgstr "Kohdelevy"
 
 #. English source: Requires WWN or serial number.
 msgid "profile_target_identity"
-msgstr ""
+msgstr "Edellyttää WWN-tunnusta tai sarjanumeroa."
 
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
-msgstr ""
+msgstr "Suojattu palvelimen vientihakemisto"
 
 #. English source: Proxy DHCP (existing network)
 msgid "proxy_dhcp"
-msgstr ""
+msgstr "Välityspalvelimen DHCP (olemassa oleva verkko)"
 
 #. English source: Publication
 msgid "publication"
-msgstr ""
+msgstr "Julkaisu"
 
 #. English source: Validate and publish PXE answer
 msgid "publish_validate_pxe"
-msgstr ""
+msgstr "Vahvista ja julkaise PXE-vastaus"
 
 #. English source: Published answer UUID
 msgid "published_answer_uuid"
-msgstr ""
+msgstr "Julkaistun vastauksen UUID"
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
