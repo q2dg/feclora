@@ -237,6 +237,17 @@ class S3ObjectRepository:
             if fd >= 0:
                 os.close(fd)
 
+    @staticmethod
+    def _read_body_bounded(body: Any, max_bytes: int) -> bytes:
+        """Read a streaming response to EOF without ever retaining more than limit + 1."""
+        data = bytearray()
+        while len(data) <= max_bytes:
+            chunk = body.read(min(_CHUNK, max_bytes + 1 - len(data)))
+            if not chunk:
+                break
+            data.extend(chunk)
+        return bytes(data)
+
     def download_small_object(self, name: str, *, max_bytes: int) -> bytes:
         """Download one bounded object, intended for small control documents."""
         if (isinstance(max_bytes, bool) or not isinstance(max_bytes, int)
@@ -247,7 +258,7 @@ class S3ObjectRepository:
             response = self.client.get_object(Bucket=self.config.bucket, Key=key)
             body = response["Body"]
             try:
-                data = body.read(max_bytes + 1)
+                data = self._read_body_bounded(body, max_bytes)
             finally:
                 body.close()
         except Exception as exc:
@@ -535,7 +546,7 @@ class S3ObjectRepository:
                         response = self.client.get_object(Bucket=self.config.bucket, Key=key)
                         body = response["Body"]
                         try:
-                            metadata_bytes = body.read(_P2V_METADATA_MAX_BYTES + 1)
+                            metadata_bytes = self._read_body_bounded(body, _P2V_METADATA_MAX_BYTES)
                             if len(metadata_bytes) > _P2V_METADATA_MAX_BYTES:
                                 raise ValueError("P2V metadata exceeds the supported size limit")
                             metadata = _load_p2v_metadata(metadata_bytes.decode("utf-8"))
@@ -593,7 +604,7 @@ class S3ObjectRepository:
             metadata_response = self.client.get_object(Bucket=self.config.bucket, Key=metadata_key)
             metadata_body = metadata_response["Body"]
             try:
-                metadata_bytes = metadata_body.read(64 * 1024 + 1)
+                metadata_bytes = self._read_body_bounded(metadata_body, _P2V_METADATA_MAX_BYTES)
             finally:
                 metadata_body.close()
             if len(metadata_bytes) > _P2V_METADATA_MAX_BYTES:
@@ -719,7 +730,7 @@ class S3ObjectRepository:
                     try:
                         body = self.client.get_object(Bucket=self.config.bucket, Key=key)["Body"]
                         try:
-                            manifest_bytes = body.read(MAX_MANIFEST_BYTES + 1)
+                            manifest_bytes = self._read_body_bounded(body, MAX_MANIFEST_BYTES)
                             if len(manifest_bytes) > MAX_MANIFEST_BYTES:
                                 raise S3RepositoryError(
                                     f"S3 manifest {key} exceeds the 1 MiB size limit"
@@ -778,7 +789,7 @@ class S3ObjectRepository:
             response = self.client.get_object(Bucket=self.config.bucket, Key=manifest_key)
             body = response["Body"]
             try:
-                manifest_bytes = body.read(MAX_MANIFEST_BYTES + 1)
+                manifest_bytes = self._read_body_bounded(body, MAX_MANIFEST_BYTES)
             finally:
                 body.close()
             if len(manifest_bytes) > MAX_MANIFEST_BYTES:
