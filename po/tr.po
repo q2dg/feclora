@@ -5,35 +5,35 @@ msgstr "Language: tr\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "İşlemler"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "Etkilenen kayıtlar"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "Sunucu dışa aktarımı, istemci envanteri ve tek kullanımlık parola teslimi"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "age şifrelemesi ve alıcılar"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "age parolası"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "age parolası isteği"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "Yanıt kimliği"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "Yanıt kaynağı"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,19 +49,19 @@ msgstr "Klavye düzeni uygulandı."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "Seçili düzeni uygula"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "Klavye düzeni uygulanıyor…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "Gezinmeye dön"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "Bir ISO dosyasının mutlak yolunu girin."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
@@ -69,23 +69,23 @@ msgstr ""
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "age alıcılarıyla şifrele"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "Alıcı şifrelemesi"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "Tek kullanımlık age parolası (yalnızca RAW disk)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "age parolası işleme teslim edildi."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "Temel ISO'nun mutlak yolu"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
@@ -117,11 +117,11 @@ msgstr ""
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "Dağıtım paketi oluştur"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "Kurtarma ISO'su oluştur"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
@@ -133,7 +133,7 @@ msgstr ""
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "Etkin işlemi iptal et"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"

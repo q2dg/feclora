@@ -5,35 +5,35 @@ msgstr "Language: ru\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "Действия"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "Затронутые записи"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "Экспорт сервера, инвентаризация клиентов и передача одноразовой парольной фразы"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "Шифрование age и получатели"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "Парольная фраза age"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "Запрос парольной фразы age"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "Идентификатор ответа"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "Источник ответа"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,19 +49,19 @@ msgstr "Раскладка клавиатуры применена."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "Применить выбранную раскладку"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "Применение раскладки клавиатуры…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "Вернуться к навигации"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "Укажите абсолютный путь к файлу ISO."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
@@ -69,23 +69,23 @@ msgstr ""
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "Зашифровать для получателей age"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "Шифрование для получателей"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "Одноразовая парольная фраза age (только для RAW-диска)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "Парольная фраза age передана операции."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "Абсолютный путь к базовому ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
@@ -117,11 +117,11 @@ msgstr ""
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "Создать пакет развёртывания"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "Создать ISO восстановления"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
@@ -133,7 +133,7 @@ msgstr ""
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "Отменить активную операцию"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
