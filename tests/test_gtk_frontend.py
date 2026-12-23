@@ -290,7 +290,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("operations_page_generation == self._page_generation", page_select)
         self.assertIn("_capture_catalog_generation", repository_change)
         self.assertIn("generation == self._capture_catalog_generation", repository_change)
-        self.assertIn('Gtk.StringList.new(["Cargando imágenes…"])', repository_change)
+        self.assertIn('Gtk.StringList.new([self.tr("cap_loading_images")])', repository_change)
 
     def test_lvm_and_stratis_capture_use_filtered_inventory_devices(self):
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
@@ -315,7 +315,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("startswith(\"/\")", start)
         self.assertIn("kind == 4", mode)
         self.assertIn("kind == 5", mode)
-        self.assertIn("Subvolúmenes Btrfs (ruta manual)", mode)
+        self.assertIn('self.tr("cap_btrfs_subvolumes_manual")', mode)
 
     def test_btrfs_operations_preserve_selected_repository(self):
         start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
@@ -412,7 +412,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         failed = ast.get_source_segment(self.source, self.methods["_capture_failed"])
         cancel = ast.get_source_segment(self.source, self.methods["_cancel_disk_capture"])
         self.assertIn("operation_id is not None", failed)
-        self.assertIn("la operación puede seguir activa", failed)
+        self.assertIn('self.tr("cap_cancel_request_failed_prefix")', failed)
         self.assertIn("self.capture_cancel.set_sensitive(True)", failed)
         self.assertIn("self.capture_start.set_sensitive(True)", failed)
         self.assertIn("operation_id=operation_id", cancel)
@@ -690,7 +690,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"cancel_local_operation"', self.source)
 
     def test_p2v_capture_uses_disk_inventory_and_qcow2_conversion_api(self):
-        self.assertIn('"Capturar disco virtual QCOW2 (P2V)"', self.source)
+        catalog = Path("src/feclora/ui_catalog.py").read_text(encoding="utf-8")
+        self.assertIn('("Capturar disco virtual QCOW2 (P2V)", "capture_p2v")', catalog)
         self.assertIn('"capture_p2v"', self.source)
         self.assertIn('params = {"source": self.capture_devices[index]["path"], "image_id": image_id}', self.source)
 
