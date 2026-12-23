@@ -103,6 +103,52 @@ class ManagedPKITests(unittest.TestCase):
             self.assertFalse((Path(root) / "ca.key.tmp").exists())
             self.assertFalse((Path(root) / "server.key.tmp").exists())
 
+    def test_renewal_and_rotation_share_the_pki_lifecycle_lock(self):
+        with tempfile.TemporaryDirectory() as root:
+            active = 0
+            maximum_active = 0
+            guard = threading.Lock()
+            failures = []
+
+            def operation(*args, **kwargs):
+                nonlocal active, maximum_active
+                with guard:
+                    active += 1
+                    maximum_active = max(maximum_active, active)
+                try:
+                    time.sleep(0.03)
+                    return {}
+                finally:
+                    with guard:
+                        active -= 1
+
+            def renew():
+                try:
+                    renew_server_certificate(root)
+                except Exception as exc:
+                    failures.append(exc)
+
+            def rotate():
+                try:
+                    rotate_server_keypair(root)
+                except Exception as exc:
+                    failures.append(exc)
+
+            with (
+                patch("feclora.deployment.managed_pki._root_only_directory", return_value=root),
+                patch("feclora.deployment.managed_pki._renew_server_certificate_locked", side_effect=operation),
+                patch("feclora.deployment.managed_pki._rotate_server_keypair_locked", side_effect=operation),
+            ):
+                threads = [threading.Thread(target=renew), threading.Thread(target=rotate)]
+                for thread in threads:
+                    thread.start()
+                for thread in threads:
+                    thread.join(timeout=10)
+
+            self.assertTrue(all(not thread.is_alive() for thread in threads))
+            self.assertEqual(failures, [])
+            self.assertEqual(maximum_active, 1)
+
     def test_server_certificate_renewal_preserves_ca_and_private_key(self):
         with tempfile.TemporaryDirectory() as root:
             paths = {
