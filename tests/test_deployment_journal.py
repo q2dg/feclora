@@ -617,6 +617,49 @@ class DeploymentJournalTests(unittest.TestCase):
             with self.assertRaisesRegex(DeploymentJournalError, "completed deployment job"):
                 forged.recovery_report()
 
+    def test_recovery_report_rejects_job_state_incompatible_with_event(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "job.jsonl")
+            journal = DeploymentJournal(path, JOB_ID)
+            coordinator = DeploymentCoordinator(make_job(), event_sink=journal)
+            coordinator.register_client(MAC)
+            coordinator.mark_ready(MAC)
+            events = [dict(event) for event in journal.events]
+            events[-1]["job_state"] = "armed"
+            with open(path, "wb") as stream:
+                stream.write(b"")
+            forged = DeploymentJournal(path, JOB_ID)
+            for event in events:
+                event.pop("sequence", None)
+                event.pop("previous_hash", None)
+                event.pop("event_hash", None)
+                forged(event)
+            with self.assertRaisesRegex(DeploymentJournalError, "invalid job state"):
+                forged.recovery_report()
+
+    def test_recovery_report_rejects_running_job_after_all_clients_are_terminal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "job.jsonl")
+            journal = DeploymentJournal(path, JOB_ID)
+            coordinator = DeploymentCoordinator(make_job(), event_sink=journal)
+            coordinator.register_client(MAC)
+            coordinator.mark_ready(MAC)
+            coordinator.arm()
+            coordinator.mark_running(MAC)
+            coordinator.report_result(MAC, success=True, detail="read-back verified")
+            events = [dict(event) for event in journal.events]
+            events[-1]["job_state"] = "running"
+            with open(path, "wb") as stream:
+                stream.write(b"")
+            forged = DeploymentJournal(path, JOB_ID)
+            for event in events:
+                event.pop("sequence", None)
+                event.pop("previous_hash", None)
+                event.pop("event_hash", None)
+                forged(event)
+            with self.assertRaisesRegex(DeploymentJournalError, "at least one nonterminal Client"):
+                forged.recovery_report()
+
     def test_recovery_report_rejects_failed_job_with_running_client(self):
         second_mac = "52:54:00:12:34:57"
         job = DeploymentJob.from_dict({
