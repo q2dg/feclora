@@ -146,6 +146,9 @@ class PXEBootRequestTests(unittest.TestCase):
         self.assertIn(f"feclora.pxe_job_id={JOB_ID}", script)
         self.assertIn("feclora.pxe_mode=unattended-answer", script)
         self.assertIn(f"feclora.pxe_answer_url={ANSWER_URL}", script)
+        self.assertEqual(script.splitlines()[0], "#!ipxe")
+        self.assertNotIn(r"\\n", script)
+        self.assertTrue(script.endswith("\n"))
         self.assertIn("http://192.0.2.10:8080/live/vmlinuz", script)
         self.assertNotIn("feclora.pxe_control_port=", script)
         self.assertNotIn("client.key", script.lower())
@@ -155,6 +158,10 @@ class PXEBootRequestTests(unittest.TestCase):
         script = render_unattended_answer_admission_ipxe_script("192.0.2.10", 8080)
         self.assertIn("chain http://192.0.2.10:8080/pxe/admit/${net0/mac}", script)
         self.assertIn("admission_denied", script)
+        self.assertEqual(script.splitlines()[0], "#!ipxe")
+        self.assertNotIn(r"\\n", script)
+        self.assertTrue(script.endswith("\n"))
+        self.assertIn("dhcp", script.splitlines())
 
     def test_answer_boot_script_rejects_foreign_answer_urls(self):
         with self.assertRaisesRegex(LiveBootAssetError, "must match"):
