@@ -1198,17 +1198,19 @@ class APITests(unittest.TestCase):
         revoke.assert_called_once_with("/srv/feclora/http", job_id)
         revoke_scripts.assert_called_once_with("/srv/feclora/http", job_id)
 
-    def test_cancel_deployment_job_reports_pxe_answer_revocation_failure(self):
+    def test_cancel_deployment_job_attempts_both_pxe_cleanups_on_failure(self):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         with patch("feclora.deployment.local_control.local_control_request", return_value={
             "job_id": job_id, "accepted": True,
-        }), patch("feclora.network.pxe_answer_store.revoke_pxe_answer", side_effect=OSError("disk error")), patch(
-            "feclora.network.boot_tree.revoke_unattended_answer_ipxe_script", return_value=False,
-        ):
-            with self.assertRaisesRegex(APIError, "cancellation was accepted.*could not be revoked"):
+        }), patch("feclora.network.pxe_answer_store.revoke_pxe_answer", side_effect=OSError("disk error")) as revoke, patch(
+            "feclora.network.boot_tree.revoke_unattended_answer_ipxe_script", return_value=True,
+        ) as revoke_scripts:
+            with self.assertRaisesRegex(APIError, "cancellation was accepted.*PXE cleanup could not be completed"):
                 dispatch({"action": "cancel_deployment_job", "params": {
                     "job_id": job_id, "confirmation": "CANCEL " + job_id,
                 }})
+        revoke.assert_called_once_with("/srv/feclora/http", job_id)
+        revoke_scripts.assert_called_once_with("/srv/feclora/http", job_id)
 
     def test_stop_deployment_service_refuses_active_worker(self):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
