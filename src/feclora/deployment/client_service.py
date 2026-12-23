@@ -95,6 +95,9 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
         result[key] = value
     return result
 
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"non-standard JSON numeric constant: {value}")
+
 
 def _job_paths(job_id: str) -> tuple[Path, Path, Path]:
     if not isinstance(job_id, str) or not JOB_ID_RE.fullmatch(job_id):
@@ -155,7 +158,7 @@ def _read_private_json(path: Path, *, limit: int = 8192) -> dict[str, Any]:
             raw = b"".join(chunks)
         finally:
             os.close(fd)
-        value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
+        value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object, parse_constant=_reject_json_constant)
     except ClientJobServiceError:
         raise
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
@@ -447,8 +450,10 @@ class ClientDeploymentService:
             request = _read_private_json(self.request_path)
             expected = {"schema_version", "job_id", "host", "device_path", "confirmation", "compression", "network_interface", "igmp_confirmed"}
             optional = {"source_address", "image_encrypt", "image_sign", "unattended", "port"}
+            schema_version = request.get("schema_version")
             if (not expected.issubset(request) or set(request) - expected - optional
-                    or request.get("schema_version") != 1 or request.get("job_id") != self.job_id):
+                    or isinstance(schema_version, bool) or schema_version != 1
+                    or request.get("job_id") != self.job_id):
                 raise ClientJobServiceError("Client job request has an invalid schema or job identifier")
             unattended = request.get("unattended", False)
             if not isinstance(unattended, bool):
