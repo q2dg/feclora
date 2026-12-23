@@ -890,6 +890,43 @@ class APITests(unittest.TestCase):
         with self.assertRaisesRegex(APIError, "does not accept parameters"):
             dispatch({"action": "deployment_jobs", "params": {"x": 1}})
 
+    def test_deployment_job_creation_lock_serializes_processes(self):
+        import tempfile
+        import threading
+        from pathlib import Path
+        from feclora.api import _deployment_job_creation_lock
+
+        with tempfile.TemporaryDirectory() as directory:
+            first_acquired = threading.Event()
+            release_first = threading.Event()
+            second_acquired = threading.Event()
+
+            def first():
+                with _deployment_job_creation_lock(Path(directory)):
+                    first_acquired.set()
+                    release_first.wait(3)
+
+            def second():
+                first_acquired.wait(3)
+                with _deployment_job_creation_lock(Path(directory)):
+                    second_acquired.set()
+
+            first_thread = threading.Thread(target=first)
+            second_thread = threading.Thread(target=second)
+            first_thread.start()
+            second_thread.start()
+            try:
+                self.assertTrue(first_acquired.wait(2))
+                self.assertFalse(second_acquired.wait(0.1))
+                release_first.set()
+                self.assertTrue(second_acquired.wait(2))
+            finally:
+                release_first.set()
+                first_thread.join(3)
+                second_thread.join(3)
+            self.assertFalse(first_thread.is_alive())
+            self.assertFalse(second_thread.is_alive())
+
     def test_create_deployment_job_requires_exact_job_envelope(self):
         with self.assertRaisesRegex(APIError, "exactly one job object"):
             dispatch({"action": "create_deployment_job", "params": {"job": {}, "extra": True}})
