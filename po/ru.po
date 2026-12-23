@@ -217,7 +217,7 @@ msgstr "Создать пакет развертывания"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
@@ -253,15 +253,15 @@ msgstr "Диски"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "Диски для восстановления ddrescue"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "Выберите два разных устройства."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "Введите секретную парольную фразу для шифрования RAW-образа."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
@@ -269,31 +269,31 @@ msgstr "ERASE /dev/… или BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "Выполнение и отслеживание"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "Существующий образ"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "Завершить восстановление ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "Завершить восстановление ddrescue"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "Формат и защита"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "Для создания пакета требуется образ всего диска."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
@@ -309,11 +309,11 @@ msgstr "Идентификатор образа"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Идентификатор образа"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Идентификатор образа"
 
 #. English source: Image repository
 msgid "cap_image_repository"
@@ -3145,7 +3145,7 @@ msgstr "Выберите хранилище S3…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Выберите учётные данные хранилища S3…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "Состояние сервера"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Не удалось запросить состояние сервера: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "Службы"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Запустить службы PXE"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "Состояние"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Состояние, сообщённое локальным API."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Остановить службы PXE"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Обнаружение хранилищ"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "Нет"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Дополнительные сведения отсутствуют"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API не сообщил ни об одной службе."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API не сообщил о службах или сертификатах."
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "Конфигурация, службы и сертификаты"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Подробная информация о состоянии системы и служб."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Идентификатор системы"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Информация от привилегированного серверного компонента; этот экран не изменяет конфигурацию."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Системные службы"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "Состояние системы"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Сводка системы"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "Открыть терминал root"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Запрос терминала отправлен."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "Обновление TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Введите точно RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Введите точно ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Автоматические ответы PXE"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Проверить профиль"
 
 #. English source: Validation result
 msgid "validation_result"
