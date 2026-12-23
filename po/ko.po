@@ -1117,11 +1117,11 @@ msgstr "~/Downloads에 다운로드"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "백엔드가 잘못된 다운로드 데이터를 반환했습니다."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "파일을 다운로드할 수 없습니다: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
@@ -1205,35 +1205,35 @@ msgstr "카탈로그 불러오는 중"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "선택한 저장소에서 사용 가능한 이미지를 조회하고 있습니다."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "디스크 이미지 로드 중…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "저장소 로드 중…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "로컬 저장소"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "백엔드가 operation_id를 반환하지 않았습니다."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "디스크 이미지 없음"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "이 저장소에는 아직 검사할 수 있는 디스크 이미지가 없습니다."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "사용 가능한 이미지 없음"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
