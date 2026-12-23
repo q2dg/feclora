@@ -556,8 +556,12 @@ def send_physical_multicast_stream(
                     process.kill()
                     process.wait()
             raise
-
-
+        finally:
+            if process is not None and getattr(process, "stdin", None) is not None:
+                try:
+                    process.stdin.close()
+                except OSError:
+                    pass
 
 
 class _TimedPipeWriter:
