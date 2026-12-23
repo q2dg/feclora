@@ -57,7 +57,9 @@ def source_candidate(source: Path, raw: str) -> Path | None:
     if not target:
         return None
     if target.startswith("/"):
-        relative = target.lstrip("/")
+        relative = Path(target.lstrip("/"))
+        if relative.suffix.lower() == ".html":
+            relative = relative.with_suffix(".md")
         candidates = (WEBSITE / relative, DOCS / relative)
         candidate = next((path for path in candidates if path.exists()), candidates[0])
     elif source.is_relative_to(WEBSITE):
