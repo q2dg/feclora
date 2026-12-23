@@ -668,6 +668,38 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             self.assertIn("No automatic reconnect or storage resume", status["detail"])
             self.assertEqual(status["progress"], {"completed_bytes": 4096})
 
+    def test_process_exit_rejects_status_for_another_job(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            status_path = root / f"{JOB_ID}.status.json"
+            status_path.write_text(json.dumps({
+                "schema_version": 1,
+                "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d480",
+                "phase": "running", "success": None, "detail": "restoring",
+            }), encoding="utf-8")
+            status_path.chmod(0o600)
+            info = os.stat(status_path, follow_symlinks=False)
+            root_owned_info = SimpleNamespace(
+                st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
+                st_dev=info.st_dev, st_ino=info.st_ino, st_nlink=info.st_nlink,
+            )
+
+            def fake_lstat(candidate):
+                if Path(candidate) == status_path:
+                    return root_owned_info
+                raise FileNotFoundError(candidate)
+
+            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
+                with mock.patch("feclora.deployment.client_service._ensure_directory"):
+                    with mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
+                        with mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
+                            with self.assertRaisesRegex(ClientJobServiceError, "identity or schema"):
+                                mark_client_job_interrupted(JOB_ID)
+            self.assertEqual(
+                json.loads(status_path.read_text(encoding="utf-8"))["phase"],
+                "running",
+            )
+
     def test_process_exit_preserves_terminal_client_job_status(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
