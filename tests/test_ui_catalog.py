@@ -1,3 +1,4 @@
+import re
 import unittest
 from pathlib import Path
 
@@ -187,6 +188,15 @@ class UICatalogTests(unittest.TestCase):
         for _label, code in LANGUAGES:
             with self.subTest(language=code):
                 self.assertTrue(required.issubset(MESSAGES[code]))
+
+    def test_all_literal_gtk_translation_lookups_exist_in_catalog(self):
+        source = Path("src/feclora/gui_gtk.py").read_text(encoding="utf-8")
+        referenced = set(re.findall(r"self\\.tr\\(\\s*['\\\"]([^'\\\"]+)['\\\"]", source))
+        referenced.update(PAGE_MESSAGE_KEYS.values())
+        for match in re.finditer(r"self\\.tr\\(key\\)\\s+for key in \\(([^)]*)\\)", source):
+            referenced.update(re.findall(r"['\\\"]([^'\\\"]+)['\\\"]", match.group(1)))
+        missing = referenced - set(MESSAGES["en"])
+        self.assertEqual(missing, set(), f"GTK translation lookups missing from English catalog: {sorted(missing)}")
 
     def test_operator_choices_are_unique(self):
         operation_ids = [operation_id for _label, operation_id in OPERATIONS]
