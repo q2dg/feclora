@@ -1817,43 +1817,43 @@ msgstr "Napló állapota"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "A helyi műveletek mentett előzményeinek lekérdezése."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Művelet összefoglalója"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Pontosan ezt írja be: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Részletek nélküli vizsgálati hiba"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Ismeretlen rekord"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "ismeretlen"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Választható IPv4 DNS-kiszolgáló"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Választható IPv4 átjáró"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Ügyfelek maximális száma (nem kötelező)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Maximális időtartam másodpercben (nem kötelező)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,23 +1861,23 @@ msgstr "Áttekintés"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Rendszerállapot, szerepkör-konfiguráció és helyi szolgáltatások."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Folyamat ellenőrzése…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Válasszon érvényes céltárolót."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "P2V-export kérése az S3-ból…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Válasszon érvényes fájltárolót."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
