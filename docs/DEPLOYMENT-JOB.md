@@ -125,8 +125,7 @@ resizes, activates or otherwise changes PV/VG/LV metadata. RAID, striped,
 cache, snapshot and unknown layouts are rejected.
 
 A parsed job does not authenticate a peer or start a write. Production control
-traffic uses TLS with Server-certificate verification by the Client only. The
-The Server associates each session with the MAC address reported by the
+traffic uses TLS with Server-certificate verification by the Client only. The Server associates each session with the MAC address reported by the
 Client and checks it against the active job's selected MAC list.
 The Client checks its own selected target and reports READY only after local
 preflight and typed confirmation. The Server requires the complete authorized READY set and a separate explicit
