@@ -89,11 +89,11 @@ msgstr "Temel ISO'nun mutlak yolu"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr " /mutlak/yol/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
@@ -229,7 +229,7 @@ msgstr ""
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "Yerel yakalama, geri yükleme ve klonlama işlemleri. Yıkıcı yazma işlemleri için hedefin tam olarak onaylanması gerekir."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
@@ -265,7 +265,7 @@ msgstr ""
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… veya BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
@@ -297,15 +297,15 @@ msgstr ""
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "Sağlıklı LVM mantıksal birimleri"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "İmaj biçimi"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "İmaj kimliği"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
@@ -317,11 +317,11 @@ msgstr ""
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "İmaj deposu"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "Seçilen imaj, geri yükleme türüyle eşleşmiyor."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
@@ -349,7 +349,7 @@ msgstr "Depolar yükleniyor…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/bağlı/hedef/dizini"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
@@ -385,15 +385,15 @@ msgstr "İşlem "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "P2V kaynak diskleri"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "İsteğe bağlı: üst alt birim yolu"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Bölümler"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
@@ -1029,47 +1029,47 @@ msgstr "UYARI: {count} kayıt elle incelenmelidir: {identifiers}{remainder}. İn
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Geçmiş sorgusu"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "Kayıtlar sorgulanamadı:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Bilinmeyen kayıt"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Ana bilgisayar ve platform"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "Ana bilgisayar adı ve platform algılandı."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "Ana bilgisayar, platform, hizmetler ve sertifikalar"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "HTTP/HTTPS URL"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "HTTP bağlantı noktası"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "İmaj içindeki mutlak dosya yolunu girin."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Doğrulanmış bir bölüm dosya sistemini inceleyin ve dosyaları ~/Downloads konumuna kaydedin."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Dizine göz at"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
