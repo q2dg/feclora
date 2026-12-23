@@ -3409,31 +3409,31 @@ msgstr "Souhrn"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Certifikát"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Klient: nakonfigurován"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Klient je nakonfigurován"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Klient: není nakonfigurován"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Hostitel"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Rozhraní"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Ne"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Systém"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Zjišťování stavu systému…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Zjišťování konfigurace…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Zjišťování služeb…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Server: nakonfigurován"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Server je nakonfigurován"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Server: není nakonfigurován"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Služba"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Ano"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "Systém"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Stav systému, služeb a certifikátů zjištěný privilegovanou backendovou službou."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Konfigurace, služby a certifikáty"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Stav systému"
 
 #. English source: System summary
 msgid "system_summary"
