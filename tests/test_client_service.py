@@ -686,6 +686,28 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 mark_client_job_interrupted(JOB_ID)
             self.assertEqual(json.loads(status_path.read_text(encoding="utf-8")), original)
 
+    def test_process_exit_marks_request_interrupted_if_service_never_wrote_status(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            request_path = root / f"{JOB_ID}.request.json"
+            request_path.write_text(json.dumps({"schema_version": 1, "job_id": JOB_ID}), encoding="utf-8")
+            request_path.chmod(0o600)
+            info = os.stat(request_path, follow_symlinks=False)
+            root_owned_info = SimpleNamespace(
+                st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
+                st_dev=info.st_dev, st_ino=info.st_ino,
+            )
+            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \\
+                 mock.patch("feclora.deployment.client_service._ensure_directory"), \\
+                 mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info):
+                mark_client_job_interrupted(JOB_ID)
+            status_path = root / f"{JOB_ID}.status.json"
+            status = json.loads(status_path.read_text(encoding="utf-8"))
+            self.assertEqual(status["phase"], "interrupted")
+            self.assertFalse(status["success"])
+            self.assertIn("before its initial status", status["detail"])
+            self.assertFalse(request_path.exists())
+
     def test_process_exit_without_client_status_is_a_noop(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
