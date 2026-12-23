@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTALL_ISO="${FEDORA_INSTALL_ISO:-}"
-KS_FILE="${FECLORA_KS:-${ROOT_DIR}/kickstart/feclora-live.ks}"
+KS_FILE="${FECLORA_KS:-${ROOT_DIR}/build/kickstarts/feclora-live.ks}"
 RESULT_DIR="${FECLORA_RESULT_DIR:-${ROOT_DIR}/out}"
 RELEASEVER="${FECLORA_RELEASEVER:-45}"
 MIN_FREE_GIB="${FECLORA_MIN_FREE_GIB:-20}"
@@ -20,7 +20,7 @@ Usage:
 
 Environment:
   FEDORA_INSTALL_ISO   Fedora DVD installer ISO (required).
-  FECLORA_KS           Kickstart file (default: kickstart/feclora-live.ks).
+  FECLORA_KS           Kickstart file (default: build/kickstarts/feclora-live.ks).
   FECLORA_RESULT_DIR   Output directory (default: out/).
   FECLORA_RELEASEVER   Fedora release version (default: 45).
   FECLORA_MIN_FREE_GIB Minimum free space in output filesystem (default: 20 GiB).

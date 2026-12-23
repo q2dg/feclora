@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-KS="$ROOT_DIR/kickstart/feclora-live.ks"
+KS="$ROOT_DIR/build/kickstarts/feclora-live.ks"
 UNIT="$ROOT_DIR/feclora/data/feclora-gtk.service"
 PAM="$ROOT_DIR/feclora/data/feclora-wayland.pam"
 GUI="$ROOT_DIR/feclora/gui_gtk.py"

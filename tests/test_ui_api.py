@@ -77,7 +77,7 @@ class APIClientTests(unittest.TestCase):
         self.assertLess(change_directory, python_exec)
 
     def test_restore_profile_wrapper_isolates_root_python_imports(self):
-        kickstart = (ROOT / "kickstart/feclora-live.ks").read_text(encoding="utf-8")
+        kickstart = (ROOT / "build/kickstarts/feclora-live.ks").read_text(encoding="utf-8")
         start = kickstart.index('cat > "$TARGET_ROOT/usr/local/bin/feclora-restore-profile"')
         end = kickstart.index("\nEOF", start)
         wrapper = kickstart[start:end]

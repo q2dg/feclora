@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-KS_FILE="${FECLORA_KS:-${ROOT_DIR}/kickstart/feclora-live.ks}"
+KS_FILE="${FECLORA_KS:-${ROOT_DIR}/build/kickstarts/feclora-live.ks}"
 RESULT_DIR="${FECLORA_RESULT_DIR:-${ROOT_DIR}/out/iso}"
 INSTALL_ISO="${FEDORA_INSTALL_ISO:-}"
 RELEASEVER="${FECLORA_RELEASEVER:-45}"
@@ -18,7 +18,7 @@ Usage:
 
 Environment:
   FEDORA_INSTALL_ISO  Fedora 45 x86_64 DVD installation ISO (required).
-  FECLORA_KS          Kickstart file (default: kickstart/feclora-live.ks).
+  FECLORA_KS          Kickstart file (default: build/kickstarts/feclora-live.ks).
   FECLORA_RESULT_DIR  ISO output directory (default: out/iso/).
   FECLORA_RELEASEVER  Fedora release version (default: 45).
   FECLORA_BUILD_RAM   QEMU installer RAM in MiB (default: 50% of host RAM, min 4096, max 16384).

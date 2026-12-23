@@ -13,12 +13,12 @@ class KioskBootConfigurationTests(unittest.TestCase):
 
     def test_gtk_is_the_only_operator_interface_on_tty1(self):
         service = self.read("feclora/data/feclora-gtk.service")
-        kickstart = self.read("kickstart/feclora-live.ks")
+        kickstart = self.read("build/kickstarts/feclora-live.ks")
         self.assertIn("ExecStart=/usr/bin/weston --no-config -B drm --renderer=pixman --shell=kiosk-shell.so --idle-time=0 -- /usr/bin/python3 -m feclora.gui_gtk", service)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
 
     def test_official_fedora_graphical_packages_are_in_the_live_image(self):
-        kickstart = self.read("kickstart/feclora-live.ks")
+        kickstart = self.read("build/kickstarts/feclora-live.ks")
         for package in ("weston", "gtk4", "libadwaita", "python3-gobject", "python3-cairo"):
             self.assertIn(f"\n{package}\n", kickstart)
         self.assertIn("-xorg-x11-server-Xwayland", kickstart)
@@ -37,7 +37,7 @@ class KioskBootConfigurationTests(unittest.TestCase):
     def test_gtk_wayland_service_creates_a_logind_pam_session(self):
         service = self.read("feclora/data/feclora-gtk.service")
         pam = self.read("feclora/data/feclora-wayland.pam")
-        kickstart = self.read("kickstart/feclora-live.ks")
+        kickstart = self.read("build/kickstarts/feclora-live.ks")
         self.assertIn("PAMName=feclora-wayland", service)
         self.assertIn("Environment=LIBSEAT_BACKEND=logind", service)
         self.assertIn("Environment=XDG_SESSION_TYPE=wayland", service)
@@ -49,7 +49,7 @@ class KioskBootConfigurationTests(unittest.TestCase):
 
     def test_tty2_remains_independent_root_maintenance(self):
         terminal = self.read("feclora/data/feclora-root-terminal.service")
-        kickstart = self.read("kickstart/feclora-live.ks")
+        kickstart = self.read("build/kickstarts/feclora-live.ks")
         self.assertIn("TTYPath=/dev/tty2", terminal)
         self.assertIn("Conflicts=getty@tty2.service kmsconvt@tty2.service", terminal)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
