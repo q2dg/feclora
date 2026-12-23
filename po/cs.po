@@ -2253,11 +2253,11 @@ msgstr "Nelze načíst úložiště pro odpovědi PXE: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "Vyberte úložiště, UUID a relativní cestu."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "Zadejte UUID odpovědi, kterou chcete odvolat."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
@@ -2329,75 +2329,75 @@ msgstr "Ověřování profilu PXE…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "Znovu zjistit aktuální stav"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "Dotazování"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "Zjišťování požadavku age…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "Zjišťování konfigurace…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "Zjišťování záznamů…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "Zjišťování stavu serveru…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "Zjišťování stavu, PXE a rozhraní…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "Zjišťování služeb…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "Zjišťování stavu systému…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "Čitelné záznamy"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "Načítání inventáře…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "Záznamy"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "Dotčené záznamy"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "Úloha"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "Čeká"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "Průběh"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "Obnoveno"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "Zdroj"
 
 #. English source: State
 msgid "recovery_col_state"

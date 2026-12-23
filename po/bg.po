@@ -2253,11 +2253,11 @@ msgstr "Неуспешно зареждане на хранилищата за P
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "Изберете хранилище, UUID и относителен път."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "Въведете UUID на отговора за отмяна."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
@@ -2329,75 +2329,75 @@ msgstr "Проверка на PXE профила…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "Заявка за текущото състояние отново"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "Заявка"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "Заявка за age…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "Заявка за конфигурацията…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "Заявка за записите…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "Заявка за състоянието на сървъра…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "Заявка за състояние, PXE и интерфейси…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "Заявка за услугите…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "Заявка за състоянието на системата…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "Четимите записи"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "Четене на инвентаризацията…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "Записи"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "Засегнати записи"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "Задача"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "Изчакващи"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "Напредък"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "Възстановени"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "Източник"
 
 #. English source: State
 msgid "recovery_col_state"

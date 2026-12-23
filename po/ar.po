@@ -2253,11 +2253,11 @@ msgstr "تعذّر تحميل المستودعات لإجابات PXE: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "اختر مستودعًا ومعرّف UUID ومسارًا نسبيًا."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "أدخل UUID للإجابة المراد إلغاؤها."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
@@ -2329,75 +2329,75 @@ msgstr "جارٍ التحقق من ملف تعريف PXE…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "استعلام عن الحالة الحالية مجددًا"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "جارٍ الاستعلام"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "جارٍ الاستعلام عن طلب age…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "جارٍ الاستعلام عن التكوين…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "جارٍ الاستعلام عن السجلات…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "جارٍ الاستعلام عن حالة الخادم…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "جارٍ الاستعلام عن الحالة وPXE والواجهات…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "جارٍ الاستعلام عن الخدمات…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "جارٍ الاستعلام عن حالة النظام…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "السجلات القابلة للقراءة"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "جارٍ قراءة الجرد…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "السجلات"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "السجلات المتأثرة"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "المهمة"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "معلّق"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "التقدم"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "تم استرداده"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "المصدر"
 
 #. English source: State
 msgid "recovery_col_state"
