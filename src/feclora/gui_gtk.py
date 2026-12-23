@@ -2824,7 +2824,7 @@ class FecloraGTK:
         selected = self.client_interface.get_selected()
         interfaces = getattr(self, "_client_network_interfaces", [])
         if not host or not job_id or selected == 0 or selected - 1 >= len(interfaces):
-            self.client_result.set_text(self.tr("client_select_target_interface"))
+            self.client_result.set_text(self.tr("client_server_job_interface_required"))
             return
         interface = interfaces[selected - 1]
         self._invalidate_client_inspection()
@@ -2870,7 +2870,7 @@ class FecloraGTK:
             device_type = {"disk": "disk", "partition": "part"}.get(target_type)
             eligible = [item for item in self._client_inventory_devices if item.get("type") == device_type]
         self._client_eligible_targets = [item for item in eligible if item.get("path")]
-        labels = [self.tr("client_local_target")] + [
+        labels = [self.tr("client_select_local_target")] + [
             f"{item.get('path')} · {item.get('model') or item.get('type')} · {item.get('size_bytes', 0)} bytes"
             for item in self._client_eligible_targets
         ]
