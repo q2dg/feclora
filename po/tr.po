@@ -1925,83 +1925,83 @@ msgstr ""
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Yol veya URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Değişiklik yapmadan ön denetim"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "TLS kimliğini hazırla"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "Durum ayrıcalıklı API üzerinden sorgulandı"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "kullanılabilir"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "Arka uç operation_id döndürmedi."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Etkin işlemi iptal et"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Geri yükleme iptali iste"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Kesin onay"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Seçilen hedefle eşleşmelidir."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "kullanıldı"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "Profil oluştur"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "Profil tanımı"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "Profil oluşturmak geri yüklemeyi başlatmaz."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "Disk"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "Bir profil adı ve sona erme zamanı girin."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "Geri yükleme profilini yürüt"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "Tek kullanımlık profilin yürütülmesi isteniyor…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "Denetimli yürütme"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
