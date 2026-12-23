@@ -89,6 +89,68 @@ class LiveBootTreeTests(unittest.TestCase):
             self.assertFalse(b.is_alive())
             self.assertTrue(second_entered.is_set())
 
+    def test_stale_cleanup_waits_for_unattended_script_pair_publication(self):
+        import os
+        from unittest.mock import patch
+        from feclora.network.boot_tree import (
+            clear_stale_unattended_ipxe_script,
+            publish_unattended_answer_ipxe_script,
+        )
+
+        job_id = "123e4567-e89b-12d3-a456-426614174000"
+        answer_url = f"http://192.0.2.10:8080/answers/{job_id}/answer.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            root.chmod(0o755)
+            first_script_published = threading.Event()
+            allow_publication_to_continue = threading.Event()
+            cleanup_finished = threading.Event()
+            original_link = os.link
+            publish_errors = []
+            cleanup_errors = []
+
+            def controlled_link(source, destination, *args, **kwargs):
+                original_link(source, destination, *args, **kwargs)
+                if Path(destination).name == "unattended-answer-boot.ipxe":
+                    first_script_published.set()
+                    if not allow_publication_to_continue.wait(2):
+                        raise RuntimeError("test timed out waiting to continue publication")
+
+            def publish():
+                try:
+                    publish_unattended_answer_ipxe_script(
+                        str(root), "192.0.2.10", job_id, answer_url,
+                    )
+                except Exception as exc:
+                    publish_errors.append(exc)
+
+            def cleanup():
+                try:
+                    clear_stale_unattended_ipxe_script(str(root))
+                except Exception as exc:
+                    cleanup_errors.append(exc)
+                finally:
+                    cleanup_finished.set()
+
+            with patch("feclora.network.boot_tree.os.link", side_effect=controlled_link):
+                publisher = threading.Thread(target=publish)
+                publisher.start()
+                self.assertTrue(first_script_published.wait(2))
+                cleaner = threading.Thread(target=cleanup)
+                cleaner.start()
+                time.sleep(0.05)
+                self.assertFalse(cleanup_finished.is_set())
+                allow_publication_to_continue.set()
+                publisher.join(2)
+                cleaner.join(2)
+
+            self.assertFalse(publisher.is_alive())
+            self.assertFalse(cleaner.is_alive())
+            self.assertEqual(publish_errors, [])
+            self.assertEqual(cleanup_errors, [])
+            self.assertFalse((root / "unattended-answer-boot.ipxe").exists())
+            self.assertFalse((root / "unattended-answer.ipxe").exists())
+
     def test_refuses_to_overwrite_different_existing_payload(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
