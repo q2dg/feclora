@@ -2215,7 +2215,7 @@ class FecloraGTK:
                 ", ".join(f"{mac}: {state.get('state', '—')}" for mac, state in clients.items()) or self.tr('remote_job_no_clients'),
                 item.get("event_count") or 0,
             )
-        self._history_page(self.tr('remote_job_history_description'), ("ID",) + tuple(self.tr(key) for key in ("remote_job_history_column_operation", "remote_job_history_column_image_source", "remote_job_history_column_destination", "remote_job_history_column_transport", "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events")), "deployment_jobs", "jobs", render)
+        self._history_page(self.tr('remote_job_history_description'), (self.tr("repo_identifier"),) + tuple(self.tr(key) for key in ("remote_job_history_column_operation", "remote_job_history_column_image_source", "remote_job_history_column_destination", "remote_job_history_column_transport", "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events")), "deployment_jobs", "jobs", render)
         title = Gtk.Label(label=self.tr('remote_job_create_import_title'), xalign=0)
         title.add_css_class("heading")
         self.page_body.append(title)
