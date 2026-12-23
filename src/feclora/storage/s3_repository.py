@@ -267,6 +267,20 @@ class S3ObjectRepository:
             raise S3RepositoryError(f"S3 object {key} must contain between 1 byte and {max_bytes} bytes")
         return data
 
+    def _read_remote_control_object(self, key: str, *, max_bytes: int) -> bytes:
+        try:
+            response = self.client.get_object(Bucket=self.config.bucket, Key=key)
+            body = response["Body"]
+            try:
+                data = self._read_body_bounded(body, max_bytes)
+            finally:
+                body.close()
+        except Exception as exc:
+            raise S3RepositoryError(f"cannot confirm S3 commit object {key}: {exc}") from exc
+        if len(data) > max_bytes:
+            raise S3RepositoryError(f"S3 commit object {key} exceeds its size limit")
+        return data
+
     def check_connection(self) -> dict[str, Any]:
         """Verify bucket access without changing remote state."""
         try:
@@ -462,7 +476,21 @@ class S3ObjectRepository:
                 IfNoneMatch="*",
             )
         except Exception as exc:
-            raise S3RepositoryError(f"image payloads uploaded but manifest commit failed: {exc}") from exc
+            # A timeout or a competing identical publisher may have committed
+            # the exact marker despite the failed response. Confirm bytes, not
+            # just object existence, before treating the operation as complete.
+            try:
+                existing = self._read_remote_control_object(
+                    manifest_key, max_bytes=MAX_MANIFEST_BYTES,
+                )
+            except S3RepositoryError:
+                raise S3RepositoryError(
+                    f"image payloads uploaded but manifest commit failed: {exc}"
+                ) from exc
+            if existing != manifest_bytes:
+                raise S3RepositoryError(
+                    f"image payloads uploaded but a different manifest won the commit race: {exc}"
+                ) from exc
         return {"image_id": image_id, "artifact_count": len(manifest.artifacts), "committed": True}
 
     def publish_p2v(self, image_id: str, qcow2_path: str | os.PathLike[str],
@@ -523,7 +551,16 @@ class S3ObjectRepository:
                 Metadata={"sha256": hashlib.sha256(metadata_bytes).hexdigest()}, IfNoneMatch="*",
             )
         except Exception as exc:
-            raise S3RepositoryError(f"QCOW2 uploaded but P2V metadata commit failed: {exc}") from exc
+            try:
+                existing = self._read_remote_control_object(
+                    commit_key, max_bytes=_P2V_METADATA_MAX_BYTES,
+                )
+            except S3RepositoryError:
+                raise S3RepositoryError(f"QCOW2 uploaded but P2V metadata commit failed: {exc}") from exc
+            if existing != metadata_bytes:
+                raise S3RepositoryError(
+                    f"QCOW2 uploaded but different P2V metadata won the commit race: {exc}"
+                ) from exc
         return {"image_id": image_id, "format": "qcow2", "committed": True,
                 "file_size_bytes": size, "sha256": digest}
 
