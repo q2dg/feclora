@@ -2937,307 +2937,307 @@ msgstr "检查、挂载、卸载、编辑或删除现有定义。"
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "挂载"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "挂载模式"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "已挂载"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "已挂载并验证"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "名称"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "新的 Feclora 映像标识符"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "目标位置（可选；留空 = 本地仓库）"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V 结果"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "权限"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "端口"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "端口必须是整数。"
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "端口必须介于 1 和 65535 之间。"
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "前缀"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "前缀（可选）"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "提供方"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "无法识别的仓库提供方。"
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "正在查询仓库…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "只读"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "以只读方式挂载"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "正在恢复 P2V 跟踪 "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "刷新仓库"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "刷新清单"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "区域"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "SSH 密钥、known_hosts 和 SMB 凭据均从受保护的凭据中选择。"
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "ID 无效；必须提供服务器和远程路径。"
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "SSHFS、NFS 和 SMB/CIFS 仓库"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "删除"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "删除确认"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "要删除，请准确输入：REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "删除未被引用的凭据"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "要删除：REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "替换现有凭据"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "替换"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "结果"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "执行仓库操作"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 仅支持检查或删除其定义。"
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3 凭据"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "身份验证引用先前导入的 S3 凭据；此处不输入任何秘密。"
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3 仓库 ID"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "已加载 S3 定义；请在 S3 表单中保存更改。"
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "只读 S3 仓库"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3 仓库"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3 ID、区域、存储桶和凭据均为必填项，且必须有效。"
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "正在保存 S3 定义…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "保存定义"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "保存 S3 定义"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "保存 SSHFS 定义"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "选择凭据…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "刷新以选择…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "选择仓库…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "请选择仓库。"
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "选择 S3 仓库…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "选择 S3 凭据…"
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "服务器"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "服务器或地址"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "受保护的 SMB 凭据"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "选择 SMB 凭据…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS 需要用户名和加密凭据。"
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "源文件"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "受保护的源文件路径"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "源 QCOW2 映像"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "受保护的 SSH 密钥"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "选择 SSH 密钥…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB 端口（可选）"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB 用户"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS 需要用户名、私钥和受保护的 known_hosts。"
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "仓库状态"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "可用仓库：{count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "加密的 systemd 凭据"
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "类型"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "卸载"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "编辑前请先卸载并验证卸载状态。"
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "无法编辑已挂载的定义；请先卸载。"
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "只有在挂载身份经过验证后，才能卸载仓库。"
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "用户"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "已验证"
 
 #. English source: Repositories
 msgid "repositories"
