@@ -223,6 +223,8 @@ class FirewallTests(unittest.TestCase):
 
         def call(args, *, check=True):
             if args[-1] == "--add-port=9001/udp":
+                if check:
+                    raise PXEFirewallError("add denied")
                 return subprocess.CompletedProcess(args, 1, "", "add denied")
             if args[-1] == "--remove-port=9000/udp":
                 return subprocess.CompletedProcess(args, 1, "", "remove denied")
@@ -254,6 +256,8 @@ class FirewallTests(unittest.TestCase):
                 return subprocess.CompletedProcess(args, 0, "", "")
             if args[-1] == "--add-protocol=icmp":
                 calls.append(args)
+                if check:
+                    raise PXEFirewallError("add denied")
                 return subprocess.CompletedProcess(args, 1, "", "add denied")
             if args[-1] == "--remove-protocol=igmp":
                 return subprocess.CompletedProcess(args, 1, "", "remove denied")
