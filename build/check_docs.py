@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate local links and guide-card assets in project Markdown documentation.
+"""Validate local documentation links, guide assets and optional external URLs.
 
-This deliberately checks local source paths only. External URLs are not probed,
-so a transient provider outage cannot make the documentation build flaky.
+External checks fail only for definitive missing-resource responses (404/410);
+transient network failures and provider-side blocking are reported as warnings.
 """
 from __future__ import annotations
 
