@@ -537,83 +537,83 @@ msgstr "Gjenopprett partisjon"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "Gjenopprett Stratis-filsystem"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "Gjenopprettingsmål · disker"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "Gjenopprettingsmål · partisjoner"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "Resultat"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "Fortsett eksisterende gjenoppretting (mapfile)"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "Fortsett gjenoppretting"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "Gjenoppretter operasjonssporing "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "Nye forsøk (fast antall)"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "Velg et gyldig bilde og lager."
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "Kilde"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "Velg en gyldig kildedisk."
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "Velg en kildedisk og angi en gyldig bilde-ID."
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "Kilde, mål og bilde"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "Start diskavbildning"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "Start avbildning: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "Start kloning"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "Start ddrescue-gjenoppretting"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "Start operasjon"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "Start gjenoppretting"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Stratis XFS-filsystemer"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
