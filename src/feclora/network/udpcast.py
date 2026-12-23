@@ -14,6 +14,7 @@ import hashlib
 import ipaddress
 import os
 import re
+import select
 import shutil
 import stat
 import subprocess
@@ -554,6 +555,37 @@ def send_physical_multicast_stream(
             raise
 
 
+
+class _TimedPipeReader:
+    """Read from a subprocess pipe with a bounded idle wait between chunks."""
+
+    def __init__(self, stream: Any, idle_timeout: int) -> None:
+        self._stream = stream
+        try:
+            self._fd = stream.fileno()
+        except (AttributeError, OSError, ValueError):
+            self._fd = None
+        self._idle_timeout = idle_timeout
+
+    def read(self, size: int) -> bytes:
+        if self._fd is None:
+            return self._stream.read(size)
+        try:
+            readable, _writable, _exceptional = select.select(
+                [self._fd], [], [], self._idle_timeout,
+            )
+        except (OSError, ValueError) as exc:
+            raise UDPcastError(f"cannot wait for multicast receiver data: {exc}") from exc
+        if not readable:
+            raise UDPcastError(
+                f"physical multicast receiver was idle for {self._idle_timeout} seconds"
+            )
+        try:
+            return os.read(self._fd, size)
+        except OSError as exc:
+            raise UDPcastError(f"cannot read multicast receiver pipe: {exc}") from exc
+
+
 def receive_physical_multicast_stream(
     write: Callable[[memoryview], int],
     flush: Callable[[], None],
@@ -591,8 +623,11 @@ def receive_physical_multicast_stream(
                         ready_callback()
                     except Exception as exc:
                         raise UDPcastError(f"physical receiver readiness acknowledgement failed: {exc}") from exc
+                timed_stdout = _TimedPipeReader(
+                    process.stdout, config.max_wait_seconds,
+                )
                 result = verify_received_physical_stream(
-                    process.stdout, write, flush, readback,
+                    timed_stdout, write, flush, readback,
                     expected_bytes=expected_bytes,
                     expected_sha256=expected_sha256,
                     cancel_check=cancel_check,
@@ -611,7 +646,7 @@ def receive_physical_multicast_stream(
                         process.kill()
                         process.wait()
                     raise UDPcastError("physical multicast receiver timed out") from exc
-                extra = process.stdout.read(1)
+                extra = timed_stdout.read(1)
                 if extra:
                     raise UDPcastError("physical multicast receiver supplied bytes beyond the approved device capacity")
                 if return_code != 0:
