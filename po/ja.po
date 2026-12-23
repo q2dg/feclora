@@ -1237,7 +1237,7 @@ msgstr "利用可能なイメージがありません"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "イメージ操作に失敗しました: "
 
 #. English source: Operation status
 msgid "image_operation_status"
@@ -1253,7 +1253,7 @@ msgstr "パーティション"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
@@ -1261,15 +1261,15 @@ msgstr "ファイルシステム内のパス"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "進行状況を照会できませんでした。ジョブの ID は保持されています: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "読み取り専用"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "抽出の追跡情報を復元中 "
 
 #. English source: Repository
 msgid "image_repository"
@@ -1277,7 +1277,7 @@ msgstr "リポジトリ"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "選択したリポジトリを照会できませんでした: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
@@ -1293,7 +1293,7 @@ msgstr "操作の状態と検査したディレクトリの内容。"
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
@@ -1333,7 +1333,7 @@ msgstr "返された状態は別の操作のものです。"
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "検証結果: "
 
 #. English source: Verified table
 msgid "image_verified_table"
@@ -1341,7 +1341,7 @@ msgstr "検証済みテーブル"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "すべての成果物とハッシュを検証中…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
@@ -1349,7 +1349,7 @@ msgstr "完全性を検証"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "マニフェストとパーティションテーブルを検証中…"
 
 #. English source: Images
 msgid "images"
@@ -1361,15 +1361,15 @@ msgstr "初期設定"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "検査エラー"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "検査エラー"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "影響を受けたレコードは、手動で検査するまで再開または再実行しないでください。"
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
