@@ -277,263 +277,263 @@ msgstr "现有映像"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "完成 ddrescue 恢复"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "完成 ddrescue 恢复"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "格式与保护"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "生成部署包需要整盘映像。"
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "健康的逻辑卷"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "映像格式"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "映像标识符"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "映像标识符"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "映像标识符"
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "映像仓库"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "所选映像与恢复类型不匹配。"
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "增量父卷（可选）"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "增量父卷路径必须是绝对路径。"
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "标识符无效。"
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "正在加载设备…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "正在加载映像…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "正在加载仓库…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/mounted/destination/directory"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "没有兼容的设备"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "没有兼容的目标"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "不压缩"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "操作"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "操作已接受："
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "操作失败："
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "操作 "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "操作 "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "P2V 源磁盘"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "可选：父子卷路径"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "分区"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "一次性口令"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "使用一次性口令加密"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "口令加密"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "进度"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "无法查询进度；该操作仍标记为活动状态："
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "按比例恢复到较小磁盘"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "按比例恢复的源磁盘"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "正在查询清单…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "接收 Btrfs 流"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "已接收的父卷（可选）"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "可选：已接收父子卷的路径"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "使用 ddrescue 恢复磁盘"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "构建恢复和部署制品"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "恢复收尾"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "恢复 ID"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
-msgstr ""
+msgstr "恢复 ID"
 
 #. English source: Build recovery ISO
 msgid "cap_recovery_iso"
-msgstr ""
+msgstr "构建恢复 ISO"
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id"
-msgstr ""
+msgstr "恢复作业 ID"
 
 #. English source: Enter a valid recovery job identifier.
 msgid "cap_recovery_job_id_required"
-msgstr ""
+msgstr "请输入有效的恢复作业标识符。"
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id_title"
-msgstr ""
+msgstr "恢复作业 ID"
 
 #. English source: Select the reference source disk.
 msgid "cap_reference_source_required"
-msgstr ""
+msgstr "请选择参考源磁盘。"
 
 #. English source: Refresh inventory: both disks require major:minor identity.
 msgid "cap_refresh_inventory_identity"
-msgstr ""
+msgstr "刷新清单：两块磁盘都必须具有 major:minor 标识。"
 
 #. English source: The repository must be mounted, verified and writable.
 msgid "cap_repository_writable_required"
-msgstr ""
+msgstr "仓库必须已挂载、已验证且可写。"
 
 #. English source: Request cancellation
 msgid "cap_request_cancel"
-msgstr ""
+msgstr "请求取消"
 
 #. English source: Requesting Btrfs capture…
 msgid "cap_requesting_btrfs_capture"
-msgstr ""
+msgstr "正在请求捕获 Btrfs…"
 
 #. English source: Requesting Btrfs receive…
 msgid "cap_requesting_btrfs_receive"
-msgstr ""
+msgstr "正在请求接收 Btrfs…"
 
 #. English source: Requesting capture…
 msgid "cap_requesting_capture"
-msgstr ""
+msgstr "正在请求捕获…"
 
 #. English source: Requesting ddrescue recovery…
 msgid "cap_requesting_ddrescue"
-msgstr ""
+msgstr "正在请求 ddrescue 恢复…"
 
 #. English source: Requesting destructive operation…
 msgid "cap_requesting_destructive"
-msgstr ""
+msgstr "正在请求破坏性操作…"
 
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
-msgstr ""
+msgstr "正在请求生成部署包…"
 
 #. English source: Requesting P2V capture…
 msgid "cap_requesting_p2v"
-msgstr ""
+msgstr "正在请求 P2V 捕获…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"
-msgstr ""
+msgstr "正在请求完成恢复…"
 
 #. English source: Restore disk
 msgid "cap_restore_disk"
-msgstr ""
+msgstr "恢复磁盘"
 
 #. English source: Restore logical volume
 msgid "cap_restore_lv"
-msgstr ""
+msgstr "恢复逻辑卷"
 
 #. English source: Restore partition
 msgid "cap_restore_partition"
-msgstr ""
+msgstr "恢复分区"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
