@@ -2561,71 +2561,71 @@ msgstr "العبارة الدقيقة المطلوبة للإجراء المحد
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "إنشاء / استيراد تعريف مهمة النشر"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "تعريف المهمة"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "يجب أن يكون التعريف كائن JSON."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "خدمة النشر"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "جارٍ تنزيل التعريف والتحقق منه؛ لن تبدأ أي خدمة…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "تنفيذ"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "تشغيل الإجراء"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "تعذرت قراءة الملف: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "الوجهة"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "الصورة / المصدر"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "العملية"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "النقل"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "مهام النشر البعيدة المحفوظة وحالة عملائها."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "استيراد التعريف"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "مسار محلي / عنوان URL / مسار نسبي"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "مصدر الاستيراد"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "ملف محلي|عنوان HTTP/HTTPS URL|مستودع موصول|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
