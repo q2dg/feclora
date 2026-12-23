@@ -48,9 +48,10 @@ operational approach is to build and boot a new ISO using
 1. Review the release notes and the exact source commit intended for the new
    image. Check the exact commit's CI result (static validation, Python unit
    tests, gettext syntax/placeholder checks and documentation checks) and CodeQL
-   result. CI reports locale coverage but does not assess human translation
-   quality; the strict `build/export_gettext_catalogs.py --check` release gate
-   remains blocked until all 25 catalogs are complete.
+   result. CI verifies catalog syntax, completeness and placeholders, but does
+   not assess human translation quality. The ten machine-generated catalogs
+   still benefit from native-speaker review; that review is distinct from the
+   automated completeness gate.
 2. Back up and verify all required repository image sets and any external
    provider configuration using the provider's own backup process.
 3. Build the new ISO by following [BUILD](BUILD.html). Record the installer
@@ -194,11 +195,12 @@ packages. No frontend package is installed from PyPI. Dependabot proposes
 GitHub Actions updates, and CodeQL complements (but does not replace) code
 review, tests and maintainer release acceptance.
 
-Localization is partial. Consult the
-[feature and compatibility matrix](FEATURE-MATRIX.md) for the current
-language-selector scope and verified translation coverage. Do not advertise
-full-interface translation until operational forms, validation messages,
-status text and detailed instructions are covered.
+All 25 supported locales are selectable and their PO catalogs pass the
+automated completeness and placeholder checks. The ten recently completed
+catalogs still need native-speaker linguistic review, and visual review of
+locale-specific layouts (including RTL) remains an operator acceptance task.
+See the [feature and compatibility matrix](FEATURE-MATRIX.md) and
+[translation workflow](../po/README.md).
 
 ## Screenshots and mockups
 
