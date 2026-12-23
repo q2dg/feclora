@@ -617,83 +617,83 @@ msgstr "Stratis XFS fájlrendszerek"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "Adja meg az adatfolyam-azonosítót és a célkönyvtár abszolút elérési útját; ha a szülőútvonal meg van adva, annak is abszolútnak kell lennie."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Btrfs adatfolyam-azonosító címe"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Btrfs adatfolyam-azonosító"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/path/to/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "Leltár és műveletválasztás"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "Cél"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "Adja meg az engedélyezett cél WWN-jét és/vagy sorozatszámát."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "Cél sorozatszáma (nem kötelező)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "A célnak szigorúan kisebbnek kell lennie a referencia-forráslemeznél."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "Cél WWN (nem kötelező)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "Nincsenek kompatibilis lemezképek"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "A visszakapott állapot egy másik művelethez tartozik; a lekérdezés újraindul."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "Ügyfél age leltárának elérési útja"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "Először hitelesítse magát, és vizsgálja meg a Kiszolgáló feladatát."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "Tömörítés"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "Pontosan ezt írja be: ERASE destination vagy READ destination"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "Pontos megerősítés: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "Hitelesített kapcsolat és ellenőrzés"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "Alkalmas leltár"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "Lemezkép titkosítása age használatával"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"

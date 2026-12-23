@@ -617,83 +617,83 @@ msgstr "Συστήματα αρχείων Stratis XFS"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "Εισαγάγετε αναγνωριστικό ροής και απόλυτο κατάλογο προορισμού· εάν δοθεί, και η γονική διαδρομή πρέπει να είναι απόλυτη."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Τίτλος αναγνωριστικού ροής Btrfs"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Αναγνωριστικό ροής Btrfs"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/path/to/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "Απογραφή και επιλογή λειτουργίας"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "Προορισμός"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "Εισαγάγετε το WWN ή/και τον σειριακό αριθμό του εξουσιοδοτημένου προορισμού."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "Σειριακός αριθμός προορισμού (προαιρετικό)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "Ο προορισμός πρέπει να είναι αυστηρά μικρότερος από τον δίσκο αναφοράς."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "WWN προορισμού (προαιρετικό)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "Δεν υπάρχουν συμβατές εικόνες"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "Η επιστρεφόμενη κατάσταση ανήκει σε άλλη λειτουργία· το ερώτημα θα επαναληφθεί."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "Διαδρομή απογραφής age πελάτη"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "Πιστοποιηθείτε και επιθεωρήστε πρώτα την εργασία του διακομιστή."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "Συμπίεση"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "Πληκτρολογήστε ακριβώς ERASE destination ή READ destination"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "Ακριβής επιβεβαίωση: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "Πιστοποιημένη σύνδεση και επιθεώρηση"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "Επιλέξιμη απογραφή"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "Κρυπτογράφηση εικόνας με age"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"

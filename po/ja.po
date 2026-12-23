@@ -617,83 +617,83 @@ msgstr "Stratis XFS ファイルシステム"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "ストリーム識別子と宛先ディレクトリの絶対パスを入力してください。親パスを指定する場合も絶対パスである必要があります。"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Btrfs ストリーム識別子のタイトル"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Btrfs ストリーム識別子"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/path/to/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "インベントリーと操作の選択"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "宛先"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "許可された宛先の WWN および/またはシリアル番号を入力してください。"
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "宛先シリアル番号（任意）"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "宛先は参照元ディスクより厳密に小さい必要があります。"
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "宛先 WWN（任意）"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "互換性のあるイメージがありません"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "返された状態は別の操作のものです。クエリを再試行します。"
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "クライアント age インベントリーパス"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "最初に認証してサーバーのジョブを確認してください。"
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "圧縮"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "ERASE destination または READ destination を正確に入力してください"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "正確な確認: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "認証済み接続と検査"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "対象インベントリー"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "age でイメージを暗号化"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
