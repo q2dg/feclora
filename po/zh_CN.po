@@ -801,131 +801,131 @@ msgstr "组播需要明确确认 IGMP 和网络隔离。"
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr ""
+msgstr "尚未进行经过身份验证的检查。"
 
 #. English source: No encryption
 msgid "client_no_encryption"
-msgstr ""
+msgstr "不加密"
 
 #. English source: No job has been started.
 msgid "client_not_started"
-msgstr ""
+msgstr "尚未启动任何作业。"
 
 #. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr ""
+msgstr "客户端操作未完成："
 
 #. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr ""
+msgstr "服务器 TLS 检查、安全的本地目标位置选择，以及客户端执行与跟踪。"
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "查询客户端状态"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "正在查询客户端…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "刷新"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "刷新客户端历史记录"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "结果"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "请选择有效的压缩方式。"
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "选择活动 IPv4 接口…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "选择本地目标位置…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "检查服务器后选择本地目标位置"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "选择本地目标位置和活动 IPv4 接口。"
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Feclora 服务器"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Feclora 服务器主机或地址"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "服务器检查"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "请输入服务器、作业 UUID 和活动 IPv4 接口。"
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "启动客户端操作"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "正在启动客户端；后端将重新检查身份、目标位置和确认信息…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "状态"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "正在查询客户端状态…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "客户端"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "作业"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "状态"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "服务器 TLS 和身份已验证；未启动任何操作。"
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "正在验证 TLS 和服务器身份…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "传输与保护"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "请准确输入："
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "配置状态"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "已配置的角色"
 
 #. English source: Continue
 msgid "continue"
@@ -933,43 +933,43 @@ msgstr "继续"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "受保护的源文件路径"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "当前页面"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "向 PXE worker 交付口令"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "客户端"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "部署"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "事件"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "状态"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "部署历史记录和持久化事件。"
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "DeploymentJob UUID（本地文件可选）"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -977,43 +977,43 @@ msgstr "部署历史"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "检测到的设备"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "我确认此接口/网络可以提供权威 DHCP"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "DHCP 授权"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "DHCP 地址范围结束"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "DHCP 地址范围开始"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "DNS 服务器"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "下载内容必须保留在主目录内。"
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "导出 age 接收方"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "导出目录"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Feclora 配置"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,55 +1021,55 @@ msgstr "欢迎使用 Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "以及另外 {count} 条"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "警告：{count} 条记录需要手动检查：{identifiers}{remainder}。检查完成前，请勿恢复或重复受影响的操作。"
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "历史记录查询"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "无法查询记录："
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "未知记录"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "主机和平台"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "检测到的主机名和平台。"
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "主机、平台、服务和证书"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "HTTP/HTTPS URL"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "HTTP 端口"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "请输入映像内文件的绝对路径。"
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "浏览经过验证的分区文件系统，并将文件保存到 ~/Downloads。"
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "浏览目录"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
