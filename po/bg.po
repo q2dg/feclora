@@ -1125,83 +1125,83 @@ msgstr ""
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Неуспешно запазване на файла: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(празна директория)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Извличане на дял като образ"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "Извличането не поддържа хранилища само за четене."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "Извличането към файлово хранилище изисква проверено монтиране и идентичност."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Извличането е прието: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Извличане на дял като образ в монтирано, проверено и достъпно за запис хранилище."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Извличане на дял"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Извличане "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Извличане "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "Път до файл"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "Файлът е запазен: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Проверка на таблицата на дяловете"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Проверете избрания дисков образ, преди да продължите."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Проверка на структурата"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Проверка и валидиране"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Проверете манифеста, таблицата на дяловете и хешовете на образа."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Проверка на целостта"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} дяла · {bytes} байта · логически сектор {sector} байта"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Зареждане на каталога"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"

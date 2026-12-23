@@ -1125,83 +1125,83 @@ msgstr ""
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Soubor se nepodařilo uložit: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(prázdný adresář)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Extrahovat oddíl jako obraz"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "Extrahování nepodporuje úložiště pouze pro čtení."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "Extrahování do souborového úložiště vyžaduje ověřené připojení a identitu."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Extrahování přijato: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Extrahovat oddíl jako obraz do připojeného, ověřeného a zapisovatelného úložiště."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Extrahování oddílu"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Extrahování "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Extrahování "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "Cesta k souboru"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "Soubor uložen: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Zkontrolovat tabulku oddílů"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Před pokračováním zkontrolujte vybraný obraz disku."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Kontrola struktury"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Kontrola a ověření"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Ověřit manifest, tabulku oddílů a hashe obrazů."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Ověření integrity"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} oddílů · {bytes} bajtů · logický sektor {sector} bajtů"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Načítání katalogu"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
