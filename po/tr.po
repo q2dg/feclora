@@ -2761,63 +2761,63 @@ msgstr "Geçerli bir işlem seçin."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "İşlem, bağlama durumunun bağlanmamış olmasını gerektirir."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "{identifier} için {action} yürütülüyor…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "Uygula"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "Bucket"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "Denetle"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "Geçerli bir kimlik, tür ve kaynak dosya yolu girin."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "Kimlik bilgisi kimliği"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "Şifrelenmiş kimlik bilgisi içe aktarılıyor…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "Kaldırılamaz: kimlik bilgisi bir depo tarafından kullanılıyor."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "Seçilen kimlik bilgisi geçersiz."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "Kimlik bilgisi türü"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "Kimlik bilgisi kaldırılıyor; arka uç başvurularını yeniden denetleyecek…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "Bir kimlik bilgisi seçin."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "Kimlik bilgisi artık kullanılamıyor."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "Korumalı kimlik bilgisi dosyalarını içe aktarın ve yaşam döngülerini yönetin."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
