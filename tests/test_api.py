@@ -881,7 +881,7 @@ class APITests(unittest.TestCase):
 
     def test_deployment_jobs_returns_empty_before_first_job_exists(self):
         with patch("feclora.api.os.path.lexists", return_value=False):
-            self.assertEqual(dispatch({"action": "deployment_jobs"}), {"jobs": []})
+            self.assertEqual(dispatch({"action": "deployment_jobs"}), {"jobs": [], "inspection_errors": []})
 
     def test_deployment_jobs_action_is_read_only(self):
         expected = [{"job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479"}]
