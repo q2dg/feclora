@@ -49,6 +49,17 @@ class GettextCatalogTests(unittest.TestCase):
                 self.assertTrue(set(TRANSLATION_SOURCES[code]).issubset(english_keys))
                 self.assertNotEqual(TRANSLATION_SOURCES[code], TRANSLATION_SOURCES["en"])
 
+    def test_catalog_exporter_runs_without_pythonpath(self):
+        import os
+
+        environment = os.environ.copy()
+        environment.pop("PYTHONPATH", None)
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "build/export_gettext_catalogs.py"), "--report", "--check"],
+            cwd=ROOT, env=environment, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_catalog_refresh_preserves_existing_po_translations(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "fr.po"
