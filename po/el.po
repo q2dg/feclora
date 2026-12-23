@@ -1817,43 +1817,43 @@ msgstr "Κατάσταση αρχείου καταγραφής"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Ερώτημα στο αποθηκευμένο ιστορικό τοπικών λειτουργιών."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Σύνοψη λειτουργίας"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Πληκτρολογήστε ακριβώς: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Σφάλμα επιθεώρησης χωρίς λεπτομέρειες"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Άγνωστη εγγραφή"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "άγνωστο"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Προαιρετικός διακομιστής DNS IPv4"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Προαιρετική πύλη IPv4"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Μέγιστος αριθμός πελατών (προαιρετικό)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Μέγιστη διάρκεια σε δευτερόλεπτα (προαιρετικό)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,23 +1861,23 @@ msgstr "Επισκόπηση"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Κατάσταση συστήματος, διαμόρφωση ρόλων και τοπικές υπηρεσίες."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Έλεγχος προόδου…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Επιλέξτε έγκυρο αποθετήριο προορισμού."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "Αίτημα εξαγωγής P2V από το S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Επιλέξτε έγκυρο αποθετήριο αρχείων."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
