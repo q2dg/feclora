@@ -655,6 +655,14 @@ msgstr "La destinació ha de ser estrictament més petita que el disc d'origen d
 msgid "cap_target_wwn"
 msgstr "WWN de destinació (opcional)"
 
+#. English source: No compatible images
+msgid "capture_no_compatible_images"
+msgstr "No hi ha imatges compatibles"
+
+#. English source: The returned status belongs to another operation; the query will be retried.
+msgid "capture_status_wrong_operation"
+msgstr "L'estat retornat pertany a una altra operació; se'n tornarà a consultar l'estat."
+
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
 msgstr "Ruta de l'inventari age del client"
@@ -935,6 +943,26 @@ msgstr "Pàgina actual"
 msgid "deliver_passphrase_worker"
 msgstr "Lliura la frase al worker PXE"
 
+#. English source: Clients
+msgid "deployment_history_column_clients"
+msgstr "Clients"
+
+#. English source: Deployment
+msgid "deployment_history_column_deployment"
+msgstr "Desplegament"
+
+#. English source: Events
+msgid "deployment_history_column_events"
+msgstr "Esdeveniments"
+
+#. English source: Status
+msgid "deployment_history_column_status"
+msgstr "Estat"
+
+#. English source: Deployment history and persisted events.
+msgid "deployment_history_description"
+msgstr "Historial de desplegaments i esdeveniments persistits."
+
 #. English source: DeploymentJob
 msgid "deployment_job"
 msgstr "DeploymentJob"
@@ -970,6 +998,10 @@ msgstr "Inici del rang DHCP"
 #. English source: DNS server
 msgid "dns_server"
 msgstr "Servidor DNS IPv4"
+
+#. English source: Downloads must remain inside the home directory.
+msgid "download_home_directory_required"
+msgstr "Les baixades han de romandre dins del directori personal."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
@@ -1574,6 +1606,10 @@ msgstr "No s'ha sol·licitat cap publicació."
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
 msgstr "Frase age d'un sol ús"
+
+#. English source: The backend did not return operation_id.
+msgid "operation_id_missing"
+msgstr "El backend no ha retornat operation_id."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -2195,6 +2231,10 @@ msgstr "S'està consultant l'estat de la sol·licitud age…"
 msgid "pxe_age_worker_waiting"
 msgstr "El worker PXE espera una frase age d'un sol ús."
 
+#. English source: Specify the local JSON file path.
+msgid "pxe_answer_local_path_required"
+msgstr "Indica la ruta local del fitxer JSON."
+
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
 msgstr "No s'ha pogut completar l'operació de resposta PXE: "
@@ -2211,6 +2251,10 @@ msgstr "El backend validarà la resposta i l'estat actiu de PXE abans de publica
 msgid "pxe_answer_repositories_error"
 msgstr "No s'han pogut carregar els repositoris per a les respostes PXE: "
 
+#. English source: Select a repository, UUID and relative path.
+msgid "pxe_answer_repository_fields_required"
+msgstr "Selecciona un repositori, UUID i ruta relativa."
+
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
 msgstr "Indica l'UUID de la resposta que vols revocar."
@@ -2218,6 +2262,14 @@ msgstr "Indica l'UUID de la resposta que vols revocar."
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
 msgstr "S'està revocant la resposta PXE i l'script iPXE…"
+
+#. English source: The file must be between 1 byte and 64 KiB.
+msgid "pxe_answer_size_invalid"
+msgstr "El fitxer ha de tenir entre 1 byte i 64 KiB."
+
+#. English source: Specify an HTTP/HTTPS URL and job UUID.
+msgid "pxe_answer_url_and_job_required"
+msgstr "Indica una URL HTTP/HTTPS i l'UUID de la tasca."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
@@ -2514,6 +2566,10 @@ msgstr ""
 #. English source: Definició del treball
 msgid "remote_job_definition"
 msgstr ""
+
+#. English source: The definition must be a JSON object.
+msgid "remote_job_definition_object_required"
+msgstr "La definició ha de ser un objecte JSON."
 
 #. English source: Servei de desplegament
 msgid "remote_job_deployment_service"
@@ -2871,6 +2927,14 @@ msgstr "Munta"
 msgid "repo_mount_mode"
 msgstr "Mode de muntatge"
 
+#. English source: Mounted
+msgid "repo_mounted_column"
+msgstr "Muntat"
+
+#. English source: Name
+msgid "repo_name_column"
+msgstr "Nom"
+
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
 msgstr "Identificador nou de la imatge Feclora"
@@ -2918,6 +2982,10 @@ msgstr ""
 #. English source: Querying repositories…
 msgid "repo_querying"
 msgstr "Consultant els repositoris…"
+
+#. English source: Read-only
+msgid "repo_read_only_column"
+msgstr "Només lectura"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
@@ -3123,6 +3191,10 @@ msgstr ""
 msgid "repo_systemd_credentials"
 msgstr "Credencials systemd xifrades"
 
+#. English source: Type
+msgid "repo_type_column"
+msgstr "Tipus"
+
 #. English source: Unmount
 msgid "repo_unmount"
 msgstr "Desmunta"
@@ -3142,6 +3214,10 @@ msgstr ""
 #. English source: User
 msgid "repo_user"
 msgstr "Usuari"
+
+#. English source: Verified
+msgid "repo_verified_column"
+msgstr "Verificat"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3271,6 +3347,10 @@ msgstr "S'estan actualitzant les interfícies…"
 msgid "server_recipients"
 msgstr "Destinataris del servidor"
 
+#. English source: Select an active interface/address…
+msgid "server_select_active_interface"
+msgstr "Selecciona una interfície/adreça activa…"
+
 #. English source: Server status
 msgid "server_status"
 msgstr "Estat del servidor"
@@ -3323,6 +3403,14 @@ msgstr "Client configurat"
 msgid "sys_client_not_configured"
 msgstr "Client: no configurat"
 
+#. English source: Host
+msgid "sys_host_label"
+msgstr "Equip"
+
+#. English source: Interface
+msgid "sys_interface_prefix"
+msgstr "Interfície"
+
 #. English source: No
 msgid "sys_no"
 msgstr "No"
@@ -3338,6 +3426,14 @@ msgstr "L'API no ha comunicat cap servei."
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
 msgstr "L'API no ha comunicat serveis ni certificats."
+
+#. English source: System
+msgid "sys_platform_label"
+msgstr "Sistema"
+
+#. English source: PXE
+msgid "sys_pxe_label"
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
