@@ -65,7 +65,7 @@ msgstr "ISO ファイルの絶対パスを入力してください。"
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "age パスフレーズを配信できませんでした。キャンセルが要求されました: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
@@ -97,23 +97,23 @@ msgstr ""
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "増分取得とストリーム受信に使用する絶対パス。"
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Btrfs サブボリュームの絶対パスと有効なストリーム識別子を入力してください。"
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Btrfs サブボリュームの絶対パス"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Btrfs サブボリューム（手動パス）"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "マウント済み Btrfs 宛先ディレクトリ"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
@@ -125,11 +125,11 @@ msgstr "リカバリー ISO を作成"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "バンドル名"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "バンドル名を入力してください。"
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
@@ -137,51 +137,51 @@ msgstr "実行中の操作をキャンセル"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "キャンセルを要求できませんでした。操作はまだ実行中の可能性があります: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "キャンセルが要求されました。書き込みによって宛先が部分的に変更された状態になる可能性があります。"
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Btrfs サブボリュームを取得"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "ディスク全体を取得"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "論理ボリュームを取得"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "パーティションを取得"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "仮想 QCOW2 ディスクを取得（P2V）"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Stratis ファイルシステムを取得"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "ディスクをクローン"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "パーティションをクローン"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "クローン元ディスク"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "互換性のあるイメージを選択してください。"
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"

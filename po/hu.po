@@ -65,7 +65,7 @@ msgstr "Adja meg egy ISO-fájl abszolút elérési útját."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Nem sikerült kézbesíteni az age jelmondatot; megszakítást kértünk: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
@@ -97,23 +97,23 @@ msgstr ""
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "Abszolút elérési utak növekményes rögzítéshez és adatfolyam fogadásához."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Adja meg a Btrfs al-kötet abszolút elérési útját és egy érvényes adatfolyam-azonosítót."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "A Btrfs al-kötet abszolút elérési útja"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Btrfs al-kötetek (kézi útvonal)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "Csatolt Btrfs célkönyvtár"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
@@ -125,11 +125,11 @@ msgstr "Helyreállítási ISO készítése"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "Csomag neve"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "Adja meg a csomag nevét."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
@@ -137,51 +137,51 @@ msgstr "Aktív művelet megszakítása"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "Nem sikerült kérni a megszakítást; a művelet még aktív lehet: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "A megszakítást kértük. Az írás részben módosított állapotban hagyhatja a célt."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Btrfs al-kötet rögzítése"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "Teljes lemez rögzítése"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "Logikai kötet rögzítése"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "Partíció rögzítése"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "Virtuális QCOW2 lemez rögzítése (P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Stratis fájlrendszer rögzítése"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "Lemez klónozása"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "Partíció klónozása"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "Forráslemezek klónozáshoz"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "Válasszon kompatibilis lemezképet."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"

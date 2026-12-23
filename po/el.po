@@ -65,7 +65,7 @@ msgstr "Εισαγάγετε απόλυτη διαδρομή προς αρχεί
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Αδυναμία παράδοσης της φράσης πρόσβασης age· ζητήθηκε ακύρωση: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
@@ -97,23 +97,23 @@ msgstr ""
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "Απόλυτες διαδρομές για σταδιακή λήψη και λήψη ροής δεδομένων."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Εισαγάγετε απόλυτη διαδρομή υποτόμου Btrfs και έγκυρο αναγνωριστικό ροής."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Απόλυτη διαδρομή υποτόμου Btrfs"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Υποτόμοι Btrfs (χειροκίνητη διαδρομή)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "Προσαρτημένος κατάλογος προορισμού Btrfs"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
@@ -125,11 +125,11 @@ msgstr "Δημιουργία ISO ανάκτησης"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "Όνομα πακέτου"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "Εισαγάγετε όνομα πακέτου."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
@@ -137,51 +137,51 @@ msgstr "Ακύρωση ενεργής λειτουργίας"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "Αδυναμία υποβολής αιτήματος ακύρωσης· η λειτουργία ενδέχεται να παραμένει ενεργή: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "Ζητήθηκε ακύρωση. Η εγγραφή ενδέχεται να αφήσει τον προορισμό μερικώς τροποποιημένο."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Λήψη υποτόμου Btrfs"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "Λήψη ολόκληρου δίσκου"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "Λήψη λογικού τόμου"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "Λήψη διαμερίσματος"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "Λήψη εικονικού δίσκου QCOW2 (P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Λήψη συστήματος αρχείων Stratis"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "Κλωνοποίηση δίσκου"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "Κλωνοποίηση διαμερίσματος"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "Δίσκοι προέλευσης για κλωνοποίηση"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "Επιλέξτε συμβατή εικόνα."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
