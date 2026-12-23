@@ -28,7 +28,7 @@ class FakeTlsSocket:
 
 class ServerAuthenticatedTlsTests(unittest.TestCase):
     def test_client_rejects_non_finite_or_unbounded_timeouts_before_connecting(self):
-        for timeout in (float("nan"), float("inf"), 0, -1, 3601, True):
+        for timeout in (float("nan"), float("inf"), 0, -1, 3601, 10 ** 1000, True):
             with self.subTest(timeout=timeout):
                 with patch("feclora.network.tls.socket.create_connection") as connect:
                     with self.assertRaises(ValueError):
@@ -40,7 +40,7 @@ class ServerAuthenticatedTlsTests(unittest.TestCase):
                 connect.assert_not_called()
 
     def test_client_rejects_invalid_tls_io_timeout_before_connecting(self):
-        for io_timeout in (float("nan"), float("inf"), 0, -1, 86401, True):
+        for io_timeout in (float("nan"), float("inf"), 0, -1, 86401, 10 ** 1000, True):
             with self.subTest(io_timeout=io_timeout):
                 with patch("feclora.network.tls.socket.create_connection") as connect:
                     with self.assertRaises(ValueError):
