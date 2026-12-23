@@ -3409,31 +3409,31 @@ msgstr "Сводка"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Сертификат"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Клиент: настроен"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Клиент настроен"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Клиент: не настроен"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Узел"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Интерфейс"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Нет"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Система"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Запрос состояния системы…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Запрос конфигурации…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Запрос служб…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Сервер: настроен"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Сервер настроен"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Сервер: не настроен"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Служба"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Да"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "Система"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Состояние системы, служб и сертификатов, обнаруженных привилегированным серверным компонентом."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Конфигурация, службы и сертификаты"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Состояние системы"
 
 #. English source: System summary
 msgid "system_summary"
