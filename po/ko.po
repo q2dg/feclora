@@ -617,83 +617,83 @@ msgstr "Stratis XFS 파일 시스템"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "스트림 식별자와 절대 대상 디렉터리를 입력하세요. 상위 경로를 지정하는 경우에도 절대 경로여야 합니다."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Btrfs 스트림 식별자 제목"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Btrfs 스트림 식별자"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/path/to/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "인벤토리 및 작업 선택"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "대상"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "승인된 대상의 WWN 및/또는 일련 번호를 입력하세요."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "대상 일련 번호(선택 사항)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "대상은 참조 원본 디스크보다 엄격히 작아야 합니다."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "대상 WWN(선택 사항)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "호환되는 이미지가 없습니다"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "반환된 상태는 다른 작업에 속합니다. 쿼리를 다시 시도합니다."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "클라이언트 age 인벤토리 경로"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "먼저 인증하고 서버 작업을 검사하세요."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "압축"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "정확히 ERASE destination 또는 READ destination을 입력하세요"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "정확한 확인: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "인증된 연결 및 검사"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "적격 인벤토리"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "age로 이미지 암호화"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
