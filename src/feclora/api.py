@@ -126,6 +126,20 @@ def _operation_repository(params: dict[str, Any], *, write: bool, create_local: 
         raise APIError(f"selected image repository is not safely available: {exc}") from exc
 
 
+def _assert_unambiguous_repository_id(repository_id: str) -> None:
+    """Reject an ID shared by the filesystem and S3 repository registries."""
+    filesystem_manager = _remote_repository_manager()
+    try:
+        if filesystem_manager.contains(repository_id):
+            raise APIError(
+                "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
+            )
+    except APIError:
+        raise
+    except Exception as exc:
+        raise APIError(f"cannot establish repository backend identity: {exc}") from exc
+
+
 def _require_btrfs_stream_filesystem_repository(params: dict[str, Any]) -> None:
     """Reject S3 until its image-set contract supports Btrfs stream manifests."""
     repository_id = _repository_id(params)
@@ -153,18 +167,8 @@ def _operation_repository_context(
     from feclora.storage.s3_repository_manager import S3RepositoryManager
     manager = S3RepositoryManager()
     s3_definition = next((item for item in manager.list() if item["id"] == repository_id), None)
-    filesystem_manager = None
     if s3_definition is not None:
-        filesystem_manager = _remote_repository_manager()
-        try:
-            if filesystem_manager.contains(repository_id):
-                raise APIError(
-                    "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
-                )
-        except APIError:
-            raise
-        except Exception as exc:
-            raise APIError(f"cannot establish repository backend identity: {exc}") from exc
+        _assert_unambiguous_repository_id(repository_id)
     if s3_definition is None:
         manager = _remote_repository_manager()
         lease_fd = None
@@ -701,6 +705,7 @@ def _images(repository_id: str | None = None) -> list[dict[str, Any]]:
     from feclora.storage.s3_repository_manager import S3RepositoryManager
     manager = S3RepositoryManager()
     if any(item["id"] == repository_id for item in manager.list()):
+        _assert_unambiguous_repository_id(repository_id)
         lease_fd = None
         try:
             lease_fd = manager.acquire_usage_lock(repository_id)
