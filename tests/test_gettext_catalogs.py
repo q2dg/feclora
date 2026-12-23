@@ -26,7 +26,10 @@ class GettextCatalogTests(unittest.TestCase):
         self.assertEqual(len(LANGUAGES), 25)
         for _label, language in LANGUAGES:
             with self.subTest(language=language):
-                self.assertIn("nplurals=", EXPORTER.plural_forms(language))
+                expected = EXPORTER.plural_forms(language)
+                self.assertIn("nplurals=", expected)
+                catalog = (ROOT / "po" / f"{language}.po").read_text(encoding="utf-8")
+                self.assertIn(f"Plural-Forms: {expected}", catalog)
 
     def test_source_catalogs_cover_all_supported_languages_without_fallback(self):
         codes = {code for _label, code in LANGUAGES}
