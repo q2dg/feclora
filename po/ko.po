@@ -1501,83 +1501,83 @@ msgstr "네트워크"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "활성 NetworkManager 프로필"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "IPv4 주소"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "프로필이 적용되고 검증되었습니다. 체크포인트가 확인되었습니다."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "120초 체크포인트로 프로필 적용 중…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "구성 적용(실패 시 자동 롤백)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "현재 연결된 IPv4 주소"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "자동(DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "쉼표로 구분된 IPv4 DNS 서버"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "IPv4 게이트웨이(선택 사항)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "잘못된 주소, 접두사, 게이트웨이 또는 DNS: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "활성 프로필을 선택하고 DHCP 또는 고정 주소를 구성하세요."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "IPv4 연결"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "수동(고정 IPv4)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "IPv4 방식"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "네트워크 모드"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "네트워크 작업을 완료할 수 없습니다: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "체크포인트와 자동 롤백으로 보호되는 활성 NetworkManager 프로필의 IPv4 구성."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "CIDR 접두사(1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "접두사는 1에서 32 사이여야 합니다."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "프로필이 활성 상태이고 선택한 인터페이스와 일치해야 합니다."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
