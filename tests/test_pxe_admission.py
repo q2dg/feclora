@@ -234,6 +234,58 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertEqual([row["status"] for row in rows],
                              ["started", "progress", "completed"])
 
+    def test_partial_report_append_rolls_back_to_last_valid_event(self):
+        import uuid
+        from unittest.mock import patch
+        import os
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            http_root = root / "http"
+            job_id = "123e4567-e89b-12d3-a456-426614174000"
+            answer = http_root / "answers" / job_id / "answer.json"
+            answer.parent.mkdir(parents=True)
+            answer.write_text("{}", encoding="utf-8")
+            report_path = root / "state" / "remote-reports.jsonl"
+            admission = PXEAdmission(
+                str(root / "state" / "admission.json"),
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(root / "boot.ipxe"),
+                max_clients=None, max_duration_seconds=None,
+                http_root=str(http_root), report_log_path=str(report_path),
+            )
+            mac = "aa:bb:cc:dd:ee:01"
+            admission.admit(mac)
+            operation_id = str(uuid.uuid4())
+
+            def event(status, **fields):
+                return {
+                    "event_id": str(uuid.uuid4()), "operation_id": operation_id,
+                    "operation": "restore_disk", "timestamp": "2026-11-15T12:00:00Z",
+                    "status": status, "target": "/dev/sda",
+                    "image_id": "fedora-workstation", **fields,
+                }
+
+            admission.record_report(job_id, mac, event("started"))
+            original = report_path.read_bytes()
+            real_write = os.write
+            calls = 0
+
+            def partial_then_fail(fd, data):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    return real_write(fd, data[:max(1, len(data) // 2)])
+                raise OSError(28, "simulated PXE report disk full")
+
+            with patch("feclora.network.pxe_admission.os.write", side_effect=partial_then_fail):
+                with self.assertRaisesRegex(PXEAdmissionError, "simulated PXE report disk full"):
+                    admission.record_report(job_id, mac, event("progress", bytes_done=10, bytes_total=20))
+
+            self.assertEqual(report_path.read_bytes(), original)
+            admission.record_report(job_id, mac, event("progress", bytes_done=10, bytes_total=20))
+            self.assertEqual(len(report_path.read_text(encoding="utf-8").splitlines()), 2)
+
     def test_report_event_id_cannot_be_reused_for_different_payload(self):
         import uuid
 
