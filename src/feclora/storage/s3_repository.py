@@ -541,6 +541,10 @@ class S3ObjectRepository:
                             chunk = body.read(_CHUNK)
                             if not chunk:
                                 break
+                            if size + len(chunk) > artifact.size_bytes:
+                                raise S3RepositoryError(
+                                    f"downloaded artifact exceeds its manifest size: {artifact.filename}"
+                                )
                             output.write(chunk)
                             digest.update(chunk)
                             size += len(chunk)

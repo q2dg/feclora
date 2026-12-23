@@ -150,6 +150,33 @@ class S3RepositoryTests(unittest.TestCase):
             self.assertEqual(downloaded_manifest.name, "lv-one.manifest.json")
             self.assertEqual((destination / "lv-one.raw").read_bytes(), payload)
 
+    def test_download_stops_when_remote_artifact_exceeds_manifest_size(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payload = b"small-image"
+            (root / "image.raw").write_bytes(payload)
+            artifact = ImageArtifact(
+                filename="image.raw", role="partition-image", format="raw",
+                compression="none", size_bytes=len(payload), partition_id="p1",
+                sha256=hashlib.sha256(payload).hexdigest(),
+            )
+            manifest = ImageManifest(
+                image_id="bounded", image_type="partition",
+                source_size_bytes=len(payload), logical_sector_size=512,
+                partition_table="none", artifacts=(artifact,),
+            )
+            (root / "bounded.manifest.json").write_text(manifest.to_json(), encoding="utf-8")
+            client = _S3()
+            repository = S3ObjectRepository(_config(), client=client)
+            repository.upload_image_set(root, "bounded")
+            key = "server-a/images/bounded/image.raw"
+            client.objects[key] = (b"x" * (len(payload) + 1024 * 1024), {})
+            destination = root / "download"
+            with self.assertRaisesRegex(S3RepositoryError, "exceeds its manifest size"):
+                repository.download_image_set("bounded", destination)
+            self.assertFalse((destination / "image.raw").exists())
+            self.assertFalse(list(destination.glob("*.part")))
+
     def test_manifest_commit_failure_leaves_payload_invisible_to_inventory(self):
         class FailingManifestCommitS3(_S3):
             def put_object(self, *, Bucket, Key, Body, IfNoneMatch=None, Metadata=None,
