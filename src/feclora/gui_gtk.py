@@ -4574,7 +4574,7 @@ class FecloraGTK:
         repositories = getattr(self, "capture_repositories", [])
         self.capture_images = []
         self.capture_selectable_images = []
-        self.capture_image_select.set_model(Gtk.StringList.new(["Cargando imágenes…"]))
+        self.capture_image_select.set_model(Gtk.StringList.new([self.tr("cap_loading_images")]))
         self.capture_image_select.set_selected(0)
         if index < len(repositories) and repositories[index].get("id"):
             self.api.submit(
@@ -4751,30 +4751,30 @@ class FecloraGTK:
             image_index = self.capture_image_select.get_selected()
             repository_index = self.capture_repository.get_selected()
             if image_index >= len(getattr(self, "capture_selectable_images", [])) or repository_index >= len(getattr(self, "capture_repositories", [])):
-                self.capture_result.set_text("Selecciona una imagen y un repositorio válidos.")
+                self.capture_result.set_text(self.tr("cap_select_image_repository_required"))
                 return
             image = self.capture_selectable_images[image_index]
             repository = self.capture_repositories[repository_index]
             if image.get("image_type") != "disk":
-                self.capture_result.set_text("La generación necesita una imagen de disco completo.")
+                self.capture_result.set_text(self.tr("cap_full_disk_image_required"))
                 return
             if not repository.get("mounted") or not repository.get("verified") or repository.get("read_only"):
-                self.capture_result.set_text("El repositorio debe estar montado, verificado y ser escribible.")
+                self.capture_result.set_text(self.tr("cap_repository_writable_required"))
                 return
             base_iso = self.capture_base_iso.get_text().strip()
             if not base_iso.startswith("/") or not base_iso.lower().endswith(".iso"):
-                self.capture_result.set_text("Indica una ruta absoluta a un archivo .iso.")
+                self.capture_result.set_text(self.tr("cap_absolute_iso_required"))
                 return
             params = {"image_id": image["image_id"], "repository_id": repository["id"]}
             if kind == 14:
                 expected = "BUILD " + image["image_id"]
                 if self.capture_confirmation.get_text() != expected:
-                    self.capture_result.set_text("Escribe exactamente: " + expected)
+                    self.capture_result.set_text(self.tr("cap_confirmation_prefix") + expected)
                     return
                 target_wwn = self.capture_target_wwn.get_text().strip() or None
                 target_serial = self.capture_target_serial.get_text().strip() or None
                 if not target_wwn and not target_serial:
-                    self.capture_result.set_text("Indica el WWN y/o número de serie del destino autorizado.")
+                    self.capture_result.set_text(self.tr("cap_target_identity_required"))
                     return
                 params.update(base_iso_path=base_iso, target_wwn=target_wwn, target_serial=target_serial, confirm_build=expected)
                 action = "build_recovery_iso"
@@ -4785,31 +4785,31 @@ class FecloraGTK:
                 try:
                     deployment_job = json.loads(job_text)
                 except json.JSONDecodeError as exc:
-                    self.capture_result.set_text("JSON DeploymentJob no válido: " + str(exc))
+                    self.capture_result.set_text(self.tr("cap_deployment_job_json_invalid_prefix") + str(exc))
                     return
                 if not isinstance(deployment_job, dict):
-                    self.capture_result.set_text("DeploymentJob debe ser un objeto JSON.")
+                    self.capture_result.set_text(self.tr("cap_deployment_job_json_object"))
                     return
                 bundle_name = self.capture_bundle_name.get_text().strip()
                 if not bundle_name:
-                    self.capture_result.set_text("Indica un nombre de bundle.")
+                    self.capture_result.set_text(self.tr("cap_bundle_name_required"))
                     return
                 params.update(base_iso_path=base_iso, bundle_name=bundle_name, deployment_job=deployment_job)
                 action = "build_deployment_bundle"
             self.capture_start.set_sensitive(False)
-            self.capture_result.set_text("Solicitando generación…")
+            self.capture_result.set_text(self.tr("cap_requesting_generation"))
             self._submit_capture_operation(action, params)
             return
         if kind in {8, 9, 10, 11, 12, 13, 16}:
             target_index = self.capture_target.get_selected()
             if target_index >= len(getattr(self, "capture_target_devices", [])):
-                self.capture_result.set_text("Selecciona un destino compatible.")
+                self.capture_result.set_text(self.tr("cap_compatible_target_required"))
                 return
             target = self.capture_target_devices[target_index].get("path")
             confirmation = self.capture_confirmation.get_text()
             if kind in {11, 12}:
                 if index >= len(getattr(self, "capture_devices", [])) or self.capture_devices[index].get("path") == target:
-                    self.capture_result.set_text("Selecciona dos dispositivos distintos.")
+                    self.capture_result.set_text(self.tr("cap_distinct_devices_required"))
                     return
                 source = self.capture_devices[index]["path"]
                 expected = "ERASE " + target if kind == 11 else "ERASE " + target + " FROM " + source
@@ -4818,27 +4818,27 @@ class FecloraGTK:
             else:
                 image_index = self.capture_image_select.get_selected()
                 if image_index >= len(getattr(self, "capture_selectable_images", [])):
-                    self.capture_result.set_text("Selecciona una imagen compatible.")
+                    self.capture_result.set_text(self.tr("cap_compatible_image_required"))
                     return
                 image = self.capture_selectable_images[image_index]
                 expected_type = {8: "disk", 9: "partition", 10: "logical_volume", 13: "stratis_filesystem", 16: "disk"}[kind]
                 if image.get("image_type") != expected_type:
-                    self.capture_result.set_text("La imagen seleccionada no corresponde al tipo de restauración.")
+                    self.capture_result.set_text(self.tr("cap_image_type_mismatch"))
                     return
                 expected = "ERASE " + target
                 action = {8: "restore_disk", 9: "restore_partition", 10: "restore_logical_volume", 13: "restore_stratis_filesystem", 16: "restore_proportional_disk"}[kind]
                 params = {"image_id": image["image_id"], "target": target, "confirmation": confirmation}
                 if kind == 16:
                     if index >= len(getattr(self, "capture_devices", [])):
-                        self.capture_result.set_text("Selecciona el disco de origen de referencia.")
+                        self.capture_result.set_text(self.tr("cap_reference_source_required"))
                         return
                     source_device = self.capture_devices[index]
                     target_device = self.capture_target_devices[target_index]
                     if not source_device.get("major_minor") or not target_device.get("major_minor"):
-                        self.capture_result.set_text("Actualiza el inventario: ambos discos necesitan identidad major:minor.")
+                        self.capture_result.set_text(self.tr("cap_refresh_inventory_identity"))
                         return
                     if not isinstance(source_device.get("size_bytes"), int) or not isinstance(target_device.get("size_bytes"), int) or target_device["size_bytes"] >= source_device["size_bytes"]:
-                        self.capture_result.set_text("El destino debe ser estrictamente menor que el disco de origen de referencia.")
+                        self.capture_result.set_text(self.tr("cap_target_smaller_than_source"))
                         return
                     params.update(source=source_device["path"], source_major_minor=source_device["major_minor"], target_major_minor=target_device["major_minor"])
                 repository_index = self.capture_repository.get_selected()
@@ -4850,12 +4850,12 @@ class FecloraGTK:
                 self.capture_result.set_text("Escribe exactamente: " + expected)
                 return
             self.capture_start.set_sensitive(False)
-            self.capture_result.set_text("Solicitando operación destructiva…")
+            self.capture_result.set_text(self.tr("cap_requesting_destructive"))
             self._submit_capture_operation(action, params, passphrase=capture_passphrase)
             return
         if kind == 7:
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-                self.capture_result.set_text("Indica un identificador válido del trabajo de recuperación.")
+                self.capture_result.set_text(self.tr("cap_recovery_job_id_required"))
                 return
             params = {"job_id": image_id}
             repository_index = self.capture_repository.get_selected()
@@ -4864,12 +4864,12 @@ class FecloraGTK:
                 if selected_repository.get("id"):
                     params["repository_id"] = selected_repository["id"]
             self.capture_start.set_sensitive(False)
-            self.capture_result.set_text("Solicitando finalización de recuperación…")
+            self.capture_result.set_text(self.tr("cap_requesting_recovery_finalization"))
             self._submit_capture_operation("finalize_recovery", params)
             return
         if kind == 6:
             if index >= len(getattr(self, "capture_devices", [])) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-                self.capture_result.set_text("Selecciona un disco completo e indica un ID de recuperación válido.")
+                self.capture_result.set_text(self.tr("cap_disk_recovery_id_required"))
                 return
             params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "retry_passes": 3, "resume": self.capture_resume.get_active()}
             repository_index = self.capture_repository.get_selected()
@@ -4878,14 +4878,14 @@ class FecloraGTK:
                 if selected_repository.get("id"):
                     params["repository_id"] = selected_repository["id"]
             self.capture_start.set_sensitive(False)
-            self.capture_result.set_text("Solicitando recuperación ddrescue…")
+            self.capture_result.set_text(self.tr("cap_requesting_ddrescue"))
             self._submit_capture_operation("recover_disk", params)
             return
         if kind == 5:
             target_directory = self.capture_btrfs_target.get_text().strip()
             parent_path = self.capture_btrfs_receive_parent.get_text().strip()
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id) or not target_directory.startswith("/") or (parent_path and not parent_path.startswith("/")):
-                self.capture_result.set_text("Indica el identificador del stream y un directorio destino absoluto; el padre, si se indica, también debe ser absoluto.")
+                self.capture_result.set_text(self.tr("cap_stream_destination_required"))
                 return
             params = {"image_id": image_id, "target_directory": target_directory}
             if parent_path:
@@ -4896,7 +4896,7 @@ class FecloraGTK:
                 if selected_repository.get("id"):
                     params["repository_id"] = selected_repository["id"]
             self.capture_start.set_sensitive(False)
-            self.capture_result.set_text("Solicitando recepción Btrfs…")
+            self.capture_result.set_text(self.tr("cap_requesting_btrfs_receive"))
             self._submit_capture_operation("receive_btrfs_subvolume", params)
             return
         if kind == 4:
@@ -4904,10 +4904,10 @@ class FecloraGTK:
             parent_path = self.capture_btrfs_parent.get_text().strip()
             import re
             if not source_path.startswith("/") or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-                self.capture_result.set_text("Indica una ruta absoluta de subvolumen Btrfs y un identificador de stream válido.")
+                self.capture_result.set_text(self.tr("cap_btrfs_receive_required"))
                 return
             if parent_path and not parent_path.startswith("/") :
-                self.capture_result.set_text("La ruta del padre incremental debe ser absoluta.")
+                self.capture_result.set_text(self.tr("cap_incremental_parent_absolute"))
                 return
             params = {"source_path": source_path, "image_id": image_id, "compression": ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()], "encrypt": self.capture_encrypt.get_active()}
             if parent_path:
@@ -4918,12 +4918,12 @@ class FecloraGTK:
                 if selected_repository.get("id"):
                     params["repository_id"] = selected_repository["id"]
             self.capture_start.set_sensitive(False)
-            self.capture_result.set_text("Solicitando captura Btrfs…")
+            self.capture_result.set_text(self.tr("cap_requesting_btrfs_capture"))
             self._submit_capture_operation("capture_btrfs_subvolume", params)
             return
         if kind == 17:
             if index >= len(getattr(self, "capture_devices", [])) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-                self.capture_result.set_text("Selecciona un disco de origen e indica un identificador de imagen válido.")
+                self.capture_result.set_text(self.tr("cap_source_image_id_required"))
                 return
             params = {"source": self.capture_devices[index]["path"], "image_id": image_id}
             repository_index = self.capture_repository.get_selected()
@@ -4932,14 +4932,14 @@ class FecloraGTK:
                 if repository.get("id"):
                     params["repository_id"] = repository["id"]
             self.capture_start.set_sensitive(False)
-            self.capture_result.set_text("Solicitando captura P2V…")
+            self.capture_result.set_text(self.tr("cap_requesting_p2v"))
             self._submit_capture_operation("capture_p2v", params)
             return
         if index >= len(getattr(self, "capture_devices", [])):
-            self.capture_result.set_text("Selecciona un disco de origen válido.")
+            self.capture_result.set_text(self.tr("cap_source_disk_required"))
             return
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-            self.capture_result.set_text("Identificador no válido.")
+            self.capture_result.set_text(self.tr("cap_invalid_identifier"))
             return
         qcow2 = self.capture_kind.get_selected() == 0 and self.capture_format.get_selected() == 1
         compression = ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()]
@@ -4970,11 +4970,11 @@ class FecloraGTK:
         if kind == 0 and not qcow2 and self.capture_passphrase_toggle.get_active():
             capture_passphrase = self.capture_passphrase.get_text()
             if not capture_passphrase:
-                self.capture_result.set_text("Indica una frase secreta para cifrar la captura RAW.")
+                self.capture_result.set_text(self.tr("cap_encryption_phrase_required"))
                 return
             params["encrypt_passphrase"] = True
         self.capture_start.set_sensitive(False)
-        self.capture_result.set_text("Solicitando captura…")
+        self.capture_result.set_text(self.tr("cap_requesting_capture"))
         self._submit_capture_operation(action, params, passphrase=capture_passphrase)
 
     def _submit_capture_operation(self, action: str, params: dict[str, Any], passphrase: str = "") -> None:
@@ -5027,13 +5027,13 @@ class FecloraGTK:
         if request_is_latest and page_generation is not None and self._capture_view_is_current(page_generation):
             self.capture_passphrase.set_text("") if hasattr(self, "capture_passphrase") else None
             self.capture_cancel.set_sensitive(True)
-            self.capture_result.set_text("Operación aceptada: " + operation_id)
+            self.capture_result.set_text(self.tr("cap_operation_accepted_prefix") + operation_id)
             self.capture_progress.set_fraction(0.0)
             self._poll_capture_status(operation_id, page_generation)
 
     def _capture_passphrase_delivered(self, operation_id: str, page_generation: int | None) -> None:
         if page_generation is not None and self._capture_view_is_current(page_generation, operation_id):
-            self.capture_result.set_text("Frase age entregada a la operación.")
+            self.capture_result.set_text(self.tr("cap_age_phrase_delivered"))
 
     def _capture_passphrase_failed(
         self, error: Exception, operation_id: str | None = None,
@@ -5051,7 +5051,7 @@ class FecloraGTK:
                 ),
             )
         if page_generation is not None and operation_id and self._capture_view_is_current(page_generation, operation_id):
-            self.capture_result.set_text("No se pudo entregar la frase age a la operación; se solicitó su cancelación: " + str(error))
+            self.capture_result.set_text(self.tr("cap_age_delivery_failed_prefix") + str(error))
 
     def _poll_capture_status(self, operation_id: str | None = None, page_generation: int | None = None) -> bool:
         operation_id = operation_id or getattr(self, "active_capture_id", None)
@@ -5094,11 +5094,11 @@ class FecloraGTK:
             self.capture_progress.set_fraction(fraction)
             self.capture_progress.set_text(str(round(fraction * 100, 1)) + "%")
         state = status.get("state", "unknown")
-        self.capture_result.set_text("Operación " + operation_id + ": " + str(state))
+        self.capture_result.set_text(self.tr("cap_operation_status_prefix") + operation_id + ": " + str(state))
         if state in {"completed", "failed", "cancelled", "interrupted"}:
             terminal = events[-1].get("details", {}) if events else {}
             detail = terminal.get("error") or terminal.get("reason") or terminal
-            self.capture_result.set_text("Operación " + str(state) + ": " + str(detail))
+            self.capture_result.set_text(self.tr("cap_operation_terminal_prefix") + str(state) + ": " + str(detail))
             self.capture_start.set_sensitive(True)
             self.capture_cancel.set_sensitive(False)
             self.active_capture_id = None
@@ -5122,7 +5122,7 @@ class FecloraGTK:
             self._capture_action_errors = getattr(self, "_capture_action_errors", {})
             self._capture_action_errors[operation_id] = "status: " + str(error)
         if operation_id and page_generation is not None and self._capture_view_is_current(page_generation, operation_id):
-            self.capture_result.set_text("No se pudo consultar el progreso; la operación sigue identificada como activa: " + str(error))
+            self.capture_result.set_text(self.tr("cap_progress_query_failed_prefix") + str(error))
             self.capture_cancel.set_sensitive(True)
             GLib.timeout_add_seconds(5, lambda: self._poll_capture_status(operation_id, page_generation))
 
@@ -5132,7 +5132,7 @@ class FecloraGTK:
         if not operation_id:
             return
         self.capture_cancel.set_sensitive(False)
-        self.capture_result.set_text("Cancelación solicitada. La escritura podría dejar el destino parcialmente modificado.")
+        self.capture_result.set_text(self.tr("cap_cancel_requested_warning"))
         self.api.submit(
             "cancel_local_operation",
             {"operation_id": operation_id},
