@@ -5,35 +5,35 @@ msgstr "Language: cs\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "Akce"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "Dotčené záznamy"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "Export serveru, inventář klientů a předání jednorázového hesla"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "Šifrování age a příjemci"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "Heslo age"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "Žádost o heslo age"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "ID odpovědi"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "Zdroj odpovědi"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,19 +49,19 @@ msgstr "Rozložení klávesnice bylo použito."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "Použít vybrané rozložení"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "Používá se rozložení klávesnice…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "Zpět na navigaci"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "Zadejte absolutní cestu k souboru ISO."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
@@ -69,23 +69,23 @@ msgstr ""
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "Šifrovat pomocí příjemců age"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "Šifrování pro příjemce"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "Jednorázové heslo age (pouze disk RAW)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "Heslo age bylo předáno operaci."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "Absolutní cesta k základnímu ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
@@ -117,11 +117,11 @@ msgstr ""
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "Vytvořit balíček nasazení"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "Vytvořit obnovovací ISO"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
@@ -133,7 +133,7 @@ msgstr ""
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "Zrušit aktivní operaci"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
