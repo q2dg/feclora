@@ -96,6 +96,10 @@ class SystemdCredentialStore:
 
     def put(self, identifier: str, kind: str, content: bytes, *, replace: bool = False) -> dict[str, str]:
         """Encrypt bytes with the local systemd credential key and store atomically."""
+        with self.lifecycle_lock():
+            return self._put_locked(identifier, kind, content, replace=replace)
+
+    def _put_locked(self, identifier: str, kind: str, content: bytes, *, replace: bool) -> dict[str, str]:
         if self.effective_uid() != 0:
             raise SystemdCredentialStoreError("credential provisioning requires root")
         name = self._name(identifier, kind)
