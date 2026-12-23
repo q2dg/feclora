@@ -141,6 +141,38 @@ class DeploymentJournalTests(unittest.TestCase):
                 list(range(1, 21)),
             )
 
+    def test_partial_append_failure_rolls_back_to_last_valid_record(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "job.jsonl")
+            journal = DeploymentJournal(path, JOB_ID)
+            journal({
+                "timestamp": "2026-11-08T12:00:00+00:00",
+                "job_id": JOB_ID, "event": "job_created", "job_state": "created",
+            })
+            original_size = os.path.getsize(path)
+            real_write = os.write
+            calls = 0
+
+            def partial_then_fail(fd, payload):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    return real_write(fd, payload[:max(1, len(payload) // 2)])
+                raise OSError(28, "simulated journal disk full")
+
+            with patch("feclora.deployment.journal.os.write", side_effect=partial_then_fail):
+                with self.assertRaisesRegex(DeploymentJournalError, "cannot persist deployment event"):
+                    journal({
+                        "timestamp": "2026-11-08T12:00:01+00:00",
+                        "job_id": JOB_ID, "event": "job_armed", "job_state": "armed",
+                    })
+            self.assertEqual(os.path.getsize(path), original_size)
+            reopened = DeploymentJournal.inspect(path)
+            self.assertEqual(len(reopened.events), 1)
+            self.assertEqual(reopened.latest_state()["event"], "job_created")
+
     def test_journal_rejects_tampered_event(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "job.jsonl")
