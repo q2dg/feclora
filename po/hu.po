@@ -2761,63 +2761,63 @@ msgstr "Válasszon érvényes műveletet."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "A művelethez a csatolási állapotnak leválasztottnak kell lennie."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "{action} végrehajtása ehhez: {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "Alkalmaz"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "Tároló"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "Ellenőrzés"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "Adjon meg érvényes azonosítót, típust és forrásfájl-útvonalat."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "Hitelesítőadat-azonosító"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "Titkosított hitelesítő adat importálása…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "Nem távolítható el: egy tároló hivatkozik a hitelesítő adatra."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "A kiválasztott hitelesítő adat érvénytelen."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "Hitelesítő adat típusa"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "Hitelesítő adat eltávolítása; a háttérrendszer ismét ellenőrzi a hivatkozásait…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "Válasszon hitelesítő adatot."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "A hitelesítő adat már nem érhető el."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "Védett hitelesítőadat-fájlok importálása és életciklusuk kezelése."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
