@@ -1373,15 +1373,15 @@ msgstr "영향을 받은 레코드는 수동으로 검사하기 전까지 재개
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "인벤토리 API가 저장 장치를 보고하지 않았습니다."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "감지된 장치"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "감지된 장치 및 하위 구성 요소."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "나머지 운영 화면은 이후 업데이트에서 번역됩니다."
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "임대 기간"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "로컬 파일"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "로컬 상태 조회"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "로컬 경로 / URL / 저장소 상대 경로"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "유지 관리"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "최대 기간"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "멀티캐스트"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "프로필이 활성 상태이고 선택한 인터페이스와 일치해�
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "프로필 불러오는 중…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "인터페이스와 주소 선택…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "인터페이스와 주소 선택…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "활성 프로필 선택…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "활성 프로필과 해당 인터페이스의 IPv4 주소를 선택하세요."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "게시 요청이 없습니다."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "일회용 age 암호 문구"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
