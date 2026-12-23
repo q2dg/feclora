@@ -456,11 +456,13 @@ class ClientDeploymentService:
                         raise ClientJobServiceError(f"selected Client interface is unavailable: {exc}") from exc
                     if source_address not in {item.address for item in current_addresses}:
                         raise ClientJobServiceError("selected Client source address is no longer assigned to its interface")
-            self.request_path.unlink()
             config_path = os.environ.get("FECLORA_CLIENT_CONFIG", "/etc/feclora/deployment-client.json")
             config = load_client_runtime_config(config_path)
             context = create_tls_context("client", ca_file=config.ca_file)
             self._set_status("connecting", detail="Connecting to the Server and verifying its TLS certificate; no local disk operation has started.")
+            # Keep the durable request until a first status is safely published.
+            # ExecStopPost can then reconcile failures that occur during startup.
+            self.request_path.unlink()
 
             def prepare_local_target(job):
                 nonlocal device_path, confirmation, network_interface, igmp_confirmed
