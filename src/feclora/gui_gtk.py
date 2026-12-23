@@ -2117,7 +2117,7 @@ class FecloraGTK:
             self.repository_action_result.set_text(self.tr('repo_credential_invalid'))
             return
         if self.credential_confirmation.get_text().strip() != f"REMOVE {identifier}":
-            self.repository_action_result.set_text(f"Para eliminar escribe exactamente: REMOVE {identifier}")
+            self.repository_action_result.set_text(self.tr("repo_remove_confirmation_prefix") + identifier)
             return
         credentials_by_identity = [
             item for item in credentials
