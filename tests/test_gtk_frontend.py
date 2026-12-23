@@ -56,6 +56,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
+    def test_frontend_loads_compiled_gettext_catalogs_with_dictionary_fallback(self):
+        self.assertIn("import gettext", self.source)
+        self.assertIn('locale_dir = Path(__file__).resolve().parent / "locale"', self.source)
+        self.assertIn('"feclora", localedir=str(locale_dir), languages=[code], fallback=True', self.source)
+        translate = ast.get_source_segment(self.source, self.methods["tr"])
+        self.assertIn('self._gettext.gettext(key)', translate)
+        self.assertIn('MESSAGES.get(self.language, MESSAGES["en"])', translate)
+        changed = ast.get_source_segment(self.source, self.methods["_language_changed"])
+        self.assertIn("self._gettext = self._load_gettext(self.language)", changed)
+
     def test_frontend_uses_libadwaita_application_shell(self):
         self.assertIn('gi.require_version("Adw", "1")', self.source)
         self.assertIn("Adw.ApplicationWindow(application=application)", self.source)
