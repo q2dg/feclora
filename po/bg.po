@@ -2437,67 +2437,67 @@ msgstr "Напредък, оставащи байтове и частични р
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
-msgstr ""
+msgstr "Заявка за задачи за възстановяване…"
 
 #. English source: Could not query recovery jobs
 msgid "recovery_read_failed"
-msgstr ""
+msgstr "Неуспешна заявка за задачи за възстановяване"
 
 #. English source: Could not query ddrescue jobs: 
 msgid "recovery_read_failed_desc"
-msgstr ""
+msgstr "Неуспешна заявка за задачи на ddrescue: "
 
 #. English source: Reading ddrescue jobs…
 msgid "recovery_reading"
-msgstr ""
+msgstr "Четене на задачи на ddrescue…"
 
 #. English source: Refresh recoveries
 msgid "recovery_refresh_button"
-msgstr ""
+msgstr "Обновяване на възстановяванията"
 
 #. English source: Refresh history
 msgid "recovery_refresh_title"
-msgstr ""
+msgstr "Обновяване на историята"
 
 #. English source: Recovery status
 msgid "recovery_status"
-msgstr ""
+msgstr "Състояние на възстановяването"
 
 #. English source: Persistent ddrescue jobs and their mapfiles.
 msgid "recovery_status_desc"
-msgstr ""
+msgstr "Постоянни задачи на ddrescue и техните mapfile файлове."
 
 #. English source: Job summary
 msgid "recovery_summary"
-msgstr ""
+msgstr "Обобщение на задачата"
 
 #. English source: Recovery jobs
 msgid "recovery_summary_count"
-msgstr ""
+msgstr "Задачи за възстановяване"
 
 #. English source: Refresh
 msgid "refresh"
-msgstr ""
+msgstr "Обновяване"
 
 #. English source: Refresh age inventory
 msgid "refresh_age_inventory"
-msgstr ""
+msgstr "Обновяване на инвентара на age"
 
 #. English source: Refresh history
 msgid "refresh_history"
-msgstr ""
+msgstr "Обновяване на историята"
 
 #. English source: Refresh inventory
 msgid "refresh_inventory"
-msgstr ""
+msgstr "Обновяване на инвентара"
 
 #. English source: Refresh recipients
 msgid "refresh_recipients"
-msgstr ""
+msgstr "Обновяване на получателите"
 
 #. English source: Refresh status
 msgid "refresh_status"
-msgstr ""
+msgstr "Обновяване на състоянието"
 
 #. English source: Action
 msgid "remote_job_action"
