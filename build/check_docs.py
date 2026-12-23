@@ -91,7 +91,9 @@ def heading_anchors(text: str) -> set[str]:
 
 def main() -> int:
     errors: list[str] = []
-    # Validate root-level project guidance as well as the published site.\n    # README and contributor instructions frequently contain the links operators use first.\n    markdown_files = sorted({*DOCS.rglob("*.md"), *ROOT.glob("*.md")})
+    # Validate root-level project guidance as well as the published site.
+    # README and contributor instructions frequently contain the links operators use first.
+    markdown_files = sorted({*DOCS.rglob("*.md"), *ROOT.glob("*.md")})
     checked_links = 0
     for source in markdown_files:
         text = without_code(source.read_text(encoding="utf-8"))
