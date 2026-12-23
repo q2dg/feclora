@@ -49,8 +49,8 @@ OPERATIONS = (
 COMPRESSION = (("Zstandard", "zstd"), ("LZ4", "lz4"), ("Gzip", "gzip"), ("XZ", "xz"), ("Sin compresión", "none"))
 # Client jobs use the narrower codec set accepted by the persistent Client service.
 CLIENT_JOB_COMPRESSION = (("Gzip", "gzip"), ("XZ", "xz"), ("Sin compresión", "none"))
-# All locales targeted by the translation project. Only complete authored
-# catalogs are exposed by UI_LANGUAGES below.
+# All 25 target locales are exposed in the production selector. Catalog
+# completeness and linguistic review are tracked independently.
 LANGUAGES = (("English", "en"), ("Español", "es"), ("Català", "ca"), ("Galego", "gl"), ("Euskara", "eu"), ("Français", "fr"), ("Deutsch", "de"), ("Italiano", "it"), ("Português", "pt"), ("Português (Brasil)", "pt_BR"), ("中文（简体）", "zh_CN"), ("Polski", "pl"), ("Nederlands", "nl"), ("한국어", "ko"), ("Ελληνικά", "el"), ("Čeština", "cs"), ("Svenska", "sv"), ("Suomi", "fi"), ("Magyar", "hu"), ("Български", "bg"), ("Norsk bokmål", "nb_NO"), ("Русский", "ru"), ("Türkçe", "tr"), ("العربية", "ar"), ("日本語", "ja"))
 MESSAGES = {
     "en": {
