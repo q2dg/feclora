@@ -3061,67 +3061,67 @@ msgstr "Eltávolításhoz: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Meglévő hitelesítő adat cseréje"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Csere"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Eredmény"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Tárolóművelet futtatása"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "Az S3 csak a definíció ellenőrzését vagy eltávolítását támogatja."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3-hitelesítő adat"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "A hitelesítés egy korábban importált S3-hitelesítő adatra hivatkozik; itt nem kell titkot megadni."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3-tároló azonosítója"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "Az S3-definíció betöltve; mentse a módosításokat az S3 űrlapon."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Csak olvasható S3-tároló"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3-tárolók"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "Az S3-azonosító, a régió, a tároló és a hitelesítő adat kötelező és érvényes kell legyen."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "S3-definíció mentése…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Definíció mentése"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "S3-definíció mentése"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "SSHFS-definíció mentése"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
