@@ -777,83 +777,83 @@ msgstr "클라이언트 작업"
 
 #. English source: Client limit
 msgid "client_limit"
-msgstr ""
+msgstr "클라이언트 제한"
 
 #. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr ""
+msgstr "로컬 IPv4 인터페이스"
 
 #. English source: Local destination
 msgid "client_local_target"
-msgstr ""
+msgstr "로컬 대상"
 
 #. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr ""
+msgstr "IGMP가 검증된 격리 네트워크에서 멀티캐스트를 사용함을 확인합니다"
 
 #. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr ""
+msgstr "IGMP가 검증된 격리 네트워크에서만 사용"
 
 #. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr ""
+msgstr "멀티캐스트에는 IGMP 및 격리 네트워크에 대한 명시적 확인이 필요합니다."
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr ""
+msgstr "인증된 검사가 없습니다."
 
 #. English source: No encryption
 msgid "client_no_encryption"
-msgstr ""
+msgstr "암호화 안 함"
 
 #. English source: No job has been started.
 msgid "client_not_started"
-msgstr ""
+msgstr "시작된 작업이 없습니다."
 
 #. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr ""
+msgstr "클라이언트 작업이 완료되지 않았습니다: "
 
 #. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr ""
+msgstr "서버 TLS 검사, 안전한 로컬 대상 선택, 클라이언트 실행 및 추적."
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "클라이언트 상태 조회"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "클라이언트 조회 중…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "새로 고침"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "클라이언트 기록 새로 고침"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "결과"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "유효한 압축 방식을 선택하세요."
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "활성 IPv4 인터페이스를 선택하세요…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "로컬 대상을 선택하세요…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "서버를 검사한 후 로컬 대상을 선택하세요"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
