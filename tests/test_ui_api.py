@@ -76,6 +76,17 @@ class APIClientTests(unittest.TestCase):
         python_exec = helper.index("exec /usr/bin/python3 -m feclora.api")
         self.assertLess(change_directory, python_exec)
 
+    def test_restore_profile_wrapper_isolates_root_python_imports(self):
+        kickstart = (ROOT / "kickstart/feclora-live.ks").read_text(encoding="utf-8")
+        start = kickstart.index('cat > "$TARGET_ROOT/usr/local/bin/feclora-restore-profile"')
+        end = kickstart.index("\nEOF", start)
+        wrapper = kickstart[start:end]
+        for required in ("cd /", "unset PYTHONHOME PYTHONPATH",
+                         "export PYTHONPATH=/usr/share/feclora/python",
+                         "exec /usr/bin/python3 -m feclora.storage.profile_executor"):
+            self.assertIn(required, wrapper)
+        self.assertLess(wrapper.index("cd /"), wrapper.index("exec /usr/bin/python3"))
+
     def test_root_helper_authorizes_every_privileged_api_action(self):
         helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
         api = (ROOT / "src/feclora/api.py").read_text(encoding="utf-8")
