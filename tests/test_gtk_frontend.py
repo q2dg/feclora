@@ -1452,6 +1452,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("window_generation != self._page_generation", accepted)
         self.assertIn("self.pxe_passphrase.set_text(\"\")", accepted)
         self.assertIn("window_generation != self._page_generation", failed)
+        self.assertIn('self.tr("pxe_age_worker_waiting")', loaded)
+        self.assertIn('self.tr("pxe_age_phrase_delivered")', loaded)
+        self.assertIn('self.tr("pxe_age_no_pending")', loaded)
+        self.assertIn('self.tr("pxe_age_status_querying")', refresh)
+        self.assertIn('self.tr("pxe_age_phrase_required")', submit)
+        self.assertIn('self.tr("pxe_age_delivery_failed_prefix")', failed)
+        self.assertIn('self.tr("pxe_age_status_failed_prefix")', self.source)
+        self.assertIn('self.tr("server_status_failed_prefix")', self.source)
 
     def test_age_recipient_actions_use_server_page_callbacks(self):
         export = ast.get_source_segment(self.source, self.methods["_export_server_age_recipients"])
