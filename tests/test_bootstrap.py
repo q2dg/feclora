@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -28,8 +29,16 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
                 calls.append(argv)
                 if argv[1] == "-o":
                     Path(argv[-1]).write_text("AGE-SECRET-KEY-TEST", encoding="ascii")
+                    os.chmod(argv[-1], 0o600)
                     return type("Result", (), {"returncode": 0, "stdout": "", "stderr": ""})()
                 return type("Result", (), {"returncode": 1, "stdout": "", "stderr": ""})()
+
+            original_lstat = os.lstat
+            def root_owned_staged_identity(path):
+                info = original_lstat(path)
+                if Path(path).name == "server.age" and Path(path).parent.name.startswith(".feclora-age-bootstrap-"):
+                    return SimpleNamespace(st_mode=info.st_mode, st_uid=0)
+                return info
 
             tls = {
                 "ca_file": str(pki / "ca.crt"),
@@ -41,6 +50,7 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
                 patch("feclora.deployment.bootstrap._ensure_directory", side_effect=ensure_directory),
                 patch("feclora.deployment.bootstrap.initialize_server_pki", return_value=tls),
                 patch("feclora.deployment.bootstrap.shutil.which", return_value="/usr/bin/age-keygen"),
+                patch("feclora.deployment.bootstrap.os.lstat", side_effect=root_owned_staged_identity),
             ):
                 with self.assertRaisesRegex(BootstrapError, "valid Server recipient"):
                     ensure_server_deployment_config(
