@@ -189,6 +189,36 @@ class S3ObjectRepository:
         if not stat.S_ISREG(info.st_mode):
             raise S3RepositoryError(f"local image component is not a regular file: {path.name}")
 
+    @classmethod
+    def _link_verified_file(
+        cls, temporary: Path, destination: Path, *, expected_size: int,
+        expected_sha256: str, description: str,
+    ) -> None:
+        try:
+            os.link(temporary, destination, follow_symlinks=False)
+        except FileExistsError:
+            cls._require_regular_file(destination)
+            size, digest = cls._digest(destination)
+            if size != expected_size or digest != expected_sha256:
+                raise S3RepositoryError(
+                    f"local {description} destination was concurrently created with different content"
+                )
+
+    @classmethod
+    def _link_verified_bytes(
+        cls, temporary: Path, destination: Path, expected: bytes,
+        *, max_bytes: int, description: str,
+    ) -> None:
+        try:
+            os.link(temporary, destination, follow_symlinks=False)
+        except FileExistsError:
+            cls._require_regular_file(destination)
+            existing = cls._read_regular_file_bounded(destination, max_bytes, description)
+            if existing != expected:
+                raise S3RepositoryError(
+                    f"local {description} destination was concurrently created with different content"
+                )
+
     @staticmethod
     def _open_regular_file(path: Path):
         """Open a regular file without following a symlink at the final path component."""
@@ -716,7 +746,10 @@ class S3ObjectRepository:
                     body.close()
                 if size != metadata["file_size_bytes"] or digest.hexdigest() != metadata["qcow2_sha256"]:
                     raise S3RepositoryError("downloaded QCOW2 failed size or SHA-256 verification")
-                os.link(temporary, qcow2_path, follow_symlinks=False)
+                self._link_verified_file(
+                    temporary, qcow2_path, expected_size=metadata["file_size_bytes"],
+                    expected_sha256=metadata["qcow2_sha256"], description="P2V QCOW2",
+                )
             except S3RepositoryError:
                 raise
             except Exception as exc:
@@ -738,7 +771,10 @@ class S3ObjectRepository:
                     output.write(metadata_bytes)
                     output.flush()
                     os.fsync(output.fileno())
-                os.link(temporary_sidecar, sidecar_path, follow_symlinks=False)
+                self._link_verified_bytes(
+                    temporary_sidecar, sidecar_path, metadata_bytes,
+                    max_bytes=_P2V_METADATA_MAX_BYTES, description="local P2V sidecar",
+                )
             except Exception as exc:
                 raise S3RepositoryError(f"QCOW2 downloaded but local P2V sidecar commit failed: {exc}") from exc
             finally:
@@ -877,7 +913,10 @@ class S3ObjectRepository:
                     os.fsync(output.fileno())
                 if size != artifact.size_bytes or digest.hexdigest() != artifact.sha256:
                     raise S3RepositoryError(f"downloaded artifact failed integrity verification: {artifact.filename}")
-                os.link(temporary, final_path, follow_symlinks=False)
+                self._link_verified_file(
+                    temporary, final_path, expected_size=artifact.size_bytes,
+                    expected_sha256=artifact.sha256, description=f"artifact {artifact.filename}",
+                )
             except S3RepositoryError:
                 raise
             except Exception as exc:
