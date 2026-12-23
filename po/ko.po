@@ -857,67 +857,67 @@ msgstr "서버를 검사한 후 로컬 대상을 선택하세요"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "로컬 대상과 활성 IPv4 인터페이스를 선택하세요."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Feclora 서버"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Feclora 서버 호스트 또는 주소"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "서버 검사"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "서버, 작업 UUID 및 활성 IPv4 인터페이스를 입력하세요."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "클라이언트 작업 시작"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "클라이언트를 시작하는 중입니다. 백엔드가 ID, 대상 및 확인을 다시 검사합니다…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "상태"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "클라이언트 상태 조회 중…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "클라이언트"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "작업"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "상태"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "서버 TLS 및 ID가 확인되었습니다. 작업은 시작되지 않았습니다."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "TLS 및 서버 ID 확인 중…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "전송 및 보호"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "정확히 입력하세요: "
 
 #. English source: Configuration status
 msgid "configuration_status"
