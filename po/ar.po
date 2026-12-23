@@ -1881,47 +1881,47 @@ msgstr "حدد مستودع ملفات صالحًا."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "أدخل معرّفات صالحة لصورة QCOW2 المصدر والصورة الجديدة."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "جارٍ طلب استيراد P2V…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "أدخل معرّفًا صالحًا لصورة QCOW2 القديمة."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "تم قبول عملية P2V: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "الحالة المُعادة لا تطابق العملية "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "عملية P2V "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "انتهت عملية P2V "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "تعذر الاستعلام عن تقدم P2V؛ مع الاحتفاظ بمعرّف العملية "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "؛ ستتم إعادة المحاولة."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "حدد مستودع مصدر S3 قابلاً للكتابة."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "تعذر بدء عملية P2V: "
 
 #. English source: Path or URL
 msgid "path_or_url"
@@ -2085,23 +2085,23 @@ msgstr "ملفات استعادة أحادية الاستخدام مرتبطة �
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "حدد المستودع الدائم للملف الشخصي."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "صورة قرص RAW"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "جارٍ استرداد تتبع الاستعادة "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "المستودع الدائم"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "يجب أن يكون موصولًا ومتحققًا منه وقابلاً للكتابة."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
