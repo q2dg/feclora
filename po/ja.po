@@ -3205,7 +3205,7 @@ msgstr "リポジトリの状態"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "利用可能なリポジトリ: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
@@ -3245,7 +3245,7 @@ msgstr "リポジトリ"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "リポジトリを読み込めませんでした: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
@@ -3269,55 +3269,55 @@ msgstr "結果"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "失効"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "PXE 応答を失効"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "ローテーションの確認"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "TLS キーをローテーション"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "設定を保存して続行"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "言語を保存できませんでした:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "この画面はまだ移行されていません。操作は本番インターフェースで引き続き利用できます。"
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "秘密情報の配信"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "セクション"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "IPv4 アドレスを持つインターフェースを選択してください。"
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "リポジトリを選択…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "サーバーインターフェースと IPv4 アドレスを選択してください。"
 
 #. English source: Server configuration
 msgid "server"
@@ -3337,11 +3337,11 @@ msgstr "クライアント受信者インベントリーのパスを入力して
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "保護されたエクスポートディレクトリを入力してください。"
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Server および Client ロールの利用可否。"
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
@@ -3365,15 +3365,15 @@ msgstr "インターフェースを読み込み中…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "サーバーの受信者"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "アクティブなインターフェース/アドレスを選択…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "サーバー状態"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
