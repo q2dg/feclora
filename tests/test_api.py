@@ -2322,6 +2322,28 @@ class P2VS3ExportAPITests(unittest.TestCase):
         self.assertEqual(result["operation_id"], "job")
         submit.assert_called_once_with({"operation": "export_p2v_s3", "operation_params": params})
 
+    def test_s3_p2v_export_rejects_ambiguous_source_id_before_locking(self):
+        from unittest.mock import Mock
+        from feclora.api import APIError, _export_p2v_from_s3
+
+        manager = SimpleNamespace(
+            list=lambda: [{"id": "shared-archive"}],
+            acquire_usage_lock=Mock(),
+        )
+        with patch(
+            "feclora.storage.s3_repository_manager.S3RepositoryManager",
+            return_value=manager,
+        ), patch(
+            "feclora.api._assert_unambiguous_repository_id",
+            side_effect=APIError("repository ID is ambiguous"),
+        ) as assert_unambiguous:
+            with self.assertRaisesRegex(APIError, "ambiguous"):
+                _export_p2v_from_s3({
+                    "image_id": "vm-disk", "source_repository_id": "shared-archive",
+                })
+        assert_unambiguous.assert_called_once_with("shared-archive")
+        manager.acquire_usage_lock.assert_not_called()
+
     def test_s3_p2v_export_verifies_then_publishes_metadata_sidecar_last(self):
         from feclora.api import _export_p2v_from_s3
         class FakeS3Repository:
