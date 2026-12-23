@@ -1925,83 +1925,83 @@ msgstr ""
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Elérési út vagy URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Előzetes ellenőrzés módosítás nélkül"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "TLS-identitás előkészítése"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "Állapot lekérdezve a kiemelt API-n keresztül"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "elérhető"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "A háttérrendszer nem adott vissza operation_id értéket."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Aktív művelet megszakítása"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Visszaállítás megszakításának kérése"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Pontos megerősítés"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Meg kell egyeznie a kiválasztott céllal."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "felhasználva"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "Profil létrehozása"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "Profil meghatározása"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "A profil létrehozása nem indít visszaállítást."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "Lemez"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "Adja meg a profil nevét és lejáratát."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "Visszaállítási profil végrehajtása"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "Egyszer használatos profil végrehajtásának kérése…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "Szabályozott végrehajtás"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"

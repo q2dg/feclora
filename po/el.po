@@ -1925,83 +1925,83 @@ msgstr ""
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Διαδρομή ή URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Προέλεγχος χωρίς αλλαγές"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "Προετοιμασία ταυτότητας TLS"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "Η κατάσταση ερωτήθηκε μέσω του προνομιακού API"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "διαθέσιμο"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "Το backend δεν επέστρεψε operation_id."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Ακύρωση ενεργής λειτουργίας"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Αίτημα ακύρωσης επαναφοράς"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Ακριβής επιβεβαίωση"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Πρέπει να αντιστοιχεί στον επιλεγμένο προορισμό."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "καταναλώθηκε"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "Δημιουργία προφίλ"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "Ορισμός προφίλ"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "Η δημιουργία προφίλ δεν ξεκινά επαναφορά."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "Δίσκος"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "Εισαγάγετε όνομα προφίλ και ημερομηνία λήξης."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "Εκτέλεση προφίλ επαναφοράς"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "Αίτημα εκτέλεσης προφίλ μίας χρήσης…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "Ελεγχόμενη εκτέλεση"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
