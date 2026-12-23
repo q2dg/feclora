@@ -1053,303 +1053,303 @@ msgstr "Isäntä, alusta, palvelut ja varmenteet"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "HTTP/HTTPS-URL-osoite"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "HTTP-portti"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "Anna levykuvan sisällä olevan tiedoston absoluuttinen polku."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Selaa varmennettua osiotiedostojärjestelmää ja tallenna tiedostot hakemistoon ~/Downloads."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Selaa hakemistoa"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "Levykuvaa ei voitu selata: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "Selaus ja lataus"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "Selataan"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "Peruutus"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "Peruuta purku"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "Varasto ja levykuva"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "Valitse varasto ja käytettävissä oleva levykuva."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "Luetteloa ei voitu ladata"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Tarkista varasto ja yritä uudelleen valitsemalla se."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Levykuva"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Lataa hakemistoon ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Taustajärjestelmä palautti virheelliset lataustiedot."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Tiedostoa ei voitu ladata: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Tiedostoa ei voitu tallentaa: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(tyhjä hakemisto)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Pura osio levykuvaksi"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "Purkamista ei tueta vain luku -varastoissa."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "Tiedostovarastoon purkaminen edellyttää varmennettua liitosta ja identiteettiä."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Purku hyväksytty: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Pura osio levykuvaksi liitettyyn, varmennettuun ja kirjoitettavissa olevaan varastoon."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Osion purku"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Purku "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Purku "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "/polku/tiedostoon"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "Tiedosto tallennettu: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Tarkasta osiotaulu"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Tarkasta valittu levykuva ennen jatkamista."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Tarkasta rakenne"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Tarkastus ja varmennus"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Varmenna manifesti, osiotaulu ja levykuvan tiivisteet."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Eheyden varmennus"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} osiota · {bytes} tavua · looginen sektori {sector} tavua"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Ladataan luetteloa"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Haetaan valitun varaston käytettävissä olevia levykuvia."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Ladataan levykuvia…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Ladataan varastoja…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Paikallinen varasto"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Taustajärjestelmä ei palauttanut operation_id-arvoa."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Ei levykuvia"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Tässä varastossa ei vielä ole tarkastettavia levykuvia."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Levykuvia ei ole saatavilla"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Levykuvatoiminto epäonnistui: "
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "Toiminnon tila"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "Levykuvien varmennettu tarkastus, tiedostojärjestelmän selaus ja osioiden purku."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "Osio"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "Polku tiedostojärjestelmässä"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Edistymistä ei voitu kysyä; työ säilyttää tunnuksensa: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "vain luku"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "Palautetaan purun seurantaa "
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "Varasto"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Valittua varastoa ei voitu kysyä: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "Pyydetään osion purkua…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "Tulos ja toiminta"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "Toimintojen tila ja tarkastetun hakemiston sisältö."
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "Turvallinen lataus"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "Valitse levykuva."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "Valitse osio…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "Tarkasta levykuva ensin…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "Valitse osio varmennetusta osiotaulusta."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "Lähdetiedosto (absoluuttinen polku)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "Aloita purku"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "Haettu tila ei vastaa purkua {operation_id}; kysely yritetään uudelleen."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "Palautettu tila kuuluu toiseen toimintoon."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Varmennuksen tulos: "
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "Varmennettu taulu"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Varmennetaan kaikki artefaktit ja tiivisteet…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "Varmenna eheys kokonaan"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Varmennetaan manifesti ja osiotaulu…"
 
 #. English source: Images
 msgid "images"
@@ -1357,63 +1357,63 @@ msgstr "Levykuvat"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "Alkuasetukset"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Tarkastusvirheet"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "tarkastusvirhettä"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "Vaikuttavia tietueita ei saa jatkaa tai toistaa ennen manuaalista tarkastusta."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "Inventointirajapinta ei ilmoittanut tallennuslaitteita."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Havaitut laitteet"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Havaittu laite ja sen alikomponentit."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "Tiedostojärjestelmä"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "Malli"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "Liitokset"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "Tallennuslaitteita ei havaittu"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "Laite ilman polkua"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "Luetaan tallennusinventaariota…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "Koko"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "Tyyppi"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "Laiteluettelo"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "Havaittujen laitteiden, osioiden ja taltioiden hierarkkinen inventaario."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "Inventaarion tila"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "IPv4-yhdyskäytävä"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Eristetty verkko (auktoritatiivinen DHCP)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Avaimen kierto"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "Näppäimistöasettelu"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "Valittu asettelu otetaan käyttöön paikallisen järjestelmärajapinnan kautta."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Näppäimistöasettelu"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Käyttöliittymän kieli"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Valitse Fecloran käyttämä kieli."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Käyttöliittymän kieli"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,7 +1469,7 @@ msgstr "Muut toimintanäkymät käännetään tulevissa päivityksissä."
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Vuokra-aika"
 
 #. English source: Local file
 msgid "local_file"
