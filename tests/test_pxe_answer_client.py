@@ -364,12 +364,26 @@ class PXEAnswerClientTests(unittest.TestCase):
             registry = Path(root) / "s3-repositories.json"
             registry.touch()
             with patch("feclora.storage.s3_repository_manager.REGISTRY", registry), \
-                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=FakeS3()):
+                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=FakeS3()), \\
+                 patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=SimpleNamespace(contains=lambda _identifier: False)):
                 with self.assertRaisesRegex(RuntimeError, "download failure"):
                     with _managed_repository("s3-images", "golden"):
                         self.fail("failed S3 download must not yield a repository")
             with self.assertRaises(OSError):
                 os.fstat(lease_fd)
+
+    def test_s3_repository_id_collision_with_filesystem_registry_is_rejected(self):
+        with tempfile.TemporaryDirectory() as root:
+            registry = Path(root) / "s3-repositories.json"
+            registry.touch()
+            fake_s3 = SimpleNamespace(list=lambda: [{"id": "same-id"}])
+            fake_remote = SimpleNamespace(contains=lambda identifier: identifier == "same-id")
+            with patch("feclora.storage.s3_repository_manager.REGISTRY", registry), \\
+                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=fake_s3), \\
+                 patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=fake_remote):
+                with self.assertRaisesRegex(PXEAnswerClientError, "ambiguous.*filesystem and S3"):
+                    with _managed_repository("same-id", "golden"):
+                        self.fail("ambiguous repository IDs must not select S3")
 
     def test_unknown_repository_fails_closed(self):
         with tempfile.TemporaryDirectory() as root:
@@ -403,7 +417,8 @@ class PXEAnswerClientTests(unittest.TestCase):
             s3_registry = Path(root) / "s3-repositories.json"
             s3_registry.touch()
             with patch("feclora.storage.s3_repository_manager.REGISTRY", s3_registry), \
-                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=FakeS3()):
+                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=FakeS3()), \\
+                 patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=SimpleNamespace(contains=lambda _identifier: False)):
                 with _managed_repository("s3-images", "golden") as repository:
                     self.assertTrue((repository / "golden.manifest.json").is_file())
             self.assertEqual(events, [("lease", "s3-images"), ("download", "s3-images", "golden")])
@@ -429,6 +444,7 @@ class PXEAnswerClientTests(unittest.TestCase):
             with (
                 patch("feclora.storage.s3_repository_manager.REGISTRY", registry),
                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=FakeS3()),
+                patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=SimpleNamespace(contains=lambda _identifier: False)),
             ):
                 with _managed_repository("s3-images", "golden") as repository:
                     self.assertTrue((repository / "golden.manifest.json").is_file())
