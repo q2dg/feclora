@@ -29,7 +29,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk, GLib
 
 from feclora.gtk_api import GtkAPIClient
-from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
+from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
 
 
 class FecloraGTK:
@@ -66,11 +66,11 @@ class FecloraGTK:
             code = cls._language_path().read_text(encoding="utf-8").strip()
         except (OSError, UnicodeError):
             return "es"
-        return code if code in MESSAGES else "es"
+        return code if code in {code for _label, code in UI_LANGUAGES} else "es"
 
     @classmethod
     def _save_language(cls, code: str) -> None:
-        if code not in MESSAGES:
+        if code not in {code for _label, code in UI_LANGUAGES}:
             raise ValueError("unsupported interface language")
         path = cls._language_path()
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -170,8 +170,8 @@ class FecloraGTK:
 
         language_group = Adw.PreferencesGroup(title=self.tr("language_group_title"), description=self.tr("language_group_description"))
         root.append(language_group)
-        self.language_dropdown = Gtk.DropDown.new_from_strings([label for label, _code in LANGUAGES])
-        self.language_dropdown.set_selected(next((i for i, (_label, code) in enumerate(LANGUAGES) if code == self.language), 1))
+        self.language_dropdown = Gtk.DropDown.new_from_strings([label for label, _code in UI_LANGUAGES])
+        self.language_dropdown.set_selected(next((i for i, (_label, code) in enumerate(UI_LANGUAGES) if code == self.language), 1))
         self.language_dropdown.set_valign(Gtk.Align.CENTER)
         self.language_dropdown.connect("notify::selected", self._language_changed)
         language_row = Adw.ActionRow(title=self.tr("language"))
@@ -226,12 +226,12 @@ class FecloraGTK:
         self.window.present()
     def _language_changed(self, dropdown: Gtk.DropDown, _param: Any) -> None:
         index = dropdown.get_selected()
-        if index < len(LANGUAGES):
+        if index < len(UI_LANGUAGES):
             if hasattr(self, "keyboard_dropdown"):
                 keyboard_index = self.keyboard_dropdown.get_selected()
                 if keyboard_index < len(KEYBOARD_LAYOUTS):
                     self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]
-            self.language = LANGUAGES[index][1]
+            self.language = UI_LANGUAGES[index][1]
             self.window.set_direction(Gtk.TextDirection.RTL if self.language == "ar" else Gtk.TextDirection.LTR)
             self._show_welcome()
 
