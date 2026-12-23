@@ -218,7 +218,15 @@ class UICatalogTests(unittest.TestCase):
             "pxe_age_status_querying", "pxe_age_worker_waiting", "pxe_age_phrase_delivered",
             "pxe_age_no_pending", "pxe_age_not_unattended_client",
             "pxe_age_status_failed_prefix", "pxe_age_phrase_required",
-            "pxe_age_delivery_failed_prefix", "server_status_failed_prefix",
+            "pxe_age_delivery_failed_prefix",
+            "repo_type_column", "repo_name_column", "repo_mounted_column", "repo_verified_column",
+            "repo_read_only_column", "deployment_history_description", "deployment_history_column_deployment",
+            "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events",
+            "download_home_directory_required", "operation_id_missing", "capture_status_wrong_operation",
+            "remote_job_definition_object_required", "pxe_answer_local_path_required", "pxe_answer_size_invalid",
+            "pxe_answer_url_and_job_required", "pxe_answer_repository_fields_required",
+            "server_select_active_interface", "capture_no_compatible_images", "sys_host_label",
+            "sys_platform_label", "sys_pxe_label", "sys_interface_prefix", "server_status_failed_prefix",
         }
         for _label, code in LANGUAGES:
             with self.subTest(language=code):

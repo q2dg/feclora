@@ -1222,10 +1222,10 @@ class FecloraGTK:
         try:
             if source == "upload":
                 if not value:
-                    raise ValueError("Indica la ruta local del archivo JSON.")
+                    raise ValueError(self.tr("pxe_answer_local_path_required"))
                 payload = Path(value).expanduser().read_bytes()
                 if not 1 <= len(payload) <= 64 * 1024:
-                    raise ValueError("El archivo debe tener entre 1 byte y 64 KiB.")
+                    raise ValueError(self.tr("pxe_answer_size_invalid"))
                 if not job_id:
                     try:
                         document = json.loads(payload)
@@ -1238,13 +1238,13 @@ class FecloraGTK:
                 request["answer_base64"] = base64.b64encode(payload).decode("ascii")
             elif source == "url":
                 if not value or not job_id:
-                    raise ValueError("Indica URL HTTP/HTTPS y UUID del trabajo.")
+                    raise ValueError(self.tr("pxe_answer_url_and_job_required"))
                 request["url"] = value
             elif source in {"repository", "scp"}:
                 selected = self.pxe_answer_repository.get_selected()
                 rows = getattr(self, "_pxe_answer_repository_rows", [])
                 if selected == 0 or selected - 1 >= len(rows) or not value or not job_id:
-                    raise ValueError("Selecciona repositorio, UUID y ruta relativa.")
+                    raise ValueError(self.tr("pxe_answer_repository_fields_required"))
                 repository = rows[selected - 1]
                 if source == "scp" and repository.get("provider") != "sshfs":
                     raise ValueError(self.tr('remote_job_scp_sshfs_required'))
@@ -1440,20 +1440,20 @@ class FecloraGTK:
             and isinstance(item.get("prefix_length"), int)
         ]
         if hasattr(self, "server_interface"):
-            labels = ["Selecciona interfaz/dirección activa…"] + [
+            labels = [self.tr("server_select_active_interface")] + [
                 f"{item['interface']} · {item['address']}/{item['prefix_length']}" for item in self.server_interfaces
             ]
             self.server_interface.set_model(Gtk.StringList.new(labels))
             self.server_interface.set_selected(0)
         lines = [
-            f"Equipo: {status.get('hostname', '—')}",
-            f"Sistema: {status.get('platform', '—')}",
-            f"Servidor configurado: {'sí' if status.get('server_configured') else 'no'}",
-            f"PXE: {pxe}",
+            f"{self.tr('sys_host_label')}: {status.get('hostname', '—')}",
+            f"{self.tr('sys_platform_label')}: {status.get('platform') or '—'}",
+            f"{self.tr('sys_server_detail')}: {self.tr('sys_yes') if status.get('server_configured') else self.tr('sys_no')}",
+            f"{self.tr('sys_pxe_label')}: {pxe}",
         ]
-        lines.extend(f"Servicio {name}: {state}" for name, state in (status.get("services") or {}).items())
-        lines.extend(f"Certificado {item.get('role') or '—'}: {item.get('status') or '—'}" for item in status.get("certificate_status") or [])
-        lines.extend(f"Interfaz {item.get('interface')}: {item.get('address')}/{item.get('prefix_length')}" for item in interfaces)
+        lines.extend(f"{self.tr('sys_service_prefix')} {name}: {state}" for name, state in (status.get("services") or {}).items())
+        lines.extend(f"{self.tr('sys_certificate_prefix')} {item.get('role') or '—'}: {item.get('status') or '—'}" for item in status.get("certificate_status") or [])
+        lines.extend(f"{self.tr('sys_interface_prefix')} {item.get('interface')}: {item.get('address')}/{item.get('prefix_length')}" for item in interfaces)
         self.server_status.set_text("\n".join(lines))
 
     def _server_status_failed(self, error: Exception, generation: int | None = None) -> None:
@@ -1603,7 +1603,7 @@ class FecloraGTK:
         add_row(credential_group, self.tr("repo_source_file"), self.credential_source)
         self.credential_replace = Gtk.CheckButton(label=self.tr("repo_replace_credential"))
         add_row(credential_group, self.tr("repo_replacement"), self.credential_replace)
-        add_action(credential_group, "Importar", self.tr("repo_import_credential"), self._import_repository_credential)
+        add_action(credential_group, self.tr("repo_import"), self.tr("repo_import_credential"), self._import_repository_credential)
         self.credential_management = Gtk.DropDown.new_from_strings([self.tr("repo_select_refresh")])
         add_row(credential_group, self.tr("repo_installed_credential"), self.credential_management)
         self.credential_confirmation = Gtk.Entry()
@@ -1687,7 +1687,7 @@ class FecloraGTK:
         if hasattr(self, "p2v_export_repository"):
             usable = [item for _, item in self.s3_repository_rows]
             self.p2v_export_repositories = usable
-            labels = ["Selecciona repositorio S3…"] + [str(item.get("id")) for item in usable]
+            labels = [self.tr("repo_select_s3")] + [str(item.get("id")) for item in usable]
             self.p2v_export_repository.set_model(Gtk.StringList.new(labels))
             self.p2v_export_repository.set_selected(0)
         if refresh_generation is None:
@@ -1755,7 +1755,7 @@ class FecloraGTK:
         if isinstance(operation_id, str) and operation_id:
             self._p2v_operation_results[operation_id] = result
         if not isinstance(operation_id, str) or not operation_id:
-            self._p2v_operation_failed(RuntimeError("El backend no devolvió operation_id."), page_generation, window_generation, request_generation)
+            self._p2v_operation_failed(RuntimeError(self.tr("operation_id_missing")), page_generation, window_generation, request_generation)
             return
         if request_generation == self._p2v_action_generation:
             self._latest_p2v_operation_id = operation_id
@@ -2167,7 +2167,7 @@ class FecloraGTK:
         grid = self.repositories_grid
         while child := grid.get_first_child():
             grid.remove(child)
-        for column, heading in enumerate(("Tipo", "Identificador", "Nombre", "Estado", "Montado", "Verificado", "Solo lectura")):
+        for column, heading in enumerate(tuple(self.tr(key) for key in ("repo_type_column", "repo_identifier", "repo_name_column", "repo_status", "repo_mounted_column", "repo_verified_column", "repo_read_only_column"))):
             label = Gtk.Label(label=heading, xalign=0)
             label.add_css_class("heading")
             grid.attach(label, column, 0, 1, 1)
@@ -2176,9 +2176,9 @@ class FecloraGTK:
                 kind, item.get("id") or item.get("repository_id") or "—",
                 item.get("name") or item.get("id") or "—",
                 item.get("state") or item.get("status") or "—",
-                "sí" if item.get("mounted") else "no",
-                "sí" if item.get("verified") else "no",
-                "sí" if item.get("read_only") else "no",
+                self.tr("sys_yes") if item.get("mounted") else self.tr("sys_no"),
+                self.tr("sys_yes") if item.get("verified") else self.tr("sys_no"),
+                self.tr("sys_yes") if item.get("read_only") else self.tr("sys_no"),
             )
             for column, value in enumerate(values):
                 label = Gtk.Label(label=str(value), xalign=0)
@@ -2370,7 +2370,7 @@ class FecloraGTK:
         try:
             job = json.loads(self._remote_job_json_text())
             if not isinstance(job, dict):
-                raise ValueError("La definición debe ser un objeto JSON.")
+                raise ValueError(self.tr("remote_job_definition_object_required"))
         except (json.JSONDecodeError, ValueError) as error:
             self.remote_job_result.set_text(self.tr('remote_job_invalid_json') + str(error))
             return
@@ -2393,10 +2393,10 @@ class FecloraGTK:
         if source == "upload":
             try:
                 if not value:
-                    raise ValueError("Indica la ruta local del archivo JSON.")
+                    raise ValueError(self.tr("pxe_answer_local_path_required"))
                 payload = Path(value).expanduser().read_bytes()
                 if not 1 <= len(payload) <= 64 * 1024:
-                    raise ValueError("El archivo debe tener entre 1 byte y 64 KiB.")
+                    raise ValueError(self.tr("pxe_answer_size_invalid"))
                 params["answer_base64"] = base64.b64encode(payload).decode("ascii")
             except (OSError, ValueError) as error:
                 self.remote_job_result.set_text(self.tr('remote_job_file_read_error') + str(error))
@@ -2582,7 +2582,7 @@ class FecloraGTK:
                 ", ".join(f"{mac}: {state}" for mac, state in clients.items()) or "—",
                 item.get("event_count") or 0,
             )
-        self._history_page("Historial de despliegues y eventos persistidos.", ("Despliegue", "Estado", "Clientes", "Eventos"), "journals", "journals", render)
+        self._history_page(self.tr("deployment_history_description"), tuple(self.tr(key) for key in ("deployment_history_column_deployment", "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events")), "journals", "journals", render)
 
     def _show_client_jobs_page(self) -> None:
         self._client_page_generation = getattr(self, "_client_page_generation", 0) + 1
@@ -4352,7 +4352,7 @@ class FecloraGTK:
             home = Path.home().resolve(strict=True)
             destination_dir = download_dir.resolve(strict=True)
             if not destination_dir.is_relative_to(home):
-                raise ValueError("Downloads debe permanecer dentro del directorio personal.")
+                raise ValueError(self.tr("download_home_directory_required"))
             destination = destination_dir / filename
             file_descriptor = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             with os.fdopen(file_descriptor, "wb") as stream:
@@ -4535,7 +4535,7 @@ class FecloraGTK:
             + str(item.get("source_size_bytes", 0)) + " bytes"
             for item in images
         ]
-        self.capture_image_select.set_model(Gtk.StringList.new(labels or ["No hay imágenes compatibles"]))
+        self.capture_image_select.set_model(Gtk.StringList.new(labels or [self.tr("capture_no_compatible_images")]))
         selected_index = next(
             (i for i, item in enumerate(images) if item.get("image_id") == previous_id), 0
         )
@@ -5013,7 +5013,7 @@ class FecloraGTK:
         operation_id = result.get("operation_id")
         if not isinstance(operation_id, str) or not operation_id:
             self._capture_failed(
-                RuntimeError("El backend no devolvió operation_id."),
+                RuntimeError(self.tr("operation_id_missing")),
                 page_generation, request_generation,
             )
             return
@@ -5084,7 +5084,7 @@ class FecloraGTK:
             return
         self._local_operation_results = getattr(self, "_local_operation_results", {})
         if status.get("operation_id") not in (None, operation_id):
-            message = "El estado devuelto pertenece a otra operación; se reintentará la consulta."
+            message = self.tr("capture_status_wrong_operation")
             self._capture_action_errors = getattr(self, "_capture_action_errors", {})
             self._capture_action_errors[operation_id] = message
             if page_generation is not None and self._capture_view_is_current(page_generation, operation_id):
