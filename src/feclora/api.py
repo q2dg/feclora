@@ -1417,6 +1417,7 @@ def _read_pxe_answer_source(params: dict[str, Any]) -> bytes:
             s3_manager = S3RepositoryManager()
             s3_entries = {item["id"] for item in s3_manager.list()}
             if source == "repository" and repository_id in s3_entries:
+                _assert_unambiguous_repository_id(repository_id)
                 lease_fd = s3_manager.acquire_usage_lock(repository_id)
                 try:
                     raw = s3_manager.repository(repository_id).download_small_object(
