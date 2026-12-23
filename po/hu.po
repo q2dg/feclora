@@ -2693,43 +2693,43 @@ msgstr "Válasszon feladatot…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr ""
+msgstr "Válasszon mentett feladatot."
 
 #. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr ""
+msgstr "Válasszon tárolót…"
 
 #. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr ""
+msgstr "Válasszon érvényes forrást."
 
 #. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr ""
+msgstr "Válasszon érvényes forrást."
 
 #. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr ""
+msgstr "Csak új, nem megszakított definíció indíthatja el a szolgáltatást."
 
 #. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr ""
+msgstr "Aktív feldolgozó- vagy ügyfélművelet nem állítható le."
 
 #. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr ""
+msgstr "Adjon meg érvényes HTTP- vagy HTTPS-URL-t."
 
 #. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr ""
+msgstr "JSON ellenőrzése mentés előtt"
 
 #. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr ""
+msgstr "JSON-definíció ellenőrzése és mentése"
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr ""
+msgstr "Definíció ellenőrzése és mentése; nem indul el szolgáltatás…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2737,27 +2737,27 @@ msgstr "Távoli feladatok"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "Tanúsítvány megújítása"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "Megújítás megerősítése"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "Művelet"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "A tárolóművelet befejeződött: "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "A tárolóművelet nem sikerült: "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "Válasszon érvényes műveletet."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
