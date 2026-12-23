@@ -364,7 +364,7 @@ class DeploymentJournal:
             state in {"succeeded", "failed", "disconnected"} for state in client_states
         ):
             raise DeploymentJournalError(
-                "running deployment job cannot have only terminal Clients"
+                "running deployment job must have at least one nonterminal Client"
             )
         if job_state == "completed" and (
             not client_states or any(state != "succeeded" for state in client_states)
