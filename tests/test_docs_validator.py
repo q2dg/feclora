@@ -32,7 +32,8 @@ class DocumentationValidatorTests(unittest.TestCase):
             self.assertIn("RAW", document)
         self.assertIn("qcow2_disk_capture.capture_qcow2_disk", capture)
         self.assertIn("qemu-img", restore)
-        self.assertIn("backing files", restore)
+        self.assertIn("backing", restore)
+        self.assertIn("external data files", restore)
 
     def test_root_readme_relative_links_resolve_from_repository_root(self):
         target = source_candidate(ROOT / "README.md", "docs/BUILD.md")
