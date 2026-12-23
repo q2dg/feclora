@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+from feclora.ui_catalog import LANGUAGES, TRANSLATION_SOURCES
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "export_gettext_catalogs", ROOT / "build/export_gettext_catalogs.py"
+)
+assert SPEC is not None and SPEC.loader is not None
+EXPORTER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(EXPORTER)
+
+
+class GettextCatalogTests(unittest.TestCase):
+    def test_all_25_languages_have_plural_metadata(self):
+        self.assertEqual(len(LANGUAGES), 25)
+        for _label, language in LANGUAGES:
+            with self.subTest(language=language):
+                self.assertIn("nplurals=", EXPORTER.plural_forms(language))
+
+    def test_source_catalogs_preserve_only_authored_translations(self):
+        self.assertEqual(set(TRANSLATION_SOURCES), {"en", "es", "ca"})
+        self.assertTrue(TRANSLATION_SOURCES["en"])
+        self.assertTrue(TRANSLATION_SOURCES["es"])
+        self.assertTrue(TRANSLATION_SOURCES["ca"])
+
+    def test_po_export_round_trips_quotes_and_newlines(self):
+        source = {"sample_key": 'A "quoted" value\\nwith a second line'}
+        rendered = EXPORTER.render_catalog("en", source, {})
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "en.po"
+            path.write_text(rendered, encoding="utf-8")
+            self.assertEqual(EXPORTER.parse_po(path), source)
+
+    def test_po_parser_accepts_wrapped_msgstr_values(self):
+        content = (
+            'msgid ""\\nmsgstr ""\\n\\n'
+            'msgid "sample_key"\\nmsgstr ""\\n'
+            '"First part "\\n"second part"\\n'
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "wrapped.po"
+            path.write_text(content, encoding="utf-8")
+            self.assertEqual(EXPORTER.parse_po(path), {"sample_key": "First part second part"})
+
+    def test_english_catalog_exports_all_authored_english_keys(self):
+        english = TRANSLATION_SOURCES["en"]
+        rendered = EXPORTER.render_catalog("en", english, {})
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "en.po"
+            path.write_text(rendered, encoding="utf-8")
+            parsed = EXPORTER.parse_po(path)
+        self.assertEqual(set(parsed), set(english))
+        self.assertEqual(parsed, english)
+
+
+if __name__ == "__main__":
+    unittest.main()

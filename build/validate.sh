@@ -13,6 +13,7 @@ fail() {
 for file in \
   build/build-iso.sh build/preflight.sh build/install-host-deps.sh \
   build/check_docs.py build/check_feature_traceability.py build/check_removed_tui.py build/validate-gtk-candidate.sh \
+  build/export_gettext_catalogs.py build/compile_translations.py \
   build/verify-iso-text-boot.sh \
   kickstart/feclora-live.ks packages/base.txt packages/build-host.txt \
   requirements-test.txt requirements-gui.txt \
@@ -22,7 +23,7 @@ for file in \
   src/feclora/data/feclora-gtk-ready src/feclora/data/feclora-root-terminal.service \
   src/feclora/data/feclora-local-operation-recovery.service \
   tests/test_gtk_api.py tests/test_gtk_frontend.py tests/test_kiosk_boot.py \
-  tests/test_ui_api.py tests/test_ui_catalog.py tests/test_validation_shell.py \
+  tests/test_ui_api.py tests/test_ui_catalog.py tests/test_gettext_catalogs.py tests/test_validation_shell.py \
   docs/GTK4-MIGRATION.md docs/FEDORA-45-COMPATIBILITY.md; do
   [[ -s "$file" ]] || fail "Required file is missing or empty: $file"
 done
