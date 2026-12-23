@@ -528,6 +528,7 @@ class DeploymentService:
                     )
                 self.control.cancel()
             return {"job_id": self.job.job_id, "job_state": self.coordinator.state.value,
+                    "accepted": True,
                     "message": "Unarmed job cancelled; no storage operation was started."}
         raise DeploymentServiceError("unsupported deployment service action")
 
