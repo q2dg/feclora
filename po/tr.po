@@ -89,7 +89,7 @@ msgstr "Temel ISO'nun mutlak yolu"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr " /mutlak/yol/feclora-live.iso"
+msgstr "/mutlak/yol/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
