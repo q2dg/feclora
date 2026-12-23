@@ -34,10 +34,14 @@ def rendezvous_group_for(data_group: str) -> str:
     """Derive a stable, distinct IPv4 multicast rendezvous group from the data group."""
     import ipaddress
 
-    address = ipaddress.ip_address(data_group)
-    if address.version != 4 or not address.is_multicast:
-        raise MulticastDeploymentError("data group must be IPv4 multicast")
-    low, high = int(ipaddress.ip_address("224.0.0.0")), int(ipaddress.ip_address("239.255.255.255"))
+    try:
+        address = ipaddress.ip_address(data_group)
+    except (ValueError, TypeError) as exc:
+        raise MulticastDeploymentError("data group must be an IPv4 address in 239.0.0.0/8") from exc
+    network = ipaddress.ip_network("239.0.0.0/8")
+    if address.version != 4 or address not in network:
+        raise MulticastDeploymentError("data group must be in the administratively scoped IPv4 multicast range 239.0.0.0/8")
+    low, high = int(network.network_address), int(network.broadcast_address)
     candidate = int(address) + 1
     if candidate > high:
         candidate = int(address) - 1
