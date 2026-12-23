@@ -56,7 +56,7 @@ class PXENetworkConfig:
         network = ipaddress.ip_network(f"{address}/{self.prefix_length}", strict=False)
         if address not in network or address in (network.network_address, network.broadcast_address):
             raise PXEConfigError("Deployment address cannot be the subnet or broadcast address")
-        if self.mode not in {"proxy", "isolated"}:
+        if not isinstance(self.mode, str) or self.mode not in {"proxy", "isolated"}:
             raise PXEConfigError("DHCP mode must be 'proxy' or 'isolated'")
         for label, path in (("TFTP root", self.tftp_root), ("HTTP root", self.http_root)):
             if not isinstance(path, str) or not path.startswith("/") or any(ch in path for ch in ("\n", "\r", "\x00", ",")):
@@ -76,6 +76,8 @@ class PXENetworkConfig:
             raise PXEConfigError("Maximum PXE serving time must be between 60 and 604800 seconds, or null")
         for label, value in (("gateway", self.gateway), ("DNS server", self.dns_server)):
             if value is not None:
+                if not isinstance(value, str):
+                    raise PXEConfigError(f"{label} must be an IPv4 address string")
                 try:
                     parsed = ipaddress.ip_address(value)
                 except ValueError as exc:
@@ -92,6 +94,8 @@ class PXENetworkConfig:
                 raise PXEConfigError("Isolated DHCP requires explicit authoritative-DHCP confirmation")
             if not self.pool_start or not self.pool_end:
                 raise PXEConfigError("Isolated DHCP requires an explicit address pool")
+            if not isinstance(self.pool_start, str) or not isinstance(self.pool_end, str):
+                raise PXEConfigError("DHCP pool endpoints must be IPv4 address strings")
             try:
                 start = ipaddress.ip_address(self.pool_start)
                 end = ipaddress.ip_address(self.pool_end)
