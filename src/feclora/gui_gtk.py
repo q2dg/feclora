@@ -2749,7 +2749,7 @@ class FecloraGTK:
             item for item in response.get("interfaces", [])
             if isinstance(item, dict) and item.get("binding") and item.get("interface") and item.get("address")
         ]
-        labels = ["Selecciona interfaz IPv4 activa…"] + [
+        labels = [self.tr("client_select_interface")] + [
             f"{item['interface']} · {item['address']}" for item in self._client_network_interfaces
         ]
         self.client_interface.set_model(Gtk.StringList.new(labels))
@@ -2760,16 +2760,16 @@ class FecloraGTK:
         self._client_inspection_generation = getattr(self, "_client_inspection_generation", 0) + 1
         self._client_remote_inspection = None
         self._client_eligible_targets = []
-        self.client_target.set_model(Gtk.StringList.new(["Inspecciona primero el trabajo remoto…"]))
+        self.client_target.set_model(Gtk.StringList.new([self.tr("client_inspect_first")]))
         self.client_target.set_selected(0)
         self.client_compression.set_sensitive(False)
         self.client_encrypt.set_sensitive(False)
         self.client_encrypt.set_selected(0)
         self.client_igmp.set_sensitive(False)
         self.client_igmp.set_active(False)
-        self.client_job_details.set_text("Sin inspección autenticada.")
+        self.client_job_details.set_text(self.tr("client_no_authenticated_inspection"))
         self.client_confirmation.set_text("")
-        self.client_confirmation.set_placeholder_text("Inspecciona primero el trabajo remoto")
+        self.client_confirmation.set_placeholder_text(self.tr("client_inspect_first"))
  
     def _client_inputs_changed(self, *_args: Any) -> None:
         self._invalidate_client_inspection()
@@ -2811,9 +2811,11 @@ class FecloraGTK:
     def _update_client_inventory_summary(self) -> None:
         if hasattr(self, "client_inventory_summary"):
             self.client_inventory_summary.set_text(
-                f"Dispositivos locales: {len(getattr(self, '_client_inventory_devices', []))} · "
-                f"volúmenes LVM elegibles: {len(getattr(self, '_client_logical_volumes', []))} · "
-                f"interfaces activas: {len(getattr(self, '_client_network_interfaces', []))}"
+                self.tr("client_inventory_summary").format(
+                    devices=len(getattr(self, "_client_inventory_devices", [])),
+                    volumes=len(getattr(self, "_client_logical_volumes", [])),
+                    interfaces=len(getattr(self, "_client_network_interfaces", [])),
+                )
             )
 
     def _inspect_client_job(self, _button: Gtk.Button) -> None:
@@ -2822,15 +2824,15 @@ class FecloraGTK:
         selected = self.client_interface.get_selected()
         interfaces = getattr(self, "_client_network_interfaces", [])
         if not host or not job_id or selected == 0 or selected - 1 >= len(interfaces):
-            self.client_result.set_text("Indica servidor, UUID e interfaz IPv4 activa.")
+            self.client_result.set_text(self.tr("client_select_target_interface"))
             return
         interface = interfaces[selected - 1]
         self._invalidate_client_inspection()
         inspection_generation = self._client_inspection_generation
         page_generation = self._client_page_generation
-        self.client_target.set_model(Gtk.StringList.new(["Esperando inspección autenticada…"]))
+        self.client_target.set_model(Gtk.StringList.new([self.tr("client_inspection_waiting")]))
         self.client_target.set_selected(0)
-        self.client_result.set_text("Verificando TLS e identidad del servidor…")
+        self.client_result.set_text(self.tr("client_tls_verifying"))
         params = {
             "host": host, "job_id": job_id,
             "network_interface": interface["interface"], "source_address": interface["address"],
@@ -2849,7 +2851,7 @@ class FecloraGTK:
         job = result.get("job")
         if not isinstance(job, dict):
             self._client_remote_inspection = None
-            self.client_result.set_text("El servidor no devolvió una definición de trabajo válida.")
+            self.client_result.set_text(self.tr("client_invalid_job_definition"))
             return
         self._client_remote_inspection = result
         self.client_compression.set_sensitive(True)
@@ -2868,7 +2870,7 @@ class FecloraGTK:
             device_type = {"disk": "disk", "partition": "part"}.get(target_type)
             eligible = [item for item in self._client_inventory_devices if item.get("type") == device_type]
         self._client_eligible_targets = [item for item in eligible if item.get("path")]
-        labels = ["Selecciona destino local…"] + [
+        labels = [self.tr("client_local_target")] + [
             f"{item.get('path')} · {item.get('model') or item.get('type')} · {item.get('size_bytes', 0)} bytes"
             for item in self._client_eligible_targets
         ]
@@ -2877,7 +2879,7 @@ class FecloraGTK:
         self.client_job_details.set_text(json.dumps({
             "server_identity": result.get("server_identity"), "job": job,
         }, ensure_ascii=False, indent=2))
-        self.client_result.set_text("TLS e identidad del servidor verificados; no se inició ninguna operación.")
+        self.client_result.set_text(self.tr("client_tls_verified_no_start"))
         self._update_client_confirmation(self.client_target, None)
 
     def _update_client_confirmation(self, _widget: Gtk.DropDown, _pspec: Any = None) -> None:
@@ -2887,7 +2889,7 @@ class FecloraGTK:
             return
         selected = self.client_target.get_selected()
         if selected == 0 or selected - 1 >= len(targets):
-            self.client_confirmation.set_placeholder_text("Selecciona un destino local tras inspeccionar el servidor")
+            self.client_confirmation.set_placeholder_text(self.tr("client_select_target_after_inspection"))
             return
         target = str(targets[selected - 1].get("path"))
         job = inspection["job"]
@@ -2895,19 +2897,19 @@ class FecloraGTK:
             f"ERASE {target}" if job.get("operation") in {"restore", "clone"}
             else f"READ {target}"
         )
-        self.client_confirmation.set_placeholder_text(f"Confirmación exacta: {phrase}")
+        self.client_confirmation.set_placeholder_text(self.tr("client_confirmation_prefix").format(phrase=phrase))
 
     def _start_client_job(self, _button: Gtk.Button) -> None:
         inspection = getattr(self, "_client_remote_inspection", None)
         if not isinstance(inspection, dict) or not isinstance(inspection.get("job"), dict):
-            self.client_result.set_text("Autentica e inspecciona primero el trabajo del servidor.")
+            self.client_result.set_text(self.tr("client_authenticate_inspect_first"))
             return
         selected_target = self.client_target.get_selected()
         targets = getattr(self, "_client_eligible_targets", [])
         selected_interface = self.client_interface.get_selected()
         interfaces = getattr(self, "_client_network_interfaces", [])
         if selected_target == 0 or selected_target - 1 >= len(targets) or selected_interface == 0 or selected_interface - 1 >= len(interfaces):
-            self.client_result.set_text("Selecciona un destino local y una interfaz IPv4 activa.")
+            self.client_result.set_text(self.tr("client_select_target_interface"))
             return
         job = inspection["job"]
         igmp_confirmed = (
@@ -2916,7 +2918,7 @@ class FecloraGTK:
             and self.client_igmp.get_active()
         )
         if job.get("transport") == "multicast" and not igmp_confirmed:
-            self.client_result.set_text("Confirma explícitamente IGMP y la red aislada antes de iniciar la operación multicast.")
+            self.client_result.set_text(self.tr("client_igmp_required"))
             return
         target = str(targets[selected_target - 1]["path"])
         interface = interfaces[selected_interface - 1]
@@ -2926,12 +2928,12 @@ class FecloraGTK:
         )
         confirmation = self.client_confirmation.get_text()
         if confirmation != phrase:
-            self.client_result.set_text(f"Escribe exactamente: {phrase}")
+            self.client_result.set_text(self.tr("client_type_confirmation") + phrase)
             return
         compression_values = tuple(value for _label, value in CLIENT_JOB_COMPRESSION)
         compression_index = self.client_compression.get_selected()
         if compression_index >= len(compression_values):
-            self.client_result.set_text("Selecciona un método de compresión válido.")
+            self.client_result.set_text(self.tr("client_select_compression"))
             return
         params = {
             "host": self.client_server_host.get_text().strip(), "job_id": job["job_id"],
@@ -2942,12 +2944,12 @@ class FecloraGTK:
             "igmp_confirmed": igmp_confirmed,
         }
         if job.get("transport") == "multicast" and not params["igmp_confirmed"]:
-            self.client_result.set_text("El trabajo multicast requiere confirmación explícita de IGMP/red aislada.")
+            self.client_result.set_text(self.tr("client_multicast_start_requires_igmp"))
             return
         page_generation = self._client_page_generation
         inspection_generation = self._client_inspection_generation
         job_id = str(job.get("job_id") or "")
-        self.client_result.set_text("Iniciando cliente; el backend volverá a comprobar identidad, destino y confirmación…")
+        self.client_result.set_text(self.tr("client_starting"))
         self.api.submit(
             "start_client_job", params,
             on_success=lambda result: self._client_job_started(
@@ -2980,14 +2982,14 @@ class FecloraGTK:
         inspection = getattr(self, "_client_remote_inspection", None)
         job = inspection.get("job") if isinstance(inspection, dict) else None
         if not isinstance(job, dict) or not job.get("job_id"):
-            self.client_result.set_text("Inspecciona primero el trabajo remoto.")
+            self.client_result.set_text(self.tr("client_inspect_first"))
             return
         page_generation = self._client_page_generation
         inspection_generation = self._client_inspection_generation
         self._client_status_generation = getattr(self, "_client_status_generation", 0) + 1
         status_generation = self._client_status_generation
         job_id = str(job["job_id"])
-        self.client_result.set_text("Consultando estado del cliente…")
+        self.client_result.set_text(self.tr("client_status_querying"))
         self.api.submit(
             "client_job_status", {"job_id": job_id},
             on_success=lambda result: self._client_job_status_loaded(
@@ -3027,13 +3029,13 @@ class FecloraGTK:
             or inspection_generation != self._client_inspection_generation
         ):
             return
-        self.client_result.set_text("Operación de cliente no completada: " + str(error))
+        self.client_result.set_text(self.tr("client_operation_failed_prefix") + str(error))
 
     def _show_client_job_rows(self, response: dict[str, Any]) -> None:
         grid = self.history_grid
         while child := grid.get_first_child():
             grid.remove(child)
-        for column, heading in enumerate(("Trabajo", "Cliente", "Estado")):
+        for column, heading in enumerate(tuple(self.tr(key) for key in ("client_table_job", "client_table_client", "client_table_state"))):
             label = Gtk.Label(label=heading, xalign=0)
             label.add_css_class("heading")
             grid.attach(label, column, 0, 1, 1)
@@ -3050,8 +3052,8 @@ class FecloraGTK:
         self._set_inspection_warning(self.client_history_inspection_summary, inspection_errors)
         self.client_history_inspection_row.set_visible(bool(inspection_errors))
         self.history_summary.set_text(
-            f"Clientes registrados: {count} · errores de inspección: {len(inspection_errors)}"
-            if inspection_errors else f"Clientes registrados: {count}"
+            self.tr("client_history_count_errors").format(count=count, errors=len(inspection_errors))
+            if inspection_errors else self.tr("client_history_count").format(count=count)
         )
 
     def _show_operation_log_page(self) -> None:
