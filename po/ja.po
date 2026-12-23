@@ -1501,83 +1501,83 @@ msgstr "ネットワーク"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "アクティブな NetworkManager プロファイル"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "IPv4 アドレス"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "プロファイルを適用して検証し、チェックポイントを確定しました。"
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "120 秒のチェックポイント付きでプロファイルを適用中…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "設定を適用（失敗時は自動ロールバック）"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "現在関連付けられている IPv4 アドレス"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "自動（DHCP）"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "カンマ区切りの IPv4 DNS サーバー"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "IPv4 ゲートウェイ（任意）"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "アドレス、プレフィックス、ゲートウェイ、DNS が無効です: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "アクティブなプロファイルを選択し、DHCP または静的アドレスを設定してください。"
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "IPv4 接続"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "手動（静的 IPv4）"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "IPv4 方式"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "ネットワークモード"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "ネットワーク操作を完了できませんでした: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "チェックポイントと自動ロールバックで保護された、アクティブな NetworkManager プロファイルの IPv4 設定。"
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "CIDR プレフィックス（1～32）"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "プレフィックスは 1～32 の範囲で指定してください。"
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "プロファイルはアクティブで、選択したインターフェースと一致する必要があります。"
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"

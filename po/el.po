@@ -1501,83 +1501,83 @@ msgstr "Δίκτυο"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Ενεργό προφίλ NetworkManager"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "Διεύθυνση IPv4"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Το προφίλ εφαρμόστηκε και επαληθεύτηκε· το σημείο ελέγχου επιβεβαιώθηκε."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "Εφαρμογή προφίλ με σημείο ελέγχου 120 δευτερολέπτων…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "Εφαρμογή διαμόρφωσης (αυτόματη επαναφορά σε περίπτωση αποτυχίας)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "Τρέχουσα συνδεδεμένη διεύθυνση IPv4"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "Αυτόματο (DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "Διακομιστές DNS IPv4 διαχωρισμένοι με κόμμα"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "Πύλη IPv4 (προαιρετική)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "Μη έγκυρη διεύθυνση, πρόθεμα, πύλη ή DNS: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "Επιλέξτε ενεργό προφίλ και ρυθμίστε DHCP ή στατική διεύθυνση."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "Σύνδεση IPv4"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "Μη αυτόματο (στατικό IPv4)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "Μέθοδος IPv4"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Λειτουργία δικτύου"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "Η λειτουργία δικτύου δεν ολοκληρώθηκε: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "Διαμόρφωση IPv4 για ενεργά προφίλ NetworkManager, προστατευμένη από σημείο ελέγχου και αυτόματη επαναφορά."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "Πρόθεμα CIDR (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "Το πρόθεμα πρέπει να είναι μεταξύ 1 και 32."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "Το προφίλ πρέπει να είναι ενεργό και να αντιστοιχεί στην επιλεγμένη διεπαφή."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
