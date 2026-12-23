@@ -1672,10 +1672,10 @@ class FecloraGTK:
         if hasattr(self, "p2v_import_repository"):
             usable = [item for item in self.remote_repository_rows if item[1].get("mounted") and item[1].get("verified") and not item[1].get("read_only")]
             self.p2v_import_repositories = usable
-            labels = ["Repositorio local"] + [str(item.get("id")) for _, item in usable]
+            labels = [self.tr("repo_local")] + [str(item.get("id")) for _, item in usable]
             self.p2v_import_repository.set_model(Gtk.StringList.new(labels))
             self.p2v_export_destinations = usable
-            self.p2v_export_destination.set_model(Gtk.StringList.new(["Repositorio local"] + [str(item.get("id")) for _, item in usable]))
+            self.p2v_export_destination.set_model(Gtk.StringList.new([self.tr("repo_local")] + [str(item.get("id")) for _, item in usable]))
         if refresh_generation is None:
             self._render_repositories()
         else:
@@ -1837,7 +1837,7 @@ class FecloraGTK:
 
     def _populate_repository_credentials(self, response: dict[str, Any]) -> None:
         self.repository_credentials = [item for item in response.get("credentials", []) if isinstance(item, dict)]
-        labels = ["Selecciona credencial…"] + [
+        labels = [self.tr("repo_select_credential")] + [
             f"{item.get('kind')}:{item.get('id')}" for item in self.repository_credentials
         ]
         self.credential_management.set_model(Gtk.StringList.new(labels))
@@ -1854,7 +1854,7 @@ class FecloraGTK:
             if item.get("kind") == "s3" and item.get("path")
         ]
         self.s3_credential.set_model(Gtk.StringList.new(
-            ["Selecciona credencial S3…"] + [str(item.get("id")) for item in self._s3_credentials]
+            [self.tr("repo_select_s3_credential")] + [str(item.get("id")) for item in self._s3_credentials]
         ))
         selected = next(
             (index + 1 for index, item in enumerate(self._s3_credentials) if item.get("id") == previous_id),
@@ -1884,7 +1884,7 @@ class FecloraGTK:
         ]
         setattr(self, attribute, credentials)
         selector.set_model(Gtk.StringList.new(
-            ["Selecciona credencial…"] + [str(item.get("id")) for item in credentials]
+            [self.tr("repo_select_credential")] + [str(item.get("id")) for item in credentials]
         ))
         selected = next(
             (index + 1 for index, item in enumerate(credentials) if item.get("path") == previous_path),
@@ -2155,7 +2155,7 @@ class FecloraGTK:
         rows = getattr(self, "remote_repository_rows", []) + getattr(self, "s3_repository_rows", [])
         self.repository_management_rows = rows
         if hasattr(self, "repository_management"):
-            labels = ["Selecciona repositorio…"] + [
+            labels = [self.tr("repo_select_repository")] + [
                 f"{kind}: {item.get('id')}" for kind, item in rows
             ]
             self.repository_management.set_model(Gtk.StringList.new(labels))
@@ -2358,7 +2358,7 @@ class FecloraGTK:
         rows = getattr(self, "_remote_import_remote_rows", []) + getattr(self, "_remote_import_s3_rows", [])
         self._remote_import_rows = rows
         self.remote_import_repository.set_model(Gtk.StringList.new(
-            ["Selecciona repositorio…"] + [str(item.get("id")) for item in rows]
+            [self.tr("repo_select_repository")] + [str(item.get("id")) for item in rows]
         ))
         self.remote_import_repository.set_selected(0)
 
@@ -4564,7 +4564,7 @@ class FecloraGTK:
         self.capture_repositories = [{"id": None, "_kind": "local"}] + [
             {**item, "_kind": "remote"} for item in remote
         ] + [{**item, "_kind": "s3"} for item in s3]
-        labels = ["Repositorio local"] + [
+        labels = [self.tr("repo_local")] + [
             f'{item.get("id")} · {item.get("provider")} · montado y verificado'
             for item in remote
         ] + [
