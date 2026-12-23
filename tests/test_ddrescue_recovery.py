@@ -129,7 +129,7 @@ class DdrescueRecoveryTests(unittest.TestCase):
 
             def run(command, **_kwargs):
                 with open(command[-1], "w", encoding="ascii") as stream:
-                    stream.write("0x0 0x100 +\\n")
+                    stream.write("0x0 0x100 +\n")
                 return SimpleNamespace(returncode=0, stdout="", stderr="")
 
             with self.assertRaisesRegex(DdrescueRecoveryError, "identity changed"):
