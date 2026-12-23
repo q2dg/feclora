@@ -3205,7 +3205,7 @@ msgstr "Depo durumu"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Kullanılabilir depolar: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
@@ -3245,7 +3245,7 @@ msgstr "Depolar"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Depolar yüklenemedi: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
@@ -3269,55 +3269,55 @@ msgstr "Sonuç"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "İptal"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "PXE yanıtını iptal et"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Döndürme onayı"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "TLS anahtarını döndür"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Tercihleri kaydet ve devam et"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Dil kaydedilemedi:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Bu ekran henüz taşınmadı. İşlemleri üretim arayüzünde kullanılabilir durumda."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Gizli bilgi teslimi"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Bölümler"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "IPv4 adresi olan bir arayüz seçin."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Depo seç…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Sunucu arayüzünü ve IPv4 adresini seçin."
 
 #. English source: Server configuration
 msgid "server"
@@ -3337,11 +3337,11 @@ msgstr "İstemci alıcı envanter yolunu girin."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Korumalı dışa aktarma dizinini girin."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Server ve Client rollerinin kullanılabilirliği."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
@@ -3365,15 +3365,15 @@ msgstr "Arayüzler yükleniyor…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Sunucu alıcıları"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Etkin arayüz/adres seç…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Sunucu durumu"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
