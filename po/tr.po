@@ -325,27 +325,27 @@ msgstr ""
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "Artımlı yedek üst öğesi (isteğe bağlı)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "Artımlı üst öğe yolu mutlak olmalıdır."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "Geçersiz tanımlayıcı."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "Aygıtlar yükleniyor…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "Görüntüler yükleniyor…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "Depolar yükleniyor…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
@@ -353,35 +353,35 @@ msgstr ""
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "Uyumlu aygıt yok"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "Uyumlu hedef yok"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "Sıkıştırma yok"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "İşlem"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "İşlem kabul edildi: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "İşlem başarısız: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "İşlem "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "İşlem "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
@@ -397,27 +397,27 @@ msgstr ""
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "Tek kullanımlık parola ifadesi"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "Tek kullanımlık parola ifadesiyle şifrele"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "Parola ifadesi şifrelemesi"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "İlerleme"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "İlerleme sorgulanamadı; işlem etkin olarak tanımlanmaya devam ediyor: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "Daha küçük diske orantılı geri yükleme"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
