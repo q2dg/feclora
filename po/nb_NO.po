@@ -2561,71 +2561,71 @@ msgstr "Den nøyaktige frasen som kreves for den valgte handlingen"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Opprett / importer definisjon for distribusjonsjobb"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "Jobbdefinisjon"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "Definisjonen må være et JSON-objekt."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Distribusjonstjeneste"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Laster ned og validerer definisjonen; ingen tjeneste startes…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Utfør"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "Kjør handling"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Kunne ikke lese filen: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Mål"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "Bilde / kilde"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "Operasjon"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Transport"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Lagrede eksterne jobber og klientstatusen deres."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Importer definisjon"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Lokal bane / URL / relativ bane"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "Importkilde"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Lokal fil|HTTP/HTTPS-URL|Montert kodelager|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
