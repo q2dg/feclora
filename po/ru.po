@@ -1609,7 +1609,7 @@ msgstr "Одноразовая парольная фраза age"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "Бэкенд не вернул operation_id."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,27 +1621,27 @@ msgstr "Операции"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Действие"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "ВНИМАНИЕ: не повторяйте затронутые операции до ручной проверки."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " байт"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "Запрос принимается только с точной фразой CANCEL <operation_id>."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Не удалось запросить отмену операции "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Управляемая отмена"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
@@ -1725,35 +1725,35 @@ msgstr "Ошибки проверки"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Последнее событие"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Локальная операция"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Некоторые записи требуют ручной проверки"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "Бэкенд не сообщил об ошибках проверки."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Нет зарегистрированных операций"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "Выбранную операцию нельзя отменить"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "Назначение может быть частично изменено"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Ход выполнения"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
