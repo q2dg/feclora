@@ -1,4 +1,5 @@
 import json
+from contextlib import contextmanager
 import os
 import tempfile
 import unittest
@@ -21,6 +22,10 @@ class FakeCredentials:
 
     def _path(self, identifier, kind):
         return Path("/etc/credstore.encrypted/feclora") / f"feclora-{identifier}-{kind}.cred"
+
+    @contextmanager
+    def lifecycle_lock(self):
+        yield
 
     def _validate_existing(self, path):
         if path.name != "feclora-archive-s3.cred":
