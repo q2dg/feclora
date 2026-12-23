@@ -325,27 +325,27 @@ msgstr ""
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "Növekményes szülő (nem kötelező)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "A növekményes szülő útvonalának abszolútnak kell lennie."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "Érvénytelen azonosító."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "Eszközök betöltése…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "Lemezképek betöltése…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "Tárolók betöltése…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
@@ -353,35 +353,35 @@ msgstr ""
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "Nincs kompatibilis eszköz"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "Nincs kompatibilis cél"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "Nincs tömörítés"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "Művelet"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "Művelet elfogadva: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "A művelet nem sikerült: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "Művelet "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "Művelet "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
@@ -397,27 +397,27 @@ msgstr ""
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "Egyszer használatos jelmondat"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "Titkosítás egyszer használatos jelmondattal"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "Jelmondatos titkosítás"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "Folyamat"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "Nem sikerült lekérdezni a folyamatot; a művelet továbbra is aktívként van nyilvántartva: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "Arányos visszaállítás kisebb lemezre"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
