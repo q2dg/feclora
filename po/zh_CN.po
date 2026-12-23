@@ -3245,19 +3245,19 @@ msgstr "存储库"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "无法加载仓库："
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "正在加载文件仓库和 S3 仓库…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "仓库"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "请求状态"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,59 +3265,59 @@ msgstr "恢复配置"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "结果"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "撤销"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "撤销 PXE 应答"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "轮换确认"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "轮换 TLS 密钥"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "保存首选项并继续"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "无法保存语言："
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "此屏幕尚未迁移。其操作仍可在生产界面中使用。"
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "秘密交付"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "部分"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "请选择具有 IPv4 地址的接口。"
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "选择仓库…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "选择服务器接口和 IPv4 地址。"
 
 #. English source: Server configuration
 msgid "server"
@@ -3325,167 +3325,167 @@ msgstr "服务器配置"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "服务器管理、TLS、PXE、应答发布/撤销以及 age 接收方管理。"
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "服务器管理错误："
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "请输入客户端接收方清单路径。"
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "请输入受保护的导出目录。"
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "服务器和客户端角色的可用性。"
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE 服务、TLS 身份和运行状况"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "受准确确认保护的初始设置和维护操作"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "身份和 TLS 证书"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "服务器接口"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "正在加载接口…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "服务器接收方"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "选择活动接口/地址…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "服务器状态"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "无法查询服务器状态："
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "服务"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "启动 PXE 服务"
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "状态"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "由本地 API 报告的状态。"
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "停止 PXE 服务"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "存储检测"
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "摘要"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "证书"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "客户端：已配置"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "客户端已配置"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "客户端：未配置"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "主机"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "接口"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "否"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "没有其他详细信息"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API 未报告任何服务。"
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API 未报告任何服务或证书。"
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "系统"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "正在查询系统状态…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "正在查询配置…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "正在查询服务…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "服务器：已配置"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "服务器已配置"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "服务器：未配置"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "服务"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "是"
 
 #. English source: System
 msgid "system"
@@ -3493,35 +3493,35 @@ msgstr "系统"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "由特权后端检测到的系统状态、服务和证书。"
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "配置、服务和证书"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "系统和服务状态明细。"
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "系统身份"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "来自特权后端的信息；此视图不会更改配置。"
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "系统服务"
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "系统状态"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "系统摘要"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,28 +3533,28 @@ msgstr "打开 root 终端"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "已发送 root 终端请求。"
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS 续订"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "请准确输入 RENEW SERVER CERTIFICATE。"
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "请准确输入 ROTATE SERVER TLS KEYPAIR。"
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "无人值守 PXE 应答"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "验证配置"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "验证结果"
