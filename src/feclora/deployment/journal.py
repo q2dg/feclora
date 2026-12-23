@@ -290,6 +290,11 @@ class DeploymentJournal:
                 continue
             mac = event.get("client_mac")
             if mac is None:
+                if event_kind in {
+                    "client_connected", "client_ready", "client_running",
+                    "client_progress", "client_result", "client_disconnected",
+                }:
+                    raise DeploymentJournalError("journal Client event has no client identity")
                 continue
             if (not isinstance(mac, str)
                     or not re.fullmatch(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", mac)):
