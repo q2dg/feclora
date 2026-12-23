@@ -2821,63 +2821,63 @@ msgstr "保護された認証情報ファイルをインポートし、そのラ
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "{provider} の定義を読み込みました。フォームで変更を保存してください。"
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "{provider} の定義を保存中…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "操作で利用できるリモートファイルおよび S3 リポジトリ。"
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "定義を編集"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "エンドポイント"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "エンドポイント URL（任意）"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "エクスポート"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "エクスポートする QCOW2 イメージ"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "S3 から旧 P2V バンドルをエクスポート"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "エクスポート元の S3 リポジトリ"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "エクスポートされた NFS パス、SMB 共有、または SSHFS パス"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "エクスポートされたパスまたはリソース"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "ID: 小文字、数字、ハイフン"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "識別子"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "インポート"
 
 #. English source: Import credential
 msgid "repo_import_credential"
