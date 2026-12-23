@@ -6,3 +6,4 @@ edk2-ovmf
 xorriso
 dracut
 
+gettext
