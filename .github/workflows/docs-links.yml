@@ -1,0 +1,35 @@
+name: Documentation link audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "*.md"
+      - "build/check_docs.py"
+      - ".github/workflows/docs-links.yml"
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentation-link-audit
+  cancel-in-progress: false
+
+jobs:
+  links:
+    name: Audit local and external documentation links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - name: Check local links and probe external URLs
+        run: python build/check_docs.py --check-external --external-timeout 15
