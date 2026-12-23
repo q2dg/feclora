@@ -945,31 +945,31 @@ msgstr ""
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "İstemciler"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "Dağıtım"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "Olaylar"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "Durum"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "Dağıtım geçmişi ve kalıcı olaylar."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "DeploymentJob UUID (yerel dosya için isteğe bağlı)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -2201,55 +2201,55 @@ msgstr ""
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "age parola ifadesi teslim edilemedi: "
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "Bekleyen bir age parola ifadesi yok."
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "Bu ortam gözetimsiz Live PXE İstemcisi değil."
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "Parola ifadesi zaten PXE çalışanına teslim edildi."
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "Bekleyen age parola ifadesini girin."
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "age isteği sorgulanamadı: "
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "age isteği durumu sorgulanıyor…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "PXE çalışanı tek kullanımlık age parola ifadesini bekliyor."
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "Yerel JSON dosyasının yolunu belirtin."
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "PXE yanıt işlemi tamamlanamadı: "
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "Yayınlama hazırlanamadı: "
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "Arka uç, yayınlamadan önce yanıtı ve etkin PXE durumunu doğrulayacak…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "PXE yanıtları için depolar yüklenemedi: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"

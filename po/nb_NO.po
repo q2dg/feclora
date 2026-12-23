@@ -945,31 +945,31 @@ msgstr ""
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "Klienter"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "Distribusjon"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "Hendelser"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "Status"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "Distribusjonshistorikk og lagrede hendelser."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "DeploymentJob UUID (valgfritt for lokal fil)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -2201,55 +2201,55 @@ msgstr ""
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Kunne ikke levere age-passordfrasen: "
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "Ingen ventende age-passordfrase."
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "Dette miljøet er ikke en uovervåket Live PXE-klient."
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "Passordfrasen er allerede levert til PXE-arbeideren."
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "Angi den ventende age-passordfrasen."
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "Kunne ikke spørre etter age-forespørselen: "
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "Spør etter status for age-forespørsel…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "PXE-arbeideren venter på en engangs age-passordfrase."
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "Angi den lokale JSON-filbanen."
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "Kunne ikke fullføre PXE-svaroperasjonen: "
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "Kunne ikke klargjøre publisering: "
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "Backend validerer svaret og aktiv PXE-status før publisering…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "Kunne ikke laste lagre for PXE-svar: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
