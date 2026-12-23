@@ -2561,71 +2561,71 @@ msgstr "選択した操作で必要な正確なフレーズ"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "デプロイジョブ定義の作成 / インポート"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "ジョブ定義"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "定義は JSON オブジェクトである必要があります。"
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "デプロイサービス"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "定義をダウンロードして検証中。サービスは起動しません…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "実行"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "アクションを実行"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "ファイルを読み取れませんでした: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "宛先"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "イメージ / ソース"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "操作"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "転送方式"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "保存されたリモートジョブとクライアントの状態。"
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "定義をインポート"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "ローカルパス / URL / 相対パス"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "インポート元"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "ローカルファイル|HTTP/HTTPS URL|マウント済みリポジトリ|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
