@@ -15,6 +15,12 @@ heading_anchors = VALIDATOR.heading_anchors
 source_candidate = VALIDATOR.source_candidate
 without_code = VALIDATOR.without_code
 check_external_url = VALIDATOR.check_external_url
+TRACE_SPEC = spec_from_file_location("feclora_traceability_validator", ROOT / "build/check_feature_traceability.py")
+if TRACE_SPEC is None or TRACE_SPEC.loader is None:
+    raise RuntimeError("could not load feature traceability validator")
+TRACEABILITY = module_from_spec(TRACE_SPEC)
+TRACE_SPEC.loader.exec_module(TRACEABILITY)
+feature_table_errors = TRACEABILITY.feature_table_errors
 
 
 class DocumentationValidatorTests(unittest.TestCase):
@@ -50,6 +56,12 @@ class DocumentationValidatorTests(unittest.TestCase):
     def test_code_fences_are_excluded_from_documentation_link_scan(self):
         source = "Visible [link](docs/BUILD.md)\n\n```text\n[not a link](missing.md)\n```"
         self.assertEqual(without_code(source).strip(), "Visible [link](docs/BUILD.md)")
+
+    def test_feature_rows_must_remain_in_one_markdown_table(self):
+        valid = ["| F01 | first |", "| F02 | second |"]
+        split = ["| F01 | first |", "", "| F02 | second |"]
+        self.assertEqual(feature_table_errors(valid), [])
+        self.assertEqual(len(feature_table_errors(split)), 1)
 
     def test_duplicate_heading_anchors_are_numbered(self):
         anchors = heading_anchors("# Setup\n\n## Setup\n\n## Setup")
