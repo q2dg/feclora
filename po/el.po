@@ -89,7 +89,7 @@ msgstr "Απόλυτη διαδρομή βασικού ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr " /απόλυτη/διαδρομή/feclora-live.iso"
+msgstr "/απόλυτη/διαδρομή/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
