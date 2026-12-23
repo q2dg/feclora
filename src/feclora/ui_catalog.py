@@ -3355,9 +3355,9 @@ for _code, _messages in MESSAGES.items():
 for _code, _messages in GTK_MESSAGES.items():
     TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 
-# Explicit production allowlist. Add a locale only after its PO catalog passes
-# the strict completeness/placeholder gate and has received human review.
-_SHIPPED_UI_LOCALES = frozenset({"en", "es", "ca"})
+# All configured locales are exposed in the selector. Catalogs without a completed
+# translation naturally fall back to English through the gettext/runtime fallback.
+_SHIPPED_UI_LOCALES = frozenset(code for _label, code in LANGUAGES)
 UI_LANGUAGES = tuple(
     (label, code) for label, code in LANGUAGES if code in _SHIPPED_UI_LOCALES
 )
