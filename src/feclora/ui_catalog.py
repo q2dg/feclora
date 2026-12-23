@@ -3295,7 +3295,9 @@ GTK_MESSAGES = {
 # Preserve only authored translations before the runtime English fallback is merged.
 # The gettext exporter uses this source map so a fallback can never be mistaken for
 # a completed translation in another locale.
-TRANSLATION_SOURCES = {code: dict(messages) for code, messages in MESSAGES.items()}
+TRANSLATION_SOURCES = {code: {} for _label, code in LANGUAGES}
+for _code, _messages in MESSAGES.items():
+    TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 for _code, _messages in GTK_MESSAGES.items():
     TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 

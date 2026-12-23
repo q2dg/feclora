@@ -24,11 +24,12 @@ class GettextCatalogTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertIn("nplurals=", EXPORTER.plural_forms(language))
 
-    def test_source_catalogs_preserve_only_authored_translations(self):
-        self.assertEqual(set(TRANSLATION_SOURCES), {"en", "es", "ca"})
+    def test_source_catalogs_cover_all_supported_languages_without_fallback(self):
+        self.assertEqual(set(TRANSLATION_SOURCES), {code for _label, code in LANGUAGES})
         self.assertTrue(TRANSLATION_SOURCES["en"])
         self.assertTrue(TRANSLATION_SOURCES["es"])
         self.assertTrue(TRANSLATION_SOURCES["ca"])
+        self.assertTrue(all(not TRANSLATION_SOURCES[code] for code in {"gl", "eu", "fr", "de", "it", "pt", "pt_BR", "zh_CN", "pl", "nl", "ko", "el", "cs", "sv", "fi", "hu", "bg", "nb_NO", "ru", "tr", "ar", "ja"}))
 
     def test_po_export_round_trips_quotes_and_newlines(self):
         source = {"sample_key": 'A "quoted" value\\nwith a second line'}
