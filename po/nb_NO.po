@@ -185,35 +185,35 @@ msgstr "Velg et kompatibelt bilde."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "Velg et kompatibelt mål."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "Komprimering"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "Bekreftelse og generering"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "Destruktive handlinger krever den nøyaktige frasen som er knyttet til målet."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "Skriv nøyaktig: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "Velg et mål eller et bilde for å vise den nøyaktige frasen"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "ddrescue-gjenoppretting"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "Bygg distribusjonspakke"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
@@ -221,11 +221,11 @@ msgstr ""
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "Ugyldig DeploymentJob-JSON: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob må være et JSON-objekt."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
@@ -233,23 +233,23 @@ msgstr "Lokal avbildning, gjenoppretting og kloning. Destruktive skrivinger krev
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "Bekreftelse av destruktiv handling"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "Oppdaget {label}: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "Støttede enheter"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "Velg en hel disk og angi en gyldig gjenopprettings-ID."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "Disker"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
