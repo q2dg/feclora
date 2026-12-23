@@ -1241,15 +1241,15 @@ msgstr ""
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "Състояние на операцията"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "Проверена инспекция на дискови образи, преглед на файлови системи и извличане на дялове."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "Дял"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
@@ -1257,7 +1257,7 @@ msgstr ""
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "Път в файловата система"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
@@ -1273,7 +1273,7 @@ msgstr ""
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "Хранилище"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
@@ -1281,15 +1281,15 @@ msgstr ""
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "Заявка за извличане на дял…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "Резултат и активност"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "Състояние на операциите и съдържание на проверената директория."
 
 #. English source: S3
 msgid "image_s3_suffix"
@@ -1297,39 +1297,39 @@ msgstr ""
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "Безопасно изтегляне"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "Изберете дисков образ."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "Изберете дял…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "Първо проверете образа…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "Изберете дял от проверената таблица."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "Изходен файл (абсолютен път)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "Стартиране на извличането"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "Заявеното състояние не съответства на извличането {operation_id}; заявката ще бъде повторена."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "Върнатото състояние принадлежи на друга операция."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
@@ -1337,7 +1337,7 @@ msgstr ""
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "Проверена таблица"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
@@ -1345,7 +1345,7 @@ msgstr ""
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "Проверка на пълната цялост"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
@@ -1357,7 +1357,7 @@ msgstr "Дискови образи"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "Първоначална настройка"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
