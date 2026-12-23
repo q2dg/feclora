@@ -6,6 +6,7 @@ mounts an untrusted guest filesystem or exposes a loop/NBD device.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import posixpath
@@ -226,13 +227,32 @@ def _prepare_image(
     if shutil.disk_usage(temporary).free < manifest.source_size_bytes:
         raise ImageBrowserError("insufficient temporary storage to decode the RAW image")
     staged = temporary / "disk.raw"
+    cached_digest = temporary / "disk.raw.sha256"
     try:
-        if os.path.lexists(staged):
-            cached = os.lstat(staged)
-            if (stat.S_ISREG(cached.st_mode) and cached.st_uid == os.geteuid()
-                    and cached.st_size == manifest.source_size_bytes):
-                return staged, "raw"
-            os.unlink(staged)
+        if os.path.lexists(staged) or os.path.lexists(cached_digest):
+            try:
+                cached = os.lstat(staged)
+                digest_info = os.lstat(cached_digest)
+                if (stat.S_ISREG(cached.st_mode) and cached.st_uid == os.geteuid()
+                        and cached.st_size == manifest.source_size_bytes
+                        and stat.S_ISREG(digest_info.st_mode)
+                        and digest_info.st_uid == os.geteuid()
+                        and digest_info.st_size == 65):
+                    fd = os.open(cached_digest, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+                    with os.fdopen(fd, "r", encoding="ascii") as digest_file:
+                        expected_digest = digest_file.read(66)
+                    if (len(expected_digest) == 65 and expected_digest.endswith("\\n")
+                            and all(char in "0123456789abcdef" for char in expected_digest[:-1])):
+                        digest = hashlib.sha256()
+                        with staged.open("rb") as cached_file:
+                            for chunk in iter(lambda: cached_file.read(1024 * 1024), b""):
+                                digest.update(chunk)
+                        if digest.hexdigest() == expected_digest[:-1]:
+                            return staged, "raw"
+            except (OSError, UnicodeError):
+                pass
+            staged.unlink(missing_ok=True)
+            cached_digest.unlink(missing_ok=True)
         partial = temporary / f"disk.raw.{uuid.uuid4().hex}.partial"
         with _verified_artifact_stream(str(repository), artifact, age_identity_file) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes)
@@ -250,7 +270,17 @@ def _prepare_image(
         if partial.stat().st_size != manifest.source_size_bytes:
             raise ImageBrowserError("decoded RAW image size does not match the manifest")
         os.chmod(partial, 0o600)
+        digest = hashlib.sha256()
+        with partial.open("rb") as decoded_file:
+            for chunk in iter(lambda: decoded_file.read(1024 * 1024), b""):
+                digest.update(chunk)
+        digest_temp = temporary / f"disk.raw.sha256.{uuid.uuid4().hex}.partial"
+        with digest_temp.open("x", encoding="ascii") as digest_file:
+            digest_file.write(digest.hexdigest() + "\\n")
+            digest_file.flush()
+            os.fsync(digest_file.fileno())
         os.replace(partial, staged)
+        os.replace(digest_temp, cached_digest)
     except Exception as exc:
         try:
             if "partial" in locals():
