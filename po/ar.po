@@ -537,83 +537,83 @@ msgstr "استعادة القسم"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "استعادة نظام ملفات Stratis"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "أهداف الاستعادة · الأقراص"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "أهداف الاستعادة · الأقسام"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "النتيجة"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "استئناف الاسترداد الحالي (mapfile)"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "استئناف الاسترداد"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "استعادة تتبّع العملية "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "عدد محاولات الإعادة (ثابت)"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "اختر صورة ومستودعًا صالحين."
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "المصدر"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "اختر قرص مصدر صالحًا."
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "اختر قرص مصدر وأدخل معرّف صورة صالحًا."
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "المصدر والوجهة والصورة"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "بدء التقاط القرص"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "بدء الالتقاط: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "بدء الاستنساخ"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "بدء استرداد ddrescue"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "بدء العملية"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "بدء الاستعادة"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "أنظمة ملفات Stratis XFS"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"

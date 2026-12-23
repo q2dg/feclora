@@ -537,83 +537,83 @@ msgstr "Възстановяване на дял"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "Възстановяване на Stratis файлова система"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "Цели за възстановяване · дискове"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "Цели за възстановяване · дялове"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "Резултат"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "Продължаване на съществуващо възстановяване (mapfile)"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "Продължаване на възстановяването"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "Възстановяване на проследяването на операцията "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "Повторни опити (фиксиран брой)"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "Изберете валиден образ и хранилище."
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "Източник"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "Изберете валиден изходен диск."
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "Изберете изходен диск и въведете валиден идентификатор на образ."
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "Източник, цел и образ"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "Стартиране на заснемане на диск"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "Стартиране на заснемането: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "Стартиране на клониране"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "Стартиране на възстановяване с ddrescue"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "Стартиране на операция"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "Стартиране на възстановяване"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Stratis XFS файлови системи"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
