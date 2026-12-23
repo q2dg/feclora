@@ -5,7 +5,7 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed commit:** [`9e10e8d4177df4e8814f9375c32809adab58a112`](https://github.com/q2dg/feclora/commit/9e10e8d4177df4e8814f9375c32809adab58a112)
+- **Reviewed commit:** [`6c38140884216cc5473505dbde9fdfd2c6cf486e`](https://github.com/q2dg/feclora/commit/6c38140884216cc5473505dbde9fdfd2c6cf486e)
 - **Review date:** 2026-12-23
 - **Confirmed defects from the reviews recorded below:** none.
 - **Open, actionable findings:** none currently established.
@@ -51,6 +51,7 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-23 · `8c5113f` | Remote repositories and credentials: SSHFS, NFS, SMB, S3, mount leases, credential lifecycle and P2V staging | No reproducible defect confirmed in the inspected paths. |
 | 2026-12-23 · `8c5113f` | Persistent job creation/import, journal reconstruction, state transitions, start/stop/cancel, reconciliation and client runtime | No reproducible defect confirmed. Reconciliation marks interrupted work failed after explicit operator confirmation; it does not restart writes. |
 | 2026-12-23 · `9e10e8d` | PXE integration: DHCP/iPXE handoff, BIOS/UEFI TFTP assets, Live HTTP staging, admission limits, answer validation/publication/revocation, report ingestion and service lifecycle | No reproducible defect confirmed in the inspected paths. Failure paths and publication ordering were inspected; no real PXE network boot or multi-client run was performed. |
+| 2026-12-23 · `6c38140` | PXE network boundary: interface/address discovery, dnsmasq/Caddy preflight, temporary firewalld zone creation/adoption/rollback, and runtime service interaction | No actionable defect confirmed in the inspected paths. Validation used repository code and unit-test inspection; firewalld behavior was not exercised on a live host. |
 
 ## CI and verification evidence
 
