@@ -2561,71 +2561,71 @@ msgstr "Точната фраза, изисквана от избраното д
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Създаване / импортиране на дефиниция за задача за разгръщане"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "Дефиниция на задачата"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "Дефиницията трябва да е JSON обект."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Услуга за разгръщане"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Изтегляне и проверка на дефиницията; няма да бъде стартирана услуга…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Изпълнение"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "Изпълнение на действие"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Неуспешно прочитане на файла: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Цел"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "Образ / източник"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "Операция"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Транспорт"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Запазени отдалечени задачи и състоянието на техните клиенти."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Импортиране на дефиниция"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Локален път / URL / относителен път"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "Източник за импортиране"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Локален файл|HTTP/HTTPS URL|Монтирано хранилище|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
