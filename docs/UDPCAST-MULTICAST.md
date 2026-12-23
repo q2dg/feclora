@@ -48,7 +48,7 @@ restore workflow has completed and recorded its per-client result.
 
 ## Network contract
 
-- Data and rendezvous groups are distinct IPv4 multicast addresses.
+- Data and rendezvous groups must be distinct administratively scoped IPv4 multicast addresses in `239.0.0.0/8`. Feclora derives the rendezvous group deterministically from the adjacent address, including a downward step at the upper boundary.
 - Portbase is even; UDPcast uses portbase and portbase+1. Both peers must use
   the same portbase.
 - TTL defaults to 1; increase only after explicit multicast-routing review.
