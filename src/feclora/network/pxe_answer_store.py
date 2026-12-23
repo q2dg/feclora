@@ -1,15 +1,15 @@
 """Publish validated, job-scoped PXE JSON answers into the Caddy document root."""
 from __future__ import annotations
 
+import fcntl
 import ipaddress
 import json
 import os
 import shutil
 import stat
 import tempfile
-import fcntl
-from contextlib import contextmanager
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 from feclora.network.pxe_answer import PXEAnswerError, parse_pxe_answer
