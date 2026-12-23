@@ -2501,63 +2501,63 @@ msgstr "Oppdater status"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "Handling"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "Armer jobb"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "Avbryt jobb"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "Ekstern handling ble ikke fullført: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "Avstem jobb"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "Utfører {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "Start tjeneste"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "Spør etter status"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "Stopp tjeneste"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "Kontroller status|Start tjeneste|Oppdater status|Armer jobb|Avbryt jobb|Stopp tjeneste|Avstem avbrutt operasjon"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "Jobben må opprettes; skriv nøyaktig: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "Backendet returnerte ikke en gyldig definisjon."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "Kontrollerer aktive arbeidere og klienter før stopp…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "Bekreftelse"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "Den nøyaktige frasen som kreves for den valgte handlingen"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
