@@ -1373,15 +1373,15 @@ msgstr "影響を受けたレコードは、手動で検査するまで再開ま
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "インベントリ API はストレージデバイスを報告しませんでした。"
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "検出されたデバイス"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "検出されたデバイスとその下位コンポーネント。"
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "その他の運用画面は今後の更新で翻訳します。"
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "リース期間"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "ローカルファイル"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "ローカル状態の照会"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "ローカルパス / URL / リポジトリ相対パス"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "メンテナンス"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "最大期間"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "マルチキャスト"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "プロファイルはアクティブで、選択したインターフェ
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "プロファイルを読み込み中…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "インターフェースとアドレスを選択…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "インターフェースとアドレスを選択…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "アクティブなプロファイルを選択…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "アクティブなプロファイルと、そのインターフェース上の IPv4 アドレスを選択してください。"
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "公開は要求されていません。"
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "ワンタイム age パスフレーズ"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
