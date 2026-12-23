@@ -112,6 +112,8 @@ for grub_cfg in \
     sed -i 's/^set timeout_style=.*/set timeout_style=hidden/' "${grub_cfg}"
   fi
 done
+# Compile only locales whose authored catalogs passed the completeness gate.
+python3 "${ROOT_DIR}/build/compile_translations.py"
 cp -a "${ROOT_DIR}/src/feclora" "${APP_STAGE}/src/feclora"
 
 # The Anaconda build VM runs privileged %post scripts over the target root.
