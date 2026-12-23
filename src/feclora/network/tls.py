@@ -94,6 +94,10 @@ def connect_tls(
         except socket.timeout:
             continue
     try:
+        # create_connection leaves the socket at its short polling timeout.
+        # Restore the intended I/O timeout before wrap_socket performs the TLS
+        # handshake; setting it only afterwards makes slow handshakes fail.
+        raw.settimeout(io_timeout)
         wrapped = context.wrap_socket(raw, server_hostname=host)
         wrapped.settimeout(io_timeout)
         verify_peer_identity(wrapped, expected_peer_identity)
