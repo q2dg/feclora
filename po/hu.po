@@ -1117,11 +1117,11 @@ msgstr "Letöltés ide: ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "A háttérrendszer érvénytelen letöltési adatokat adott vissza."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "A fájl letöltése nem sikerült: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
@@ -1205,35 +1205,35 @@ msgstr "Katalógus betöltése"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "A kiválasztott tárolóban elérhető lemezképek lekérdezése."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Lemezképek betöltése…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Tárolók betöltése…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Helyi tároló"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "A háttérrendszer nem adott vissza operation_id értéket."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Nincsenek lemezképek"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Ez a tároló még nem tartalmaz megvizsgálható lemezképeket."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Nincsenek elérhető lemezképek"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
