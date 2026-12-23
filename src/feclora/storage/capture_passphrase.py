@@ -101,6 +101,9 @@ def consume(operation_id: str, *, timeout: float = 120.0, poll_interval: float =
             if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
                     or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024):
                 raise CapturePassphraseError("volatile passphrase file has unsafe type, owner, mode or size")
+            # Claim before reading: a worker crash after obtaining the secret
+            # must not leave the same passphrase available to a second worker.
+            os.unlink(path)
             chunks = []
             total = 0
             while True:
@@ -117,7 +120,6 @@ def consume(operation_id: str, *, timeout: float = 120.0, poll_interval: float =
                 raise CapturePassphraseError("volatile passphrase is not valid UTF-8") from exc
             if (not value or any(char in value for char in "\r\n\x00")):
                 raise CapturePassphraseError("volatile passphrase is empty or contains a line break")
-            os.unlink(path)
             return value
         finally:
             os.close(fd)
