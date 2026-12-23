@@ -47,7 +47,7 @@ def main() -> int:
             errors.append(f"{INDEX.name}:{line_number}: duplicate feature ID {identifier}")
         identifiers.add(identifier)
         paths = re.findall(r"`([^`]+)`", line)
-        source_paths = [value for value in paths if value.startswith(("src/", "build/", "kickstart/", "docs/"))]
+        source_paths = [value for value in paths if value.startswith(("feclora/", "build/", "docs/"))]
         test_paths = [value for value in paths if value.startswith("tests/")]
         if not source_paths or not test_paths:
             errors.append(f"{INDEX.name}:{line_number}: feature needs source and automated-test references")

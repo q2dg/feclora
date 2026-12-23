@@ -30,7 +30,7 @@ jobs:
       - name: Assemble isolated Pages source
         run: |
           set -euo pipefail
-          site_source="$RUNNER_TEMP/feclora-pages"
+          site_source="$GITHUB_WORKSPACE/.pages-source"
           mkdir -p "$site_source/assets"
           cp -a website/. "$site_source/"
           find docs -maxdepth 1 -type f -name '*.md' ! -name 'index.md' \
@@ -43,7 +43,7 @@ jobs:
       - name: Build isolated project website and documentation
         uses: actions/jekyll-build-pages@v1
         with:
-          source: ${{ runner.temp }}/feclora-pages
+          source: .pages-source
           destination: ./_site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
