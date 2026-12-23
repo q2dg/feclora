@@ -160,7 +160,7 @@ class LocalOperationStoreTests(unittest.TestCase):
                 )
                 if field == "parent_path":
                     params["parent_path"] = "/mnt/restore/previous"
-                params[field] = "/mnt/invalid\\x00suffix"
+                params[field] = "/mnt/invalid\x00suffix"
                 with self.assertRaisesRegex(LocalOperationError, "absolute normalized path"):
                     validate_definition({
                         "schema_version": 1,
