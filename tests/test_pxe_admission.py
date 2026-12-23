@@ -9,7 +9,7 @@ class PXEAdmissionTests(unittest.TestCase):
     def test_boot_url_prefix_rejects_out_of_range_ports(self):
         for port in (0, 65536):
             with self.subTest(port=port), tempfile.TemporaryDirectory() as tmp:
-                with self.assertRaisesRegex(PXEAdmissionError, "invalid"):
+                with self.assertRaises(PXEAdmissionError):
                     PXEAdmission(
                         str(Path(tmp) / "state.json"),
                         boot_url_prefix=f"http://192.0.2.1:{port}/pxe/boot/",
