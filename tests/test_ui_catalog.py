@@ -4,7 +4,6 @@ from pathlib import Path
 
 from feclora.ui_catalog import (
     CLIENT_JOB_COMPRESSION,
-    KEYMAPS,
     KEYBOARD_LAYOUTS,
     LANGUAGES,
     UI_LANGUAGES,
@@ -14,6 +13,7 @@ from feclora.ui_catalog import (
     PAGES,
     PAGE_MESSAGE_KEYS,
 )
+from feclora.system_preferences import KEYMAPS
 
 
 class UICatalogTests(unittest.TestCase):
