@@ -1073,47 +1073,47 @@ msgstr "Bla gjennom katalog"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "Kunne ikke bla gjennom avbildningen: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "Bla gjennom og last ned"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "Blar gjennom"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "Avbrytelse"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "Avbryt utpakking"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "Lager og avbildning"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "Velg et lager og en tilgjengelig diskavbildning."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "Kunne ikke laste katalogen"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Kontroller lageret og velg det på nytt for å prøve igjen."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Diskavbildning"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Last ned til ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
