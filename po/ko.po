@@ -1673,7 +1673,7 @@ msgstr "작업 "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr "이(가) 취소되었습니다."
+msgstr " 이(가) 취소되었습니다."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
