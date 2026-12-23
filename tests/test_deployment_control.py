@@ -812,6 +812,14 @@ class ControlFramingTests(unittest.TestCase):
         with self.assertRaisesRegex(DeploymentControlError, "duplicate"):
             receive_control_message(fake)
 
+    def test_rejects_nonstandard_json_numeric_constants(self):
+        for constant in (b"NaN", b"Infinity", b"-Infinity"):
+            with self.subTest(constant=constant):
+                payload = b'{"type":"progress","value":' + constant + b"}"
+                fake = FakeSocket(struct.pack("!I", len(payload)) + payload)
+                with self.assertRaisesRegex(DeploymentControlError, "non-standard JSON constant"):
+                    receive_control_message(fake)
+
     def test_inspect_deployment_job_does_not_send_client_ready(self):
         job = make_job()
         fake = FakeSocket(frame({
