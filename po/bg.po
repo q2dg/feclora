@@ -945,31 +945,31 @@ msgstr ""
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "Клиенти"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "Разгръщане"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "Събития"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "Състояние"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "История на разгръщанията и съхранените събития."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "UUID на DeploymentJob (незадължително за локален файл)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -2201,55 +2201,55 @@ msgstr ""
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Неуспешно предаване на паролата за age: "
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "Няма чакаща парола за age."
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "Тази среда не е unattended Live PXE клиент."
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "Паролата вече е предадена на PXE работника."
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "Въведете чакащата парола за age."
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "Неуспешна заявка за състоянието на age: "
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "Заявка за състоянието на age…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "PXE работникът чака еднократна парола за age."
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "Посочете локалния път до JSON файла."
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "Неуспешно изпълнение на операцията с PXE отговор: "
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "Неуспешна подготовка за публикуване: "
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "Бекендът ще провери отговора и активното PXE състояние преди публикуване…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "Неуспешно зареждане на хранилищата за PXE отговори: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
