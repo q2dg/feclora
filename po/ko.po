@@ -3061,67 +3061,67 @@ msgstr "제거하려면: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "기존 자격 증명 교체"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "교체"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "결과"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "저장소 작업 실행"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3는 정의 확인 또는 제거만 지원합니다."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3 자격 증명"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "인증은 이전에 가져온 S3 자격 증명을 참조합니다. 여기에 비밀 정보를 입력하지 마세요."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3 저장소 ID"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "S3 정의를 불러왔습니다. S3 양식에서 변경 사항을 저장하세요."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "읽기 전용 S3 저장소"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3 저장소"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3 ID, 리전, 버킷 및 자격 증명이 필요하며 유효해야 합니다."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "S3 정의 저장 중…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "정의 저장"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "S3 정의 저장"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "SSHFS 정의 저장"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
