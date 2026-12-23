@@ -78,7 +78,7 @@ def get_keyboard_layout() -> dict[str, Any]:
                 and info.st_uid == 0 and info.st_size <= 4096):
             content = KEYBOARD_CONFIG.read_text(encoding="ascii")
             for line in content.splitlines():
-                match = re.fullmatch(r"FECLORA_KEYBOARD_LAYOUT=([a-z-]{2,8})", line)
+                match = re.fullmatch(r"FECLORA_KEYBOARD_LAYOUT=([A-Za-z0-9_-]{2,16})", line)
                 if match and match.group(1) in KEYMAPS:
                     selected = match.group(1)
                     break
