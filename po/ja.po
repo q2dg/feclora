@@ -2629,67 +2629,67 @@ msgstr "ローカルファイル|HTTP/HTTPS URL|マウント済みリポジト�
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "定義をインポートして検証"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "定義をインポートしました。内容を確認し、明示的に保存してください。"
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "ジョブを中断する必要があります。次を正確に入力: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "無効なジョブまたは操作です。"
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "無効な JSON: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "ジョブを読み込み中…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "操作は実行されませんでした。"
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "接続中のクライアントはありません"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "パスまたは URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "リモートジョブ"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "リポジトリ"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "リポジトリと相対パスを選択してください。"
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "結果"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "定義を保存"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "SCP には、保護された SSH 認証情報を持つ SSHFS リポジトリが必要です。"
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "ジョブを選択…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
