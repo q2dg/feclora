@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate local links and guide-card assets in the Jekyll documentation tree.
+"""Validate local links and guide-card assets in project Markdown documentation.
 
 This deliberately checks local source paths only. External URLs are not probed,
 so a transient provider outage cannot make the documentation build flaky.
