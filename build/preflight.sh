@@ -16,7 +16,7 @@ fail() {
 usage() {
   cat <<'EOF'
 Usage:
-  FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso make preflight
+  FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso make -f build/Makefile preflight
 
 Environment:
   FEDORA_INSTALL_ISO   Fedora DVD installer ISO (required).
@@ -50,11 +50,11 @@ fi
   fail "The current Kickstart baseline is Fedora 45; FECLORA_RELEASEVER=$RELEASEVER is inconsistent."
 
 if [[ "$EUID" -ne 0 ]]; then
-  fail "Run preflight as root, for example: sudo -E make preflight FEDORA_INSTALL_ISO=..."
+  fail "Run preflight as root, for example: sudo -E make -f build/Makefile preflight FEDORA_INSTALL_ISO=..."
 fi
 
 for cmd in livemedia-creator mkksiso qemu-system-x86_64 sha256sum xorriso lsinitrd; do
-  command -v "$cmd" >/dev/null 2>&1 || fail "Required command not found: $cmd (install make deps)."
+  command -v "$cmd" >/dev/null 2>&1 || fail "Required command not found: $cmd (install make -f build/Makefile deps)."
 done
 
 [[ -c /dev/kvm ]] || fail "/dev/kvm is unavailable; enable hardware virtualization and install/configure KVM."

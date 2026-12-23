@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes shellcheck age zstd lz4 gettext
       - name: Run project validation
-        run: make validate
+        run: make -f build/Makefile validate
       - name: Check VM test scripts
         run: bash -n tests/vm/*.sh
       - name: Run ShellCheck
@@ -43,4 +43,4 @@ jobs:
           shellcheck build/*.sh
           shellcheck -S error feclora/data/feclora-gtk-ready feclora/data/feclora-api tests/vm/*.sh
       - name: Check Makefile help
-        run: make help
+        run: make -f build/Makefile help

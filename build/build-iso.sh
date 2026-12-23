@@ -57,7 +57,7 @@ done
 RESULT_DIR="$(realpath -m -- "${RESULT_DIR}")"
 if [[ -e "${RESULT_DIR}" ]]; then
   echo "Output directory already exists: ${RESULT_DIR}" >&2
-  echo "Move it aside or run 'make clean' before building again." >&2
+  echo "Move it aside or run 'make -f build/Makefile clean' before building again." >&2
   exit 1
 fi
 

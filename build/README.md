@@ -24,7 +24,7 @@ necessary:
 
 ```bash
 sudo env FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso \
-  FECLORA_BUILD_VCPUS=8 FECLORA_BUILD_RAM=8192 make build
+  FECLORA_BUILD_VCPUS=8 FECLORA_BUILD_RAM=8192 make -f build/Makefile build
 ```
 
 The Live ISO defaults to SELinux permissive while continuing to record AVC
@@ -32,7 +32,7 @@ denials. To build an enforcing image instead:
 
 ```bash
 sudo env FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso \
-  FECLORA_SELINUX_PERMISSIVE=0 make build
+  FECLORA_SELINUX_PERMISSIVE=0 make -f build/Makefile build
 ```
 
 The default adds `enforcing=0` to the ISO's BIOS and UEFI kernel command lines.
@@ -44,7 +44,7 @@ provided. It must be reachable from the QEMU installer environment:
 
 ```bash
 sudo env FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso \
-  FECLORA_BUILD_PROXY=http://127.0.0.1:3128 make build
+  FECLORA_BUILD_PROXY=http://127.0.0.1:3128 make -f build/Makefile build
 ```
 
 For a proxy running on the host, ensure the guest can reach it; guest loopback
@@ -64,11 +64,11 @@ network-side RPM cache or mirror.
 Run the complete repository validation before building:
 
 ```bash
-make validate
+make -f build/Makefile validate
 ```
 
-`make validate` runs project-input and documentation checks, Python compilation
-and hardware-independent unit tests. Use `make test` only when you want to
+`make -f build/Makefile validate` runs project-input and documentation checks, Python compilation
+and hardware-independent unit tests. Use `make -f build/Makefile test` only when you want to
 rerun the unit tests independently. GitHub Actions also runs Bash syntax
 checks and ShellCheck. A passing CI run does not prove that an ISO can be built
 or booted.
@@ -86,7 +86,7 @@ Obtain the Fedora 45 x86_64 **DVD installation ISO** and verify its checksum
 against Fedora's published checksum. Then run:
 
 ```bash
-sudo env FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso make build
+sudo env FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso make -f build/Makefile build
 ```
 
 The script runs host preflight, stages the Python package into the installer

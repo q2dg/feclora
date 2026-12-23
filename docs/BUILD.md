@@ -25,7 +25,7 @@ Lorax, xorriso and enough free space for the installer ISO and build tree.
 Install dependencies with:
 
 ```bash
-make deps
+make -f build/Makefile deps
 ```
 
 Create the standard-library test environment:
@@ -52,14 +52,14 @@ Update and test the baseline before substituting a different release.
 Run the complete hardware-independent validation suite and build preflight:
 
 ```bash
-make validate
-make preflight FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
-make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
+make -f build/Makefile validate
+make -f build/Makefile preflight FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
+make -f build/Makefile build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 ```
 
-`make validate` reports translation coverage for all 25 target locales, checks every PO file with GNU `msgfmt` (including format placeholders), verifies that all 25 catalogs are complete and placeholder-safe, and compiles the catalogs in check-only mode. All 25 locales are exposed in the GTK language selector; linguistic review can continue without hiding a locale.
+`make -f build/Makefile validate` reports translation coverage for all 25 target locales, checks every PO file with GNU `msgfmt` (including format placeholders), verifies that all 25 catalogs are complete and placeholder-safe, and compiles the catalogs in check-only mode. All 25 locales are exposed in the GTK language selector; linguistic review can continue without hiding a locale.
 
-`make validate` checks native Wayland configuration, Fedora package selection,
+`make -f build/Makefile validate` checks native Wayland configuration, Fedora package selection,
 tty1/tty2 ownership, Python source compilation and hardware-independent unit
 tests. GitHub Actions runs this suite exclusively on Python 3.15, matching the Fedora 45 system-Python baseline. Python 3.12 and 3.14 are not CI targets. It does not build an ISO or
 certify the runtime on physical hardware.

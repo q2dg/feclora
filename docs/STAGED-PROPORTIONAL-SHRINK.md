@@ -42,7 +42,7 @@ The function is deliberately limited:
 
 Automated unit tests use an injected command runner to exercise loop mapping
 validation, filesystem-type rejection, digest mismatch, shrink command
-construction and detach behavior. They run as part of `make validate`; this
+construction and detach behavior. They run as part of `make -f build/Makefile validate`; this
 does not replace acceptance on disposable media.
 
 
@@ -65,7 +65,7 @@ the RAW image, or write a destination disk.
 
 NTFS unit tests use an injected command runner and cover the loop mapping,
 filesystem signature, live minimum-size guard, source digest and detach path.
-They run as part of `make validate`; disposable-media acceptance remains a
+They run as part of `make -f build/Makefile validate`; disposable-media acceptance remains a
 separate operator task.
 
 
@@ -117,7 +117,7 @@ This API is deliberately separate from the existing manifest-based
 build an ISO, or act as a PXE proxy.
 Automated unit tests cover confirmation, staging digest, exact capacity,
 device-identity recheck, write/read-back flow and read-back mismatch. They run
-as part of `make validate`; destructive-media acceptance remains a separate
+as part of `make -f build/Makefile validate`; destructive-media acceptance remains a separate
 operator task.
 
 
@@ -148,7 +148,7 @@ and safety immediately before writing.
 This interactive path is for proportional GPT restore only. It does not add
 a PXE proxy or an artifact relay. It does not modify the original source disk
 or repository artifact. No ISO build is part of this workflow. Its
-hardware-independent unit tests run as part of `make validate`; disposable-
+hardware-independent unit tests run as part of `make -f build/Makefile validate`; disposable-
 media and ISO acceptance remain separate operator tasks.
 
 

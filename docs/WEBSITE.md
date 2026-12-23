@@ -34,7 +34,7 @@ minutes after the deployment job succeeds.
 
 Before Jekyll builds the site, the Pages workflow runs
 `build/check_docs.py --check-external`. The general CI workflow runs the local
-source-tree checks through `make validate`. The link validator scans both
+source-tree checks through `make -f build/Makefile validate`. The link validator scans both
 `website/` and `docs/`, resolving website links to the canonical documentation
 and shared illustration assets. The validator checks Markdown and
 HTML links/assets, resolves Jekyll `.html` links to their Markdown source pages,

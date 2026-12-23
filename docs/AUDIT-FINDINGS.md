@@ -64,7 +64,7 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 
 At the time of this review, the GitHub Actions results inspected reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. The Pages workflow also completed successfully, including its route checks.
 
-These are CI results reported by GitHub Actions; the audit did **not** independently run the test suite or `make validate` in a local checkout. Nor do these results establish successful ISO boot or hardware/network interoperability.
+These are CI results reported by GitHub Actions; the audit did **not** independently run the test suite or `make -f build/Makefile validate` in a local checkout. Nor do these results establish successful ISO boot or hardware/network interoperability.
 
 Additional qualifications:
 

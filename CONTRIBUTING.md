@@ -40,11 +40,11 @@ correctness and storage safety take priority over feature count.
 Run the complete project validation from the repository root:
 
 ```bash
-make validate
+make -f build/Makefile validate
 ```
 
 This includes static project and documentation checks, Python compilation and
-the hardware-independent `unittest` suite. Use `make test` only to rerun the
+the hardware-independent `unittest` suite. Use `make -f build/Makefile test` only to rerun the
 unit tests on their own. UI tests require GTK, which is provided by Fedora system packages in the Live image; the hardware-independent tests use the standard library and controlled test doubles.
 
 Changes to shell scripts must pass Bash syntax validation and ShellCheck.

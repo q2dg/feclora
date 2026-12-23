@@ -42,7 +42,7 @@ library that may mention X11. Fedora's normal dependency closure is accepted.
 1. Confirm the selected Fedora 45 repositories resolve the official
    `weston`, `gtk4`, `libadwaita`, `python3-gobject` and
    `python3-cairo` packages.
-2. Run `make validate` for static configuration checks and
+2. Run `make -f build/Makefile validate` for static configuration checks and
    hardware-independent tests.
 3. Build the Live ISO on a Fedora 45 x86_64 host with KVM and the official
    Fedora DVD installer ISO.
