@@ -257,8 +257,11 @@ class PXEFirewall:
                 errors.append("remove interface from temporary PXE zone")
             else:
                 state["interface_added"] = False
+                current = None
 
-        if restore_zone:
+        # Restore the previous zone only if the interface is now unassigned.
+        # If another actor moved it to a different zone, preserve that change.
+        if restore_zone and current is None:
             assigned = self._call(
                 [f"--zone={restore_zone}", "--list-interfaces"], check=False
             ).stdout.split()
