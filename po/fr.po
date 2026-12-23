@@ -1773,87 +1773,87 @@ msgstr "Lecture du journal persistant…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Actualiser le journal"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Actualiser l’historique"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Opérations enregistrées"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Opérations enregistrées"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Les états vides et les résultats sont affichés séparément."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Demander l’annulation"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Sélectionnez une opération…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Aucune opération enregistrée"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Sélectionnez une opération enregistrée."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "État"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "État du journal"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Interroger l’historique persistant des opérations locales."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Résumé de l’opération"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Saisissez exactement : "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Erreur d’inspection sans détails"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Enregistrement inconnu"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "inconnu"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Serveur DNS IPv4 facultatif"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Passerelle IPv4 facultative"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Nombre maximal de clients (facultatif)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Durée maximale en secondes (facultatif)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,263 +1861,263 @@ msgstr "Accueil"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "État du système, configuration des rôles et services locaux."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Vérification de la progression…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Sélectionnez un dépôt de destination valide."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "Demande d’exportation P2V depuis S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Sélectionnez un dépôt de fichiers valide."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Saisissez des identifiants valides pour l’image QCOW2 source et la nouvelle image."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "Demande d’importation P2V…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Saisissez un ID d’image QCOW2 héritée valide."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "Opération P2V acceptée : "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "L’état renvoyé ne correspond pas à l’opération "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "Opération P2V "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "Opération P2V "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "Impossible d’interroger la progression P2V ; conservation de l’ID d’opération "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr " ; nouvelle tentative."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Sélectionnez un dépôt source S3 accessible en écriture."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "Impossible de démarrer l’opération P2V : "
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Chemin ou URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Vérification préalable sans modification"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "Préparer l’identité TLS"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "État interrogé via l’API privilégiée"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "disponible"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "Le backend n’a pas renvoyé operation_id."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Annuler l’opération en cours"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Demander l’annulation de la restauration"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Confirmation exacte"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Doit correspondre à la destination sélectionnée."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "utilisé"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "Créer un profil"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "Définition du profil"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "La création d’un profil ne démarre pas une restauration."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "Disque"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "Saisissez un nom de profil et une date d’expiration."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "Exécuter le profil de restauration"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "Demande d’exécution du profil à usage unique…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "Exécution contrôlée"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "L’exécution nécessite une confirmation exacte du disque physique détecté."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Expiration"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "La date doit être future et inclure un fuseau horaire."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Date d’expiration ISO-8601 non valide : "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "Date ISO-8601 avec fuseau horaire."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Chargement des disques…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Chargement des profils…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Chargement des dépôts…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Nom du profil"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Nom descriptif du profil"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Aucune correspondance"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Aucun profil disponible"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Aucune image disque RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Aucun disque avec une identité stable"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Aucun dépôt valide"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Sélectionnez un dépôt valide."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "Le profil doit être disponible et le disque détecté doit être confirmé exactement : "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Échec de l’opération sur le profil : "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Profils de restauration à usage unique liés à l’identité du disque physique et à une date d’expiration."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "Sélectionnez le dépôt persistant du profil."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "Image disque RAW"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "Reprise du suivi de la restauration "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "Dépôt persistant"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "Doit être monté, vérifié et accessible en écriture."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
-msgstr ""
+msgstr "Restauration acceptée par le worker persistant : "
 
 #. English source: Restore 
 msgid "profile_restore_status_prefix"
-msgstr ""
+msgstr "Restauration "
 
 #. English source: Restore 
 msgid "profile_restore_terminal_prefix"
-msgstr ""
+msgstr "Restauration "
 
 #. English source: Result
 msgid "profile_result"
-msgstr ""
+msgstr "Résultat"
 
 #. English source: Save single-use profile
 msgid "profile_save_one_time"
