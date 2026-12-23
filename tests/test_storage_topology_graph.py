@@ -37,16 +37,47 @@ class StorageTopologyGraphTests(unittest.TestCase):
         graph = build_storage_graph(inventory)
         relations = {(e["source"], e["target"], e["relation"]) for e in graph["edges"]}
         self.assertIn(("device:/dev/sda", "device:/dev/sda2", "contains"), relations)
-        self.assertIn(("device:/dev/sda2", "luks:luks-uuid", "contains_encrypted_container"), relations)
+        self.assertIn(("device:/dev/sda2", "luks:/dev/sda2", "contains_encrypted_container"), relations)
         self.assertIn(("device:/dev/sda2", "device:/dev/mapper/cryptroot", "opened_as_mapping"), relations)
-        self.assertIn(("device:/dev/mapper/cryptroot", "lvm-pv:pv-uuid", "contains_pv"), relations)
-        self.assertIn(("lvm-pv:pv-uuid", "lvm-vg:fedora", "member_of"), relations)
+        self.assertIn(("device:/dev/mapper/cryptroot", "lvm-pv:/dev/mapper/cryptroot", "contains_pv"), relations)
+        self.assertIn(("lvm-pv:/dev/mapper/cryptroot", "lvm-vg:fedora", "member_of"), relations)
         self.assertIn(("lvm-vg:fedora", "lvm-lv:lv-uuid", "contains_lv"), relations)
-        self.assertIn(("lvm-lv:lv-uuid", "lvm-pv:pv-uuid", "allocated_on"), relations)
+        self.assertIn(("lvm-lv:lv-uuid", "lvm-pv:/dev/mapper/cryptroot", "allocated_on"), relations)
         self.assertTrue(any(n["id"] == "filesystem:/dev/mapper/root" for n in graph["nodes"]))
         self.assertIn(("lvm-lv:lv-uuid", "device:/dev/mapper/root", "maps_to_block_device"), relations)
         self.assertIn(("lvm-lv:lv-uuid", "filesystem:/dev/mapper/root", "hosts_filesystem"), relations)
-        self.assertIn(("lvm-lv:lv-uuid", "lvm-pv:pv-uuid", "allocated_on"), relations)
+        self.assertIn(("lvm-lv:lv-uuid", "lvm-pv:/dev/mapper/cryptroot", "allocated_on"), relations)
+
+    def test_duplicate_luks_and_lvm_pv_uuids_do_not_merge_devices(self):
+        graph = build_storage_graph({
+            "devices": [
+                {"path": "/dev/sda1", "type": "part", "children": []},
+                {"path": "/dev/sdb1", "type": "part", "children": []},
+            ],
+            "luks_metadata": {"containers": [
+                {"device": "/dev/sda1", "uuid": "cloned-luks-uuid"},
+                {"device": "/dev/sdb1", "uuid": "cloned-luks-uuid"},
+            ]},
+            "volume_topology": {"pvs": [
+                {"pv_name": "/dev/sda1", "pv_uuid": "cloned-pv-uuid", "vg_name": "vg-a"},
+                {"pv_name": "/dev/sdb1", "pv_uuid": "cloned-pv-uuid", "vg_name": "vg-b"},
+            ], "volume_groups": [
+                {"name": "vg-a", "uuid": "vg-a-uuid", "logical_volumes": []},
+                {"name": "vg-b", "uuid": "vg-b-uuid", "logical_volumes": []},
+            ]},
+        })
+        ids = {node["id"] for node in graph["nodes"]}
+        self.assertIn("luks:/dev/sda1", ids)
+        self.assertIn("luks:/dev/sdb1", ids)
+        self.assertIn("lvm-pv:/dev/sda1", ids)
+        self.assertIn("lvm-pv:/dev/sdb1", ids)
+        relations = {(edge["source"], edge["target"], edge["relation"]) for edge in graph["edges"]}
+        self.assertIn(("device:/dev/sda1", "luks:/dev/sda1", "contains_encrypted_container"), relations)
+        self.assertIn(("device:/dev/sdb1", "luks:/dev/sdb1", "contains_encrypted_container"), relations)
+        self.assertIn(("device:/dev/sda1", "lvm-pv:/dev/sda1", "contains_pv"), relations)
+        self.assertIn(("device:/dev/sdb1", "lvm-pv:/dev/sdb1", "contains_pv"), relations)
+        self.assertIn(("lvm-pv:/dev/sda1", "lvm-vg:vg-a", "member_of"), relations)
+        self.assertIn(("lvm-pv:/dev/sdb1", "lvm-vg:vg-b", "member_of"), relations)
 
     def test_duplicate_filesystem_uuids_do_not_merge_distinct_devices(self):
         graph = build_storage_graph({
