@@ -138,10 +138,21 @@ def _read_private_json(path: Path, *, limit: int = 8192) -> dict[str, Any]:
         try:
             opened = os.fstat(fd)
             if (not stat.S_ISREG(opened.st_mode) or opened.st_uid != 0
-                    or opened.st_mode & 0o077
+                    or opened.st_mode & 0o077 or opened.st_nlink != 1
+                    or opened.st_size > limit
                     or (opened.st_dev, opened.st_ino) != (info.st_dev, info.st_ino)):
                 raise ClientJobServiceError(f"private Client job file changed during inspection: {path.name}")
-            raw = os.read(fd, limit + 1)
+            chunks = []
+            remaining = opened.st_size
+            while remaining:
+                part = os.read(fd, min(65536, remaining))
+                if not part:
+                    raise ClientJobServiceError(f"private Client job file was truncated: {path.name}")
+                chunks.append(part)
+                remaining -= len(part)
+            if os.read(fd, 1):
+                raise ClientJobServiceError(f"private Client job file grew during inspection: {path.name}")
+            raw = b"".join(chunks)
         finally:
             os.close(fd)
         value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
