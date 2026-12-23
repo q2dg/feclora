@@ -1501,83 +1501,83 @@ msgstr "Ağ"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Etkin NetworkManager profili"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "IPv4 adresi"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Profil uygulandı ve doğrulandı; kontrol noktası onaylandı."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "120 saniyelik kontrol noktasıyla profil uygulanıyor…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "Yapılandırmayı uygula (başarısızlıkta otomatik geri alma)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "Şu anda ilişkilendirilmiş IPv4 adresi"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "Otomatik (DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "Virgülle ayrılmış IPv4 DNS sunucuları"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "IPv4 ağ geçidi (isteğe bağlı)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "Geçersiz adres, önek, ağ geçidi veya DNS: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "Etkin bir profil seçin ve DHCP ya da statik adres yapılandırın."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "IPv4 bağlantısı"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "Elle (statik IPv4)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "IPv4 yöntemi"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Ağ modu"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "Ağ işlemi tamamlanamadı: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "Kontrol noktası ve otomatik geri alma ile korunan etkin NetworkManager profilleri için IPv4 yapılandırması."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "CIDR öneki (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "Önek 1 ile 32 arasında olmalıdır."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "Profil etkin olmalı ve seçilen arayüzle eşleşmelidir."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
