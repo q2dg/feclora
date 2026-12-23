@@ -3011,6 +3011,7 @@ GTK_MESSAGES = {
         "remote_job_history_column_image_source": "Image/source",
         "remote_job_history_column_destination": "Destination",
         "remote_job_history_column_transport": "Transport",
+        "repo_mounted_verified_suffix": "mounted and verified",
         "screen_not_migrated": "This screen has not been migrated yet. Its operations remain available in the production interface.",
     },
     "es": {
@@ -3192,6 +3193,7 @@ GTK_MESSAGES = {
         "remote_job_history_column_image_source": "Imagen/origen",
         "remote_job_history_column_destination": "Destino",
         "remote_job_history_column_transport": "Transporte",
+        "repo_mounted_verified_suffix": "montado y verificado",
         "screen_not_migrated": "Esta pantalla aún no se ha migrado. Sus operaciones siguen disponibles en la interfaz de producción.",
     },
     "ca": {
@@ -3373,6 +3375,7 @@ GTK_MESSAGES = {
         "remote_job_history_column_image_source": "Imatge/origen",
         "remote_job_history_column_destination": "Destinació",
         "remote_job_history_column_transport": "Transport",
+        "repo_mounted_verified_suffix": "muntat i verificat",
         "screen_not_migrated": "Aquesta pantalla encara no s'ha migrat. Les operacions continuen disponibles a la interfície de producció.",
     },
 }

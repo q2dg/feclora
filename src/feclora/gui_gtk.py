@@ -4564,10 +4564,10 @@ class FecloraGTK:
             {**item, "_kind": "remote"} for item in remote
         ] + [{**item, "_kind": "s3"} for item in s3]
         labels = [self.tr("repo_local")] + [
-            f'{item.get("id")} · {item.get("provider")} · montado y verificado'
+            f'{item.get("id")} · {item.get("provider")} · {self.tr("repo_mounted_verified_suffix")}'
             for item in remote
         ] + [
-            f'{item.get("id")} · S3' + (" · solo lectura" if item.get("read_only") else "")
+            f'{item.get("id")} · S3' + (" · " + self.tr("image_read_only_suffix") if item.get("read_only") else "")
             for item in s3
         ]
         self.capture_repository.set_model(Gtk.StringList.new(labels))

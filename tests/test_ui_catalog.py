@@ -229,7 +229,7 @@ class UICatalogTests(unittest.TestCase):
             "sys_platform_label", "sys_pxe_label", "sys_interface_prefix",
             "remote_job_history_column_operation", "remote_job_history_column_image_source",
             "remote_job_history_column_destination", "remote_job_history_column_transport",
-            "server_status_failed_prefix",
+            "repo_mounted_verified_suffix", "server_status_failed_prefix",
         }
         for _label, code in LANGUAGES:
             with self.subTest(language=code):
