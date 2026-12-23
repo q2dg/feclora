@@ -50,9 +50,15 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          for path in / /GETTING-STARTED.html /GUIDES.html /OPERATIONS.html /BUILD.html /FEATURE-MATRIX.html; do
-            echo "Checking ${PAGE_URL%/}${path}"
+          while IFS= read -r source; do
+            relative="${source#docs/}"
+            if [[ "${relative}" == "index.md" ]]; then
+              route="/"
+            else
+              route="/${relative%.md}.html"
+            fi
+            echo "Checking ${PAGE_URL%/}${route}"
             curl --fail --silent --show-error --location \
               --retry 8 --retry-all-errors --retry-delay 5 \
-              "${PAGE_URL%/}${path}" --output /dev/null
-          done
+              "${PAGE_URL%/}${route}" --output /dev/null
+          done < <(find docs -type f -name '*.md' -print | sort)
