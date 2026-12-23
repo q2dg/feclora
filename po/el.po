@@ -537,83 +537,83 @@ msgstr "Επαναφορά διαμερίσματος"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "Επαναφορά συστήματος αρχείων Stratis"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "Στόχοι επαναφοράς · δίσκοι"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "Στόχοι επαναφοράς · διαμερίσματα"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "Αποτέλεσμα"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "Συνέχιση υπάρχουσας ανάκτησης (mapfile)"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "Συνέχιση ανάκτησης"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "Ανάκτηση παρακολούθησης λειτουργίας "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "Περάσματα επανάληψης (σταθερά)"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "Επιλέξτε έγκυρη εικόνα και αποθετήριο."
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "Πηγή"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "Επιλέξτε έγκυρο δίσκο προέλευσης."
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "Επιλέξτε δίσκο προέλευσης και εισαγάγετε έγκυρο αναγνωριστικό εικόνας."
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "Πηγή, προορισμός και εικόνα"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "Έναρξη λήψης δίσκου"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "Έναρξη λήψης: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "Έναρξη κλωνοποίησης"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "Έναρξη ανάκτησης ddrescue"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "Έναρξη λειτουργίας"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "Έναρξη επαναφοράς"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Συστήματα αρχείων Stratis XFS"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"

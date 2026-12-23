@@ -537,83 +537,83 @@ msgstr "パーティションを復元"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "Stratis ファイルシステムを復元"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "復元先 · ディスク"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "復元先 · パーティション"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "結果"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "既存のリカバリーを再開（mapfile）"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "リカバリーを再開"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "操作追跡を復旧中 "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "再試行パス数（固定）"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "有効なイメージとリポジトリを選択してください。"
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "ソース"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "有効なソースディスクを選択してください。"
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "ソースディスクを選択し、有効なイメージ ID を入力してください。"
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "ソース、宛先、イメージ"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "ディスク取得を開始"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "取得を開始: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "クローンを開始"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "ddrescue リカバリーを開始"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "操作を開始"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "復元を開始"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Stratis XFS ファイルシステム"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
