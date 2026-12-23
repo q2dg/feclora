@@ -2612,8 +2612,8 @@ class RestoreProfileExecutionDispatchTests(unittest.TestCase):
 class PrivilegedHelperDispatchParityTests(unittest.TestCase):
     def test_shell_helper_allowlist_matches_python_dispatch(self):
         root = Path(__file__).resolve().parents[1]
-        helper = (root / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
-        api_source = (root / "src/feclora/api.py").read_text(encoding="utf-8")
+        helper = (root / "feclora/data/feclora-api").read_text(encoding="utf-8")
+        api_source = (root / "feclora/api.py").read_text(encoding="utf-8")
         helper_case = re.search(
             r'case "\$1" in\s*(.*?)\s*\)\s*;;',
             helper,

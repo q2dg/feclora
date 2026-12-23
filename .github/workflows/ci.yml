@@ -41,6 +41,6 @@ jobs:
       - name: Run ShellCheck
         run: |
           shellcheck build/*.sh
-          shellcheck -S error src/feclora/data/feclora-gtk-ready src/feclora/data/feclora-api tests/vm/*.sh
+          shellcheck -S error feclora/data/feclora-gtk-ready feclora/data/feclora-api tests/vm/*.sh
       - name: Check Makefile help
         run: make help

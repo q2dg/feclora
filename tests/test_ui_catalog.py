@@ -255,7 +255,7 @@ class UICatalogTests(unittest.TestCase):
                 self.assertTrue(required.issubset(MESSAGES[code]))
 
     def test_all_literal_gtk_translation_lookups_exist_in_catalog(self):
-        source = Path("src/feclora/gui_gtk.py").read_text(encoding="utf-8")
+        source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
         referenced = set(re.findall(r'self\.tr\(\s*["\']([^"\']+)["\']', source))
         referenced.update(PAGE_MESSAGE_KEYS.values())
         for match in re.finditer(r'self\.tr\(key\)\s+for key in \(([^)]*)\)', source):
@@ -264,7 +264,7 @@ class UICatalogTests(unittest.TestCase):
         self.assertEqual(missing, set(), f"GTK translation lookups missing from English catalog: {sorted(missing)}")
 
     def test_gtk_widgets_do_not_introduce_literal_user_facing_copy(self):
-        source = Path("src/feclora/gui_gtk.py").read_text(encoding="utf-8")
+        source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
         patterns = {
             "Gtk.Label": r'Gtk\.Label\(\s*label="([^"]*\s[^"]*)"',
             "Gtk.Button": r'Gtk\.Button\(\s*label="([^"]*\s[^"]*)"',
@@ -303,8 +303,8 @@ class UICatalogTests(unittest.TestCase):
     def test_client_job_compression_matches_the_privileged_api_contract(self):
         codecs = tuple(value for _label, value in CLIENT_JOB_COMPRESSION)
         self.assertEqual(codecs, ("gzip", "xz", "none"))
-        api_source = Path("src/feclora/api.py").read_text(encoding="utf-8")
-        gtk_source = Path("src/feclora/gui_gtk.py").read_text(encoding="utf-8")
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
+        gtk_source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
         self.assertIn('compression not in {"none", "gzip", "xz"}', api_source)
         self.assertIn("CLIENT_JOB_COMPRESSION", gtk_source)
 

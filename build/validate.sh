@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-export PYTHONPATH="$ROOT_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$ROOT_DIR${PYTHONPATH:+:$PYTHONPATH}"
 
 fail() {
   printf 'ERROR: %s\n' "$*" >&2
@@ -17,11 +17,11 @@ for file in \
   build/verify-iso-text-boot.sh \
   kickstart/feclora-live.ks \
   requirements-test.txt requirements-gui.txt \
-  src/feclora/gui_gtk.py \
-  src/feclora/gtk_api.py src/feclora/ui_api.py src/feclora/api.py \
-  src/feclora/data/feclora-api src/feclora/data/feclora-gtk.service \
-  src/feclora/data/feclora-gtk-ready src/feclora/data/feclora-root-terminal.service \
-  src/feclora/data/feclora-local-operation-recovery.service \
+  feclora/gui_gtk.py \
+  feclora/gtk_api.py feclora/ui_api.py feclora/api.py \
+  feclora/data/feclora-api feclora/data/feclora-gtk.service \
+  feclora/data/feclora-gtk-ready feclora/data/feclora-root-terminal.service \
+  feclora/data/feclora-local-operation-recovery.service \
   tests/test_gtk_api.py tests/test_gtk_frontend.py tests/test_kiosk_boot.py \
   tests/test_ui_api.py tests/test_ui_catalog.py tests/test_gettext_catalogs.py tests/test_validation_shell.py \
   tests/test_remote_clone_tls.py tests/test_docs_validator.py \
@@ -42,7 +42,7 @@ for catalog in po/*.po; do
   msgfmt --check --check-format -o /dev/null "$catalog"
 done
 python3 build/compile_translations.py --check-only
-python3 -m compileall -q src tests build
+python3 -m compileall -q feclora tests build
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 printf 'Static validation and hardware-independent tests completed. This does not prove that the ISO builds or boots.\n'

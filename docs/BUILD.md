@@ -75,7 +75,7 @@ on tty1–tty6 so it cannot retain DRM while the appliance owns those VTs.
 Kickstart installs Fedora's official `weston`, `gtk4`, `libadwaita`,
 `python3-gobject` and `python3-cairo` packages directly. DNF resolves their
 normal Fedora dependencies. Feclora does not rebuild or replace these RPMs.
-The application itself is staged as Python source into the Live filesystem. Before staging, the build compiles all 25 gettext catalogs into `src/feclora/locale`; the GTK runtime loads those MO files by stable message key.
+The application itself is staged as Python source into the Live filesystem. Before staging, the build compiles all 25 gettext catalogs into `feclora/locale`; the GTK runtime loads those MO files by stable message key.
 
 SELinux permissive mode remains the diagnostic default and adds
 `enforcing=0` to the ISO boot arguments. Use

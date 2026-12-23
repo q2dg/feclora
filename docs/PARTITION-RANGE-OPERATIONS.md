@@ -4,7 +4,7 @@ feclora's whole-disk image format stores the raw disk payload and an associated 
 
 ## Implemented core
 
-`src/feclora/storage/partition_range.py` provides:
+`feclora/storage/partition_range.py` provides:
 
 - Strict parsing of `sfdisk --json` with duplicate-key rejection, plus parsing of the `sfdisk --dump` text artifact currently produced by whole-disk capture.
 - Conversion of partition start/size sectors into byte offsets and lengths.
@@ -32,7 +32,7 @@ Partition-to-partition cloning can reuse the same bounded copier with source off
 
 ## Direct partition cloning
 
-`src/feclora/storage/partition_clone.py` implements offline partition-to-partition cloning. It independently inspects both partition geometries, requires equal logical sector sizes and a destination at least as large as the source, rejects partitions sharing a physical backing disk, applies the existing fail-closed mounted/root/busy-device checks, streams the exact source partition byte count through bounded `dd` pipes, and reads the destination range back for SHA-256 comparison. The Local rescue menu exposes independent source and target selection with an exact `ERASE target FROM source` confirmation, progress and cancellation. The source is not modified; bytes beyond the source length on a larger destination partition are left unchanged.
+`feclora/storage/partition_clone.py` implements offline partition-to-partition cloning. It independently inspects both partition geometries, requires equal logical sector sizes and a destination at least as large as the source, rejects partitions sharing a physical backing disk, applies the existing fail-closed mounted/root/busy-device checks, streams the exact source partition byte count through bounded `dd` pipes, and reads the destination range back for SHA-256 comparison. The Local rescue menu exposes independent source and target selection with an exact `ERASE target FROM source` confirmation, progress and cancellation. The source is not modified; bytes beyond the source length on a larger destination partition are left unchanged.
 
 Hardware-independent unit tests for partition cloning run as part of `make validate` using controlled test doubles. They do not write to physical devices; disposable-media acceptance remains an operator task.
 

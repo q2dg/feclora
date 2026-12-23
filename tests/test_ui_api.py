@@ -55,7 +55,7 @@ class _Process:
 
 class APIClientTests(unittest.TestCase):
     def test_root_helper_rejects_unknown_actions_and_extra_arguments(self):
-        helper = ROOT / "src/feclora/data/feclora-api"
+        helper = ROOT / "feclora/data/feclora-api"
         for arguments in (["unsupported"], ["status", "extra"]):
             with self.subTest(arguments=arguments):
                 result = subprocess.run(
@@ -71,7 +71,7 @@ class APIClientTests(unittest.TestCase):
 
 
     def test_root_helper_changes_to_trusted_directory_before_python_import(self):
-        helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
+        helper = (ROOT / "feclora/data/feclora-api").read_text(encoding="utf-8")
         change_directory = helper.index("\ncd /\n")
         python_exec = helper.index("exec /usr/bin/python3 -m feclora.api")
         self.assertLess(change_directory, python_exec)
@@ -88,8 +88,8 @@ class APIClientTests(unittest.TestCase):
         self.assertLess(wrapper.index("cd /"), wrapper.index("exec /usr/bin/python3"))
 
     def test_root_helper_authorizes_every_privileged_api_action(self):
-        helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
-        api = (ROOT / "src/feclora/api.py").read_text(encoding="utf-8")
+        helper = (ROOT / "feclora/data/feclora-api").read_text(encoding="utf-8")
+        api = (ROOT / "feclora/api.py").read_text(encoding="utf-8")
         case = re.search(r'case "\$1" in(.*?)\n\s*\*\)', helper, re.DOTALL)
         self.assertIsNotNone(case)
         allowed = set(re.findall(r"\b[a-z][a-z0-9_]*\b", case.group(1)))

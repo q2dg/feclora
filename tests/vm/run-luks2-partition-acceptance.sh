@@ -16,7 +16,7 @@ for command in cryptsetup losetup sfdisk lsblk dd fuser python3; do
 done
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-export PYTHONPATH="$ROOT_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$ROOT_DIR${PYTHONPATH:+:$PYTHONPATH}"
 WORK_DIR="$(mktemp -d "${TMPDIR:-/var/tmp}/feclora-luks2-acceptance.XXXXXX")"
 SOURCE_LOOP=""
 TARGET_LOOP=""

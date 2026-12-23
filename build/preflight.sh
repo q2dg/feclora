@@ -37,7 +37,7 @@ fi
 [[ -n "$INSTALL_ISO" && -f "$INSTALL_ISO" ]] ||
   fail "FEDORA_INSTALL_ISO must point to an existing installer ISO."
 [[ -f "$KS_FILE" ]] || fail "Kickstart file not found: $KS_FILE"
-[[ -d "$ROOT_DIR/src/feclora" ]] || fail "Application source directory is missing."
+[[ -d "$ROOT_DIR/feclora" ]] || fail "Application source directory is missing."
 [[ "$(uname -m)" == "x86_64" ]] ||
   fail "Expected an x86_64 build host; detected $(uname -m)."
 # shellcheck disable=SC1091

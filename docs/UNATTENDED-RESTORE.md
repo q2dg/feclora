@@ -52,7 +52,7 @@ the resulting job before creating it.
 After the data has been staged and verified, the TLS unicast Client runtime,
 the multicast receiver and the PXE Live adapter all call the same
 manifest-backed restore dispatcher at
-src/feclora/deployment/restore_execution.py. Boot admission, target selection
+feclora/deployment/restore_execution.py. Boot admission, target selection
 and transfer remain mode-specific; the disk/partition/logical-volume restore
 engines and their post-write verification are shared.
 

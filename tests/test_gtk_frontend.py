@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class GTKFrontendStructureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.source = Path("src/feclora/gui_gtk.py").read_text(encoding="utf-8")
+        cls.source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
         cls.tree = ast.parse(cls.source)
         cls.methods = {
             node.name: node
@@ -99,7 +99,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertNotIn("Gtk.Button(label=self.tr(PAGE_MESSAGE_KEYS[page_id]))", method)
 
     def test_every_catalog_navigation_page_has_a_gtk_route(self):
-        catalog = ast.parse(Path("src/feclora/ui_catalog.py").read_text(encoding="utf-8"))
+        catalog = ast.parse(Path("feclora/ui_catalog.py").read_text(encoding="utf-8"))
         pages_node = next(
             node for node in catalog.body
             if isinstance(node, ast.Assign)
@@ -167,7 +167,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         environment = os.environ.copy()
         environment.pop("WAYLAND_DISPLAY", None)
         environment["DISPLAY"] = ":99"
-        source_root = str(Path("src").resolve())
+        source_root = str(Path(".").resolve())
         environment["PYTHONPATH"] = source_root + os.pathsep + environment.get("PYTHONPATH", "")
         result = subprocess.run(
             [sys.executable, "-c", "import feclora.gui_gtk"],
@@ -189,7 +189,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         build_script = (ROOT / "build/build-iso.sh").read_text(encoding="utf-8")
         self.assertIn('python3 "${ROOT_DIR}/build/compile_translations.py"', build_script)
         self.assertIn("python3 -m unittest discover", validator)
-        self.assertIn("src/feclora/ui_api.py", validator)
+        self.assertIn("feclora/ui_api.py", validator)
 
     def test_welcome_uses_semantic_libadwaita_preference_groups(self):
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
@@ -402,7 +402,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("kind == 7", mode)
 
     def test_every_shared_local_operation_has_a_gtk_and_api_implementation(self):
-        catalog = ast.parse(Path("src/feclora/ui_catalog.py").read_text(encoding="utf-8"))
+        catalog = ast.parse(Path("feclora/ui_catalog.py").read_text(encoding="utf-8"))
         operations_node = next(
             node for node in catalog.body
             if isinstance(node, ast.Assign)
@@ -410,20 +410,20 @@ class GTKFrontendStructureTests(unittest.TestCase):
         )
         operations = ast.literal_eval(operations_node.value)
         self.assertEqual(len(operations), 18)
-        api_source = Path("src/feclora/api.py").read_text(encoding="utf-8")
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         for _label, action in operations:
             with self.subTest(action=action):
                 self.assertIn(f'"{action}"', self.source)
                 self.assertIn(f'"{action}"', api_source)
 
     def test_all_migrated_operations_are_exposed_by_api_dispatch(self):
-        api_source = Path("src/feclora/api.py").read_text(encoding="utf-8")
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         dispatch = api_source[api_source.index('    if action in {"capture_disk"'):]
         for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "capture_p2v", "execute_restore_profile"):
             self.assertIn('"' + action + '"', dispatch)
 
     def test_disk_capture_format_is_allowlisted_by_privileged_api(self):
-        api_source = Path("src/feclora/api.py").read_text(encoding="utf-8")
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         self.assertIn('"image_format", "encrypt_passphrase"', api_source)
 
     def test_disk_capture_status_identity_mismatch_retries_original_operation(self):
@@ -715,7 +715,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"cancel_local_operation"', self.source)
 
     def test_p2v_capture_uses_disk_inventory_and_qcow2_conversion_api(self):
-        catalog = Path("src/feclora/ui_catalog.py").read_text(encoding="utf-8")
+        catalog = Path("feclora/ui_catalog.py").read_text(encoding="utf-8")
         self.assertIn('("Capturar disco virtual QCOW2 (P2V)", "capture_p2v")', catalog)
         self.assertIn('"capture_p2v"', self.source)
         self.assertIn('params = {"source": self.capture_devices[index]["path"], "image_id": image_id}', self.source)

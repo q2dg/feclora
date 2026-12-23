@@ -21,7 +21,7 @@ validate:
 	bash build/validate.sh
 
 test:
-	PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v
+	python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 build:
 	@test -n "$(FEDORA_INSTALL_ISO)" || (echo 'Set FEDORA_INSTALL_ISO=/path/to/Fedora-45-x86_64-DVD.iso' >&2; exit 2)

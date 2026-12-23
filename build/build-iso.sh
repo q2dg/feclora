@@ -87,7 +87,7 @@ trap 'rm -rf -- "${WORK_DIR}"' EXIT
 echo "[2/3] Preparing augmented installer ISO..."
 APP_STAGE="${WORK_DIR}/feclora-app"
 AUGMENTED_ISO="${WORK_DIR}/feclora-installer.iso"
-mkdir -p "${APP_STAGE}/src"
+mkdir -p "${APP_STAGE}"
 
 # Lorax builds the ISO boot menus from its own templates, independently of
 # /etc/default/grub in the installed Live filesystem. Remove inherited splash
@@ -114,7 +114,7 @@ for grub_cfg in \
 done
 # Compile only locales whose authored catalogs passed the completeness gate.
 python3 "${ROOT_DIR}/build/compile_translations.py"
-cp -a "${ROOT_DIR}/src/feclora" "${APP_STAGE}/src/feclora"
+cp -a "${ROOT_DIR}/feclora" "${APP_STAGE}/feclora"
 
 # The Anaconda build VM runs privileged %post scripts over the target root.
 # Disable SELinux only in this disposable installer VM to avoid expected AVC

@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 from feclora.ui_catalog import UI_LANGUAGES, TRANSLATION_SOURCES  # noqa: E402
 
 EXPORTER_SPEC = importlib.util.spec_from_file_location(
@@ -25,7 +25,7 @@ EXPORTER_SPEC.loader.exec_module(EXPORTER)
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--po-dir", type=Path, default=ROOT / "po")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "src/feclora/locale")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "feclora/locale")
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
 

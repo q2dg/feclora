@@ -3,9 +3,9 @@ set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 KS="$ROOT_DIR/kickstart/feclora-live.ks"
-UNIT="$ROOT_DIR/src/feclora/data/feclora-gtk.service"
-PAM="$ROOT_DIR/src/feclora/data/feclora-wayland.pam"
-GUI="$ROOT_DIR/src/feclora/gui_gtk.py"
+UNIT="$ROOT_DIR/feclora/data/feclora-gtk.service"
+PAM="$ROOT_DIR/feclora/data/feclora-wayland.pam"
+GUI="$ROOT_DIR/feclora/gui_gtk.py"
 
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 

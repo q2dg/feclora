@@ -34,8 +34,8 @@ class ShellValidationTests(unittest.TestCase):
         self.assertNotIn("rebuilds", gui_requirements)
 
     def test_privileged_shell_allowlist_matches_python_api_dispatch(self):
-        helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
-        api = (ROOT / "src/feclora/api.py").read_text(encoding="utf-8")
+        helper = (ROOT / "feclora/data/feclora-api").read_text(encoding="utf-8")
+        api = (ROOT / "feclora/api.py").read_text(encoding="utf-8")
         match = re.search(r'case "\$1" in([\s\S]*?)\n\s*\*\)', helper)
         self.assertIsNotNone(match)
         helper_actions = set(re.findall(r"\b[a-z][a-z0-9_]*\b", match.group(1)))

@@ -164,7 +164,7 @@ rm -f /etc/kernel/cmdline
 # installed live filesystem. mkksiso adds this directory at the DVD root.
 %post --nochroot --erroronfail
 set -eu
-APP_SOURCE=/run/install/repo/feclora-app/src/feclora
+APP_SOURCE=/run/install/repo/feclora-app/feclora
 TARGET_ROOT=/mnt/sysroot
 
 if [ ! -d "$APP_SOURCE" ]; then

@@ -9,7 +9,7 @@ block-device and filesystem metadata, including nested partitions.
 From the repository root:
 
 ```bash
-PYTHONPATH=src python3 -m feclora.storage.inventory --json
+python3 -m feclora.storage.inventory --json
 ```
 
 The command does not require root for ordinary device metadata. Access to some
@@ -33,7 +33,7 @@ validate device identity and enforce destructive-operation safeguards.
 Run the hardware-independent unit tests with:
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 Tests use mocked `lsblk` output; they do not access or modify real block devices.
