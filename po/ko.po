@@ -3409,31 +3409,31 @@ msgstr "요약"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "인증서"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "클라이언트: 구성됨"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "클라이언트가 구성되었습니다"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "클라이언트: 구성되지 않음"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "호스트"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "인터페이스"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "아니요"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "시스템"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "시스템 상태 조회 중…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "구성 조회 중…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "서비스 조회 중…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "서버: 구성됨"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "서버가 구성되었습니다"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "서버: 구성되지 않음"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "서비스"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "예"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "시스템"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "권한이 부여된 백엔드에서 감지한 시스템 상태, 서비스 및 인증서입니다."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "구성, 서비스 및 인증서"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "시스템 상태"
 
 #. English source: System summary
 msgid "system_summary"
