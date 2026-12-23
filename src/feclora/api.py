@@ -3011,7 +3011,7 @@ def _deployment_job_creation_lock(directory: Path):
             | getattr(os, "O_CLOEXEC", 0), 0o600,
         )
         info = os.fstat(fd)
-        if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
                 or info.st_mode & 0o077 or info.st_nlink != 1):
             raise APIError("deployment job creation lock is unsafe")
         os.fchmod(fd, 0o600)
