@@ -1,0 +1,70 @@
+# Audit findings and verification log
+
+This document records repository-audit observations that should survive beyond an individual chat or review session. It is an engineering work log, not a security certification, release approval, or claim that every execution path has been exhaustively audited.
+
+## Current baseline
+
+- **Branch:** `main`
+- **Reviewed commit:** [`8c5113ffced5f5bec70a8ed84ce5f3f6d68edc10`](https://github.com/q2dg/feclora/commit/8c5113ffced5f5bec70a8ed84ce5f3f6d68edc10)
+- **Review date:** 2026-12-23
+- **Confirmed defects from the reviews recorded below:** none.
+- **Open, actionable findings:** none currently established.
+
+A finding is recorded as a defect only when there is a specific affected path, a credible failure mode, and evidence sufficient to distinguish it from an intentional design choice. Hypotheses that lack a concrete reproducer or code path are not promoted to findings.
+
+## Findings
+
+### Confirmed defects
+
+None confirmed in the review passes listed below.
+
+### Pending observations
+
+None currently documented as actionable. A general desire to re-check an area is not, by itself, a finding. If a later pass identifies a concrete race, invariant violation, missing test, or reproducible failure, add an entry here with:
+- a stable identifier (for example, `AUD-YYYY-NNN`);
+- affected files and symbols;
+- the triggering conditions and impact;
+- evidence (test, trace, CI run, or reproducible steps);
+- status, owner/next action where applicable, and the commit at which it was observed.
+
+### Deliberate scope decisions and external acceptance work
+
+These are known project decisions or validation boundaries, not defects raised by this audit:
+
+- PXE clients do not use TLS.
+- The HTTP service is not configured for HTTPS.
+- The project maintainer handles building the ISO and testing on physical hardware, including BIOS/UEFI behavior and real multi-host multicast networks. Repository inspection and CI do not substitute for those acceptance tests.
+
+Do not reopen these as accidental regressions unless the project requirements change or evidence shows that the implementation differs from the stated decision.
+
+## Review log
+
+Each entry records the scope inspected and the strength of the conclusion. “No defect confirmed” means that no actionable defect was established in that pass; it does not mean that every possible input, platform, or runtime condition was tested.
+
+| Date / baseline | Area reviewed | Result |
+|---|---|---|
+| 2026-12-23 · `8c5113f` | Restore integrity, image manifests, artifact writing, disk/partition/LVM restore, source safety, deployment journal, PXE admission, UDPcast, validators and CI | No reproducible defect confirmed in the inspected paths. |
+| 2026-12-23 · `8c5113f` | GTK4 UI, privileged-operation bridge, callbacks, packaging and gettext integration | No actionable defect confirmed in the inspected paths. |
+| 2026-12-23 · `8c5113f` | Build/preflight scripts, dependency manifests, validation harnesses and BIOS/UEFI/PXE boot test assets | No actionable defect confirmed by repository inspection. Physical boot testing was not performed. |
+| 2026-12-23 · `8c5113f` | Restore execution, multicast transfer, remote-clone protocol and persistent deployment jobs | No reproducible defect confirmed. Interrupted jobs are recorded for operator inspection; recovery does not automatically resume destructive work. |
+| 2026-12-23 · `8c5113f` | Privilege boundaries, systemd services, PXE answer import and translation integration | No actionable defect confirmed in the inspected paths. This was a targeted review, not a formal security audit. |
+| 2026-12-23 · `8c5113f` | Remote repositories and credentials: SSHFS, NFS, SMB, S3, mount leases, credential lifecycle and P2V staging | No reproducible defect confirmed in the inspected paths. |
+| 2026-12-23 · `8c5113f` | Persistent job creation/import, journal reconstruction, state transitions, start/stop/cancel, reconciliation and client runtime | No reproducible defect confirmed. Reconciliation marks interrupted work failed after explicit operator confirmation; it does not restart writes. |
+
+## CI and verification evidence
+
+At the time of this review, the GitHub Actions results inspected reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. The Pages workflow also completed successfully, including its route checks.
+
+These are CI results reported by GitHub Actions; the audit did **not** independently run the test suite or `make validate` in a local checkout. Nor do these results establish successful ISO boot or hardware/network interoperability.
+
+Additional qualifications:
+
+- The Pages build succeeded, but an independent HTTP check of the published site could not be completed because DNS resolution was unavailable in the audit environment.
+- The gettext catalog review checked catalog presence and structural/statistical properties; it was not a native-speaker linguistic review of every translation.
+- `msgfmt` reported missing editorial metadata fields (`PO-Revision-Date`, `Last-Translator`, `Language-Team`) in catalogs. No identities or dates were invented to silence those warnings.
+- The GitHub API calls used for this review did not provide a reliable result for code-scanning and Dependabot alert inventories. Their alert state is therefore **unknown**, not “clear”.
+- No ISO was built or booted, no physical disks were written, and no BIOS/UEFI or real multi-host multicast acceptance test was performed.
+
+## Updating this log
+
+Update this file in the same commit as any audit-driven documentation or code correction where practical. Always record the exact commit reviewed. When an observation is disproved, retain a short disposition rather than silently converting it into a defect. When a defect is fixed, link the fixing commit and add the regression test or verification evidence. Keep intentional design decisions separate from defects and pending findings.
