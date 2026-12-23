@@ -88,6 +88,18 @@ class NetworkConnectionProfileTests(unittest.TestCase):
         ])
         self.assertEqual(parse_connection_profiles(payload), [])
 
+    def test_ignores_non_string_profile_types_and_normalizes_non_string_methods(self):
+        from feclora.network.connection_profiles import parse_connection_profiles
+        payload = json.dumps([
+            {"NAME": "Malformed type", "UUID": "12345678-1234-1234-1234-123456789abc", "TYPE": ["ethernet"]},
+            {"NAME": "Malformed method", "UUID": "22345678-1234-1234-1234-123456789abc",
+             "TYPE": "ethernet", "IP4.METHOD": ["manual"]},
+        ])
+        result = parse_connection_profiles(payload)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["name"], "Malformed method")
+        self.assertEqual(result[0]["ipv4_method"], "unknown")
+
     def test_rejects_invalid_nmcli_json(self):
         from feclora.network.connection_profiles import NetworkProfileError, parse_connection_profiles
         with self.assertRaises(NetworkProfileError):
