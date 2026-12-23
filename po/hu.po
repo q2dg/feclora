@@ -1881,47 +1881,47 @@ msgstr "Válasszon érvényes fájltárolót."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Adja meg a forrás QCOW2-lemezkép és az új lemezkép érvényes azonosítóit."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "P2V-import kérése…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Adja meg a régi QCOW2-lemezkép érvényes azonosítóját."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "A P2V-művelet elfogadva: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "A visszaadott állapot nem egyezik ezzel a művelettel: "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "P2V-művelet "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "A P2V-művelet befejeződött "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "Nem sikerült lekérdezni a P2V előrehaladását; a műveletazonosító megmarad "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "; újrapróbálás."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Válasszon írható S3-forrástárolót."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "Nem sikerült elindítani a P2V-műveletet: "
 
 #. English source: Path or URL
 msgid "path_or_url"
@@ -2085,23 +2085,23 @@ msgstr "Fizikai lemezazonossághoz és lejárathoz kötött egyszer használatos
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "Válassza ki a profil állandó tárolóját."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "RAW lemezkép"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "A visszaállítás követésének helyreállítása "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "Állandó tároló"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "Csatolva, ellenőrizve és írható állapotban kell lennie."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
