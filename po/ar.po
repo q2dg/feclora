@@ -2761,63 +2761,63 @@ msgstr "حدد إجراءً صالحًا."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "يتطلب الإجراء أن تكون حالة التركيب غير مركّبة."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "جارٍ تنفيذ {action} لـ {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "تطبيق"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "حاوية"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "تحقق"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "أدخل معرّفًا ونوعًا ومسار ملف مصدر صالحًا."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "بيانات اعتماد المعرّف"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "جارٍ استيراد بيانات الاعتماد المشفرة…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "يتعذر الإزالة: هناك مستودع يشير إلى بيانات الاعتماد."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "بيانات الاعتماد المحددة غير صالحة."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "نوع بيانات الاعتماد"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "جارٍ إزالة بيانات الاعتماد؛ ستتحقق الواجهة الخلفية من مراجعها مرة أخرى…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "حدد بيانات اعتماد."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "لم تعد بيانات الاعتماد متاحة."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "استيراد ملفات بيانات الاعتماد المحمية وإدارة دورة حياتها."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
