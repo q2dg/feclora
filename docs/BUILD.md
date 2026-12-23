@@ -57,6 +57,8 @@ make preflight FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 ```
 
+`make validate` also reports translation coverage for all 25 target locales, checks every PO file with GNU `msgfmt` (including format placeholders), and compiles only complete production catalogs (currently English, Spanish and Catalan) in check-only mode. Incomplete catalogs remain visible as translation work but are not exposed in the GTK language selector. `python3 build/export_gettext_catalogs.py --check` remains the release gate for enabling all 25 locales and will fail until every target catalog is complete.
+
 `make validate` checks native Wayland configuration, Fedora package selection,
 tty1/tty2 ownership, Python source compilation and hardware-independent unit
 tests. It does not build an ISO or certify the runtime on physical hardware.
