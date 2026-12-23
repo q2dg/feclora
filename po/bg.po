@@ -3061,67 +3061,67 @@ msgstr "За премахване: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Замяна на съществуващо удостоверение"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Замяна"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Резултат"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Изпълнение на действие върху хранилището"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 поддържа само проверка или премахване на дефиницията си."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3 удостоверение"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Удостоверяването използва предварително импортирано S3 удостоверение; тук не се въвежда тайна."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "Идентификатор на S3 хранилище"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "Дефиницията на S3 е заредена; запазете промените във формуляра за S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "S3 хранилище само за четене"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3 хранилища"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3 ID, регионът, кофата и удостоверението са задължителни и трябва да са валидни."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Запазване на S3 дефиницията…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Запазване на дефиницията"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Запазване на S3 дефиниция"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Запазване на SSHFS дефиниция"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
