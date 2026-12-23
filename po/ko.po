@@ -457,83 +457,83 @@ msgstr "복구 ID"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
-msgstr ""
+msgstr "복구 ID"
 
 #. English source: Build recovery ISO
 msgid "cap_recovery_iso"
-msgstr ""
+msgstr "복구 ISO 만들기"
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id"
-msgstr ""
+msgstr "복구 작업 ID"
 
 #. English source: Enter a valid recovery job identifier.
 msgid "cap_recovery_job_id_required"
-msgstr ""
+msgstr "유효한 복구 작업 식별자를 입력하세요."
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id_title"
-msgstr ""
+msgstr "복구 작업 ID"
 
 #. English source: Select the reference source disk.
 msgid "cap_reference_source_required"
-msgstr ""
+msgstr "참조 원본 디스크를 선택하세요."
 
 #. English source: Refresh inventory: both disks require major:minor identity.
 msgid "cap_refresh_inventory_identity"
-msgstr ""
+msgstr "인벤토리 새로 고침: 두 디스크 모두 major:minor 식별자가 필요합니다."
 
 #. English source: The repository must be mounted, verified and writable.
 msgid "cap_repository_writable_required"
-msgstr ""
+msgstr "저장소를 마운트하고 검증해야 하며 쓰기 가능해야 합니다."
 
 #. English source: Request cancellation
 msgid "cap_request_cancel"
-msgstr ""
+msgstr "취소 요청"
 
 #. English source: Requesting Btrfs capture…
 msgid "cap_requesting_btrfs_capture"
-msgstr ""
+msgstr "Btrfs 캡처 요청 중…"
 
 #. English source: Requesting Btrfs receive…
 msgid "cap_requesting_btrfs_receive"
-msgstr ""
+msgstr "Btrfs 수신 요청 중…"
 
 #. English source: Requesting capture…
 msgid "cap_requesting_capture"
-msgstr ""
+msgstr "캡처 요청 중…"
 
 #. English source: Requesting ddrescue recovery…
 msgid "cap_requesting_ddrescue"
-msgstr ""
+msgstr "ddrescue 복구 요청 중…"
 
 #. English source: Requesting destructive operation…
 msgid "cap_requesting_destructive"
-msgstr ""
+msgstr "파괴적 작업 요청 중…"
 
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
-msgstr ""
+msgstr "번들 생성 요청 중…"
 
 #. English source: Requesting P2V capture…
 msgid "cap_requesting_p2v"
-msgstr ""
+msgstr "P2V 캡처 요청 중…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"
-msgstr ""
+msgstr "복구 마무리 요청 중…"
 
 #. English source: Restore disk
 msgid "cap_restore_disk"
-msgstr ""
+msgstr "디스크 복원"
 
 #. English source: Restore logical volume
 msgid "cap_restore_lv"
-msgstr ""
+msgstr "논리 볼륨 복원"
 
 #. English source: Restore partition
 msgid "cap_restore_partition"
-msgstr ""
+msgstr "파티션 복원"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
