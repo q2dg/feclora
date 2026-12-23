@@ -11,6 +11,9 @@ case "$1" in
   *) echo '{"ok":false,"error":"unsupported action"}' >&2; exit 2 ;;
 esac
 
+# Python's -m adds the current directory to sys.path. Never let a caller's
+# writable working directory supply code to this root-privileged process.
+cd /
 unset PYTHONHOME PYTHONPATH
 export PYTHONPATH=/usr/share/feclora/python
 exec /usr/bin/python3 -m feclora.api "$1"
