@@ -3409,31 +3409,31 @@ msgstr "概要"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "証明書"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "クライアント: 設定済み"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "クライアントは設定済みです"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "クライアント: 未設定"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "ホスト"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "インターフェース"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "いいえ"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "システム"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "システム状態を照会中…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "設定を照会中…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "サービスを照会中…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "サーバー: 設定済み"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "サーバーは設定済みです"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "サーバー: 未設定"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "サービス"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "はい"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "システム"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "特権バックエンドが検出したシステム、サービス、および証明書の状態。"
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "設定、サービス、証明書"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "システム状態"
 
 #. English source: System summary
 msgid "system_summary"
