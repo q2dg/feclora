@@ -1233,123 +1233,123 @@ msgstr "To repozytorium nie zawiera jeszcze obrazów dysków, które można spra
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Brak dostępnych obrazów"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Operacja na obrazie nie powiodła się: "
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "Stan operacji"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "Zweryfikowana inspekcja obrazów dysków, przeglądanie systemu plików i wyodrębnianie partycji."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "Partycja"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "Ścieżka wewnątrz systemu plików"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Nie można pobrać postępu; identyfikator zadania pozostaje zachowany: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "tylko do odczytu"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "Odtwarzanie śledzenia wyodrębniania "
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "Repozytorium"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Nie można sprawdzić wybranego repozytorium: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "Wysyłanie żądania wyodrębnienia partycji…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "Wynik i aktywność"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "Stan operacji i zawartość sprawdzonego katalogu."
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "Bezpieczne pobieranie"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "Wybierz obraz dysku."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "Wybierz partycję…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "Najpierw sprawdź obraz…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "Wybierz partycję ze zweryfikowanej tablicy."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "Plik źródłowy (ścieżka bezwzględna)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "Rozpocznij wyodrębnianie"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "Odpytany stan nie odpowiada wyodrębnianiu {operation_id}; zapytanie zostanie ponowione."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "Zwrócony stan dotyczy innej operacji."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Wynik weryfikacji: "
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "Zweryfikowana tablica"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Weryfikowanie wszystkich artefaktów i skrótów…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "Zweryfikuj pełną integralność"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Weryfikowanie manifestu i tablicy partycji…"
 
 #. English source: Images
 msgid "images"
@@ -1357,63 +1357,63 @@ msgstr "Obrazy"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "Konfiguracja początkowa"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Błędy inspekcji"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "błędy inspekcji"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "Nie wolno wznawiać ani powtarzać operacji dotyczących tych rekordów przed ich ręczną inspekcją."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "Interfejs API inwentarza nie zgłosił żadnych urządzeń pamięci masowej."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Wykryte urządzenia"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Wykryte urządzenie i jego komponenty podrzędne."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "System plików"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "Model"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "Punkty montowania"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "Nie wykryto urządzeń pamięci masowej"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "Urządzenie bez ścieżki"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "Odczytywanie inwentarza pamięci masowej…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "Rozmiar"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "Typ"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "Inwentaryzacja"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "Hierarchiczny inwentarz wykrytych urządzeń, partycji i woluminów."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "Stan inwentarza"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "Brama IPv4"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Odizolowana sieć (autorytatywny DHCP)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Rotacja kluczy"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "Układ klawiatury"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "Wybrany układ jest stosowany za pośrednictwem lokalnego interfejsu API systemu."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Układ klawiatury"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Język interfejsu"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Wybierz język używany przez Feclora."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Język interfejsu"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,31 +1469,31 @@ msgstr "Pozostałe ekrany operacyjne zostaną przetłumaczone w kolejnych aktual
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Czas dzierżawy"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Plik lokalny"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Lokalne zapytanie o stan"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Lokalna ścieżka / URL / względna ścieżka repozytorium"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Konserwacja"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Maksymalny czas trwania"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1501,19 +1501,19 @@ msgstr "Sieć"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Aktywny profil NetworkManager"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "Adres IPv4"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Profil zastosowany i zweryfikowany; punkt kontrolny potwierdzony."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "Stosowanie profilu z punktem kontrolnym 120 sekund…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
