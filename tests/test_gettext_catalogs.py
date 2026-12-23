@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from feclora.ui_catalog import LANGUAGES, TRANSLATION_SOURCES
+from feclora.ui_catalog import LANGUAGES, TRANSLATION_SOURCES, UI_LANGUAGES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +101,13 @@ class GettextCatalogTests(unittest.TestCase):
                         "feclora", localedir=temporary, languages=[language], fallback=False
                     )
                     self.assertNotEqual(translation.gettext("first_title"), "first_title")
+
+    def test_every_enabled_ui_locale_has_a_complete_po_catalog(self):
+        english = TRANSLATION_SOURCES["en"]
+        for _label, language in UI_LANGUAGES:
+            with self.subTest(language=language):
+                errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
+                self.assertEqual(errors, [])
 
     def test_spanish_and_catalan_catalogs_are_complete(self):
         english = TRANSLATION_SOURCES["en"]
