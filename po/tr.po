@@ -2561,71 +2561,71 @@ msgstr "Seçilen işlem için gereken tam ifade"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Dağıtım işi tanımı oluştur / içe aktar"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "İş tanımı"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "Tanım bir JSON nesnesi olmalıdır."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Dağıtım hizmeti"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Tanım indiriliyor ve doğrulanıyor; hiçbir hizmet başlatılmayacak…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Yürüt"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "İşlemi çalıştır"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Dosya okunamadı: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Hedef"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "İmaj / kaynak"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "İşlem"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Aktarım"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Kaydedilmiş uzak işler ve istemci durumları."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Tanımı içe aktar"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Yerel yol / URL / göreli yol"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "İçe aktarma kaynağı"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Yerel dosya|HTTP/HTTPS URL|Bağlı depo|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
