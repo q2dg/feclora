@@ -3157,47 +3157,47 @@ msgstr "Server eller adresse"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Beskyttet SMB-legitimasjon"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "Velg SMB-legitimasjon…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS krever brukernavn og kryptert legitimasjon."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Kildefil"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Beskyttet filbane for kildefilen"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "Kildebilde i QCOW2-format"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Beskyttet SSH-nøkkel"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "Velg SSH-nøkkel…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB-port (valgfritt)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB-bruker"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS krever brukernavn, privat nøkkel og beskyttet known_hosts."
 
 #. English source: Repository status
 msgid "repo_status"
@@ -3209,7 +3209,7 @@ msgstr ""
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Kryptert systemd-legitimasjon"
 
 #. English source: Type
 msgid "repo_type_column"
@@ -3221,15 +3221,15 @@ msgstr "Avmonter"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Avmonter og bekreft at filsystemet er avmontert før redigering."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "En montert definisjon kan ikke redigeres; avmonter den først."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Et lagringssted kan bare avmonteres når monteringsidentiteten er verifisert."
 
 #. English source: User
 msgid "repo_user"
@@ -3345,23 +3345,23 @@ msgstr ""
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE-tjenester, TLS-identitet og driftsstatus"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Førstegangsoppsett og vedlikehold beskyttet med nøyaktig bekreftelse"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Identitet og TLS-sertifikater"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Servergrensesnitt"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Laster grensesnitt…"
 
 #. English source: Server recipients
 msgid "server_recipients"
