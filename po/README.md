@@ -11,3 +11,5 @@
 - Compile validated catalogs with `python3 build/compile_translations.py`.
 
 The gettext runtime is integrated. PO files are authoritative for translator edits; `--write` preserves existing PO entries and uses the Python dictionaries only to seed new entries. The Python dictionaries remain a defensive runtime fallback, not the primary translation backend. The catalogs are still being populated in stages; do not enable another locale until every template key has a non-empty translation and both placeholder validation and the GTK literal-string audit pass.
+
+Draft translations added to the 10 incomplete catalogs are machine-generated starting points; native-speaker review and correction are required before enabling any of these locales in production.
