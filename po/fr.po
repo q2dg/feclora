@@ -701,75 +701,75 @@ msgstr "Confirmation exacte"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "Exécution et suivi"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "Clients enregistrés : {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "Clients enregistrés : {count} · erreurs d’inspection : {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "Historique du client"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr ""
+msgstr "Identité authentifiée et détails"
 
 #. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr ""
+msgstr "Confirmez explicitement IGMP et l’isolement du réseau avant de démarrer le multicast."
 
 #. English source: Image encryption
 msgid "client_image_encryption"
-msgstr ""
+msgstr "Chiffrement de l’image"
 
 #. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr ""
+msgstr "Inspectez d’abord la tâche distante…"
 
 #. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr ""
+msgstr "Authentifier TLS et inspecter la tâche"
 
 #. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr ""
+msgstr "Erreurs d’inspection"
 
 #. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr ""
+msgstr "En attente de l’inspection authentifiée…"
 
 #. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr ""
+msgstr "Chargement des interfaces IPv4 actives…"
 
 #. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr ""
+msgstr "Le serveur n’a pas renvoyé de définition de tâche valide."
 
 #. English source: Client inventory
 msgid "client_inventory"
-msgstr ""
+msgstr "Inventaire du client"
 
 #. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr ""
+msgstr "Interrogation de l’inventaire local…"
 
 #. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr ""
+msgstr "Périphériques locaux : {devices} · volumes LVM admissibles : {volumes} · interfaces actives : {interfaces}"
 
 #. English source: Job identifier
 msgid "client_job_identifier"
-msgstr ""
+msgstr "Identifiant de tâche"
 
 #. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr ""
+msgstr "UUID DeploymentJob"
 
 #. English source: Client jobs
 msgid "client_jobs"
@@ -777,155 +777,155 @@ msgstr "Tâches du client"
 
 #. English source: Client limit
 msgid "client_limit"
-msgstr ""
+msgstr "Limite du client"
 
 #. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr ""
+msgstr "Interface IPv4 locale"
 
 #. English source: Local destination
 msgid "client_local_target"
-msgstr ""
+msgstr "Destination locale"
 
 #. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr ""
+msgstr "Je confirme le multicast sur un réseau isolé avec IGMP vérifié"
 
 #. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr ""
+msgstr "Uniquement sur un réseau isolé avec IGMP vérifié"
 
 #. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr ""
+msgstr "Le multicast nécessite une confirmation explicite d’IGMP et de l’isolement du réseau."
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr ""
+msgstr "Aucune inspection authentifiée."
 
 #. English source: No encryption
 msgid "client_no_encryption"
-msgstr ""
+msgstr "Aucun chiffrement"
 
 #. English source: No job has been started.
 msgid "client_not_started"
-msgstr ""
+msgstr "Aucune tâche n’a été démarrée."
 
 #. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr ""
+msgstr "L’opération du client n’a pas abouti : "
 
 #. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr ""
+msgstr "Inspection TLS du serveur, sélection sûre d’une destination locale, exécution et suivi du client."
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "Interroger l’état du client"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "Interrogation des clients…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "Actualiser"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "Actualiser l’historique du client"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "Résultat"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "Sélectionnez une méthode de compression valide."
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "Sélectionnez une interface IPv4 active…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "Sélectionnez une destination locale…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "Sélectionnez une destination locale après avoir inspecté le serveur"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Sélectionnez une destination locale et une interface IPv4 active."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Serveur Feclora"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Hôte ou adresse du serveur Feclora"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Inspection du serveur"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Saisissez le serveur, l’UUID de la tâche et une interface IPv4 active."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Démarrer l’opération du client"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Démarrage du client ; le backend vérifiera à nouveau l’identité, la destination et la confirmation…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "État"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Interrogation de l’état du client…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Client"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Tâche"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "État"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "TLS et l’identité du serveur ont été vérifiés ; aucune opération n’a été démarrée."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "Vérification de TLS et de l’identité du serveur…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Transfert et protection"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Saisissez exactement : "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "État de la configuration"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "Rôles configurés"
 
 #. English source: Continue
 msgid "continue"
@@ -933,43 +933,43 @@ msgstr "Continuer"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "Chemin du fichier source protégé"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "Page actuelle"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "Transmettre la phrase secrète au worker PXE"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "Clients"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "Déploiement"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "Événements"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "État"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "Historique des déploiements et événements persistés."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "UUID DeploymentJob (facultatif pour un fichier local)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -977,43 +977,43 @@ msgstr "Historique des déploiements"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Périphériques détectés"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Je confirme que cette interface/ce réseau peut fournir un DHCP faisant autorité"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "Autorisation DHCP"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "Fin de la plage DHCP"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "Début de la plage DHCP"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "Serveur DNS"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "Les téléchargements doivent rester dans le répertoire personnel."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "Exporter les destinataires age"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Répertoire d’exportation"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Configuration de Feclora"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,31 +1021,31 @@ msgstr "Bienvenue dans Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "et {count} autres"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "ATTENTION : {count} enregistrement(s) nécessitent une inspection manuelle : {identifiers}{remainder}. Ne reprenez ni ne répétez les opérations concernées avant la fin de l’inspection."
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Interroger l’historique"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "Impossible d’interroger les enregistrements :"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Enregistrement inconnu"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Hôte et plateforme"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "Nom d’hôte et plateforme détectés."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
