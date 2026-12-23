@@ -15,9 +15,8 @@ from the official Fedora 45 repositories; no custom RPM rebuild is part of
 the project. GTK is enabled as the Live image operator interface; VM,
 BIOS/UEFI and physical-hardware acceptance are tracked separately from
 source-level validation.
-See [the GTK4 migration record](docs/GTK4-MIGRATION.md), [the Fedora
-compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
-[the build and acceptance runbook](docs/BUILD.md).
+See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
+[build and acceptance runbook](docs/BUILD.md).
 ## What it does
 
 - Capture whole disks (Feclora RAW or QCOW2) and supported partitions into
