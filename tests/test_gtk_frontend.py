@@ -1071,9 +1071,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_image_catalog_uses_libadwaita_loading_empty_and_error_states(self):
         self.assertIn("self.image_catalog_stack = Gtk.Stack()", self.source)
-        self.assertIn('Adw.StatusPage(\n            title="No hay imágenes de disco"', self.source)
-        self.assertIn('Adw.StatusPage(\n            title="Cargando catálogo"', self.source)
-        self.assertIn('Adw.StatusPage(\n            title="No se pudo cargar el catálogo"', self.source)
+        self.assertIn('Adw.StatusPage(\n            title=self.tr("image_no_disk_images")', self.source)
+        self.assertIn('Adw.StatusPage(\n            title=self.tr("image_loading_catalog")', self.source)
+        self.assertIn('Adw.StatusPage(\n            title=self.tr("image_catalog_load_error")', self.source)
         self.assertIn('self.image_catalog_stack.set_visible_child_name("loading")', self.source)
         self.assertIn('self.image_catalog_stack.set_visible_child_name("images" if self.image_catalog else "empty")', self.source)
         self.assertIn('self.image_catalog_stack.set_visible_child_name("error")', self.source)
@@ -1298,14 +1298,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = self.source.index("    def _show_images_page")
         end = self.source.index("    def _populate_image_repositories", start)
         page = self.source[start:end]
-        for title in (
-            "Repositorio e imagen",
-            "Inspección y verificación",
-            "Exploración y descarga",
-            "Extracción de particiones",
-            "Resultado y actividad",
+        for key in (
+            "image_catalog_group",
+            "image_inspection_group",
+            "image_browse_group",
+            "image_extraction_group",
+            "image_result_activity",
         ):
-            self.assertIn(f'title="{title}"', page)
+            self.assertIn(f'title=self.tr("{key}")', page)
             self.assertIn("Adw.PreferencesGroup(", page)
         self.assertIn("def add_image_row(", page)
         self.assertIn("row.add_suffix(widget)", page)
