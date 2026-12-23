@@ -653,9 +653,13 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 st_dev=info.st_dev, st_ino=info.st_ino,
             )
             with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \
-                 mock.patch("feclora.deployment.client_service._ensure_directory"), \
-                 mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info), \
-                 mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
+            def fake_lstat(path):
+                if Path(path) == request_path:
+                    return root_owned_info
+                raise FileNotFoundError(path)
+            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \\
+                 mock.patch("feclora.deployment.client_service._ensure_directory"), \\
+                 mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
                 mark_client_job_interrupted(JOB_ID)
             status = json.loads(status_path.read_text(encoding="utf-8"))
             self.assertEqual(status["phase"], "interrupted")
