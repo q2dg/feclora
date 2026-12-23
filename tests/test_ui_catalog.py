@@ -203,6 +203,8 @@ class UICatalogTests(unittest.TestCase):
             "image_extraction_status_prefix", "image_extraction_terminal_prefix",
             "image_select_partition", "image_inspect_selected_first",
             "image_select_partition_verified", "image_empty_directory",
+            "history_inspection_warning", "history_inspection_remainder",
+            "cap_confirmation_select_target", "cap_cancel_request_failed_prefix",
             "pxe_unvalidated", "pxe_integer_fields_required", "pxe_validation_in_progress",
             "pxe_validated_profile_lost", "pxe_profile_validation_failed",
             "pxe_validate_before_start", "pxe_starting_services", "pxe_stopping_services",
