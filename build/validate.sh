@@ -11,11 +11,11 @@ fail() {
 }
 
 for file in \
-  build/build-iso.sh build/preflight.sh build/install-host-deps.sh \
+  build/build-iso.sh build/preflight.sh build/install-host-deps.sh build/host-packages.txt \
   build/check_docs.py build/check_feature_traceability.py build/check_removed_tui.py build/validate-gtk-candidate.sh \
   build/export_gettext_catalogs.py build/compile_translations.py \
   build/verify-iso-text-boot.sh \
-  kickstart/feclora-live.ks packages/base.txt packages/build-host.txt \
+  kickstart/feclora-live.ks \
   requirements-test.txt requirements-gui.txt \
   src/feclora/gui_gtk.py \
   src/feclora/gtk_api.py src/feclora/ui_api.py src/feclora/api.py \

@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-PACKAGE_FILE="${ROOT_DIR}/packages/build-host.txt"
+PACKAGE_FILE="${ROOT_DIR}/build/host-packages.txt"
 
 [[ -s "${PACKAGE_FILE}" ]] || {
   echo "Build-host package manifest is missing or empty: ${PACKAGE_FILE}" >&2
