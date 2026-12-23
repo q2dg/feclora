@@ -305,6 +305,38 @@ class DeploymentJournalTests(unittest.TestCase):
             )
             self.assertEqual(journal.latest_state()["job_state"], "completed")
 
+    def test_recovery_report_rejects_client_not_authorized_by_job(self):
+        with tempfile.TemporaryDirectory() as directory:
+            journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
+            journal({
+                "timestamp": "2026-11-08T12:00:00+00:00",
+                "job_id": JOB_ID, "event": "job_created", "job_state": "created",
+                "job": make_job().to_dict(),
+            })
+            journal({
+                "timestamp": "2026-11-08T12:00:01+00:00",
+                "job_id": JOB_ID, "event": "client_connected", "job_state": "created",
+                "client_mac": "02:00:00:00:00:01", "client_state": "connected",
+            })
+            with self.assertRaisesRegex(DeploymentJournalError, "not authorized"):
+                journal.recovery_report()
+
+    def test_recovery_report_rejects_non_text_client_detail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
+            journal({
+                "timestamp": "2026-11-08T12:00:00+00:00",
+                "job_id": JOB_ID, "event": "job_created", "job_state": "created",
+                "job": make_job().to_dict(),
+            })
+            journal({
+                "timestamp": "2026-11-08T12:00:01+00:00",
+                "job_id": JOB_ID, "event": "client_connected", "job_state": "created",
+                "client_mac": MAC, "client_state": "connected", "detail": {"unexpected": True},
+            })
+            with self.assertRaisesRegex(DeploymentJournalError, "invalid Client detail"):
+                journal.recovery_report()
+
     def test_recovery_report_reconstructs_interrupted_job_without_resuming(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "job.jsonl")
