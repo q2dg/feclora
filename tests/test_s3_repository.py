@@ -252,6 +252,15 @@ class S3RepositoryTests(unittest.TestCase):
             self.assertNotIn(manifest_key, client.objects)
             self.assertEqual(repository.list_images(), [])
 
+    def test_inventory_rejects_oversized_manifest_without_unbounded_read(self):
+        client = _S3()
+        client.objects["server-a/images/oversized.manifest.json"] = (
+            b" " * (1024 * 1024 + 1), {},
+        )
+        repository = S3ObjectRepository(_config(), client=client)
+        with self.assertRaisesRegex(S3RepositoryError, "exceeds the 1 MiB size limit"):
+            repository.list_images()
+
     def test_inventory_ignores_noncanonical_nested_manifest_keys(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
