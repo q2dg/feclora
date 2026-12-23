@@ -2941,63 +2941,63 @@ msgstr "Csatolás"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Csatolási mód"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Csatolva"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "csatolva és ellenőrizve"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Név"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Új Feclora-lemezkép azonosítója"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Cél (nem kötelező; üres = helyi tároló)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V-eredmény"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Jogosultságok"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Port"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "A portnak egész számnak kell lennie."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "A portnak 1 és 65535 között kell lennie."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Előtag"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Előtag (nem kötelező)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Szolgáltató"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Ismeretlen tárolószolgáltató."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
