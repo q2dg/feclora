@@ -1609,7 +1609,7 @@ msgstr "일회용 age 암호 문구"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "백엔드가 operation_id를 반환하지 않았습니다."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,27 +1621,27 @@ msgstr "작업"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "작업"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "주의: 수동 검사 전까지 영향을 받은 작업을 반복하지 마세요."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " 바이트"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "요청은 정확히 CANCEL <operation_id> 문구를 사용해야 승인됩니다."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "다음 작업의 취소를 요청할 수 없습니다: "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "제어된 취소"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
@@ -1725,35 +1725,35 @@ msgstr "검사 오류"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "마지막 이벤트"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "로컬 작업"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "일부 레코드는 수동 검사가 필요합니다"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "백엔드에서 검사 오류를 보고하지 않았습니다."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "등록된 작업이 없습니다"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "선택한 작업은 취소할 수 없습니다"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "대상이 부분적으로 수정되었을 수 있습니다"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "진행률"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
