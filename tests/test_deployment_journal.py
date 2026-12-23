@@ -617,6 +617,19 @@ class DeploymentJournalTests(unittest.TestCase):
             with self.assertRaisesRegex(DeploymentJournalError, "completed deployment job"):
                 forged.recovery_report()
 
+    def test_recovery_report_rejects_unhashable_event_type(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "job.jsonl")
+            journal = DeploymentJournal(path, JOB_ID)
+            DeploymentCoordinator(make_job(), event_sink=journal)
+            journal({
+                "timestamp": "2026-11-08T12:00:01+00:00",
+                "job_id": JOB_ID, "event": ["not", "a", "string"],
+                "job_state": "created",
+            })
+            with self.assertRaisesRegex(DeploymentJournalError, "invalid job state"):
+                journal.recovery_report()
+
     def test_recovery_report_rejects_job_state_incompatible_with_event(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "job.jsonl")
