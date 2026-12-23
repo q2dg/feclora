@@ -131,6 +131,32 @@ class NetworkProfileApplyValidationTests(unittest.TestCase):
                 validate_ipv4_profile(**values)
 
 
+    def test_rejects_numeric_json_values_for_ipv4_address_fields(self):
+        from feclora.network.profile_apply import NetworkApplyError, validate_ipv4_profile
+        base = {
+            "uuid": "12345678-1234-1234-1234-123456789abc",
+            "interface": "enp1s0", "method": "manual",
+            "address": "192.0.2.20", "prefix_length": 24,
+        }
+        invalid_values = (
+            {"address": 3221226004},
+            {"gateway": 3221225985},
+            {"dns": [3221226037]},
+        )
+        for override in invalid_values:
+            with self.subTest(override=override), self.assertRaises(NetworkApplyError):
+                validate_ipv4_profile(**(base | override))
+
+    def test_rejects_non_string_ipv4_method(self):
+        from feclora.network.profile_apply import NetworkApplyError, validate_ipv4_profile
+        with self.assertRaises(NetworkApplyError):
+            validate_ipv4_profile(
+                uuid="12345678-1234-1234-1234-123456789abc",
+                interface="enp1s0", method=["auto"],
+            )
+
+
+
 class NetworkProfileApplyExecutionTests(unittest.TestCase):
     def test_applies_profile_and_destroys_checkpoint_only_after_verification(self):
         from types import SimpleNamespace
