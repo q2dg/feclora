@@ -200,7 +200,7 @@ automated completeness and placeholder checks. The ten recently completed
 catalogs still need native-speaker linguistic review, and visual review of
 locale-specific layouts (including RTL) remains an operator acceptance task.
 See the [feature and compatibility matrix](FEATURE-MATRIX.md) and
-[translation workflow](../po/README.md).
+[translation workflow](https://github.com/q2dg/feclora/blob/main/po/README.md).
 
 ## Screenshots and mockups
 
