@@ -2881,63 +2881,63 @@ msgstr "가져오기"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "자격 증명 가져오기"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "레거시 P2V 번들 가져오기"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "가져올 원본 저장소"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "설치된 자격 증명"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "선택한 저장소에 유효한 ID가 없습니다."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "원격 인벤토리"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "보호된 known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "known_hosts 선택…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "레거시 P2V 호환성"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "파일 저장소에서 레거시 QCOW2 번들을 가져오고 S3에서 레거시 번들을 내보냅니다."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "레거시 QCOW2 ID"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "로컬 저장소"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "저장소 관리"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "기존 정의 확인, 마운트, 마운트 해제, 편집 또는 제거."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "마운트"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
