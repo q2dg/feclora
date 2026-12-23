@@ -3145,7 +3145,7 @@ msgstr "S3 저장소 선택…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "S3 저장소 자격 증명 선택…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "서버 상태"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "서버 상태를 조회할 수 없습니다: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "서비스"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "PXE 서비스 시작"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "상태"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "로컬 API에서 보고한 상태입니다."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "PXE 서비스 중지"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "저장소 감지"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "아니요"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "추가 세부 정보 없음"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API에서 보고한 서비스가 없습니다."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API에서 보고한 서비스 또는 인증서가 없습니다."
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "구성, 서비스 및 인증서"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "시스템 및 서비스 상태에 대한 세부 정보입니다."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "시스템 ID"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "권한이 부여된 백엔드의 정보입니다. 이 보기에서는 구성을 변경하지 않습니다."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "시스템 서비스"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "시스템 상태"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "시스템 요약"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "root 터미널 열기"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "터미널 요청을 보냈습니다."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS 갱신"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "RENEW SERVER CERTIFICATE를 정확히 입력하세요."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "ROTATE SERVER TLS KEYPAIR를 정확히 입력하세요."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "무인 PXE 응답"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "프로필 검증"
 
 #. English source: Validation result
 msgid "validation_result"
