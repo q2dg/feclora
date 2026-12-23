@@ -739,6 +739,25 @@ class DeploymentJournalTests(unittest.TestCase):
             self.assertTrue(reopened["operator_reconciled"])
             self.assertEqual(reopened["last_event"], "operator_reconciled")
 
+    def test_recovery_report_rejects_reconciliation_after_completed_job(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "job.jsonl")
+            journal = DeploymentJournal(path, JOB_ID)
+            coordinator = DeploymentCoordinator(make_job(), event_sink=journal)
+            coordinator.register_client(MAC)
+            coordinator.mark_ready(MAC)
+            coordinator.arm()
+            coordinator.mark_running(MAC)
+            coordinator.report_result(MAC, success=True, detail="read-back verified")
+            journal({
+                "timestamp": "2026-11-08T12:00:04+00:00",
+                "job_id": JOB_ID, "event": "operator_reconciled",
+                "job_state": "failed",
+                "detail": "forged reconciliation after success",
+            })
+            with self.assertRaisesRegex(DeploymentJournalError, "cannot overwrite"):
+                journal.recovery_report()
+
     def test_journal_failure_does_not_mutate_coordinator_state(self):
         def failing_sink(event):
             if event["event"] == "client_ready":
