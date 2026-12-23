@@ -2629,67 +2629,67 @@ msgstr "Локальный файл|URL HTTP/HTTPS|Смонтированный 
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "Импортировать и проверить определение"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "Определение импортировано; проверьте его и сохраните явно."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "Задание должно быть прервано; введите точно: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "Недопустимое задание или действие."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "Недопустимый JSON: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "Загрузка заданий…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "Действие не выполнено."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "Нет подключённых клиентов"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "Путь или URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "Удалённое задание"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "Репозиторий"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "Выберите репозиторий и относительный путь."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "Результат"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "Сохранить определение"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "Для SCP требуется репозиторий SSHFS с защищёнными учётными данными SSH."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "Выберите задание…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
