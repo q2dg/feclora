@@ -6,6 +6,7 @@ from feclora.ui_catalog import (
     CLIENT_JOB_COMPRESSION,
     KEYBOARD_LAYOUTS,
     LANGUAGES,
+    UI_LANGUAGES,
     MESSAGES,
     OPERATIONS,
     PAGES,
@@ -19,6 +20,15 @@ class UICatalogTests(unittest.TestCase):
         self.assertEqual(len(codes), 25)
         self.assertEqual(len(codes), len(set(codes)))
         self.assertTrue(set(codes).issubset(MESSAGES))
+
+    def test_only_fully_translated_locales_are_offered_in_the_ui(self):
+        codes = [code for _label, code in UI_LANGUAGES]
+        self.assertEqual(codes, ["en", "es", "ca"])
+        english_keys = set(MESSAGES["en"])
+        for code in codes:
+            with self.subTest(language=code):
+                self.assertEqual(set(MESSAGES[code]), english_keys)
+                self.assertTrue(all(MESSAGES[code][key].strip() for key in english_keys))
 
     def test_navigation_catalog_has_a_message_key_for_every_page(self):
         page_ids = {page_id for page_id, _label in PAGES}
