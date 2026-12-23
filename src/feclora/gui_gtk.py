@@ -533,10 +533,10 @@ class FecloraGTK:
             self.capture_image_id = Gtk.Entry()
             self.capture_image_id_label = capture_row(format_group, self.tr("cap_image_id"), self.capture_image_id)
             self.capture_image_id.set_placeholder_text(self.tr("cap_image_id"))
-            self.capture_format = Gtk.DropDown.new_from_strings(["RAW de Feclora", "QCOW2"])
+            self.capture_format = Gtk.DropDown.new_from_strings([self.tr("cap_format_raw"), "QCOW2"])
             self.capture_format_label = capture_row(format_group, self.tr("cap_image_format"), self.capture_format)
             self.capture_compression = Gtk.DropDown.new_from_strings(["Zstandard", "LZ4", "Gzip", "XZ", self.tr("cap_no_compression")])
-            self.capture_compression_row = capture_row(format_group, "Compresión", self.capture_compression)
+            self.capture_compression_row = capture_row(format_group, self.tr("cap_compression"), self.capture_compression)
             self.capture_encrypt = Gtk.CheckButton(label=self.tr("cap_age_encrypt"))
             self.capture_encrypt_row = capture_row(format_group, self.tr("cap_age_encryption"), self.capture_encrypt)
             self.capture_passphrase_toggle = Gtk.CheckButton(label=self.tr("cap_passphrase_encrypt"))
@@ -609,8 +609,7 @@ class FecloraGTK:
         else:
             self.page_description.set_text(self.tr("screen_not_migrated"))
 
-    @staticmethod
-    def _inspection_error_identifiers(response: dict[str, Any]) -> list[str]:
+    def _inspection_error_identifiers(self, response: dict[str, Any]) -> list[str]:
         errors = response.get("inspection_errors") or []
         if not isinstance(errors, list):
             return []
@@ -618,9 +617,9 @@ class FecloraGTK:
         for item in errors:
             if isinstance(item, dict):
                 identifier = item.get("operation_id") or item.get("job_id") or item.get("path")
-                identifiers.append(str(identifier or "Registro desconocido"))
+                identifiers.append(str(identifier or self.tr("history_unknown_record")))
             else:
-                identifiers.append("Registro desconocido")
+                identifiers.append(self.tr("history_unknown_record"))
         return identifiers
 
     def _set_inspection_warning(self, label: Gtk.Label, identifiers: list[str]) -> None:
