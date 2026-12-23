@@ -2629,67 +2629,67 @@ msgstr "Yerel dosya|HTTP/HTTPS URL|Bağlı depo|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "Tanımı içe aktar ve doğrula"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "Tanım içe aktarıldı; gözden geçirin ve açıkça kaydedin."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "İş kesintiye uğratılmalıdır; aynen yazın: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "Geçersiz iş veya işlem."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "Geçersiz JSON: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "İşler yükleniyor…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "Hiçbir işlem yürütülmedi."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "Bağlı istemci yok"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "Yol veya URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "Uzak iş"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "Depo"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "Bir depo ve göreli yol seçin."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "Sonuç"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "Tanımı kaydet"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "SCP için korumalı SSH kimlik bilgilerine sahip bir SSHFS deposu gerekir."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "İş seçin…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
