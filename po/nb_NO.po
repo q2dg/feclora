@@ -2881,63 +2881,63 @@ msgstr "Importer"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Importer legitimasjon"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Importer eldre P2V-pakke"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Kildelager for import"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Installert legitimasjon"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "Det valgte kodelageret har ingen gyldig ID."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Eksternt inventar"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "Beskyttet known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Velg known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Kompatibilitet med eldre P2V"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Importer eldre QCOW2-pakker fra fillager; eksporter eldre pakker fra S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Eldre QCOW2-ID"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Lokalt kodelager"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Kodelageradministrasjon"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Kontroller, monter, avmonter, rediger eller fjern eksisterende definisjoner."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Monter"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
