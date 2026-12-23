@@ -35,8 +35,8 @@ class RecipientInventoryRefreshTests(unittest.TestCase):
                     return SimpleNamespace(st_mode=stat.S_IFDIR | 0o700, st_uid=0)
                 return real_lstat(path)
             def mutate_media_after_identity_check(*args, **kwargs):
-                source.write_text("age1" + "c" * 40 + "\\n", encoding="ascii")
-                return SimpleNamespace(returncode=0, stdout=recipient + "\\n")
+                source.write_text("age1" + "c" * 40 + "\n", encoding="ascii")
+                return SimpleNamespace(returncode=0, stdout=recipient + "\n")
             with patch("feclora.deployment.recipient_inventory_refresh._mounted_media_directory", return_value=str(media)), patch(
                 "feclora.deployment.recipient_inventory_refresh.load_client_runtime_config", return_value=config
             ), patch("feclora.deployment.recipient_inventory_refresh.os.lstat", side_effect=lstat), patch(
