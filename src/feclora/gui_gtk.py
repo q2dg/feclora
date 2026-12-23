@@ -1803,11 +1803,11 @@ class FecloraGTK:
         if state in {"completed", "failed", "cancelled", "interrupted"}:
             details = events[-1].get("details", {}) if events else {}
             detail = details.get("error") or details.get("reason") or details
-            self.p2v_result.set_text(f"Operación P2V {state}: {detail}")
+            self.p2v_result.set_text(self.tr("p2v_operation_terminal_prefix") + f"{state}: {detail}")
             if state == "completed":
                 self._refresh_repositories(None)
             return
-        self.p2v_result.set_text(f"Operación P2V {operation_id}: {state}.")
+        self.p2v_result.set_text(self.tr("p2v_operation_status_prefix") + f"{operation_id}: {state}.")
         GLib.timeout_add_seconds(
             2, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
         )
@@ -1986,7 +1986,7 @@ class FecloraGTK:
             self.remote_port.set_text(str(item.get("port") or ""))
             self.remote_read_only.set_active(bool(item.get("read_only")))
             self._remote_provider_changed(self.remote_provider)
-            self.repository_action_result.set_text(f"Definición {provider} cargada; guarda los cambios en el formulario.")
+            self.repository_action_result.set_text(self.tr("repo_definition_loaded").format(provider=provider))
             return
         if kind == "S3":
             api_action = {"check": "check_s3_repository", "remove": "remove_s3_repository"}.get(action)
@@ -2006,9 +2006,10 @@ class FecloraGTK:
                 self.repository_action_result.set_text(self.tr('repo_unmount_requires_verified'))
                 return
         if action == "remove" and self.repository_confirmation.get_text().strip() != f"REMOVE {identifier}":
-            self.repository_action_result.set_text(f"Para eliminar escribe exactamente: REMOVE {identifier}")
+            self.repository_action_result.set_text(self.tr("repo_remove_confirmation_prefix") + identifier)
             return
-        self.repository_action_result.set_text(f"Ejecutando {api_action} para {identifier}…")
+        action_key = {"check": "repo_check", "mount": "repo_mount", "unmount": "repo_unmount", "remove": "repo_remove", "edit": "repo_edit"}.get(api_action, "repo_check")
+        self.repository_action_result.set_text(self.tr("repo_action_running").format(action=self.tr(action_key), identifier=identifier))
         self._submit_repository_action(api_action, {"id": identifier})
 
     def _save_ssh_repository(self, _button: Gtk.Button) -> None:
@@ -2052,7 +2053,7 @@ class FecloraGTK:
             self.repository_action_result.set_text(self.tr('repo_unmount_before_update'))
             return
         action = "update_remote_repository" if existing else "add_remote_repository"
-        self.repository_action_result.set_text(f"Guardando definición {provider.upper()}…")
+        self.repository_action_result.set_text(self.tr("repo_definition_saving").format(provider=provider.upper()))
         self._submit_repository_action(action, params)
 
     def _select_remote_credential(self, selector: Gtk.DropDown, attribute: str, path: Any) -> None:
@@ -2184,7 +2185,7 @@ class FecloraGTK:
                 label = Gtk.Label(label=str(value), xalign=0)
                 label.set_selectable(True)
                 grid.attach(label, column, row, 1, 1)
-        self.repositories_summary.set_text(f"Repositorios disponibles: {len(rows)}")
+        self.repositories_summary.set_text(self.tr("repo_summary_count").format(count=len(rows)))
 
     def _repositories_failed(self, error: Exception) -> None:
         self.repositories_summary.set_text(self.tr('repositories_load_error') + str(error))
@@ -2478,19 +2479,19 @@ class FecloraGTK:
         elif action == "arm":
             expected = self._gtk_deployment_arm_phrase(job)
             if job.get("job_state") != "created" or confirmation != expected:
-                self.remote_job_result.set_text(f"El trabajo debe estar creado y requiere escribir exactamente: {expected}")
+                self.remote_job_result.set_text(self.tr("remote_job_armed_confirmation").format(expected=expected))
                 return
             self._submit_remote_job_action("arm_deployment_job", {"job_id": job_id, "confirmation": confirmation})
         elif action == "cancel":
             expected = f"CANCEL {job_id}"
             if confirmation != expected:
-                self.remote_job_result.set_text(f"Escribe exactamente: {expected}")
+                self.remote_job_result.set_text(self.tr("remote_job_confirmation").format(expected=expected))
                 return
             self._submit_remote_job_action("cancel_deployment_job", {"job_id": job_id, "confirmation": confirmation})
         elif action == "reconcile":
             expected = f"RECONCILE {job_id}"
             if not job.get("interrupted") or confirmation != expected:
-                self.remote_job_result.set_text(f"El trabajo debe estar interrumpido y requiere escribir exactamente: {expected}")
+                self.remote_job_result.set_text(self.tr("remote_job_interrupted_confirmation").format(expected=expected))
                 return
             self._submit_remote_job_action("reconcile_deployment_job", {"job_id": job_id, "confirmation": confirmation})
         elif action == "stop":
@@ -2532,7 +2533,15 @@ class FecloraGTK:
     ) -> None:
         generation = self._remote_jobs_page_generation if page_generation is None else page_generation
         job_id = str(params.get("job_id") or "") or None
-        self.remote_job_result.set_text(f"Ejecutando {action}…")
+        action_key = {
+            "start_deployment_service": "remote_job_action_start_service",
+            "deployment_service_status": "remote_job_action_status",
+            "arm_deployment_job": "remote_job_action_arm",
+            "cancel_deployment_job": "remote_job_action_cancel",
+            "reconcile_deployment_job": "remote_job_action_reconcile",
+            "stop_deployment_service": "remote_job_action_stop",
+        }.get(action, "remote_job_action_status")
+        self.remote_job_result.set_text(self.tr("remote_job_action_running").format(action=self.tr(action_key)))
         self.api.submit(
             action, params,
             on_success=lambda result: self._remote_job_action_done(result, generation, job_id, action),
