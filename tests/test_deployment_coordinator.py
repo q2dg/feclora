@@ -194,6 +194,17 @@ class DeploymentCoordinatorTests(unittest.TestCase):
         )
         self.assertEqual(self.coordinator.state, JobState.FAILED)
 
+    def test_disconnect_detail_is_validated_and_bounded_before_state_change(self):
+        self.connect()
+        with self.assertRaisesRegex(CoordinatorError, "disconnect detail must be text"):
+            self.coordinator.disconnect_client("52:54:00:12:34:56", detail=object())
+        self.assertEqual(self.coordinator.clients()[0].state, ClientState.READY)
+        result = self.coordinator.disconnect_client(
+            "52:54:00:12:34:56", detail="x" * 600,
+        )
+        self.assertEqual(result.state, ClientState.DISCONNECTED)
+        self.assertEqual(result.detail, "x" * 512)
+
     def test_cancellation_is_terminal_before_arm(self):
         self.connect()
         self.coordinator.cancel()
