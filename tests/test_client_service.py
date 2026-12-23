@@ -650,7 +650,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             info = os.stat(status_path, follow_symlinks=False)
             root_owned_info = SimpleNamespace(
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
-                st_dev=info.st_dev, st_ino=info.st_ino,
+                st_dev=info.st_dev, st_ino=info.st_ino, st_nlink=info.st_nlink,
             )
             def fake_lstat(candidate):
                 if Path(candidate) == status_path:
@@ -682,7 +682,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             info = os.stat(status_path, follow_symlinks=False)
             root_owned_info = SimpleNamespace(
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
-                st_dev=info.st_dev, st_ino=info.st_ino,
+                st_dev=info.st_dev, st_ino=info.st_ino, st_nlink=info.st_nlink,
             )
             def fake_lstat(candidate):
                 if Path(candidate) == status_path:
@@ -705,7 +705,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             info = os.stat(request_path, follow_symlinks=False)
             root_owned_info = SimpleNamespace(
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
-                st_dev=info.st_dev, st_ino=info.st_ino,
+                st_dev=info.st_dev, st_ino=info.st_ino, st_nlink=info.st_nlink,
             )
 
             def fake_lstat(candidate):
