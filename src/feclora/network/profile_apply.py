@@ -41,7 +41,7 @@ def validate_ipv4_profile(
         raise NetworkApplyError("A valid NetworkManager profile UUID is required")
     if not isinstance(interface, str) or not _IFACE_RE.fullmatch(interface):
         raise NetworkApplyError("Invalid network interface name")
-    if method not in {"auto", "manual"}:
+    if not isinstance(method, str) or method not in {"auto", "manual"}:
         raise NetworkApplyError("IPv4 method must be DHCP (auto) or static (manual)")
     if dns is None:
         dns = []
@@ -49,6 +49,8 @@ def validate_ipv4_profile(
         raise NetworkApplyError("DNS must contain at most four IPv4 addresses")
     parsed_dns = []
     for server in dns:
+        if not isinstance(server, str):
+            raise NetworkApplyError("DNS entries must be IPv4 address strings")
         try:
             ip = ipaddress.ip_address(server)
         except (ValueError, TypeError) as exc:
@@ -64,6 +66,8 @@ def validate_ipv4_profile(
     else:
         if not isinstance(prefix_length, int) or isinstance(prefix_length, bool) or not 1 <= prefix_length <= 30:
             raise NetworkApplyError("Static IPv4 prefix must be between 1 and 30")
+        if not isinstance(address, str):
+            raise NetworkApplyError("Static address must be an IPv4 address string")
         try:
             ip = ipaddress.ip_address(address)
         except (ValueError, TypeError) as exc:
@@ -73,10 +77,12 @@ def validate_ipv4_profile(
         network = ipaddress.ip_network(f"{ip}/{prefix_length}", strict=False)
         if ip in (network.network_address, network.broadcast_address):
             raise NetworkApplyError("Static address cannot be the subnet or broadcast address")
+        if gateway is not None and not isinstance(gateway, str):
+            raise NetworkApplyError("Gateway must be an IPv4 address string")
         if gateway:
             try:
                 gw = ipaddress.ip_address(gateway)
-            except ValueError as exc:
+            except (ValueError, TypeError) as exc:
                 raise NetworkApplyError("Gateway must be an IPv4 address") from exc
             if gw.version != 4 or gw not in network or gw == ip:
                 raise NetworkApplyError("Gateway must be a different address inside the static subnet")
