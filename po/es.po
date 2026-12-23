@@ -1463,9 +1463,9 @@ msgstr "Selecciona el idioma que utilizará Feclora."
 msgid "language_group_title"
 msgstr "Idioma de la interfaz"
 
-#. English source: More operational screens are being translated in subsequent updates.
+#. English source: All operator screens are available in this language.
 msgid "language_scope"
-msgstr "Las demás pantallas operativas se traducirán en próximas actualizaciones."
+msgstr "Todas las pantallas operativas están disponibles en este idioma."
 
 #. English source: Lease duration
 msgid "lease_duration"
