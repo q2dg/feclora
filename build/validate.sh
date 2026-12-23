@@ -35,6 +35,12 @@ bash build/validate-gtk-candidate.sh
 python3 build/check_docs.py
 python3 build/check_feature_traceability.py
 python3 build/check_removed_tui.py
+python3 build/export_gettext_catalogs.py --report
+command -v msgfmt >/dev/null 2>&1 || fail "msgfmt is required to validate gettext catalogs"
+for catalog in po/*.po; do
+  msgfmt --check --check-format -o /dev/null "$catalog"
+done
+python3 build/compile_translations.py --check-only
 python3 -m compileall -q src tests build
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
