@@ -79,9 +79,12 @@ The persistent GTK deployment service can use an S3 repository for both
 unicast/multicast restore sources and unicast Client capture destinations.
 For restore, the Server acquires a repository usage lease, downloads the
 committed image into a private temporary directory, verifies every artifact,
-and only then makes it available to the deployment transfer engine. The
-existing Server-authenticated TLS control/data channel delivers the image to
-Clients; no S3 endpoint, access key or secret is sent to a Client.
+and only then makes it available to the deployment transfer engine. Unicast
+restore delivers payloads over the Server-authenticated TLS control/data
+channel. Multicast restore sends job control and the manifest over that TLS
+channel, then distributes payload bytes through UDPcast; each Client verifies
+the received artifact digest before restore and verifies its destination by
+read-back. No S3 endpoint, access key or secret is sent to a Client.
 
 For Client capture, the Server receives the complete image set over the
 authenticated TLS channel into private local staging. It verifies the
