@@ -281,7 +281,7 @@ msgstr "Dokončit obnovu pomocí ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "Dokončit obnovu ddrescue"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
@@ -309,11 +309,11 @@ msgstr "ID obrazu"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Identifikátor obrazu"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Identifikátor obrazu"
 
 #. English source: Image repository
 msgid "cap_image_repository"
@@ -3145,7 +3145,7 @@ msgstr "Vyberte úložiště S3…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Vyberte přihlašovací údaje k úložišti S3…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "Stav serveru"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Nelze zjistit stav serveru: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "Služby"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Spustit služby PXE"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "Stav"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Stav nahlášený místním rozhraním API."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Zastavit služby PXE"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Detekce úložišť"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "Ne"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Žádné další podrobnosti"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "Rozhraní API neoznámilo žádné služby."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "Rozhraní API neoznámilo žádné služby ani certifikáty."
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "Konfigurace, služby a certifikáty"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Podrobný přehled stavu systému a služeb."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Identita systému"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Informace z privilegované backendové služby; toto zobrazení nemění konfiguraci."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Systémové služby"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "Stav systému"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Souhrn systému"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "Otevřít terminál root"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Požadavek na terminál byl odeslán."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "Obnovení TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Zadejte přesně RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Zadejte přesně ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Bezobslužné odpovědi PXE"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Ověřit profil"
 
 #. English source: Validation result
 msgid "validation_result"
