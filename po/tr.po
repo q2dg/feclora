@@ -3157,47 +3157,47 @@ msgstr "Sunucu veya adres"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Korumalı SMB kimlik bilgisi"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "SMB kimlik bilgisi seç…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS, kullanıcı adı ve şifrelenmiş kimlik bilgisi gerektirir."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Kaynak dosya"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Korumalı kaynak dosya yolu"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "Kaynak QCOW2 görüntüsü"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Korumalı SSH anahtarı"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "SSH anahtarı seç…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB bağlantı noktası (isteğe bağlı)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB kullanıcısı"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS; kullanıcı adı, özel anahtar ve korumalı known_hosts gerektirir."
 
 #. English source: Repository status
 msgid "repo_status"
@@ -3209,7 +3209,7 @@ msgstr ""
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Şifrelenmiş systemd kimlik bilgileri"
 
 #. English source: Type
 msgid "repo_type_column"
@@ -3221,15 +3221,15 @@ msgstr "Bağlantıyı kaldır"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Düzenlemeden önce bağlantıyı kaldırın ve kaldırıldığını doğrulayın."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "Bağlı bir tanım düzenlenemez; önce bağlantısını kaldırın."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Bir deponun bağlantısı yalnızca bağlama kimliği doğrulandığında kaldırılabilir."
 
 #. English source: User
 msgid "repo_user"
@@ -3345,23 +3345,23 @@ msgstr ""
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE hizmetleri, TLS kimliği ve operasyonel sağlık"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Kesin onayla korunan ilk kurulum ve bakım işlemleri"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Kimlik ve TLS sertifikaları"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Sunucu arayüzü"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Arayüzler yükleniyor…"
 
 #. English source: Server recipients
 msgid "server_recipients"
