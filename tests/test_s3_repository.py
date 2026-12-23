@@ -187,6 +187,38 @@ class S3RepositoryTests(unittest.TestCase):
                 original_manifest,
             )
 
+    def test_s3_upload_and_digest_do_not_follow_local_artifact_symlinks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / "sensitive"
+            target.write_bytes(b"not an image")
+            link = root / "image.raw"
+            link.symlink_to(target)
+            client = _S3()
+            repository = S3ObjectRepository(_config(), client=client)
+            with self.assertRaises(S3RepositoryError):
+                repository._digest(link)
+            with self.assertRaises(S3RepositoryError):
+                repository._put_file(
+                    link, "server-a/images/link/image.raw",
+                    hashlib.sha256(target.read_bytes()).hexdigest(),
+                    target.stat().st_size,
+                )
+            self.assertEqual(client.objects, {})
+
+    def test_s3_image_operations_reject_invalid_image_id_before_touching_destination(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            destination = root / "existing"
+            destination.mkdir()
+            destination.chmod(0o755)
+            repository = S3ObjectRepository(_config(), client=_S3())
+            with self.assertRaisesRegex(S3RepositoryError, "image identifier is invalid"):
+                repository.download_image_set("../escape", destination)
+            self.assertEqual(destination.stat().st_mode & 0o777, 0o755)
+            with self.assertRaisesRegex(S3RepositoryError, "image identifier is invalid"):
+                repository.upload_image_set(root, "../escape")
+
     def test_bounded_local_metadata_reader_rejects_oversized_files_and_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
