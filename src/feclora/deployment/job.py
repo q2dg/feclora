@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import ipaddress
 import json
+import math
 import os
 import re
 from typing import Any
@@ -18,6 +19,17 @@ from uuid import UUID
 
 class JobValidationError(ValueError):
     """Raised when a deployment job is malformed or unsafe."""
+
+
+def _reject_json_constant(value: str) -> None:
+    raise JobValidationError(f"non-finite JSON number is not permitted: {value}")
+
+
+def _parse_finite_json_float(value: str) -> float:
+    number = float(value)
+    if not math.isfinite(number):
+        raise JobValidationError("non-finite JSON number is not permitted")
+    return number
 
 
 def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -352,7 +364,10 @@ class DeploymentJob:
     @classmethod
     def from_json(cls, document: str) -> "DeploymentJob":
         try:
-            payload = json.loads(document, object_pairs_hook=_unique_json_object)
+            payload = json.loads(
+                document, object_pairs_hook=_unique_json_object,
+                parse_constant=_reject_json_constant, parse_float=_parse_finite_json_float,
+            )
         except (TypeError, json.JSONDecodeError) as exc:
             raise JobValidationError("Job document is not valid JSON") from exc
         return cls.from_dict(payload)
