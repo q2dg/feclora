@@ -1373,15 +1373,15 @@ msgstr "Az érintett rekordokat nem szabad folytatni vagy megismételni a kézi 
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "A leltározási API nem jelzett tárolóeszközt."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Észlelt eszközök"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Az észlelt eszköz és alárendelt összetevői."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "A többi műveleti képernyő fordítása későbbi frissítésekben ér
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Bérlet időtartama"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Helyi fájl"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Helyi állapotlekérdezés"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Helyi útvonal / URL / relatív tárolóútvonal"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Karbantartás"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Maximális időtartam"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "A profilnak aktívnak kell lennie, és illeszkednie kell a kiválasztott
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Profilok betöltése…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Válasszon interfészt és címet…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Válasszon interfészt és címet…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Válasszon aktív profilt…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Válasszon aktív profilt és IPv4-címet annak interfészén."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Nem történt közzétételi kérés."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Egyszer használatos age jelmondat"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
