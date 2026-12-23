@@ -1665,195 +1665,195 @@ msgstr "Annullamento non confermato per "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; l'arresto del worker potrebbe richiedere tempo. Lo stato finale verrà verificato."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Operazione "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " annullata."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "L'operazione selezionata non supporta l'annullamento."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Cronologia persistente delle operazioni locali, inclusi errori e stati terminali."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Dettagli"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Non ripetere le operazioni interessate prima di aver esaminato gli errori di ispezione."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Nessuna operazione registrata"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "Le operazioni locali appariranno qui quando verranno eseguite."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Conferma esatta"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Non ripetere le operazioni interessate prima di aver esaminato questi errori."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Record che il backend non è riuscito a ispezionare completamente."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Errori di ispezione"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Ultimo evento"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Operazione locale"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Alcuni record richiedono una verifica manuale"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "Il backend non ha segnalato errori di ispezione."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Nessuna operazione registrata"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "L'operazione selezionata non può essere annullata"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "La destinazione potrebbe essere stata modificata parzialmente"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Avanzamento"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Interrogazione delle operazioni…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Impossibile leggere il registro delle operazioni: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Impossibile leggere il registro"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Lettura del registro persistente…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Aggiorna registro"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Aggiorna cronologia"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Operazioni registrate"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Operazioni registrate"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Gli stati vuoti e i risultati vengono mostrati separatamente."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Richiedi annullamento"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Seleziona operazione…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Nessuna operazione registrata"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Selezionare un'operazione registrata."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Stato"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Stato del registro"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Interroga la cronologia persistente delle operazioni locali."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Riepilogo operazione"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Digitare esattamente: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Errore di ispezione senza dettagli"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Record sconosciuto"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "sconosciuto"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Server DNS IPv4 facoltativo"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Gateway IPv4 facoltativo"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Numero massimo di client (facoltativo)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Durata massima in secondi (facoltativa)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,211 +1861,211 @@ msgstr "Panoramica"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Stato del sistema, configurazione dei ruoli e servizi locali."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Verifica dell'avanzamento…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Selezionare un repository di destinazione valido."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "Richiesta di esportazione P2V da S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Selezionare un repository di file valido."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Inserire ID validi per l'immagine QCOW2 sorgente e per la nuova immagine."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "Richiesta di importazione P2V…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Inserire un ID valido per l'immagine QCOW2 legacy."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "Operazione P2V accettata: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "Lo stato restituito non corrisponde all'operazione "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "Operazione P2V "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "Operazione P2V "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "Impossibile interrogare l'avanzamento P2V; si conserva l'ID operazione "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "; nuovo tentativo."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Selezionare un repository S3 sorgente scrivibile."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "Impossibile avviare l'operazione P2V: "
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Percorso o URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Controllo preliminare senza modifiche"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "Prepara identità TLS"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "Stato interrogato tramite l'API privilegiata"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "disponibile"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "Il backend non ha restituito operation_id."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Annulla l'operazione attiva"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Richiedi annullamento del ripristino"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Conferma esatta"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Deve corrispondere alla destinazione selezionata."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "utilizzato"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "Crea profilo"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "Definizione del profilo"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "La creazione di un profilo non avvia un ripristino."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "Disco"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "Inserire un nome per il profilo e una data di scadenza."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "Esegui profilo di ripristino"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "Richiesta di esecuzione del profilo monouso…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "Esecuzione controllata"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "L'esecuzione richiede la conferma esatta del disco fisico rilevato."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Scadenza"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "La data deve essere futura e includere un fuso orario."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Scadenza ISO-8601 non valida: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "Data ISO-8601 con fuso orario."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Caricamento dei dischi…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Caricamento dei profili…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Caricamento dei repository…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Nome del profilo"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Nome descrittivo del profilo"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Nessuna corrispondenza"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Nessun profilo disponibile"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Nessuna immagine disco RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Nessun disco con identità stabile"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Nessun repository valido"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
