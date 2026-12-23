@@ -40,34 +40,39 @@ def plural_forms(language: str) -> str:
     raise ValueError(f"No plural rule registered for {language}")
 
 
-def header(language: str) -> str:
-    return (
-        f"Language: {language}\n"
-        "MIME-Version: 1.0\n"
-        "Content-Type: text/plain; charset=UTF-8\n"
-        "Content-Transfer-Encoding: 8bit\n"
-        f"Plural-Forms: {plural_forms(language)}\n"
-    )
+def header(language: str, template: bool = False) -> str:
+    fields = [
+        "Project-Id-Version: Feclora",
+        "MIME-Version: 1.0",
+        "Content-Type: text/plain; charset=UTF-8",
+        "Content-Transfer-Encoding: 8bit",
+    ]
+    if not template:
+        fields.insert(0, f"Language: {language}")
+        fields.append(f"Plural-Forms: {plural_forms(language)}")
+    return "\\n".join(fields) + "\\n"
 
 
-def render_catalog(language: str, english: dict[str, str], translated: dict[str, str]) -> str:
+def render_catalog(
+    language: str, english: dict[str, str], translated: dict[str, str], template: bool = False
+) -> str:
     lines = [
         '# Feclora GTK operator interface translations.',
         '# msgid values are stable keys; English source text is in extracted comments.',
         'msgid ""',
-        'msgstr ' + quote(header(language)),
+        'msgstr ' + quote(header(language, template=template)),
         '',
     ]
     for key in sorted(english):
         source = english[key]
-        value = source if language == "en" else translated.get(key, "")
+        value = "" if template else (source if language == "en" else translated.get(key, ""))
         lines.extend([
-            '#. English source: ' + source.replace("\n", " "),
+            '#. English source: ' + source.replace("\\n", " "),
             'msgid ' + quote(key),
             'msgstr ' + quote(value),
             '',
         ])
-    return "\n".join(lines)
+    return "\\n".join(lines)
 
 
 def parse_po(path: Path) -> dict[str, str]:
