@@ -2149,263 +2149,263 @@ msgstr "请选择已保存的配置。"
 
 #. English source: Select a repository, RAW image and disk with stable identity.
 msgid "profile_select_source_target"
-msgstr ""
+msgstr "选择仓库、RAW 映像和具有稳定身份的磁盘。"
 
 #. English source: Source and destination
 msgid "profile_source_target"
-msgstr ""
+msgstr "源与目标"
 
 #. English source: Select a persisted RAW image and a disk with stable physical identity.
 msgid "profile_source_target_desc"
-msgstr ""
+msgstr "选择已持久化的 RAW 映像和具有稳定物理身份的磁盘。"
 
 #. English source: Start restore
 msgid "profile_start_restore"
-msgstr ""
+msgstr "开始恢复"
 
 #. English source: Returned status belongs to another operation; the query will be retried.
 msgid "profile_status_mismatch"
-msgstr ""
+msgstr "返回的状态属于其他操作；将重试查询。"
 
 #. English source: Could not query status; keep the job ID: 
 msgid "profile_status_query_failed_prefix"
-msgstr ""
+msgstr "无法查询状态；请保留作业 ID："
 
 #. English source: Destination disk
 msgid "profile_target_disk"
-msgstr ""
+msgstr "目标磁盘"
 
 #. English source: Requires WWN or serial number.
 msgid "profile_target_identity"
-msgstr ""
+msgstr "需要 WWN 或序列号。"
 
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
-msgstr ""
+msgstr "受保护的服务器导出目录"
 
 #. English source: Proxy DHCP (existing network)
 msgid "proxy_dhcp"
-msgstr ""
+msgstr "代理 DHCP（现有网络）"
 
 #. English source: Publication
 msgid "publication"
-msgstr ""
+msgstr "发布"
 
 #. English source: Validate and publish PXE answer
 msgid "publish_validate_pxe"
-msgstr ""
+msgstr "验证并发布 PXE 应答"
 
 #. English source: Published answer UUID
 msgid "published_answer_uuid"
-msgstr ""
+msgstr "已发布应答的 UUID"
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "无法交付 age 口令："
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "没有待处理的 age 口令。"
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "此环境不是无人值守的 Live PXE 客户端。"
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "口令已交付给 PXE worker。"
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "请输入待处理的 age 口令。"
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "无法查询 age 请求："
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "正在查询 age 请求状态…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "PXE worker 正在等待一次性 age 口令。"
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "请指定本地 JSON 文件路径。"
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "无法完成 PXE 应答操作："
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "无法准备发布："
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "发布前，后端将验证应答和活动 PXE 状态…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "无法加载 PXE 应答仓库："
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "请选择仓库、UUID 和相对路径。"
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "请输入要撤销的应答 UUID。"
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "正在撤销 PXE 应答和 iPXE 脚本…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "文件大小必须介于 1 字节和 64 KiB 之间。"
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "请指定 HTTP/HTTPS URL 和作业 UUID。"
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "验证、发布和撤销安装应答"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "启动服务前定义并验证网络配置"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "端口、客户端数量上限和持续时间必须是整数。"
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "PXE 配置验证失败："
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "PXE 服务"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "PXE 服务错误："
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "启动 PXE"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "正在启动 PXE 服务…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "停止 PXE"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "正在停止 PXE 服务…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "PXE 配置尚未验证。"
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "启动服务前请验证 PXE 配置。"
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "未保留已验证的配置；请重新验证。"
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "正在验证 PXE 配置…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "再次查询当前状态"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "正在查询"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "正在查询 age 请求…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "正在查询配置…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "正在查询记录…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "正在查询服务器状态…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "正在查询状态、PXE 和接口…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "正在查询服务…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "正在查询系统状态…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "可读取的记录"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "正在读取清单…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "记录"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "受影响的记录"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "作业"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "待处理"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "进度"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "已恢复"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "源"
 
 #. English source: State
 msgid "recovery_col_state"
-msgstr ""
+msgstr "状态"
 
 #. English source: Persistent ddrescue jobs. Mapfiles allow interrupted recoveries to resume.
 msgid "recovery_description"
-msgstr ""
+msgstr "持久化的 ddrescue 作业。Mapfile 可用于恢复中断的恢复任务。"
 
 #. English source: No recovery jobs
 msgid "recovery_empty"
