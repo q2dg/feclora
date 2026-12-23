@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import gettext
 import importlib.util
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,6 +68,25 @@ class GettextCatalogTests(unittest.TestCase):
                 self.assertTrue(path.is_file())
                 self.assertIn(f"Language: {language}", path.read_text(encoding="utf-8"))
                 self.assertEqual(set(EXPORTER.parse_po(path)), expected)
+
+    @unittest.skipUnless(shutil.which("msgfmt"), "GNU gettext msgfmt is not installed")
+    def test_compiled_mo_catalogs_are_loadable_by_the_runtime(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "build/compile_translations.py"),
+                    "--output-dir",
+                    temporary,
+                ],
+                check=True,
+            )
+            for language in ("en", "es", "ca"):
+                with self.subTest(language=language):
+                    translation = gettext.translation(
+                        "feclora", localedir=temporary, languages=[language], fallback=False
+                    )
+                    self.assertNotEqual(translation.gettext("first_title"), "first_title")
 
     def test_spanish_and_catalan_catalogs_are_complete(self):
         english = TRANSLATION_SOURCES["en"]
