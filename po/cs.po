@@ -1373,15 +1373,15 @@ msgstr "Dotčené záznamy se nesmí obnovit ani opakovat, dokud nebudou ručně
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "Inventární API neohlásilo žádná úložná zařízení."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Zjištěná zařízení"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Zjištěné zařízení a jeho podřízené komponenty."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "Ostatní provozní obrazovky budou přeloženy v dalších aktualizacíc
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Doba zapůjčení"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Místní soubor"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Dotaz na místní stav"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Místní cesta / URL / relativní cesta v úložišti"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Údržba"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Maximální doba"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "Profil musí být aktivní a odpovídat vybranému rozhraní."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Načítání profilů…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Vyberte rozhraní a adresu…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Vyberte rozhraní a adresu…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Vyberte aktivní profil…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Vyberte aktivní profil a adresu IPv4 na jeho rozhraní."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Nebylo požadováno žádné zveřejnění."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Jednorázová přístupová fráze age"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
