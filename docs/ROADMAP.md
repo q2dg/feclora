@@ -16,9 +16,6 @@ feature inventory or a release-acceptance checklist:
 ## Remaining engineering work
 
 
-Client-authenticated TLS and UDPcast payload encryption are explicitly outside
-the requested scope and are not outstanding work items.
-
 - **Disk recovery:** GNU ddrescue acquisition, mapfile persistence,
   identity-bound resume and finalization are implemented and covered by
   automated fault-injection tests. Remaining work is owner-run acceptance on

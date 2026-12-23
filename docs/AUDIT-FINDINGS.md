@@ -5,9 +5,9 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed commit:** [`c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e`](https://github.com/q2dg/feclora/commit/c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e)
+- **Reviewed commit:** [`91f7e341bf0b822bb0fa3f92acb6c3ad693c346d`](https://github.com/q2dg/feclora/commit/91f7e341bf0b822bb0fa3f92acb6c3ad693c346d)
 - **Review date:** 2026-12-24
-- **Confirmed defects found in this audit:** five maintainability/integration defects, all fixed in the reviewed baseline.
+- **Confirmed defects found in this audit:** six maintainability/integration defects, all fixed in the reviewed baseline.
 - **Open, actionable findings:** none currently established.
 
 A finding is recorded as a defect only when there is a specific affected path, a credible failure mode, and evidence sufficient to distinguish it from an intentional design choice. Hypotheses that lack a concrete reproducer or code path are not promoted to findings.
@@ -25,6 +25,8 @@ A finding is recorded as a defect only when there is a specific affected path, a
 
 - **AUD-2026-004 — Feature traceability validator retained obsolete package roots.** `build/check_feature_traceability.py` recognized `src/`, `build/`, `kickstart/` and `docs/` as source roots, but the application package had already moved to `feclora/`. As a result, ten rows whose only implementation paths were under `feclora/` failed with “feature needs source and automated-test references”, making `make -f build/Makefile validate` fail in CI. **Status: fixed** in [`c4b38ac`](https://github.com/q2dg/feclora/commit/c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e); the validator now recognizes `feclora/` and the current build/docs roots.
 - **AUD-2026-005 — GitHub Pages passed a host-only absolute source path into its build container.** `.github/workflows/pages.yml` assembled the site under `$RUNNER_TEMP` and passed `${{ runner.temp }}/feclora-pages` to `actions/jekyll-build-pages`. The action runs in a container where that host path is not mounted at the same absolute location; Jekyll consequently resolved a nonexistent path below `/github/workspace/` and failed during SCSS conversion. **Status: fixed** in [`c4b38ac`](https://github.com/q2dg/feclora/commit/c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e); the source is now assembled under `$GITHUB_WORKSPACE/.pages-source` and passed to the action as the workspace-relative `.pages-source` path.
+
+- **AUD-2026-006 — Standalone gettext catalog validator used a removed source root.** `build/export_gettext_catalogs.py` prepended the obsolete `src/` directory to `sys.path`, although the package now lives at repository root in `feclora/`. The project validation wrapper masked this defect by exporting `PYTHONPATH`, but the documented direct command in `po/README.md` failed when run in a clean environment without that variable. **Status: fixed** in [`91f7e34`](https://github.com/q2dg/feclora/commit/91f7e341bf0b822bb0fa3f92acb6c3ad693c346d): the exporter now imports from the repository root and `tests/test_gettext_catalogs.py` checks the documented standalone invocation with `PYTHONPATH` removed.
 
 ### Pending observations
 
@@ -65,10 +67,11 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-23 · `7abc2e4` | ISO package manifest ownership and references across Kickstart, build scripts and validation | Found and corrected AUD-2026-003: removed the unused duplicate Live package list and moved build-host dependencies under `build/`; no ISO package selection change. |
 | 2026-12-23 · `1867f62` | Build-input ownership and Kickstart path consistency | Inlined the single-consumer host package list into its installer, moved the Kickstart into `build/kickstarts/`, and updated references; runtime ISO package selection unchanged. |
 | 2026-12-24 · `e340e64` | Current CI failure triage: feature traceability and GitHub Pages container source path | Found AUD-2026-004 and AUD-2026-005 from failing GitHub Actions logs; both corrections committed in `c4b38ac`. |
+| 2026-12-24 · `91f7e34` | Direct gettext catalog validation outside the project wrapper | Found and fixed AUD-2026-006: removed the stale `src/` import path and added a clean-environment subprocess regression test. |
 
 ## CI and verification evidence
 
-Historical GitHub Actions results from the earlier audit baseline reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. Those historical results do not describe the current head. On `e340e64`, Project validation failed because the traceability validator rejected the relocated package paths, and the Pages build failed because of its container source path; both causes were corrected in `c4b38ac`. The workflows triggered by `c4b38ac` are the required confirmation of those fixes and must be checked before claiming the current head is green.
+Historical GitHub Actions results from the earlier audit baseline reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. Those historical results do not describe the current head. On `e340e64`, Project validation failed because the traceability validator rejected the relocated package paths, and the Pages build failed because of its container source path; both causes were corrected in `c4b38ac`. The later `91f7e34` commit fixed the standalone gettext exporter path and added a regression test. Check the exact-head workflows before claiming the current head is green.
 
 These are CI results reported by GitHub Actions; the audit did **not** independently run the test suite or `make -f build/Makefile validate` in a local checkout. Nor do these results establish successful ISO boot or hardware/network interoperability.
 
