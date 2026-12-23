@@ -33,10 +33,10 @@ def parse_connection_profiles(payload: str) -> list[dict[str, Any]]:
             continue
         if not isinstance(name, str) or not name or len(name) > 256:
             continue
-        if kind not in {"ethernet", "wifi", "vlan", "bond", "bridge"}:
+        if not isinstance(kind, str) or kind not in {"ethernet", "wifi", "vlan", "bond", "bridge"}:
             continue
         method = row.get("ipv4.method", row.get("IP4.METHOD", "auto"))
-        if method not in {"auto", "manual", "disabled", "link-local", "shared"}:
+        if not isinstance(method, str) or method not in {"auto", "manual", "disabled", "link-local", "shared"}:
             method = "unknown"
         addresses = row.get("ipv4.addresses", row.get("IP4.ADDRESS", []))
         if isinstance(addresses, str):
