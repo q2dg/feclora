@@ -2941,63 +2941,63 @@ msgstr "Monter"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Monteringsmodus"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Montert"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "montert og verifisert"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Navn"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "ID for nytt Feclora-bilde"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Mål (valgfritt; tom = lokalt kodelager)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V-resultat"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Tillatelser"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Port"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Porten må være et heltall."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Porten må være mellom 1 og 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Prefiks"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Prefiks (valgfritt)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Leverandør"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Ukjent kodelagerleverandør."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
