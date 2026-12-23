@@ -147,7 +147,7 @@ class PXEBootRequestTests(unittest.TestCase):
         self.assertIn("feclora.pxe_mode=unattended-answer", script)
         self.assertIn(f"feclora.pxe_answer_url={ANSWER_URL}", script)
         self.assertEqual(script.splitlines()[0], "#!ipxe")
-        self.assertNotIn(r"\\n", script)
+        self.assertNotIn(r"\n", script)
         self.assertTrue(script.endswith("\n"))
         self.assertIn("http://192.0.2.10:8080/live/vmlinuz", script)
         self.assertNotIn("feclora.pxe_control_port=", script)
@@ -159,7 +159,7 @@ class PXEBootRequestTests(unittest.TestCase):
         self.assertIn("chain http://192.0.2.10:8080/pxe/admit/${net0/mac}", script)
         self.assertIn("admission_denied", script)
         self.assertEqual(script.splitlines()[0], "#!ipxe")
-        self.assertNotIn(r"\\n", script)
+        self.assertNotIn(r"\n", script)
         self.assertTrue(script.endswith("\n"))
         self.assertIn("dhcp", script.splitlines())
 
