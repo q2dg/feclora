@@ -32,7 +32,7 @@ class GettextCatalogTests(unittest.TestCase):
         self.assertTrue(all(not TRANSLATION_SOURCES[code] for code in {"gl", "eu", "fr", "de", "it", "pt", "pt_BR", "zh_CN", "pl", "nl", "ko", "el", "cs", "sv", "fi", "hu", "bg", "nb_NO", "ru", "tr", "ar", "ja"}))
 
     def test_po_export_round_trips_quotes_and_newlines(self):
-        source = {"sample_key": 'A "quoted" value\\nwith a second line'}
+        source = {"sample_key": 'A "quoted" value\nwith a second line'}
         rendered = EXPORTER.render_catalog("en", source, {})
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "en.po"
@@ -41,9 +41,9 @@ class GettextCatalogTests(unittest.TestCase):
 
     def test_po_parser_accepts_wrapped_msgstr_values(self):
         content = (
-            'msgid ""\\nmsgstr ""\\n\\n'
-            'msgid "sample_key"\\nmsgstr ""\\n'
-            '"First part "\\n"second part"\\n'
+            'msgid ""\nmsgstr ""\n\n'
+            'msgid "sample_key"\nmsgstr ""\n'
+            '"First part "\n"second part"\n'
         )
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "wrapped.po"
