@@ -421,39 +421,39 @@ msgstr "استعادة تناسبية إلى قرص أصغر"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "الأقراص المصدر للاستعادة التناسبية"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "جارٍ الاستعلام عن الجرد…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "استلام تدفق Btrfs"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "الأصل المستلَم (اختياري)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "مسار وحدة التخزين الفرعية المستلَمة (اختياري)"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "استعادة القرص باستخدام ddrescue"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "إنشاء عناصر الاستعادة والنشر"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "إنهاء الاستعادة"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "معرّف الاستعادة"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
