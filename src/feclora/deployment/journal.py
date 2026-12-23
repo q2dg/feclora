@@ -290,8 +290,17 @@ class DeploymentJournal:
             mac = event.get("client_mac")
             if mac is None:
                 continue
-            if not isinstance(mac, str) or not mac:
+            if (not isinstance(mac, str)
+                    or not __import__("re").fullmatch(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", mac)):
                 raise DeploymentJournalError("journal contains an invalid client identity")
+            authorized_clients = job.get("authorized_clients")
+            if (not isinstance(authorized_clients, list)
+                    or any(not isinstance(item, str) for item in authorized_clients)
+                    or mac.lower() not in {item.lower() for item in authorized_clients}):
+                raise DeploymentJournalError("journal contains a Client not authorized by the deployment job")
+            detail = event.get("detail")
+            if detail is not None and (not isinstance(detail, str) or len(detail) > 4096):
+                raise DeploymentJournalError("journal contains an invalid Client detail")
             state = event.get("client_state")
             if state is not None and event.get("event") != "client_progress":
                 if (not isinstance(state, str)
