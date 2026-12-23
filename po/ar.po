@@ -3409,31 +3409,31 @@ msgstr "الملخص"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "الشهادة"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "العميل: تم الإعداد"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "تم إعداد العميل"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "العميل: غير مُعدّ"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "المضيف"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "الواجهة"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "لا"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "النظام"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "جارٍ الاستعلام عن حالة النظام…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "جارٍ الاستعلام عن الإعدادات…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "جارٍ الاستعلام عن الخدمات…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "الخادم: تم الإعداد"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "تم إعداد الخادم"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "الخادم: غير مُعدّ"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "الخدمة"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "نعم"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "النظام"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "حالة النظام والخدمات والشهادات التي اكتشفها المكوّن الخلفي ذي الامتيازات."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "الإعدادات والخدمات والشهادات"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "حالة النظام"
 
 #. English source: System summary
 msgid "system_summary"
