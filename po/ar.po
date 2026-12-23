@@ -1609,7 +1609,7 @@ msgstr "عبارة مرور age لمرة واحدة"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "لم تُرجع الواجهة الخلفية operation_id."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,27 +1621,27 @@ msgstr "العمليات"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "الإجراء"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "تنبيه: لا تكرر العمليات المتأثرة حتى يتم فحصها يدويًا."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " بايت"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "لا يُقبل الطلب إلا باستخدام العبارة المطابقة تمامًا CANCEL <operation_id>."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "تعذر طلب الإلغاء للعملية "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "الإلغاء المُتحكم فيه"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
@@ -1725,35 +1725,35 @@ msgstr "أخطاء الفحص"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "آخر حدث"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "عملية محلية"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "تتطلب بعض السجلات فحصًا يدويًا"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "لم تُبلغ الواجهة الخلفية عن أخطاء في الفحص."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Няма регистрирани операции"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "لا يمكن إلغاء العملية المحددة"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "قد يكون الوجهة قد عُدّلت جزئيًا"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "التقدم"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
