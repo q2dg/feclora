@@ -2693,43 +2693,43 @@ msgstr "작업 선택…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr ""
+msgstr "저장된 작업을 선택하세요."
 
 #. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr ""
+msgstr "저장소 선택…"
 
 #. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr ""
+msgstr "유효한 소스를 선택하세요."
 
 #. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr ""
+msgstr "유효한 소스를 선택하세요."
 
 #. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr ""
+msgstr "새로 생성되었고 중단되지 않은 정의만 서비스를 시작할 수 있습니다."
 
 #. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr ""
+msgstr "활성 작업자 또는 클라이언트 작업은 중지할 수 없습니다."
 
 #. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr ""
+msgstr "유효한 HTTP 또는 HTTPS URL을 입력하세요."
 
 #. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr ""
+msgstr "저장 전에 JSON 검증"
 
 #. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr ""
+msgstr "JSON 정의 검증 및 저장"
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr ""
+msgstr "정의를 검증하고 저장하는 중입니다. 서비스는 시작되지 않습니다…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2737,27 +2737,27 @@ msgstr "원격 작업"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "인증서 갱신"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "갱신 확인"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "작업"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "저장소 작업 완료: "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "저장소 작업 실패: "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "유효한 작업을 선택하세요."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
