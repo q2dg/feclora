@@ -37,7 +37,6 @@ class DocumentationValidatorTests(unittest.TestCase):
 
     @patch.object(VALIDATOR, "urlopen", side_effect=HTTPError("https://example.test/head-disabled", 405, "Method Not Allowed", {}, BytesIO()))
     def test_external_head_method_rejection_is_not_misclassified_as_404(self, urlopen_mock):
-        from contextlib import closing
         class Response:
             def __enter__(self): return self
             def __exit__(self, *_args): return False
