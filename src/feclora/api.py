@@ -3505,12 +3505,15 @@ def _deployment_service_command(action: str, params: dict[str, Any]) -> dict[str
         # A cancelled deployment must no longer expose its destructive PXE answer.
         try:
             from feclora.network.pxe_answer_store import revoke_pxe_answer
+            from feclora.network.boot_tree import revoke_unattended_answer_ipxe_script
+            scripts_revoked = revoke_unattended_answer_ipxe_script("/srv/feclora/http", job_id)
             revoked = revoke_pxe_answer("/srv/feclora/http", job_id)
         except Exception as exc:
             raise APIError(
                 f"deployment cancellation was accepted, but its PXE answer could not be revoked: {exc}"
             ) from exc
         result["pxe_answer_revoked"] = revoked
+        result["pxe_boot_scripts_revoked"] = scripts_revoked
     return result
 
 
