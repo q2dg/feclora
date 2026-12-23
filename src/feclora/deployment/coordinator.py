@@ -284,6 +284,9 @@ class DeploymentCoordinator:
             return updated
 
     def disconnect_client(self, mac_address: str, detail: str | None = None) -> ClientRecord:
+        if detail is not None and not isinstance(detail, str):
+            raise CoordinatorError("Client disconnect detail must be text")
+        detail = detail[:512] if detail is not None else None
         with self._lock:
             record = self._require_client(mac_address)
             if record.state in _TERMINAL_CLIENT_STATES:
