@@ -30,7 +30,7 @@ jobs:
       - name: Install system validation tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes shellcheck age zstd lz4
+          sudo apt-get install --yes shellcheck age zstd lz4 gettext
       - name: Run project validation
         run: make validate
       - name: Check VM test scripts
