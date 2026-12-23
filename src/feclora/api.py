@@ -3543,8 +3543,8 @@ def _deployment_service_command(action: str, params: dict[str, Any]) -> dict[str
     return result
 
 
-def _deployment_jobs() -> list[dict[str, Any]]:
-    from feclora.deployment.journal import DeploymentJournal
+def _deployment_jobs(*, inspection_errors: list[dict[str, str]] | None = None) -> list[dict[str, Any]]:
+    from feclora.deployment.journal import DeploymentJournal, DeploymentJournalError
     if not os.path.lexists("/var/lib/feclora/deployments"):
         return []
     active_service = None
@@ -3556,7 +3556,15 @@ def _deployment_jobs() -> list[dict[str, Any]]:
     directory = _deployment_journal_directory()
     jobs = []
     for path in sorted(directory.glob("*.jsonl")):
-        report = DeploymentJournal.inspect(path).recovery_report()
+        try:
+            report = DeploymentJournal.inspect(path).recovery_report()
+        except (OSError, DeploymentJournalError) as exc:
+            if inspection_errors is not None:
+                inspection_errors.append({
+                    "job_id": path.stem,
+                    "error": str(exc)[:512],
+                })
+            continue
         job = report["job"]
         service_active = bool(active_service and active_service.get("job_id") == report["job_id"])
         jobs.append({
@@ -4510,7 +4518,9 @@ def dispatch(request: Any) -> dict[str, Any]:
     if action == "deployment_jobs":
         if params:
             raise APIError("deployment_jobs does not accept parameters")
-        return {"jobs": _deployment_jobs()}
+        inspection_errors: list[dict[str, str]] = []
+        jobs = _deployment_jobs(inspection_errors=inspection_errors)
+        return {"jobs": jobs, "inspection_errors": inspection_errors}
     if action == "inspect_remote_job":
         return _inspect_remote_job(params)
     if action == "start_client_job":
@@ -4532,14 +4542,15 @@ def dispatch(request: Any) -> dict[str, Any]:
     if action == "journals":
         if params:
             raise APIError("journals does not accept parameters")
-        reports = _deployment_jobs()
+        inspection_errors: list[dict[str, str]] = []
+        reports = _deployment_jobs(inspection_errors=inspection_errors)
         return {"journals": [
             {"job_id": item["job_id"], "job_state": item["job_state"],
              "interrupted": item["interrupted"], "event_count": item["event_count"],
              "clients": {mac: state["state"] for mac, state in item["clients"].items()},
              "progress": item["progress"]}
             for item in reports
-        ]}
+        ], "inspection_errors": inspection_errors}
     if action == "provide_capture_passphrase":
         return _provide_capture_passphrase(params)
     if action == "submit_local_operation":
