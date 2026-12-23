@@ -17,6 +17,12 @@ class ShellValidationTests(unittest.TestCase):
         )
         self.assertNotIn("bash -n build/*.sh", source)
 
+    def test_gtk_boot_validator_is_documented_as_production_configuration(self):
+        wrapper = (ROOT / "build/validate-gtk-boot.sh").read_text(encoding="utf-8")
+        self.assertIn("production GTK/Wayland boot configuration", wrapper)
+        self.assertNotIn("staged candidate", wrapper)
+        self.assertIn('exec bash "$ROOT_DIR/build/validate-gtk-candidate.sh" "$@"', wrapper)
+
     def test_graphical_runtime_uses_official_fedora_packages(self):
         kickstart = (ROOT / "kickstart/feclora-live.ks").read_text(encoding="utf-8")
         for package in ("weston", "gtk4", "libadwaita", "python3-gobject", "python3-cairo"):
