@@ -140,7 +140,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text("{}", encoding="utf-8")
+            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
             report_path = root / "state" / "remote-reports.jsonl"
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
@@ -177,6 +177,42 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertEqual(rows[0]["job_id"], job_id)
             self.assertEqual(rows[1]["status"], "progress")
 
+    def test_started_report_rejects_invalid_published_answer_schema_and_method(self):
+        import uuid
+
+        for document in (
+            {"schema_version": 2, "boot_method": "pxe", "authorized_clients": ["aa:bb:cc:dd:ee:01"]},
+            {"schema_version": 1, "boot_method": "manual", "authorized_clients": ["aa:bb:cc:dd:ee:01"]},
+            {"schema_version": 1, "boot_method": "pxe"},
+        ):
+            with self.subTest(document=document), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                job_id = "123e4567-e89b-12d3-a456-426614174000"
+                answer = root / "http" / "answers" / job_id / "answer.json"
+                answer.parent.mkdir(parents=True)
+                answer.write_text(__import__("json").dumps(document), encoding="utf-8")
+                admission = PXEAdmission(
+                    str(root / "state" / "admission.json"),
+                    boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                    boot_script_path=str(root / "boot.ipxe"),
+                    max_clients=None, max_duration_seconds=None,
+                    http_root=str(root / "http"),
+                    report_log_path=str(root / "state" / "remote-reports.jsonl"),
+                )
+                mac = "aa:bb:cc:dd:ee:01"
+                admission.admit(mac)
+                event = {
+                    "event_id": str(uuid.uuid4()),
+                    "operation_id": str(uuid.uuid4()),
+                    "operation": "restore_disk",
+                    "timestamp": "2026-11-15T12:00:00Z",
+                    "status": "started",
+                    "target": "/dev/sda",
+                    "image_id": "fedora-workstation",
+                }
+                with self.assertRaisesRegex(PXEAdmissionError, "invalid schema or boot method|not authorized"):
+                    admission.record_report(job_id, mac, event)
+
     def test_report_journal_enforces_monotonic_progress_and_terminal_state(self):
         import json
         import uuid
@@ -187,7 +223,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text("{}", encoding="utf-8")
+            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
                 boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
@@ -245,7 +281,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text("{}", encoding="utf-8")
+            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
             report_path = root / "state" / "remote-reports.jsonl"
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
@@ -295,7 +331,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text("{}", encoding="utf-8")
+            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
                 boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
