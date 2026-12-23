@@ -2409,23 +2409,23 @@ msgstr "持久化的 ddrescue 作业。Mapfile 可用于恢复中断的恢复任
 
 #. English source: No recovery jobs
 msgid "recovery_empty"
-msgstr ""
+msgstr "没有恢复作业"
 
 #. English source: Persistent ddrescue jobs will appear here.
 msgid "recovery_empty_desc"
-msgstr ""
+msgstr "持久化的 ddrescue 作业将显示在此处。"
 
 #. English source: Do not resume or repeat affected jobs until manual inspection.
 msgid "recovery_inspection_desc"
-msgstr ""
+msgstr "在手动检查之前，请勿恢复或重复受影响的作业。"
 
 #. English source: Inspection errors
 msgid "recovery_inspection_errors"
-msgstr ""
+msgstr "检查错误"
 
 #. English source: interrupted jobs retain their mapfile for resumption
 msgid "recovery_interrupted_hint"
-msgstr ""
+msgstr "中断的作业会保留其 mapfile，以便继续执行"
 
 #. English source: ddrescue jobs
 msgid "recovery_jobs"
@@ -2433,243 +2433,243 @@ msgstr "ddrescue 恢复"
 
 #. English source: Progress, pending bytes and partial recovery results.
 msgid "recovery_jobs_desc"
-msgstr ""
+msgstr "进度、待处理字节数和部分恢复结果。"
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
-msgstr ""
+msgstr "正在查询恢复作业…"
 
 #. English source: Could not query recovery jobs
 msgid "recovery_read_failed"
-msgstr ""
+msgstr "无法查询恢复作业"
 
 #. English source: Could not query ddrescue jobs: 
 msgid "recovery_read_failed_desc"
-msgstr ""
+msgstr "无法查询 ddrescue 作业："
 
 #. English source: Reading ddrescue jobs…
 msgid "recovery_reading"
-msgstr ""
+msgstr "正在读取 ddrescue 作业…"
 
 #. English source: Refresh recoveries
 msgid "recovery_refresh_button"
-msgstr ""
+msgstr "刷新恢复任务"
 
 #. English source: Refresh history
 msgid "recovery_refresh_title"
-msgstr ""
+msgstr "刷新历史记录"
 
 #. English source: Recovery status
 msgid "recovery_status"
-msgstr ""
+msgstr "恢复状态"
 
 #. English source: Persistent ddrescue jobs and their mapfiles.
 msgid "recovery_status_desc"
-msgstr ""
+msgstr "持久化的 ddrescue 作业及其 mapfile。"
 
 #. English source: Job summary
 msgid "recovery_summary"
-msgstr ""
+msgstr "作业摘要"
 
 #. English source: Recovery jobs
 msgid "recovery_summary_count"
-msgstr ""
+msgstr "恢复作业"
 
 #. English source: Refresh
 msgid "refresh"
-msgstr ""
+msgstr "刷新"
 
 #. English source: Refresh age inventory
 msgid "refresh_age_inventory"
-msgstr ""
+msgstr "刷新 age 清单"
 
 #. English source: Refresh history
 msgid "refresh_history"
-msgstr ""
+msgstr "刷新历史记录"
 
 #. English source: Refresh inventory
 msgid "refresh_inventory"
-msgstr ""
+msgstr "刷新清单"
 
 #. English source: Refresh recipients
 msgid "refresh_recipients"
-msgstr ""
+msgstr "刷新接收方"
 
 #. English source: Refresh status
 msgid "refresh_status"
-msgstr ""
+msgstr "刷新状态"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "操作"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "启用作业"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "取消作业"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "远程操作未完成："
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "协调作业"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "正在执行 {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "启动服务"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "查询状态"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "停止服务"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "检查状态|启动服务|刷新状态|启用作业|取消作业|停止服务|协调中断的作业"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "必须先创建作业；请准确输入：{expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "后端未返回有效的定义。"
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "停止前正在检查是否存在活动 worker 和客户端…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "确认"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "所选操作所需的准确短语"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "创建 / 导入部署作业定义"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "作业定义"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "定义必须是 JSON 对象。"
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "部署服务"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "正在下载并验证定义；不会启动任何服务…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "执行"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "运行操作"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "无法读取文件："
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "目标位置"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "映像/源"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "操作"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "传输方式"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "已持久化的远程作业及其客户端状态。"
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "导入定义"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "本地路径 / URL / 相对路径"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "导入来源"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "本地文件|HTTP/HTTPS URL|已挂载的仓库|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "导入并验证定义"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "定义已导入；请检查并明确保存。"
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "作业必须处于中断状态；请准确输入：{expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "作业或操作无效。"
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "JSON 无效："
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "正在加载作业…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "未执行任何操作。"
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "没有已连接的客户端"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "路径或 URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "远程作业"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "仓库"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
