@@ -3001,63 +3001,63 @@ msgstr "Ukjent kodelagerleverandør."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "Spør etter kodelagre…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "Skrivebeskyttet"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "Monter skrivebeskyttet"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "Gjenoppretter P2V-sporing "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "Oppdater kodelagre"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "Oppdater inventar"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "Region"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "SSH-nøkler, known_hosts og SMB-legitimasjon velges fra beskyttede legitimasjoner."
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "Ugyldig ID; server og ekstern bane er påkrevd."
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "SSHFS-, NFS- og SMB/CIFS-kodelagre"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "Fjern"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "Bekreft fjerning"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "For å fjerne, skriv nøyaktig: REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "Fjern legitimasjon som ikke er referert"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "For å fjerne: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
