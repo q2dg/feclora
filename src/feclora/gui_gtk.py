@@ -4847,7 +4847,7 @@ class FecloraGTK:
                     if selected_repository.get("id"):
                         params["repository_id"] = selected_repository["id"]
             if confirmation != expected:
-                self.capture_result.set_text("Escribe exactamente: " + expected)
+                self.capture_result.set_text(self.tr("cap_confirmation_prefix") + expected)
                 return
             self.capture_start.set_sensitive(False)
             self.capture_result.set_text(self.tr("cap_requesting_destructive"))
@@ -5161,7 +5161,7 @@ class FecloraGTK:
             return
         if hasattr(self, "capture_passphrase"):
             self.capture_passphrase.set_text("")
-        self.capture_result.set_text("Operación fallida: " + str(error))
+        self.capture_result.set_text(self.tr("cap_operation_failed_prefix") + str(error))
         self.capture_start.set_sensitive(True)
         self.capture_cancel.set_sensitive(False)
 
