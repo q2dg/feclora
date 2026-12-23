@@ -12,14 +12,30 @@ INDEX = ROOT / "docs/FEATURE-TRACEABILITY.md"
 MATRIX = ROOT / "docs/FEATURE-MATRIX.md"
 
 
+def feature_table_errors(lines: list[str]) -> list[str]:
+    """Reject blank lines that split feature rows into separate Markdown tables."""
+    errors: list[str] = []
+    previous_row: int | None = None
+    for line_number, line in enumerate(lines, 1):
+        if not re.match(r"^\\| F[0-9]{2} \\|", line):
+            continue
+        if previous_row is not None and line_number != previous_row + 1:
+            errors.append(
+                f"{INDEX.name}:{line_number}: feature rows must be contiguous in one Markdown table"
+            )
+        previous_row = line_number
+    return errors
+
+
 def main() -> int:
     if not INDEX.is_file() or not MATRIX.is_file():
         print("Feature matrix or traceability index is missing.", file=sys.stderr)
         return 1
     identifiers: set[str] = set()
     rows = 0
-    errors: list[str] = []
-    for line_number, line in enumerate(INDEX.read_text(encoding="utf-8").splitlines(), 1):
+    index_lines = INDEX.read_text(encoding="utf-8").splitlines()
+    errors: list[str] = feature_table_errors(index_lines)
+    for line_number, line in enumerate(index_lines, 1):
         if not re.match(r"^\| F[0-9]{2} \|", line):
             continue
         cells = [cell.strip() for cell in line.strip("|").split("|")]
