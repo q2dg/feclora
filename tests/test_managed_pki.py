@@ -68,6 +68,41 @@ class ManagedPKITests(unittest.TestCase):
             for name in ("ca.key", "ca.crt", "server.key", "server.crt"):
                 self.assertTrue((Path(root) / name).is_file())
 
+    def test_initialization_rolls_back_published_files_after_install_failure(self):
+        with tempfile.TemporaryDirectory() as root:
+            def fake_run(argv, _runner=None):
+                if argv[1:3] == ["req", "-x509"]:
+                    Path(argv[argv.index("-keyout") + 1]).write_text("CA KEY", encoding="ascii")
+                    Path(argv[argv.index("-out") + 1]).write_text("CA CERT", encoding="ascii")
+                elif argv[1:2] == ["req"]:
+                    Path(argv[argv.index("-keyout") + 1]).write_text("SERVER KEY", encoding="ascii")
+                    Path(argv[argv.index("-out") + 1]).write_text("SERVER CSR", encoding="ascii")
+                elif argv[1:3] == ["x509", "-req"]:
+                    Path(argv[argv.index("-out") + 1]).write_text("SERVER CERT", encoding="ascii")
+                return SimpleNamespace(returncode=0, stdout="verified", stderr="")
+
+            real_replace = os.replace
+            replace_calls = 0
+            def fail_second_replace(source, destination):
+                nonlocal replace_calls
+                replace_calls += 1
+                if replace_calls == 2:
+                    raise OSError("simulated CA certificate installation failure")
+                return real_replace(source, destination)
+
+            with (
+                patch("feclora.deployment.managed_pki._root_only_directory", return_value=root),
+                patch("feclora.deployment.managed_pki._run", side_effect=fake_run),
+                patch("feclora.deployment.managed_pki.os.replace", side_effect=fail_second_replace),
+            ):
+                with self.assertRaisesRegex(OSError, "simulated CA certificate installation failure"):
+                    initialize_server_pki(root)
+
+            for name in ("ca.key", "ca.crt", "server.key", "server.crt"):
+                self.assertFalse((Path(root) / name).exists(), name)
+            self.assertFalse((Path(root) / "ca.key.tmp").exists())
+            self.assertFalse((Path(root) / "server.key.tmp").exists())
+
     def test_server_certificate_renewal_preserves_ca_and_private_key(self):
         with tempfile.TemporaryDirectory() as root:
             paths = {
