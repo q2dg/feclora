@@ -3000,6 +3000,30 @@ def _run_operation_locked(action: str, params: dict[str, Any]) -> dict[str, Any]
         return _execute_operation(action, params, operation_id)
 
 
+@contextmanager
+def _deployment_job_creation_lock(directory: Path):
+    """Serialize UUID existence checks and first journal creation across API processes."""
+    path = directory / ".creation.lock"
+    fd = -1
+    try:
+        fd = os.open(
+            path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
+            | getattr(os, "O_CLOEXEC", 0), 0o600,
+        )
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
+                or info.st_mode & 0o077 or info.st_nlink != 1):
+            raise APIError("deployment job creation lock is unsafe")
+        os.fchmod(fd, 0o600)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    except OSError as exc:
+        raise APIError(f"cannot lock deployment job creation: {exc}") from exc
+    finally:
+        if fd >= 0:
+            os.close(fd)
+
+
 def _deployment_journal_directory(*, create: bool = False) -> Path:
     directory = Path("/var/lib/feclora/deployments")
     if create:
@@ -3755,19 +3779,20 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
                     raise APIError(f"Client {mac} age recipient mapping is unsafe")
     directory = _deployment_journal_directory(create=True)
     journal_path = directory / f"{job.job_id}.jsonl"
-    if os.path.lexists(journal_path):
-        raise APIError("deployment job UUID already exists")
-    try:
-        journal = DeploymentJournal(journal_path, job.job_id)
-        from feclora.deployment.coordinator import DeploymentCoordinator
-        coordinator = DeploymentCoordinator(job, event_sink=journal)
-    except Exception as exc:
+    with _deployment_job_creation_lock(directory):
+        if os.path.lexists(journal_path):
+            raise APIError("deployment job UUID already exists")
         try:
-            if journal_path.exists() and journal_path.stat().st_size == 0:
-                journal_path.unlink()
-        except OSError:
-            pass
-        raise APIError(f"could not persist deployment job: {exc}") from exc
+            journal = DeploymentJournal(journal_path, job.job_id)
+            from feclora.deployment.coordinator import DeploymentCoordinator
+            coordinator = DeploymentCoordinator(job, event_sink=journal)
+        except Exception as exc:
+            try:
+                if journal_path.exists() and journal_path.stat().st_size == 0:
+                    journal_path.unlink()
+            except OSError:
+                pass
+            raise APIError(f"could not persist deployment job: {exc}") from exc
     return {
         "job_id": job.job_id,
         "job_state": coordinator.state.value,
