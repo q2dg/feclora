@@ -3292,6 +3292,13 @@ GTK_MESSAGES = {
         "screen_not_migrated": "Aquesta pantalla encara no s'ha migrat. Les operacions continuen disponibles a la interfície de producció.",
     },
 }
+# Preserve only authored translations before the runtime English fallback is merged.
+# The gettext exporter uses this source map so a fallback can never be mistaken for
+# a completed translation in another locale.
+TRANSLATION_SOURCES = {code: dict(messages) for code, messages in MESSAGES.items()}
+for _code, _messages in GTK_MESSAGES.items():
+    TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
+
 for _code, _messages in MESSAGES.items():
     MESSAGES[_code] = {
         **MESSAGES["en"],

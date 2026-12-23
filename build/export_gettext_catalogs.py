@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Export and validate Feclora gettext catalogs.
+
+PO msgids are stable ui_catalog keys. English source copy is kept in translator
+comments, so changing a translation does not change application lookup keys.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from feclora.ui_catalog import LANGUAGES, TRANSLATION_SOURCES  # noqa: E402
+
+PLURAL_FORMS = {
+    "ar": "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);",
+    "cs": "nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;",
+    "pl": "nplurals=3; plural=(n==1) ? 0 : (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? 1 : 2;",
+    "ru": "nplurals=3; plural=(n%10==1 && n%100!=11) ? 0 : (n%10>=2 && n%10<=4 && (n%100<12 || n%100>14)) ? 1 : 2;",
+}
+SINGULAR_TWO = {"en", "es", "ca", "gl", "eu", "fr", "de", "it", "pt", "pt_BR", "nl", "el", "sv", "fi", "hu", "bg", "nb_NO"}
+SINGULAR_ONE = {"zh_CN", "ko", "tr", "ja"}
+
+
+def quote(value: str) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def plural_forms(language: str) -> str:
+    if language in PLURAL_FORMS:
+        return PLURAL_FORMS[language]
+    if language in SINGULAR_ONE:
+        return "nplurals=1; plural=0;"
+    if language in SINGULAR_TWO:
+        return "nplurals=2; plural=(n != 1);"
+    raise ValueError(f"No plural rule registered for {language}")
+
+
+def header(language: str) -> str:
+    return (
+        f"Language: {language}\\n"
+        "MIME-Version: 1.0\\n"
+        "Content-Type: text/plain; charset=UTF-8\\n"
+        "Content-Transfer-Encoding: 8bit\\n"
+        f"Plural-Forms: {plural_forms(language)}\\n"
+    )
+
+
+def render_catalog(language: str, english: dict[str, str], translated: dict[str, str]) -> str:
+    lines = [
+        '# Feclora GTK operator interface translations.',
+        '# msgid values are stable keys; English source text is in extracted comments.',
+        'msgid ""',
+        'msgstr ' + quote(header(language)),
+        '',
+    ]
+    for key in sorted(english):
+        source = english[key]
+        value = source if language == "en" else translated.get(key, "")
+        lines.extend([
+            '#. English source: ' + source.replace("\\n", " "),
+            'msgid ' + quote(key),
+            'msgstr ' + quote(value),
+            '',
+        ])
+    return "\\n".join(lines)
+
+
+def parse_po(path: Path) -> dict[str, str]:
+    entries: dict[str, str] = {}
+    current = None
+    active = None
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line:
+            current = None
+            active = None
+            continue
+        if line.startswith("#"):
+            continue
+        if line.startswith("msgid "):
+            current = json.loads(line[6:])
+            active = "msgid"
+            continue
+        if line.startswith("msgstr "):
+            value = json.loads(line[7:])
+            if current is not None and current:
+                entries[current] = value
+            active = None
+            continue
+        if line.startswith('"') and active == "msgid":
+            current = (current or "") + json.loads(line)
+            continue
+        if line.startswith('"') and active == "msgstr" and current:
+            entries[current] = entries.get(current, "") + json.loads(line)
+    return entries
+
+
+def validate_catalog(path: Path, keys: set[str]) -> list[str]:
+    if not path.is_file():
+        return [f"missing catalog: {path.name}"]
+    entries = parse_po(path)
+    errors = []
+    missing = keys - set(entries)
+    extra = set(entries) - keys
+    empty = sorted(key for key in keys if not entries.get(key, "").strip())
+    if missing:
+        errors.append(f"{path.name}: {len(missing)} missing msgids")
+    if extra:
+        errors.append(f"{path.name}: {len(extra)} unknown msgids")
+    if empty:
+        errors.append(f"{path.name}: {len(empty)} empty translations (first: {', '.join(empty[:8])})")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--po-dir", type=Path, default=ROOT / "po")
+    parser.add_argument("--write", action="store_true", help="write the POT and all 25 PO catalogs")
+    parser.add_argument("--check", action="store_true", help="require complete, non-empty translations in all 25 catalogs")
+    parser.add_argument("--report", action="store_true", help="report per-language coverage without failing")
+    args = parser.parse_args()
+
+    english = TRANSLATION_SOURCES["en"]
+    keys = set(english)
+    if args.write:
+        args.po_dir.mkdir(parents=True, exist_ok=True)
+        pot = render_catalog("en", english, {})
+        pot = pot.replace("Language: en\\n", "")
+        (args.po_dir / "feclora.pot").write_text(pot, encoding="utf-8")
+        for _label, language in LANGUAGES:
+            content = render_catalog(language, english, TRANSLATION_SOURCES.get(language, {}))
+            (args.po_dir / f"{language}.po").write_text(content, encoding="utf-8")
+
+    errors = []
+    for _label, language in LANGUAGES:
+        path = args.po_dir / f"{language}.po"
+        problems = validate_catalog(path, keys)
+        if args.report and path.is_file():
+            entries = parse_po(path)
+            translated = sum(bool(entries.get(key, "").strip()) for key in keys)
+            print(f"{language}: {translated}/{len(keys)} ({100 * translated / max(1, len(keys)):.1f}%)")
+        errors.extend(problems)
+    if args.check and errors:
+        print("\\n".join(errors), file=sys.stderr)
+        return 1
+    if errors and not args.report and not args.write:
+        print("\\n".join(errors), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
