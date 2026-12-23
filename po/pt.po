@@ -317,403 +317,403 @@ msgstr "Identificador da imagem"
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "Repositório de imagens"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "A imagem selecionada não corresponde ao tipo de restauro."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "Origem incremental (opcional)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "O caminho da origem incremental tem de ser absoluto."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "Identificador inválido."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "A carregar dispositivos…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "A carregar imagens…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "A carregar repositórios…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/diretório/de/destino/montado"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "Não existem dispositivos compatíveis"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "Não existem destinos compatíveis"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "Sem compressão"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "Operação"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "Operação aceite: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "Operação falhada: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "Operação "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "Operação "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "Discos de origem P2V"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "Opcional: caminho do subvolume de origem"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Partições"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "Frase-passe de utilização única"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "Encriptar com frase-passe de utilização única"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "Encriptação com frase-passe"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "Progresso"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "Não foi possível consultar o progresso; a operação continua identificada como ativa: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "Restauro proporcional para disco mais pequeno"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "Discos de origem para restauro proporcional"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "A consultar o inventário…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Receber fluxo Btrfs"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "Origem recebida (opcional)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "Opcional: caminho do subvolume de origem recebido"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "Recuperar disco com ddrescue"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "Criação de artefactos de recuperação e implementação"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "Finalização da recuperação"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "ID de recuperação"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
-msgstr ""
+msgstr "ID de recuperação"
 
 #. English source: Build recovery ISO
 msgid "cap_recovery_iso"
-msgstr ""
+msgstr "Criar ISO de recuperação"
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id"
-msgstr ""
+msgstr "ID da tarefa de recuperação"
 
 #. English source: Enter a valid recovery job identifier.
 msgid "cap_recovery_job_id_required"
-msgstr ""
+msgstr "Introduza um identificador válido para a tarefa de recuperação."
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id_title"
-msgstr ""
+msgstr "ID da tarefa de recuperação"
 
 #. English source: Select the reference source disk.
 msgid "cap_reference_source_required"
-msgstr ""
+msgstr "Selecione o disco de origem de referência."
 
 #. English source: Refresh inventory: both disks require major:minor identity.
 msgid "cap_refresh_inventory_identity"
-msgstr ""
+msgstr "Atualizar inventário: ambos os discos necessitam de identidade major:minor."
 
 #. English source: The repository must be mounted, verified and writable.
 msgid "cap_repository_writable_required"
-msgstr ""
+msgstr "O repositório tem de estar montado, verificado e com permissões de escrita."
 
 #. English source: Request cancellation
 msgid "cap_request_cancel"
-msgstr ""
+msgstr "Solicitar cancelamento"
 
 #. English source: Requesting Btrfs capture…
 msgid "cap_requesting_btrfs_capture"
-msgstr ""
+msgstr "A solicitar captura Btrfs…"
 
 #. English source: Requesting Btrfs receive…
 msgid "cap_requesting_btrfs_receive"
-msgstr ""
+msgstr "A solicitar receção Btrfs…"
 
 #. English source: Requesting capture…
 msgid "cap_requesting_capture"
-msgstr ""
+msgstr "A solicitar captura…"
 
 #. English source: Requesting ddrescue recovery…
 msgid "cap_requesting_ddrescue"
-msgstr ""
+msgstr "A solicitar recuperação ddrescue…"
 
 #. English source: Requesting destructive operation…
 msgid "cap_requesting_destructive"
-msgstr ""
+msgstr "A solicitar operação destrutiva…"
 
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
-msgstr ""
+msgstr "A solicitar geração do pacote…"
 
 #. English source: Requesting P2V capture…
 msgid "cap_requesting_p2v"
-msgstr ""
+msgstr "A solicitar captura P2V…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"
-msgstr ""
+msgstr "A solicitar finalização da recuperação…"
 
 #. English source: Restore disk
 msgid "cap_restore_disk"
-msgstr ""
+msgstr "Restaurar disco"
 
 #. English source: Restore logical volume
 msgid "cap_restore_lv"
-msgstr ""
+msgstr "Restaurar volume lógico"
 
 #. English source: Restore partition
 msgid "cap_restore_partition"
-msgstr ""
+msgstr "Restaurar partição"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "Restaurar sistema de ficheiros Stratis"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "Destinos de restauro · discos"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "Destinos de restauro · partições"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "Resultado"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "Retomar recuperação existente (mapfile)"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "Retomar recuperação"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "A retomar acompanhamento da operação "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "Passagens de repetição (fixas)"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "Selecione uma imagem e um repositório válidos."
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "Origem"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "Selecione um disco de origem válido."
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "Selecione um disco de origem e introduza um identificador de imagem válido."
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "Origem, destino e imagem"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "Iniciar captura de disco"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "Iniciar captura: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "Iniciar clonagem"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "Iniciar recuperação ddrescue"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "Iniciar operação"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "Iniciar restauro"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Sistemas de ficheiros Stratis XFS"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "Introduza um identificador de fluxo e um diretório de destino absoluto; a origem, se indicada, também tem de ser absoluta."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Identificador de fluxo Btrfs"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Identificador de fluxo Btrfs"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/caminho/para/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "Inventário e seleção da operação"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "Destino"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "Introduza o WWN e/ou o número de série do destino autorizado."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "Número de série do destino (opcional)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "O destino tem de ser estritamente mais pequeno do que o disco de origem de referência."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "WWN do destino (opcional)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "Não existem imagens compatíveis"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "O estado devolvido pertence a outra operação; a consulta será repetida."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "Caminho do inventário age do cliente"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "Autentique-se e inspecione primeiro a tarefa do servidor."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "Compressão"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "Escreva exatamente ERASE destino ou READ destino"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "Confirmação exata: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "Ligação autenticada e inspeção"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "Inventário elegível"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "Encriptar imagem com age"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "Confirmação exata"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "Execução e acompanhamento"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "Clientes registados: {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "Clientes registados: {count} · erros de inspeção: {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "Histórico do cliente"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
