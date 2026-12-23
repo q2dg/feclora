@@ -1,6 +1,7 @@
 """Small TLS socket helpers for remote disk-clone endpoints."""
 from __future__ import annotations
 
+import math
 import re
 import socket
 import ssl
@@ -25,11 +26,19 @@ def connect_tls(
     network_interface: str | None = None,
 ) -> ssl.SSLSocket:
     """Connect to a TLS server, polling cancellation during the TCP connect phase."""
-    if (isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0
-            or isinstance(connect_poll_interval, bool)
+    if (isinstance(timeout, bool) or not isinstance(timeout, (int, float))
+            or not math.isfinite(timeout) or not 0 < timeout <= 3600):
+        raise ValueError("connection timeout must be finite, positive and at most one hour")
+    if (isinstance(io_timeout, bool) or not isinstance(io_timeout, (int, float))
+            or not math.isfinite(io_timeout) or not 0 < io_timeout <= 86400):
+        raise ValueError("TLS I/O timeout must be finite, positive and at most 24 hours")
+    if (isinstance(connect_poll_interval, bool)
             or not isinstance(connect_poll_interval, (int, float))
+            or not math.isfinite(connect_poll_interval)
             or not 0.05 <= connect_poll_interval <= 5.0):
-        raise ValueError("connection timeout and polling interval must be positive and bounded")
+        raise ValueError("connection polling interval must be finite and between 0.05 and 5 seconds")
+    if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
+        raise ValueError("TLS server port must be an integer between 1 and 65535")
     if source_address is not None:
         try:
             parsed_source = socket.inet_pton(socket.AF_INET, source_address)
@@ -99,6 +108,9 @@ def accept_tls(
     io_timeout: float = 120.0,
 ) -> ssl.SSLSocket:
     """Accept a TLS connection after the Client validates the Server certificate."""
+    if (isinstance(io_timeout, bool) or not isinstance(io_timeout, (int, float))
+            or not math.isfinite(io_timeout) or not 0 < io_timeout <= 86400):
+        raise ValueError("TLS I/O timeout must be finite, positive and at most 24 hours")
     try:
         accepted_socket.settimeout(io_timeout)
         wrapped = context.wrap_socket(accepted_socket, server_side=True)
