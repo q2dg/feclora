@@ -12,9 +12,14 @@ title: Whole-disk restore
 
 **Status: implemented in GTK.**
 
-Feclora restores one verified raw whole-disk image to a whole-disk block
-device. The destination is overwritten. A restore is not reversible and an
-interruption can leave the destination partially written.
+Feclora restores a verified RAW or QCOW2 whole-disk image to a whole-disk
+block device. The destination is overwritten. A restore is not reversible
+and an interruption can leave the destination partially written.
+
+RAW artifacts support the configured compression codecs and optional age
+encryption. QCOW2 artifacts are self-contained, uncompressed and not separately
+age-encrypted; restore requires `qemu-img` and temporary local space for both
+the stored QCOW2 file and its expanded RAW image.
 
 ![Illustrative mockup of the destination review screen]({{ '/assets/mockups/restore-wizard.svg' | relative_url }})
 
@@ -29,9 +34,11 @@ interruption can leave the destination partially written.
   not rely on a transient `/dev/sdX` name alone.
 - The destination must be at least as large as the source image and use the
   same logical sector size.
-- If the artifact is age-encrypted, have the configured identity file or
-  symmetric passphrase available. Decryption is staged on the Live system's
-  temporary filesystem, which must have enough free space.
+- For a compressed or age-encrypted RAW artifact, have the required decoder
+  and, when encrypted, the configured identity file or symmetric passphrase
+  available. Decryption is staged on the Live system's temporary filesystem.
+- For QCOW2, ensure `qemu-img` is installed and the temporary filesystem has
+  at least the stored artifact size plus the virtual disk size and 64 MiB free.
 
 Never use a production disk as a test target.
 
@@ -40,7 +47,7 @@ Never use a production disk as a test target.
 1. Open **Operations** and choose whole-disk restore.
 2. Select the repository containing the image.
 3. Select the disk image by its image ID and inspect its source size, logical
-   sector size, partition-table type, compression and encryption metadata.
+   sector size, partition-table type, format, compression and encryption metadata.
 4. Select the destination disk. Re-check its model, capacity and identity.
 5. Review the preflight result. Feclora rejects a target that is not a whole
    writable disk, is smaller than the image, has a different logical sector
@@ -57,10 +64,10 @@ Never use a production disk as a test target.
 
 ## What Feclora verifies
 
-Before writing, the engine:
+Before writing, the engine loads and validates the versioned disk manifest
+and requires exactly one `disk-image` artifact.
 
-- loads and validates the versioned disk manifest;
-- requires exactly one raw `disk-image` artifact;
+For RAW artifacts, it:
 - opens the repository and artifact without following symlinks;
 - checks the stored artifact byte count and SHA-256 against the manifest;
 - decrypts and authenticates age-protected artifacts when configured;
@@ -71,8 +78,18 @@ Before writing, the engine:
 - revalidates destination identity and safety immediately before the first
   write.
 
-After writing, it reads back exactly the source-sized byte range and compares
-its size and SHA-256 with the bytes sent to the destination.
+After writing, both paths use the normal guarded restore engine: it revalidates
+the destination immediately before writing, streams the source-sized byte
+range, and reads it back to compare size and SHA-256.
+
+For QCOW2 specifically, Feclora verifies the stored artifact size and SHA-256,
+checks its format and virtual capacity with `qemu-img info`, rejects backing
+files, external data files and encrypted QCOW2 images, runs `qemu-img check`,
+then converts the image to a private RAW staging file with `qemu-img convert`.
+The staged RAW image is passed to the normal restore path. The QCOW2 staging
+area therefore needs room for the stored artifact, the full virtual disk and
+64 MiB of overhead. QCOW2 does not use the RAW path's separate compression or
+age-encryption handling.
 
 The image manifest records byte count and SHA-256, but is not digitally
 signed. Integrity checking detects accidental or unauthorized changes to
@@ -93,7 +110,7 @@ logs and documentation.
 
 ## Scope and limitations
 
-- Whole-disk restore accepts raw disk-image artifacts only.
+- Whole-disk restore accepts manifest-backed RAW and self-contained QCOW2 disk-image artifacts. QCOW2 restore requires `qemu-img` and substantial temporary local space.
 - The standard restore destination must be equal to or larger than the source.
   Smaller-disk restore is a separate GTK proportional workflow, limited to
   supported GPT layouts whose final partition uses ext2/3/4 or NTFS.
