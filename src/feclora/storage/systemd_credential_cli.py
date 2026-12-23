@@ -41,13 +41,13 @@ def main(argv: list[str] | None = None) -> int:
             with store.lifecycle_lock():
                 from feclora.storage.repository_manager import RemoteRepositoryManager
                 credential_path = str(store._path(args.id, args.kind))
-                if RemoteRepositoryManager().credential_is_referenced(credential_path):
+                if RemoteRepositoryManager(credential_root=store.root).credential_is_referenced(credential_path):
                     raise SystemdCredentialStoreError(
                         "credential is still referenced by a saved remote repository"
                     )
                 if args.kind == "s3":
                     from feclora.storage.s3_repository_manager import S3RepositoryManager
-                    if S3RepositoryManager().credential_is_referenced(args.id):
+                    if S3RepositoryManager(credentials=store).credential_is_referenced(args.id):
                         raise SystemdCredentialStoreError(
                             "credential is still referenced by a saved S3 repository"
                         )
