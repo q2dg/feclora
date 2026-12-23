@@ -275,6 +275,12 @@ class DeploymentService:
             from feclora.storage.s3_repository_manager import S3RepositoryManager
             s3_manager = S3RepositoryManager()
             if any(item["id"] == self.job.repository_id for item in s3_manager.list()):
+                from feclora.storage.repository_manager import RemoteRepositoryManager
+                filesystem_manager = RemoteRepositoryManager()
+                if filesystem_manager.contains(self.job.repository_id):
+                    raise DeploymentServiceError(
+                        "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
+                    )
                 self._s3_repository_id = self.job.repository_id
                 self._s3_manager = s3_manager
                 definition = next(item for item in s3_manager.list() if item["id"] == self.job.repository_id)
