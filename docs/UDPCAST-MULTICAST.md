@@ -64,7 +64,7 @@ restore workflow has completed and recorded its per-client result.
 
 UDPcast uses a two-port base and its multicast rendezvous/data-address options;
 see the [udp-sender manual](https://manpages.debian.org/unstable/udpcast/udp-sender.1.en.html)
-and [upstream command-line documentation](https://www.udpcast.linux.lu/cmd.html).
+and [upstream command-line documentation](https://www.udpcast.linux.lu/cmdlinedoc.html).
 
 ## Integrated behavior and remaining acceptance work
 
