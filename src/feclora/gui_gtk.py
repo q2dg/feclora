@@ -3583,7 +3583,7 @@ class FecloraGTK:
     def _show_restore_profiles_page(self) -> None:
         self._profile_page_generation = self._page_generation
         page_generation = self._profile_page_generation
-        self.page_description.set_text("Perfiles de restauración de un solo uso, vinculados a la identidad física del disco y con caducidad.")
+        self.page_description.set_text(self.tr("profile_page_description"))
 
         def add_profile_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget, subtitle: str = "") -> Adw.ActionRow:
             row = Adw.ActionRow(title=title, subtitle=subtitle)
@@ -3593,54 +3593,54 @@ class FecloraGTK:
             return row
 
         source_group = Adw.PreferencesGroup(
-            title="Origen y destino",
-            description="Selecciona una imagen RAW persistida y un disco identificado físicamente",
+            title=self.tr("profile_source_target"),
+            description=self.tr("profile_source_target_desc"),
         )
         self.page_body.append(source_group)
-        self.profile_repository = Gtk.DropDown.new_from_strings(["Cargando repositorios…"])
-        add_profile_row(source_group, "Repositorio persistente", self.profile_repository, "Debe estar montado, verificado y ser escribible")
-        self.profile_image = Gtk.DropDown.new_from_strings(["Selecciona imagen RAW de disco…"])
-        add_profile_row(source_group, "Imagen RAW de disco", self.profile_image)
-        self.profile_target = Gtk.DropDown.new_from_strings(["Cargando discos…"])
-        add_profile_row(source_group, "Disco destino", self.profile_target, "Requiere WWN o número de serie")
+        self.profile_repository = Gtk.DropDown.new_from_strings([self.tr("profile_loading_repositories")])
+        add_profile_row(source_group, self.tr("profile_repository"), self.profile_repository, self.tr("profile_repository_desc"))
+        self.profile_image = Gtk.DropDown.new_from_strings([self.tr("profile_select_raw_image")])
+        add_profile_row(source_group, self.tr("profile_raw_image"), self.profile_image)
+        self.profile_target = Gtk.DropDown.new_from_strings([self.tr("profile_loading_disks")])
+        add_profile_row(source_group, self.tr("profile_target_disk"), self.profile_target, self.tr("profile_target_identity"))
 
         profile_group = Adw.PreferencesGroup(
-            title="Definición del perfil",
-            description="Crear un perfil no inicia la restauración",
+            title=self.tr("profile_definition"),
+            description=self.tr("profile_definition_desc"),
         )
         self.page_body.append(profile_group)
         self.profile_name = Gtk.Entry()
-        self.profile_name.set_placeholder_text("Nombre descriptivo del perfil")
-        add_profile_row(profile_group, "Nombre del perfil", self.profile_name)
+        self.profile_name.set_placeholder_text(self.tr("profile_name_hint"))
+        add_profile_row(profile_group, self.tr("profile_name"), self.profile_name)
         self.profile_expiry = Gtk.Entry()
         self.profile_expiry.set_placeholder_text("2027-01-31T23:59:59+01:00")
-        add_profile_row(profile_group, "Caducidad", self.profile_expiry, "Fecha ISO-8601 con zona horaria")
-        create = Gtk.Button(label="Crear perfil")
+        add_profile_row(profile_group, self.tr("profile_expiry"), self.profile_expiry, self.tr("profile_expiry_timezone"))
+        create = Gtk.Button(label=self.tr("profile_create"))
         create.connect("clicked", self._create_restore_profile)
-        add_profile_row(profile_group, "Guardar perfil de un solo uso", create)
+        add_profile_row(profile_group, self.tr("profile_save_one_time"), create)
 
         execution_group = Adw.PreferencesGroup(
-            title="Ejecución controlada",
-            description="La ejecución exige confirmar exactamente el disco físico detectado",
+            title=self.tr("profile_execution"),
+            description=self.tr("profile_execution_desc"),
         )
         self.page_body.append(execution_group)
-        self.profile_select = Gtk.DropDown.new_from_strings(["Cargando perfiles…"])
-        add_profile_row(execution_group, "Perfil guardado", self.profile_select)
+        self.profile_select = Gtk.DropDown.new_from_strings([self.tr("profile_loading_profiles")])
+        add_profile_row(execution_group, self.tr("profile_saved"), self.profile_select)
         self.profile_confirmation = Gtk.Entry()
-        self.profile_confirmation.set_placeholder_text("ERASE /dev/…")
-        add_profile_row(execution_group, "Confirmación exacta", self.profile_confirmation, "Debe coincidir con el destino seleccionado")
-        execute = Gtk.Button(label="Ejecutar perfil de restauración")
+        self.profile_confirmation.set_placeholder_text(self.tr("profile_confirmation_hint"))
+        add_profile_row(execution_group, self.tr("profile_confirmation"), self.profile_confirmation, self.tr("profile_confirmation_desc"))
+        execute = Gtk.Button(label=self.tr("profile_execute"))
         execute.connect("clicked", self._execute_selected_restore_profile)
-        add_profile_row(execution_group, "Iniciar restauración", execute)
-        self.profile_cancel = Gtk.Button(label="Solicitar cancelación de restauración")
+        add_profile_row(execution_group, self.tr("profile_start_restore"), execute)
+        self.profile_cancel = Gtk.Button(label=self.tr("profile_cancel_restore"))
         self.profile_cancel.set_sensitive(False)
         self.profile_cancel.connect("clicked", self._cancel_restore_profile_operation)
-        add_profile_row(execution_group, "Cancelar operación activa", self.profile_cancel)
+        add_profile_row(execution_group, self.tr("profile_cancel_active"), self.profile_cancel)
 
         self.profile_result = Gtk.Label(label="", xalign=0)
         self.profile_result.set_wrap(True)
         self.profile_result.set_selectable(True)
-        result_row = Adw.ActionRow(title="Resultado")
+        result_row = Adw.ActionRow(title=self.tr("profile_result"))
         result_row.add_suffix(self.profile_result)
         execution_group.add(result_row)
 
@@ -3650,7 +3650,7 @@ class FecloraGTK:
         if pending_operation_id:
             self.profile_operation_id = pending_operation_id
             self.profile_cancel.set_sensitive(True)
-            self.profile_result.set_text("Recuperando seguimiento de restauración " + pending_operation_id + "…")
+            self.profile_result.set_text(self.tr("profile_recover_tracking_prefix") + pending_operation_id + "…")
             self._poll_restore_profile_operation(pending_operation_id, page_generation)
 
     def _populate_profile_inventory(self, inventory: dict[str, Any]) -> None:
@@ -3658,13 +3658,13 @@ class FecloraGTK:
         disks = [item for item in self.profile_inventory_devices if item.get("type") == "disk" and (item.get("wwn") or item.get("serial"))]
         self.profile_target_devices = disks
         labels = [f"{item.get('path')} · {item.get('model') or 'Disco'} · {item.get('wwn') or item.get('serial')}" for item in disks]
-        self.profile_target.set_model(Gtk.StringList.new(labels or ["No hay discos con identidad estable"]))
+        self.profile_target.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_stable_disks")]))
         self.profile_target.set_selected(0)
 
     def _populate_profile_repositories(self, result: dict[str, Any]) -> None:
         self.profile_repositories = [item for item in result.get("repositories", []) if isinstance(item, dict) and item.get("id") and item.get("mounted") and item.get("verified") and not item.get("read_only")]
         labels = [str(item["id"]) + " · " + str(item.get("provider") or "filesystem") for item in self.profile_repositories]
-        self.profile_repository.set_model(Gtk.StringList.new(labels or ["No hay repositorios válidos"]))
+        self.profile_repository.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_valid_repositories")]))
         self.profile_repository.set_selected(0)
         self.profile_repository.connect("notify::selected", self._profile_repository_changed)
         self._load_restore_profiles_for_repository()
@@ -3684,8 +3684,8 @@ class FecloraGTK:
         self.profile_images = []
         self.profile_records = []
         if not repository:
-            self.profile_image.set_model(Gtk.StringList.new(["Selecciona un repositorio válido"]))
-            self.profile_select.set_model(Gtk.StringList.new(["No hay perfiles disponibles"]))
+            self.profile_image.set_model(Gtk.StringList.new([self.tr("profile_no_valid_repository")]))
+            self.profile_select.set_model(Gtk.StringList.new([self.tr("profile_no_profiles")]))
             return
         repository_id = repository["id"]
         self.api.submit(
@@ -3706,7 +3706,7 @@ class FecloraGTK:
     def _populate_profile_images(self, result: dict[str, Any]) -> None:
         self.profile_images = [item for item in result.get("images", []) if isinstance(item, dict) and item.get("image_type") == "disk" and item.get("image_format") == "raw" and item.get("image_id")]
         labels = [str(item["image_id"]) + " · " + str(item.get("source_size_bytes", 0)) + " bytes" for item in self.profile_images]
-        self.profile_image.set_model(Gtk.StringList.new(labels or ["No hay imágenes RAW de disco"]))
+        self.profile_image.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_raw_images")]))
         self.profile_image.set_selected(0)
 
     def _populate_restore_profiles(self, result: dict[str, Any]) -> None:
@@ -3715,35 +3715,35 @@ class FecloraGTK:
             f"{item.get('profile_id')} · {item.get('name') or '—'} · {item.get('target_path') or 'Sin coincidencia'} · {'consumido' if item.get('consumed') else 'disponible'}"
             for item in self.profile_records
         ]
-        self.profile_select.set_model(Gtk.StringList.new(labels or ["No hay perfiles guardados"]))
+        self.profile_select.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_profiles")]))
         self.profile_select.set_selected(0)
-        self.profile_result.set_text(f"Perfiles persistidos: {len(self.profile_records)}. Son de un solo uso y no se ejecutan al crearlos.")
+        self.profile_result.set_text(self.tr("profile_saved_count").format(count=len(self.profile_records)))
 
     def _create_restore_profile(self, _button: Gtk.Button) -> None:
         import datetime
         repository = self._selected_profile_repository()
         image_index, target_index = self.profile_image.get_selected(), self.profile_target.get_selected()
         if not repository or image_index >= len(getattr(self, "profile_images", [])) or target_index >= len(getattr(self, "profile_target_devices", [])):
-            self.profile_result.set_text("Selecciona repositorio, imagen RAW y disco con identidad estable.")
+            self.profile_result.set_text(self.tr("profile_select_source_target"))
             return
         target = self.profile_target_devices[target_index]
         name, expiry_text = self.profile_name.get_text().strip(), self.profile_expiry.get_text().strip()
         if not name or not expiry_text:
-            self.profile_result.set_text("Indica nombre y caducidad del perfil.")
+            self.profile_result.set_text(self.tr("profile_enter_name_expiry"))
             return
         try:
             expiry = datetime.datetime.fromisoformat(expiry_text.replace("Z", "+00:00"))
             if expiry.tzinfo is None or expiry.utcoffset() is None or expiry <= datetime.datetime.now(datetime.timezone.utc):
-                raise ValueError("la fecha debe ser futura e incluir zona horaria")
+                raise ValueError(self.tr("profile_expiry_future_timezone"))
         except ValueError as exc:
-            self.profile_result.set_text("Caducidad ISO-8601 no válida: " + str(exc))
+            self.profile_result.set_text(self.tr("profile_expiry_invalid_prefix") + str(exc))
             return
         params = {
             "name": name, "image_id": self.profile_images[image_index]["image_id"],
             "target_wwn": target.get("wwn"), "target_serial": target.get("serial"),
             "expires_at": expiry.isoformat(), "repository_id": repository["id"],
         }
-        self.profile_result.set_text("Guardando perfil; todavía no se arma ni ejecuta…")
+        self.profile_result.set_text(self.tr("profile_saving"))
         page_generation = self._profile_page_generation
         self._profile_create_generation = getattr(self, "_profile_create_generation", 0) + 1
         request_generation = self._profile_create_generation
@@ -3756,26 +3756,26 @@ class FecloraGTK:
     def _restore_profile_created(self, result: dict[str, Any], page_generation: int | None = None, request_generation: int | None = None) -> None:
         if page_generation != self._page_generation or page_generation != getattr(self, "_profile_page_generation", None) or request_generation != getattr(self, "_profile_create_generation", None):
             return
-        self.profile_result.set_text("Perfil guardado, no armado ni ejecutado: " + str(result.get("profile_id", "—")))
+        self.profile_result.set_text(self.tr("profile_saved_not_armed_prefix") + str(result.get("profile_id", "—")))
         self._load_restore_profiles_for_repository()
 
     def _execute_selected_restore_profile(self, _button: Gtk.Button) -> None:
         index = self.profile_select.get_selected()
         if index >= len(getattr(self, "profile_records", [])):
-            self.profile_result.set_text("Selecciona un perfil guardado.")
+            self.profile_result.set_text(self.tr("profile_select_saved"))
             return
         profile = self.profile_records[index]
         target = profile.get("target_path")
         expected = "ERASE " + target if target else ""
         if profile.get("consumed") or not target or self.profile_confirmation.get_text() != expected:
-            self.profile_result.set_text("El perfil debe estar disponible y el disco detectado debe confirmarse exactamente: " + expected)
+            self.profile_result.set_text(self.tr("profile_not_available_prefix") + expected)
             return
         repository = self._selected_profile_repository()
         if not repository:
-            self.profile_result.set_text("Selecciona el repositorio persistente del perfil.")
+            self.profile_result.set_text(self.tr("profile_persist_repository_required"))
             return
         params = {"profile_id": profile["profile_id"], "target": target, "confirmation": expected, "repository_id": repository["id"]}
-        self.profile_result.set_text("Solicitando ejecución del perfil de un solo uso…")
+        self.profile_result.set_text(self.tr("profile_execute_requesting"))
         page_generation = self._profile_page_generation
         profile_id = profile["profile_id"]
         self._profile_execute_generation = getattr(self, "_profile_execute_generation", 0) + 1
@@ -3789,7 +3789,7 @@ class FecloraGTK:
     def _restore_profile_operation_accepted(self, result: dict[str, Any], page_generation: int | None = None, request_generation: int | None = None, profile_id: str | None = None) -> None:
         operation_id = result.get("operation_id")
         if not isinstance(operation_id, str) or not operation_id:
-            self._profile_failed(RuntimeError("El backend no devolvió operation_id."), page_generation, request_generation, request_kind="execute")
+            self._profile_failed(RuntimeError(self.tr("profile_backend_missing_operation_id")), page_generation, request_generation, request_kind="execute")
             return
         self._profile_operation_results = getattr(self, "_profile_operation_results", {})
         self._profile_operation_results[operation_id] = {"profile_id": profile_id, "accepted": result}
@@ -3800,7 +3800,7 @@ class FecloraGTK:
             return
         self.profile_operation_id = operation_id
         self.profile_cancel.set_sensitive(True)
-        self.profile_result.set_text("Restauración aceptada por el worker duradero: " + operation_id)
+        self.profile_result.set_text(self.tr("profile_restore_accepted_prefix") + operation_id)
         GLib.timeout_add_seconds(1, lambda: self._poll_restore_profile_operation(operation_id, page_generation))
 
     def _poll_restore_profile_operation(self, operation_id: str | None = None, page_generation: int | None = None) -> bool:
@@ -3815,7 +3815,7 @@ class FecloraGTK:
         if not isinstance(operation_id, str) or not operation_id:
             return
         if status.get("operation_id") not in (None, operation_id):
-            message = "El estado devuelto pertenece a otra operación; se reintentará la consulta."
+            message = self.tr("profile_status_mismatch")
             self._profile_operation_errors = getattr(self, "_profile_operation_errors", {})
             self._profile_operation_errors[operation_id] = message
             if (page_generation == self._page_generation
@@ -3832,10 +3832,10 @@ class FecloraGTK:
             return
         state = status.get("state", "unknown")
         events = status.get("events") or []
-        self.profile_result.set_text("Restauración " + str(operation_id) + ": " + str(state))
+        self.profile_result.set_text(self.tr("profile_restore_status_prefix") + str(operation_id) + ": " + str(state))
         if state in {"completed", "failed", "cancelled", "interrupted"}:
             terminal = events[-1].get("details", {}) if events else {}
-            self.profile_result.set_text("Restauración " + str(state) + ": " + str(terminal.get("error") or terminal.get("reason") or terminal))
+            self.profile_result.set_text(self.tr("profile_restore_terminal_prefix") + str(state) + ": " + str(terminal.get("error") or terminal.get("reason") or terminal))
             self.profile_cancel.set_sensitive(False)
             self.profile_operation_id = None
             if getattr(self, "_latest_profile_operation_id", None) == operation_id:
@@ -3851,7 +3851,7 @@ class FecloraGTK:
             self._profile_operation_errors[operation_id] = str(error)
         if page_generation != self._page_generation or page_generation != getattr(self, "_profile_page_generation", None) or operation_id != getattr(self, "profile_operation_id", None):
             return
-        self.profile_result.set_text("No se pudo consultar el estado; conserva el ID del trabajo: " + str(error))
+        self.profile_result.set_text(self.tr("profile_status_query_failed_prefix") + str(error))
         GLib.timeout_add_seconds(5, lambda: self._poll_restore_profile_operation(operation_id, page_generation))
 
     def _cancel_restore_profile_operation(self, _button: Gtk.Button) -> None:
@@ -3882,7 +3882,7 @@ class FecloraGTK:
             if request_generation != current:
                 return
         if hasattr(self, "profile_result"):
-            self.profile_result.set_text("Operación de perfil fallida: " + str(error))
+            self.profile_result.set_text(self.tr("profile_operation_failed_prefix") + str(error))
 
     def _show_images_page(self) -> None:
         self._image_page_generation = getattr(self, "_image_page_generation", 0) + 1
