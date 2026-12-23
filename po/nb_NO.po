@@ -217,7 +217,7 @@ msgstr "Bygg distribusjonspakke"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
@@ -253,15 +253,15 @@ msgstr "Disker"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "Disker for ddrescue-gjenoppretting"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "Velg to forskjellige enheter."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "Skriv inn en hemmelig passfrase for å kryptere RAW-avbildningen."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
@@ -269,31 +269,31 @@ msgstr "ERASE /dev/… eller BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "Utførelse og sporing"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "Eksisterende avbildning"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "Fullfør ddrescue-gjenoppretting"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "Fullfør ddrescue-gjenoppretting"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "Format og beskyttelse"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "Oppretting av pakke krever en avbildning av en hel disk."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
@@ -309,11 +309,11 @@ msgstr "Bilde-ID"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Bildeidentifikator"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Bildeidentifikator"
 
 #. English source: Image repository
 msgid "cap_image_repository"
@@ -3145,7 +3145,7 @@ msgstr "Velg S3-lagringssted…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Velg legitimasjon for S3-lagringssted…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "Serverstatus"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Kunne ikke hente serverstatus: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "Tjenester"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Start PXE-tjenester"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "Status"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Status rapportert av det lokale API-et."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Stopp PXE-tjenester"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Lagringsdeteksjon"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "Nei"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Ingen flere detaljer"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API-et rapporterte ingen tjenester."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API-et rapporterte ingen tjenester eller sertifikater."
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "Konfigurasjon, tjenester og sertifikater"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Detaljert oversikt over system- og tjenestestatus."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Systemidentitet"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Informasjon fra den privilegerte bakendetjenesten; denne visningen endrer ikke konfigurasjonen."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Systemtjenester"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "Systemstatus"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Systemoversikt"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "Åpne root-terminal"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Terminalforespørsel sendt."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "Fornyelse av TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Skriv nøyaktig RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Skriv nøyaktig ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Uovervåkede PXE-svar"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Valider profil"
 
 #. English source: Validation result
 msgid "validation_result"
