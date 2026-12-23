@@ -22,14 +22,13 @@ class UICatalogTests(unittest.TestCase):
         self.assertEqual(len(codes), len(set(codes)))
         self.assertTrue(set(codes).issubset(MESSAGES))
 
-    def test_only_reviewed_locales_are_offered_in_the_ui(self):
+    def test_all_supported_locales_are_offered_in_the_ui(self):
         codes = [code for _label, code in UI_LANGUAGES]
         self.assertEqual(
             codes,
-            ["en", "es", "ca", "gl", "eu", "fr", "de", "it", "pt", "pt_BR",
-             "zh_CN", "pl", "nl", "sv", "fi"],
+            [code for _label, code in LANGUAGES],
         )
-        # Ten additional PO catalogs are complete drafts but await native-speaker review.
+        # Every supported locale is selectable; PO catalogs are validated separately.
         self.assertTrue(all(code in MESSAGES for code in codes))
 
     def test_navigation_catalog_has_a_message_key_for_every_page(self):
