@@ -217,223 +217,223 @@ msgstr "Utwórz pakiet wdrożeniowy"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "Nieprawidłowy JSON DeploymentJob: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob musi być obiektem JSON."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "Lokalne operacje tworzenia obrazów, przywracania i klonowania. Zapis destrukcyjny wymaga dokładnego potwierdzenia miejsca docelowego."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "Potwierdzenie operacji destrukcyjnej"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "Wykryto {label}: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "Obsługiwane urządzenia"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "Wybierz cały dysk i podaj prawidłowy identyfikator odzyskiwania."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "Dyski"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "Dyski do odzyskiwania za pomocą ddrescue"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "Wybierz dwa różne urządzenia."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "Podaj tajne hasło do zaszyfrowania obrazu RAW."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… lub BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "Wykonywanie i śledzenie"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "Istniejący obraz"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "Zakończ odzyskiwanie ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "Zakończ odzyskiwanie ddrescue"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "Format i ochrona"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "Do wygenerowania pakietu wymagany jest obraz całego dysku."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "Sprawne woluminy logiczne"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "Format obrazu"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "Identyfikator obrazu"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Identyfikator obrazu"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Identyfikator obrazu"
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "Repozytorium obrazów"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "Wybrany obraz nie odpowiada typowi operacji przywracania."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "Nadrzędny wolumin przyrostowy (opcjonalnie)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "Ścieżka nadrzędnego woluminu przyrostowego musi być bezwzględna."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "Nieprawidłowy identyfikator."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "Wczytywanie urządzeń…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "Wczytywanie obrazów…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "Wczytywanie repozytoriów…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/mounted/destination/directory"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "Brak zgodnych urządzeń"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "Brak zgodnych miejsc docelowych"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "Bez kompresji"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "Operacja"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "Zaakceptowano operację: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "Operacja nie powiodła się: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "Operacja "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "Operacja "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "Dyski źródłowe P2V"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "Opcjonalnie: ścieżka nadrzędnego podwoluminu"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Partycje"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "Hasło jednorazowe"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "Szyfruj za pomocą hasła jednorazowego"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "Szyfrowanie hasłem"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "Postęp"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "Nie można pobrać postępu; operacja nadal jest oznaczona jako aktywna: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "Proporcjonalne przywracanie na mniejszy dysk"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "Dyski źródłowe do proporcjonalnego przywracania"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "Odpytuję inwentarz…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Odbierz strumień Btrfs"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "Odebrany wolumin nadrzędny (opcjonalnie)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
