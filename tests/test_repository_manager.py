@@ -554,6 +554,46 @@ class RemoteRepositoryManagerTests(unittest.TestCase):
             self.manager.unmount("images")
         self.assertFalse(any(call[0].endswith("umount") for call in self.calls))
 
+    def test_unmount_uses_repository_definition_reloaded_under_exclusive_lease(self):
+        self.manager.add("images", self.definition)
+        nfs_definition = {
+            "provider": "nfs", "host": "nas.example.net",
+            "remote_path": "/exports/images", "username": None,
+            "credential_file": None, "identity_file": None,
+            "known_hosts_file": None, "port": None, "read_only": True,
+        }
+        original_acquire = self.manager._acquire_usage_lock
+
+        def acquire_then_simulate_completed_definition_update(identifier, *, exclusive):
+            fd = original_acquire(identifier, exclusive=exclusive)
+            from feclora.storage.repository_manager import _write_registry
+            entries = self.manager._load()
+            entries[identifier] = nfs_definition
+            _write_registry(entries, self.registry, owner_uid=os.getuid())
+            return fd
+
+        self.manager._acquire_usage_lock = acquire_then_simulate_completed_definition_update
+        self.manager._mount_record = lambda _path: (
+            "nfs4", "nas.example.net:/exports/images",
+            "ro,relatime,nosuid,nodev,noexec",
+        )
+        mounted_states = iter([True, True, False])
+        self.manager._is_mounted = lambda _path: next(mounted_states)
+        calls = []
+
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            if argv[0].endswith("umount") and "--force" not in argv:
+                return SimpleNamespace(returncode=32, stdout="", stderr="server unavailable")
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        self.manager.runner = runner
+        result = self.manager.unmount("images")
+        self.assertEqual(result, {"id": "images", "mounted": False})
+        umount_calls = [call for call in calls if call[0].endswith("umount")]
+        self.assertEqual(len(umount_calls), 2)
+        self.assertIn("--force", umount_calls[1])
+
     def test_nfs_unmount_retries_with_force_after_stale_mount_failure(self):
         definition = {
             "provider": "nfs", "host": "nas.example.net",
