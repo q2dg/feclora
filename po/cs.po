@@ -1817,43 +1817,43 @@ msgstr "Stav protokolu"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Dotaz na uloženou historii místních operací."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Souhrn operace"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Zadejte přesně: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Chyba kontroly bez podrobností"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Neznámý záznam"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "neznámý"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Volitelný server DNS IPv4"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Volitelná brána IPv4"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Maximum klientů (volitelné)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Maximální doba v sekundách (volitelné)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,23 +1861,23 @@ msgstr "Přehled"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Stav systému, konfigurace rolí a místní služby."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Kontrola průběhu…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Vyberte platné cílové úložiště."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "Požaduje se export P2V ze S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Vyberte platné souborové úložiště."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
