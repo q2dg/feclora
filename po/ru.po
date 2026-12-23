@@ -2761,63 +2761,63 @@ msgstr "Выберите допустимое действие."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "Для этого действия файловая система должна быть размонтирована."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "Выполнение {action} для {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "Применить"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "Бакет"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "Проверить"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "Введите допустимые идентификатор, тип и путь к исходному файлу."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "Идентификатор учётных данных"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "Импорт зашифрованных учётных данных…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "Невозможно удалить: на эти учётные данные ссылается репозиторий."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "Выбранные учётные данные недопустимы."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "Тип учётных данных"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "Удаление учётных данных; бэкенд повторно проверит ссылки на них…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "Выберите учётные данные."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "Учётные данные больше недоступны."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "Импорт защищённых файлов учётных данных и управление их жизненным циклом."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
