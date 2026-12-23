@@ -595,17 +595,32 @@ class S3ObjectRepository:
                 for item in page.get("Contents", []):
                     key = item.get("Key", "")
                     filename = key.rsplit("/", 1)[-1]
-                    if not filename.endswith(".manifest.json"):
+                    suffix = ".manifest.json"
+                    if not filename.endswith(suffix):
+                        continue
+                    candidate_id = filename[:-len(suffix)]
+                    # Ignore nested/noncanonical keys before fetching their
+                    # bodies. Otherwise any object below the prefix ending in
+                    # .manifest.json can force an unnecessary remote read.
+                    if (not _IMAGE_ID.fullmatch(candidate_id)
+                            or key != self._manifest_key(candidate_id)):
                         continue
                     try:
                         body = self.client.get_object(Bucket=self.config.bucket, Key=key)["Body"]
                         try:
-                            manifest = ImageManifest.from_json(body.read().decode("utf-8"))
+                            manifest_bytes = body.read(MAX_MANIFEST_BYTES + 1)
+                            if len(manifest_bytes) > MAX_MANIFEST_BYTES:
+                                raise S3RepositoryError(
+                                    f"S3 manifest {key} exceeds the 1 MiB size limit"
+                                )
+                            manifest = ImageManifest.from_json(manifest_bytes.decode("utf-8"))
                         finally:
                             body.close()
                     except Exception as exc:
+                        if isinstance(exc, S3RepositoryError):
+                            raise
                         raise S3RepositoryError(f"cannot read S3 manifest {key}: {exc}") from exc
-                    if key != self._manifest_key(manifest.image_id):
+                    if manifest.image_id != candidate_id:
                         continue
                     complete = True
                     for artifact in manifest.artifacts:
