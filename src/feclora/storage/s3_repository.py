@@ -60,10 +60,20 @@ class S3RepositoryConfig:
     def __post_init__(self) -> None:
         if self.endpoint_url is not None:
             from urllib.parse import urlsplit
-            parsed = urlsplit(self.endpoint_url)
-            if (parsed.scheme != "https" or not parsed.hostname or parsed.username
-                    or parsed.password or parsed.query or parsed.fragment):
-                raise S3RepositoryError("S3 endpoint must be an HTTPS URL without user info, query or fragment")
+            if not isinstance(self.endpoint_url, str):
+                raise S3RepositoryError("S3 endpoint must be an HTTPS URL")
+            try:
+                parsed = urlsplit(self.endpoint_url)
+                hostname = parsed.hostname
+                port = parsed.port
+            except ValueError as exc:
+                raise S3RepositoryError("S3 endpoint URL is malformed") from exc
+            if (parsed.scheme != "https" or not hostname or parsed.username
+                    or parsed.password or parsed.query or parsed.fragment
+                    or (port is not None and not 1 <= port <= 65535)):
+                raise S3RepositoryError(
+                    "S3 endpoint must be a valid HTTPS URL without user info, query or fragment"
+                )
         if not isinstance(self.region, str) or not re.fullmatch(r"[A-Za-z0-9-]{1,64}", self.region):
             raise S3RepositoryError("S3 region is invalid")
         if (not isinstance(self.bucket, str) or not _BUCKET.fullmatch(self.bucket)
