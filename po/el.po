@@ -921,11 +921,11 @@ msgstr "Πληκτρολογήστε ακριβώς: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "Κατάσταση διαμόρφωσης"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "Ρυθμισμένοι ρόλοι"
 
 #. English source: Continue
 msgid "continue"
@@ -933,15 +933,15 @@ msgstr "Συνέχεια"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "Προστατευμένη διαδρομή αρχείου προέλευσης"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "Τρέχουσα σελίδα"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "Παράδοση φράσης πρόσβασης στον worker PXE"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
@@ -977,43 +977,43 @@ msgstr "Ιστορικό αναπτύξεων"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Εντοπισμένες συσκευές"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Επιβεβαιώνω ότι αυτή η διεπαφή/το δίκτυο μπορεί να παρέχει εξουσιοδοτημένο DHCP"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "Εξουσιοδότηση DHCP"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "Τέλος εύρους DHCP"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "Αρχή εύρους DHCP"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "Διακομιστής DNS"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "Οι λήψεις πρέπει να παραμένουν στον αρχικό κατάλογο."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "Εξαγωγή παραληπτών age"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Κατάλογος εξαγωγής"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Διαμόρφωση Feclora"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,11 +1021,11 @@ msgstr "Καλώς ήρθατε στο Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "και {count} ακόμη"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: {count} εγγραφή(ές) απαιτούν χειροκίνητη επιθεώρηση: {identifiers}{remainder}. Μην συνεχίσετε ούτε επαναλάβετε τις επηρεαζόμενες λειτουργίες πριν ολοκληρωθεί η επιθεώρηση."
 
 #. English source: History query
 msgid "history_query"

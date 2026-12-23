@@ -921,11 +921,11 @@ msgstr "正確に入力してください: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "設定状態"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "設定済みロール"
 
 #. English source: Continue
 msgid "continue"
@@ -933,15 +933,15 @@ msgstr "続行"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "保護されたソースファイルのパス"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "現在のページ"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "PXE ワーカーにパスフレーズを渡す"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
@@ -977,43 +977,43 @@ msgstr "展開履歴"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "検出されたデバイス"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "このインターフェース/ネットワークが権威 DHCP を提供できることを確認します"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "DHCP の許可"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "DHCP 範囲の終端"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "DHCP 範囲の開始"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "DNS サーバー"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "ダウンロードはホームディレクトリー内に保存する必要があります。"
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "age 受信者をエクスポート"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "エクスポートディレクトリー"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Feclora の設定"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,11 +1021,11 @@ msgstr "Feclora へようこそ"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "ほか {count} 件"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "警告: {count} 件のレコードで手動検査が必要です: {identifiers}{remainder}。検査が完了するまで、該当する操作を再開または再実行しないでください。"
 
 #. English source: History query
 msgid "history_query"

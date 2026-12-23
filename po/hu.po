@@ -921,11 +921,11 @@ msgstr "Pontosan ezt írja be: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "Konfiguráció állapota"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "Beállított szerepkörök"
 
 #. English source: Continue
 msgid "continue"
@@ -933,15 +933,15 @@ msgstr "Folytatás"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "Védett forrásfájl elérési útja"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "Jelenlegi oldal"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "Jelmondat átadása a PXE-munkafolyamatnak"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
@@ -977,43 +977,43 @@ msgstr "Telepítési előzmények"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Felismert eszközök"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Megerősítem, hogy ez a felület/hálózat jogosult DHCP-t szolgáltathat"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "DHCP-engedélyezés"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "DHCP-tartomány vége"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "DHCP-tartomány kezdete"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "DNS-kiszolgáló"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "A letöltéseknek a saját könyvtáron belül kell maradniuk."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "Age-címzettek exportálása"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Exportkönyvtár"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Feclora konfiguráció"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,11 +1021,11 @@ msgstr "Üdvözli a Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "és még {count}"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "FIGYELMEZTETÉS: {count} rekord kézi vizsgálatot igényel: {identifiers}{remainder}. A vizsgálat befejezéséig ne folytassa és ne ismételje meg az érintett műveleteket."
 
 #. English source: History query
 msgid "history_query"
