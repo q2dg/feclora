@@ -79,6 +79,39 @@ class LocalOperationStoreTests(unittest.TestCase):
             self.assertEqual(retried, operation_id)
             self.assertEqual(store.status(operation_id)["state"], "queued")
 
+    def test_failed_initial_event_append_removes_uncommitted_submission(self):
+        with tempfile.TemporaryDirectory() as root:
+            store = LocalOperationStore(os.path.join(root, "jobs"))
+            operation_id = "00000000-0000-4000-8000-000000000098"
+            real_write = os.write
+            calls = 0
+
+            def definition_succeeds_then_event_fails(fd, data):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    return real_write(fd, data)
+                if calls == 2:
+                    return real_write(fd, data[:max(1, len(data) // 2)])
+                raise OSError(28, "simulated initial journal disk full")
+
+            with patch("feclora.storage.local_operations.os.write", side_effect=definition_succeeds_then_event_fails):
+                with self.assertRaisesRegex(LocalOperationError, "simulated initial journal disk full"):
+                    store.submit("capture_disk", {
+                        "source": "/dev/sda", "image_id": "daily", "compression": "zstd",
+                        "encrypt": False,
+                    }, operation_id=operation_id)
+
+            directory = Path(store.directory)
+            self.assertFalse((directory / f"{operation_id}.json").exists())
+            self.assertFalse((directory / f"{operation_id}.jsonl").exists())
+            retried = store.submit("capture_disk", {
+                "source": "/dev/sda", "image_id": "daily", "compression": "zstd",
+                "encrypt": False,
+            }, operation_id=operation_id)
+            self.assertEqual(retried, operation_id)
+            self.assertEqual(store.status(operation_id)["state"], "queued")
+
     def test_submit_retries_after_a_short_definition_write(self):
         with tempfile.TemporaryDirectory() as root:
             store = LocalOperationStore(os.path.join(root, "jobs"))
