@@ -153,6 +153,18 @@ def _operation_repository_context(
     from feclora.storage.s3_repository_manager import S3RepositoryManager
     manager = S3RepositoryManager()
     s3_definition = next((item for item in manager.list() if item["id"] == repository_id), None)
+    filesystem_manager = None
+    if s3_definition is not None:
+        filesystem_manager = _remote_repository_manager()
+        try:
+            if filesystem_manager.contains(repository_id):
+                raise APIError(
+                    "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
+                )
+        except APIError:
+            raise
+        except Exception as exc:
+            raise APIError(f"cannot establish repository backend identity: {exc}") from exc
     if s3_definition is None:
         manager = _remote_repository_manager()
         lease_fd = None
