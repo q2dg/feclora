@@ -3556,25 +3556,37 @@ def _reconcile_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError("operator reconciliation confirmation is invalid")
     if _deployment_unit_is_active(job_id):
         raise APIError("stop the active deployment service before reconciling its journal")
-
-    directory = _deployment_journal_directory()
-    journal_path = directory / f"{job_id}.jsonl"
-    if not os.path.lexists(journal_path):
-        raise APIError("deployment job journal does not exist")
+    # systemd's state query and the journal append are not atomic. Take the
+    # exact lock used by DeploymentService, then recheck systemd while holding
+    # it so a service cannot start between the inactive check and reconciliation.
+    from feclora.deployment.service import _acquire_recovery_lock
     try:
-        journal = DeploymentJournal.inspect(journal_path)
-        if journal.job_id != job_id:
-            raise APIError("deployment journal UUID does not match the requested job")
-        report = journal.reconcile_after_operator_inspection(confirmation)
-    except DeploymentJournalError as exc:
-        raise APIError(str(exc)) from exc
-    return {
-        "job_id": job_id,
-        "job_state": report["job_state"],
-        "interrupted": report["interrupted"],
-        "operator_reconciled": report["operator_reconciled"],
-        "message": "Interrupted job closed for audit. No operation was resumed or performed on storage.",
-    }
+        service_lock_fd = _acquire_recovery_lock()
+    except Exception as exc:
+        raise APIError(f"cannot exclude an active deployment service during reconciliation: {exc}") from exc
+    try:
+        if _deployment_unit_is_active(job_id):
+            raise APIError("stop the active deployment service before reconciling its journal")
+        directory = _deployment_journal_directory()
+        journal_path = directory / f"{job_id}.jsonl"
+        if not os.path.lexists(journal_path):
+            raise APIError("deployment job journal does not exist")
+        try:
+            journal = DeploymentJournal.inspect(journal_path)
+            if journal.job_id != job_id:
+                raise APIError("deployment journal UUID does not match the requested job")
+            report = journal.reconcile_after_operator_inspection(confirmation)
+        except DeploymentJournalError as exc:
+            raise APIError(str(exc)) from exc
+        return {
+            "job_id": job_id,
+            "job_state": report["job_state"],
+            "interrupted": report["interrupted"],
+            "operator_reconciled": report["operator_reconciled"],
+            "message": "Interrupted job closed for audit. No operation was resumed or performed on storage.",
+        }
+    finally:
+        os.close(service_lock_fd)
 
 
 def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
