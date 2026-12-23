@@ -1039,6 +1039,7 @@ class APITests(unittest.TestCase):
                 "event": "service_started", "job_state": "created",
             })
             with patch("feclora.api._deployment_journal_directory", return_value=Path(directory)), \
+                 patch("feclora.deployment.service._acquire_recovery_lock", side_effect=lambda: os.open(os.devnull, os.O_RDONLY)), \
                  patch("feclora.api.subprocess.run", return_value=SimpleNamespace(
                      returncode=0, stdout="inactive",
                  )):
