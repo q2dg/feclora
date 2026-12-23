@@ -1609,7 +1609,7 @@ msgstr "Egyszer használatos age jelmondat"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "A háttérrendszer nem adott vissza operation_id értéket."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,27 +1621,27 @@ msgstr "Műveletek"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Művelet"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "FIGYELEM: ne ismételje meg az érintett műveleteket a kézi vizsgálat előtt."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " bájt"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "A kérés csak a pontos CANCEL <operation_id> kifejezéssel fogadható el."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Nem sikerült lemondást kérni ehhez a művelethez: "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Szabályozott megszakítás"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
@@ -1725,35 +1725,35 @@ msgstr "Vizsgálati hibák"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Utolsó esemény"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Helyi művelet"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Egyes rekordok kézi vizsgálatot igényelnek"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "A háttérrendszer nem jelzett vizsgálati hibát."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Nincsenek regisztrált műveletek"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "A kiválasztott művelet nem szakítható meg"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "A cél részben módosulhatott"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Folyamat"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
