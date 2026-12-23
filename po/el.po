@@ -281,7 +281,7 @@ msgstr "Ολοκλήρωση ανάκτησης ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "Ολοκλήρωση ανάκτησης ddrescue"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
@@ -309,11 +309,11 @@ msgstr "Αναγνωριστικό εικόνας"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Αναγνωριστικό εικόνας"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Αναγνωριστικό εικόνας"
 
 #. English source: Image repository
 msgid "cap_image_repository"
@@ -3145,7 +3145,7 @@ msgstr "Επιλέξτε αποθετήριο S3…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Επιλέξτε διαπιστευτήριο αποθετηρίου S3…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "Κατάσταση διακομιστή"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αναζήτηση κατάστασης διακομιστή: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "Υπηρεσίες"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Εκκίνηση υπηρεσιών PXE"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "Κατάσταση"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Κατάσταση που αναφέρθηκε από το τοπικό API."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Διακοπή υπηρεσιών PXE"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Εντοπισμός αποθηκευτικού χώρου"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "Όχι"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Δεν υπάρχουν πρόσθετες λεπτομέρειες"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "Το API δεν ανέφερε υπηρεσίες."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "Το API δεν ανέφερε υπηρεσίες ή πιστοποιητικά."
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "Διαμόρφωση, υπηρεσίες και πιστοποιητικ
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Ανάλυση της κατάστασης συστήματος και υπηρεσιών."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Ταυτότητα συστήματος"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Πληροφορίες από το προνομιούχο backend· αυτή η προβολή δεν αλλάζει τη διαμόρφωση."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Υπηρεσίες συστήματος"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "Κατάσταση συστήματος"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Σύνοψη συστήματος"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "Άνοιγμα τερματικού root"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Το αίτημα τερματικού στάλθηκε."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "Ανανέωση TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Πληκτρολογήστε ακριβώς RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Πληκτρολογήστε ακριβώς ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Αυτόματες απαντήσεις PXE"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Επικύρωση προφίλ"
 
 #. English source: Validation result
 msgid "validation_result"
