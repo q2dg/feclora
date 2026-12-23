@@ -113,20 +113,6 @@ class GettextCatalogTests(unittest.TestCase):
         }
         self.assertTrue({code for _label, code in UI_LANGUAGES}.issubset(complete))
 
-    def test_every_enabled_ui_locale_has_a_complete_po_catalog(self):
-        english = TRANSLATION_SOURCES["en"]
-        for _label, language in UI_LANGUAGES:
-            with self.subTest(language=language):
-                errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
-                self.assertEqual(errors, [])
-
-    def test_all_enabled_catalogs_are_complete(self):
-        english = TRANSLATION_SOURCES["en"]
-        for _label, language in UI_LANGUAGES:
-            with self.subTest(language=language):
-                errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
-                self.assertEqual(errors, [])
-
     def test_all_25_catalogs_are_complete(self):
         english = TRANSLATION_SOURCES["en"]
         self.assertEqual(len(LANGUAGES), 25)
