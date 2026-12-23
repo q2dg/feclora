@@ -716,6 +716,26 @@ class S3RepositoryTests(unittest.TestCase):
             with self.assertRaisesRegex(S3RepositoryError, "does not match"):
                 repository.publish_p2v("server", qcow2, sidecar)
 
+    def test_multipart_upload_rejects_more_than_s3_part_limit_before_starting(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            payload = Path(temporary) / "sparse-large-image.raw"
+            part_size = 5 * 1024 * 1024
+            payload.touch()
+            with payload.open("r+b") as stream:
+                stream.truncate(part_size * 10_000 + 1)
+            client = _S3()
+            repository = S3ObjectRepository(
+                _config(), client=client, part_size=part_size,
+                multipart_threshold=part_size,
+            )
+            with self.assertRaisesRegex(S3RepositoryError, "at most 10000"):
+                repository._put_file(
+                    payload, "server-a/images/too-many-parts.raw",
+                    "0" * 64, payload.stat().st_size,
+                )
+            self.assertEqual(client.uploads, {})
+            self.assertEqual(client.objects, {})
+
     def test_multipart_upload_failure_aborts_incomplete_upload(self):
         class FailingMultipartS3(_S3):
             def upload_part(self, *, Bucket, Key, UploadId, PartNumber, Body):
