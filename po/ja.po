@@ -3001,63 +3001,63 @@ msgstr "認識できないリポジトリプロバイダーです。"
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "リポジトリを照会中…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "読み取り専用"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "読み取り専用でマウント"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "P2V の追跡情報を復元中 "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "リポジトリを更新"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "インベントリを更新"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "リージョン"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "SSH キー、known_hosts、SMB 認証情報は、保護された認証情報から選択します。"
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "ID が無効です。サーバーとリモートパスが必要です。"
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "SSHFS、NFS、SMB/CIFS リポジトリ"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "削除"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "削除の確認"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "削除するには、次を正確に入力: REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "参照されていない認証情報を削除"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "削除するには: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
