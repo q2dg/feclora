@@ -169,13 +169,35 @@ class PXEFirewall:
                     self._call([f"--zone={state['zone']}", f"--add-port={port}"])
                     state["ports"].append(port)
                     added.append(port)
-        except PXEFirewallError:
+            if added:
+                self._notify(interface)
+        except Exception as start_error:
+            rollback_errors = []
+            changed = False
             for port in reversed(added):
-                self._call([f"--zone={state['zone']}", f"--remove-port={port}"], check=False)
+                try:
+                    result = self._call(
+                        [f"--zone={state['zone']}", f"--remove-port={port}"],
+                        check=False,
+                    )
+                except Exception as rollback_error:
+                    rollback_errors.append(f"{port}: {rollback_error}")
+                    continue
+                if result.returncode != 0:
+                    detail = (result.stderr or result.stdout or "").strip()
+                    rollback_errors.append(f"{port}" + (f": {detail}" if detail else ""))
+                    continue
                 state["ports"].remove(port)
-            raise
-        if added:
-            self._notify(interface)
+                changed = True
+            if changed or rollback_errors:
+                try:
+                    self._notify(interface)
+                except Exception as notify_error:
+                    rollback_errors.append(f"persist rollback state: {notify_error}")
+            detail = f"cannot add temporary firewall ports: {start_error}"
+            if rollback_errors:
+                detail += "; rollback incomplete: " + "; ".join(rollback_errors)
+            raise PXEFirewallError(detail) from start_error
         return tuple(added)
 
     def add_protocols(self, interface: str, protocols: Iterable[str]) -> tuple[str, ...]:
@@ -194,13 +216,35 @@ class PXEFirewall:
                     self._call([f"--zone={state['zone']}", f"--add-protocol={protocol}"])
                     state["protocols"].append(protocol)
                     added.append(protocol)
-        except PXEFirewallError:
+            if added:
+                self._notify(interface)
+        except Exception as start_error:
+            rollback_errors = []
+            changed = False
             for protocol in reversed(added):
-                self._call([f"--zone={state['zone']}", f"--remove-protocol={protocol}"], check=False)
+                try:
+                    result = self._call(
+                        [f"--zone={state['zone']}", f"--remove-protocol={protocol}"],
+                        check=False,
+                    )
+                except Exception as rollback_error:
+                    rollback_errors.append(f"{protocol}: {rollback_error}")
+                    continue
+                if result.returncode != 0:
+                    detail = (result.stderr or result.stdout or "").strip()
+                    rollback_errors.append(f"{protocol}" + (f": {detail}" if detail else ""))
+                    continue
                 state["protocols"].remove(protocol)
-            raise
-        if added:
-            self._notify(interface)
+                changed = True
+            if changed or rollback_errors:
+                try:
+                    self._notify(interface)
+                except Exception as notify_error:
+                    rollback_errors.append(f"persist rollback state: {notify_error}")
+            detail = f"cannot add temporary firewall protocols: {start_error}"
+            if rollback_errors:
+                detail += "; rollback incomplete: " + "; ".join(rollback_errors)
+            raise PXEFirewallError(detail) from start_error
         return tuple(added)
 
     def remove_protocols(self, interface: str, protocols: Iterable[str]) -> None:
