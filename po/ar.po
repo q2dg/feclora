@@ -1817,43 +1817,43 @@ msgstr "حالة السجل"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "استعلم عن السجل المحفوظ للعمليات المحلية."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "ملخص العملية"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "اكتب تمامًا: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "خطأ فحص دون تفاصيل"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "سجل غير معروف"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "غير معروف"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "خادم DNS اختياري لـ IPv4"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "بوابة IPv4 اختيارية"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "الحد الأقصى للعملاء (اختياري)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "المدة القصوى بالثواني (اختياري)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,23 +1861,23 @@ msgstr "نظرة عامة"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "حالة النظام وإعداد الأدوار والخدمات المحلية."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". جارٍ التحقق من التقدم…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "حدد مستودع وجهة صالحًا."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "جارٍ طلب تصدير P2V من S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "حدد مستودع ملفات صالحًا."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
