@@ -1373,15 +1373,15 @@ msgstr "Berørte oppføringer må ikke gjenopptas eller gjentas før de er kontr
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "Lager-API-et rapporterte ingen lagringsenheter."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Oppdagede enheter"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Oppdaget enhet og underordnede komponenter."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "De øvrige driftsskjermene blir oversatt i senere oppdateringer."
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Leieperiode"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Lokal fil"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Lokal statusforespørsel"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Lokal bane / URL / relativ kodelagerbane"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Vedlikehold"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Maksimal varighet"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "Profilen må være aktiv og samsvare med valgt grensesnitt."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Laster profiler…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Velg et grensesnitt og en adresse…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Velg grensesnitt og adresse…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Velg en aktiv profil…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Velg en aktiv profil og en IPv4-adresse på grensesnittet."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Ingen publisering forespurt."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Engangspassord for age"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
