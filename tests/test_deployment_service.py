@@ -296,6 +296,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
             "confirmation": "CANCEL " + service.job.job_id,
         })
         self.assertTrue(service.control.cancelled)
+        self.assertTrue(result["accepted"])
         self.assertEqual(result["job_state"], "cancelled")
 
     def test_cancel_rejects_running_job(self):
