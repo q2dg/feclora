@@ -3893,7 +3893,13 @@ def _remote_repository_action(action: str, params: dict[str, Any]) -> dict[str, 
             if set(params) != {"id"}:
                 raise APIError("check_s3_repository requires exactly id")
             from feclora.storage.s3_repository_manager import S3RepositoryManager
-            return S3RepositoryManager().check(_text(params, "id", pattern=r"[a-z0-9][a-z0-9-]{0,47}", maximum=48))
+            manager = S3RepositoryManager()
+            identifier = _text(params, "id", pattern=r"[a-z0-9][a-z0-9-]{0,47}", maximum=48)
+            usage_fd = manager.acquire_usage_lock(identifier)
+            try:
+                return manager.check(identifier)
+            finally:
+                os.close(usage_fd)
         if action == "remove_s3_repository":
             if set(params) != {"id"}:
                 raise APIError("remove_s3_repository requires exactly id")
@@ -3905,8 +3911,13 @@ def _remote_repository_action(action: str, params: dict[str, Any]) -> dict[str, 
             if set(params) != {"repository_id"}:
                 raise APIError("s3_repository_images requires repository_id")
             from feclora.storage.s3_repository_manager import S3RepositoryManager
+            manager = S3RepositoryManager()
             identifier = _text(params, "repository_id", pattern=r"[a-z0-9][a-z0-9-]{0,47}", maximum=48)
-            return {"images": S3RepositoryManager().repository(identifier).list_images()}
+            usage_fd = manager.acquire_usage_lock(identifier)
+            try:
+                return {"images": manager.repository(identifier).list_images()}
+            finally:
+                os.close(usage_fd)
         if action == "remote_repositories":
             if params:
                 raise APIError("remote_repositories does not accept parameters")
