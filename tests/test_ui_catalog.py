@@ -27,7 +27,8 @@ class UICatalogTests(unittest.TestCase):
         self.assertEqual(
             codes,
             ["en", "es", "ca", "gl", "eu", "fr", "de", "it", "pt", "pt_BR",
-             "zh_CN", "pl", "nl", "sv", "fi"],
+             "zh_CN", "pl", "nl", "ko", "el", "cs", "sv", "fi", "hu", "bg",
+             "nb_NO", "ru", "tr", "ar", "ja"],
         )
         # PO catalogs are authoritative; TRANSLATION_SOURCES contains only
         # authored runtime fallback seeds and is intentionally sparse.
