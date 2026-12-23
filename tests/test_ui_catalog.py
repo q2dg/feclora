@@ -7,6 +7,7 @@ from feclora.ui_catalog import (
     KEYBOARD_LAYOUTS,
     LANGUAGES,
     UI_LANGUAGES,
+    TRANSLATION_SOURCES,
     MESSAGES,
     OPERATIONS,
     PAGES,
@@ -24,25 +25,25 @@ class UICatalogTests(unittest.TestCase):
     def test_only_fully_translated_locales_are_offered_in_the_ui(self):
         codes = [code for _label, code in UI_LANGUAGES]
         self.assertEqual(codes, ["en", "es", "ca"])
-        english_keys = set(MESSAGES["en"])
+        english_keys = set(TRANSLATION_SOURCES["en"])
         for code in codes:
             with self.subTest(language=code):
-                self.assertEqual(set(MESSAGES[code]), english_keys)
-                self.assertTrue(all(MESSAGES[code][key].strip() for key in english_keys))
+                self.assertEqual(set(TRANSLATION_SOURCES[code]), english_keys)
+                self.assertTrue(all(TRANSLATION_SOURCES[code][key].strip() for key in english_keys))
 
     def test_navigation_catalog_has_a_message_key_for_every_page(self):
         page_ids = {page_id for page_id, _label in PAGES}
         self.assertEqual(page_ids, set(PAGE_MESSAGE_KEYS))
         self.assertTrue(all(key for key in PAGE_MESSAGE_KEYS.values()))
 
-    def test_every_language_has_complete_english_fallback_keys(self):
+    def test_all_target_locales_have_complete_runtime_fallbacks(self):
         required = set(MESSAGES["en"])
         for _label, code in LANGUAGES:
             with self.subTest(language=code):
                 self.assertTrue(required.issubset(MESSAGES[code]))
                 self.assertTrue(all(isinstance(value, str) and value for value in MESSAGES[code].values()))
 
-    def test_gtk_shell_translation_keys_are_present_for_every_language(self):
+    def test_gtk_shell_translation_keys_exist_in_runtime_fallbacks(self):
         required = {
             "back_to_navigation", "language_group_title", "language_group_description",
             "keyboard_group_title", "keyboard_group_description", "configuration_status",
