@@ -89,11 +89,11 @@ msgstr "Абсолютен път до базовия ISO образ"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr " /абсолютен/път/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
@@ -229,7 +229,7 @@ msgstr "DeploymentJob трябва да бъде JSON обект."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "Локално заснемане, възстановяване и клониране. Разрушителните записи изискват точно потвърждение на целта."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
@@ -265,7 +265,7 @@ msgstr "Въведете тайна парола за шифроване на RA
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… или BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
@@ -297,15 +297,15 @@ msgstr "За генериране на пакет е необходим обра
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "Изправни логически томове на LVM"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "Формат на образа"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "ИД на образа"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
@@ -317,11 +317,11 @@ msgstr ""
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "Хранилище на образи"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "Избраният образ не съответства на типа възстановяване."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
@@ -349,7 +349,7 @@ msgstr "Зареждане на хранилища…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/монтирана/път/цел"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
@@ -385,15 +385,15 @@ msgstr "Операция "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "Изходни дискове за P2V"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "Незадължително: път до родителския подтом"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Дялове"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
@@ -1029,47 +1029,47 @@ msgstr "ПРЕДУПРЕЖДЕНИЕ: {count} запис(а) изискват р
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Заявка за история"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "Запитването на записите не бе успешно:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Неизвестен запис"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Хост и платформа"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "Открито е името на хоста и платформата."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "Хост, платформа, услуги и сертификати"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "HTTP/HTTPS URL"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "HTTP порт"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "Въведете абсолютен файлов път в образа."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Разгледайте проверена файлова система на дял и запазвайте файлове в ~/Downloads."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Преглед на директория"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
