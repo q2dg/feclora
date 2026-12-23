@@ -1578,6 +1578,7 @@ class APITests(unittest.TestCase):
             "read_only": True,
         }
         with patch("feclora.api._remote_repository_manager", return_value=manager), \
+             patch("feclora.api._repository_namespace_lock", return_value=nullcontext()), \
              patch("feclora.storage.s3_repository_manager.S3RepositoryManager.list", return_value=[]):
             self.assertEqual(dispatch({"action": "remote_repositories"}), {
                 "repositories": [{"id": "images", "mounted": False}],
