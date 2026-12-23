@@ -88,6 +88,8 @@ class APIClientTests(unittest.TestCase):
             _request_bytes("../status", {})
         with self.assertRaisesRegex(APIClientError, "size limit"):
             _request_bytes("status", {"value": "x" * (128 * 1024)})
+        with self.assertRaisesRegex(APIClientError, "not JSON serializable"):
+            _request_bytes("status", {"value": float("nan")})
 
     def test_call_streams_events_and_returns_the_final_result(self):
         response = [

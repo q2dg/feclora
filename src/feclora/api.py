@@ -43,6 +43,11 @@ def _emit(value: dict[str, Any]) -> None:
     sys.stdout.flush()
 
 
+def _reject_json_constant(value: str) -> None:
+    """Reject JavaScript-style NaN/Infinity tokens; API requests must be strict JSON."""
+    raise APIError(f"non-finite JSON number is not allowed: {value}")
+
+
 def _reject_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -4438,7 +4443,10 @@ def main() -> int:
         raw = sys.stdin.read(MAX_REQUEST + 1)
         if len(raw) > MAX_REQUEST:
             raise APIError("request exceeds the size limit")
-        request = json.loads(raw or "{}", object_pairs_hook=_reject_duplicates)
+        request = json.loads(
+            raw or "{}", object_pairs_hook=_reject_duplicates,
+            parse_constant=_reject_json_constant,
+        )
         if not isinstance(request, dict) or request.get("action") != sys.argv[1]:
             raise APIError("request action does not match the authorized command")
         response = {"ok": True, "data": dispatch(request)}

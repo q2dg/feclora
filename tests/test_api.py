@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import os
 import re
@@ -9,7 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from feclora.api import APIError, dispatch, _device, _find_inventory_device, _certificate_status, _renew_server_certificate
+from feclora.api import APIError, dispatch, main, _device, _find_inventory_device, _certificate_status, _renew_server_certificate
 from feclora.deployment.job import DeploymentJob
 
 
@@ -67,6 +68,16 @@ class PXEOperationHistoryTests(unittest.TestCase):
 
 
 class APITests(unittest.TestCase):
+    def test_api_entrypoint_rejects_non_finite_json_numbers(self):
+        request = '{"action":"status","params":{"value":NaN}}'
+        with patch("feclora.api.os.geteuid", return_value=0), \
+             patch("feclora.api.sys.argv", ["feclora-api", "status"]), \
+             patch("feclora.api.sys.stdin", io.StringIO(request)), \
+             patch("feclora.api._emit") as emit:
+            self.assertEqual(main(), 1)
+        self.assertFalse(emit.call_args.args[0]["ok"])
+        self.assertIn("non-finite JSON number", emit.call_args.args[0]["error"])
+
     def test_open_root_terminal_requests_only_the_fixed_local_systemd_unit(self):
         with patch("feclora.api.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="", stderr="")) as runner:
             result = dispatch({"action": "open_root_terminal", "params": {}})

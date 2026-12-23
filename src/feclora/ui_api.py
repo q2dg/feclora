@@ -37,6 +37,7 @@ def _request_bytes(action: str, params: dict[str, Any]) -> bytes:
             {"action": action, "params": params},
             ensure_ascii=False,
             separators=(",", ":"),
+            allow_nan=False,
         ).encode("utf-8") + b"\n"
     except (TypeError, ValueError) as exc:
         raise APIClientError("Feclora API parameters are not JSON serializable") from exc
