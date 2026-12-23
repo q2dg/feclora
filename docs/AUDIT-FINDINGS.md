@@ -5,9 +5,9 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed commit:** [`1867f622b5ab6e06ab8688efc07689f06d52689e`](https://github.com/q2dg/feclora/commit/1867f622b5ab6e06ab8688efc07689f06d52689e)
-- **Review date:** 2026-12-23
-- **Confirmed defects found in this audit:** three maintainability/documentation defects, all fixed in the reviewed baseline.
+- **Reviewed commit:** [`c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e`](https://github.com/q2dg/feclora/commit/c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e)
+- **Review date:** 2026-12-24
+- **Confirmed defects found in this audit:** five maintainability/integration defects, all fixed in the reviewed baseline.
 - **Open, actionable findings:** none currently established.
 
 A finding is recorded as a defect only when there is a specific affected path, a credible failure mode, and evidence sufficient to distinguish it from an intentional design choice. Hypotheses that lack a concrete reproducer or code path are not promoted to findings.
@@ -20,6 +20,11 @@ A finding is recorded as a defect only when there is a specific affected path, a
 - **AUD-2026-002 — PXE telemetry documentation generalized the legacy HTTP reporter.** `docs/PXE-UNATTENDED.md` and the feature matrix described all PXE restore events as best-effort HTTP reports, although schema-v1 shared DeploymentJobs use the persistent authenticated Client/Server runtime and its TLS control channel, while the local `/var/lib/feclora/pxe/operations.jsonl` journal and `/pxe/report/<job-uuid>` HTTP callback belong to the legacy schema-v2 local restore adapter. **Status: fixed** in [`51517ba`](https://github.com/q2dg/feclora/commit/51517ba35b9db8ab6b520dd73b95bdda9a7fb9d6); both documents now distinguish the reporting paths. No runtime code change was required.
 
 - **AUD-2026-003 — Unused duplicate runtime package manifest and misplaced build-host manifest.** `packages/base.txt` duplicated the explicit runtime package set already consumed from `kickstart/feclora-live.ks`, but no build or installation step read it; its only functional reference was the required-file list in `build/validate.sh`. Meanwhile, `packages/build-host.txt` was consumed only by `build/install-host-deps.sh`. **Status: fixed** in [`7abc2e4`](https://github.com/q2dg/feclora/commit/7abc2e4e7ddb92c3e752e9540c5493396be02c65): removed the duplicate `packages/base.txt` and moved the host list under `build/`. Follow-up consolidation in [`fbf4a51`](https://github.com/q2dg/feclora/commit/fbf4a51d306fedfeedb15f001330d3a87f14106c) inlined the seven host packages into their sole installer, removed `build/host-packages.txt`, and moved the Kickstart to `build/kickstarts/feclora-live.ks`; all defaults, validators, tests and traceability references were updated. The Kickstart remains the single source of truth for Live ISO packages; no ISO runtime package selection was changed.
+
+### Additional confirmed defects
+
+- **AUD-2026-004 — Feature traceability validator retained obsolete package roots.** `build/check_feature_traceability.py` recognized `src/`, `build/`, `kickstart/` and `docs/` as source roots, but the application package had already moved to `feclora/`. As a result, ten rows whose only implementation paths were under `feclora/` failed with “feature needs source and automated-test references”, making `make -f build/Makefile validate` fail in CI. **Status: fixed** in [`c4b38ac`](https://github.com/q2dg/feclora/commit/c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e); the validator now recognizes `feclora/` and the current build/docs roots.
+- **AUD-2026-005 — GitHub Pages passed a host-only absolute source path into its build container.** `.github/workflows/pages.yml` assembled the site under `$RUNNER_TEMP` and passed `${{ runner.temp }}/feclora-pages` to `actions/jekyll-build-pages`. The action runs in a container where that host path is not mounted at the same absolute location; Jekyll consequently resolved a nonexistent path below `/github/workspace/` and failed during SCSS conversion. **Status: fixed** in [`c4b38ac`](https://github.com/q2dg/feclora/commit/c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e); the source is now assembled under `$GITHUB_WORKSPACE/.pages-source` and passed to the action as the workspace-relative `.pages-source` path.
 
 ### Pending observations
 
@@ -59,10 +64,11 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-23 · `51517ba` | PXE telemetry documentation cross-check against legacy local restore and persistent shared-job reporting | Found and corrected AUD-2026-002 in the PXE guide and feature matrix; no runtime behavior change. |
 | 2026-12-23 · `7abc2e4` | ISO package manifest ownership and references across Kickstart, build scripts and validation | Found and corrected AUD-2026-003: removed the unused duplicate Live package list and moved build-host dependencies under `build/`; no ISO package selection change. |
 | 2026-12-23 · `1867f62` | Build-input ownership and Kickstart path consistency | Inlined the single-consumer host package list into its installer, moved the Kickstart into `build/kickstarts/`, and updated references; runtime ISO package selection unchanged. |
+| 2026-12-24 · `e340e64` | Current CI failure triage: feature traceability and GitHub Pages container source path | Found AUD-2026-004 and AUD-2026-005 from failing GitHub Actions logs; both corrections committed in `c4b38ac`. |
 
 ## CI and verification evidence
 
-At the time of this review, the GitHub Actions results inspected reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. The Pages workflow also completed successfully, including its route checks.
+Historical GitHub Actions results from the earlier audit baseline reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. Those historical results do not describe the current head. On `e340e64`, Project validation failed because the traceability validator rejected the relocated package paths, and the Pages build failed because of its container source path; both causes were corrected in `c4b38ac`. The workflows triggered by `c4b38ac` are the required confirmation of those fixes and must be checked before claiming the current head is green.
 
 These are CI results reported by GitHub Actions; the audit did **not** independently run the test suite or `make -f build/Makefile validate` in a local checkout. Nor do these results establish successful ISO boot or hardware/network interoperability.
 
