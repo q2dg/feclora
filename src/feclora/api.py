@@ -3685,6 +3685,7 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
             definition = next((item for item in s3_manager.list() if item["id"] == job.repository_id), None)
             if definition is None:
                 raise APIError("selected S3 repository does not exist")
+            _assert_unambiguous_repository_id(job.repository_id)
             if definition["read_only"]:
                 raise APIError("selected S3 repository is read-only and cannot receive Client captures")
             try:
@@ -3732,6 +3733,7 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
                 (item for item in s3_manager.list() if item["id"] == job.repository_id), None,
             )
             if s3_definition is not None:
+                _assert_unambiguous_repository_id(job.repository_id)
                 try:
                     remote_image = next(
                         (item for item in s3_manager.repository(job.repository_id).list_images()
