@@ -76,6 +76,60 @@ class PXEAnswerStoreTests(unittest.TestCase):
             self.assertTrue(os.path.samefile(alias, Path(current["directory"]) / "answer.json"))
             self.assertFalse(Path(old["directory"]).exists())
 
+    def test_revoke_cannot_remove_alias_republished_by_concurrent_job(self):
+        newer_job = "f47ac10b-58cc-4372-a567-0e02b2c3d480"
+        with tempfile.TemporaryDirectory() as tmp:
+            os.chmod(tmp, 0o755)
+            old = publish_pxe_answer(
+                tmp, self.JOB_ID, self.answer(), address="192.0.2.10",
+            )
+            alias = Path(tmp) / "unattended-answer.json"
+            matched_old_alias = threading.Event()
+            allow_revoke_to_continue = threading.Event()
+            original_samefile = os.path.samefile
+            errors = []
+            published = {}
+
+            def controlled_samefile(first, second):
+                matches = original_samefile(first, second)
+                if matches:
+                    matched_old_alias.set()
+                    if not allow_revoke_to_continue.wait(2):
+                        raise RuntimeError("test timed out waiting to continue revocation")
+                return matches
+
+            def revoke_old():
+                try:
+                    revoke_pxe_answer(tmp, self.JOB_ID)
+                except Exception as exc:
+                    errors.append(exc)
+
+            def publish_new():
+                try:
+                    published.update(publish_pxe_answer(
+                        tmp, newer_job, self.answer(), address="192.0.2.10",
+                    ))
+                except Exception as exc:
+                    errors.append(exc)
+
+            with patch("feclora.network.pxe_answer_store.os.path.samefile", side_effect=controlled_samefile):
+                revoker = threading.Thread(target=revoke_old)
+                revoker.start()
+                self.assertTrue(matched_old_alias.wait(2))
+                publisher = threading.Thread(target=publish_new)
+                publisher.start()
+                time.sleep(0.05)
+                self.assertTrue(alias.is_file())
+                allow_revoke_to_continue.set()
+                revoker.join(2)
+                publisher.join(2)
+
+            self.assertFalse(revoker.is_alive())
+            self.assertFalse(publisher.is_alive())
+            self.assertEqual(errors, [])
+            self.assertFalse(Path(old["directory"]).exists())
+            self.assertTrue(os.path.samefile(alias, Path(published["directory"]) / "answer.json"))
+
     def test_rejects_invalid_answer_and_noncanonical_job_id(self):
         with tempfile.TemporaryDirectory() as tmp:
             os.chmod(tmp, 0o755)
