@@ -1073,47 +1073,47 @@ msgstr "Könyvtár tallózása"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "Nem sikerült a lemezkép tallózása: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "Böngészés és letöltés"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "Böngészés"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "Mégse"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "Kibontás megszakítása"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "Tároló és lemezkép"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "Válasszon tárolót és egy elérhető lemezképet."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "A katalógus betöltése nem sikerült"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Ellenőrizze a tárolót, majd válassza ki újra az újrapróbáláshoz."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Lemezkép"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Letöltés ide: ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
