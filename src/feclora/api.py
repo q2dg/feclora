@@ -593,6 +593,7 @@ def _export_p2v_from_s3(params: dict[str, Any]) -> dict[str, Any]:
     s3_manager = S3RepositoryManager()
     if not any(item["id"] == source_id for item in s3_manager.list()):
         raise APIError("source_repository_id must identify a configured S3 object repository")
+    _assert_unambiguous_repository_id(source_id)
     source_lease = destination_lease = None
     try:
         source_lease = s3_manager.acquire_usage_lock(source_id)
