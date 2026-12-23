@@ -2561,71 +2561,71 @@ msgstr "Přesná fráze vyžadovaná vybranou akcí"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Vytvořit / importovat definici úlohy nasazení"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "Definice úlohy"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "Definice musí být objekt JSON."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Služba nasazení"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Stahuje se a ověřuje definice; žádná služba nebude spuštěna…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Spustit"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "Spustit akci"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Nelze přečíst soubor: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Cíl"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "Obraz / zdroj"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "Operace"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Přenos"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Uložené vzdálené úlohy a stav jejich klientů."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Importovat definici"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Místní cesta / URL / relativní cesta"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "Zdroj importu"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Místní soubor|URL HTTP/HTTPS|Připojené úložiště|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
