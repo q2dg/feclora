@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "website/**"
       - "*.md"
       - "build/check_docs.py"
       - ".github/workflows/docs-links.yml"

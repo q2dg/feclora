@@ -1,8 +1,10 @@
 # Project website and GitHub Pages
 
-The source for Feclora's minimal landing page and technical documentation is
-in this repository under `docs/`. The `Documentation site` workflow builds
-that directory with Jekyll and deploys it with GitHub Pages.
+The GitHub Pages presentation source is isolated under `website/` (Jekyll
+configuration, landing page, includes and site CSS). The canonical technical
+documentation remains under `docs/`. The `Documentation site` workflow assembles
+a temporary Jekyll source from `website/` plus the Markdown references and
+shared illustration assets in `docs/`; it does not modify either source tree.
 
 ## Project URL
 
@@ -22,7 +24,8 @@ Actions deployment workflow. The workflow uses the GitHub Pages Actions
 deployment method and does not require a dedicated publishing branch.
 
 GitHub Pages is now enabled for this repository with **GitHub Actions** as the
-source. Pushes to `main` that change `docs/` trigger the deployment workflow.
+source. Pushes to `main` that change `website/`, `docs/` or the Pages workflow trigger
+a deployment.
 The site is considered published only after the workflow completes successfully
 and the public URL responds with the landing page; publication can take several
 minutes after the deployment job succeeds.
@@ -31,7 +34,9 @@ minutes after the deployment job succeeds.
 
 Before Jekyll builds the site, the Pages workflow runs
 `build/check_docs.py --check-external`. The general CI workflow runs the local
-source-tree checks through `make validate`. The validator checks Markdown and
+source-tree checks through `make validate`. The link validator scans both
+`website/` and `docs/`, resolving website links to the canonical documentation
+and shared illustration assets. The validator checks Markdown and
 HTML links/assets, resolves Jekyll `.html` links to their Markdown source pages,
 validates local heading anchors, and requires each operator-guide card to
 include an illustration, descriptive alternative text and a destination link.

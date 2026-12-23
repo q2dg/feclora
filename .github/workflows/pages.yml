@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "website/**"
       - ".github/workflows/pages.yml"
       - "build/check_docs.py"
   workflow_dispatch:
@@ -26,12 +27,23 @@ jobs:
         uses: actions/checkout@v7
       - name: Validate documentation links, guide assets and external references
         run: python3 build/check_docs.py --check-external
+      - name: Assemble isolated Pages source
+        run: |
+          set -euo pipefail
+          site_source="$RUNNER_TEMP/feclora-pages"
+          mkdir -p "$site_source/assets"
+          cp -a website/. "$site_source/"
+          find docs -maxdepth 1 -type f -name '*.md' ! -name 'index.md' \
+            -exec cp {} "$site_source/" \;
+          if [[ -d docs/assets ]]; then
+            cp -a docs/assets/. "$site_source/assets/"
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
-      - name: Build minimal project website and documentation
+      - name: Build isolated project website and documentation
         uses: actions/jekyll-build-pages@v1
         with:
-          source: ./docs
+          source: ${{ runner.temp }}/feclora-pages
           destination: ./_site
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
@@ -52,8 +64,11 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          find docs -maxdepth 1 -type f -name '*.md' -print | sort > "$RUNNER_TEMP/documentation-pages.txt"
+          find docs -maxdepth 1 -type f -name '*.md' ! -name 'index.md' -print | sort > "$RUNNER_TEMP/documentation-pages.txt"
           test -s "$RUNNER_TEMP/documentation-pages.txt"
+          curl --fail --silent --show-error --location \
+            --retry 8 --retry-all-errors --retry-delay 5 \
+            "${PAGE_URL%/}/" --output /dev/null
           while IFS= read -r source; do
             relative="${source#docs/}"
             if [[ "${relative}" == "index.md" ]]; then

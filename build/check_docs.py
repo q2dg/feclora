@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+WEBSITE = ROOT / "website"
 MARKDOWN_LINK = re.compile(r"!?(?:\[[^\]]*\])\(([^)\s]+)(?:\s+[^)]*)?\)")
 REFERENCE_LINK = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)", re.MULTILINE)
 HTML_ATTR = re.compile(r"\b(?:href|src)\s*=\s*(['\"])(.*?)\1", re.IGNORECASE)
@@ -56,7 +57,13 @@ def source_candidate(source: Path, raw: str) -> Path | None:
     if not target:
         return None
     if target.startswith("/"):
-        candidate = DOCS / target.lstrip("/")
+        relative = target.lstrip("/")
+        candidates = (WEBSITE / relative, DOCS / relative)
+        candidate = next((path for path in candidates if path.exists()), candidates[0])
+    elif source.is_relative_to(WEBSITE):
+        relative = source.relative_to(WEBSITE).parent / target
+        candidates = (DOCS / relative, WEBSITE / relative)
+        candidate = next((path for path in candidates if path.exists()), candidates[0])
     else:
         candidate = source.parent / target
     candidate = candidate.resolve()
@@ -131,7 +138,11 @@ def main(argv: list[str] | None = None) -> int:
     external_urls: set[str] = set()
     # Validate root-level project guidance as well as the published site.
     # README and contributor instructions frequently contain the links operators use first.
-    documentation_files = sorted({*DOCS.rglob("*.md"), *DOCS.rglob("*.html"), *ROOT.glob("*.md")})
+    documentation_files = sorted({
+        *DOCS.rglob("*.md"), *DOCS.rglob("*.html"),
+        *WEBSITE.rglob("*.md"), *WEBSITE.rglob("*.html"),
+        *ROOT.glob("*.md"),
+    })
     checked_links = 0
     for source in documentation_files:
         text = without_code(source.read_text(encoding="utf-8"))
