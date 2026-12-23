@@ -777,83 +777,83 @@ msgstr "مهام العميل"
 
 #. English source: Client limit
 msgid "client_limit"
-msgstr ""
+msgstr "حد العملاء"
 
 #. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr ""
+msgstr "واجهة IPv4 المحلية"
 
 #. English source: Local destination
 msgid "client_local_target"
-msgstr ""
+msgstr "الوجهة المحلية"
 
 #. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr ""
+msgstr "أؤكد استخدام البث المتعدد على شبكة معزولة مع التحقق من IGMP"
 
 #. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr ""
+msgstr "على شبكة معزولة فقط مع التحقق من IGMP"
 
 #. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr ""
+msgstr "يتطلب البث المتعدد تأكيدًا صريحًا لـ IGMP والشبكة المعزولة."
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr ""
+msgstr "لا يوجد فحص موثّق."
 
 #. English source: No encryption
 msgid "client_no_encryption"
-msgstr ""
+msgstr "بدون تشفير"
 
 #. English source: No job has been started.
 msgid "client_not_started"
-msgstr ""
+msgstr "لم يبدأ أي عمل."
 
 #. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr ""
+msgstr "لم تكتمل عملية العميل: "
 
 #. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr ""
+msgstr "فحص TLS للخادم، واختيار وجهة محلية آمنة، وتنفيذ العميل وتتبع العملية."
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "الاستعلام عن حالة العميل"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "جارٍ الاستعلام عن العملاء…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "تحديث"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "تحديث سجل العميل"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "النتيجة"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "اختر طريقة ضغط صالحة."
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "اختر واجهة IPv4 نشطة…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "اختر وجهة محلية…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "اختر وجهة محلية بعد فحص الخادم"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"

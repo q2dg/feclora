@@ -777,83 +777,83 @@ msgstr "Клиентски задачи"
 
 #. English source: Client limit
 msgid "client_limit"
-msgstr ""
+msgstr "Ограничение на клиентите"
 
 #. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr ""
+msgstr "Локален IPv4 интерфейс"
 
 #. English source: Local destination
 msgid "client_local_target"
-msgstr ""
+msgstr "Локална цел"
 
 #. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr ""
+msgstr "Потвърждавам мултикаст в изолирана мрежа с проверен IGMP"
 
 #. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr ""
+msgstr "Само в изолирана мрежа с проверен IGMP"
 
 #. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr ""
+msgstr "Мултикастът изисква изрично потвърждение за IGMP/изолирана мрежа."
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr ""
+msgstr "Няма удостоверена проверка."
 
 #. English source: No encryption
 msgid "client_no_encryption"
-msgstr ""
+msgstr "Без шифроване"
 
 #. English source: No job has been started.
 msgid "client_not_started"
-msgstr ""
+msgstr "Не е стартирана задача."
 
 #. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr ""
+msgstr "Операцията на клиента не завърши: "
 
 #. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr ""
+msgstr "TLS проверка на сървъра, безопасен избор на локална цел и изпълнение и проследяване от клиента."
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "Заявка за състоянието на клиента"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "Заявка към клиентите…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "Обновяване"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "Обновяване на историята на клиента"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "Резултат"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "Изберете валиден метод за компресия."
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "Изберете активен IPv4 интерфейс…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "Изберете локална цел…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "Изберете локална цел след проверка на сървъра"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
