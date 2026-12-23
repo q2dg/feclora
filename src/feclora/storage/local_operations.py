@@ -171,7 +171,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
             path = params[key]
             if (path is not None and (
                 not isinstance(path, str) or not path.startswith("/") or len(path) > 4096
-                or "\\x00" in path or os.path.normpath(path) != path
+                or "\x00" in path or os.path.normpath(path) != path
             )):
                 raise LocalOperationError(f"{key} must be an absolute normalized path")
     if action == "capture_btrfs_subvolume" and not isinstance(params.get("source_path"), str):

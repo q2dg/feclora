@@ -144,6 +144,29 @@ class LocalOperationStoreTests(unittest.TestCase):
                         "action": action, "params": params,
                     })
 
+    def test_btrfs_subvolume_paths_reject_embedded_nul_bytes(self):
+        cases = (
+            ("capture_btrfs_subvolume", "source_path"),
+            ("capture_btrfs_subvolume", "parent_path"),
+            ("receive_btrfs_subvolume", "target_directory"),
+            ("receive_btrfs_subvolume", "parent_path"),
+        )
+        for index, (action, field) in enumerate(cases, start=80):
+            with self.subTest(action=action, field=field):
+                params = {
+                    "source_path": "/mnt/btrfs/root",
+                    "target_directory": "/mnt/restore",
+                    "image_id": "nul-path-test",
+                }
+                params[field] = "/mnt/invalid\\x00suffix"
+                with self.assertRaisesRegex(LocalOperationError, "absolute normalized path"):
+                    validate_definition({
+                        "schema_version": 1,
+                        "operation_id": f"00000000-0000-4000-8000-{index:012d}",
+                        "action": action,
+                        "params": params,
+                    })
+
     def test_logical_volume_capture_is_a_valid_durable_operation(self):
         definition = {
             "schema_version": 1,
