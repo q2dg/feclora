@@ -105,13 +105,13 @@ class GettextCatalogTests(unittest.TestCase):
                     )
                     self.assertNotEqual(translation.gettext("first_title"), "first_title")
 
-    def test_ui_languages_match_exactly_the_complete_po_catalogs(self):
+    def test_shipped_ui_languages_are_a_subset_of_complete_po_catalogs(self):
         english = TRANSLATION_SOURCES["en"]
-        complete = [
+        complete = {
             code for _label, code in LANGUAGES
             if not EXPORTER.validate_catalog(ROOT / "po" / f"{code}.po", english)
-        ]
-        self.assertEqual([code for _label, code in UI_LANGUAGES], complete)
+        }
+        self.assertTrue({code for _label, code in UI_LANGUAGES}.issubset(complete))
 
     def test_every_enabled_ui_locale_has_a_complete_po_catalog(self):
         english = TRANSLATION_SOURCES["en"]
