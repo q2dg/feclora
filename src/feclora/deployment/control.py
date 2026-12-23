@@ -14,6 +14,7 @@ import hashlib
 import os
 import ipaddress
 import json
+import math
 import posixpath
 import re
 import socket
@@ -73,6 +74,13 @@ def _reject_json_constant(value: str) -> None:
     raise DeploymentControlError(f"non-standard JSON constant is not permitted: {value}")
 
 
+def _parse_finite_json_float(value: str) -> float:
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise DeploymentControlError("non-finite JSON number is not permitted")
+    return parsed
+
+
 def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -91,6 +99,7 @@ def receive_control_message(sock: Any, *, expected_type: str | None = None) -> d
             _recv_exact(sock, length).decode("ascii"),
             object_pairs_hook=_reject_duplicate_keys,
             parse_constant=_reject_json_constant,
+            parse_float=_parse_finite_json_float,
         )
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise DeploymentControlError(f"invalid deployment control JSON: {exc}") from exc
