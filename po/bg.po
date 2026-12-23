@@ -1385,35 +1385,35 @@ msgstr ""
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "Файлова система"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "Модел"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "Точки на монтиране"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "Не са открити устройства за съхранение"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "Устройство без път"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "Четене на инвентаризацията на хранилището…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "Размер"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "Тип"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "Инвентар"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "Йерархична инвентаризация на откритите устройства, дялове и томове."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "Състояние на инвентаризацията"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "IPv4 шлюз"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Изолирана мрежа (авторитетен DHCP)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Ротация на ключове"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "Клавиатурна подредба"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "Избраната подредба се прилага чрез локалния системен API."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Подредба на клавиатурата"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Език на интерфейса"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Изберете езика, който Feclora ще използва."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Език на интерфейса"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
