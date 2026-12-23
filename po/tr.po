@@ -1817,43 +1817,43 @@ msgstr "Günlük durumu"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Yerel işlemlerin kalıcı geçmişini sorgulayın."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "İşlem özeti"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Aynen yazın: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Ayrıntısı olmayan inceleme hatası"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Bilinmeyen kayıt"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "bilinmiyor"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "İsteğe bağlı IPv4 DNS sunucusu"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "İsteğe bağlı IPv4 ağ geçidi"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "En fazla istemci sayısı (isteğe bağlı)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Saniye cinsinden azami süre (isteğe bağlı)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,23 +1861,23 @@ msgstr "Genel bakış"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Sistem durumu, rol yapılandırması ve yerel hizmetler."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". İlerleme denetleniyor…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Geçerli bir hedef depo seçin."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "S3 üzerinden P2V dışa aktarımı isteniyor…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Geçerli bir dosya deposu seçin."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
