@@ -965,11 +965,11 @@ msgstr "Historia wdrożeń i zapisane zdarzenia."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "UUID DeploymentJob (opcjonalnie dla pliku lokalnego)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -977,43 +977,43 @@ msgstr "Historia wdrożeń"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Wykryte urządzenia"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Potwierdzam, że ten interfejs/sieć może udostępniać autorytatywny DHCP"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "Autoryzacja DHCP"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "Koniec zakresu DHCP"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "Początek zakresu DHCP"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "Serwer DNS"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "Pobrane pliki muszą pozostać w katalogu domowym."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "Eksportuj odbiorców age"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Katalog eksportu"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Konfiguracja Feclora"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,215 +1021,215 @@ msgstr "Witamy w Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "i jeszcze {count}"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "OSTRZEŻENIE: {count} rekordów wymaga ręcznej inspekcji: {identifiers}{remainder}. Nie wznawiaj ani nie powtarzaj operacji, których to dotyczy, przed zakończeniem inspekcji."
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Zapytanie o historię"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "Nie można pobrać rekordów:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Nieznany rekord"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Host i platforma"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "Wykryta nazwa hosta i platforma."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "Host, platforma, usługi i certyfikaty"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "Adres URL HTTP/HTTPS"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "Port HTTP"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "Podaj bezwzględną ścieżkę pliku wewnątrz obrazu."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Przeglądaj zweryfikowany system plików partycji i zapisuj pliki w ~/Downloads."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Przeglądaj katalog"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "Nie można przeglądać obrazu: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "Przeglądanie i pobieranie"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "Przeglądanie"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "Anulowanie"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "Anuluj ekstrakcję"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "Repozytorium i obraz"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "Wybierz repozytorium i dostępny obraz dysku."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "Nie można wczytać katalogu"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Sprawdź repozytorium i wybierz je ponownie, aby spróbować jeszcze raz."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Obraz dysku"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Pobierz do ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Backend zwrócił nieprawidłowe dane pobierania."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Nie można pobrać pliku: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Nie można zapisać pliku: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(pusty katalog)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Wyodrębnij partycję jako obraz"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "Wyodrębnianie nie jest obsługiwane w repozytoriach tylko do odczytu."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "Wyodrębnianie do repozytorium plików wymaga zweryfikowanego montowania i tożsamości."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Zaakceptowano wyodrębnianie: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Wyodrębnij partycję jako obraz do zamontowanego, zweryfikowanego i zapisywalnego repozytorium."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Wyodrębnianie partycji"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Wyodrębnianie "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Wyodrębnianie "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "/path/to/file"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "Zapisano plik: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Sprawdź tablicę partycji"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Przed kontynuowaniem sprawdź wybrany obraz dysku."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Inspekcja struktury"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Inspekcja i weryfikacja"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Zweryfikuj manifest, tablicę partycji i skróty obrazów."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Weryfikacja integralności"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} partycji · {bytes} bajtów · sektor logiczny {sector} bajtów"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Wczytywanie katalogu"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Odpytywanie wybranego repozytorium o dostępne obrazy."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Wczytywanie obrazów dysków…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Wczytywanie repozytoriów…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Repozytorium lokalne"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Backend nie zwrócił operation_id."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Brak obrazów dysków"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "To repozytorium nie zawiera jeszcze obrazów dysków, które można sprawdzić."
 
 #. English source: No images available
 msgid "image_no_images_available"
