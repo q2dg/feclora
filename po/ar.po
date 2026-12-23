@@ -1373,15 +1373,15 @@ msgstr "يجب عدم استئناف السجلات المتأثرة أو تكر
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "لم تُبلغ واجهة الجرد عن أي أجهزة تخزين."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "الأجهزة المكتشفة"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "الجهاز المكتشف ومكوناته الفرعية."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
@@ -1469,31 +1469,31 @@ msgstr "ستُترجم الشاشات التشغيلية الأخرى في ال�
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "مدة الإيجار"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "ملف محلي"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "استعلام الحالة المحلية"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "مسار محلي / عنوان URL / مسار نسبي داخل المستودع"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "الصيانة"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "المدة القصوى"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "البث المتعدد"
 
 #. English source: Network
 msgid "network"
@@ -1581,31 +1581,31 @@ msgstr "يجب أن يكون الملف الشخصي نشطًا ومتوافقً
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "جارٍ تحميل الملفات الشخصية…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "حدد واجهة وعنوانًا…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "حدد واجهة وعنوانًا…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "حدد ملفًا شخصيًا نشطًا…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "حدد ملفًا شخصيًا نشطًا وعنوان IPv4 على واجهته."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "لم يُطلب أي نشر."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "عبارة مرور age لمرة واحدة"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
