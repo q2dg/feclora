@@ -1775,6 +1775,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
                     "cap_encryption_phrase_required", "cap_requesting_capture",
                     "cap_operation_accepted_prefix", "cap_operation_failed_prefix",
                     "cap_age_phrase_delivered", "cap_age_delivery_failed_prefix",
+                    "cap_no_compression", "credential_source_path_hint",
                     "cap_operation_status_prefix", "cap_operation_terminal_prefix",
                     "cap_progress_query_failed_prefix", "cap_cancel_requested_warning"}
         for language in ("en", "es", "ca"):
