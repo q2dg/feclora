@@ -1,5 +1,6 @@
 import asyncio
 import json
+import re
 import subprocess
 import unittest
 from unittest.mock import AsyncMock, patch
@@ -67,6 +68,18 @@ class APIClientTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2)
                 expected = "one API command" if len(arguments) > 1 else "unsupported action"
                 self.assertIn(expected, result.stderr)
+
+
+    def test_root_helper_authorizes_every_privileged_api_action(self):
+        helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
+        api = (ROOT / "src/feclora/api.py").read_text(encoding="utf-8")
+        case = re.search(r'case "\\$1" in(.*?)\\n\\s*\\*\\)', helper, re.DOTALL)
+        self.assertIsNotNone(case)
+        allowed = set(re.findall(r"\\b[a-z][a-z0-9_]*\\b", case.group(1)))
+        implemented = set(re.findall(r'action\\s*==\\s*"([a-z][a-z0-9_]*)"', api))
+        for group in re.findall(r'action\\s+in\\s+\\{([^}]+)\\}', api):
+            implemented.update(re.findall(r'"([a-z][a-z0-9_]*)"', group))
+        self.assertTrue(implemented <= allowed, sorted(implemented - allowed))
 
     def test_request_is_bounded_json_for_one_action(self):
         request = json.loads(_request_bytes("inventory", {}).decode("utf-8"))
