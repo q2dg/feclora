@@ -43,10 +43,29 @@ class StorageTopologyGraphTests(unittest.TestCase):
         self.assertIn(("lvm-pv:pv-uuid", "lvm-vg:fedora", "member_of"), relations)
         self.assertIn(("lvm-vg:fedora", "lvm-lv:lv-uuid", "contains_lv"), relations)
         self.assertIn(("lvm-lv:lv-uuid", "lvm-pv:pv-uuid", "allocated_on"), relations)
-        self.assertTrue(any(n["id"] == "filesystem:fs-root" for n in graph["nodes"]))
+        self.assertTrue(any(n["id"] == "filesystem:/dev/mapper/root" for n in graph["nodes"]))
         self.assertIn(("lvm-lv:lv-uuid", "device:/dev/mapper/root", "maps_to_block_device"), relations)
-        self.assertIn(("lvm-lv:lv-uuid", "filesystem:fs-root", "hosts_filesystem"), relations)
+        self.assertIn(("lvm-lv:lv-uuid", "filesystem:/dev/mapper/root", "hosts_filesystem"), relations)
         self.assertIn(("lvm-lv:lv-uuid", "lvm-pv:pv-uuid", "allocated_on"), relations)
+
+    def test_duplicate_filesystem_uuids_do_not_merge_distinct_devices(self):
+        graph = build_storage_graph({
+            "devices": [
+                {"path": "/dev/sda1", "type": "part", "filesystem": "ext4",
+                 "uuid": "cloned-filesystem-uuid", "children": []},
+                {"path": "/dev/sdb1", "type": "part", "filesystem": "ext4",
+                 "uuid": "cloned-filesystem-uuid", "children": []},
+            ],
+        })
+        filesystems = [node for node in graph["nodes"] if node["kind"] == "filesystem"]
+        self.assertEqual(
+            {node["id"] for node in filesystems},
+            {"filesystem:/dev/sda1", "filesystem:/dev/sdb1"},
+        )
+        self.assertTrue(all(node["uuid"] == "cloned-filesystem-uuid" for node in filesystems))
+        relations = {(edge["source"], edge["target"], edge["relation"]) for edge in graph["edges"]}
+        self.assertIn(("device:/dev/sda1", "filesystem:/dev/sda1", "hosts"), relations)
+        self.assertIn(("device:/dev/sdb1", "filesystem:/dev/sdb1", "hosts"), relations)
 
     def test_reports_unmatched_device_paths_instead_of_guessing_aliases(self):
         graph = build_storage_graph({
