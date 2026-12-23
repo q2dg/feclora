@@ -91,6 +91,7 @@ class PXEAdmission:
             raise PXEAdmissionError("PXE boot URL prefix must be an HTTP IPv4 URL") from exc
         if (parsed.scheme != "http" or address.version != 4 or address.is_unspecified
                 or address.is_loopback or address.is_multicast or port is None
+                or not 1 <= port <= 65535
                 or parsed.path != "/pxe/boot/" or parsed.query or parsed.fragment
                 or parsed.username or parsed.password):
             raise PXEAdmissionError("PXE boot URL prefix is invalid")
