@@ -164,13 +164,16 @@ credential store and object repository adapter. The PXE answer never contains
 a URL, credential reference or secret.
 
 PXE is only a boot transport. After Live starts, storage access and
-restoration are performed by the Client itself. The Client sends best-effort
-start, progress and terminal events to the Server's /pxe/report/<job-uuid>
-endpoint. The Server stores these in the private
-/var/lib/feclora/pxe/remote-reports.jsonl journal and includes them in
-GTK's Operation history. A failed or unavailable report transport never
-interrupts the disk restore. The Client also retains its local operation
-journal.
+restoration are performed by the Client itself. Reporting depends on the
+answer schema: legacy schema-v2 restores use the local PXE operation journal
+and send best-effort start, progress and terminal events to the Server's
+/pxe/report/<job-uuid> endpoint, where they are stored in the private
+/var/lib/feclora/pxe/remote-reports.jsonl journal. A failed or unavailable
+HTTP report never interrupts that legacy restore. Schema-v1 shared
+DeploymentJobs instead run through the persistent Client/Server runtime and
+use its authenticated TLS control channel and durable deployment journal for
+job state and progress. Both paths retain local Client-side operation or
+deployment records.
 
 ## Provider support status
 
@@ -216,15 +219,17 @@ image-set download path. The PXE Server never accesses these repositories.
 - [x] Use the operator-selected HTTP trust assumption; no cryptographic integrity mechanism is provided.
 - [ ] Run the automated tests and add coverage for tampered answers, repository errors, ambiguous targets, target swaps and interrupted restore. BIOS/UEFI boot, Caddy on real networks and physical restore are mandatory maintainer-run release acceptance, separate from software completion gates.
 
-Each Live PXE restore writes start, progress and terminal events to
-`/var/lib/feclora/pxe/operations.jsonl` and sends best-effort copies to the
-Server. GTK's Operation history shows Server-received remote Client
-events alongside local operations. Remote records include the job UUID and
-reported MAC address. Because the transport is plain HTTP and the MAC is
-client-reported, these records are operational telemetry, not authenticated
-proof of which machine performed a restore or whether a reported result is
-true. The Server validates event schemas, bounds payload sizes, rejects
-reports from MACs not admitted for the current session, and ignores duplicate
-event IDs.
+For the legacy schema-v2 local restore adapter, the Client writes start,
+progress and terminal events to `/var/lib/feclora/pxe/operations.jsonl` and
+sends best-effort copies to the Server. GTK's Operation history shows those
+Server-received events alongside local operations. Remote records include the
+job UUID and reported MAC address. Because this reporting transport is plain
+HTTP and the MAC is client-reported, these records are operational telemetry,
+not authenticated proof of which machine performed a restore or whether a
+reported result is true. The Server validates event schemas, bounds payload
+sizes, rejects reports from MACs not admitted for the current session, and
+ignores duplicate event IDs. Schema-v1 shared DeploymentJobs use the
+persistent authenticated Client/Server runtime instead; their state and
+progress are recorded through the TLS control channel and deployment journal.
 
 The managed repository-manager whole-disk software path and age passphrase handoff are connected. Automated tests gate software correctness, but they do not establish real PXE boot or restore behavior. BIOS/UEFI PXE boot, DHCP behavior, repository access and destructive restore on disposable targets remain mandatory maintainer-run release acceptance; record them in [MAINTAINER-ACCEPTANCE.md](MAINTAINER-ACCEPTANCE.md).
