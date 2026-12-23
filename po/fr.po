@@ -5,35 +5,35 @@ msgstr "Language: fr\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "Actions"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "Enregistrements concernés"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "Exportation du serveur, inventaire du client et remise d’une phrase secrète à usage unique"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "chiffrement age et destinataires"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "phrase secrète age"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "demande de phrase secrète age"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "ID de réponse"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "Source de la réponse"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,123 +49,123 @@ msgstr "Disposition du clavier appliquée."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "Appliquer la disposition sélectionnée"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "Application de la disposition du clavier…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "Retour à la navigation"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "Saisissez un chemin absolu vers un fichier .iso."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Impossible de transmettre la phrase secrète age ; l’annulation a été demandée : "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "Chiffrer avec les destinataires age"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "Chiffrement par destinataire"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "Phrase secrète age à usage unique (disque RAW uniquement)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "La phrase secrète age a été transmise à l’opération."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "Chemin absolu de l’ISO de base"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr "/chemin/absolu/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "Chemins absolus pour la capture incrémentielle et la réception de flux."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Saisissez un chemin absolu de sous-volume Btrfs et un identifiant de flux valide."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Chemin absolu du sous-volume Btrfs"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Sous-volumes Btrfs (chemin manuel)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "Répertoire de destination Btrfs monté"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "Créer le paquet de déploiement"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "Créer l’ISO de récupération"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "Nom du paquet"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "Saisissez un nom de paquet."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "Annuler l’opération en cours"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "Impossible de demander l’annulation ; l’opération est peut-être toujours en cours : "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "Annulation demandée. L’écriture peut laisser la destination partiellement modifiée."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Capturer le sous-volume Btrfs"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "Capturer le disque entier"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "Capturer le volume logique"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "Capturer la partition"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "Capturer le disque virtuel QCOW2 (P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Capturer le système de fichiers Stratis"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
