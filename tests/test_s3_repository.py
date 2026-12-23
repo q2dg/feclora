@@ -113,6 +113,27 @@ class S3RepositoryTests(unittest.TestCase):
         with self.assertRaises(S3RepositoryError):
             repository.download_small_object("../secret.json", max_bytes=64)
 
+    def test_bounded_control_document_reader_handles_short_stream_reads(self):
+        class ShortReadBody(io.BytesIO):
+            def read(self, size=-1):
+                return super().read(3 if size < 0 else min(size, 3))
+
+        class ShortReadS3(_S3):
+            def get_object(self, *, Bucket, Key):
+                data, _metadata = self.objects[Key]
+                return {"Body": ShortReadBody(data)}
+
+        payload = b'{"schema_version":2,"restore_id":"short-read"}'
+        client = ShortReadS3()
+        client.objects["server-a/images/answers/restore.json"] = (payload, {})
+        repository = S3ObjectRepository(_config(), client=client)
+        self.assertEqual(
+            repository.download_small_object("answers/restore.json", max_bytes=128),
+            payload,
+        )
+        with self.assertRaisesRegex(S3RepositoryError, "between 1 byte"):
+            repository.download_small_object("answers/restore.json", max_bytes=8)
+
     def test_config_requires_https_endpoint_and_safe_prefix(self):
         with self.assertRaises(S3RepositoryError):
             _config(endpoint_url="http://objects.example.test")
