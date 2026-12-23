@@ -1816,7 +1816,7 @@ class APITests(unittest.TestCase):
         s3_manager.list.return_value = [{"id": "archive"}]
         filesystem_manager = Mock()
         filesystem_manager.contains.return_value = True
-        with patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3_manager), \\
+        with patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3_manager), \
              patch("feclora.api._remote_repository_manager", return_value=filesystem_manager):
             with self.assertRaisesRegex(APIError, "ambiguous.*filesystem and S3"):
                 _images("archive")
