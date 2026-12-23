@@ -3205,7 +3205,7 @@ msgstr "Lagringsstedets status"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Tilgjengelige lagringssteder: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
@@ -3245,7 +3245,7 @@ msgstr "Datalagre"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Kunne ikke laste lagringssteder: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
@@ -3269,55 +3269,55 @@ msgstr "Resultat"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Tilbakekalling"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "Tilbakekall PXE-svar"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Bekreft nøkkelrotasjon"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "Roter TLS-nøkkel"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Lagre innstillinger og fortsett"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Kunne ikke lagre språk:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Denne skjermen er ikke migrert ennå. Funksjonene er fortsatt tilgjengelige i produksjonsgrensesnittet."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Hemmelighetslevering"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Seksjoner"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Velg et grensesnitt med en IPv4-adresse."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Velg lagringssted…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Velg servergrensesnitt og IPv4-adresse."
 
 #. English source: Server configuration
 msgid "server"
@@ -3337,11 +3337,11 @@ msgstr "Angi banen til klientens mottakerinventar."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Angi den beskyttede eksportkatalogen."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Tilgjengelighet for Server- og Client-rollene."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
@@ -3365,15 +3365,15 @@ msgstr "Laster grensesnitt…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Servermottakere"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Velg aktivt grensesnitt/adresse…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Serverstatus"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
