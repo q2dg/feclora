@@ -55,6 +55,8 @@ LANGUAGES = (("English", "en"), ("Español", "es"), ("Català", "ca"), ("Galego"
 MESSAGES = {
     "en": {
         "first_title": "Welcome to Feclora",
+        "result": "Result",
+        "multicast": "Multicast",
         "tagline": "Rescue, disk imaging and network deployment appliance",
         "language": "Interface language",
         "language_scope": "More operational screens are being translated in subsequent updates.",
@@ -369,6 +371,8 @@ MESSAGES = {
     },
     "es": {
         "first_title": "Bienvenido a Feclora",
+        "result": "Resultado",
+        "multicast": "Multicast",
         "tagline": "Sistema de rescate, imágenes de disco y despliegue en red",
         "language": "Idioma de la interfaz",
         "language_scope": "Las demás pantallas operativas se traducirán en próximas actualizaciones.",
@@ -683,6 +687,8 @@ MESSAGES = {
     },
     "ca": {
         "first_title": "Benvingut a Feclora",
+        "result": "Resultat",
+        "multicast": "Multicast",
         "tagline": "Sistema de rescat, imatges de disc i desplegament en xarxa",
         "language": "Idioma de la interfície",
         "language_scope": "La resta de pantalles operatives es traduiran en actualitzacions posteriors.",
