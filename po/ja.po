@@ -89,11 +89,11 @@ msgstr "ベース ISO の絶対パス"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr " /絶対パス/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
@@ -229,7 +229,7 @@ msgstr "DeploymentJob は JSON オブジェクトである必要があります�
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "ローカルでのキャプチャ、復元、クローン操作。破壊的な書き込みには保存先の正確な確認が必要です。"
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
@@ -265,7 +265,7 @@ msgstr "RAW キャプチャを暗号化するための秘密のパスフレー�
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… または BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
@@ -297,15 +297,15 @@ msgstr "バンドルの生成にはディスク全体のイメージが必要で
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "正常な LVM 論理ボリューム"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "イメージ形式"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "イメージ ID"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
@@ -317,11 +317,11 @@ msgstr ""
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "イメージリポジトリ"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "選択したイメージは復元タイプと一致しません。"
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
@@ -349,7 +349,7 @@ msgstr "リポジトリを読み込み中…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/マウント済み/保存先/ディレクトリ"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
@@ -385,15 +385,15 @@ msgstr "操作 "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "P2V ソースディスク"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "任意: 親サブボリュームのパス"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "パーティション"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
@@ -1029,47 +1029,47 @@ msgstr "警告: {count} 件のレコードで手動検査が必要です: {ident
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "履歴クエリ"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "レコードを照会できませんでした:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "不明なレコード"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "ホストとプラットフォーム"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "ホスト名とプラットフォームを検出しました。"
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "ホスト、プラットフォーム、サービス、証明書"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "HTTP/HTTPS URL"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "HTTP ポート"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "イメージ内の絶対ファイルパスを入力してください。"
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "検証済みパーティションのファイルシステムを参照し、ファイルを ~/Downloads に保存します。"
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "ディレクトリを参照"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
