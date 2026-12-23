@@ -2173,31 +2173,31 @@ msgstr "تعذر الاستعلام عن الحالة؛ احتفظ بمعرّف 
 
 #. English source: Destination disk
 msgid "profile_target_disk"
-msgstr ""
+msgstr "قرص الوجهة"
 
 #. English source: Requires WWN or serial number.
 msgid "profile_target_identity"
-msgstr ""
+msgstr "يتطلب WWN أو الرقم التسلسلي."
 
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
-msgstr ""
+msgstr "دليل تصدير الخادم المحمي"
 
 #. English source: Proxy DHCP (existing network)
 msgid "proxy_dhcp"
-msgstr ""
+msgstr "DHCP وسيط (الشبكة الحالية)"
 
 #. English source: Publication
 msgid "publication"
-msgstr ""
+msgstr "النشر"
 
 #. English source: Validate and publish PXE answer
 msgid "publish_validate_pxe"
-msgstr ""
+msgstr "التحقق من إجابة PXE ونشرها"
 
 #. English source: Published answer UUID
 msgid "published_answer_uuid"
-msgstr ""
+msgstr "UUID للإجابة المنشورة"
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
@@ -2401,31 +2401,31 @@ msgstr "المصدر"
 
 #. English source: State
 msgid "recovery_col_state"
-msgstr ""
+msgstr "الحالة"
 
 #. English source: Persistent ddrescue jobs. Mapfiles allow interrupted recoveries to resume.
 msgid "recovery_description"
-msgstr ""
+msgstr "مهام ddrescue الدائمة. تتيح ملفات mapfile استئناف عمليات الاستعادة التي انقطعت."
 
 #. English source: No recovery jobs
 msgid "recovery_empty"
-msgstr ""
+msgstr "لا توجد مهام استعادة"
 
 #. English source: Persistent ddrescue jobs will appear here.
 msgid "recovery_empty_desc"
-msgstr ""
+msgstr "ستظهر مهام ddrescue الدائمة هنا."
 
 #. English source: Do not resume or repeat affected jobs until manual inspection.
 msgid "recovery_inspection_desc"
-msgstr ""
+msgstr "لا تستأنف المهام المتأثرة أو تكررها قبل فحصها يدويًا."
 
 #. English source: Inspection errors
 msgid "recovery_inspection_errors"
-msgstr ""
+msgstr "أخطاء الفحص"
 
 #. English source: interrupted jobs retain their mapfile for resumption
 msgid "recovery_interrupted_hint"
-msgstr ""
+msgstr "تحتفظ المهام المنقطعة بملف mapfile الخاص بها للاستئناف"
 
 #. English source: ddrescue jobs
 msgid "recovery_jobs"
@@ -2433,7 +2433,7 @@ msgstr "استعادات ddrescue"
 
 #. English source: Progress, pending bytes and partial recovery results.
 msgid "recovery_jobs_desc"
-msgstr ""
+msgstr "التقدم والبايتات المتبقية ونتائج الاستعادة الجزئية."
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
