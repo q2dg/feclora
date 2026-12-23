@@ -46,9 +46,8 @@ def _consume_profile_once(profile_id: str, ledger_path: str | os.PathLike[str]) 
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX)
                 info = os.fstat(fd)
-                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
-                        or info.st_nlink != 1 or info.st_mode & 0o077):
-                    raise RestoreProfileError("profile consumption ledger has unsafe type, ownership or permissions")
+                if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or info.st_nlink != 1:
+                    raise RestoreProfileError("profile consumption ledger has unsafe type, ownership or links")
                 if info.st_size > _MAX_LEDGER_BYTES:
                     raise RestoreProfileError("profile consumption ledger exceeds its safety limit")
                 os.fchmod(fd, 0o600)
