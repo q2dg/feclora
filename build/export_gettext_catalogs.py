@@ -10,6 +10,8 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
+from string import Formatter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,7 +110,9 @@ def parse_po(path: Path) -> dict[str, str]:
     return entries
 
 
-def validate_catalog(path: Path, english: dict[str, str]) -> list[str]:
+def validate_catalog(
+    path: Path, english: dict[str, str], *, require_complete: bool = True
+) -> list[str]:
     if not path.is_file():
         return [f"missing catalog: {path.name}"]
     entries = parse_po(path)
@@ -121,18 +125,28 @@ def validate_catalog(path: Path, english: dict[str, str]) -> list[str]:
         errors.append(f"{path.name}: {len(missing)} missing msgids")
     if extra:
         errors.append(f"{path.name}: {len(extra)} unknown msgids")
-    if empty:
+    if empty and require_complete:
         errors.append(f"{path.name}: {len(empty)} empty translations (first: {', '.join(empty[:8])})")
     for key in sorted(keys & set(entries)):
         translated = entries[key]
         if not translated.strip():
             continue
-        expected_fields = set(re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)", english[key]))
-        actual_fields = set(re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)", translated))
+        try:
+            expected_fields = Counter(
+                field for _literal, field, _format, _conversion in Formatter().parse(english[key])
+                if field is not None
+            )
+            actual_fields = Counter(
+                field for _literal, field, _format, _conversion in Formatter().parse(translated)
+                if field is not None
+            )
+        except ValueError as exc:
+            errors.append(f"{path.name}: {key} contains invalid brace formatting: {exc}")
+            continue
         if expected_fields != actual_fields:
             errors.append(
                 f"{path.name}: {key} placeholder mismatch "
-                f"(expected {sorted(expected_fields)}, found {sorted(actual_fields)})"
+                f"(expected {dict(expected_fields)}, found {dict(actual_fields)})"
             )
     return errors
 
@@ -158,7 +172,7 @@ def main() -> int:
     errors = []
     for _label, language in LANGUAGES:
         path = args.po_dir / f"{language}.po"
-        problems = validate_catalog(path, english)
+        problems = validate_catalog(path, english, require_complete=not args.report or args.check)
         if args.report and path.is_file():
             entries = parse_po(path)
             translated = sum(bool(entries.get(key, "").strip()) for key in keys)
@@ -167,7 +181,7 @@ def main() -> int:
     if args.check and errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    if errors and not args.report and not args.write:
+    if errors and (args.check or args.report or not args.write):
         print("\n".join(errors), file=sys.stderr)
         return 1
     return 0
