@@ -2821,63 +2821,63 @@ msgstr "Korumalı kimlik bilgisi dosyalarını içe aktarın ve yaşam döngüle
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "{provider} tanımı yüklendi; değişiklikleri formda kaydedin."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "{provider} tanımı kaydediliyor…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "İşlemlerde kullanılabilen uzak dosya ve S3 depoları."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "Tanımı düzenle"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "Uç nokta"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "Uç nokta URL'si (isteğe bağlı)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "Dışa aktar"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "Dışa aktarılacak QCOW2 imajı"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "S3'ten eski P2V paketini dışa aktar"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "Dışa aktarma için kaynak S3 deposu"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "Dışa aktarılan NFS yolu, SMB paylaşımı veya SSHFS yolu"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "Dışa aktarılan yol veya kaynak"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "Kimlik: küçük harfler, rakamlar ve tireler"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "Tanımlayıcı"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "İçe aktar"
 
 #. English source: Import credential
 msgid "repo_import_credential"
