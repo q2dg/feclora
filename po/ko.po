@@ -2005,83 +2005,83 @@ msgstr "제어된 실행"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "실행하려면 감지된 물리 디스크를 정확히 확인해야 합니다."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "만료"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "날짜는 미래여야 하며 시간대를 포함해야 합니다."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "잘못된 ISO-8601 만료 시간: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "시간대가 포함된 ISO-8601 날짜."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "디스크 불러오는 중…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "프로필 불러오는 중…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "저장소 불러오는 중…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "프로필 이름"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "설명용 프로필 이름"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "일치 항목 없음"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "사용 가능한 프로필 없음"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "RAW 디스크 이미지 없음"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "안정적인 ID가 있는 디스크 없음"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "유효한 저장소 없음"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "유효한 저장소를 선택하세요."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "프로필을 사용할 수 있어야 하며 감지된 디스크를 정확히 확인해야 합니다: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "프로필 작업 실패: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "물리 디스크 ID 및 만료 시간에 연결된 일회용 복원 프로필."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
