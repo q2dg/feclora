@@ -4643,38 +4643,38 @@ class FecloraGTK:
         self.capture_resume_row.set_visible(is_recovery)
         if kind in {0, 6, 11, 16, 17}:
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == "disk" and isinstance(d.get("path"), str)]
-            label = "Discos" if kind == 0 else "Discos para recuperación ddrescue" if kind == 6 else "Discos de origen para restauración proporcional" if kind == 16 else "Discos de origen P2V" if kind == 17 else "Discos de origen para clonación"
+            label = self.tr("cap_disks") if kind == 0 else self.tr("cap_disks_for_ddrescue") if kind == 6 else self.tr("cap_proportional_source_disks") if kind == 16 else self.tr("cap_p2v_source_disks") if kind == 17 else self.tr("cap_clone_source_disks")
         elif kind in {1, 12}:
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == "part" and isinstance(d.get("path"), str)]
-            label = "Particiones"
+            label = self.tr("cap_partitions")
         elif kind in {2, 10}:
             self.capture_devices = self._flatten_logical_volumes(self.capture_inventory)
-            label = "Volúmenes lógicos sanos"
+            label = self.tr("cap_healthy_lvm_volumes")
         elif kind in {3, 13}:
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == "dm" and str(d.get("filesystem") or "").lower() == "xfs" and isinstance(d.get("path"), str)]
-            label = "Filesystems Stratis XFS"
+            label = self.tr("cap_stratis_xfs")
         elif kind in {4, 5}:
             self.capture_devices = []
-            label = "Subvolúmenes Btrfs (ruta manual)"
+            label = self.tr("cap_btrfs_subvolumes_manual")
         elif kind in {8, 9}:
             device_type = "disk" if kind == 8 else "part"
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == device_type and isinstance(d.get("path"), str)]
-            label = "Destinos de restauración · " + ("discos" if kind == 8 else "particiones")
+            label = self.tr("cap_restore_target_disks") if kind == 8 else self.tr("cap_restore_target_partitions")
         elif kind in {14, 15}:
             self.capture_devices = []
-            label = "Construcción de artefactos de recuperación y despliegue"
+            label = self.tr("cap_recovery_deployment_artifacts")
         else:
             self.capture_devices = []
-            label = "Finalización de recuperación"
+            label = self.tr("cap_recovery_finalization")
         labels = [str(d.get("path")) + " · " + str(d.get("model") or d.get("lvm_name") or d.get("type")) for d in self.capture_devices]
-        self.capture_source.set_model(Gtk.StringList.new(labels or ["No hay dispositivos compatibles"]))
+        self.capture_source.set_model(Gtk.StringList.new(labels or [self.tr("cap_no_compatible_devices")]))
         self.capture_source.set_selected(0)
         target_type = "disk" if kind in {8, 11, 16} else "part"
         self.capture_target_devices = (self._flatten_logical_volumes(self.capture_inventory) if kind == 10 else [d for d in self.capture_inventory_devices if d.get("type") == "dm" and str(d.get("filesystem") or "").lower() == "xfs" and isinstance(d.get("path"), str)] if kind == 13 else [d for d in self.capture_inventory_devices if d.get("type") == target_type and isinstance(d.get("path"), str)])
         target_labels = [str(d.get("path")) + " · " + str(d.get("model") or d.get("type")) for d in self.capture_target_devices]
-        self.capture_target.set_model(Gtk.StringList.new(target_labels or ["No hay destinos compatibles"]))
+        self.capture_target.set_model(Gtk.StringList.new(target_labels or [self.tr("cap_no_compatible_targets")]))
         self.capture_target.set_selected(0)
-        self.capture_summary.set_text(label + " detectados: " + str(len(self.capture_devices)))
+        self.capture_summary.set_text(self.tr("cap_detected_count").format(label=label, count=len(self.capture_devices)))
         self.capture_format_label.set_visible(kind == 0)
         self.capture_compression_row.set_visible(kind not in {5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17})
         recipient_encryption_visible = kind in {0, 1, 2, 3, 4} and not (kind == 0 and self.capture_format.get_selected() == 1)
@@ -4686,8 +4686,9 @@ class FecloraGTK:
         # as the operator leaves that mode or selects QCOW2.
         if kind != 0 or self.capture_format.get_selected() != 0:
             self.capture_passphrase.set_text("")
-        self.capture_image_id_label.set_title("Identificador del stream Btrfs" if kind in {4, 5} else "ID del trabajo de recuperación" if kind == 7 else "ID de recuperación" if kind == 6 else "Identificador de imagen")
-        self.capture_start.set_label("Recibir stream Btrfs" if kind == 5 else "Iniciar recuperación ddrescue" if kind == 6 else "Finalizar recuperación ddrescue" if kind == 7 else "Restaurar proporcionalmente" if is_proportional else "Capturar disco virtual QCOW2 (P2V)" if kind == 17 else "Iniciar restauración" if is_restore else "Iniciar clonación" if is_clone else "Construir ISO de recuperación" if is_recovery_iso else "Construir bundle de despliegue" if is_bundle else "Iniciar captura: " + label.lower())
+        self.capture_image_id_label.set_title(self.tr("cap_stream_id_title") if kind in {4, 5} else self.tr("cap_recovery_job_id_title") if kind == 7 else self.tr("cap_recovery_id_title") if kind == 6 else self.tr("cap_image_id_title"))
+        start_label = self.tr("cap_receive_btrfs") if kind == 5 else self.tr("cap_start_ddrescue_recovery") if kind == 6 else self.tr("cap_finalize_ddrescue_recovery") if kind == 7 else self.tr("cap_proportional_restore") if is_proportional else self.tr("cap_capture_qcow2") if kind == 17 else self.tr("cap_start_restore") if is_restore else self.tr("cap_start_clone") if is_clone else self.tr("cap_build_recovery_iso") if is_recovery_iso else self.tr("cap_build_deployment_bundle") if is_bundle else self.tr("cap_start_capture_label").format(label=label.lower())
+        self.capture_start.set_label(start_label)
         self._update_capture_confirmation_hint()
 
     def _update_capture_confirmation_hint(self, _widget: Gtk.DropDown | None = None, _pspec: Any = None) -> None:
