@@ -1233,123 +1233,123 @@ msgstr "Questo repository non contiene ancora immagini disco ispezionabili."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Nessuna immagine disponibile"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Operazione immagine non riuscita: "
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "Stato dell'operazione"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "Ispezione verificata delle immagini disco, esplorazione del filesystem ed estrazione delle partizioni."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "Partizione"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "Percorso all'interno del filesystem"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Impossibile interrogare l'avanzamento; l'attività mantiene il proprio ID: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "sola lettura"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "Ripristino del monitoraggio dell'estrazione "
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "Repository"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Impossibile interrogare il repository selezionato: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "Richiesta di estrazione della partizione…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "Risultato e attività"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "Stato delle operazioni e contenuto della directory ispezionata."
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "Download sicuro"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "Selezionare un'immagine disco."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "Selezionare una partizione…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "Ispezionare prima l'immagine…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "Selezionare una partizione dalla tabella verificata."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "File sorgente (percorso assoluto)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "Avvia estrazione"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "Lo stato interrogato non corrisponde all'estrazione {operation_id}; la richiesta verrà ripetuta."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "Lo stato restituito appartiene a un'altra operazione."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Risultato della verifica: "
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "Tabella verificata"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Verifica di tutti gli artefatti e degli hash…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "Verifica integrità completa"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Verifica del manifest e della tabella delle partizioni…"
 
 #. English source: Images
 msgid "images"
@@ -1357,63 +1357,63 @@ msgstr "Immagini"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "Configurazione iniziale"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Errori di ispezione"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "errori di ispezione"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "I record interessati non devono essere ripresi né ripetuti prima dell'ispezione manuale."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "L'API dell'inventario non ha segnalato dispositivi di archiviazione."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Dispositivi rilevati"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Dispositivo rilevato e componenti subordinati."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "Filesystem"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "Modello"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "Punti di montaggio"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "Nessun dispositivo di archiviazione rilevato"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "Dispositivo senza percorso"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "Lettura dell'inventario di archiviazione…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "Dimensione"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "Tipo"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "Inventario"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "Inventario gerarchico dei dispositivi, delle partizioni e dei volumi rilevati."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "Stato dell'inventario"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "Gateway IPv4"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Rete isolata (DHCP autorevole)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Rotazione delle chiavi"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "Layout della tastiera"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "Il layout selezionato viene applicato tramite l'API del sistema locale."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Layout della tastiera"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Lingua dell’interfaccia"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Scegliere la lingua che Feclora utilizzerà."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Lingua dell'interfaccia"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,31 +1469,31 @@ msgstr "Le altre schermate operative saranno tradotte nei prossimi aggiornamenti
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Durata del lease"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "File locale"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Interrogazione dello stato locale"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Percorso file locale / URL / percorso relativo nel repository"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Manutenzione"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Durata massima"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1501,115 +1501,115 @@ msgstr "Rete"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Profilo NetworkManager attivo"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "Indirizzo IPv4"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Profilo applicato e verificato; checkpoint confermato."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "Applicazione del profilo con checkpoint di 120 secondi…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "Applica configurazione (ripristino automatico in caso di errore)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "Indirizzo IPv4 attualmente associato"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "Automatico (DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "Server DNS IPv4 separati da virgole"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "Gateway IPv4 (facoltativo)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "Indirizzo, prefisso, gateway o DNS non valido: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "Selezionare un profilo attivo e configurare DHCP o un indirizzo statico."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "Connessione IPv4"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "Manuale (IPv4 statico)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "Metodo IPv4"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Modalità di rete"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "Impossibile completare l'operazione di rete: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "Configurazione IPv4 per i profili NetworkManager attivi, protetta da checkpoint e ripristino automatico."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "Prefisso CIDR (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "Il prefisso deve essere compreso tra 1 e 32."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "Il profilo deve essere attivo e corrispondere all'interfaccia selezionata."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Caricamento dei profili…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Selezionare un'interfaccia e un indirizzo…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Selezionare interfaccia e indirizzo…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Selezionare un profilo attivo…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Selezionare un profilo attivo e un indirizzo IPv4 sulla relativa interfaccia."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Nessuna pubblicazione richiesta."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Passphrase age monouso"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "Il backend non ha restituito operation_id."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,47 +1621,47 @@ msgstr "Operazioni"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Azione"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "ATTENZIONE: non ripetere le operazioni interessate prima dell'ispezione manuale."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " byte"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "La richiesta viene accettata solo con la frase esatta CANCEL <operation_id>."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Impossibile richiedere l'annullamento per "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Annullamento controllato"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Annullamento richiesto per "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "La risposta di annullamento non corrisponde all'operazione richiesta."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · L'operazione potrebbe essere ancora attiva; è possibile riprovare."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Annulla l'operazione selezionata"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "Annullamento non confermato per "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
