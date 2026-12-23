@@ -3409,31 +3409,31 @@ msgstr "Обобщение"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Сертификат"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Клиент: конфигуриран"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Клиентът е конфигуриран"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Клиент: не е конфигуриран"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Хост"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Интерфейс"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Не"
 
 #. English source: No additional details
 msgid "sys_no_details"
@@ -3449,43 +3449,43 @@ msgstr ""
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Система"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Заявка за състоянието на системата…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Заявка за конфигурацията…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Заявка за услугите…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Сървър: конфигуриран"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Сървърът е конфигуриран"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Сървър: не е конфигуриран"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Услуга"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Да"
 
 #. English source: System
 msgid "system"
@@ -3493,11 +3493,11 @@ msgstr "Система"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Състояние на системата, услугите и сертификатите, открити от привилегирования бекенд."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Конфигурация, услуги и сертификати"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Състояние на системата"
 
 #. English source: System summary
 msgid "system_summary"
