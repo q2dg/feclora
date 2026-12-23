@@ -69,6 +69,16 @@ class PXEOperationHistoryTests(unittest.TestCase):
 
 
 class APITests(unittest.TestCase):
+    def test_api_entrypoint_rejects_overflowing_json_float(self):
+        request = '{"action":"status","params":{"value":1e999}}'
+        with patch("feclora.api.os.geteuid", return_value=0), \
+             patch("feclora.api.sys.argv", ["feclora-api", "status"]), \
+             patch("feclora.api.sys.stdin", io.StringIO(request)), \
+             patch("feclora.api._emit") as emit:
+            self.assertEqual(main(), 1)
+        self.assertFalse(emit.call_args.args[0]["ok"])
+        self.assertIn("non-finite JSON number", emit.call_args.args[0]["error"])
+
     def test_api_entrypoint_rejects_non_finite_json_numbers(self):
         request = '{"action":"status","params":{"value":NaN}}'
         with patch("feclora.api.os.geteuid", return_value=0), \
