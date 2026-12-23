@@ -325,27 +325,27 @@ msgstr ""
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "الأصل التزايدي (اختياري)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "يجب أن يكون مسار الأصل التزايدي مطلقًا."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "معرّف غير صالح."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "جارٍ تحميل الأجهزة…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "جارٍ تحميل الصور…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "جارٍ تحميل المستودعات…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
@@ -353,35 +353,35 @@ msgstr ""
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "لا توجد أجهزة متوافقة"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "لا توجد أهداف متوافقة"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "بلا ضغط"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "العملية"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "تم قبول العملية: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "فشلت العملية: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "العملية "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "العملية "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
@@ -397,27 +397,27 @@ msgstr ""
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "عبارة مرور لمرة واحدة"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "التشفير بعبارة مرور لمرة واحدة"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "التشفير بعبارة مرور"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "التقدم"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "تعذّر الاستعلام عن التقدم؛ لا تزال العملية محددة على أنها نشطة: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "استعادة تناسبية إلى قرص أصغر"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"

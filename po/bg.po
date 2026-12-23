@@ -325,27 +325,27 @@ msgstr ""
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "Родител за инкрементално копие (незадължително)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "Пътят до родителя за инкрементално копие трябва да е абсолютен."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "Невалиден идентификатор."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "Зареждане на устройства…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "Зареждане на изображения…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "Зареждане на хранилища…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
@@ -353,35 +353,35 @@ msgstr ""
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "Няма съвместими устройства"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "Няма съвместими цели"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "Без компресия"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "Операция"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "Операцията е приета: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "Операцията е неуспешна: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "Операция "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "Операция "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
@@ -397,27 +397,27 @@ msgstr ""
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "Еднократна парола"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "Шифроване с еднократна парола"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "Шифроване с парола"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "Напредък"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "Неуспешна заявка за напредъка; операцията продължава да е отчетена като активна: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "Пропорционално възстановяване към по-малък диск"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
