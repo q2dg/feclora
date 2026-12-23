@@ -2941,63 +2941,63 @@ msgstr "Bağla"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Bağlama kipi"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Bağlı"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "bağlı ve doğrulanmış"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Ad"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Yeni Feclora imaj kimliği"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Hedef (isteğe bağlı; boş = yerel depo)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V sonucu"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "İzinler"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Bağlantı noktası"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Bağlantı noktası bir tam sayı olmalıdır."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Bağlantı noktası 1 ile 65535 arasında olmalıdır."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Önek"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Önek (isteğe bağlı)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Sağlayıcı"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Tanınmayan depo sağlayıcısı."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
