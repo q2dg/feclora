@@ -281,7 +281,7 @@ msgstr "Завършване на възстановяването с ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "Приключване на възстановяването с ddrescue"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
@@ -309,11 +309,11 @@ msgstr "ИД на образа"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Идентификатор на образа"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Идентификатор на образа"
 
 #. English source: Image repository
 msgid "cap_image_repository"
@@ -3145,7 +3145,7 @@ msgstr "Изберете S3 хранилище…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Изберете идентификационни данни за S3 хранилище…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "Състояние на сървъра"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Състоянието на сървъра не може да бъде заявено: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "Услуги"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Стартиране на PXE услугите"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "Състояние"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Състояние, съобщено от локалния API."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Спиране на PXE услугите"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Откриване на хранилища"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "Не"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Няма допълнителни подробности"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API не съобщи никакви услуги."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API не съобщи услуги или сертификати."
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "Конфигурация, услуги и сертификати"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Подробна информация за състоянието на системата и услугите."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Системна идентичност"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Информация от привилегирования бекенд; този изглед не променя конфигурацията."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Системни услуги"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "Състояние на системата"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Обобщение на системата"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "Отваряне на root терминал"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Заявката за терминал е изпратена."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "Подновяване на TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Въведете точно RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Въведете точно ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Автоматични PXE отговори"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Проверка на профила"
 
 #. English source: Validation result
 msgid "validation_result"
