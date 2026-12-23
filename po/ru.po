@@ -457,83 +457,83 @@ msgstr ""
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
-msgstr ""
+msgstr "Идентификатор восстановления"
 
 #. English source: Build recovery ISO
 msgid "cap_recovery_iso"
-msgstr ""
+msgstr "Создать ISO для восстановления"
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id"
-msgstr ""
+msgstr "Идентификатор задания восстановления"
 
 #. English source: Enter a valid recovery job identifier.
 msgid "cap_recovery_job_id_required"
-msgstr ""
+msgstr "Введите допустимый идентификатор задания восстановления."
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id_title"
-msgstr ""
+msgstr "Идентификатор задания восстановления"
 
 #. English source: Select the reference source disk.
 msgid "cap_reference_source_required"
-msgstr ""
+msgstr "Выберите исходный диск-образец."
 
 #. English source: Refresh inventory: both disks require major:minor identity.
 msgid "cap_refresh_inventory_identity"
-msgstr ""
+msgstr "Обновить инвентаризацию: для обоих дисков требуется идентификатор major:minor."
 
 #. English source: The repository must be mounted, verified and writable.
 msgid "cap_repository_writable_required"
-msgstr ""
+msgstr "Репозиторий должен быть смонтирован, проверен и доступен для записи."
 
 #. English source: Request cancellation
 msgid "cap_request_cancel"
-msgstr ""
+msgstr "Запросить отмену"
 
 #. English source: Requesting Btrfs capture…
 msgid "cap_requesting_btrfs_capture"
-msgstr ""
+msgstr "Запрос захвата Btrfs…"
 
 #. English source: Requesting Btrfs receive…
 msgid "cap_requesting_btrfs_receive"
-msgstr ""
+msgstr "Запрос приёма Btrfs…"
 
 #. English source: Requesting capture…
 msgid "cap_requesting_capture"
-msgstr ""
+msgstr "Запрос захвата…"
 
 #. English source: Requesting ddrescue recovery…
 msgid "cap_requesting_ddrescue"
-msgstr ""
+msgstr "Запрос восстановления ddrescue…"
 
 #. English source: Requesting destructive operation…
 msgid "cap_requesting_destructive"
-msgstr ""
+msgstr "Запрос разрушительной операции…"
 
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
-msgstr ""
+msgstr "Запрос создания пакета…"
 
 #. English source: Requesting P2V capture…
 msgid "cap_requesting_p2v"
-msgstr ""
+msgstr "Запрос захвата P2V…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"
-msgstr ""
+msgstr "Запрос завершения восстановления…"
 
 #. English source: Restore disk
 msgid "cap_restore_disk"
-msgstr ""
+msgstr "Восстановить диск"
 
 #. English source: Restore logical volume
 msgid "cap_restore_lv"
-msgstr ""
+msgstr "Восстановить логический том"
 
 #. English source: Restore partition
 msgid "cap_restore_partition"
-msgstr ""
+msgstr "Восстановить раздел"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
