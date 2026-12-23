@@ -1328,7 +1328,7 @@ class FecloraGTK:
     def _export_server_age_recipients(self, _button: Gtk.Button) -> None:
         directory = self.server_age_directory.get_text().strip()
         if not directory:
-            self.server_status.set_text("Indica el directorio de exportación protegido.")
+            self.server_status.set_text(self.tr("server_age_directory_required"))
             return
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
@@ -1337,7 +1337,7 @@ class FecloraGTK:
     def _refresh_client_age_recipients(self, _button: Gtk.Button) -> None:
         path = self.client_age_path.get_text().strip()
         if not path:
-            self.server_status.set_text("Indica la ruta del inventario de destinatarios del cliente.")
+            self.server_status.set_text(self.tr("server_age_client_inventory_required"))
             return
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
@@ -1348,7 +1348,7 @@ class FecloraGTK:
         request_generation = self._pxe_passphrase_status_generation
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
-        self.pxe_passphrase_status.set_text("Consultando estado de la solicitud age…")
+        self.pxe_passphrase_status.set_text(self.tr("pxe_age_status_querying"))
         self.api.submit(
             "pxe_age_passphrase_status",
             on_success=lambda result: self._pxe_passphrase_status_loaded(result, request_generation, page_generation, window_generation),
@@ -1363,16 +1363,16 @@ class FecloraGTK:
         if request_generation != getattr(self, "_pxe_passphrase_status_generation", None) or page_generation != self._server_status_page_generation or window_generation != self._page_generation:
             return
         if result.get("waiting"):
-            self.pxe_passphrase_status.set_text("El worker PXE está esperando una frase age de un solo uso.")
+            self.pxe_passphrase_status.set_text(self.tr("pxe_age_worker_waiting"))
             self.pxe_passphrase.set_sensitive(True)
         elif result.get("submitted"):
-            self.pxe_passphrase_status.set_text("La frase ya fue entregada al worker PXE.")
+            self.pxe_passphrase_status.set_text(self.tr("pxe_age_phrase_delivered"))
             self.pxe_passphrase.set_sensitive(False)
         elif result.get("available"):
-            self.pxe_passphrase_status.set_text("No hay ninguna frase age pendiente.")
+            self.pxe_passphrase_status.set_text(self.tr("pxe_age_no_pending"))
             self.pxe_passphrase.set_sensitive(False)
         else:
-            self.pxe_passphrase_status.set_text("Este entorno no es un cliente Live PXE desatendido.")
+            self.pxe_passphrase_status.set_text(self.tr("pxe_age_not_unattended_client"))
             self.pxe_passphrase.set_sensitive(False)
 
     def _pxe_passphrase_status_failed(
@@ -1383,13 +1383,13 @@ class FecloraGTK:
         self._pxe_passphrase_status_errors.append(str(error))
         if request_generation != getattr(self, "_pxe_passphrase_status_generation", None) or page_generation != self._server_status_page_generation or window_generation != self._page_generation:
             return
-        self.pxe_passphrase_status.set_text("No se pudo consultar la solicitud age: " + str(error))
+        self.pxe_passphrase_status.set_text(self.tr("pxe_age_status_failed_prefix") + str(error))
         self.pxe_passphrase.set_sensitive(False)
 
     def _submit_pxe_passphrase(self, _button: Gtk.Button) -> None:
         passphrase = self.pxe_passphrase.get_text()
         if not passphrase:
-            self.pxe_passphrase_status.set_text("Introduce la frase age pendiente.")
+            self.pxe_passphrase_status.set_text(self.tr("pxe_age_phrase_required"))
             return
         self._pxe_passphrase_submit_generation = getattr(self, "_pxe_passphrase_submit_generation", 0) + 1
         request_generation = self._pxe_passphrase_submit_generation
@@ -1422,7 +1422,7 @@ class FecloraGTK:
         if request_generation != getattr(self, "_pxe_passphrase_submit_generation", None) or page_generation != self._server_status_page_generation or window_generation != self._page_generation:
             return
         self.pxe_passphrase.set_sensitive(True)
-        self.pxe_passphrase_status.set_text("No se pudo entregar la frase age: " + str(error))
+        self.pxe_passphrase_status.set_text(self.tr("pxe_age_delivery_failed_prefix") + str(error))
 
     def _server_status_part(
         self, key: str, value: dict[str, Any], generation: int | None = None
@@ -1460,7 +1460,7 @@ class FecloraGTK:
     def _server_status_failed(self, error: Exception, generation: int | None = None) -> None:
         if generation is not None and generation != self._server_status_refresh_generation:
             return
-        self.server_status.set_text("No se pudo consultar el estado del servidor: " + str(error))
+        self.server_status.set_text(self.tr("server_status_failed_prefix") + str(error))
 
     def _show_repositories_page(self) -> None:
         self._repository_page_generation = getattr(self, "_repository_page_generation", 0) + 1
