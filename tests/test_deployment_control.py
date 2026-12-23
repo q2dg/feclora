@@ -2236,6 +2236,8 @@ class CancelControlTests(unittest.TestCase):
         server.coordinator = coordinator
         server._lock = threading.RLock()
         server._sessions = {MAC: first, "52:54:00:12:34:57": second}
+        server._target_devices = {}
+        server._target_identities = {}
 
         with patch("feclora.deployment.control.send_control_message") as send:
             server.cancel()
