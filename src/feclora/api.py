@@ -8,6 +8,7 @@ untyped destructive operation is exposed.
 from __future__ import annotations
 
 import json
+import math
 import hashlib
 import base64
 from dataclasses import replace
@@ -46,6 +47,14 @@ def _emit(value: dict[str, Any]) -> None:
 def _reject_json_constant(value: str) -> None:
     """Reject JavaScript-style NaN/Infinity tokens; API requests must be strict JSON."""
     raise APIError(f"non-finite JSON number is not allowed: {value}")
+
+
+def _parse_finite_json_float(value: str) -> float:
+    """Reject valid JSON exponent notation that overflows Python float."""
+    number = float(value)
+    if not math.isfinite(number):
+        raise APIError("non-finite JSON number is not allowed")
+    return number
 
 
 def _reject_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -4507,7 +4516,7 @@ def main() -> int:
             raise APIError("request exceeds the size limit")
         request = json.loads(
             raw or "{}", object_pairs_hook=_reject_duplicates,
-            parse_constant=_reject_json_constant,
+            parse_constant=_reject_json_constant, parse_float=_parse_finite_json_float,
         )
         if not isinstance(request, dict) or request.get("action") != sys.argv[1]:
             raise APIError("request action does not match the authorized command")
