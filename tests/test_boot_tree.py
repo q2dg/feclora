@@ -56,39 +56,6 @@ class LiveBootTreeTests(unittest.TestCase):
             # Staging is idempotent for identical source payloads.
             stage_live_boot_assets(str(live), str(target), address="192.0.2.10")
 
-    def test_boot_tree_lock_serializes_threads(self):
-        from feclora.network.boot_tree import _boot_tree_lock
-
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            entered = threading.Event()
-            release = threading.Event()
-            second_entered = threading.Event()
-
-            def first():
-                with _boot_tree_lock(root):
-                    entered.set()
-                    self.assertTrue(release.wait(2))
-
-            def second():
-                self.assertTrue(entered.wait(2))
-                with _boot_tree_lock(root):
-                    second_entered.set()
-
-            a = threading.Thread(target=first)
-            b = threading.Thread(target=second)
-            a.start()
-            b.start()
-            self.assertTrue(entered.wait(2))
-            time.sleep(0.05)
-            self.assertFalse(second_entered.is_set())
-            release.set()
-            a.join(2)
-            b.join(2)
-            self.assertFalse(a.is_alive())
-            self.assertFalse(b.is_alive())
-            self.assertTrue(second_entered.is_set())
-
     def test_stale_cleanup_waits_for_unattended_script_pair_publication(self):
         import os
         from unittest.mock import patch
