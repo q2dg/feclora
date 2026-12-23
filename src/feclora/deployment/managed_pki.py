@@ -4,7 +4,6 @@ from __future__ import annotations
 import os
 import re
 import fcntl
-import threading
 import shutil
 import stat
 import subprocess
