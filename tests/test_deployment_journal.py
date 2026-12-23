@@ -25,6 +25,35 @@ def make_job():
 
 
 class DeploymentJournalTests(unittest.TestCase):
+    def test_journal_rejects_nonstandard_json_numeric_constants(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "job.jsonl")
+            journal = DeploymentJournal(path, JOB_ID)
+            journal({
+                "timestamp": "2026-11-08T12:00:00+00:00",
+                "job_id": JOB_ID, "event": "job_created", "job_state": "created",
+            })
+            with open(path, "ab") as stream:
+                stream.write(b'{"metadata":{"value":NaN}}\\n')
+            with self.assertRaisesRegex(DeploymentJournalError, "non-standard JSON numeric constant"):
+                DeploymentJournal.inspect(path)
+
+    def test_journal_rejects_boolean_sequence_number(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "job.jsonl")
+            journal = DeploymentJournal(path, JOB_ID)
+            journal({
+                "timestamp": "2026-11-08T12:00:00+00:00",
+                "job_id": JOB_ID, "event": "job_created", "job_state": "created",
+            })
+            with open(path, "rb") as stream:
+                record = stream.read()
+            record = record.replace(b'"sequence":1', b'"sequence":true')
+            with open(path, "wb") as stream:
+                stream.write(record)
+            with self.assertRaisesRegex(DeploymentJournalError, "hash chain is broken"):
+                DeploymentJournal.inspect(path)
+
     def test_journal_persists_and_verifies_hash_chain(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "job.jsonl")
