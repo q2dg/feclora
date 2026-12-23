@@ -921,11 +921,11 @@ msgstr "Tam olarak şunu yazın: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "Yapılandırma durumu"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "Yapılandırılmış roller"
 
 #. English source: Continue
 msgid "continue"
@@ -933,15 +933,15 @@ msgstr "Devam et"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "Korunan kaynak dosya yolu"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "Geçerli sayfa"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "Parola ifadesini PXE çalışanına ilet"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
@@ -977,43 +977,43 @@ msgstr "Dağıtım geçmişi"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Algılanan aygıtlar"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Bu arayüzün/ağın yetkili DHCP sağlayabileceğini onaylıyorum"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "DHCP yetkilendirmesi"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "DHCP aralığı sonu"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "DHCP aralığı başlangıcı"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "DNS sunucusu"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "İndirmeler ana dizinin içinde kalmalıdır."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "age alıcılarını dışa aktar"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Dışa aktarma dizini"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Feclora yapılandırması"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,11 +1021,11 @@ msgstr "Feclora'ya hoş geldiniz"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "ve {count} tane daha"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "UYARI: {count} kayıt elle incelenmelidir: {identifiers}{remainder}. İnceleme tamamlanana kadar etkilenen işlemleri sürdürmeyin veya yinelemeyin."
 
 #. English source: History query
 msgid "history_query"
