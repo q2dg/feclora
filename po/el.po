@@ -2261,71 +2261,71 @@ msgstr ""
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "Ανάκληση απάντησης PXE και σεναρίου iPXE…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "Το αρχείο πρέπει να έχει μέγεθος από 1 byte έως 64 KiB."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "Καθορίστε διεύθυνση URL HTTP/HTTPS και UUID εργασίας."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "Επικύρωση, δημοσίευση και ανάκληση απαντήσεων εγκατάστασης"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "Ορίστε και επικυρώστε το προφίλ δικτύου πριν από την εκκίνηση υπηρεσιών"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "Η θύρα, το όριο πελατών και η διάρκεια πρέπει να είναι ακέραιοι αριθμοί."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "Η επικύρωση προφίλ PXE απέτυχε: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "Υπηρεσίες PXE"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "Σφάλμα υπηρεσιών PXE: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "Έναρξη PXE"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "Εκκίνηση υπηρεσιών PXE…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "Διακοπή PXE"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "Διακοπή υπηρεσιών PXE…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "Το προφίλ PXE δεν έχει επικυρωθεί."
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "Επικυρώστε ένα προφίλ PXE πριν από την εκκίνηση υπηρεσιών."
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "Το επικυρωμένο προφίλ δεν διατηρήθηκε· επικυρώστε το ξανά."
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "Επικύρωση προφίλ PXE…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
@@ -3325,15 +3325,15 @@ msgstr "Ρύθμιση διακομιστή"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Διαχείριση διακομιστή, TLS, PXE, δημοσίευση/ανάκληση απαντήσεων και διαχείριση παραληπτών age."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Σφάλμα διαχείρισης διακομιστή:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Εισαγάγετε τη διαδρομή απογραφής παραληπτών πελάτη."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"

@@ -2261,71 +2261,71 @@ msgstr ""
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "PXE-válasz és iPXE-szkript visszavonása…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "A fájl mérete 1 bájt és 64 KiB között legyen."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "Adjon meg HTTP/HTTPS URL-t és feladat-UUID-t."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "Telepítési válaszok ellenőrzése, közzététele és visszavonása"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "A szolgáltatások indítása előtt határozza meg és ellenőrizze a hálózati profilt"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "A port, az ügyfélkorlát és az időtartam csak egész szám lehet."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "A PXE-profil ellenőrzése sikertelen: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "PXE-szolgáltatások"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "PXE-szolgáltatási hiba: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "PXE indítása"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "PXE-szolgáltatások indítása…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "PXE leállítása"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "PXE-szolgáltatások leállítása…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "A PXE-profil nincs ellenőrizve."
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "A szolgáltatások indítása előtt ellenőrizzen egy PXE-profilt."
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "Az ellenőrzött profil nem maradt meg; ellenőrizze újra."
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "PXE-profil ellenőrzése…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
@@ -3325,15 +3325,15 @@ msgstr "Kiszolgáló beállítása"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Kiszolgálófelügyelet, TLS, PXE, válaszok közzététele/visszavonása és age-címzettek kezelése."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Kiszolgálófelügyeleti hiba:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Adja meg az ügyfél címzettleltárának elérési útját."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"

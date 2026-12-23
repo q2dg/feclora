@@ -2261,71 +2261,71 @@ msgstr ""
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "PXE answer と iPXE スクリプトを取り消し中…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "ファイルサイズは 1 バイトから 64 KiB の範囲である必要があります。"
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "HTTP/HTTPS URL とジョブ UUID を指定してください。"
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "インストール answer の検証、公開、取り消し"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "サービスを開始する前にネットワークプロファイルを定義して検証してください"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "ポート、クライアント上限、期間は整数である必要があります。"
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "PXE プロファイルの検証に失敗しました: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "PXE サービス"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "PXE サービスエラー: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "PXE を開始"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "PXE サービスを開始中…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "PXE を停止"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "PXE サービスを停止中…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "PXE プロファイルは未検証です。"
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "サービスを開始する前に PXE プロファイルを検証してください。"
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "検証済みプロファイルが保持されませんでした。再度検証してください。"
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "PXE プロファイルを検証中…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
@@ -3325,15 +3325,15 @@ msgstr "サーバー設定"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "サーバー管理、TLS、PXE、answer の公開/取り消し、age 受信者の管理。"
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "サーバー管理エラー:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "クライアント受信者インベントリーのパスを入力してください。"
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
