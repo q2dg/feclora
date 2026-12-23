@@ -2809,375 +2809,375 @@ msgstr "Suppression de l’identifiant ; le backend vérifiera à nouveau ses r�
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "Sélectionnez un identifiant."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "L’identifiant n’est plus disponible."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "Importer des fichiers d’identifiants protégés et gérer leur cycle de vie."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "Définition {provider} chargée ; enregistrez les modifications dans le formulaire."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "Enregistrement de la définition {provider}…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "Dépôts de fichiers distants et dépôts S3 disponibles pour les opérations."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "Modifier la définition"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "Point de terminaison"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "URL du point de terminaison (facultatif)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "Exporter"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "Image QCOW2 à exporter"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "Exporter un paquet P2V hérité depuis S3"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "Dépôt S3 source pour l’exportation"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "Chemin NFS, partage SMB ou chemin SSHFS exporté"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "Chemin ou ressource exporté(e)"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "ID : lettres minuscules, chiffres et traits d’union"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "Identifiant"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "Importer"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Importer un identifiant"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Importer un paquet P2V hérité"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Dépôt source pour l’importation"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Identifiant installé"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "Le dépôt sélectionné n’a pas d’ID valide."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Inventaire distant"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "Fichier known_hosts protégé"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Sélectionner known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Compatibilité P2V héritée"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Importer des paquets QCOW2 hérités depuis un dépôt de fichiers ; exporter des paquets hérités depuis S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Identifiant QCOW2 hérité"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Dépôt local"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Gestion des dépôts"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Vérifier, monter, démonter, modifier ou supprimer les définitions existantes."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Monter"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Mode de montage"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Monté"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "monté et vérifié"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Nom"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Nouvel identifiant d’image Feclora"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Destination (facultatif ; vide = dépôt local)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "Résultat P2V"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Autorisations"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Port"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Le port doit être un entier."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Le port doit être compris entre 1 et 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Préfixe"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Préfixe (facultatif)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Fournisseur"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Fournisseur de dépôt non reconnu."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "Interrogation des dépôts…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "Lecture seule"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "Monter en lecture seule"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "Reprise du suivi P2V "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "Actualiser les dépôts"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "Actualiser l’inventaire"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "Région"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "Les clés SSH, le fichier known_hosts et les identifiants SMB sont sélectionnés parmi les identifiants protégés."
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "ID non valide ; le serveur et le chemin distant sont requis."
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "Dépôts SSHFS, NFS et SMB/CIFS"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "Supprimer"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "Confirmation de suppression"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "Pour supprimer, saisissez exactement : REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "Supprimer l’identifiant non référencé"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "Pour supprimer : REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Remplacer l’identifiant existant"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Remplacement"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Résultat"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Exécuter l’action sur le dépôt"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 prend uniquement en charge la vérification ou la suppression de sa définition."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "Identifiant S3"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "L’authentification référence un identifiant S3 importé précédemment ; aucun secret n’est saisi ici."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "ID du dépôt S3"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "Définition S3 chargée ; enregistrez les modifications dans le formulaire S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Dépôt S3 en lecture seule"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "Dépôts S3"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "L’ID S3, la région, le bucket et l’identifiant sont requis et doivent être valides."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Enregistrement de la définition S3…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Enregistrer la définition"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Enregistrer la définition S3"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Enregistrer la définition SSHFS"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "Sélectionnez un identifiant…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "Actualisez pour sélectionner…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "Sélectionnez un dépôt…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "Sélectionnez un dépôt."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "Sélectionnez un dépôt S3…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Sélectionnez un identifiant S3…"
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "Serveur"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "Serveur ou adresse"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Identifiant SMB protégé"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "Sélectionnez un identifiant SMB…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS nécessite un nom d’utilisateur et un identifiant chiffré."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Fichier source"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Chemin du fichier source protégé"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "Image QCOW2 source"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
