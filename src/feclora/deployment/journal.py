@@ -180,11 +180,26 @@ class DeploymentJournal:
                     if info.st_size + len(line) > _MAX_JOURNAL_BYTES:
                         raise DeploymentJournalError("deployment journal reached its 32 MiB safety limit")
                     written = 0
-                    while written < len(line):
-                        count = os.write(fd, line[written:])
-                        if count <= 0:
-                            raise OSError("journal append made no forward progress")
-                        written += count
+                    try:
+                        while written < len(line):
+                            count = os.write(fd, line[written:])
+                            if count <= 0:
+                                raise OSError("journal append made no forward progress")
+                            written += count
+                    except OSError as write_error:
+                        # A short append followed by ENOSPC/EIO must not leave
+                        # a truncated final JSONL record that blocks all later
+                        # journal inspection and operator recovery.
+                        if written:
+                            try:
+                                os.ftruncate(fd, info.st_size)
+                                os.fsync(fd)
+                            except OSError as rollback_error:
+                                if hasattr(write_error, "add_note"):
+                                    write_error.add_note(
+                                        f"journal partial-append rollback also failed: {rollback_error}"
+                                    )
+                        raise
                     os.fsync(fd)
                     self._events.append(record)
                 finally:
