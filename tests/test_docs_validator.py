@@ -24,6 +24,16 @@ feature_table_errors = TRACEABILITY.feature_table_errors
 
 
 class DocumentationValidatorTests(unittest.TestCase):
+    def test_whole_disk_guides_document_both_supported_image_formats(self):
+        capture = (ROOT / "docs/WHOLE-DISK-CAPTURE.md").read_text(encoding="utf-8")
+        restore = (ROOT / "docs/WHOLE-DISK-RESTORE.md").read_text(encoding="utf-8")
+        for document in (capture, restore):
+            self.assertIn("QCOW2", document)
+            self.assertIn("RAW", document)
+        self.assertIn("qcow2_disk_capture.capture_qcow2_disk", capture)
+        self.assertIn("qemu-img", restore)
+        self.assertIn("backing files", restore)
+
     def test_root_readme_relative_links_resolve_from_repository_root(self):
         target = source_candidate(ROOT / "README.md", "docs/BUILD.md")
         self.assertEqual(target, ROOT / "docs/BUILD.md")
