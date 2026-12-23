@@ -324,6 +324,39 @@ class PhysicalMulticastProcessTests(unittest.TestCase):
         self.assertEqual(result["sha256"], hashlib.sha256(payload).hexdigest())
         self.assertEqual(result["bytes_sent"], len(payload))
 
+    def test_sender_times_out_when_udp_sender_does_not_consume_pipe(self):
+        read_fd, write_fd = os.pipe()
+        stdin = os.fdopen(write_fd, "wb", buffering=0)
+        state = {"returncode": None, "terminated": False}
+        class Process:
+            def __init__(self, **kwargs):
+                self.stdin = stdin
+            def poll(self):
+                return state["returncode"]
+            def terminate(self):
+                state["terminated"] = True
+                state["returncode"] = -15
+                os.close(read_fd)
+            def wait(self, **kwargs):
+                return state["returncode"]
+            def kill(self):
+                state["returncode"] = -9
+        self.addCleanup(lambda: stdin.close() if not stdin.closed else None)
+        with self.assertRaisesRegex(UDPcastError, "sender pipe was blocked for 1 seconds"):
+            send_physical_multicast_stream(
+                io.BytesIO(b"x" * (1024 * 1024)), 1024 * 1024,
+                UDPcastConfig(
+                    self.config.interface, self.config.data_group, self.config.rendezvous_group,
+                    portbase=self.config.portbase, ttl=self.config.ttl,
+                    max_bitrate=self.config.max_bitrate, fec=self.config.fec,
+                    min_receivers=self.config.min_receivers, max_wait_seconds=1,
+                ),
+                udp_sender="/usr/bin/udp-sender",
+                runner_popen=lambda argv, **kwargs: Process(**kwargs),
+                firewall=self.firewall,
+            )
+        self.assertTrue(state["terminated"])
+
     def test_sender_terminates_process_when_progress_callback_fails(self):
         payload = b"callback-failure-payload"
         state = {"returncode": None, "terminated": False}
