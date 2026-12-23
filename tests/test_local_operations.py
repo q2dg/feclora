@@ -21,6 +21,35 @@ class LocalOperationStoreTests(unittest.TestCase):
             self.assertEqual(status["events"][0]["sequence"], 1)
             self.assertEqual(store.definition(operation_id)["params"]["source"], "/dev/sda")
 
+    def test_partial_event_append_failure_rolls_back_to_last_valid_record(self):
+        with tempfile.TemporaryDirectory() as root:
+            store = LocalOperationStore(os.path.join(root, "jobs"))
+            operation_id = store.submit("capture_disk", {
+                "source": "/dev/sda", "image_id": "daily", "compression": "zstd",
+                "encrypt": False,
+            })
+            store.append(operation_id, "preflight")
+            journal = Path(store.directory) / f"{operation_id}.jsonl"
+            original_size = journal.stat().st_size
+            real_write = os.write
+            calls = 0
+
+            def partial_then_fail(fd, data):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    return real_write(fd, data[:max(1, len(data) // 2)])
+                raise OSError(28, "simulated journal disk full")
+
+            with patch("feclora.storage.local_operations.os.write", side_effect=partial_then_fail):
+                with self.assertRaisesRegex(LocalOperationError, "simulated journal disk full"):
+                    store.append(operation_id, "running")
+
+            self.assertEqual(journal.stat().st_size, original_size)
+            status = store.status(operation_id)
+            self.assertEqual(status["state"], "preflight")
+            self.assertEqual([event["state"] for event in status["events"]], ["queued", "preflight"])
+
     def test_submit_retries_after_a_short_definition_write(self):
         with tempfile.TemporaryDirectory() as root:
             store = LocalOperationStore(os.path.join(root, "jobs"))
