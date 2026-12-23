@@ -2881,63 +2881,63 @@ msgstr "Импортиране"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Импортиране на удостоверение"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Импортиране на наследен P2V пакет"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Изходно хранилище за импортиране"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Инсталирано удостоверение"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "Избраното хранилище няма валиден идентификатор."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Отдален инвентар"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "Защитен known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Изберете known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Съвместимост с наследен P2V"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Импортиране на наследени QCOW2 пакети от файлово хранилище; експортиране на наследени пакети от S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Идентификатор на наследен QCOW2"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Локално хранилище"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Управление на хранилища"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Проверка, монтиране, демонтиране, редактиране или премахване на съществуващи дефиниции."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Монтиране"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
