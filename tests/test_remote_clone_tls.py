@@ -71,17 +71,21 @@ class ServerAuthenticatedTlsTests(unittest.TestCase):
                 accepted.settimeout.assert_not_called()
 
     def test_client_connects_and_verifies_exact_server_identity(self):
+        events = []
         raw = Mock()
+        raw.settimeout.side_effect = lambda value: events.append(("timeout", value))
         wrapped = FakeTlsSocket("source.example")
         context = Mock()
-        context.wrap_socket.return_value = wrapped
+        context.wrap_socket.side_effect = lambda sock, server_hostname: (
+            events.append(("handshake", server_hostname)) or wrapped
+        )
         with patch("feclora.network.tls.socket.create_connection", return_value=raw):
             result = connect_tls(
                 context, "source.example", 9443,
                 expected_peer_identity="DNS:source.example",
             )
         self.assertIs(result, wrapped)
-        raw.settimeout.assert_called_once_with(120.0)
+        self.assertEqual(events, [("timeout", 120.0), ("handshake", "source.example")])
         context.wrap_socket.assert_called_once_with(raw, server_hostname="source.example")
 
     def test_client_binds_tcp_connection_to_selected_source_address(self):
