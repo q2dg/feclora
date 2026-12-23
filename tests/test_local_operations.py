@@ -153,11 +153,13 @@ class LocalOperationStoreTests(unittest.TestCase):
         )
         for index, (action, field) in enumerate(cases, start=80):
             with self.subTest(action=action, field=field):
-                params = {
-                    "source_path": "/mnt/btrfs/root",
-                    "target_directory": "/mnt/restore",
-                    "image_id": "nul-path-test",
-                }
+                params = (
+                    {"source_path": "/mnt/btrfs/root", "image_id": "nul-path-test"}
+                    if action == "capture_btrfs_subvolume"
+                    else {"target_directory": "/mnt/restore", "image_id": "nul-path-test"}
+                )
+                if field == "parent_path":
+                    params["parent_path"] = "/mnt/restore/previous"
                 params[field] = "/mnt/invalid\\x00suffix"
                 with self.assertRaisesRegex(LocalOperationError, "absolute normalized path"):
                     validate_definition({
