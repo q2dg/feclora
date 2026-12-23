@@ -1757,63 +1757,63 @@ msgstr "진행률"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "작업 조회 중…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "작업 로그를 읽을 수 없습니다: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "로그를 읽을 수 없습니다"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "영구 로그 읽는 중…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "로그 새로 고침"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "기록 새로 고침"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "등록된 작업"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "등록된 작업"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "빈 상태와 결과는 별도로 표시됩니다."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "취소 요청"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "작업 선택…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "등록된 작업이 없습니다"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "등록된 작업을 선택하세요."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "상태"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "로그 상태"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
