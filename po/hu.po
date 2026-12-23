@@ -2561,71 +2561,71 @@ msgstr "A kiválasztott művelethez szükséges pontos kifejezés"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Telepítési feladatdefiníció létrehozása / importálása"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "Feladatdefiníció"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "A definíciónak JSON-objektumnak kell lennie."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Telepítési szolgáltatás"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Definíció letöltése és ellenőrzése; nem indul el szolgáltatás…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Végrehajtás"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "Művelet futtatása"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Nem sikerült beolvasni a fájlt: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Cél"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "Lemezkép / forrás"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "Művelet"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Átvitel"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Mentett távoli feladatok és ügyfeleik állapota."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Definíció importálása"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Helyi útvonal / URL / relatív útvonal"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "Importforrás"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Helyi fájl|HTTP/HTTPS URL|Csatolt tároló|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
