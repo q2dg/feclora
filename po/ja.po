@@ -777,83 +777,83 @@ msgstr "クライアントジョブ"
 
 #. English source: Client limit
 msgid "client_limit"
-msgstr ""
+msgstr "クライアント上限"
 
 #. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr ""
+msgstr "ローカル IPv4 インターフェース"
 
 #. English source: Local destination
 msgid "client_local_target"
-msgstr ""
+msgstr "ローカル宛先"
 
 #. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr ""
+msgstr "IGMP を確認済みの隔離ネットワークでマルチキャストを使用することを確認します"
 
 #. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr ""
+msgstr "IGMP を確認済みの隔離ネットワークでのみ使用"
 
 #. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr ""
+msgstr "マルチキャストには IGMP と隔離ネットワークの明示的な確認が必要です。"
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr ""
+msgstr "認証済みの検査はありません。"
 
 #. English source: No encryption
 msgid "client_no_encryption"
-msgstr ""
+msgstr "暗号化なし"
 
 #. English source: No job has been started.
 msgid "client_not_started"
-msgstr ""
+msgstr "ジョブは開始されていません。"
 
 #. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr ""
+msgstr "クライアント操作が完了しませんでした: "
 
 #. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr ""
+msgstr "サーバーの TLS 検査、安全なローカル宛先の選択、クライアントの実行と追跡。"
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "クライアント状態を照会"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "クライアントを照会中…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "更新"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "クライアント履歴を更新"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "結果"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "有効な圧縮方式を選択してください。"
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "アクティブな IPv4 インターフェースを選択…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "ローカル宛先を選択…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "サーバーを検査した後にローカル宛先を選択してください"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
