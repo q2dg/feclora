@@ -3779,6 +3779,38 @@ def _remote_repository_manager():
     return RemoteRepositoryManager()
 
 
+@contextmanager
+def _repository_namespace_lock():
+    """Serialize creation across the filesystem and S3 repository ID namespaces."""
+    directory = Path("/etc/feclora")
+    try:
+        info = os.lstat(directory)
+    except FileNotFoundError:
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        info = os.lstat(directory)
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022):
+        raise APIError("repository namespace state directory is unsafe")
+    path = directory / ".repository-namespace.lock"
+    fd = -1
+    try:
+        fd = os.open(
+            path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
+            | getattr(os, "O_CLOEXEC", 0), 0o600,
+        )
+        lock_info = os.fstat(fd)
+        if (not stat.S_ISREG(lock_info.st_mode) or lock_info.st_uid != 0
+                or lock_info.st_mode & 0o077 or lock_info.st_nlink != 1):
+            raise APIError("repository namespace lock is unsafe")
+        os.fchmod(fd, 0o600)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    except OSError as exc:
+        raise APIError(f"cannot lock repository namespace: {exc}") from exc
+    finally:
+        if fd >= 0:
+            os.close(fd)
+
+
 def _remote_repository_action(action: str, params: dict[str, Any]) -> dict[str, Any]:
     try:
         if action == "put_systemd_credential":
@@ -3837,11 +3869,12 @@ def _remote_repository_action(action: str, params: dict[str, Any]) -> dict[str, 
             identifier = _text(params, "id", pattern=r"[a-z0-9][a-z0-9-]{0,47}", maximum=48)
             definition = {key: params[key] for key in required - {"id"}}
             from feclora.storage.s3_repository_manager import S3RepositoryManager
-            if any(item["id"] == identifier for item in _remote_repository_manager().list()):
-                raise APIError("repository ID is already used by a filesystem repository")
             manager = S3RepositoryManager()
             if action == "add_s3_repository":
-                return manager.add(identifier, definition)
+                with _repository_namespace_lock():
+                    if any(item["id"] == identifier for item in _remote_repository_manager().list()):
+                        raise APIError("repository ID is already used by a filesystem repository")
+                    return manager.add(identifier, definition)
             with _storage_operation_lock():
                 return manager.update(identifier, definition)
         if action == "check_s3_repository":
@@ -3892,10 +3925,13 @@ def _remote_repository_action(action: str, params: dict[str, Any]) -> dict[str, 
             if not isinstance(definition["read_only"], bool):
                 raise APIError("read_only must be boolean")
             from feclora.storage.s3_repository_manager import S3RepositoryManager
-            if any(item["id"] == identifier for item in S3RepositoryManager().list()):
-                raise APIError("repository ID is already used by an S3 object repository")
             manager = _remote_repository_manager()
-            return manager.add(identifier, definition) if action == "add_remote_repository" else manager.update(identifier, definition)
+            if action == "add_remote_repository":
+                with _repository_namespace_lock():
+                    if any(item["id"] == identifier for item in S3RepositoryManager().list()):
+                        raise APIError("repository ID is already used by an S3 object repository")
+                    return manager.add(identifier, definition)
+            return manager.update(identifier, definition)
         if action == "check_remote_repository":
             if set(params) != {"id"}:
                 raise APIError("check_remote_repository requires exactly id")
