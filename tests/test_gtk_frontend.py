@@ -424,7 +424,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"cancelled"', status)
         self.assertIn('"interrupted"', status)
         self.assertIn("GLib.timeout_add_seconds", status)
-        self.assertIn("Solicitar cancelación", self.source)
+        self.assertIn('self.capture_cancel = Gtk.Button(label=self.tr("cap_request_cancel"))', self.source)
+        self.assertIn('self.tr("cap_cancel_active"), self.capture_cancel', self.source)
     def test_image_page_inspects_browses_downloads_and_extracts_partition_images(self):
         self.assertIn('"inspect_image_layout"', self.source)
         self.assertIn('"browse_image"', self.source)
