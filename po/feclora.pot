@@ -1463,7 +1463,7 @@ msgstr ""
 msgid "language_group_title"
 msgstr ""
 
-#. English source: More operational screens are being translated in subsequent updates.
+#. English source: All operator screens are available in this language.
 msgid "language_scope"
 msgstr ""
 
