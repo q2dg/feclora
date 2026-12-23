@@ -241,7 +241,7 @@ def _prepare_image(
                     fd = os.open(cached_digest, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
                     with os.fdopen(fd, "r", encoding="ascii") as digest_file:
                         expected_digest = digest_file.read(66)
-                    if (len(expected_digest) == 65 and expected_digest.endswith("\\n")
+                    if (len(expected_digest) == 65 and expected_digest.endswith("\n")
                             and all(char in "0123456789abcdef" for char in expected_digest[:-1])):
                         digest = hashlib.sha256()
                         with staged.open("rb") as cached_file:
@@ -276,17 +276,18 @@ def _prepare_image(
                 digest.update(chunk)
         digest_temp = temporary / f"disk.raw.sha256.{uuid.uuid4().hex}.partial"
         with digest_temp.open("x", encoding="ascii") as digest_file:
-            digest_file.write(digest.hexdigest() + "\\n")
+            digest_file.write(digest.hexdigest() + "\n")
             digest_file.flush()
             os.fsync(digest_file.fileno())
         os.replace(partial, staged)
         os.replace(digest_temp, cached_digest)
     except Exception as exc:
-        try:
-            if "partial" in locals():
-                partial.unlink(missing_ok=True)
-        except OSError:
-            pass
+        for temporary_path in (locals().get("partial"), locals().get("digest_temp")):
+            if temporary_path is not None:
+                try:
+                    temporary_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
         if isinstance(exc, ImageBrowserError):
             raise
         raise ImageBrowserError(f"cannot prepare verified RAW image for browsing: {exc}") from exc
