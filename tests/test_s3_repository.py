@@ -206,6 +206,20 @@ class S3RepositoryTests(unittest.TestCase):
                 )
             self.assertEqual(client.objects, {})
 
+    def test_s3_download_refuses_insecure_existing_directory_without_chmod(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            destination = root / "shared"
+            destination.mkdir()
+            destination.chmod(0o755)
+            repository = S3ObjectRepository(_config(), client=_S3())
+            with self.assertRaisesRegex(S3RepositoryError, "must be a real directory"):
+                repository.download_image_set("valid-image", destination)
+            self.assertEqual(destination.stat().st_mode & 0o777, 0o755)
+            with self.assertRaisesRegex(S3RepositoryError, "must be a real directory"):
+                repository.download_p2v("valid-image", destination)
+            self.assertEqual(destination.stat().st_mode & 0o777, 0o755)
+
     def test_s3_image_operations_reject_invalid_image_id_before_touching_destination(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
