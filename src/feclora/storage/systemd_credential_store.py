@@ -5,6 +5,7 @@ Plaintext is supplied to systemd-creds over stdin and is never written here.
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
@@ -12,6 +13,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Any
 
@@ -64,6 +66,33 @@ class SystemdCredentialStore:
 
     def _path(self, identifier: str, kind: str) -> Path:
         return self.root / (self._name(identifier, kind) + ".cred")
+
+
+    @contextmanager
+    def lifecycle_lock(self):
+        """Serialize credential deletion against every repository reference change."""
+        if self.effective_uid() != 0:
+            raise SystemdCredentialStoreError("credential lifecycle management requires root")
+        self._directory(create=True)
+        lock_path = self.root / ".credentials.lock"
+        fd = -1
+        try:
+            fd = os.open(
+                lock_path, os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
+                | getattr(os, "O_CLOEXEC", 0), 0o600,
+            )
+            info = os.fstat(fd)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != self.owner_uid
+                    or info.st_mode & 0o077 or info.st_nlink != 1):
+                raise SystemdCredentialStoreError("credential lifecycle lock is unsafe")
+            os.fchmod(fd, 0o600)
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            yield
+        except OSError as exc:
+            raise SystemdCredentialStoreError(f"cannot lock credential lifecycle: {exc}") from exc
+        finally:
+            if fd >= 0:
+                os.close(fd)
 
     def put(self, identifier: str, kind: str, content: bytes, *, replace: bool = False) -> dict[str, str]:
         """Encrypt bytes with the local systemd credential key and store atomically."""
