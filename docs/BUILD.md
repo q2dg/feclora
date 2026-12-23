@@ -57,7 +57,7 @@ make preflight FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 ```
 
-`make validate` also reports translation coverage for all 25 target locales, checks every PO file with GNU `msgfmt` (including format placeholders), and compiles only complete production catalogs (currently English, Spanish and Catalan) in check-only mode. Incomplete catalogs remain visible as translation work but are not exposed in the GTK language selector. `python3 build/export_gettext_catalogs.py --check` remains the release gate for enabling all 25 locales and will fail until every target catalog is complete.
+`make validate` also reports translation coverage for all 25 target locales, checks every PO file with GNU `msgfmt` (including format placeholders), and compiles only the 15 complete production catalogs in check-only mode. Incomplete catalogs remain visible as translation work but are not exposed in the GTK language selector. `python3 build/export_gettext_catalogs.py --check` remains the release gate for enabling all 25 locales and will fail until every target catalog is complete.
 
 `make validate` checks native Wayland configuration, Fedora package selection,
 tty1/tty2 ownership, Python source compilation and hardware-independent unit
@@ -74,7 +74,7 @@ on tty1–tty6 so it cannot retain DRM while the appliance owns those VTs.
 Kickstart installs Fedora's official `weston`, `gtk4`, `libadwaita`,
 `python3-gobject` and `python3-cairo` packages directly. DNF resolves their
 normal Fedora dependencies. Feclora does not rebuild or replace these RPMs.
-The application itself is staged as Python source into the Live filesystem. Before staging, the build compiles the complete English, Spanish and Catalan gettext catalogs into `src/feclora/locale`; the GTK runtime loads those MO files by stable message key.
+The application itself is staged as Python source into the Live filesystem. Before staging, the build compiles the 15 complete gettext catalogs into `src/feclora/locale`; the GTK runtime loads those MO files by stable message key.
 
 SELinux permissive mode remains the diagnostic default and adds
 `enforcing=0` to the ISO boot arguments. Use

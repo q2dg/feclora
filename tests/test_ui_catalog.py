@@ -24,7 +24,11 @@ class UICatalogTests(unittest.TestCase):
 
     def test_only_fully_translated_locales_are_offered_in_the_ui(self):
         codes = [code for _label, code in UI_LANGUAGES]
-        self.assertEqual(codes, ["en", "es", "ca"])
+        self.assertEqual(
+            codes,
+            ["en", "es", "ca", "gl", "eu", "fr", "de", "it", "pt", "pt_BR",
+             "zh_CN", "pl", "nl", "sv", "fi"],
+        )
         english_keys = set(TRANSLATION_SOURCES["en"])
         for code in codes:
             with self.subTest(language=code):

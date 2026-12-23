@@ -98,7 +98,7 @@ class GettextCatalogTests(unittest.TestCase):
                 ],
                 check=True,
             )
-            for language in ("en", "es", "ca"):
+            for _label, language in UI_LANGUAGES:
                 with self.subTest(language=language):
                     translation = gettext.translation(
                         "feclora", localedir=temporary, languages=[language], fallback=False
@@ -112,9 +112,9 @@ class GettextCatalogTests(unittest.TestCase):
                 errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
                 self.assertEqual(errors, [])
 
-    def test_spanish_and_catalan_catalogs_are_complete(self):
+    def test_all_enabled_catalogs_are_complete(self):
         english = TRANSLATION_SOURCES["en"]
-        for language in ("es", "ca"):
+        for _label, language in UI_LANGUAGES:
             with self.subTest(language=language):
                 errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
                 self.assertEqual(errors, [])

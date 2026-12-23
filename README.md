@@ -36,7 +36,7 @@ compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 - Optionally encrypt supported image artifacts with age. Artifact integrity
   metadata uses SHA-256.
 
-The GTK language selector currently offers English, Spanish and Catalan only: these are the only complete authored UI catalogs. The other 22 locale catalogs are retained as translation targets but are not advertised as finished languages. See [gettext catalog status and workflow](po/README.md).
+The GTK language selector offers the 15 locales with complete authored UI catalogs. The other 10 locale catalogs remain translation targets and are not advertised as finished languages. See [gettext catalog status and workflow](po/README.md).
 
 The Live session is ephemeral. Credentials, certificates and temporary
 configuration are regenerated at boot; durable images belong in repositories
