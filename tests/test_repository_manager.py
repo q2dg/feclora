@@ -99,7 +99,8 @@ class RemoteRepositoryManagerTests(unittest.TestCase):
 
     def test_credential_reference_inventory_and_guard(self):
         encrypted_root = self.mount_root / "encrypted"
-        encrypted_root.mkdir(parents=True)
+        encrypted_root.mkdir(mode=0o700, parents=True)
+        encrypted_root.chmod(0o700)
         key = encrypted_root / "feclora-nas-ssh-key.cred"
         known_hosts = encrypted_root / "feclora-nas-known-hosts.cred"
         key.write_bytes(b"encrypted-key")
