@@ -1445,11 +1445,11 @@ msgstr "Tastaturbelegung"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "Das ausgewählte Layout wird über die lokale System-API angewendet."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Tastaturbelegung"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Oberflächensprache"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Wählen Sie die Sprache aus, die Feclora verwenden soll."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Oberflächensprache"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,31 +1469,31 @@ msgstr "Die übrigen Betriebsbildschirme werden in späteren Aktualisierungen ü
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Lease-Dauer"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Lokale Datei"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Lokale Statusabfrage"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Lokaler Pfad / URL / relativer Repository-Pfad"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Wartung"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Maximale Dauer"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1501,115 +1501,115 @@ msgstr "Netzwerk"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Aktives NetworkManager-Profil"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "IPv4-Adresse"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Profil angewendet und überprüft; Prüfpunkt bestätigt."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "Profil wird mit einem 120-Sekunden-Prüfpunkt angewendet…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "Konfiguration anwenden (automatisches Rollback bei Fehler)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "Derzeit zugewiesene IPv4-Adresse"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "Automatisch (DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "Kommagetrennte IPv4-DNS-Server"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "IPv4-Gateway (optional)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "Ungültige Adresse, Präfix, Gateway- oder DNS-Einstellung: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "Wählen Sie ein aktives Profil aus und konfigurieren Sie DHCP oder eine statische Adresse."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "IPv4-Verbindung"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "Manuell (statische IPv4-Adresse)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "IPv4-Methode"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Netzwerkmodus"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "Netzwerkvorgang konnte nicht abgeschlossen werden: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "IPv4-Konfiguration aktiver NetworkManager-Profile, geschützt durch Prüfpunkt und automatisches Rollback."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "CIDR-Präfix (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "Das Präfix muss zwischen 1 und 32 liegen."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "Das Profil muss aktiv sein und zur ausgewählten Schnittstelle passen."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Profile werden geladen…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Schnittstelle und Adresse auswählen…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Schnittstelle und Adresse auswählen…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Aktives Profil auswählen…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Wählen Sie ein aktives Profil und eine IPv4-Adresse auf dessen Schnittstelle aus."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Keine Veröffentlichung angefordert."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Einmalige age-Passphrase"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "Das Backend hat operation_id nicht zurückgegeben."
 
 #. English source: Operation log
 msgid "operation_log"
