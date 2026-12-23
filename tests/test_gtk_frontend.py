@@ -1270,6 +1270,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
                     "remote_job_select_valid_source", "repo_definition_loaded",
                     "repo_remove_confirmation_prefix", "repo_action_running",
                     "repo_definition_saving", "repo_summary_count",
+                    "repo_select_repository", "repo_select_credential", "repo_select_s3_credential",
                     "remote_job_armed_confirmation", "remote_job_confirmation",
                     "remote_job_interrupted_confirmation", "remote_job_action_running",
                     "remote_job_action_start_service", "remote_job_action_status",
