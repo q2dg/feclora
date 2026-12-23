@@ -2941,63 +2941,63 @@ msgstr "마운트"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "마운트 모드"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "마운트됨"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "마운트 및 검증됨"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "이름"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "새 Feclora 이미지 ID"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "대상(선택 사항; 비워 두면 로컬 저장소)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V 결과"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "권한"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "포트"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "포트는 정수여야 합니다."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "포트는 1에서 65535 사이여야 합니다."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "접두사"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "접두사(선택 사항)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "공급자"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "알 수 없는 저장소 공급자입니다."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
