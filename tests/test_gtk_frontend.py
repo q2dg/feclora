@@ -120,6 +120,19 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('icon.set_from_icon_name("emblem-ok-symbolic" if selected else "go-next-symbolic")', select)
         self.assertIn("for navigation_id, row in self.navigation_rows.items()", select)
 
+    def test_initial_keyboard_query_does_not_overwrite_manual_selection(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
+        changed = ast.get_source_segment(self.source, self.methods["_keyboard_selection_changed"])
+        accepted = ast.get_source_segment(self.source, self.methods["_accept_keyboard_layout"])
+        self.assertIn("self._keyboard_selection_touched = False", init)
+        self.assertIn('connect("notify::selected", self._keyboard_selection_changed)', welcome)
+        self.assertIn("self._keyboard_selection_touched = True", changed)
+        self.assertIn("if not self._keyboard_selection_touched:", accepted)
+        self.assertIn("self._keyboard_layout_loading = True", accepted)
+        self.assertIn("finally:", accepted)
+        self.assertIn("self._keyboard_layout_loading = False", accepted)
+
     def test_async_callbacks_are_guarded_against_replaced_views(self):
         apply_method = ast.get_source_segment(self.source, self.methods["_apply_keyboard"])
         applied_method = ast.get_source_segment(self.source, self.methods["_keyboard_layout_applied"])
