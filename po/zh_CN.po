@@ -537,239 +537,239 @@ msgstr "恢复分区"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "恢复 Stratis 文件系统"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "恢复目标 · 磁盘"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "恢复目标 · 分区"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "结果"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "继续现有恢复（mapfile）"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "继续恢复"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "正在恢复操作跟踪 "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "重试次数（固定）"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "请选择有效的映像和仓库。"
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "源"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "请选择有效的源磁盘。"
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "请选择源磁盘并输入有效的映像标识符。"
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "源、目标和映像"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "开始捕获磁盘"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "开始捕获：{label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "开始克隆"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "开始 ddrescue 恢复"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "开始操作"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "开始恢复"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Stratis XFS 文件系统"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "请输入流标识符和绝对目标目录；如提供父目录，其路径也必须是绝对路径。"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Btrfs 流标识符"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Btrfs 流标识符"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/path/to/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "清单与操作选择"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "目标"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "请输入授权目标设备的 WWN 和/或序列号。"
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "目标序列号（可选）"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "目标磁盘必须严格小于参考源磁盘。"
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "目标 WWN（可选）"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "没有兼容的映像"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "返回的状态属于其他操作；将重试查询。"
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "客户端 age 接收方清单路径"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "请先验证身份并检查服务器作业。"
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "压缩"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "请准确输入 ERASE destination 或 READ destination"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "准确确认：{phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "经过身份验证的连接与检查"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "符合条件的清单"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "使用 age 加密映像"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "准确确认"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "执行与跟踪"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "已注册客户端：{count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "已注册客户端：{count} · 检查错误：{errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "客户端历史记录"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr ""
+msgstr "经过身份验证的身份与详细信息"
 
 #. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr ""
+msgstr "启动组播前，请明确确认 IGMP 和网络隔离。"
 
 #. English source: Image encryption
 msgid "client_image_encryption"
-msgstr ""
+msgstr "映像加密"
 
 #. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr ""
+msgstr "请先检查远程作业…"
 
 #. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr ""
+msgstr "验证 TLS 并检查作业"
 
 #. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr ""
+msgstr "检查错误"
 
 #. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr ""
+msgstr "正在等待经过身份验证的检查…"
 
 #. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr ""
+msgstr "正在加载活动 IPv4 接口…"
 
 #. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr ""
+msgstr "服务器未返回有效的作业定义。"
 
 #. English source: Client inventory
 msgid "client_inventory"
-msgstr ""
+msgstr "客户端清单"
 
 #. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr ""
+msgstr "正在查询本地清单…"
 
 #. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr ""
+msgstr "本地设备：{devices} · 符合条件的 LVM 卷：{volumes} · 活动接口：{interfaces}"
 
 #. English source: Job identifier
 msgid "client_job_identifier"
-msgstr ""
+msgstr "作业标识符"
 
 #. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr ""
+msgstr "DeploymentJob UUID"
 
 #. English source: Client jobs
 msgid "client_jobs"
@@ -777,27 +777,27 @@ msgstr "客户端任务"
 
 #. English source: Client limit
 msgid "client_limit"
-msgstr ""
+msgstr "客户端数量上限"
 
 #. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr ""
+msgstr "本地 IPv4 接口"
 
 #. English source: Local destination
 msgid "client_local_target"
-msgstr ""
+msgstr "本地目标位置"
 
 #. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr ""
+msgstr "我确认在已验证 IGMP 的隔离网络中使用组播"
 
 #. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr ""
+msgstr "仅限已验证 IGMP 的隔离网络"
 
 #. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr ""
+msgstr "组播需要明确确认 IGMP 和网络隔离。"
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
