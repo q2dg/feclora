@@ -6,6 +6,7 @@ X11 compatibility path or Cage-based launch path is supported.
 from __future__ import annotations
 
 import base64
+import gettext
 import json
 import os
 import uuid
@@ -36,6 +37,7 @@ class FecloraGTK:
     def __init__(self, application: Adw.Application) -> None:
         self.application = application
         self.language = self._load_language()
+        self._gettext = self._load_gettext(self.language)
         self.keyboard_layout = "us"
         self.keyboard_selection = "us"
         self.api = GtkAPIClient()
@@ -68,6 +70,13 @@ class FecloraGTK:
             return "es"
         return code if code in {code for _label, code in UI_LANGUAGES} else "es"
 
+    @staticmethod
+    def _load_gettext(code: str) -> gettext.NullTranslations:
+        locale_dir = Path(__file__).resolve().parent / "locale"
+        return gettext.translation(
+            "feclora", localedir=str(locale_dir), languages=[code], fallback=True
+        )
+
     @classmethod
     def _save_language(cls, code: str) -> None:
         if code not in {code for _label, code in UI_LANGUAGES}:
@@ -78,6 +87,9 @@ class FecloraGTK:
         path.chmod(0o600)
 
     def tr(self, key: str) -> str:
+        translated = self._gettext.gettext(key)
+        if translated != key:
+            return translated
         return MESSAGES.get(self.language, MESSAGES["en"]).get(key, MESSAGES["en"].get(key, key))
 
     @staticmethod
@@ -232,6 +244,7 @@ class FecloraGTK:
                 if keyboard_index < len(KEYBOARD_LAYOUTS):
                     self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]
             self.language = UI_LANGUAGES[index][1]
+            self._gettext = self._load_gettext(self.language)
             self.window.set_direction(Gtk.TextDirection.RTL if self.language == "ar" else Gtk.TextDirection.LTR)
             self._show_welcome()
 
