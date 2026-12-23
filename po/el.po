@@ -3061,67 +3061,67 @@ msgstr "Για αφαίρεση: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Αντικατάσταση υπάρχοντος διαπιστευτηρίου"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Αντικατάσταση"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Αποτέλεσμα"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Εκτέλεση ενέργειας αποθετηρίου"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "Το S3 υποστηρίζει μόνο έλεγχο ή αφαίρεση του ορισμού του."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "Διαπιστευτήριο S3"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Ο έλεγχος ταυτότητας αναφέρεται σε διαπιστευτήριο S3 που έχει ήδη εισαχθεί· δεν εισάγεται μυστικό εδώ."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "Αναγνωριστικό αποθετηρίου S3"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "Ο ορισμός S3 φορτώθηκε· αποθηκεύστε τις αλλαγές στη φόρμα S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Αποθετήριο S3 μόνο για ανάγνωση"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "Αποθετήρια S3"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "Το αναγνωριστικό S3, η περιοχή, ο κάδος και το διαπιστευτήριο είναι υποχρεωτικά και πρέπει να είναι έγκυρα."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Αποθήκευση ορισμού S3…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Αποθήκευση ορισμού"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Αποθήκευση ορισμού S3"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Αποθήκευση ορισμού SSHFS"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
