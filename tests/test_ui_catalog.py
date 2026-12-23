@@ -179,6 +179,7 @@ class UICatalogTests(unittest.TestCase):
             "profile_status_query_failed_prefix", "profile_operation_failed_prefix",
             "profile_no_match", "profile_consumed", "profile_available", "profile_disk",
             "image_page_description", "image_catalog_group", "image_catalog_group_desc",
+            "image_repository_query_failed_prefix",
             "image_loading_repositories", "image_repository", "image_loading_images",
             "image_disk_image", "image_no_disk_images", "image_no_disk_images_desc",
             "image_loading_catalog", "image_loading_catalog_desc", "image_catalog_load_error",
