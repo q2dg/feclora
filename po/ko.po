@@ -237,223 +237,223 @@ msgstr "파괴적 작업 확인"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "감지된 {label}: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "지원되는 장치"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "전체 디스크를 선택하고 유효한 복구 ID를 입력하세요."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "디스크"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "ddrescue 복구용 디스크"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "서로 다른 두 장치를 선택하세요."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "RAW 캡처를 암호화할 비밀 암호 구문을 입력하세요."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… 또는 BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "실행 및 추적"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "기존 이미지"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "ddrescue 복구 완료"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "ddrescue 복구 완료"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "형식 및 보호"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "번들을 생성하려면 전체 디스크 이미지가 필요합니다."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "정상 논리 볼륨"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "이미지 형식"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "이미지 식별자"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "이미지 식별자"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "이미지 식별자"
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "이미지 저장소"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "선택한 이미지가 복원 유형과 일치하지 않습니다."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "증분 상위 볼륨(선택 사항)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "증분 상위 경로는 절대 경로여야 합니다."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "잘못된 식별자입니다."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "장치 로드 중…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "이미지 로드 중…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "저장소 로드 중…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/mounted/destination/directory"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "호환되는 장치가 없습니다"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "호환되는 대상이 없습니다"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "압축 안 함"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "작업"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "작업이 승인되었습니다: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "작업 실패: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "작업 "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "작업 "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "P2V 원본 디스크"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "선택 사항: 상위 하위 볼륨 경로"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "파티션"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "일회용 암호 구문"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "일회용 암호 구문으로 암호화"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "암호 구문 암호화"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "진행률"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "진행률을 조회할 수 없습니다. 작업은 여전히 활성 상태로 식별됩니다: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "더 작은 디스크에 비례 복원"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "비례 복원 원본 디스크"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "인벤토리 조회 중…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Btrfs 스트림 수신"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "수신된 상위 볼륨(선택 사항)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "선택 사항: 수신된 상위 하위 볼륨 경로"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "ddrescue로 디스크 복구"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "복구 및 배포 아티팩트 빌드"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "복구 마무리"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "복구 ID"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
