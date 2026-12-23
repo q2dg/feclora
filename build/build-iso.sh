@@ -50,7 +50,7 @@ fi
 [[ "$(uname -m)" == "x86_64" ]] || { echo "This initial build target is x86_64; host is $(uname -m)." >&2; exit 2; }
 [[ "${EUID}" -eq 0 ]] || { echo "Run as root (for example: sudo -E $0)." >&2; exit 2; }
 
-for cmd in livemedia-creator mkksiso qemu-system-x86_64 sha256sum xorriso lsinitrd; do
+for cmd in livemedia-creator mkksiso qemu-system-x86_64 sha256sum xorriso lsinitrd msgfmt; do
   command -v "${cmd}" >/dev/null 2>&1 || { echo "Required command not found: ${cmd}. Install the build dependencies first." >&2; exit 127; }
 done
 
