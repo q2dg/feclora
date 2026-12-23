@@ -617,83 +617,83 @@ msgstr "Systémy souborů Stratis XFS"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "Zadejte identifikátor proudu a absolutní cílový adresář; pokud je zadán nadřazený adresář, musí mít také absolutní cestu."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Nadpis identifikátoru proudu Btrfs"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Identifikátor proudu Btrfs"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/path/to/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "Inventář a výběr operace"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "Cíl"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "Zadejte WWN a/nebo sériové číslo autorizovaného cíle."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "Sériové číslo cíle (volitelné)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "Cíl musí být striktně menší než referenční zdrojový disk."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "WWN cíle (volitelné)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "Žádné kompatibilní obrazy"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "Vrácený stav patří jiné operaci; dotaz bude zopakován."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "Cesta ke klientskému inventáři age"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "Nejprve se ověřte a zkontrolujte úlohu serveru."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "Komprese"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "Zadejte přesně ERASE destination nebo READ destination"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "Přesné potvrzení: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "Ověřené připojení a kontrola"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "Způsobilý inventář"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "Šifrovat obraz pomocí age"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
