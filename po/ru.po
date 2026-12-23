@@ -65,7 +65,7 @@ msgstr "Укажите абсолютный путь к файлу ISO."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Не удалось передать парольную фразу age; запрошена отмена: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
@@ -97,23 +97,23 @@ msgstr ""
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "Абсолютные пути для инкрементального захвата и приёма потока."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Введите абсолютный путь к подтомy Btrfs и действительный идентификатор потока."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Абсолютный путь к подтомy Btrfs"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Подтомы Btrfs (путь вручную)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "Подключённый целевой каталог Btrfs"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
@@ -125,11 +125,11 @@ msgstr "Создать ISO восстановления"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "Имя пакета"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "Введите имя пакета."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
@@ -137,51 +137,51 @@ msgstr "Отменить активную операцию"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "Не удалось запросить отмену; операция может оставаться активной: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "Запрошена отмена. Запись может оставить целевой объект частично изменённым."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Захватить подтом Btrfs"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "Захватить весь диск"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "Захватить логический том"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "Захватить раздел"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "Захватить виртуальный диск QCOW2 (P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Захватить файловую систему Stratis"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "Клонировать диск"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "Клонировать раздел"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "Исходные диски для клонирования"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "Выберите совместимый образ."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"

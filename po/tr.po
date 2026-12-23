@@ -65,7 +65,7 @@ msgstr "Bir ISO dosyasının mutlak yolunu girin."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "age parola ifadesi teslim edilemedi; iptal istendi: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
@@ -97,23 +97,23 @@ msgstr ""
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "Artımlı yakalama ve akış alma için mutlak yollar."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Mutlak bir Btrfs alt birim yolu ve geçerli bir akış tanımlayıcısı girin."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Btrfs alt biriminin mutlak yolu"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Btrfs alt birimleri (manuel yol)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "Bağlı Btrfs hedef dizini"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
@@ -125,11 +125,11 @@ msgstr "Kurtarma ISO'su oluştur"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "Paket adı"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "Bir paket adı girin."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
@@ -137,51 +137,51 @@ msgstr "Etkin işlemi iptal et"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "İptal isteği gönderilemedi; işlem hâlâ etkin olabilir: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "İptal istendi. Yazma işlemi hedefi kısmen değiştirilmiş durumda bırakabilir."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Btrfs alt birimini yakala"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "Tüm diski yakala"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "Mantıksal birimi yakala"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "Bölümü yakala"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "Sanal QCOW2 diski yakala (P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Stratis dosya sistemini yakala"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "Diski klonla"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "Bölümü klonla"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "Klonlama için kaynak diskler"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "Uyumlu bir görüntü seçin."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
