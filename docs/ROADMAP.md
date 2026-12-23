@@ -42,9 +42,10 @@ the requested scope and are not outstanding work items.
 - **Cross-component failure tests:** keep exact-commit CI green for the
   regression suite; perform live service-restart and real two-host
   receiver-loss acceptance separately.
-- **Quality and distribution:** complete operational-form and message
-  localization; review scanner findings and maintain the backup, upgrade,
-  rollback and release-evidence runbook.
+- **Localization and distribution:** obtain native-speaker review of the ten
+  machine-generated catalogs and complete visual review of enabled locales,
+  including RTL behavior; maintain the backup, upgrade, rollback and
+  release-evidence runbook.
 
 ## Release acceptance is separate
 
