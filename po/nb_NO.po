@@ -3061,67 +3061,67 @@ msgstr "For å fjerne: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Erstatt eksisterende legitimasjon"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Erstatning"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Resultat"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Kjør kodelagerhandling"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 støtter bare kontroll eller fjerning av definisjonen."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3-legitimasjon"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Autentisering viser til en tidligere importert S3-legitimasjon; ingen hemmelighet angis her."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3-kodelager-ID"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "S3-definisjonen er lastet; lagre endringene i S3-skjemaet."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "S3-kodelager med skrivebeskyttet tilgang"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3-kodelagre"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3-ID, region, bucket og legitimasjon er påkrevd og må være gyldige."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Lagrer S3-definisjon…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Lagre definisjon"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Lagre S3-definisjon"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Lagre SSHFS-definisjon"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
