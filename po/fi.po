@@ -2737,507 +2737,507 @@ msgstr "Etätyöt"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "Uusi varmenne"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "Uusimisen vahvistus"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "Toiminto"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "Varastotoiminto valmis: "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "Varastotoiminto epäonnistui: "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "Valitse kelvollinen toiminto."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "Toiminto edellyttää, että varasto on irrotettu."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "Suoritetaan toimintoa {action} kohteelle {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "Käytä"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "Bucket"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "Tarkista"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "Anna kelvollinen tunnus, tyyppi ja lähdetiedoston polku."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "Tunnistetietojen tunnus"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "Tuodaan salattuja tunnistetietoja…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "Ei voi poistaa: varasto viittaa näihin tunnistetietoihin."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "Valitut tunnistetiedot ovat virheelliset."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "Tunnistetietojen tyyppi"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "Poistetaan tunnistetietoja; taustajärjestelmä tarkistaa viittaukset uudelleen…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "Valitse tunnistetiedot."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "Tunnistetiedot eivät ole enää käytettävissä."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "Tuo suojattuja tunnistetiedostostoja ja hallitse niiden elinkaarta."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "{provider}-määritys ladattu; tallenna muutokset lomakkeessa."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "Tallennetaan {provider}-määritystä…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "Toimintojen käytettävissä olevat etätiedosto- ja S3-varastot."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "Muokkaa määritystä"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "Päätepiste"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "Päätepisteen URL (valinnainen)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "Vie"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "Vietävä QCOW2-levykuva"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "Vie vanha P2V-paketti S3:sta"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "Viennin S3-lähdevarasto"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "Viety NFS-polku, SMB-jako tai SSHFS-polku"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "Viety polku tai resurssi"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "Tunnus: pienet kirjaimet, numerot ja yhdysmerkit"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "Tunniste"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "Tuo"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Tuo tunnistetiedot"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Tuo vanha P2V-paketti"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Tuonnin lähdevarasto"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Asennetut tunnistetiedot"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "Valitulla varastolla ei ole kelvollista tunnusta."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Etäinventaario"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "Suojattu known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Valitse known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Vanhan P2V:n yhteensopivuus"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Tuo vanhoja QCOW2-paketteja tiedostovarastosta; vie vanhoja paketteja S3:een."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Vanhan QCOW2:n tunniste"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Paikallinen varasto"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Varaston hallinta"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Tarkista, liitä, irrota, muokkaa tai poista olemassa olevia määrityksiä."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Liitä"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Liitostila"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Liitetty"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "liitetty ja varmennettu"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Nimi"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Uusi Feclora-levykuvan tunnus"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Kohde (valinnainen; tyhjä = paikallinen varasto)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V-tulos"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Käyttöoikeudet"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Portti"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Portin on oltava kokonaisluku."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Portin on oltava välillä 1–65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Etuliite"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Etuliite (valinnainen)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Palveluntarjoaja"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Tuntematon varaston palveluntarjoaja."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "Haetaan varastoja…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "Vain luku"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "Liitä vain luku -tilassa"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "Palautetaan P2V-seurantaa "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "Päivitä varastot"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "Päivitä inventaario"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "Alue"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "SSH-avaimet, known_hosts ja SMB-tunnistetiedot valitaan suojatuista tunnistetiedoista."
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "Virheellinen tunnus; palvelin ja etäpolku vaaditaan."
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "SSHFS-, NFS- ja SMB/CIFS-varastot"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "Poista"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "Poiston vahvistus"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "Poista kirjoittamalla täsmälleen: REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "Poista käyttämättömät tunnistetiedot"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "Poistaminen: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Korvaa olemassa olevat tunnistetiedot"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Korvaaminen"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Tulos"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Suorita varastotoiminto"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 tukee vain määrityksen tarkistamista tai poistamista."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3-tunnistetiedot"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Todennus viittaa aiemmin tuotuihin S3-tunnistetietoihin; tähän ei syötetä salaisuutta."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3-varaston tunnus"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "S3-määritys ladattu; tallenna muutokset S3-lomakkeessa."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Vain luku -S3-varasto"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3-varastot"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3-tunnus, alue, bucket ja tunnistetiedot vaaditaan ja niiden on oltava kelvollisia."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Tallennetaan S3-määritystä…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Tallenna määritys"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Tallenna S3-määritys"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Tallenna SSHFS-määritys"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "Valitse tunnistetiedot…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "Päivitä valitaksesi…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "Valitse varasto…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "Valitse varasto."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "Valitse S3-varasto…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Valitse S3-tunnistetiedot…"
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "Palvelin"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "Palvelin tai osoite"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Suojatut SMB-tunnistetiedot"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "Valitse SMB-tunnistetiedot…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS edellyttää käyttäjänimeä ja salattuja tunnistetietoja."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Lähdetiedosto"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Suojatun lähdetiedoston polku"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "Lähteen QCOW2-levykuva"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Suojattu SSH-avain"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "Valitse SSH-avain…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB-portti (valinnainen)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB-käyttäjä"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS edellyttää käyttäjänimeä, yksityistä avainta ja suojattua known_hosts-tiedostoa."
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "Varaston tila"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Käytettävissä olevat varastot: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Salatut systemd-tunnistetiedot"
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "Tyyppi"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "Irrota"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Irrota ja varmista irrotettu tila ennen muokkaamista."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "Liitettyä määritystä ei voi muokata; irrota se ensin."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Varaston voi irrottaa vain, kun sen liitosidentiteetti on varmennettu."
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "Käyttäjä"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "Varmennettu"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3245,19 +3245,19 @@ msgstr "Tietovarastot"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Varastoja ei voitu ladata: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "Ladataan tiedosto- ja S3-varastoja…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "Varasto"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "Pyynnön tila"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,59 +3265,59 @@ msgstr "Palautusprofiilit"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "Tulos"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Peruutus"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "Peruuta PXE-vastaus"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Kierron vahvistus"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "Kierrä TLS-avainta"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Tallenna asetukset ja jatka"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Kieltä ei voitu tallentaa:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Tätä näyttöä ei ole vielä siirretty. Sen toiminnot ovat edelleen käytettävissä tuotantokäyttöliittymässä."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Salaisuuden toimitus"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Osiot"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Valitse liitäntä, jolla on IPv4-osoite."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Valitse varasto…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Valitse palvelimen liitäntä ja IPv4-osoite."
 
 #. English source: Server configuration
 msgid "server"
@@ -3325,167 +3325,167 @@ msgstr "Palvelimen määritys"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Palvelimen hallinta, TLS, PXE, vastausten julkaisu/peruutus ja age-vastaanottajien hallinta."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Palvelimen hallintavirhe:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Anna asiakkaan vastaanottajainventaarion polku."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Anna suojattu vientihakemisto."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Palvelin- ja asiakasroolien saatavuus."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE-palvelut, TLS-identiteetti ja toimintakunto"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Alkuasetukset ja ylläpitotoiminnot, jotka on suojattu täsmällisellä vahvistuksella"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Identiteetti ja TLS-varmenteet"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Palvelimen liitäntä"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Ladataan liitäntöjä…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Palvelimen vastaanottajat"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Valitse aktiivinen liitäntä/osoite…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Palvelimen tila"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Palvelimen tilaa ei voitu hakea: "
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Palvelut"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Käynnistä PXE-palvelut"
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Tila"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Paikallisen rajapinnan ilmoittama tila."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Pysäytä PXE-palvelut"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Tallennuslaitteiden tunnistus"
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Yhteenveto"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Varmenne"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Asiakas: määritetty"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Asiakas määritetty"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Asiakas: ei määritetty"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Isäntä"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Liitäntä"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Ei"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Ei lisätietoja"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "Rajapinta ei ilmoittanut palveluita."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "Rajapinta ei ilmoittanut palveluita eikä varmenteita."
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Järjestelmä"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Haetaan järjestelmän tilaa…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Haetaan määritystä…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Haetaan palveluita…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Palvelin: määritetty"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Palvelin määritetty"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Palvelin: ei määritetty"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Palvelu"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Kyllä"
 
 #. English source: System
 msgid "system"
@@ -3493,35 +3493,35 @@ msgstr "Järjestelmä"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Etuoikeutetun taustajärjestelmän havaitsema järjestelmän tila, palvelut ja varmenteet."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Määritys, palvelut ja varmenteet"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Järjestelmän ja palveluiden tilan erittely."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Järjestelmän identiteetti"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Etuoikeutetun taustajärjestelmän tiedot; tämä näkymä ei muuta määrityksiä."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Järjestelmäpalvelut"
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Järjestelmän tila"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Järjestelmän yhteenveto"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,28 +3533,28 @@ msgstr "Avaa root-pääte"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Pääkäyttäjän päätelaitteen pyyntö lähetetty."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS-uusiminen"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Kirjoita täsmälleen RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Kirjoita täsmälleen ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Valvomattomat PXE-vastaukset"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Validoi profiili"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Validoinnin tulos"
