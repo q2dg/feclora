@@ -652,9 +652,14 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
                 st_dev=info.st_dev, st_ino=info.st_ino,
             )
+            def fake_lstat(candidate):
+                if Path(candidate) == status_path:
+                    return root_owned_info
+                raise FileNotFoundError(candidate)
+
             with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
                 with mock.patch("feclora.deployment.client_service._ensure_directory"):
-                    with mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info):
+                    with mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
                         with mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
                             mark_client_job_interrupted(JOB_ID)
             status = json.loads(status_path.read_text(encoding="utf-8"))
@@ -679,9 +684,14 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
                 st_dev=info.st_dev, st_ino=info.st_ino,
             )
+            def fake_lstat(candidate):
+                if Path(candidate) == status_path:
+                    return root_owned_info
+                raise FileNotFoundError(candidate)
+
             with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
                 with mock.patch("feclora.deployment.client_service._ensure_directory"):
-                    with mock.patch("feclora.deployment.client_service.os.lstat", return_value=root_owned_info):
+                    with mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
                         with mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
                             mark_client_job_interrupted(JOB_ID)
             self.assertEqual(json.loads(status_path.read_text(encoding="utf-8")), original)
@@ -706,12 +716,50 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
                 with mock.patch("feclora.deployment.client_service._ensure_directory"):
                     with mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
-                        mark_client_job_interrupted(JOB_ID)
+                        with mock.patch("feclora.deployment.client_service.os.fstat", return_value=root_owned_info):
+                            mark_client_job_interrupted(JOB_ID)
             status_path = root / f"{JOB_ID}.status.json"
             status = json.loads(status_path.read_text(encoding="utf-8"))
             self.assertEqual(status["phase"], "interrupted")
             self.assertFalse(status["success"])
             self.assertIn("before its initial status", status["detail"])
+            self.assertFalse(request_path.exists())
+
+    def test_process_exit_removes_request_left_after_initial_status_was_written(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            request_path = root / f"{JOB_ID}.request.json"
+            status_path = root / f"{JOB_ID}.status.json"
+            request_path.write_text(json.dumps({"schema_version": 1, "job_id": JOB_ID}), encoding="utf-8")
+            request_path.chmod(0o600)
+            status_path.write_text(json.dumps({
+                "schema_version": 1, "job_id": JOB_ID,
+                "phase": "connecting", "success": None, "detail": "connecting",
+            }), encoding="utf-8")
+            status_path.chmod(0o600)
+            real_lstat = os.lstat
+            real_fstat = os.fstat
+
+            def root_owned(info):
+                return SimpleNamespace(
+                    st_mode=info.st_mode, st_uid=0, st_size=info.st_size,
+                    st_dev=info.st_dev, st_ino=info.st_ino, st_nlink=info.st_nlink,
+                )
+
+            def fake_lstat(candidate):
+                return root_owned(real_lstat(candidate))
+
+            def fake_fstat(fd):
+                return root_owned(real_fstat(fd))
+
+            with mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root):
+                with mock.patch("feclora.deployment.client_service._ensure_directory"):
+                    with mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat):
+                        with mock.patch("feclora.deployment.client_service.os.fstat", side_effect=fake_fstat):
+                            mark_client_job_interrupted(JOB_ID)
+            status = json.loads(status_path.read_text(encoding="utf-8"))
+            self.assertEqual(status["phase"], "interrupted")
+            self.assertFalse(status["success"])
             self.assertFalse(request_path.exists())
 
     def test_process_exit_without_client_status_is_a_noop(self):
