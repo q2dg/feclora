@@ -2253,11 +2253,11 @@ msgstr "PXE answer 用のリポジトリを読み込めませんでした: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "リポジトリー、UUID、相対パスを選択してください。"
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "取り消す answer の UUID を入力してください。"
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
@@ -2329,75 +2329,75 @@ msgstr "PXE プロファイルを検証中…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "現在の状態を再照会"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "照会中"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "age リクエストを照会中…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "設定を照会中…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "レコードを照会中…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "サーバー状態を照会中…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "状態、PXE、インターフェースを照会中…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "サービスを照会中…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "システム状態を照会中…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "読み取り可能なレコード"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "インベントリーを読み込み中…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "レコード"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "影響を受けるレコード"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "ジョブ"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "保留中"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "進行状況"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "復旧済み"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "ソース"
 
 #. English source: State
 msgid "recovery_col_state"

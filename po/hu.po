@@ -2253,11 +2253,11 @@ msgstr "Nem sikerült betölteni a PXE-válaszok tárolóit: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "Válasszon tárolót, UUID-t és relatív elérési utat."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "Adja meg a visszavonandó válasz UUID-jét."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
@@ -2329,75 +2329,75 @@ msgstr "PXE-profil ellenőrzése…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "Aktuális állapot újbóli lekérdezése"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "Lekérdezés"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "Age-kérés lekérdezése…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "Konfiguráció lekérdezése…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "Rekordok lekérdezése…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "Kiszolgáló állapotának lekérdezése…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "Állapot, PXE és interfészek lekérdezése…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "Szolgáltatások lekérdezése…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "Rendszerállapot lekérdezése…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "Olvasható rekordok"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "Leltár beolvasása…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "Rekordok"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "Érintett rekordok"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "Feladat"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "Függőben"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "Folyamat"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "Helyreállítva"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "Forrás"
 
 #. English source: State
 msgid "recovery_col_state"

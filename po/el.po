@@ -2253,11 +2253,11 @@ msgstr "Αδυναμία φόρτωσης αποθετηρίων για απαν
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "Επιλέξτε αποθετήριο, UUID και σχετική διαδρομή."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "Εισαγάγετε το UUID της απάντησης προς ανάκληση."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
@@ -2329,75 +2329,75 @@ msgstr "Επικύρωση προφίλ PXE…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "Ερώτημα τρέχουσας κατάστασης ξανά"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "Ερώτημα"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "Ερώτημα αίτησης age…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "Ερώτημα διαμόρφωσης…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "Ερώτημα εγγραφών…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "Ερώτημα κατάστασης διακομιστή…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "Ερώτημα κατάστασης, PXE και διεπαφών…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "Ερώτημα υπηρεσιών…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "Ερώτημα κατάστασης συστήματος…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "Αναγνώσιμες εγγραφές"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "Ανάγνωση απογραφής…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "Εγγραφές"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "Επηρεαζόμενες εγγραφές"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "Εργασία"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "Σε αναμονή"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "Πρόοδος"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "Ανακτήθηκαν"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "Πηγή"
 
 #. English source: State
 msgid "recovery_col_state"
