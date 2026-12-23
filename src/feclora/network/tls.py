@@ -27,15 +27,15 @@ def connect_tls(
 ) -> ssl.SSLSocket:
     """Connect to a TLS server, polling cancellation during the TCP connect phase."""
     if (isinstance(timeout, bool) or not isinstance(timeout, (int, float))
-            or not math.isfinite(timeout) or not 0 < timeout <= 3600):
+            or not 0 < timeout <= 3600 or not math.isfinite(timeout)):
         raise ValueError("connection timeout must be finite, positive and at most one hour")
     if (isinstance(io_timeout, bool) or not isinstance(io_timeout, (int, float))
-            or not math.isfinite(io_timeout) or not 0 < io_timeout <= 86400):
+            or not 0 < io_timeout <= 86400 or not math.isfinite(io_timeout)):
         raise ValueError("TLS I/O timeout must be finite, positive and at most 24 hours")
     if (isinstance(connect_poll_interval, bool)
             or not isinstance(connect_poll_interval, (int, float))
-            or not math.isfinite(connect_poll_interval)
-            or not 0.05 <= connect_poll_interval <= 5.0):
+            or not 0.05 <= connect_poll_interval <= 5.0
+            or not math.isfinite(connect_poll_interval)):
         raise ValueError("connection polling interval must be finite and between 0.05 and 5 seconds")
     if isinstance(port, bool) or not isinstance(port, int) or not 1 <= port <= 65535:
         raise ValueError("TLS server port must be an integer between 1 and 65535")
