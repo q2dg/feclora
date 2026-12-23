@@ -113,7 +113,7 @@ def accept_tls(
 ) -> ssl.SSLSocket:
     """Accept a TLS connection after the Client validates the Server certificate."""
     if (isinstance(io_timeout, bool) or not isinstance(io_timeout, (int, float))
-            or not math.isfinite(io_timeout) or not 0 < io_timeout <= 86400):
+            or not 0 < io_timeout <= 86400 or not math.isfinite(io_timeout)):
         raise ValueError("TLS I/O timeout must be finite, positive and at most 24 hours")
     try:
         accepted_socket.settimeout(io_timeout)
