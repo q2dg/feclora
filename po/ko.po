@@ -2821,63 +2821,63 @@ msgstr "보호된 자격 증명 파일을 가져오고 수명 주기를 관리�
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "{provider} 정의를 불러왔습니다. 양식에서 변경 사항을 저장하세요."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "{provider} 정의 저장 중…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "작업에 사용할 수 있는 원격 파일 및 S3 저장소."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "정의 편집"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "엔드포인트"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "엔드포인트 URL(선택 사항)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "내보내기"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "내보낼 QCOW2 이미지"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "S3에서 레거시 P2V 번들 내보내기"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "내보낼 원본 S3 저장소"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "내보낸 NFS 경로, SMB 공유 또는 SSHFS 경로"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "내보낸 경로 또는 리소스"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "ID: 소문자, 숫자 및 하이픈"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "식별자"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "가져오기"
 
 #. English source: Import credential
 msgid "repo_import_credential"
