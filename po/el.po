@@ -1117,11 +1117,11 @@ msgstr "Λήψη στο ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Το σύστημα υποστήριξης επέστρεψε μη έγκυρα δεδομένα λήψης."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Αδυναμία λήψης αρχείου: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
@@ -1205,35 +1205,35 @@ msgstr "Φόρτωση καταλόγου"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Ερώτημα για διαθέσιμες εικόνες στο επιλεγμένο αποθετήριο."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Φόρτωση εικόνων δίσκου…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Φόρτωση αποθετηρίων…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Τοπικό αποθετήριο"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Το σύστημα υποστήριξης δεν επέστρεψε operation_id."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Δεν υπάρχουν εικόνες δίσκου"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Αυτό το αποθετήριο δεν περιέχει ακόμη επιθεωρήσιμες εικόνες δίσκου."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Δεν υπάρχουν διαθέσιμες εικόνες"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
