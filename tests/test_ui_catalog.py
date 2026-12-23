@@ -268,13 +268,13 @@ class UICatalogTests(unittest.TestCase):
             "set_text": r'\.set_text\("([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\s[^"]*)"',
             "set_placeholder_text": r'\.set_placeholder_text\("([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\s[^"]*)"',
             "set_label": r'\.set_label\("([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\s[^"]*)"',
-            "set_text multiline": r'\\.set_text\\(\\s*"([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\\s[^"]*)',
-            "set_placeholder_text multiline": r'\\.set_placeholder_text\\(\\s*"([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\\s[^"]*)',
-            "set_description": r'\\.set_description\\(\\s*"([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\\s[^"]*)',
-            "add_action label": r'add_action\\([^,\\n]+,\\s*"([^"]*\\s[^"]*)"',
-            "Gtk.StringList literal labels": r'Gtk\\.StringList\\.new\\(\\[\\s*"([^"]*\\s[^"]*)',
-            "history literal headings": r"self\\._history_page\\([^,]+,\\s*\\([^)]*[\"'][^\"']*\\s[^\"']*[\"']",
-            "enumerate literal headings": r"enumerate\\(\\([^)]*[\"'][^\"']*\\s[^\"']*[\"'][^)]*\\)",
+            "set_text multiline": r'\.set_text\(\s*"([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\s[^"]*)',
+            "set_placeholder_text multiline": r'\.set_placeholder_text\(\s*"([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\s[^"]*)',
+            "set_description": r'\.set_description\(\s*"([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\s[^"]*)',
+            "add_action label": r'add_action\([^,\n]+,\s*"([^"]*\s[^"]*)"',
+            "Gtk.StringList literal labels": r'Gtk\.StringList\.new\(\[\s*"([^"]*\s[^"]*)',
+            "history literal headings": r"self\._history_page\([^,]+,\s*\([^)]*[\"'][^\"']*\s[^\"']*[\"']",
+            "enumerate literal headings": r"enumerate\(\([^)]*[\"'][^\"']*\s[^\"']*[\"'][^)]*\)",
 
         }
         violations = {}
