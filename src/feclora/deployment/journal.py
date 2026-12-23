@@ -264,6 +264,15 @@ class DeploymentJournal:
             "operator_reconciled": {"failed"},
         }
         for index, event in enumerate(events):
+            timestamp = event.get("timestamp")
+            if not isinstance(timestamp, str):
+                raise DeploymentJournalError("journal event has no valid timestamp")
+            try:
+                parsed_timestamp = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise DeploymentJournalError("journal event has an invalid timestamp") from exc
+            if parsed_timestamp.tzinfo is None or parsed_timestamp.utcoffset() is None:
+                raise DeploymentJournalError("journal event timestamp must include a timezone")
             event_kind = event.get("event")
             recorded_job_state = event.get("job_state")
             if (not isinstance(event_kind, str)
