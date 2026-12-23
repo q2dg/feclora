@@ -2437,67 +2437,67 @@ msgstr "Průběh, zbývající bajty a částečné výsledky obnovy."
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
-msgstr ""
+msgstr "Dotazování na úlohy obnovy…"
 
 #. English source: Could not query recovery jobs
 msgid "recovery_read_failed"
-msgstr ""
+msgstr "Nelze zjistit úlohy obnovy"
 
 #. English source: Could not query ddrescue jobs: 
 msgid "recovery_read_failed_desc"
-msgstr ""
+msgstr "Nelze zjistit úlohy ddrescue: "
 
 #. English source: Reading ddrescue jobs…
 msgid "recovery_reading"
-msgstr ""
+msgstr "Načítání úloh ddrescue…"
 
 #. English source: Refresh recoveries
 msgid "recovery_refresh_button"
-msgstr ""
+msgstr "Obnovit obnovy"
 
 #. English source: Refresh history
 msgid "recovery_refresh_title"
-msgstr ""
+msgstr "Obnovit historii"
 
 #. English source: Recovery status
 msgid "recovery_status"
-msgstr ""
+msgstr "Stav obnovy"
 
 #. English source: Persistent ddrescue jobs and their mapfiles.
 msgid "recovery_status_desc"
-msgstr ""
+msgstr "Trvalé úlohy ddrescue a jejich soubory mapfile."
 
 #. English source: Job summary
 msgid "recovery_summary"
-msgstr ""
+msgstr "Souhrn úlohy"
 
 #. English source: Recovery jobs
 msgid "recovery_summary_count"
-msgstr ""
+msgstr "Úlohy obnovy"
 
 #. English source: Refresh
 msgid "refresh"
-msgstr ""
+msgstr "Obnovit"
 
 #. English source: Refresh age inventory
 msgid "refresh_age_inventory"
-msgstr ""
+msgstr "Obnovit inventář age"
 
 #. English source: Refresh history
 msgid "refresh_history"
-msgstr ""
+msgstr "Obnovit historii"
 
 #. English source: Refresh inventory
 msgid "refresh_inventory"
-msgstr ""
+msgstr "Obnovit inventář"
 
 #. English source: Refresh recipients
 msgid "refresh_recipients"
-msgstr ""
+msgstr "Obnovit příjemce"
 
 #. English source: Refresh status
 msgid "refresh_status"
-msgstr ""
+msgstr "Obnovit stav"
 
 #. English source: Action
 msgid "remote_job_action"
