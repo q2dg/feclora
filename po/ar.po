@@ -1757,63 +1757,63 @@ msgstr "التقدم"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "جارٍ الاستعلام عن العمليات…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "تعذرت قراءة سجل العمليات: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "تعذرت قراءة السجل"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "جارٍ قراءة السجل الدائم…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "تحديث السجل"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "تحديث السجل التاريخي"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "العمليات المسجلة"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "العمليات المسجلة"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "تُعرض الحالات الفارغة والنتائج بشكل منفصل."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "طلب الإلغاء"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "حدد عملية…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "لا توجد عمليات مسجلة"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "حدد عملية مسجلة."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "الحالة"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "حالة السجل"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
