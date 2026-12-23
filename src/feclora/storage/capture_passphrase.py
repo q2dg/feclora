@@ -99,9 +99,8 @@ def consume(operation_id: str, *, timeout: float = 120.0, poll_interval: float =
             if (path_info.st_dev, path_info.st_ino) != (info.st_dev, info.st_ino):
                 raise CapturePassphraseError("volatile passphrase changed while being consumed")
             if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
-                    or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024
-                    or info.st_nlink != 1):
-                raise CapturePassphraseError("volatile passphrase file has unsafe type, owner, links, mode or size")
+                    or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024):
+                raise CapturePassphraseError("volatile passphrase file has unsafe type, owner, mode or size")
             chunks = []
             total = 0
             while True:
