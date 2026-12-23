@@ -2121,311 +2121,311 @@ msgstr "Résultat"
 
 #. English source: Save single-use profile
 msgid "profile_save_one_time"
-msgstr ""
+msgstr "Enregistrer le profil à usage unique"
 
 #. English source: Saved profile
 msgid "profile_saved"
-msgstr ""
+msgstr "Profil enregistré"
 
 #. English source: Persisted profiles: {count}. They are single-use and are not executed when created.
 msgid "profile_saved_count"
-msgstr ""
+msgstr "Profils persistés : {count}. Ils sont à usage unique et ne sont pas exécutés lors de leur création."
 
 #. English source: Profile saved, not armed or executed: 
 msgid "profile_saved_not_armed_prefix"
-msgstr ""
+msgstr "Profil enregistré, non armé et non exécuté : "
 
 #. English source: Saving profile; it is not armed or executed yet…
 msgid "profile_saving"
-msgstr ""
+msgstr "Enregistrement du profil ; il n’est pas encore armé ni exécuté…"
 
 #. English source: Select a RAW disk image…
 msgid "profile_select_raw_image"
-msgstr ""
+msgstr "Sélectionnez une image disque RAW…"
 
 #. English source: Select a saved profile.
 msgid "profile_select_saved"
-msgstr ""
+msgstr "Sélectionnez un profil enregistré."
 
 #. English source: Select a repository, RAW image and disk with stable identity.
 msgid "profile_select_source_target"
-msgstr ""
+msgstr "Sélectionnez un dépôt, une image RAW et un disque avec une identité stable."
 
 #. English source: Source and destination
 msgid "profile_source_target"
-msgstr ""
+msgstr "Source et destination"
 
 #. English source: Select a persisted RAW image and a disk with stable physical identity.
 msgid "profile_source_target_desc"
-msgstr ""
+msgstr "Sélectionnez une image RAW persistée et un disque doté d’une identité physique stable."
 
 #. English source: Start restore
 msgid "profile_start_restore"
-msgstr ""
+msgstr "Démarrer la restauration"
 
 #. English source: Returned status belongs to another operation; the query will be retried.
 msgid "profile_status_mismatch"
-msgstr ""
+msgstr "L’état renvoyé appartient à une autre opération ; la requête sera réessayée."
 
 #. English source: Could not query status; keep the job ID: 
 msgid "profile_status_query_failed_prefix"
-msgstr ""
+msgstr "Impossible d’interroger l’état ; conservez l’ID de tâche : "
 
 #. English source: Destination disk
 msgid "profile_target_disk"
-msgstr ""
+msgstr "Disque de destination"
 
 #. English source: Requires WWN or serial number.
 msgid "profile_target_identity"
-msgstr ""
+msgstr "Nécessite un WWN ou un numéro de série."
 
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
-msgstr ""
+msgstr "Répertoire d’exportation protégé du serveur"
 
 #. English source: Proxy DHCP (existing network)
 msgid "proxy_dhcp"
-msgstr ""
+msgstr "DHCP proxy"
 
 #. English source: Publication
 msgid "publication"
-msgstr ""
+msgstr "Publication"
 
 #. English source: Validate and publish PXE answer
 msgid "publish_validate_pxe"
-msgstr ""
+msgstr "Valider et publier la réponse PXE"
 
 #. English source: Published answer UUID
 msgid "published_answer_uuid"
-msgstr ""
+msgstr "UUID de la réponse publiée"
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Impossible de transmettre la phrase secrète age : "
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "Aucune phrase secrète age en attente."
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "Cet environnement n’est pas un client Live PXE sans surveillance."
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "La phrase secrète a déjà été transmise au worker PXE."
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "Saisissez la phrase secrète age en attente."
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "Impossible d’interroger la demande age : "
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "Interrogation de l’état de la demande age…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "Le worker PXE attend une phrase secrète age à usage unique."
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "Indiquez le chemin du fichier JSON local."
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "Impossible de terminer l’opération de réponse PXE : "
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "Impossible de préparer la publication : "
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "Le backend validera la réponse et l’état PXE actif avant la publication…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "Impossible de charger les dépôts pour les réponses PXE : "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "Sélectionnez un dépôt, un UUID et un chemin relatif."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "Saisissez l’UUID de la réponse à révoquer."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "Révocation de la réponse PXE et du script iPXE…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "Le fichier doit avoir une taille comprise entre 1 octet et 64 Kio."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "Indiquez une URL HTTP/HTTPS et l’UUID de la tâche."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "Définir, valider, publier et révoquer les réponses d’installation"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "Définissez et validez le profil réseau avant de démarrer les services"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "Le port, la limite de clients et la durée doivent être des entiers."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "Échec de la validation du profil PXE : "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "Services PXE"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "Erreur des services PXE : "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "Démarrer PXE"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "Démarrage des services PXE…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "Arrêter PXE"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "Arrêt des services PXE…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "Profil PXE non validé."
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "Validez un profil PXE avant de démarrer les services."
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "Le profil validé n’a pas été conservé ; validez-le à nouveau."
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "Validation du profil PXE…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "Interroger à nouveau l’état actuel"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "Interrogation en cours"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "Interrogation de la demande age…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "Interrogation de la configuration…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "Interrogation des enregistrements…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "Interrogation de l’état du serveur…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "Interrogation de l’état du serveur, de PXE et des interfaces…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "Interrogation des services…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "Interrogation de l’état du système…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "Enregistrements lisibles"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "Lecture de l’inventaire…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "Enregistrements"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "Enregistrements concernés"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "Tâche"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "En attente"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "Progression"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "Récupéré"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "Source"
 
 #. English source: State
 msgid "recovery_col_state"
-msgstr ""
+msgstr "État"
 
 #. English source: Persistent ddrescue jobs. Mapfiles allow interrupted recoveries to resume.
 msgid "recovery_description"
-msgstr ""
+msgstr "Tâches ddrescue persistantes. Les mapfiles permettent de reprendre les récupérations interrompues."
 
 #. English source: No recovery jobs
 msgid "recovery_empty"
-msgstr ""
+msgstr "Aucune tâche de récupération"
 
 #. English source: Persistent ddrescue jobs will appear here.
 msgid "recovery_empty_desc"
-msgstr ""
+msgstr "Les tâches ddrescue persistantes apparaîtront ici."
 
 #. English source: Do not resume or repeat affected jobs until manual inspection.
 msgid "recovery_inspection_desc"
-msgstr ""
+msgstr "Ne reprenez ni ne répétez les tâches concernées avant une inspection manuelle."
 
 #. English source: Inspection errors
 msgid "recovery_inspection_errors"
-msgstr ""
+msgstr "Erreurs d’inspection"
 
 #. English source: interrupted jobs retain their mapfile for resumption
 msgid "recovery_interrupted_hint"
-msgstr ""
+msgstr "les tâches interrompues conservent leur mapfile pour permettre leur reprise"
 
 #. English source: ddrescue jobs
 msgid "recovery_jobs"
@@ -2433,39 +2433,39 @@ msgstr "Récupérations ddrescue"
 
 #. English source: Progress, pending bytes and partial recovery results.
 msgid "recovery_jobs_desc"
-msgstr ""
+msgstr "Progression, octets en attente et résultats partiels de récupération."
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
-msgstr ""
+msgstr "Interrogation des tâches de récupération…"
 
 #. English source: Could not query recovery jobs
 msgid "recovery_read_failed"
-msgstr ""
+msgstr "Impossible d’interroger les tâches de récupération"
 
 #. English source: Could not query ddrescue jobs: 
 msgid "recovery_read_failed_desc"
-msgstr ""
+msgstr "Impossible d’interroger les tâches ddrescue : "
 
 #. English source: Reading ddrescue jobs…
 msgid "recovery_reading"
-msgstr ""
+msgstr "Lecture des tâches ddrescue…"
 
 #. English source: Refresh recoveries
 msgid "recovery_refresh_button"
-msgstr ""
+msgstr "Actualiser les récupérations"
 
 #. English source: Refresh history
 msgid "recovery_refresh_title"
-msgstr ""
+msgstr "Actualiser l’historique"
 
 #. English source: Recovery status
 msgid "recovery_status"
-msgstr ""
+msgstr "État de la récupération"
 
 #. English source: Persistent ddrescue jobs and their mapfiles.
 msgid "recovery_status_desc"
-msgstr ""
+msgstr "Tâches ddrescue persistantes et leurs mapfiles."
 
 #. English source: Job summary
 msgid "recovery_summary"
