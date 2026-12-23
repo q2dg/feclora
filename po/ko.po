@@ -5,35 +5,35 @@ msgstr "Language: ko\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "작업"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "영향을 받은 레코드"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "서버 내보내기, 클라이언트 인벤토리 및 일회용 암호 구문 전달"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "age 암호화 및 수신자"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "age 암호 구문"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "age 암호 구문 요청"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "응답 ID"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "응답 소스"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,191 +49,191 @@ msgstr "키보드 배열을 적용했습니다."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "선택한 레이아웃 적용"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "키보드 레이아웃 적용 중…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "탐색으로 돌아가기"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr ".iso 파일의 절대 경로를 입력하세요."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "age 암호 구문을 전달할 수 없습니다. 취소를 요청했습니다: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "age 수신자로 암호화"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "수신자 암호화"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "일회용 age 암호 구문( RAW 디스크 전용)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "age 암호 구문이 작업에 전달되었습니다."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "기본 ISO의 절대 경로"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr "/absolute/path/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "증분 캡처 및 스트림 수신을 위한 절대 경로입니다."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "절대 Btrfs 하위 볼륨 경로와 유효한 스트림 식별자를 입력하세요."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Btrfs 하위 볼륨의 절대 경로"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Btrfs 하위 볼륨(수동 경로)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "마운트된 Btrfs 대상 디렉터리"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "배포 번들 빌드"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "복구 ISO 빌드"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "번들 이름"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "번들 이름을 입력하세요."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "활성 작업 취소"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "취소를 요청할 수 없습니다. 작업이 아직 활성 상태일 수 있습니다: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "취소가 요청되었습니다. 쓰기 작업으로 대상이 부분적으로 변경될 수 있습니다."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Btrfs 하위 볼륨 캡처"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "전체 디스크 캡처"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "논리 볼륨 캡처"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "파티션 캡처"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "가상 QCOW2 디스크 캡처(P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Stratis 파일 시스템 캡처"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "디스크 복제"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "파티션 복제"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "복제할 원본 디스크"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "호환되는 이미지를 선택하세요."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "호환되는 대상을 선택하세요."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "압축"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "확인 및 생성"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "파괴적 작업에는 대상과 연결된 정확한 확인 문구가 필요합니다."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "정확히 입력하세요: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "정확한 문구를 표시하려면 대상 또는 이미지를 선택하세요"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "ddrescue 복구"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "배포 번들 빌드"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob(JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "잘못된 DeploymentJob JSON: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob은 JSON 객체여야 합니다."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "로컬 캡처, 복원 및 복제 작업입니다. 파괴적 쓰기에는 대상에 대한 정확한 확인이 필요합니다."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "파괴적 작업 확인"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
