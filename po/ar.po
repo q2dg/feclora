@@ -857,67 +857,67 @@ msgstr "اختر وجهة محلية بعد فحص الخادم"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "اختر وجهة محلية وواجهة IPv4 نشطة."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "خادم Feclora"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "مضيف خادم Feclora أو عنوانه"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "فحص الخادم"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "أدخل الخادم ومعرّف UUID للمهمة وواجهة IPv4 نشطة."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "بدء عملية العميل"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "جارٍ بدء العميل؛ سيعيد النظام الخلفي التحقق من الهوية والوجهة والتأكيد…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "الحالة"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "جارٍ الاستعلام عن حالة العميل…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "العميل"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "المهمة"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "الحالة"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "تم التحقق من TLS وهوية الخادم؛ لم تبدأ أي عملية."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "جارٍ التحقق من TLS وهوية الخادم…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "النقل والحماية"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "اكتب حرفيًا: "
 
 #. English source: Configuration status
 msgid "configuration_status"

@@ -857,67 +857,67 @@ msgstr "Po kontrole serveru vyberte místní cíl"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Vyberte místní cíl a aktivní rozhraní IPv4."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Server Feclora"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Hostitel nebo adresa serveru Feclora"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Kontrola serveru"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Zadejte server, UUID úlohy a aktivní rozhraní IPv4."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Spustit operaci klienta"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Spouštění klienta; backend znovu ověří identitu, cíl a potvrzení…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Stav"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Dotazování na stav klienta…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Klient"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Úloha"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Stav"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "TLS a identita serveru ověřeny; nebyla spuštěna žádná operace."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "Ověřování TLS a identity serveru…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Přenos a ochrana"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Zadejte přesně: "
 
 #. English source: Configuration status
 msgid "configuration_status"

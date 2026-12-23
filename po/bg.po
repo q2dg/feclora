@@ -857,67 +857,67 @@ msgstr "Изберете локална цел след проверка на с
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Изберете локална цел и активен IPv4 интерфейс."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Feclora сървър"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Хост или адрес на Feclora сървър"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Проверка на сървъра"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Въведете сървъра, UUID на задачата и активен IPv4 интерфейс."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Стартиране на клиентска операция"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Стартиране на клиента; бекендът ще провери отново самоличността, целта и потвърждението…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Състояние"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Заявка за състоянието на клиента…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Клиент"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Задача"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Състояние"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "TLS и самоличността на сървъра са проверени; не е стартирана операция."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "Проверка на TLS и самоличността на сървъра…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Прехвърляне и защита"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Въведете точно: "
 
 #. English source: Configuration status
 msgid "configuration_status"
