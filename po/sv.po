@@ -2737,507 +2737,507 @@ msgstr "Fjärrjobb"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "Förnya certifikat"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "Bekräftelse av förnyelse"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "Åtgärd"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "Arkivåtgärden slutfördes: "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "Arkivåtgärden misslyckades: "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "Välj en giltig åtgärd."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "Åtgärden kräver att arkivet är avmonterat."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "Kör {action} för {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "Tillämpa"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "Bucket"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "Kontrollera"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "Ange ett giltigt ID, typ och sökväg till källfilen."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "Autentiseringsuppgifts-ID"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "Importerar krypterade autentiseringsuppgifter…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "Kan inte ta bort: autentiseringsuppgiften används av ett arkiv."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "De valda autentiseringsuppgifterna är ogiltiga."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "Typ av autentiseringsuppgift"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "Tar bort autentiseringsuppgift; backend kontrollerar referenserna igen…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "Välj autentiseringsuppgift."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "Autentiseringsuppgiften är inte längre tillgänglig."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "Importera skyddade filer med autentiseringsuppgifter och hantera deras livscykel."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "Definitionen {provider} har lästs in; spara ändringarna i formuläret."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "Sparar definitionen {provider}…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "Fjärrarkiv för filer och S3 som är tillgängliga för åtgärder."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "Redigera definition"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "Slutpunkt"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "URL till slutpunkt (valfri)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "Exportera"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "QCOW2-avbildning att exportera"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "Exportera äldre P2V-paket från S3"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "S3-källarkiv för export"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "Exporterad NFS-sökväg, SMB-resurs eller SSHFS-sökväg"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "Exporterad sökväg eller resurs"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "ID: gemener, siffror och bindestreck"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "Identifierare"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "Importera"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Importera autentiseringsuppgift"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Importera äldre P2V-paket"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Källarkiv för import"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Installerad autentiseringsuppgift"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "Det valda arkivet saknar ett giltigt ID."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Fjärrinventering"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "Skyddad known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Välj known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Kompatibilitet med äldre P2V"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Importera äldre QCOW2-paket från ett filarkiv; exportera äldre paket från S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Äldre QCOW2-identifierare"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Lokalt arkiv"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Arkivhantering"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Kontrollera, montera, avmontera, redigera eller ta bort befintliga definitioner."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Montera"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Monteringsläge"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Monterad"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "monterat och verifierat"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Namn"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Nytt Feclora-avbildnings-ID"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Mål (valfritt; tomt = lokalt arkiv)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V-resultat"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Behörigheter"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Port"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Porten måste vara ett heltal."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Porten måste vara mellan 1 och 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Prefix"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Prefix (valfritt)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Leverantör"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Okänd arkivleverantör."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "Hämtar arkiv…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "Skrivskyddat"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "Montera skrivskyddat"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "Återställer P2V-spårning "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "Uppdatera arkiv"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "Uppdatera inventering"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "Region"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "SSH-nycklar, known_hosts och SMB-autentiseringsuppgifter väljs bland skyddade autentiseringsuppgifter."
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "Ogiltigt ID; server och fjärrsökväg krävs."
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "SSHFS-, NFS- och SMB/CIFS-arkiv"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "Ta bort"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "Bekräftelse av borttagning"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "Skriv exakt för att ta bort: REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "Ta bort autentiseringsuppgift utan referenser"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "För att ta bort: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Ersätt befintlig autentiseringsuppgift"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Ersättning"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Resultat"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Kör arkivåtgärd"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 stöder endast kontroll eller borttagning av dess definition."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3-autentiseringsuppgift"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Autentiseringen hänvisar till en tidigare importerad S3-autentiseringsuppgift; ingen hemlighet anges här."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3-arkiv-ID"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "S3-definitionen har lästs in; spara ändringarna i S3-formuläret."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Skrivskyddat S3-arkiv"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3-arkiv"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3-ID, region, bucket och autentiseringsuppgift krävs och måste vara giltiga."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Sparar S3-definition…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Spara definition"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Spara S3-definition"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Spara SSHFS-definition"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "Välj autentiseringsuppgift…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "Uppdatera för att välja…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "Välj arkiv…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "Välj ett arkiv."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "Välj S3-arkiv…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Välj S3-autentiseringsuppgift…"
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "Server"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "Server eller adress"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Skyddad SMB-autentiseringsuppgift"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "Välj SMB-autentiseringsuppgift…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS kräver ett användarnamn och krypterade autentiseringsuppgifter."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Källfil"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Skyddad sökväg till källfil"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "QCOW2-källavbildning"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Skyddad SSH-nyckel"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "Välj SSH-nyckel…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB-port (valfri)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB-användare"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS kräver ett användarnamn, en privat nyckel och skyddad known_hosts."
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "Arkivstatus"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Tillgängliga arkiv: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Krypterade systemd-autentiseringsuppgifter"
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "Typ"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "Avmontera"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Avmontera och verifiera det avmonterade tillståndet före redigering."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "En monterad definition kan inte redigeras; avmontera den först."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Ett arkiv kan endast avmonteras när dess monteringsidentitet har verifierats."
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "Användare"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "Verifierad"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3245,19 +3245,19 @@ msgstr "Lagringsplatser"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Kunde inte läsa in arkiv: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "Läser in fil- och S3-arkiv…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "Arkiv"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "Begärans status"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,59 +3265,59 @@ msgstr "Återställningsprofiler"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "Resultat"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Återkallande"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "Återkalla PXE-svar"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Bekräftelse av rotation"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "Rotera TLS-nyckel"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Spara inställningar och fortsätt"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Kunde inte spara språket:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Den här skärmen har ännu inte migrerats. Åtgärderna är fortfarande tillgängliga i produktionsgränssnittet."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Leverans av hemlighet"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Avsnitt"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Välj ett gränssnitt med en IPv4-adress."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Välj arkiv…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Välj servergränssnitt och IPv4-adress."
 
 #. English source: Server configuration
 msgid "server"
@@ -3325,167 +3325,167 @@ msgstr "Serverkonfiguration"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Serveradministration, TLS, PXE, publicering/återkallande av svar och hantering av age-mottagare."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Serveradministrationsfel:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Ange sökvägen till klientmottagarnas inventering."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Ange den skyddade exportkatalogen."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Tillgänglighet för rollerna Server och Klient."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE-tjänster, TLS-identitet och driftsstatus"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Första konfiguration och underhållsåtgärder skyddade av exakt bekräftelse"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Identitet och TLS-certifikat"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Servergränssnitt"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Läser in gränssnitt…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Servermottagare"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Välj ett aktivt gränssnitt/en aktiv adress…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Serverstatus"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Kunde inte hämta serverstatus: "
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Tjänster"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Starta PXE-tjänster"
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Status"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Status rapporterad av det lokala API:t."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Stoppa PXE-tjänster"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Lagringsidentifiering"
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Sammanfattning"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Certifikat"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Klient: konfigurerad"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Klient konfigurerad"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Klient: inte konfigurerad"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Värd"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Gränssnitt"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Nej"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Inga ytterligare detaljer"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API:t rapporterade inga tjänster."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API:t rapporterade inga tjänster eller certifikat."
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "System"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Hämtar systemstatus…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Hämtar konfiguration…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Hämtar tjänster…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Server: konfigurerad"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Server konfigurerad"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Server: inte konfigurerad"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Tjänst"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Ja"
 
 #. English source: System
 msgid "system"
@@ -3493,35 +3493,35 @@ msgstr "System"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Systemstatus, tjänster och certifikat som identifierats av den privilegierade backend-tjänsten."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Konfiguration, tjänster och certifikat"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Översikt över system- och tjänststatus."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Systemidentitet"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Information från den privilegierade backend-tjänsten; den här vyn ändrar inte konfigurationen."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Systemtjänster"
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Systemstatus"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Systemöversikt"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,28 +3533,28 @@ msgstr "Öppna root-terminal"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Begäran om root-terminal har skickats."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS-förnyelse"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Skriv exakt RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Skriv exakt ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Obevakade PXE-svar"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Validera profil"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Valideringsresultat"
