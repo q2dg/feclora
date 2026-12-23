@@ -2261,71 +2261,71 @@ msgstr ""
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "PXE 응답 및 iPXE 스크립트 취소 중…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "파일 크기는 1바이트에서 64KiB 사이여야 합니다."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "HTTP/HTTPS URL과 작업 UUID를 지정하세요."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "설치 응답 검증, 게시 및 취소"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "서비스를 시작하기 전에 네트워크 프로필을 정의하고 검증하세요."
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "포트, 클라이언트 제한 및 기간은 정수여야 합니다."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "PXE 프로필 검증 실패: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "PXE 서비스"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "PXE 서비스 오류: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "PXE 시작"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "PXE 서비스 시작 중…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "PXE 중지"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "PXE 서비스 중지 중…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "PXE 프로필이 검증되지 않았습니다."
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "서비스를 시작하기 전에 PXE 프로필을 검증하세요."
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "검증된 프로필이 유지되지 않았습니다. 다시 검증하세요."
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "PXE 프로필 검증 중…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
@@ -3325,15 +3325,15 @@ msgstr "서버 설정"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "서버 관리, TLS, PXE, 응답 게시/취소 및 age 수신자 관리."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "서버 관리 오류:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "클라이언트 수신자 인벤토리 경로를 입력하세요."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
