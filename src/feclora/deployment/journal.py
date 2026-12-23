@@ -30,6 +30,10 @@ def _pairs_no_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return value
 
 
+def _reject_json_constant(value: str) -> None:
+    raise DeploymentJournalError(f"non-standard JSON numeric constant: {value}")
+
+
 class DeploymentJournal:
     """Root/user-private append-only JSONL journal with a verifiable SHA-256 chain."""
 
@@ -76,7 +80,7 @@ class DeploymentJournal:
         if not first_line or len(first_line) > _MAX_EVENT_BYTES:
             raise DeploymentJournalError("journal has no valid first event")
         try:
-            first = json.loads(bytes(first_line).decode("utf-8"), object_pairs_hook=_pairs_no_duplicates)
+            first = json.loads(bytes(first_line).decode("utf-8"), object_pairs_hook=_pairs_no_duplicates, parse_constant=_reject_json_constant)
         except (UnicodeError, json.JSONDecodeError) as exc:
             raise DeploymentJournalError(f"journal first event is invalid: {exc}") from exc
         job_id = first.get("job_id") if isinstance(first, dict) else None
@@ -122,7 +126,9 @@ class DeploymentJournal:
             if not isinstance(event, dict):
                 raise DeploymentJournalError(f"journal event {sequence} is not an object")
             event_hash = event.pop("event_hash", None)
-            if event.get("sequence") != sequence or event.get("previous_hash") != previous:
+            recorded_sequence = event.get("sequence")
+            if (isinstance(recorded_sequence, bool) or not isinstance(recorded_sequence, int)
+                    or recorded_sequence != sequence or event.get("previous_hash") != previous):
                 raise DeploymentJournalError(f"journal hash chain is broken at event {sequence}")
             canonical = json.dumps(event, sort_keys=True, separators=(",", ":"),
                                    ensure_ascii=True, allow_nan=False).encode("ascii")
