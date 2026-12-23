@@ -1757,63 +1757,63 @@ msgstr "Průběh"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Dotazování na operace…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Nelze přečíst protokol operací: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Nelze přečíst protokol"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Čte se trvalý protokol…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Obnovit protokol"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Obnovit historii"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Registrované operace"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Registrované operace"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Prázdné stavy a výsledky se zobrazují samostatně."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Požádat o zrušení"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Vyberte operaci…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Nejsou registrovány žádné operace"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Vyberte registrovanou operaci."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Stav"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Stav protokolu"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
