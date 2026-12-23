@@ -185,47 +185,47 @@ msgstr "互換性のあるイメージを選択してください。"
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "互換性のある保存先を選択してください。"
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "圧縮"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "確認と生成"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "破壊的な操作には、保存先に対応するフレーズを正確に入力する必要があります。"
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "次の文字列を正確に入力: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "正確なフレーズを表示するには、保存先またはイメージを選択してください"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "ddrescue による復旧"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "デプロイメントバンドルを作成"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "DeploymentJob の JSON が無効です: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob は JSON オブジェクトである必要があります。"
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
@@ -233,35 +233,35 @@ msgstr ""
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "破壊的操作の確認"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "{label} を検出: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "対応デバイス"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "ディスク全体を選択し、有効な復旧 ID を入力してください。"
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "ディスク"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "ddrescue 復旧用ディスク"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "異なる 2 台のデバイスを選択してください。"
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "RAW キャプチャを暗号化するための秘密のパスフレーズを入力してください。"
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
@@ -269,15 +269,15 @@ msgstr ""
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "実行と追跡"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "既存のイメージ"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "ddrescue 復旧を完了"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
@@ -285,15 +285,15 @@ msgstr ""
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "形式と保護"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "バンドルの生成にはディスク全体のイメージが必要です。"
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
