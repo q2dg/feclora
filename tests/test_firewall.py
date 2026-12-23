@@ -209,5 +209,64 @@ class FirewallTests(unittest.TestCase):
         self.assertEqual(changed, ["enp1s0", "enp1s0"])
 
 
+    def test_failed_port_rollback_retains_rule_ownership(self):
+        firewall = PXEFirewall(executable="/usr/bin/firewall-cmd")
+        firewall._opened["enp1s0"] = {
+            "zone": "feclora-pxe-test", "restore_zone": "work",
+            "interface_added": True, "ports": [],
+        }
+        firewall._current_zone = lambda interface: "feclora-pxe-test"
+        changed = []
+        firewall.on_change = lambda interface: changed.append(
+            list(firewall._opened[interface]["ports"])
+        )
+
+        def call(args, *, check=True):
+            if args[-1] == "--add-port=9001/udp":
+                return subprocess.CompletedProcess(args, 1, "", "add denied")
+            if args[-1] == "--remove-port=9000/udp":
+                return subprocess.CompletedProcess(args, 1, "", "remove denied")
+            return subprocess.CompletedProcess(args, 0, "", "")
+
+        firewall._call = call
+        with self.assertRaisesRegex(PXEFirewallError, "rollback incomplete.*9000/udp"):
+            firewall.add_ports("enp1s0", ["9000/udp", "9001/udp"])
+        self.assertEqual(firewall._opened["enp1s0"]["ports"], ["9000/udp"])
+        self.assertEqual(changed, [["9000/udp"]])
+
+    def test_failed_protocol_rollback_retains_rule_ownership(self):
+        firewall = PXEFirewall(executable="/usr/bin/firewall-cmd")
+        firewall._opened["enp1s0"] = {
+            "zone": "feclora-pxe-test", "restore_zone": "work",
+            "interface_added": True, "ports": [], "protocols": [],
+        }
+        firewall._current_zone = lambda interface: "feclora-pxe-test"
+        changed = []
+        firewall.on_change = lambda interface: changed.append(
+            list(firewall._opened[interface]["protocols"])
+        )
+
+        def call(args, *, check=True):
+            if args[-1] == "--add-protocol=igmp" and not any(
+                item[-1] == "--add-protocol=icmp" for item in calls
+            ):
+                calls.append(args)
+                return subprocess.CompletedProcess(args, 0, "", "")
+            if args[-1] == "--add-protocol=icmp":
+                calls.append(args)
+                return subprocess.CompletedProcess(args, 1, "", "add denied")
+            if args[-1] == "--remove-protocol=igmp":
+                return subprocess.CompletedProcess(args, 1, "", "remove denied")
+            calls.append(args)
+            return subprocess.CompletedProcess(args, 0, "", "")
+
+        calls = []
+        firewall._call = call
+        with self.assertRaisesRegex(PXEFirewallError, "rollback incomplete.*igmp"):
+            firewall.add_protocols("enp1s0", ["igmp", "icmp"])
+        self.assertEqual(firewall._opened["enp1s0"]["protocols"], ["igmp"])
+        self.assertEqual(changed, [["igmp"]])
+
+
 if __name__ == "__main__":
     unittest.main()
