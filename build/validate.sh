@@ -36,7 +36,7 @@ bash build/validate-gtk-candidate.sh
 python3 build/check_docs.py
 python3 build/check_feature_traceability.py
 python3 build/check_removed_tui.py
-python3 build/export_gettext_catalogs.py --report
+python3 build/export_gettext_catalogs.py --report --check
 command -v msgfmt >/dev/null 2>&1 || fail "msgfmt is required to validate gettext catalogs"
 for catalog in po/*.po; do
   msgfmt --check --check-format -o /dev/null "$catalog"
