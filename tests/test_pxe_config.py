@@ -25,17 +25,15 @@ def proxy(**changes):
 
 class PXEConfigTests(unittest.TestCase):
     def test_rejects_non_string_gateway_dns_and_pool_endpoints(self):
+        isolated = {
+            "mode": "isolated", "pool_start": "192.0.2.20",
+            "pool_end": "192.0.2.80", "authoritative_confirmed": True,
+        }
         invalid_profiles = (
-            {"gateway": 3232235774},
-            {"dns_server": 3232235774},
-            {
-                "mode": "isolated", "pool_start": 3221226004,
-                "pool_end": "192.0.2.80", "authoritative_confirmed": True,
-            },
-            {
-                "mode": "isolated", "pool_start": "192.0.2.20",
-                "pool_end": 3221226064, "authoritative_confirmed": True,
-            },
+            {**isolated, "gateway": 3232235774},
+            {**isolated, "dns_server": 3232235774},
+            {**isolated, "pool_start": 3221226004},
+            {**isolated, "pool_end": 3221226064},
         )
         for changes in invalid_profiles:
             with self.subTest(changes=changes):
