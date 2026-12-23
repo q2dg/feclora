@@ -175,17 +175,32 @@ class PXEAdmission:
             os.close(fd)
 
     def boot_script(self) -> bytes:
+        """Read the configured boot script through a pinned, non-symlink file descriptor."""
         try:
-            info = self.boot_script_path.lstat()
+            fd = os.open(
+                self.boot_script_path,
+                os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0),
+            )
         except OSError as exc:
-            raise PXEAdmissionError(f"unattended PXE boot script is unavailable: {exc}") from exc
-        if (not self.boot_script_path.is_file() or self.boot_script_path.is_symlink()
-                or info.st_uid != os.geteuid() or info.st_mode & 0o022 or info.st_size > 8192):
-            raise PXEAdmissionError("unattended PXE boot script is unsafe")
+            raise PXEAdmissionError(f"unattended PXE boot script is unavailable or unsafe: {exc}") from exc
         try:
-            return self.boot_script_path.read_bytes()
+            info = os.fstat(fd)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                    or info.st_mode & 0o022 or info.st_size > 8192):
+                raise PXEAdmissionError("unattended PXE boot script is unsafe")
+            chunks = bytearray()
+            while len(chunks) <= 8192:
+                chunk = os.read(fd, min(4096, 8193 - len(chunks)))
+                if not chunk:
+                    break
+                chunks.extend(chunk)
+            if len(chunks) > 8192:
+                raise PXEAdmissionError("unattended PXE boot script exceeds the 8 KiB limit")
+            return bytes(chunks)
         except OSError as exc:
             raise PXEAdmissionError(f"cannot read unattended PXE boot script: {exc}") from exc
+        finally:
+            os.close(fd)
 
     def record_report(self, job_id: str, mac: str, event: dict) -> bool:
         """Persist one bounded client-asserted event; return False for duplicates."""

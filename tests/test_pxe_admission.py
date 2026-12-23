@@ -6,6 +6,42 @@ from feclora.network.pxe_admission import PXEAdmission, PXEAdmissionError
 
 
 class PXEAdmissionTests(unittest.TestCase):
+    def test_boot_script_is_read_from_a_regular_non_symlink_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / "boot.ipxe"
+            script.write_bytes(b"#!ipxe\\necho boot\\n")
+            admission = PXEAdmission(
+                str(root / "state.json"),
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(script),
+                max_clients=None, max_duration_seconds=None,
+            )
+            self.assertEqual(admission.boot_script(), b"#!ipxe\\necho boot\\n")
+            link = root / "boot-link.ipxe"
+            link.symlink_to(script)
+            admission.boot_script_path = link
+            with self.assertRaisesRegex(PXEAdmissionError, "unavailable or unsafe"):
+                admission.boot_script()
+
+    def test_boot_script_rejects_oversized_and_writable_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / "boot.ipxe"
+            script.write_bytes(b"x" * 8193)
+            admission = PXEAdmission(
+                str(root / "state.json"),
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(script),
+                max_clients=None, max_duration_seconds=None,
+            )
+            with self.assertRaisesRegex(PXEAdmissionError, "unsafe"):
+                admission.boot_script()
+            script.write_text("echo boot\\n", encoding="utf-8")
+            script.chmod(0o666)
+            with self.assertRaisesRegex(PXEAdmissionError, "unsafe"):
+                admission.boot_script()
+
     def test_unique_macs_consume_slots_once_and_retries_are_allowed(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "boot.ipxe").write_text("#!ipxe\\necho boot\\n", encoding="utf-8")
