@@ -24,6 +24,30 @@ def proxy(**changes):
 
 
 class PXEConfigTests(unittest.TestCase):
+    def test_rejects_non_string_gateway_dns_and_pool_endpoints(self):
+        invalid_profiles = (
+            {"gateway": 3232235774},
+            {"dns_server": 3232235774},
+            {
+                "mode": "isolated", "pool_start": 3221226004,
+                "pool_end": "192.0.2.80", "authoritative_confirmed": True,
+            },
+            {
+                "mode": "isolated", "pool_start": "192.0.2.20",
+                "pool_end": 3221226064, "authoritative_confirmed": True,
+            },
+        )
+        for changes in invalid_profiles:
+            with self.subTest(changes=changes):
+                with self.assertRaises(PXEConfigError):
+                    render_dnsmasq(proxy(**changes))
+
+    def test_rejects_non_string_dhcp_mode_without_type_error(self):
+        for mode in ([], {}, 1):
+            with self.subTest(mode=mode):
+                with self.assertRaisesRegex(PXEConfigError, "DHCP mode"):
+                    render_dnsmasq(proxy(mode=mode))
+
     def test_proxy_profile_has_no_lease_pool_and_binds_selected_address(self):
         rendered = render_dnsmasq(proxy())
         self.assertIn("user=dnsmasq", rendered)
