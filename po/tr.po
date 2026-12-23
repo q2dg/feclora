@@ -1117,11 +1117,11 @@ msgstr "~/Downloads konumuna indir"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Arka uç geçersiz indirme verisi döndürdü."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Dosya indirilemedi: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
@@ -1205,35 +1205,35 @@ msgstr "Katalog yükleniyor"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Seçilen depodaki kullanılabilir imajlar sorgulanıyor."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Disk imajları yükleniyor…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Depolar yükleniyor…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Yerel depo"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Arka uç operation_id döndürmedi."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Disk imajı yok"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Bu depoda henüz incelenebilir disk imajı bulunmuyor."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Kullanılabilir imaj yok"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
