@@ -2941,63 +2941,63 @@ msgstr "تركيب"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "وضع التركيب"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "مركّب"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "مركّب وتم التحقق منه"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "الاسم"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "معرّف صورة Feclora الجديدة"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "الوجهة (اختياري؛ اتركه فارغًا لاستخدام المستودع المحلي)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "نتيجة P2V"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "الأذونات"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "المنفذ"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "يجب أن يكون المنفذ عددًا صحيحًا."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "يجب أن يكون المنفذ بين 1 و65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "بادئة"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "البادئة (اختياري)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "الموفّر"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "موفّر المستودع غير معروف."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
