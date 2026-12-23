@@ -2501,63 +2501,63 @@ msgstr "Ανανέωση κατάστασης"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "Ενέργεια"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "Όπλιση εργασίας"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "Ακύρωση εργασίας"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "Η απομακρυσμένη ενέργεια δεν ολοκληρώθηκε: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "Συμφωνία εργασίας"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "Εκτέλεση {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "Έναρξη υπηρεσίας"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "Ερώτημα κατάστασης"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "Διακοπή υπηρεσίας"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "Έλεγχος κατάστασης|Έναρξη υπηρεσίας|Ανανέωση κατάστασης|Όπλιση εργασίας|Ακύρωση εργασίας|Διακοπή υπηρεσίας|Συμφωνία διακοπείσας λειτουργίας"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "Πρέπει να δημιουργηθεί η εργασία· πληκτρολογήστε ακριβώς: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "Το backend δεν επέστρεψε έγκυρο ορισμό."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "Έλεγχος για ενεργές διεργασίες και πελάτες πριν από τη διακοπή…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "Επιβεβαίωση"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "Η ακριβής φράση που απαιτείται από την επιλεγμένη ενέργεια"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
