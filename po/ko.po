@@ -697,79 +697,79 @@ msgstr "age로 이미지 암호화"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "정확한 확인"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "실행 및 추적"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "등록된 클라이언트: {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "등록된 클라이언트: {count} · 검사 오류: {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "클라이언트 기록"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr ""
+msgstr "인증된 ID 및 세부 정보"
 
 #. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr ""
+msgstr "멀티캐스트를 시작하기 전에 IGMP와 격리된 네트워크를 명시적으로 확인하세요."
 
 #. English source: Image encryption
 msgid "client_image_encryption"
-msgstr ""
+msgstr "이미지 암호화"
 
 #. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr ""
+msgstr "먼저 원격 작업을 검사하세요…"
 
 #. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr ""
+msgstr "TLS 인증 및 작업 검사"
 
 #. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr ""
+msgstr "검사 오류"
 
 #. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr ""
+msgstr "인증된 검사 대기 중…"
 
 #. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr ""
+msgstr "활성 IPv4 인터페이스 로드 중…"
 
 #. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr ""
+msgstr "서버가 유효한 작업 정의를 반환하지 않았습니다."
 
 #. English source: Client inventory
 msgid "client_inventory"
-msgstr ""
+msgstr "클라이언트 인벤토리"
 
 #. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr ""
+msgstr "로컬 인벤토리 조회 중…"
 
 #. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr ""
+msgstr "로컬 장치: {devices} · 적격 LVM 볼륨: {volumes} · 활성 인터페이스: {interfaces}"
 
 #. English source: Job identifier
 msgid "client_job_identifier"
-msgstr ""
+msgstr "작업 식별자"
 
 #. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr ""
+msgstr "DeploymentJob UUID"
 
 #. English source: Client jobs
 msgid "client_jobs"
