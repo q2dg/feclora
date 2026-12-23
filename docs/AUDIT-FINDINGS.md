@@ -5,9 +5,9 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed commit:** [`6c38140884216cc5473505dbde9fdfd2c6cf486e`](https://github.com/q2dg/feclora/commit/6c38140884216cc5473505dbde9fdfd2c6cf486e)
+- **Reviewed commit:** [`c029918ed4cf45b11d3c5fe7c8a3630363ad3031`](https://github.com/q2dg/feclora/commit/c029918ed4cf45b11d3c5fe7c8a3630363ad3031)
 - **Review date:** 2026-12-23
-- **Confirmed defects from the reviews recorded below:** none.
+- **Confirmed defects found in this audit:** one documentation inconsistency, fixed in the reviewed baseline.
 - **Open, actionable findings:** none currently established.
 
 A finding is recorded as a defect only when there is a specific affected path, a credible failure mode, and evidence sufficient to distinguish it from an intentional design choice. Hypotheses that lack a concrete reproducer or code path are not promoted to findings.
@@ -16,7 +16,7 @@ A finding is recorded as a defect only when there is a specific affected path, a
 
 ### Confirmed defects
 
-None confirmed in the review passes listed below.
+- **AUD-2026-001 — PXE/multicast capability matrix was ambiguous.** `docs/FEATURE-MATRIX.md` described the unattended PXE answer adapter as not being the multicast deployment path, without distinguishing the legacy schema-v2 local restore adapter from schema-v1 shared DeploymentJobs. The implementation and `docs/PXE-UNATTENDED.md` show that schema-v1 jobs are handed to the persistent authenticated Server/Client runtime and support unicast or multicast restore. **Status: fixed** in [`c029918`](https://github.com/q2dg/feclora/commit/c029918ed4cf45b11d3c5fe7c8a3630363ad3031); the matrix now describes both paths separately. No runtime code change was required.
 
 ### Pending observations
 
@@ -52,6 +52,7 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-23 · `8c5113f` | Persistent job creation/import, journal reconstruction, state transitions, start/stop/cancel, reconciliation and client runtime | No reproducible defect confirmed. Reconciliation marks interrupted work failed after explicit operator confirmation; it does not restart writes. |
 | 2026-12-23 · `9e10e8d` | PXE integration: DHCP/iPXE handoff, BIOS/UEFI TFTP assets, Live HTTP staging, admission limits, answer validation/publication/revocation, report ingestion and service lifecycle | No reproducible defect confirmed in the inspected paths. Failure paths and publication ordering were inspected; no real PXE network boot or multi-client run was performed. |
 | 2026-12-23 · `6c38140` | PXE network boundary: interface/address discovery, dnsmasq/Caddy preflight, temporary firewalld zone creation/adoption/rollback, and runtime service interaction | No actionable defect confirmed in the inspected paths. Validation used repository code and unit-test inspection; firewalld behavior was not exercised on a live host. |
+| 2026-12-23 · `c029918` | PXE documentation cross-check against schema-v1/v2 answer dispatch and multicast capability | Found and corrected AUD-2026-001 in the feature matrix; no runtime behavior change. |
 
 ## CI and verification evidence
 
