@@ -5,35 +5,35 @@ msgstr "Language: zh_CN\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "操作"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "受影响的记录"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "服务器导出、客户端清单和一次性口令交付"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "age 加密与接收方"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "age 口令"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "age 口令请求"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "应答 ID"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "应答来源"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,231 +49,231 @@ msgstr "键盘布局已应用。"
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "应用所选布局"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "正在应用键盘布局…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "返回导航"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "请输入 .iso 文件的绝对路径。"
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "无法交付 age 口令；已请求取消操作： "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "使用 age 接收方加密"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "接收方加密"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "一次性 age 口令（仅限 RAW 磁盘）"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "age 口令已交付给该操作。"
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "基础 ISO 的绝对路径"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr "/absolute/path/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "用于增量捕获和流接收的绝对路径。"
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "请输入绝对 Btrfs 子卷路径和有效的流标识符。"
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Btrfs 子卷的绝对路径"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Btrfs 子卷（手动路径）"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "已挂载的 Btrfs 目标目录"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "构建部署包"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "构建恢复 ISO"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "包名称"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "请输入包名称。"
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "取消活动操作"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "无法请求取消；该操作可能仍在运行： "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "已请求取消。写入操作可能导致目标位置部分修改。"
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "捕获 Btrfs 子卷"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "捕获整个磁盘"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "捕获逻辑卷"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "捕获分区"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "捕获虚拟 QCOW2 磁盘（P2V）"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "捕获 Stratis 文件系统"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "克隆磁盘"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "克隆分区"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "用于克隆的源磁盘"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "请选择兼容的映像。"
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "请选择兼容的目标设备。"
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "压缩"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "确认与生成"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "破坏性操作必须输入与目标位置关联的准确短语。"
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "请准确输入："
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "选择目标位置或映像以显示准确短语"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "ddrescue 恢复"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "构建部署包"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob（JSON）"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "DeploymentJob JSON 无效："
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob 必须是 JSON 对象。"
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "本地捕获、恢复和克隆操作。破坏性写入需要准确确认目标位置。"
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "破坏性操作确认"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "检测到 {label}：{count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "支持的设备"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "请选择整块磁盘并输入有效的恢复 ID。"
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "磁盘"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "用于 ddrescue 恢复的磁盘"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "请选择两个不同的设备。"
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "请输入用于加密 RAW 捕获映像的秘密口令。"
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… 或 BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "执行与跟踪"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "现有映像"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
