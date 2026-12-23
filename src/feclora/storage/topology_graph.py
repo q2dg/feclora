@@ -83,7 +83,7 @@ def build_storage_graph(inventory: dict[str, Any]) -> dict[str, Any]:
             unresolved.append({"layer": "luks", "path": path, "reason": "device_not_in_lsblk"})
             continue
         luks_id = add_node(
-            "luks:" + str(item.get("uuid") or path), "luks2_container",
+            "luks:" + path, "luks2_container",
             device=path, uuid=item.get("uuid"), cipher=item.get("cipher"),
             sector_size=item.get("sector_size"),
             keyslot_count=item.get("keyslot_count"), token_count=item.get("token_count"),
@@ -122,7 +122,7 @@ def build_storage_graph(inventory: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(path, str) or not path.startswith("/dev/"):
             continue
         pv_id = add_node(
-            "lvm-pv:" + str(pv.get("pv_uuid") or path), "lvm_physical_volume",
+            "lvm-pv:" + path, "lvm_physical_volume",
             path=path, uuid=pv.get("pv_uuid"), size_bytes=pv.get("pv_size"),
             free_bytes=pv.get("pv_free"),
         )
