@@ -165,6 +165,32 @@ class S3ObjectRepository:
         if not stat.S_ISREG(info.st_mode):
             raise S3RepositoryError(f"local image component is not a regular file: {path.name}")
 
+    @staticmethod
+    def _read_regular_file_bounded(path: Path, max_bytes: int, description: str) -> bytes:
+        """Read a regular, non-symlink file through one bounded file descriptor."""
+        fd = -1
+        try:
+            fd = os.open(
+                path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+                | getattr(os, "O_CLOEXEC", 0),
+            )
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_size > max_bytes:
+                raise S3RepositoryError(f"{description} is not a bounded regular file")
+            with os.fdopen(fd, "rb") as source:
+                fd = -1
+                data = source.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise S3RepositoryError(f"{description} exceeds its {max_bytes}-byte size limit")
+            return data
+        except S3RepositoryError:
+            raise
+        except OSError as exc:
+            raise S3RepositoryError(f"cannot safely read {description}: {exc}") from exc
+        finally:
+            if fd >= 0:
+                os.close(fd)
+
     def download_small_object(self, name: str, *, max_bytes: int) -> bytes:
         """Download one bounded object, intended for small control documents."""
         if (isinstance(max_bytes, bool) or not isinstance(max_bytes, int)
@@ -331,8 +357,10 @@ class S3ObjectRepository:
         self._require_directory(root)
         manifest_path = root / f"{image_id}.manifest.json"
         try:
-            self._require_regular_file(manifest_path)
-            manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
+            manifest_bytes = self._read_regular_file_bounded(
+                manifest_path, MAX_MANIFEST_BYTES, "local image manifest",
+            )
+            manifest = ImageManifest.from_json(manifest_bytes.decode("utf-8"))
         except Exception as exc:
             raise S3RepositoryError(f"local image manifest is invalid or unavailable: {exc}") from exc
         if manifest.image_id != image_id:
@@ -362,7 +390,6 @@ class S3ObjectRepository:
             completed += size
             self._report(completed, total)
 
-        manifest_bytes = manifest_path.read_bytes()
         try:
             self.client.put_object(
                 Bucket=self.config.bucket, Key=manifest_key, Body=manifest_bytes,
@@ -384,9 +411,9 @@ class S3ObjectRepository:
         self._require_regular_file(qcow2)
         self._require_regular_file(metadata_file)
         try:
-            metadata_bytes = metadata_file.read_bytes()
-            if len(metadata_bytes) > _P2V_METADATA_MAX_BYTES:
-                raise ValueError("P2V metadata exceeds the supported size limit")
+            metadata_bytes = self._read_regular_file_bounded(
+                metadata_file, _P2V_METADATA_MAX_BYTES, "local P2V metadata",
+            )
             metadata = _load_p2v_metadata(metadata_bytes.decode("utf-8"))
         except Exception as exc:
             raise S3RepositoryError("P2V metadata is invalid") from exc
@@ -424,7 +451,6 @@ class S3ObjectRepository:
                 or uploaded.get("Metadata", {}).get("sha256") != digest):
             raise S3RepositoryError("QCOW2 object failed post-upload verification")
         self._verify_remote_object(object_key, digest, size)
-        metadata_bytes = metadata_file.read_bytes()
         try:
             self.client.put_object(
                 Bucket=self.config.bucket, Key=commit_key, Body=metadata_bytes,
@@ -601,7 +627,7 @@ class S3ObjectRepository:
 
         if os.path.lexists(sidecar_path):
             self._require_regular_file(sidecar_path)
-            if sidecar_path.read_bytes() != metadata_bytes:
+            if self._read_regular_file_bounded(sidecar_path, _P2V_METADATA_MAX_BYTES, "local P2V sidecar") != metadata_bytes:
                 raise S3RepositoryError("local P2V sidecar destination contains different metadata")
         else:
             temporary_sidecar = root / f".{image_id}.p2v.{secrets.token_hex(8)}.part"
@@ -769,7 +795,9 @@ class S3ObjectRepository:
         except FileExistsError:
             self._require_regular_file(manifest_path)
             try:
-                existing_bytes = manifest_path.read_bytes()
+                existing_bytes = self._read_regular_file_bounded(
+                    manifest_path, MAX_MANIFEST_BYTES, "local image manifest",
+                )
                 existing = ImageManifest.from_json(existing_bytes.decode("utf-8"))
             except Exception as exc:
                 raise S3RepositoryError(
