@@ -65,16 +65,6 @@ class GettextCatalogTests(unittest.TestCase):
                 self.assertIn(f"Language: {language}", path.read_text(encoding="utf-8"))
                 self.assertEqual(set(EXPORTER.parse_po(path)), expected)
 
-    def test_all_25_po_files_contain_the_complete_template_key_set(self):
-        expected = set(TRANSLATION_SOURCES["en"])
-        self.assertEqual(len(LANGUAGES), 25)
-        for _label, language in LANGUAGES:
-            with self.subTest(language=language):
-                path = ROOT / "po" / f"{language}.po"
-                self.assertTrue(path.is_file())
-                self.assertIn(f"Language: {language}", path.read_text(encoding="utf-8"))
-                self.assertEqual(set(EXPORTER.parse_po(path)), expected)
-
     def test_spanish_and_catalan_catalogs_are_complete(self):
         english = TRANSLATION_SOURCES["en"]
         for language in ("es", "ca"):
