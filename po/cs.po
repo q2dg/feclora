@@ -3061,67 +3061,67 @@ msgstr "Pro odebrání: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Nahradit existující přihlašovací údaj"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Náhrada"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Výsledek"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Spustit akci úložiště"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 podporuje pouze kontrolu nebo odebrání své definice."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "Přihlašovací údaj S3"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "Ověření odkazuje na dříve importovaný přihlašovací údaj S3; zde se nezadává žádné tajemství."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "ID úložiště S3"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "Definice S3 byla načtena; uložte změny ve formuláři S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Úložiště S3 pouze pro čtení"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "Úložiště S3"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "ID S3, oblast, bucket a přihlašovací údaj jsou povinné a musí být platné."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Ukládá se definice S3…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Uložit definici"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Uložit definici S3"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Uložit definici SSHFS"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
