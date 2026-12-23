@@ -1,5 +1,4 @@
 import unittest
-from pathlib import Path
 
 from build.check_docs import ROOT, heading_anchors, source_candidate, without_code
 
@@ -18,11 +17,11 @@ class DocumentationValidatorTests(unittest.TestCase):
         self.assertIsNone(source_candidate(ROOT / "README.md", "../../etc/passwd"))
 
     def test_code_fences_are_excluded_from_documentation_link_scan(self):
-        source = "Visible [link](docs/BUILD.md)\\n\\n\`\`\`text\\n[not a link](missing.md)\\n\`\`\`"
+        source = "Visible [link](docs/BUILD.md)\n\n\`\`\`text\n[not a link](missing.md)\n\`\`\`"
         self.assertEqual(without_code(source), "Visible [link](docs/BUILD.md)")
 
     def test_duplicate_heading_anchors_are_numbered(self):
-        anchors = heading_anchors("# Setup\\n\\n## Setup\\n\\n## Setup")
+        anchors = heading_anchors("# Setup\n\n## Setup\n\n## Setup")
         self.assertEqual(anchors, {"setup", "setup-1", "setup-2"})
 
 
