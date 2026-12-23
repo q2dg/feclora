@@ -2501,63 +2501,63 @@ msgstr "Állapot frissítése"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "Művelet"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "Feladat élesítése"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "Feladat megszakítása"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "A távoli művelet nem fejeződött be: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "Feladat egyeztetése"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "{action} végrehajtása…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "Szolgáltatás indítása"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "Állapot lekérdezése"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "Szolgáltatás leállítása"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "Állapot ellenőrzése|Szolgáltatás indítása|Állapot frissítése|Feladat élesítése|Feladat megszakítása|Szolgáltatás leállítása|Megszakított művelet egyeztetése"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "A feladatot létre kell hozni; pontosan ezt írja be: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "A háttérrendszer nem adott vissza érvényes definíciót."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "Aktív feldolgozók és ügyfelek ellenőrzése leállítás előtt…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "Megerősítés"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "A kiválasztott művelethez szükséges pontos kifejezés"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
