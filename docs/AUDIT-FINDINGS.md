@@ -5,9 +5,9 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed commit:** [`91f7e341bf0b822bb0fa3f92acb6c3ad693c346d`](https://github.com/q2dg/feclora/commit/91f7e341bf0b822bb0fa3f92acb6c3ad693c346d)
+- **Reviewed commit:** [`7859c93ebd4a40d88823f856514ab85f19ef52db`](https://github.com/q2dg/feclora/commit/7859c93ebd4a40d88823f856514ab85f19ef52db)
 - **Review date:** 2026-12-24
-- **Confirmed defects found in this audit:** six maintainability/integration defects, all fixed in the reviewed baseline.
+- **Confirmed defects found in this audit:** seven maintainability/integration defects, all fixed in the reviewed baseline.
 - **Open, actionable findings:** none currently established.
 
 A finding is recorded as a defect only when there is a specific affected path, a credible failure mode, and evidence sufficient to distinguish it from an intentional design choice. Hypotheses that lack a concrete reproducer or code path are not promoted to findings.
@@ -27,6 +27,8 @@ A finding is recorded as a defect only when there is a specific affected path, a
 - **AUD-2026-005 — GitHub Pages passed a host-only absolute source path into its build container.** `.github/workflows/pages.yml` assembled the site under `$RUNNER_TEMP` and passed `${{ runner.temp }}/feclora-pages` to `actions/jekyll-build-pages`. The action runs in a container where that host path is not mounted at the same absolute location; Jekyll consequently resolved a nonexistent path below `/github/workspace/` and failed during SCSS conversion. **Status: fixed** in [`c4b38ac`](https://github.com/q2dg/feclora/commit/c4b38ac5d5e9ecdec23ed58e01b1ad2677f3f81e); the source is now assembled under `$GITHUB_WORKSPACE/.pages-source` and passed to the action as the workspace-relative `.pages-source` path.
 
 - **AUD-2026-006 — Standalone gettext catalog validator used a removed source root.** `build/export_gettext_catalogs.py` prepended the obsolete `src/` directory to `sys.path`, although the package now lives at repository root in `feclora/`. The project validation wrapper masked this defect by exporting `PYTHONPATH`, but the documented direct command in `po/README.md` failed when run in a clean environment without that variable. **Status: fixed** in [`91f7e34`](https://github.com/q2dg/feclora/commit/91f7e341bf0b822bb0fa3f92acb6c3ad693c346d): the exporter now imports from the repository root and `tests/test_gettext_catalogs.py` checks the documented standalone invocation with `PYTHONPATH` removed.
+
+- **AUD-2026-007 — Build-host dependency regression test matched literal escape sequences.** `tests/test_validation_shell.py::test_build_host_dependencies_have_one_source_of_truth` used a Python string containing literal `\\n` sequences, so it could never match the actual multiline Bash array in `build/install-host-deps.sh`. This caused the required Project validation workflow to fail after the documentation-only commit `4693229`, despite the installer content being correct. **Status: fixed** in [`7859c93`](https://github.com/q2dg/feclora/commit/7859c93ebd4a40d88823f856514ab85f19ef52db): the assertion now uses actual newline characters, matching the file's contents.
 
 ### Pending observations
 
@@ -68,10 +70,11 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-23 · `1867f62` | Build-input ownership and Kickstart path consistency | Inlined the single-consumer host package list into its installer, moved the Kickstart into `build/kickstarts/`, and updated references; runtime ISO package selection unchanged. |
 | 2026-12-24 · `e340e64` | Current CI failure triage: feature traceability and GitHub Pages container source path | Found AUD-2026-004 and AUD-2026-005 from failing GitHub Actions logs; both corrections committed in `c4b38ac`. |
 | 2026-12-24 · `91f7e34` | Direct gettext catalog validation outside the project wrapper | Found and fixed AUD-2026-006: removed the stale `src/` import path and added a clean-environment subprocess regression test. |
+| 2026-12-24 · `7859c93` | CI failure triage after installer dependency assertion | Found and fixed AUD-2026-007: the test asserted literal backslash-n text instead of the installer's actual multiline package array. |
 
 ## CI and verification evidence
 
-Historical GitHub Actions results from the earlier audit baseline reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. Those historical results do not describe the current head. On `e340e64`, Project validation failed because the traceability validator rejected the relocated package paths, and the Pages build failed because of its container source path; both causes were corrected in `c4b38ac`. The later `91f7e34` commit fixed the standalone gettext exporter path and added a regression test. Check the exact-head workflows before claiming the current head is green.
+Historical GitHub Actions results from the earlier audit baseline reported 1,688 tests passing, along with successful ShellCheck, Bash syntax checks, Python compile checks, static validation and CodeQL Python/JavaScript analysis. Those historical results do not describe the current head. On `e340e64`, Project validation failed because the traceability validator rejected the relocated package paths, and the Pages build failed because of its container source path; both causes were corrected in `c4b38ac`. The later `91f7e34` commit fixed the standalone gettext exporter path and added a regression test. Its predecessor validation run exposed a separate test-only failure: the dependency assertion searched for literal escape sequences rather than actual newlines. That assertion was corrected in `7859c93`. Check the exact-head workflows before claiming the current head is green.
 
 These are CI results reported by GitHub Actions; the audit did **not** independently run the test suite or `make -f build/Makefile validate` in a local checkout. Nor do these results establish successful ISO boot or hardware/network interoperability.
 
