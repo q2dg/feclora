@@ -2437,67 +2437,67 @@ msgstr "İlerleme, kalan baytlar ve kısmi kurtarma sonuçları."
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
-msgstr ""
+msgstr "Kurtarma işleri sorgulanıyor…"
 
 #. English source: Could not query recovery jobs
 msgid "recovery_read_failed"
-msgstr ""
+msgstr "Kurtarma işleri sorgulanamadı"
 
 #. English source: Could not query ddrescue jobs: 
 msgid "recovery_read_failed_desc"
-msgstr ""
+msgstr "ddrescue işleri sorgulanamadı: "
 
 #. English source: Reading ddrescue jobs…
 msgid "recovery_reading"
-msgstr ""
+msgstr "ddrescue işleri okunuyor…"
 
 #. English source: Refresh recoveries
 msgid "recovery_refresh_button"
-msgstr ""
+msgstr "Kurtarmaları yenile"
 
 #. English source: Refresh history
 msgid "recovery_refresh_title"
-msgstr ""
+msgstr "Geçmişi yenile"
 
 #. English source: Recovery status
 msgid "recovery_status"
-msgstr ""
+msgstr "Kurtarma durumu"
 
 #. English source: Persistent ddrescue jobs and their mapfiles.
 msgid "recovery_status_desc"
-msgstr ""
+msgstr "Kalıcı ddrescue işleri ve mapfile dosyaları."
 
 #. English source: Job summary
 msgid "recovery_summary"
-msgstr ""
+msgstr "İş özeti"
 
 #. English source: Recovery jobs
 msgid "recovery_summary_count"
-msgstr ""
+msgstr "Kurtarma işleri"
 
 #. English source: Refresh
 msgid "refresh"
-msgstr ""
+msgstr "Yenile"
 
 #. English source: Refresh age inventory
 msgid "refresh_age_inventory"
-msgstr ""
+msgstr "age envanterini yenile"
 
 #. English source: Refresh history
 msgid "refresh_history"
-msgstr ""
+msgstr "Geçmişi yenile"
 
 #. English source: Refresh inventory
 msgid "refresh_inventory"
-msgstr ""
+msgstr "Envanteri yenile"
 
 #. English source: Refresh recipients
 msgid "refresh_recipients"
-msgstr ""
+msgstr "Alıcıları yenile"
 
 #. English source: Refresh status
 msgid "refresh_status"
-msgstr ""
+msgstr "Durumu yenile"
 
 #. English source: Action
 msgid "remote_job_action"
