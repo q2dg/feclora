@@ -110,8 +110,8 @@ class S3ObjectRepository:
     ) -> None:
         if part_size < 5 * 1024 * 1024 or part_size > 5 * 1024 * 1024 * 1024:
             raise S3RepositoryError("multipart part size must be between 5 MiB and 5 GiB")
-        if multipart_threshold < part_size:
-            raise S3RepositoryError("multipart threshold must be at least one part")
+        if multipart_threshold < part_size or multipart_threshold > 5 * 1024 * 1024 * 1024:
+            raise S3RepositoryError("multipart threshold must be at least one part and no more than 5 GiB")
         self.config = config
         self.part_size = part_size
         self.multipart_threshold = multipart_threshold
@@ -375,6 +375,11 @@ class S3ObjectRepository:
                         raise S3RepositoryError(f"cannot upload S3 object {key}: {exc}") from exc
                     return
 
+                part_count = (expected_size + self.part_size - 1) // self.part_size
+                if part_count > 10_000:
+                    raise S3RepositoryError(
+                        f"artifact requires {part_count} multipart parts; S3 supports at most 10000"
+                    )
                 response = self.client.create_multipart_upload(
                     Bucket=self.config.bucket, Key=key,
                     Metadata={"sha256": expected_sha256},
