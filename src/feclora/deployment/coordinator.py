@@ -253,6 +253,11 @@ class DeploymentCoordinator:
         success: bool,
         detail: str | None = None,
     ) -> ClientRecord:
+        if not isinstance(success, bool):
+            raise CoordinatorError("Client result success flag must be boolean")
+        if detail is not None and not isinstance(detail, str):
+            raise CoordinatorError("Client result detail must be text")
+        detail = detail[:512] if detail is not None else None
         with self._lock:
             record = self._require_client(mac_address)
             if record.state is not ClientState.RUNNING:
