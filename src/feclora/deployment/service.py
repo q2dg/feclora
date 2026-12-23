@@ -202,6 +202,22 @@ class DeploymentServiceError(RuntimeError):
     """Persistent deployment service could not start or execute safely."""
 
 
+def _assert_repository_id_unambiguous(repository_id: str) -> None:
+    """Reject IDs that resolve to both filesystem and S3 repository registries."""
+    from feclora.storage.repository_manager import RemoteRepositoryManager
+    try:
+        if RemoteRepositoryManager().contains(repository_id):
+            raise DeploymentServiceError(
+                "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
+            )
+    except DeploymentServiceError:
+        raise
+    except Exception as exc:
+        raise DeploymentServiceError(
+            f"cannot establish repository backend identity: {exc}"
+        ) from exc
+
+
 class DeploymentService:
     def __init__(self, job_id: str) -> None:
         try:
