@@ -748,6 +748,25 @@ class DeploymentJournalTests(unittest.TestCase):
             })
             self.assertTrue(journal.recovery_report()["interrupted"])
 
+    def test_service_stop_cannot_hide_a_previously_armed_job(self):
+        with tempfile.TemporaryDirectory() as directory:
+            journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
+            DeploymentCoordinator(make_job(), event_sink=journal)
+            for event, state in (
+                ("service_started", "created"),
+                ("job_armed", "armed"),
+                # A stale or inconsistent stop record must not erase durable
+                # evidence that this job crossed the destructive-operation barrier.
+                ("service_stopped", "created"),
+            ):
+                journal({
+                    "timestamp": "2026-11-08T12:00:01+00:00",
+                    "job_id": JOB_ID, "event": event, "job_state": state,
+                })
+            report = journal.recovery_report()
+            self.assertTrue(report["interrupted"])
+            self.assertFalse(report["automatic_resume"])
+
     def test_clean_unarmed_service_stop_is_restartable(self):
         with tempfile.TemporaryDirectory() as directory:
             journal = DeploymentJournal(os.path.join(directory, "job.jsonl"), JOB_ID)
