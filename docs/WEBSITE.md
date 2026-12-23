@@ -41,6 +41,6 @@ The Pages-only external-link pass probes HTTP(S) references. Confirmed HTTP
 provider-side blocking are reported as inconclusive warnings rather than
 mistaken for missing pages. The project's own Pages URLs are excluded from this
 pre-deployment pass because they may still serve the previous revision. After
-deployment, the workflow requests the landing page and the primary operator
-and maintainer routes and fails if any of them is unavailable. This is a route
+deployment, the workflow requests every Markdown documentation page at its
+published `.html` route (and the landing page) and fails if any is unavailable. This is a route
 smoke test, not a substitute for browser review of every rendered page.
