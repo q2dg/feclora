@@ -4,7 +4,6 @@ from __future__ import annotations
 import hashlib
 import os
 import re
-import shutil
 import stat
 import subprocess
 import tempfile
@@ -111,8 +110,10 @@ def refresh_client_age_recipients(params: dict[str, Any]) -> dict[str, Any]:
         fd, temporary = tempfile.mkstemp(prefix=".feclora-age-recipients-", dir=parent)
         try:
             os.fchmod(fd, 0o600)
-            with open(source, "rb") as src, os.fdopen(fd, "wb") as dst:
-                shutil.copyfileobj(src, dst)
+            with os.fdopen(fd, "wb") as dst:
+                # Install the exact bytes that passed validation; removable
+                # media may change after the source descriptor is closed.
+                dst.write(payload)
                 dst.flush()
                 os.fsync(dst.fileno())
             os.replace(temporary, destination)
