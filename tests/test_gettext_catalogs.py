@@ -31,6 +31,12 @@ class GettextCatalogTests(unittest.TestCase):
                 catalog = (ROOT / "po" / f"{language}.po").read_text(encoding="utf-8")
                 self.assertIn(f"Plural-Forms: {expected}", catalog)
 
+    def test_brazilian_portuguese_uses_one_only_for_singular(self):
+        expected = "nplurals=2; plural=(n != 1);"
+        self.assertEqual(EXPORTER.plural_forms("pt_BR"), expected)
+        catalog = (ROOT / "po" / "pt_BR.po").read_text(encoding="utf-8")
+        self.assertIn(f"Plural-Forms: {expected}", catalog)
+
     def test_source_catalogs_cover_all_supported_languages_without_fallback(self):
         codes = {code for _label, code in LANGUAGES}
         self.assertEqual(set(TRANSLATION_SOURCES), codes)
