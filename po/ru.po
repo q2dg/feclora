@@ -1117,11 +1117,11 @@ msgstr "Загрузить в ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Серверная часть вернула недопустимые данные загрузки."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Не удалось загрузить файл: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
@@ -1205,35 +1205,35 @@ msgstr "Загрузка каталога"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Запрос доступных образов в выбранном репозитории."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Загрузка образов дисков…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Загрузка репозиториев…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Локальный репозиторий"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Серверная часть не вернула operation_id."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Нет образов дисков"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "В этом репозитории пока нет образов дисков, доступных для проверки."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Нет доступных образов"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
