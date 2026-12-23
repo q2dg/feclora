@@ -569,6 +569,11 @@ class _TimedPipeWriter:
             self._fd = stream.fileno()
         except (AttributeError, OSError, ValueError):
             self._fd = None
+        if self._fd is not None:
+            try:
+                os.set_blocking(self._fd, False)
+            except OSError as exc:
+                raise UDPcastError(f"cannot configure multicast sender pipe: {exc}") from exc
         self._idle_timeout = idle_timeout
 
     def write(self, data: memoryview) -> int:
