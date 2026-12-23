@@ -72,6 +72,20 @@ class GettextCatalogTests(unittest.TestCase):
                 errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
                 self.assertEqual(errors, [])
 
+    def test_report_mode_allows_incomplete_catalogs_but_checks_placeholders(self):
+        english = {"count_message": "{count} items", "plain": "Ready"}
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fr.po"
+            path.write_text(
+                'msgid ""\nmsgstr ""\n\n'
+                'msgid "count_message"\nmsgstr "Articles"\n\n'
+                'msgid "plain"\nmsgstr ""\n',
+                encoding="utf-8",
+            )
+            errors = EXPORTER.validate_catalog(path, english, require_complete=False)
+        self.assertTrue(any("placeholder mismatch" in error for error in errors))
+        self.assertFalse(any("empty translations" in error for error in errors))
+
     def test_catalog_validator_rejects_placeholder_mismatch(self):
         english = {"count_message": "{count} items"}
         with tempfile.TemporaryDirectory() as temporary:
