@@ -2245,6 +2245,45 @@ class CancelControlTests(unittest.TestCase):
         second.close.assert_called_once_with()
 
 
+    def test_cancel_marks_connected_clients_disconnected_in_durable_state(self):
+        from feclora.deployment.coordinator import (
+            ClientState, DeploymentCoordinator, JobState,
+        )
+
+        events = []
+        coordinator = DeploymentCoordinator(make_job(), event_sink=events.append)
+        for mac in (MAC, "52:54:00:12:34:57"):
+            coordinator.register_client(mac)
+            coordinator.mark_ready(mac)
+        first, second = Mock(), Mock()
+        server = DeploymentControlServer.__new__(DeploymentControlServer)
+        server.coordinator = coordinator
+        server._lock = threading.RLock()
+        server._sessions = {MAC: first, "52:54:00:12:34:57": second}
+        server._target_devices = {MAC: "/dev/vda"}
+        server._target_identities = {MAC: {"wwn": "disk-a"}}
+
+        with patch("feclora.deployment.control.send_control_message"):
+            server.cancel()
+
+        self.assertEqual(coordinator.state, JobState.CANCELLED)
+        self.assertEqual(
+            {record.state for record in coordinator.clients()},
+            {ClientState.DISCONNECTED},
+        )
+        self.assertTrue(all(
+            event.get("event") == "client_disconnected"
+            and event.get("job_state") == JobState.CANCELLED.value
+            for event in events[-2:]
+        ))
+        self.assertEqual(server._sessions, {})
+        self.assertEqual(server._target_devices, {})
+        self.assertEqual(server._target_identities, {})
+        first.close.assert_called_once_with()
+        second.close.assert_called_once_with()
+
+
+
 
 if __name__ == "__main__":
     unittest.main()
