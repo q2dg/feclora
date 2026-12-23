@@ -450,7 +450,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.image_catalog = []", image_page)
         self.assertIn("self.image_layout = None", image_page)
         self.assertIn("self.image_catalog = []", image_loader)
-        self.assertIn('Gtk.StringList.new(["Cargando imágenes…"])', image_loader)
+        self.assertIn('Gtk.StringList.new([self.tr("image_loading_images")])', image_loader)
         inspect = ast.get_source_segment(self.source, self.methods["_inspect_selected_image"])
         self.assertLess(inspect.index("_reset_image_layout()"), inspect.index("self.api.submit("))
         self.assertIn("catalog_generation = self._image_catalog_generation", inspect)
@@ -1567,7 +1567,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         image = ast.get_source_segment(self.source, self.methods["_show_image_extraction_status"])
         for callback, poller in ((p2v, "_poll_p2v_operation"), (image, "_poll_image_extraction")):
             self.assertIn('status.get("operation_id") not in (None, operation_id)', callback)
-            self.assertIn("self.tr('p2v_retrying')" if poller == "_poll_p2v_operation" else "se reintentará", callback)
+            self.assertIn("self.tr('p2v_retrying')" if poller == "_poll_p2v_operation" else 'self.tr("image_status_mismatch")', callback)
             self.assertIn(poller, callback)
         self.assertEqual(p2v.count('status.get("operation_id") not in (None, operation_id)'), 1)
         self.assertLess(p2v.index('status.get("operation_id") not in'), p2v.index('["status"] = status'))
