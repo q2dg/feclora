@@ -24,6 +24,10 @@ from urllib.parse import urlsplit
 _MAC_RE = re.compile(r"^(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$")
 
 
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"non-finite JSON number: {value}")
+
+
 def _unique_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
     result: dict[str, object] = {}
     for key, value in pairs:
@@ -149,7 +153,7 @@ class PXEAdmission:
             os.close(fd)
         try:
             state = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_json_object,
-                               parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+                               parse_constant=_reject_json_constant)
         except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
             raise PXEAdmissionError("PXE admission state file is unreadable") from exc
         if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs"}

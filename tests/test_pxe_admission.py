@@ -37,6 +37,23 @@ class PXEAdmissionTests(unittest.TestCase):
             admission.lock_path.symlink_to(target)
             with self.assertRaisesRegex(PXEAdmissionError, "lock is unavailable or unsafe"):
                 admission._locked()
+            admission.lock_path.unlink()
+            target.write_text("", encoding="utf-8")
+            admission.lock_path.write_text("", encoding="utf-8")
+            target.unlink()
+            __import__("os").link(admission.lock_path, target)
+            with self.assertRaisesRegex(PXEAdmissionError, "lock file is unsafe"):
+                admission._locked()
+
+    def test_admission_state_rejects_non_finite_timestamps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            state = root / "state.json"
+            state.write_text('{"schema_version":1,"started_at":NaN,"macs":[]}', encoding="utf-8")
+            admission = PXEAdmission.__new__(PXEAdmission)
+            admission.state_path = state
+            with self.assertRaisesRegex(PXEAdmissionError, "unreadable"):
+                admission._read()
 
     def test_boot_script_is_read_from_a_regular_non_symlink_file(self):
         with tempfile.TemporaryDirectory() as tmp:
