@@ -353,6 +353,12 @@ class RemoteRepositoryManager:
         finally:
             os.close(lock_fd)
 
+    def contains(self, identifier: str) -> bool:
+        """Return whether an ID has a saved filesystem-repository definition."""
+        if not isinstance(identifier, str) or not _REPOSITORY_ID.fullmatch(identifier):
+            raise RepositoryManagerError("repository identifier is invalid")
+        return identifier in self._load()
+
     def credential_is_referenced(self, credential_path: str) -> bool:
         """Return whether any saved repository definition references this credential."""
         if not isinstance(credential_path, str) or not credential_path:
