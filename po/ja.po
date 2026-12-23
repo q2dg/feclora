@@ -281,7 +281,7 @@ msgstr "ddrescue 復旧を完了"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "ddrescue の復旧を完了"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
@@ -309,11 +309,11 @@ msgstr "イメージ ID"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "イメージ識別子"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "イメージ識別子"
 
 #. English source: Image repository
 msgid "cap_image_repository"
@@ -3145,7 +3145,7 @@ msgstr "S3 リポジトリを選択…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "S3 リポジトリの認証情報を選択…"
 
 #. English source: Server
 msgid "repo_server"
@@ -3377,7 +3377,7 @@ msgstr "サーバー状態"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "サーバー状態を照会できませんでした: "
 
 #. English source: Services
 msgid "services"
@@ -3385,7 +3385,7 @@ msgstr "サービス"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "PXE サービスを開始"
 
 #. English source: Status
 msgid "status"
@@ -3393,15 +3393,15 @@ msgstr "状態"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "ローカル API が報告した状態です。"
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "PXE サービスを停止"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "ストレージの検出"
 
 #. English source: Summary
 msgid "summary"
@@ -3437,15 +3437,15 @@ msgstr "いいえ"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "追加情報はありません"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "API からサービスは報告されませんでした。"
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "API からサービスまたは証明書は報告されませんでした。"
 
 #. English source: System
 msgid "sys_platform_label"
@@ -3501,19 +3501,19 @@ msgstr "設定、サービス、証明書"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "システムおよびサービス状態の詳細。"
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "システム ID"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "特権バックエンドからの情報です。この画面では設定を変更しません。"
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "システムサービス"
 
 #. English source: System status
 msgid "system_status"
@@ -3521,7 +3521,7 @@ msgstr "システム状態"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "システム概要"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,27 +3533,27 @@ msgstr "root ターミナルを開く"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "ターミナル要求を送信しました。"
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "TLS の更新"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "RENEW SERVER CERTIFICATE と正確に入力してください。"
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "ROTATE SERVER TLS KEYPAIR と正確に入力してください。"
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "自動 PXE 応答"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "プロファイルを検証"
 
 #. English source: Validation result
 msgid "validation_result"
