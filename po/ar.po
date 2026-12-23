@@ -2629,67 +2629,67 @@ msgstr "ملف محلي|عنوان HTTP/HTTPS URL|مستودع موصول|SCP ·
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "استيراد التعريف والتحقق منه"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "تم استيراد التعريف؛ راجعه واحفظه صراحةً."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "يجب أن تكون المهمة متوقفة؛ اكتب تمامًا: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "مهمة أو إجراء غير صالح."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "JSON غير صالح: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "جارٍ تحميل المهام…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "لم يتم تنفيذ أي إجراء."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "لا يوجد عملاء متصلون"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "المسار أو عنوان URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "مهمة بعيدة"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "المستودع"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "حدد مستودعًا ومسارًا نسبيًا."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "النتيجة"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "حفظ التعريف"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "يتطلب SCP مستودع SSHFS ببيانات اعتماد SSH محمية."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "حدد مهمة…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
