@@ -2251,8 +2251,11 @@ class CancelControlTests(unittest.TestCase):
         )
 
         events = []
-        coordinator = DeploymentCoordinator(make_job(), event_sink=events.append)
-        for mac in (MAC, "52:54:00:12:34:57"):
+        second_mac = "52:54:00:12:34:57"
+        coordinator = DeploymentCoordinator(
+            make_job(authorized_clients=[MAC, second_mac]), event_sink=events.append,
+        )
+        for mac in (MAC, second_mac):
             coordinator.register_client(mac)
             coordinator.mark_ready(mac)
         first, second = Mock(), Mock()
