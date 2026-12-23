@@ -57,12 +57,11 @@ make preflight FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 ```
 
-`make validate` also reports translation coverage for all 25 target locales, checks every PO file with GNU `msgfmt` (including format placeholders), and compiles only the 15 complete production catalogs in check-only mode. Incomplete catalogs remain visible as translation work but are not exposed in the GTK language selector. `python3 build/export_gettext_catalogs.py --check` remains the release gate for enabling all 25 locales and will fail until every target catalog is complete.
+`make validate` reports translation coverage for all 25 target locales, checks every PO file with GNU `msgfmt` (including format placeholders), verifies that all 25 catalogs are complete and placeholder-safe, and compiles the catalogs in check-only mode. All 25 locales are exposed in the GTK language selector; linguistic review can continue without hiding a locale.
 
 `make validate` checks native Wayland configuration, Fedora package selection,
 tty1/tty2 ownership, Python source compilation and hardware-independent unit
-tests. GitHub Actions runs this suite on Python 3.12 and 3.14; the latter
-matches the Fedora 45 system-Python baseline. It does not build an ISO or
+tests. GitHub Actions runs this suite exclusively on Python 3.15, matching the Fedora 45 system-Python baseline. Python 3.12 and 3.14 are not CI targets. It does not build an ISO or
 certify the runtime on physical hardware.
 
 The ISO build stages the Python application, adds it to a temporary installer
@@ -76,7 +75,7 @@ on tty1–tty6 so it cannot retain DRM while the appliance owns those VTs.
 Kickstart installs Fedora's official `weston`, `gtk4`, `libadwaita`,
 `python3-gobject` and `python3-cairo` packages directly. DNF resolves their
 normal Fedora dependencies. Feclora does not rebuild or replace these RPMs.
-The application itself is staged as Python source into the Live filesystem. Before staging, the build compiles the 15 complete gettext catalogs into `src/feclora/locale`; the GTK runtime loads those MO files by stable message key.
+The application itself is staged as Python source into the Live filesystem. Before staging, the build compiles all 25 gettext catalogs into `src/feclora/locale`; the GTK runtime loads those MO files by stable message key.
 
 SELinux permissive mode remains the diagnostic default and adds
 `enforcing=0` to the ISO boot arguments. Use
