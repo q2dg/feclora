@@ -3157,47 +3157,47 @@ msgstr "サーバーまたはアドレス"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "保護された SMB 認証情報"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "SMB 認証情報を選択…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS にはユーザー名と暗号化された認証情報が必要です。"
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "ソースファイル"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "保護されたソースファイルのパス"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "ソース QCOW2 イメージ"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "保護された SSH 鍵"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "SSH 鍵を選択…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "SSH/SMB ポート（任意）"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "SSH/SMB ユーザー"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS にはユーザー名、秘密鍵、保護された known_hosts が必要です。"
 
 #. English source: Repository status
 msgid "repo_status"
@@ -3209,7 +3209,7 @@ msgstr ""
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "暗号化された systemd 認証情報"
 
 #. English source: Type
 msgid "repo_type_column"
@@ -3221,15 +3221,15 @@ msgstr "アンマウント"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "編集前にアンマウントし、アンマウント状態を確認してください。"
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "マウント中の定義は編集できません。先にアンマウントしてください。"
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "マウント ID が検証された場合にのみリポジトリをアンマウントできます。"
 
 #. English source: User
 msgid "repo_user"
@@ -3345,23 +3345,23 @@ msgstr ""
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "PXE サービス、TLS ID、運用状態"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "厳密な確認で保護された初期設定および保守操作"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "ID と TLS 証明書"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "サーバーインターフェース"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "インターフェースを読み込み中…"
 
 #. English source: Server recipients
 msgid "server_recipients"
