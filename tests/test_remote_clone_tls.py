@@ -27,6 +27,49 @@ class FakeTlsSocket:
 
 
 class ServerAuthenticatedTlsTests(unittest.TestCase):
+    def test_client_rejects_non_finite_or_unbounded_timeouts_before_connecting(self):
+        for timeout in (float("nan"), float("inf"), 0, -1, 3601, True):
+            with self.subTest(timeout=timeout):
+                with patch("feclora.network.tls.socket.create_connection") as connect:
+                    with self.assertRaises(ValueError):
+                        connect_tls(
+                            Mock(), "source.example", 9443,
+                            expected_peer_identity="DNS:source.example",
+                            timeout=timeout,
+                        )
+                connect.assert_not_called()
+
+    def test_client_rejects_invalid_tls_io_timeout_before_connecting(self):
+        for io_timeout in (float("nan"), float("inf"), 0, -1, 86401, True):
+            with self.subTest(io_timeout=io_timeout):
+                with patch("feclora.network.tls.socket.create_connection") as connect:
+                    with self.assertRaises(ValueError):
+                        connect_tls(
+                            Mock(), "source.example", 9443,
+                            expected_peer_identity="DNS:source.example",
+                            io_timeout=io_timeout,
+                        )
+                connect.assert_not_called()
+
+    def test_client_rejects_invalid_port_before_connecting(self):
+        for port in (0, 65536, True, "9443"):
+            with self.subTest(port=port):
+                with patch("feclora.network.tls.socket.create_connection") as connect:
+                    with self.assertRaises(ValueError):
+                        connect_tls(
+                            Mock(), "source.example", port,
+                            expected_peer_identity="DNS:source.example",
+                        )
+                connect.assert_not_called()
+
+    def test_server_rejects_invalid_tls_io_timeout_before_wrapping(self):
+        for io_timeout in (float("nan"), float("inf"), 0, -1, 86401, True):
+            with self.subTest(io_timeout=io_timeout):
+                accepted = Mock()
+                with self.assertRaises(ValueError):
+                    accept_tls(Mock(), accepted, io_timeout=io_timeout)
+                accepted.settimeout.assert_not_called()
+
     def test_client_connects_and_verifies_exact_server_identity(self):
         raw = Mock()
         wrapped = FakeTlsSocket("source.example")
