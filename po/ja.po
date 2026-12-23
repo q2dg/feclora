@@ -2761,63 +2761,63 @@ msgstr "有効な操作を選択してください。"
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "この操作を行うには、マウントが解除されている必要があります。"
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "{identifier} に対して {action} を実行中…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "適用"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "バケット"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "確認"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "有効な ID、種類、ソースファイルのパスを入力してください。"
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "認証情報 ID"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "暗号化された認証情報をインポート中…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "削除できません。認証情報はリポジトリから参照されています。"
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "選択した認証情報は無効です。"
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "認証情報の種類"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "認証情報を削除中。バックエンドが参照関係を再確認します…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "認証情報を選択してください。"
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "認証情報は利用できなくなりました。"
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "保護された認証情報ファイルをインポートし、そのライフサイクルを管理します。"
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
