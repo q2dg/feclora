@@ -1817,43 +1817,43 @@ msgstr "Състояние на журнала"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Заявка към запазената история на локалните операции."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Обобщение на операцията"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Въведете точно: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Грешка при проверката без подробности"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Неизвестен запис"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "неизвестно"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Незадължителен IPv4 DNS сървър"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Незадължителен IPv4 шлюз"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Максимален брой клиенти (незадължително)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Максимална продължителност в секунди (незадължително)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,23 +1861,23 @@ msgstr "Общ преглед"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Състояние на системата, конфигурация на ролите и локални услуги."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Проверка на напредъка…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Изберете валидно целево хранилище."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "Заявка за P2V експортиране от S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Изберете валидно хранилище за файлове."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
