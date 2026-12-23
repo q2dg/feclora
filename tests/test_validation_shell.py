@@ -26,6 +26,17 @@ class ShellValidationTests(unittest.TestCase):
         self.assertNotIn("custom fedora", gui_requirements)
         self.assertNotIn("rebuilds", gui_requirements)
 
+    def test_privileged_shell_allowlist_matches_python_api_dispatch(self):
+        helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
+        api = (ROOT / "src/feclora/api.py").read_text(encoding="utf-8")
+        match = re.search(r'case "\\$1" in([\\s\\S]*?)\\n\\s*\\*\\)', helper)
+        self.assertIsNotNone(match)
+        helper_actions = set(re.findall(r"\\b[a-z][a-z0-9_]*\\b", match.group(1)))
+        api_actions = set(re.findall(r'action\\s*==\\s*["\\']([a-z][a-z0-9_]*)["\\']', api))
+        for group in re.findall(r'action\\s+in\\s+\\{([^}]+)\\}', api, flags=re.DOTALL):
+            api_actions.update(re.findall(r'["\\']([a-z][a-z0-9_]*)["\\']', group))
+        self.assertEqual(helper_actions, api_actions)
+
     def test_removed_frontend_audit_uses_real_word_boundaries(self):
         source = (ROOT / "build/check_removed_tui.py").read_text(encoding="utf-8")
         self.assertIn('re.compile(r"\\b" + re.escape(', source)
