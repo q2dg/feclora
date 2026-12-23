@@ -505,8 +505,11 @@ def send_physical_multicast_stream(
                 )
                 if process.stdin is None:
                     raise UDPcastError("udp-sender did not expose its physical stream input pipe")
+                timed_stdin = _TimedPipeWriter(
+                    process.stdin, config.max_wait_seconds,
+                )
                 result = feed_physical_stream_to_sender(
-                    source_stream, process.stdin, expected_bytes,
+                    source_stream, timed_stdin, expected_bytes,
                     cancel_check=cancel_check, progress_callback=progress_callback,
                 )
                 try:
@@ -554,6 +557,49 @@ def send_physical_multicast_stream(
                     process.wait()
             raise
 
+
+
+
+class _TimedPipeWriter:
+    """Write to a subprocess pipe with a bounded wait for available capacity."""
+
+    def __init__(self, stream: Any, idle_timeout: int) -> None:
+        self._stream = stream
+        try:
+            self._fd = stream.fileno()
+        except (AttributeError, OSError, ValueError):
+            self._fd = None
+        self._idle_timeout = idle_timeout
+
+    def write(self, data: memoryview) -> int:
+        if self._fd is None:
+            return self._stream.write(data)
+        deadline = time.monotonic() + self._idle_timeout
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise UDPcastError(
+                    f"physical multicast sender pipe was blocked for {self._idle_timeout} seconds"
+                )
+            try:
+                _readable, writable, _exceptional = select.select(
+                    [], [self._fd], [], remaining,
+                )
+            except (OSError, ValueError) as exc:
+                raise UDPcastError(f"cannot wait for multicast sender pipe: {exc}") from exc
+            if not writable:
+                raise UDPcastError(
+                    f"physical multicast sender pipe was blocked for {self._idle_timeout} seconds"
+                )
+            try:
+                return os.write(self._fd, data)
+            except BlockingIOError:
+                continue
+            except OSError as exc:
+                raise UDPcastError(f"cannot write multicast sender pipe: {exc}") from exc
+
+    def close(self) -> None:
+        self._stream.close()
 
 
 class _TimedPipeReader:
