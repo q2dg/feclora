@@ -1645,83 +1645,83 @@ msgstr ""
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Şu işlem için iptal istendi: "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "İptal yanıtı istenen işlemle eşleşmiyor."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · İşlem hâlâ etkin olabilir; yeniden deneyebilirsiniz."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Seçili işlemi iptal et"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "Şu işlem için iptal doğrulanmadı: "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; çalışanın durması zaman alabilir. Son durum denetlenecek."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "İşlem "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " iptal edildi."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "Seçilen işlem iptali desteklemiyor."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Hatalar ve terminal durumlar dahil yerel işlemlerin kalıcı geçmişi."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Ayrıntılar"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "İnceleme hataları gözden geçirilene kadar etkilenen işlemleri yinelemeyin."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Kayıtlı işlem yok"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "Yerel işlemler yürütüldüğünde burada görünür."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Kesin onay"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Bu hatalar incelenene kadar etkilenen işlemleri yinelemeyin."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "Kimlik"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Arka ucun tam olarak inceleyemediği kayıtlar."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "İnceleme hataları"
 
 #. English source: Last event
 msgid "oplog_last_event"

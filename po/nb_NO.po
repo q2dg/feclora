@@ -1645,83 +1645,83 @@ msgstr ""
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Avbrytelse forespurt for "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "Avbrytelsessvaret samsvarer ikke med den forespurte operasjonen."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · Operasjonen kan fortsatt være aktiv; du kan prøve på nytt."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Avbryt valgt operasjon"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "Avbrytelse ble ikke bekreftet for "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; arbeideren kan trenge tid på å stoppe. Sluttstatus vil bli kontrollert."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Operasjon "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " er avbrutt."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "Den valgte operasjonen støtter ikke avbrytelse."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Vedvarende historikk over lokale operasjoner, inkludert feil og terminaltilstander."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Detaljer"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Ikke gjenta berørte operasjoner før inspeksjonsfeilene er gjennomgått."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Ingen registrerte operasjoner"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "Lokale operasjoner vises her når de kjøres."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Nøyaktig bekreftelse"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Ikke gjenta berørte operasjoner før disse feilene er gjennomgått."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Poster som backend ikke kunne inspisere fullstendig."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Inspeksjonsfeil"
 
 #. English source: Last event
 msgid "oplog_last_event"
