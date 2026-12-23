@@ -885,7 +885,6 @@ class APITests(unittest.TestCase):
 
     def test_deployment_jobs_action_is_read_only(self):
         expected = [{"job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479"}]
-        inspection_errors = []
         with patch("feclora.api._deployment_jobs", return_value=expected) as list_jobs:
             result = dispatch({"action": "deployment_jobs"})
         self.assertEqual(result, {"jobs": expected, "inspection_errors": []})
