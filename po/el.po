@@ -2881,63 +2881,63 @@ msgstr "Εισαγωγή"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Εισαγωγή διαπιστευτηρίου"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Εισαγωγή παλαιού πακέτου P2V"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Αποθετήριο προέλευσης για εισαγωγή"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Εγκατεστημένο διαπιστευτήριο"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "Το επιλεγμένο αποθετήριο δεν έχει έγκυρο αναγνωριστικό."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Απομακρυσμένη απογραφή"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "Προστατευμένο known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Επιλέξτε known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Συμβατότητα παλαιού P2V"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Εισαγωγή παλαιών πακέτων QCOW2 από αποθετήριο αρχείων· εξαγωγή παλαιών πακέτων από το S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Αναγνωριστικό παλαιού QCOW2"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Τοπικό αποθετήριο"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Διαχείριση αποθετηρίων"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Έλεγχος, προσάρτηση, αποπροσάρτηση, επεξεργασία ή αφαίρεση υπαρχόντων ορισμών."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Προσάρτηση"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
