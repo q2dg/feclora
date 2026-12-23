@@ -55,6 +55,32 @@ class FirewallTests(unittest.TestCase):
         self.assertNotIn(temp_zone, zones)
         self.assertTrue(any("--zone=work" in call and "--add-interface=enp1s0" in call for call in calls))
 
+    def test_close_preserves_interface_moved_to_another_zone(self):
+        firewall = PXEFirewall(executable="/usr/bin/firewall-cmd")
+        firewall._opened["enp1s0"] = {
+            "zone": "feclora-pxe-1234abcd",
+            "restore_zone": "work",
+            "interface_added": True,
+            "ports": ["67/udp"],
+        }
+        firewall._current_zone = lambda interface: "external"
+        calls = []
+
+        def call(args, *, check=True):
+            calls.append(args)
+            if args == ["--get-zones"]:
+                return subprocess.CompletedProcess(args, 0, "external work feclora-pxe-1234abcd", "")
+            return subprocess.CompletedProcess(args, 0, "", "")
+
+        firewall._call = call
+        firewall.close("enp1s0")
+
+        self.assertNotIn(
+            ["--zone=work", "--add-interface=enp1s0"],
+            calls,
+        )
+        self.assertNotIn("enp1s0", firewall._opened)
+
     def test_rolls_back_temporary_zone_after_port_failure(self):
         calls = []
         zones = {"public"}
