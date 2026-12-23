@@ -330,11 +330,12 @@ class DeploymentJournal:
         )
         clean_unarmed_stop = (
             events[-1].get("event") == "service_stopped"
-            and job_state == "created" and not clients
+            and job_state == "created" and not clients and not was_armed
         )
         interrupted = (
             job_state in {"armed", "running"}
             or (job_state == "cancelled" and was_armed)
+            or (job_state == "created" and was_armed)
             or (job_state == "created" and bool(clients))
             or (job_state == "created" and has_service_start and not clean_unarmed_stop)
         )
