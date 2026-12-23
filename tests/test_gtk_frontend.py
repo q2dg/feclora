@@ -1754,7 +1754,27 @@ class GTKFrontendStructureTests(unittest.TestCase):
         required = {"cap_description", "cap_operation", "cap_capture_disk", "cap_restore_disk",
                     "cap_clone_disk", "cap_confirmation_hint", "cap_age_encrypt",
                     "cap_passphrase_encrypt", "cap_ddrescue", "cap_execution_tracking",
-                    "cap_start_capture", "cap_cancel_active"}
+                    "cap_start_capture", "cap_cancel_active",
+                    "cap_select_image_repository_required", "cap_full_disk_image_required",
+                    "cap_repository_writable_required", "cap_absolute_iso_required",
+                    "cap_confirmation_prefix", "cap_target_identity_required",
+                    "cap_deployment_job_json_invalid_prefix", "cap_deployment_job_json_object",
+                    "cap_bundle_name_required", "cap_requesting_generation",
+                    "cap_compatible_target_required", "cap_distinct_devices_required",
+                    "cap_compatible_image_required", "cap_image_type_mismatch",
+                    "cap_reference_source_required", "cap_refresh_inventory_identity",
+                    "cap_target_smaller_than_source", "cap_requesting_destructive",
+                    "cap_recovery_job_id_required", "cap_requesting_recovery_finalization",
+                    "cap_disk_recovery_id_required", "cap_requesting_ddrescue",
+                    "cap_stream_destination_required", "cap_requesting_btrfs_receive",
+                    "cap_btrfs_receive_required", "cap_incremental_parent_absolute",
+                    "cap_requesting_btrfs_capture", "cap_source_image_id_required",
+                    "cap_requesting_p2v", "cap_source_disk_required", "cap_invalid_identifier",
+                    "cap_encryption_phrase_required", "cap_requesting_capture",
+                    "cap_operation_accepted_prefix", "cap_operation_failed_prefix",
+                    "cap_age_phrase_delivered", "cap_age_delivery_failed_prefix",
+                    "cap_operation_status_prefix", "cap_operation_terminal_prefix",
+                    "cap_progress_query_failed_prefix", "cap_cancel_requested_warning"}
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
