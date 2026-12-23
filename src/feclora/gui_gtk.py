@@ -2076,7 +2076,7 @@ class FecloraGTK:
         credential_id = self._selected_s3_credential_id()
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", identifier) or not region or not bucket or not credential_id:
 
-            self.repository_action_result.set_text("ID, región, bucket y credencial S3 son obligatorios y deben ser válidos.")
+            self.repository_action_result.set_text(self.tr("repo_s3_required_fields"))
             return
         params = {
             "id": identifier, "endpoint_url": self.s3_endpoint.get_text().strip() or None,
@@ -2414,12 +2414,12 @@ class FecloraGTK:
                 return
             repository = rows[selected - 1]
             if source == "scp" and repository.get("provider") != "sshfs":
-                self.remote_job_result.set_text("SCP requiere un repositorio SSHFS con credenciales SSH protegidas.")
+                self.remote_job_result.set_text(self.tr("remote_job_scp_sshfs_required"))
                 return
             params["repository_id"] = repository.get("id")
             params["source_path"] = value
         else:
-            self.remote_job_result.set_text("Selecciona un origen válido.")
+            self.remote_job_result.set_text(self.tr("remote_job_select_valid_source"))
             return
         page_generation = self._remote_jobs_page_generation
         self.remote_job_result.set_text(self.tr('remote_job_downloading_validating'))
