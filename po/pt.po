@@ -1557,59 +1557,59 @@ msgstr "Método IPv4"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Modo de rede"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "Não foi possível concluir a operação de rede: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "Configuração IPv4 para perfis ativos do NetworkManager, protegida por ponto de controlo e reversão automática."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "Prefixo CIDR (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "O prefixo tem de estar entre 1 e 32."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "O perfil tem de estar ativo e corresponder à interface selecionada."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "A carregar perfis…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Selecione uma interface e um endereço…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Selecione a interface e o endereço…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Selecione um perfil ativo…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Selecione um perfil ativo e um endereço IPv4 na respetiva interface."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Não foi solicitada qualquer publicação."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Frase-passe age de utilização única"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "O backend não devolveu operation_id."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,239 +1621,239 @@ msgstr "Operações"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Ação"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "ATENÇÃO: não repita as operações afetadas até à inspeção manual."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " bytes"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "O pedido só é aceite com a frase exata CANCEL <operation_id>."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Não foi possível solicitar o cancelamento de "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Cancelamento controlado"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Cancelamento solicitado para "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "A resposta de cancelamento não corresponde à operação solicitada."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · A operação poderá continuar ativa; pode tentar novamente."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Cancelar operação selecionada"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "O cancelamento não foi confirmado para "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; o trabalhador poderá demorar a parar. O estado final será verificado."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Operação "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " cancelada."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "A operação selecionada não suporta cancelamento."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Histórico persistente de operações locais, incluindo erros e estados terminais."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Detalhes"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Não repita as operações afetadas até os erros de inspeção terem sido analisados."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Nenhuma operação registada"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "As operações locais serão apresentadas aqui quando forem executadas."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Confirmação exata"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Não repita as operações afetadas até estes erros serem analisados."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Registos que o backend não conseguiu inspecionar completamente."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Erros de inspeção"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Último evento"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Operação local"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Alguns registos exigem inspeção manual"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "O backend não comunicou erros de inspeção."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Nenhuma operação registada"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "A operação selecionada não pode ser cancelada"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "O destino poderá ficar parcialmente modificado"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Progresso"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "A consultar operações…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Não foi possível ler o registo de operações: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Não foi possível ler o registo"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "A ler registo persistente…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Atualizar registo"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Atualizar histórico"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Operações registadas"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Operações registadas"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Os estados vazios e os resultados são apresentados separadamente."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Solicitar cancelamento"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Selecione uma operação…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Nenhuma operação registada"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Selecione uma operação registada."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Estado"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Estado do registo"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Consultar o histórico persistido das operações locais."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Resumo da operação"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Escreva exatamente: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Erro de inspeção sem detalhes"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Registo desconhecido"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "desconhecido"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Servidor DNS IPv4 opcional"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Gateway IPv4 opcional"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Número máximo de clientes (opcional)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Duração máxima em segundos (opcional)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,111 +1861,111 @@ msgstr "Visão geral"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Estado do sistema, configuração de funções e serviços locais."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". A verificar o progresso…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Selecione um repositório de destino válido."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "A solicitar exportação P2V do S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Selecione um repositório de ficheiros válido."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Introduza IDs válidos para a imagem QCOW2 de origem e para a nova imagem."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "A solicitar importação P2V…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Introduza um ID válido para a imagem QCOW2 antiga."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "Operação P2V aceite: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "O estado devolvido não corresponde à operação "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "Operação P2V "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "Operação P2V "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "Não foi possível consultar o progresso P2V; a manter o ID da operação "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "; a tentar novamente."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Selecione um repositório de origem S3 com permissões de escrita."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "Não foi possível iniciar a operação P2V: "
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Caminho ou URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Verificação prévia sem alterações"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "Preparar identidade TLS"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "Estado consultado através da API privilegiada"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "disponível"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "O backend não devolveu operation_id."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Cancelar operação ativa"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Solicitar cancelamento do restauro"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Confirmação exata"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Tem de corresponder ao destino selecionado."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
