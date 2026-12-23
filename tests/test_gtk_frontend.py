@@ -173,6 +173,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertNotIn("wayland-rpms", candidate_validator)
         self.assertIn('os.environ["GSK_RENDERER"] = "cairo"', self.source)
         self.assertIn("python3 build/check_docs.py", validator)
+        build_script = (ROOT / "build/build-iso.sh").read_text(encoding="utf-8")
+        self.assertIn('python3 "${ROOT_DIR}/build/compile_translations.py"', build_script)
         self.assertIn("python3 -m unittest discover", validator)
         self.assertIn("src/feclora/ui_api.py", validator)
 
