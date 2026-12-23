@@ -731,6 +731,16 @@ class RemoteRepositoryManagerTests(unittest.TestCase):
                 self.manager.ensure_mounted_and_acquire_usage_lock("images")
         self.assertEqual(events, [("mount", "images"), ("unmount", "images")])
 
+    def test_usage_lock_rejects_hard_linked_lock_file(self):
+        self.manager.add("images", self.definition)
+        lease = self.manager.acquire_usage_lock("images")
+        os.close(lease)
+        lock_path = self.mount_root / ".locks" / "images.lock"
+        alias = Path(self.temp.name) / "usage-lock-alias"
+        os.link(lock_path, alias)
+        with self.assertRaisesRegex(RepositoryManagerError, "without hard links"):
+            self.manager.acquire_usage_lock("images")
+
     def test_usage_lock_excludes_other_process_and_recovers_after_release(self):
         self.manager.add("images", self.definition)
         context = multiprocessing.get_context("fork")
