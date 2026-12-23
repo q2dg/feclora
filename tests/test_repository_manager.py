@@ -88,6 +88,12 @@ class RemoteRepositoryManagerTests(unittest.TestCase):
             self.manager.add("images", self.definition)
         self.assertFalse((self.mount_root / "images").exists())
 
+    def test_contains_checks_saved_definition_without_mount_inspection(self):
+        self.manager.add("images", self.definition)
+        with patch.object(self.manager, "_mount_record", side_effect=AssertionError("mount inspection is not needed")):
+            self.assertTrue(self.manager.contains("images"))
+            self.assertFalse(self.manager.contains("missing"))
+
     def test_add_persists_only_credential_references_and_creates_private_mountpoint(self):
         result = self.manager.add("images", self.definition)
         self.assertEqual(result["mountpoint"], str(self.mount_root / "images"))
