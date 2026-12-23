@@ -3355,6 +3355,20 @@ for _code, _messages in MESSAGES.items():
 for _code, _messages in GTK_MESSAGES.items():
     TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 
+# Only expose locales whose authored catalog covers every current UI message.
+# Other catalogs remain available to translators, but must not be presented as
+# completed interface languages while most entries still fall back to English.
+_ENGLISH_MESSAGE_KEYS = frozenset(TRANSLATION_SOURCES["en"])
+UI_LANGUAGES = tuple(
+    (label, code)
+    for label, code in LANGUAGES
+    if code == "en"
+    or (
+        set(TRANSLATION_SOURCES[code]) == _ENGLISH_MESSAGE_KEYS
+        and all(value.strip() for value in TRANSLATION_SOURCES[code].values())
+    )
+)
+
 for _code, _messages in MESSAGES.items():
     MESSAGES[_code] = {
         **MESSAGES["en"],
