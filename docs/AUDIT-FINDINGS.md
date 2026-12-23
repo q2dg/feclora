@@ -5,9 +5,9 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed commit:** [`51517ba35b9db8ab6b520dd73b95bdda9a7fb9d6`](https://github.com/q2dg/feclora/commit/51517ba35b9db8ab6b520dd73b95bdda9a7fb9d6)
+- **Reviewed commit:** [`7abc2e4e7ddb92c3e752e9540c5493396be02c65`](https://github.com/q2dg/feclora/commit/7abc2e4e7ddb92c3e752e9540c5493396be02c65)
 - **Review date:** 2026-12-23
-- **Confirmed defects found in this audit:** two documentation inconsistencies, both fixed in the reviewed baseline.
+- **Confirmed defects found in this audit:** three maintainability/documentation defects, all fixed in the reviewed baseline.
 - **Open, actionable findings:** none currently established.
 
 A finding is recorded as a defect only when there is a specific affected path, a credible failure mode, and evidence sufficient to distinguish it from an intentional design choice. Hypotheses that lack a concrete reproducer or code path are not promoted to findings.
@@ -18,6 +18,8 @@ A finding is recorded as a defect only when there is a specific affected path, a
 
 - **AUD-2026-001 — PXE/multicast capability matrix was ambiguous.** `docs/FEATURE-MATRIX.md` described the unattended PXE answer adapter as not being the multicast deployment path, without distinguishing the legacy schema-v2 local restore adapter from schema-v1 shared DeploymentJobs. The implementation and `docs/PXE-UNATTENDED.md` show that schema-v1 jobs are handed to the persistent authenticated Server/Client runtime and support unicast or multicast restore. **Status: fixed** in [`c029918`](https://github.com/q2dg/feclora/commit/c029918ed4cf45b11d3c5fe7c8a3630363ad3031); the matrix now describes both paths separately. No runtime code change was required.
 - **AUD-2026-002 — PXE telemetry documentation generalized the legacy HTTP reporter.** `docs/PXE-UNATTENDED.md` and the feature matrix described all PXE restore events as best-effort HTTP reports, although schema-v1 shared DeploymentJobs use the persistent authenticated Client/Server runtime and its TLS control channel, while the local `/var/lib/feclora/pxe/operations.jsonl` journal and `/pxe/report/<job-uuid>` HTTP callback belong to the legacy schema-v2 local restore adapter. **Status: fixed** in [`51517ba`](https://github.com/q2dg/feclora/commit/51517ba35b9db8ab6b520dd73b95bdda9a7fb9d6); both documents now distinguish the reporting paths. No runtime code change was required.
+
+- **AUD-2026-003 — Unused duplicate runtime package manifest and misplaced build-host manifest.** `packages/base.txt` duplicated the explicit runtime package set already consumed from `kickstart/feclora-live.ks`, but no build or installation step read it; its only functional reference was the required-file list in `build/validate.sh`. Meanwhile, `packages/build-host.txt` was consumed only by `build/install-host-deps.sh`, despite being a build-pipeline input. **Status: fixed** in [`7abc2e4`](https://github.com/q2dg/feclora/commit/7abc2e4e7ddb92c3e752e9540c5493396be02c65): removed the duplicate `packages/base.txt`, moved the host dependency manifest to `build/host-packages.txt`, updated its installer and validation references, and corrected the GUI dependency metadata comment. The Kickstart remains the single source of truth for Live ISO packages; no ISO runtime package selection was changed.
 
 ### Pending observations
 
@@ -55,6 +57,7 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-23 · `6c38140` | PXE network boundary: interface/address discovery, dnsmasq/Caddy preflight, temporary firewalld zone creation/adoption/rollback, and runtime service interaction | No actionable defect confirmed in the inspected paths. Validation used repository code and unit-test inspection; firewalld behavior was not exercised on a live host. |
 | 2026-12-23 · `c029918` | PXE documentation cross-check against schema-v1/v2 answer dispatch and multicast capability | Found and corrected AUD-2026-001 in the feature matrix; no runtime behavior change. |
 | 2026-12-23 · `51517ba` | PXE telemetry documentation cross-check against legacy local restore and persistent shared-job reporting | Found and corrected AUD-2026-002 in the PXE guide and feature matrix; no runtime behavior change. |
+| 2026-12-23 · `7abc2e4` | ISO package manifest ownership and references across Kickstart, build scripts and validation | Found and corrected AUD-2026-003: removed the unused duplicate Live package list and moved build-host dependencies under `build/`; no ISO package selection change. |
 
 ## CI and verification evidence
 
