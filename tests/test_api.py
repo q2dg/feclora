@@ -2257,6 +2257,30 @@ class P2VAPITests(unittest.TestCase):
             self.assertEqual(metadata["format"], "qcow2")
             self.assertEqual(metadata["virtual_size_bytes"], 8192)
 
+    def test_p2v_capture_rejects_ambiguous_s3_repository_id_before_locking(self):
+        from unittest.mock import Mock
+        from feclora.api import APIError, _execute_operation
+
+        s3_manager = SimpleNamespace(
+            list=lambda: [{"id": "shared-archive"}],
+            acquire_usage_lock=Mock(),
+        )
+        params = {
+            "source": "/dev/sda", "image_id": "vm-disk",
+            "repository_id": "shared-archive",
+        }
+        with patch("feclora.api._device", return_value="/dev/sda"), patch(
+            "feclora.storage.s3_repository_manager.S3RepositoryManager",
+            return_value=s3_manager,
+        ), patch(
+            "feclora.api._assert_unambiguous_repository_id",
+            side_effect=APIError("repository ID is ambiguous"),
+        ) as assert_unambiguous:
+            with self.assertRaisesRegex(APIError, "ambiguous"):
+                _execute_operation("capture_p2v", params, "p2v-test")
+        assert_unambiguous.assert_called_once_with("shared-archive")
+        s3_manager.acquire_usage_lock.assert_not_called()
+
     def test_p2v_publication_rolls_back_both_files_when_directory_sync_fails(self):
         from feclora.api import _execute_operation
         from feclora.storage.image_publication import ImagePublicationError
