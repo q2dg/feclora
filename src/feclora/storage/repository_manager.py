@@ -357,7 +357,10 @@ class RemoteRepositoryManager:
         """Return whether an ID has a saved filesystem-repository definition."""
         if not isinstance(identifier, str) or not _REPOSITORY_ID.fullmatch(identifier):
             raise RepositoryManagerError("repository identifier is invalid")
-        return identifier in self._load()
+        # Backend identity checks are read-only and are also needed by
+        # unprivileged S3 operations. Do not invoke _load(), which prepares
+        # privileged mount state and requires root.
+        return identifier in _read_registry(self.registry, owner_uid=self.owner_uid)
 
     def credential_is_referenced(self, credential_path: str) -> bool:
         """Return whether any saved repository definition references this credential."""
