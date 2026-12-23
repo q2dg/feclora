@@ -34,7 +34,7 @@ class DeploymentJournalTests(unittest.TestCase):
                 "job_id": JOB_ID, "event": "job_created", "job_state": "created",
             })
             with open(path, "ab") as stream:
-                stream.write(b'{"metadata":{"value":NaN}}\\n')
+                stream.write(b'{"metadata":{"value":NaN}}\n')
             with self.assertRaisesRegex(DeploymentJournalError, "non-standard JSON numeric constant"):
                 DeploymentJournal.inspect(path)
 
