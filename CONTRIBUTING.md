@@ -45,7 +45,7 @@ make validate
 
 This includes static project and documentation checks, Python compilation and
 the hardware-independent `unittest` suite. Use `make test` only to rerun the
-unit tests on their own. UI tests require the GTK is provided by Fedora system packages in the Live image; the hardware-independent tests use the standard library and controlled test doubles.
+unit tests on their own. UI tests require GTK, which is provided by Fedora system packages in the Live image; the hardware-independent tests use the standard library and controlled test doubles.
 
 Changes to shell scripts must pass Bash syntax validation and ShellCheck.
 Changes to the GTK must pass its interaction tests. CI must pass on the exact
