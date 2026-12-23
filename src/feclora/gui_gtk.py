@@ -4201,22 +4201,22 @@ class FecloraGTK:
             return
         self.image_layout = layout
         partitions = layout.get("partitions") or []
-        labels = ["Selecciona una partición…"] + [
+        labels = [self.tr("image_select_partition")] + [
             f"{item.get('node')} · {item.get('uuid') or item.get('name') or item.get('selector')} · {item.get('size_bytes', 0)} bytes"
             for item in partitions if item.get("selector")
         ]
         self.image_partition.set_model(Gtk.StringList.new(labels))
         self.image_partition.set_selected(0)
-        self.image_result.set_text(f"{layout.get('message', 'Tabla verificada')} · {len(partitions)} particiones · {layout.get('source_size_bytes', 0)} bytes · sector lógico {layout.get('logical_sector_size', '—')} bytes")
+        self.image_result.set_text(self.tr("image_layout_summary").format(message=layout.get("message") or self.tr("image_verified_table"), partitions=len(partitions), bytes=layout.get("source_size_bytes", 0), sector=layout.get("logical_sector_size", "—")))
 
     def _selected_image_partition(self) -> tuple[dict[str, Any], int, str]:
         image = self._selected_image()
         layout = getattr(self, "image_layout", None)
         index = self.image_partition.get_selected()
         if not image or not layout or layout.get("image_id") != image["image_id"]:
-            raise ValueError("Inspecciona la imagen de disco seleccionada antes de continuar.")
+            raise ValueError(self.tr("image_inspect_selected_first"))
         if index == 0 or index > len(layout.get("partitions", [])):
-            raise ValueError("Selecciona una partición de la tabla verificada.")
+            raise ValueError(self.tr("image_select_partition_verified"))
         part = layout["partitions"][index - 1]
         return image, index, part["selector"]
 
@@ -4275,8 +4275,8 @@ class FecloraGTK:
         self.image_listing.set_text("\n".join(
             f"{item.get('kind', '—'):9} {item.get('name', '—')} {item.get('size_bytes', '') if item.get('kind') == 'file' else ''}"
             for item in entries
-        ) or "(directorio vacío)")
-        self.image_result.set_text(f"{result.get('partition', '—')} · {result.get('filesystem', '—')} · {result.get('path', '/')}")
+        ) or self.tr("image_empty_directory"))
+        self.image_result.set_text(self.tr("image_partition_summary").format(partition=result.get("partition", "—"), filesystem=result.get("filesystem", "—"), path=result.get("path", "/")))
 
     def _download_selected_image_file(self, _button: Gtk.Button) -> None:
         path = self.image_download_path.get_text().strip()
@@ -4333,7 +4333,7 @@ class FecloraGTK:
         filename, encoded = result.get("filename"), result.get("content_base64")
         if not isinstance(filename, str) or Path(filename).name != filename or not isinstance(encoded, str):
             self._image_download_errors = getattr(self, "_image_download_errors", [])
-            self._image_download_errors.append("El backend devolvió datos de descarga no válidos.")
+            self._image_download_errors.append(self.tr("image_download_data_invalid"))
             if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
                 self.image_result.set_text(self.tr("image_download_data_invalid"))
             return
@@ -4353,12 +4353,12 @@ class FecloraGTK:
             self._image_download_errors = getattr(self, "_image_download_errors", [])
             self._image_download_errors.append(str(exc))
             if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-                self.image_result.set_text(f"No se pudo guardar el archivo: {exc}")
+                self.image_result.set_text(self.tr("image_download_save_failed_prefix") + str(exc))
             return
         self._image_download_results = getattr(self, "_image_download_results", [])
         self._image_download_results.append(str(destination))
         if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-            self.image_result.set_text(f"Archivo guardado: {destination}")
+            self.image_result.set_text(self.tr("image_file_saved_prefix") + str(destination))
 
     def _image_view_is_current(self, page_generation: int | None, window_generation: int | None, catalog_generation: int | None = None) -> bool:
         return (
@@ -4451,10 +4451,10 @@ class FecloraGTK:
         total, done = details.get("bytes_total"), details.get("bytes_done", 0)
         progress = f" · {round(done / total * 100, 1)}%" if isinstance(total, int) and total > 0 and isinstance(done, int) else ""
         state = status.get("state", "unknown")
-        self.image_result.set_text(f"Extracción {operation_id}: {state}{progress}")
+        self.image_result.set_text(self.tr("image_extraction_status_prefix") + f"{operation_id}: {state}{progress}")
         if state in {"completed", "failed", "cancelled", "interrupted"}:
             terminal = events[-1].get("details", {}) if events else {}
-            self.image_result.set_text(f"Extracción {state}: {terminal.get('error') or terminal.get('reason') or terminal}")
+            self.image_result.set_text(self.tr("image_extraction_terminal_prefix") + f"{state}: {terminal.get('error') or terminal.get('reason') or terminal}")
             self.image_cancel.set_sensitive(False)
             self.image_operation_id = None
             if getattr(self, "_latest_image_operation_id", None) == operation_id:
