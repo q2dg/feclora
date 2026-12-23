@@ -1,6 +1,6 @@
 # Feclora
 
-Feclora is a Fedora-based Live appliance for disk and partition imaging,
+Feclora targets Fedora Linux 45 and its system Python 3.15. Python 3.12 and 3.14 are not supported CI targets.\n\nFeclora is a Fedora-based Live appliance for disk and partition imaging,
 local and remote cloning, recovery and network deployment. **GTK4/PyGObject/
 libadwaita on Weston is the production operator interface on tty1.** The
 independent root maintenance terminal remains on tty2.
@@ -36,7 +36,7 @@ compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 - Optionally encrypt supported image artifacts with age. Artifact integrity
   metadata uses SHA-256.
 
-The GTK language selector offers the 15 locales with complete authored UI catalogs. The other 10 locale catalogs remain translation targets and are not advertised as finished languages. See [gettext catalog status and workflow](po/README.md).
+The GTK language selector offers all 25 supported locales. Translation completeness and review status are tracked separately; see [gettext catalog status and workflow](po/README.md).
 
 The Live session is ephemeral. Credentials, certificates and temporary
 configuration are regenerated at boot; durable images belong in repositories
