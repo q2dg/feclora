@@ -1741,7 +1741,7 @@ msgstr "لم تُبلغ الواجهة الخلفية عن أخطاء في ال�
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr "Няма регистрирани операции"
+msgstr "لا توجد عمليات مسجلة"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
@@ -1749,7 +1749,7 @@ msgstr "لا يمكن إلغاء العملية المحددة"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr "قد يكون الوجهة قد عُدّلت جزئيًا"
+msgstr "قد تكون الوجهة قد عُدّلت جزئيًا"
 
 #. English source: Progress
 msgid "oplog_progress"
