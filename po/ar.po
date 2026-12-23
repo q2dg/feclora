@@ -185,47 +185,47 @@ msgstr "اختر صورة متوافقة."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "حدد وجهة متوافقة."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "الضغط"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "التأكيد والإنشاء"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "تتطلب الإجراءات المدمرة إدخال العبارة المطابقة للوجهة تمامًا."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "اكتب تمامًا: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "حدد وجهة أو صورة لعرض العبارة الدقيقة"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "استعادة ddrescue"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "إنشاء حزمة النشر"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "JSON الخاص بـ DeploymentJob غير صالح: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "يجب أن يكون DeploymentJob كائن JSON."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
@@ -233,35 +233,35 @@ msgstr ""
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "تأكيد الإجراء المدمر"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "تم اكتشاف {label}: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "الأجهزة المدعومة"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "حدد قرصًا كاملًا وأدخل معرّف استرداد صالحًا."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "الأقراص"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "أقراص لاستعادة ddrescue"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "حدد جهازين مختلفين."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "أدخل عبارة مرور سرية لتشفير الالتقاط بصيغة RAW."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
@@ -269,15 +269,15 @@ msgstr ""
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "التنفيذ والتتبع"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "صورة موجودة"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "إنهاء استعادة ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
@@ -285,15 +285,15 @@ msgstr ""
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "التنسيق والحماية"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "يتطلب إنشاء الحزمة صورة قرص كامل."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
