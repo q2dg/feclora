@@ -211,6 +211,9 @@ MESSAGES = {
         "cap_proportional_restore": "Proportional restore to smaller disk",
         "cap_capture_qcow2": "Capture virtual QCOW2 disk (P2V)",
         "cap_source_target_image": "Source, destination and image",
+
+        "cap_no_compression": "No compression",
+        "credential_source_path_hint": "Protected source file path",
         "cap_loading_devices": "Loading devices…",
         "cap_source": "Source",
         "cap_target": "Destination",
@@ -569,6 +572,9 @@ MESSAGES = {
         "cap_proportional_restore": "Restauración proporcional a disco menor",
         "cap_capture_qcow2": "Capturar disco virtual QCOW2 (P2V)",
         "cap_source_target_image": "Origen, destino e imagen",
+
+        "cap_no_compression": "Sin compresión",
+        "credential_source_path_hint": "Ruta del archivo fuente protegido",
         "cap_loading_devices": "Cargando dispositivos…",
         "cap_source": "Origen",
         "cap_target": "Destino",
@@ -927,6 +933,9 @@ MESSAGES = {
         "cap_proportional_restore": "Restauració proporcional a un disc més petit",
         "cap_capture_qcow2": "Captura el disc virtual QCOW2 (P2V)",
         "cap_source_target_image": "Origen, destinació i imatge",
+
+        "cap_no_compression": "Sense compressió",
+        "credential_source_path_hint": "Ruta del fitxer d'origen protegit",
         "cap_loading_devices": "Carregant dispositius…",
         "cap_source": "Origen",
         "cap_target": "Destinació",
