@@ -11,6 +11,7 @@ class PXEAdmissionTests(unittest.TestCase):
             root = Path(tmp)
             state = root / "state.json"
             state.write_text('{"schema_version":1,"started_at":1,"macs":[],"macs":[]}', encoding="utf-8")
+            state.chmod(0o600)
             admission = PXEAdmission.__new__(PXEAdmission)
             admission.state_path = state
             with self.assertRaisesRegex(PXEAdmissionError, "unreadable"):
@@ -50,6 +51,7 @@ class PXEAdmissionTests(unittest.TestCase):
             root = Path(tmp)
             state = root / "state.json"
             state.write_text('{"schema_version":1,"started_at":NaN,"macs":[]}', encoding="utf-8")
+            state.chmod(0o600)
             admission = PXEAdmission.__new__(PXEAdmission)
             admission.state_path = state
             with self.assertRaisesRegex(PXEAdmissionError, "unreadable"):

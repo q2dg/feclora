@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
-from .image_manifest import ImageManifest
+from .image_manifest import ImageManifest, MAX_MANIFEST_BYTES
 
 
 class S3RepositoryError(RuntimeError):
