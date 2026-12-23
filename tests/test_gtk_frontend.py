@@ -663,8 +663,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         profiles = ast.get_source_segment(self.source, self.methods["_populate_network_profiles"])
         interfaces = ast.get_source_segment(self.source, self.methods["_update_network_interface_options"])
         apply = ast.get_source_segment(self.source, self.methods["_apply_network_profile"])
-        self.assertIn('"Selecciona perfil activo…"', profiles)
-        self.assertIn('"Selecciona interfaz y dirección…"', interfaces)
+        self.assertIn('self.tr("network_select_profile")', profiles)
+        self.assertIn('self.tr("network_select_interface")', interfaces)
         self.assertIn("index - 1", interfaces)
         self.assertIn("profile_index == 0", apply)
         self.assertIn("interface_index == 0", apply)
@@ -676,7 +676,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.network_active_profiles = []", network_page)
         self.assertIn("self.network_interfaces = []", network_page)
         self.assertIn("self.network_interface_records = []", applied)
-        self.assertIn('Gtk.StringList.new(["Cargando perfiles…"])', applied)
+        self.assertIn('Gtk.StringList.new([self.tr("network_profiles_loading")])', applied)
 
     def test_restore_profiles_are_bound_to_stable_disk_identity_and_single_use_confirmation(self):
         for action in ('"restore_profiles"', '"create_restore_profile"', '"execute_restore_profile"'):
@@ -1080,7 +1080,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_network_configuration_uses_native_libadwaita_controls(self):
         page = ast.get_source_segment(self.source, self.methods["_show_network_page"])
-        self.assertIn('Adw.PreferencesGroup(\n            title="Conexión IPv4"', page)
+        self.assertIn('Adw.PreferencesGroup(\n            title=self.tr("network_ipv4_group")', page)
         self.assertIn("def add_network_combo(title: str, labels: list[str]) -> Adw.ComboRow:", page)
         self.assertIn("def add_network_entry(title: str) -> Adw.EntryRow:", page)
         self.assertEqual(page.count("add_network_combo("), 4)
