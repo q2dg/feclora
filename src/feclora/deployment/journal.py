@@ -120,7 +120,7 @@ class DeploymentJournal:
             if not line or len(line) > _MAX_EVENT_BYTES:
                 raise DeploymentJournalError("journal contains an empty or oversized event")
             try:
-                event = json.loads(line.decode("utf-8"), object_pairs_hook=_pairs_no_duplicates)
+                event = json.loads(line.decode("utf-8"), object_pairs_hook=_pairs_no_duplicates, parse_constant=_reject_json_constant)
             except (UnicodeError, json.JSONDecodeError) as exc:
                 raise DeploymentJournalError(f"journal event {sequence} is invalid JSON: {exc}") from exc
             if not isinstance(event, dict):
