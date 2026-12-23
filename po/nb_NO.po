@@ -3125,23 +3125,23 @@ msgstr "Lagre SSHFS-definisjon"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "Velg legitimasjon…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "Oppdater for å velge…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "Velg lagringssted…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "Velg et lagringssted."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "Velg S3-lagringssted…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
@@ -3149,11 +3149,11 @@ msgstr ""
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "Server"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "Server eller adresse"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
@@ -3201,7 +3201,7 @@ msgstr ""
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "Lagringsstedets status"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
@@ -3213,11 +3213,11 @@ msgstr ""
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "Type"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "Avmonter"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
@@ -3233,11 +3233,11 @@ msgstr ""
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "Bruker"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "Verifisert"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3249,15 +3249,15 @@ msgstr ""
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "Laster fil- og S3-lagringssteder…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "Lagringssted"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "Forespørselsstatus"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,7 +3265,7 @@ msgstr "Gjenopprettingsprofiler"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "Resultat"
 
 #. English source: Revocation
 msgid "revocation"
@@ -3381,7 +3381,7 @@ msgstr ""
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Tjenester"
 
 #. English source: Start PXE services
 msgid "start_pxe"
@@ -3389,7 +3389,7 @@ msgstr ""
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Status"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
@@ -3405,7 +3405,7 @@ msgstr ""
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Sammendrag"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
@@ -3557,4 +3557,4 @@ msgstr ""
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Valideringsresultat"
