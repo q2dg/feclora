@@ -229,6 +229,27 @@ class UICatalogTests(unittest.TestCase):
         missing = referenced - set(MESSAGES["en"])
         self.assertEqual(missing, set(), f"GTK translation lookups missing from English catalog: {sorted(missing)}")
 
+    def test_gtk_widgets_do_not_introduce_literal_user_facing_copy(self):
+        source = Path("src/feclora/gui_gtk.py").read_text(encoding="utf-8")
+        patterns = {
+            "Gtk.Label": r'Gtk\\.Label\\(\\s*label="([^"]*\\s[^"]*)"',
+            "Gtk.Button": r'Gtk\\.Button\\(\\s*label="([^"]*\\s[^"]*)"',
+            "Gtk.CheckButton": r'Gtk\\.CheckButton\\(\\s*label="([^"]*\\s[^"]*)"',
+            "Adw.ActionRow": r'Adw\\.ActionRow\\(\\s*title="([^"]*\\s[^"]*)"',
+            "Adw.PreferencesGroup": r'Adw\\.PreferencesGroup\\(\\s*title="([^"]*\\s[^"]*)"',
+            "Adw.StatusPage title": r'Adw\\.StatusPage\\(\\s*title="([^"]*\\s[^"]*)"',
+            "Adw.StatusPage description": r'Adw\\.StatusPage\\(\\s*description="([^"]*\\s[^"]*)"',
+            "set_text": r'\\.set_text\\("([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\\s[^"]*)"',
+            "set_placeholder_text": r'\\.set_placeholder_text\\("([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\\s[^"]*)"',
+            "set_label": r'\\.set_label\\("([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\\s[^"]*)"',
+        }
+        violations = {
+            label: re.findall(pattern, source)
+            for label, pattern in patterns.items()
+            if re.findall(pattern, source)
+        }
+        self.assertEqual(violations, {}, f"Hardcoded GTK user-facing copy bypasses ui_catalog.py: {violations}")
+
     def test_operator_choices_are_unique(self):
         operation_ids = [operation_id for _label, operation_id in OPERATIONS]
         keyboard_ids = [layout_id for _label, layout_id in KEYBOARD_LAYOUTS]
