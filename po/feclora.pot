@@ -1,7 +1,7 @@
 # Feclora GTK operator interface translations.
 # msgid values are stable keys; English source copy is kept in translator comments.
 msgid ""
-msgstr "Project-Id-Version: Feclora\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\n"
+msgstr "Project-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. English source: Actions
 msgid "actions"
