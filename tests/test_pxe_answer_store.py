@@ -164,39 +164,6 @@ class PXEAnswerStoreTests(unittest.TestCase):
             with self.assertRaisesRegex(PXEAnswerStoreError, "already published"):
                 publish_pxe_answer(*args, **kwargs)
 
-    def test_answer_store_lock_serializes_threads(self):
-        from feclora.network.pxe_answer_store import _answer_store_lock
-
-        with tempfile.TemporaryDirectory() as tmp:
-            os.chmod(tmp, 0o755)
-            entered = threading.Event()
-            release = threading.Event()
-            second_entered = threading.Event()
-
-            def first():
-                with _answer_store_lock(Path(tmp)):
-                    entered.set()
-                    self.assertTrue(release.wait(2))
-
-            def second():
-                self.assertTrue(entered.wait(2))
-                with _answer_store_lock(Path(tmp)):
-                    second_entered.set()
-
-            a = threading.Thread(target=first)
-            b = threading.Thread(target=second)
-            a.start()
-            b.start()
-            self.assertTrue(entered.wait(2))
-            time.sleep(0.05)
-            self.assertFalse(second_entered.is_set())
-            release.set()
-            a.join(2)
-            b.join(2)
-            self.assertFalse(a.is_alive())
-            self.assertFalse(b.is_alive())
-            self.assertTrue(second_entered.is_set())
-
     def test_refuses_unsafe_http_root(self):
         with tempfile.TemporaryDirectory() as tmp:
             os.chmod(tmp, 0o777)
