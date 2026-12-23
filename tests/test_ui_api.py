@@ -73,11 +73,11 @@ class APIClientTests(unittest.TestCase):
     def test_root_helper_authorizes_every_privileged_api_action(self):
         helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
         api = (ROOT / "src/feclora/api.py").read_text(encoding="utf-8")
-        case = re.search(r'case "\\$1" in(.*?)\\n\\s*\\*\\)', helper, re.DOTALL)
+        case = re.search(r'case "\$1" in(.*?)\n\s*\*\)', helper, re.DOTALL)
         self.assertIsNotNone(case)
-        allowed = set(re.findall(r"\\b[a-z][a-z0-9_]*\\b", case.group(1)))
-        implemented = set(re.findall(r'action\\s*==\\s*"([a-z][a-z0-9_]*)"', api))
-        for group in re.findall(r'action\\s+in\\s+\\{([^}]+)\\}', api):
+        allowed = set(re.findall(r"\b[a-z][a-z0-9_]*\b", case.group(1)))
+        implemented = set(re.findall(r'action\s*==\s*"([a-z][a-z0-9_]*)"', api))
+        for group in re.findall(r'action\s+in\s+\{([^}]+)\}', api):
             implemented.update(re.findall(r'"([a-z][a-z0-9_]*)"', group))
         self.assertTrue(implemented <= allowed, sorted(implemented - allowed))
 
