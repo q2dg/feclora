@@ -717,7 +717,19 @@ class S3ObjectRepository:
                 os.fsync(output.fileno())
         except FileExistsError:
             self._require_regular_file(manifest_path)
-            existing = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
-            if existing.image_id != image_id:
-                raise S3RepositoryError("local manifest destination contains a different image")
+            try:
+                existing_bytes = manifest_path.read_bytes()
+                existing = ImageManifest.from_json(existing_bytes.decode("utf-8"))
+            except Exception as exc:
+                raise S3RepositoryError(
+                    "local manifest destination already contains invalid metadata"
+                ) from exc
+            # Matching image_id is not enough: a stale manifest can describe
+            # different artifacts, geometry, encryption or hashes. Never
+            # report a successful download while returning metadata other
+            # than the exact remote commit marker whose payloads were checked.
+            if existing.image_id != image_id or existing_bytes != manifest_bytes:
+                raise S3RepositoryError(
+                    "local manifest destination contains different image metadata"
+                )
         return manifest_path
