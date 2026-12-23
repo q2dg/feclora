@@ -75,7 +75,7 @@ class ServerAuthenticatedTlsTests(unittest.TestCase):
                 connect.assert_not_called()
 
     def test_server_rejects_invalid_tls_io_timeout_before_wrapping(self):
-        for io_timeout in (float("nan"), float("inf"), 0, -1, 86401, True):
+        for io_timeout in (float("nan"), float("inf"), 0, -1, 86401, 10 ** 1000, True):
             with self.subTest(io_timeout=io_timeout):
                 accepted = Mock()
                 with self.assertRaises(ValueError):
