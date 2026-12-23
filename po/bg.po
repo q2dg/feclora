@@ -2261,71 +2261,71 @@ msgstr ""
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "Отмяна на PXE отговор и iPXE скрипт…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "Файлът трябва да е между 1 байт и 64 KiB."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "Посочете HTTP/HTTPS URL и UUID на задачата."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "Проверка, публикуване и отмяна на инсталационни отговори"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "Определете и проверете мрежовия профил преди стартиране на услугите"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "Полето за порт, лимитът на клиенти и продължителността трябва да са цели числа."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "Проверката на PXE профила е неуспешна: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "PXE услуги"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "Грешка в PXE услугите: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "Стартиране на PXE"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "Стартиране на PXE услугите…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "Спиране на PXE"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "Спиране на PXE услугите…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "PXE профилът не е проверен."
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "Проверете PXE профил преди стартиране на услугите."
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "Провереният профил не е запазен; проверете го отново."
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "Проверка на PXE профила…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
@@ -3325,15 +3325,15 @@ msgstr "Конфигурация на сървъра"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Администриране на сървъра, TLS, PXE, публикуване/отмяна на отговори и управление на age получатели."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Грешка при администриране на сървъра:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Въведете пътя до инвентара на получателите на клиента."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"

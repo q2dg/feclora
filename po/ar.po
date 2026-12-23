@@ -2261,71 +2261,71 @@ msgstr ""
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "جارٍ إلغاء إجابة PXE وبرنامج iPXE النصي…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "يجب أن يتراوح حجم الملف بين 1 بايت و64 KiB."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "حدّد عنوان URL من HTTP/HTTPS وUUID المهمة."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "التحقق من إجابات التثبيت ونشرها وإلغاؤها"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "حدّد ملف تعريف الشبكة وتحقق منه قبل بدء الخدمات"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "يجب أن تكون حقول المنفذ وحد العملاء والمدة أعدادًا صحيحة."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "فشل التحقق من ملف تعريف PXE: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "خدمات PXE"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "خطأ في خدمات PXE: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "بدء PXE"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "جارٍ بدء خدمات PXE…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "إيقاف PXE"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "جارٍ إيقاف خدمات PXE…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "لم يتم التحقق من ملف تعريف PXE."
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "تحقق من ملف تعريف PXE قبل بدء الخدمات."
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "لم يتم الاحتفاظ بملف التعريف الذي تم التحقق منه؛ تحقق منه مجددًا."
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "جارٍ التحقق من ملف تعريف PXE…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
@@ -3325,15 +3325,15 @@ msgstr "إعداد الخادم"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "إدارة الخادم وTLS وPXE ونشر الإجابات وإلغاؤها وإدارة مستلمي age."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "خطأ في إدارة الخادم:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "أدخل مسار جرد مستلمي العميل."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
