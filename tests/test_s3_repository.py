@@ -150,6 +150,43 @@ class S3RepositoryTests(unittest.TestCase):
             self.assertEqual(downloaded_manifest.name, "lv-one.manifest.json")
             self.assertEqual((destination / "lv-one.raw").read_bytes(), payload)
 
+    def test_download_rejects_existing_manifest_with_same_id_but_different_metadata(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payload = b"committed remote payload"
+            artifact = ImageArtifact(
+                filename="image.raw", role="partition-image", format="raw",
+                compression="none", size_bytes=len(payload), partition_id="p1",
+                sha256=hashlib.sha256(payload).hexdigest(),
+            )
+            remote = ImageManifest(
+                image_id="collision", image_type="partition",
+                source_size_bytes=len(payload), logical_sector_size=512,
+                partition_table="none", artifacts=(artifact,),
+            )
+            client = _S3()
+            repository = S3ObjectRepository(_config(), client=client)
+            client.objects["server-a/images/collision/image.raw"] = (payload, {
+                "sha256": artifact.sha256,
+            })
+            client.objects["server-a/images/collision.manifest.json"] = (
+                remote.to_json().encode("utf-8"), {},
+            )
+            destination = root / "download"
+            destination.mkdir()
+            # Same image_id, but different content metadata. The previous
+            # implementation accepted this and returned the stale manifest.
+            stale = ImageManifest(
+                image_id="collision", image_type="partition",
+                source_size_bytes=len(payload) + 512, logical_sector_size=512,
+                partition_table="none", artifacts=(artifact,),
+            )
+            (destination / "collision.manifest.json").write_text(
+                stale.to_json(), encoding="utf-8",
+            )
+            with self.assertRaisesRegex(S3RepositoryError, "different image metadata"):
+                repository.download_image_set("collision", destination)
+
     def test_download_stops_when_remote_artifact_exceeds_manifest_size(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
