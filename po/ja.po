@@ -1757,63 +1757,63 @@ msgstr "進行状況"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "操作を照会中…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "操作ログを読み取れませんでした: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "ログを読み取れませんでした"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "永続ログを読み込み中…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "ログを更新"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "履歴を更新"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "登録済みの操作"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "登録済みの操作"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "空の状態と結果は別々に表示されます。"
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "キャンセルを要求"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "操作を選択…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "登録済みの操作はありません"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "登録済みの操作を選択してください。"
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "状態"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "ログの状態"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
