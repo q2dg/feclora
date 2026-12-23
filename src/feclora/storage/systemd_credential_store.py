@@ -96,6 +96,9 @@ class SystemdCredentialStore:
 
     def put(self, identifier: str, kind: str, content: bytes, *, replace: bool = False) -> dict[str, str]:
         """Encrypt bytes with the local systemd credential key and store atomically."""
+        self._name(identifier, kind)
+        if not isinstance(content, bytes) or not content or len(content) > 1024 * 1024 or b"\\x00" in content:
+            raise SystemdCredentialStoreError("credential content must be 1 byte to 1 MiB and contain no NUL")
         with self.lifecycle_lock():
             return self._put_locked(identifier, kind, content, replace=replace)
 
