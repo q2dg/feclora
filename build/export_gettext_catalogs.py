@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -107,10 +108,11 @@ def parse_po(path: Path) -> dict[str, str]:
     return entries
 
 
-def validate_catalog(path: Path, keys: set[str]) -> list[str]:
+def validate_catalog(path: Path, english: dict[str, str]) -> list[str]:
     if not path.is_file():
         return [f"missing catalog: {path.name}"]
     entries = parse_po(path)
+    keys = set(english)
     errors = []
     missing = keys - set(entries)
     extra = set(entries) - keys
@@ -121,8 +123,18 @@ def validate_catalog(path: Path, keys: set[str]) -> list[str]:
         errors.append(f"{path.name}: {len(extra)} unknown msgids")
     if empty:
         errors.append(f"{path.name}: {len(empty)} empty translations (first: {', '.join(empty[:8])})")
+    for key in sorted(keys & set(entries)):
+        translated = entries[key]
+        if not translated.strip():
+            continue
+        expected_fields = set(re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)", english[key]))
+        actual_fields = set(re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)", translated))
+        if expected_fields != actual_fields:
+            errors.append(
+                f"{path.name}: {key} placeholder mismatch "
+                f"(expected {sorted(expected_fields)}, found {sorted(actual_fields)})"
+            )
     return errors
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -146,7 +158,7 @@ def main() -> int:
     errors = []
     for _label, language in LANGUAGES:
         path = args.po_dir / f"{language}.po"
-        problems = validate_catalog(path, keys)
+        problems = validate_catalog(path, english)
         if args.report and path.is_file():
             entries = parse_po(path)
             translated = sum(bool(entries.get(key, "").strip()) for key in keys)

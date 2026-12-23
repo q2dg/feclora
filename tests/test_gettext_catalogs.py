@@ -75,6 +75,24 @@ class GettextCatalogTests(unittest.TestCase):
                 self.assertIn(f"Language: {language}", path.read_text(encoding="utf-8"))
                 self.assertEqual(set(EXPORTER.parse_po(path)), expected)
 
+    def test_spanish_and_catalan_catalogs_are_complete(self):
+        english = TRANSLATION_SOURCES["en"]
+        for language in ("es", "ca"):
+            with self.subTest(language=language):
+                errors = EXPORTER.validate_catalog(ROOT / "po" / f"{language}.po", english)
+                self.assertEqual(errors, [])
+
+    def test_catalog_validator_rejects_placeholder_mismatch(self):
+        english = {"count_message": "{count} items"}
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "fr.po"
+            path.write_text(
+                'msgid ""\\nmsgstr ""\\n\\nmsgid "count_message"\\nmsgstr "Articles"\\n',
+                encoding="utf-8",
+            )
+            errors = EXPORTER.validate_catalog(path, english)
+        self.assertTrue(any("placeholder mismatch" in error for error in errors))
+
     def test_english_catalog_exports_all_authored_english_keys(self):
         english = TRANSLATION_SOURCES["en"]
         rendered = EXPORTER.render_catalog("en", english, {})
