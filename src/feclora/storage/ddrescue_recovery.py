@@ -463,6 +463,10 @@ def recover_block_device(
                 completed = _run_ddrescue(
                     command, mapfile_path, source_size_bytes, progress_callback,
                 )
+            # The source can disappear or be reassigned while ddrescue is
+            # running. Recheck even after the final pass before accepting its
+            # mapfile as evidence that the requested device was recovered.
+            check_source()
             code = completed.returncode
             results.append(code)
             if code != 0:
