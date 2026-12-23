@@ -1,16 +1,66 @@
 import os
 import tempfile
+import threading
+import time
 from pathlib import Path
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from feclora.deployment.managed_pki import (
-    PKIError, renew_server_certificate, rotate_server_keypair,
+    PKIError, initialize_server_pki, renew_server_certificate, rotate_server_keypair,
 )
 
 
 class ManagedPKITests(unittest.TestCase):
+    def test_concurrent_first_time_initialization_is_serialized(self):
+        with tempfile.TemporaryDirectory() as root:
+            active = 0
+            maximum_active = 0
+            guard = threading.Lock()
+
+            def fake_run(argv, **kwargs):
+                nonlocal active, maximum_active
+                with guard:
+                    active += 1
+                    maximum_active = max(maximum_active, active)
+                try:
+                    time.sleep(0.02)
+                    if argv[1:3] == ["req", "-x509"]:
+                        Path(argv[argv.index("-keyout") + 1]).write_text("CA KEY", encoding="ascii")
+                        Path(argv[argv.index("-out") + 1]).write_text("CA CERT", encoding="ascii")
+                    elif argv[1:2] == ["req"]:
+                        Path(argv[argv.index("-keyout") + 1]).write_text("SERVER KEY", encoding="ascii")
+                        Path(argv[argv.index("-out") + 1]).write_text("SERVER CSR", encoding="ascii")
+                    elif argv[1:3] == ["x509", "-req"]:
+                        Path(argv[argv.index("-out") + 1]).write_text("SERVER CERT", encoding="ascii")
+                    return SimpleNamespace(returncode=0, stdout="verified", stderr="")
+                finally:
+                    with guard:
+                        active -= 1
+
+            results = []
+            failures = []
+            def initialize():
+                try:
+                    results.append(initialize_server_pki(root, runner=fake_run))
+                except Exception as exc:
+                    failures.append(exc)
+
+            with patch("feclora.deployment.managed_pki._root_only_directory", return_value=root):
+                threads = [threading.Thread(target=initialize) for _ in range(2)]
+                for thread in threads:
+                    thread.start()
+                for thread in threads:
+                    thread.join(timeout=10)
+
+            self.assertTrue(all(not thread.is_alive() for thread in threads))
+            self.assertEqual(failures, [])
+            self.assertEqual(len(results), 2)
+            self.assertEqual(maximum_active, 1)
+            for name in ("ca.key", "ca.crt", "server.key", "server.crt"):
+                self.assertTrue((Path(root) / name).is_file())
+
     def test_server_certificate_renewal_preserves_ca_and_private_key(self):
         with tempfile.TemporaryDirectory() as root:
             paths = {
