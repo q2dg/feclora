@@ -2501,63 +2501,63 @@ msgstr "Obnovit stav"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "Akce"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "Aktivovat úlohu"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "Zrušit úlohu"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "Vzdálená akce nebyla dokončena: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "Sladit úlohu"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "Provádí se {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "Spustit službu"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "Dotaz na stav"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "Zastavit službu"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "Zkontrolovat stav|Spustit službu|Obnovit stav|Aktivovat úlohu|Zrušit úlohu|Zastavit službu|Sladit přerušenou operaci"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "Úloha musí být vytvořena; zadejte přesně: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "Backend nevrátil platnou definici."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "Před zastavením se kontrolují aktivní pracovní procesy a klienti…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "Potvrzení"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "Přesná fráze vyžadovaná vybranou akcí"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
