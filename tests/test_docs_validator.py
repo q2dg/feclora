@@ -1,6 +1,16 @@
 import unittest
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
 
-from build.check_docs import ROOT, heading_anchors, source_candidate, without_code
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = spec_from_file_location("feclora_docs_validator", ROOT / "build/check_docs.py")
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError("could not load documentation validator")
+VALIDATOR = module_from_spec(SPEC)
+SPEC.loader.exec_module(VALIDATOR)
+heading_anchors = VALIDATOR.heading_anchors
+source_candidate = VALIDATOR.source_candidate
+without_code = VALIDATOR.without_code
 
 
 class DocumentationValidatorTests(unittest.TestCase):
