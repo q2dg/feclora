@@ -1724,7 +1724,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         recovery = ast.get_source_segment(self.source, self.methods["_show_recovery_jobs"])
         client = ast.get_source_segment(self.source, self.methods["_show_client_job_rows"])
         self.assertIn('response.get("inspection_errors")', identifiers)
-        self.assertIn("No reanudes ni repitas", warning)
+        self.assertIn('self.tr("history_inspection_warning")', warning)
         self.assertIn("self.history_inspection_group.set_visible(bool(inspection_errors))", history)
         self.assertIn("self.recovery_jobs_inspection_group.set_visible(bool(inspection_errors))", recovery)
         self.assertIn("self.client_history_inspection_row.set_visible(bool(inspection_errors))", client)
