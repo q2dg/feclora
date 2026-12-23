@@ -1925,83 +1925,83 @@ msgstr ""
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "مسار أو عنوان URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "فحص مسبق دون تغييرات"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "إعداد هوية TLS"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "تم الاستعلام عن الحالة عبر واجهة API ذات الامتيازات"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "متاح"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "لم يُرجع النظام الخلفي operation_id."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "إلغاء العملية النشطة"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "طلب إلغاء الاستعادة"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "التأكيد الدقيق"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "يجب أن يطابق الوجهة المحددة."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "مستهلك"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "إنشاء ملف تعريف"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "تعريف الملف الشخصي"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "إنشاء ملف تعريف لا يبدأ الاستعادة."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "قرص"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "أدخل اسم الملف الشخصي وتاريخ انتهاء الصلاحية."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "تنفيذ ملف تعريف الاستعادة"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "جارٍ طلب تنفيذ الملف الشخصي أحادي الاستخدام…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "تنفيذ مضبوط"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
