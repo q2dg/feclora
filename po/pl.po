@@ -5,35 +5,35 @@ msgstr "Language: pl\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "Działania"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "Dotknięte rekordy"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "Eksport serwera, inwentarz klienta i dostarczanie jednorazowej frazy hasła"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "Szyfrowanie age i odbiorcy"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "Fraza hasła age"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "Żądanie frazy hasła age"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "Identyfikator odpowiedzi"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "Źródło odpowiedzi"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,171 +49,171 @@ msgstr "Układ klawiatury został zastosowany."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "Zastosuj wybrany układ"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "Stosowanie układu klawiatury…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "Powrót do nawigacji"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "Wprowadź bezwzględną ścieżkę do pliku .iso."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Nie udało się dostarczyć frazy hasła age; zażądano anulowania: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "Szyfruj za pomocą odbiorców age"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "Szyfrowanie dla odbiorców"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "Jednorazowa fraza hasła age (tylko dysk RAW)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "Fraza hasła age została dostarczona do operacji."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "Bezwzględna ścieżka bazowego ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr "/bezwzgledna/sciezka/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "Bezwzględne ścieżki dla przechwytywania przyrostowego i odbierania strumieni."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Wprowadź bezwzględną ścieżkę podwoluminu Btrfs i prawidłowy identyfikator strumienia."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Bezwzględna ścieżka podwoluminu Btrfs"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Podwoluminy Btrfs (ścieżka ręczna)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "Zamontowany katalog docelowy Btrfs"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "Utwórz pakiet wdrożeniowy"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "Utwórz ISO odzyskiwania"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "Nazwa pakietu"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "Wprowadź nazwę pakietu."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "Anuluj aktywną operację"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "Nie udało się zażądać anulowania; operacja może nadal być aktywna: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "Zażądano anulowania. Zapis może pozostawić cel częściowo zmodyfikowany."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Przechwyć podwolumin Btrfs"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "Przechwyć cały dysk"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "Przechwyć wolumin logiczny"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "Przechwyć partycję"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "Przechwyć wirtualny dysk QCOW2 (P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Przechwyć system plików Stratis"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "Klonuj dysk"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "Klonuj partycję"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "Dyski źródłowe do klonowania"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "Wybierz zgodny obraz."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "Wybierz zgodny cel."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "Kompresja"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "Potwierdzenie i generowanie"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "Działania destrukcyjne wymagają dokładnej frazy przypisanej do celu."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "Wpisz dokładnie: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "Wybierz cel lub obraz, aby wyświetlić dokładną frazę"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "Odzyskiwanie ddrescue"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "Utwórz pakiet wdrożeniowy"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
