@@ -1385,35 +1385,35 @@ msgstr ""
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "ファイルシステム"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "モデル"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "マウントポイント"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "ストレージデバイスが検出されませんでした"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "パスのないデバイス"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "ストレージインベントリーを読み込み中…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "サイズ"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "種類"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "ストレージ一覧"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "検出されたデバイス、パーティション、ボリュームの階層インベントリー。"
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "インベントリーの状態"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "IPv4 ゲートウェイ"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "隔離ネットワーク（権威 DHCP）"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "キーのローテーション"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "キーボード配列"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "選択したレイアウトはローカルシステム API を通じて適用されます。"
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "キーボードレイアウト"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "インターフェース言語"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Feclora で使用する言語を選択してください。"
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "インターフェース言語"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
