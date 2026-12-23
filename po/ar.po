@@ -2501,63 +2501,63 @@ msgstr "تحديث الحالة"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "الإجراء"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "تسليح المهمة"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "إلغاء المهمة"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "لم يكتمل الإجراء البعيد: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "تسوية المهمة"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "جارٍ تنفيذ {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "بدء الخدمة"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "الاستعلام عن الحالة"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "إيقاف الخدمة"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "التحقق من الحالة|بدء الخدمة|تحديث الحالة|تسليح المهمة|إلغاء المهمة|إيقاف الخدمة|تسوية العملية المنقطعة"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "يجب إنشاء المهمة؛ اكتب تمامًا: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "لم تُرجع الواجهة الخلفية تعريفًا صالحًا."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "جارٍ التحقق من عدم وجود عمال وعملاء نشطين قبل الإيقاف…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "التأكيد"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "العبارة الدقيقة المطلوبة للإجراء المحدد"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
