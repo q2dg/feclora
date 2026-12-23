@@ -273,8 +273,8 @@ class UICatalogTests(unittest.TestCase):
             "set_description": r'\.set_description\(\s*"([^"]*[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^"]*\s[^"]*)',
             "add_action label": r'add_action\([^,\n]+,\s*"([^"]*\s[^"]*)"',
             "Gtk.StringList literal labels": r'Gtk\.StringList\.new\(\[\s*"([^"]*\s[^"]*)',
-            "history literal headings": r"self\._history_page\([^,]+,\s*\([^)]*[\"'][^\"']*\s[^\"']*[\"']",
-            "enumerate literal headings": r"enumerate\(\([^)]*[\"'][^\"']*\s[^\"']*[\"'][^)]*\)",
+            "history literal headings": r"""self\._history_page\([^,]+,\s*\(\s*["']([^"']*\s[^"']*)["']""",
+            "enumerate literal headings": r"""enumerate\(\(\s*["']([^"']*\s[^"']*)["']\s*,\s*["']([^"']*\s[^"']*)["']""",
 
         }
         violations = {}
