@@ -50,7 +50,7 @@ def header(language: str, template: bool = False) -> str:
     if not template:
         fields.insert(0, f"Language: {language}")
         fields.append(f"Plural-Forms: {plural_forms(language)}")
-    return "\\n".join(fields) + "\\n"
+    return "\n".join(fields) + "\n"
 
 
 def render_catalog(
@@ -67,12 +67,12 @@ def render_catalog(
         source = english[key]
         value = "" if template else (source if language == "en" else translated.get(key, ""))
         lines.extend([
-            '#. English source: ' + source.replace("\\n", " "),
+            '#. English source: ' + source.replace("\n", " "),
             'msgid ' + quote(key),
             'msgstr ' + quote(value),
             '',
         ])
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def parse_po(path: Path) -> dict[str, str]:
