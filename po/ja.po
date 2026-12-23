@@ -1125,83 +1125,83 @@ msgstr ""
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "ファイルを保存できませんでした: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "（空のディレクトリー）"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "パーティションをイメージとして抽出"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "読み取り専用リポジトリーでは抽出できません。"
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "ファイルリポジトリーへの抽出には、検証済みのマウントと ID が必要です。"
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "抽出を受け付けました: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "マウント済みで検証済み、書き込み可能なリポジトリーにパーティションをイメージとして抽出します。"
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "パーティション抽出"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "抽出 "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "抽出 "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "ファイルパス"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "ファイルを保存しました: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "パーティションテーブルを検査"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "続行する前に選択したディスクイメージを検査してください。"
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "構造検査"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "検査と検証"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "マニフェスト、パーティションテーブル、イメージハッシュを検証します。"
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "整合性検証"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} パーティション · {bytes} バイト · 論理セクター {sector} バイト"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "カタログを読み込み中"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
