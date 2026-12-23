@@ -89,7 +89,7 @@ msgstr "Az alap ISO abszolút elérési útja"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr " /abszolút/elérési/út/feclora-live.iso"
+msgstr "/abszolút/elérési/út/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
