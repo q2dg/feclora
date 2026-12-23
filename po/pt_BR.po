@@ -5,35 +5,35 @@ msgstr "Language: pt_BR\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "Ações"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "Registros afetados"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "Exportação do servidor, inventário do cliente e entrega de senha única"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "Encriptação age e destinatários"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "Senha age"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "Pedido de senha age"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "ID da resposta"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "Origem da resposta"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,727 +49,727 @@ msgstr "Layout do teclado aplicado."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "Aplicar disposição selecionada"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "Aplicando a disposição do teclado…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "Voltar à navegação"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "Introduza um caminho absoluto para um arquivo .iso."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Não foi possível entregar a senha age; foi solicitada a anulação: "
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "Encriptar com destinatários age"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "Encriptação para destinatários"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "Senha age de utilização única (apenas disco RAW)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "Senha age entregue à operação."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "Caminho absoluto da ISO base"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr ""
+msgstr "/caminho/absoluto/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
-msgstr ""
+msgstr "Btrfs"
 
 #. English source: Absolute paths for incremental capture and stream reception.
 msgid "cap_btrfs_desc"
-msgstr ""
+msgstr "Caminhos absolutos para captura incremental e receção de fluxos."
 
 #. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
 msgid "cap_btrfs_receive_required"
-msgstr ""
+msgstr "Introduza um caminho absoluto para o subvolume Btrfs e um identificador de fluxo válido."
 
 #. English source: Absolute path of Btrfs subvolume
 msgid "cap_btrfs_source"
-msgstr ""
+msgstr "Caminho absoluto do subvolume Btrfs"
 
 #. English source: Btrfs subvolumes (manual path)
 msgid "cap_btrfs_subvolumes_manual"
-msgstr ""
+msgstr "Subvolumes Btrfs (caminho manual)"
 
 #. English source: Mounted Btrfs destination directory
 msgid "cap_btrfs_target"
-msgstr ""
+msgstr "Diretório de destino Btrfs montado"
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "Criar pacote de implementação"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "Criar ISO de recuperação"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
-msgstr ""
+msgstr "Nome do pacote"
 
 #. English source: Enter a bundle name.
 msgid "cap_bundle_name_required"
-msgstr ""
+msgstr "Introduza um nome para o pacote."
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "Cancelar operação ativa"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
-msgstr ""
+msgstr "Não foi possível solicitar o cancelamento; a operação poderá continuar ativa: "
 
 #. English source: Cancellation requested. The write may leave the destination partially modified.
 msgid "cap_cancel_requested_warning"
-msgstr ""
+msgstr "Cancelamento solicitado. A escrita poderá deixar o destino parcialmente modificado."
 
 #. English source: Capture Btrfs subvolume
 msgid "cap_capture_btrfs"
-msgstr ""
+msgstr "Capturar subvolume Btrfs"
 
 #. English source: Capture entire disk
 msgid "cap_capture_disk"
-msgstr ""
+msgstr "Capturar disco inteiro"
 
 #. English source: Capture logical volume
 msgid "cap_capture_lv"
-msgstr ""
+msgstr "Capturar volume lógico"
 
 #. English source: Capture partition
 msgid "cap_capture_partition"
-msgstr ""
+msgstr "Capturar partição"
 
 #. English source: Capture virtual QCOW2 disk (P2V)
 msgid "cap_capture_qcow2"
-msgstr ""
+msgstr "Capturar disco virtual QCOW2 (P2V)"
 
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
-msgstr ""
+msgstr "Capturar sistema de arquivos Stratis"
 
 #. English source: Clone disk
 msgid "cap_clone_disk"
-msgstr ""
+msgstr "Clonar disco"
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
-msgstr ""
+msgstr "Clonar partição"
 
 #. English source: Source disks for cloning
 msgid "cap_clone_source_disks"
-msgstr ""
+msgstr "Discos de origem para clonagem"
 
 #. English source: Select a compatible image.
 msgid "cap_compatible_image_required"
-msgstr ""
+msgstr "Selecione uma imagem compatível."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "Selecione um destino compatível."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "Compressão"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "Confirmação e geração"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "As ações destrutivas exigem a frase exata associada ao destino."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "Escreva exatamente: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "Selecione um destino ou uma imagem para mostrar a frase exata"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "Recuperação ddrescue"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "Criar pacote de implementação"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "JSON de DeploymentJob inválido: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "DeploymentJob tem de ser um objeto JSON."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr ""
+msgstr "Operações locais de captura, restauro e clonagem. As escritas destrutivas exigem confirmação exata do destino."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "Confirmação de ação destrutiva"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "{label} detetado: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "Dispositivos suportados"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "Selecione um disco inteiro e introduza um ID de recuperação válido."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "Discos"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "Discos para recuperação ddrescue"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "Selecione dois dispositivos diferentes."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "Introduza uma senha secreta para encriptar a captura RAW."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
-msgstr ""
+msgstr "ERASE /dev/… ou BUILD <image>"
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "Execução e acompanhamento"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "Imagem existente"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "Finalizar recuperação ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
-msgstr ""
+msgstr "Finalizar recuperação ddrescue"
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "Formato e proteção"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "A geração do pacote requer uma imagem de disco inteiro."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
-msgstr ""
+msgstr "Volumes lógicos saudáveis"
 
 #. English source: Image format
 msgid "cap_image_format"
-msgstr ""
+msgstr "Formato da imagem"
 
 #. English source: Image identifier
 msgid "cap_image_id"
-msgstr ""
+msgstr "Identificador da imagem"
 
 #. English source: Image identifier
 msgid "cap_image_id_hint"
-msgstr ""
+msgstr "Identificador da imagem"
 
 #. English source: Image identifier
 msgid "cap_image_id_title"
-msgstr ""
+msgstr "Identificador da imagem"
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "Repositório de imagens"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "A imagem selecionada não corresponde ao tipo de restauro."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "Origem incremental (opcional)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "O caminho da origem incremental tem de ser absoluto."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "Identificador inválido."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "Carregando dispositivos…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "Carregando imagens…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "Carregando repositórios…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/diretório/de/destino/montado"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "Não existem dispositivos compatíveis"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "Não existem destinos compatíveis"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "Sem compressão"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "Operação"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "Operação aceite: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "Operação falhada: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "Operação "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "Operação "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "Discos de origem P2V"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "Opcional: caminho do subvolume de origem"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Partições"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "Senha de utilização única"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "Encriptar com senha de utilização única"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "Encriptação com senha"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "Progresso"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "Não foi possível consultar o progresso; a operação continua identificada como ativa: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "Restauro proporcional para disco mais pequeno"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "Discos de origem para restauro proporcional"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "Consultando o inventário…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Receber fluxo Btrfs"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "Origem recebida (opcional)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "Opcional: caminho do subvolume de origem recebido"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "Recuperar disco com ddrescue"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "Criação de artefactos de recuperação e implementação"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "Finalização da recuperação"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "ID de recuperação"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
-msgstr ""
+msgstr "ID de recuperação"
 
 #. English source: Build recovery ISO
 msgid "cap_recovery_iso"
-msgstr ""
+msgstr "Criar ISO de recuperação"
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id"
-msgstr ""
+msgstr "ID da tarefa de recuperação"
 
 #. English source: Enter a valid recovery job identifier.
 msgid "cap_recovery_job_id_required"
-msgstr ""
+msgstr "Introduza um identificador válido para a tarefa de recuperação."
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id_title"
-msgstr ""
+msgstr "ID da tarefa de recuperação"
 
 #. English source: Select the reference source disk.
 msgid "cap_reference_source_required"
-msgstr ""
+msgstr "Selecione o disco de origem de referência."
 
 #. English source: Refresh inventory: both disks require major:minor identity.
 msgid "cap_refresh_inventory_identity"
-msgstr ""
+msgstr "Atualizar inventário: ambos os discos necessitam de identidade major:minor."
 
 #. English source: The repository must be mounted, verified and writable.
 msgid "cap_repository_writable_required"
-msgstr ""
+msgstr "O repositório tem de estar montado, verificado e com permissões de escrita."
 
 #. English source: Request cancellation
 msgid "cap_request_cancel"
-msgstr ""
+msgstr "Solicitar cancelamento"
 
 #. English source: Requesting Btrfs capture…
 msgid "cap_requesting_btrfs_capture"
-msgstr ""
+msgstr "Solicitando captura Btrfs…"
 
 #. English source: Requesting Btrfs receive…
 msgid "cap_requesting_btrfs_receive"
-msgstr ""
+msgstr "Solicitando receção Btrfs…"
 
 #. English source: Requesting capture…
 msgid "cap_requesting_capture"
-msgstr ""
+msgstr "Solicitando captura…"
 
 #. English source: Requesting ddrescue recovery…
 msgid "cap_requesting_ddrescue"
-msgstr ""
+msgstr "Solicitando recuperação ddrescue…"
 
 #. English source: Requesting destructive operation…
 msgid "cap_requesting_destructive"
-msgstr ""
+msgstr "Solicitando operação destrutiva…"
 
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
-msgstr ""
+msgstr "Solicitando geração do pacote…"
 
 #. English source: Requesting P2V capture…
 msgid "cap_requesting_p2v"
-msgstr ""
+msgstr "Solicitando captura P2V…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"
-msgstr ""
+msgstr "Solicitando finalização da recuperação…"
 
 #. English source: Restore disk
 msgid "cap_restore_disk"
-msgstr ""
+msgstr "Restaurar disco"
 
 #. English source: Restore logical volume
 msgid "cap_restore_lv"
-msgstr ""
+msgstr "Restaurar volume lógico"
 
 #. English source: Restore partition
 msgid "cap_restore_partition"
-msgstr ""
+msgstr "Restaurar partição"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "Restaurar sistema de arquivos Stratis"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "Destinos de restauro · discos"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "Destinos de restauro · partições"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "Resultado"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "Retomar recuperação existente (mapfile)"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "Retomar recuperação"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "Retomando acompanhamento da operação "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "Passagens de repetição (fixas)"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "Selecione uma imagem e um repositório válidos."
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "Origem"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "Selecione um disco de origem válido."
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "Selecione um disco de origem e introduza um identificador de imagem válido."
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "Origem, destino e imagem"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "Iniciar captura de disco"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "Iniciar captura: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "Iniciar clonagem"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "Iniciar recuperação ddrescue"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "Iniciar operação"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "Iniciar restauro"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Sistemas de arquivos Stratis XFS"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "Introduza um identificador de fluxo e um diretório de destino absoluto; a origem, se indicada, também tem de ser absoluta."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Identificador de fluxo Btrfs"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Identificador de fluxo Btrfs"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/caminho/para/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "Inventário e seleção da operação"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "Destino"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "Introduza o WWN e/ou o número de série do destino autorizado."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "Número de série do destino (opcional)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "O destino tem de ser estritamente mais pequeno do que o disco de origem de referência."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "WWN do destino (opcional)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "Não existem imagens compatíveis"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "O estado devolvido pertence a outra operação; a consulta será repetida."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "Caminho do inventário age do cliente"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "Autentique-se e inspecione primeiro a tarefa do servidor."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "Compressão"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "Escreva exatamente ERASE destino ou READ destino"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "Confirmação exata: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "Ligação autenticada e inspeção"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "Inventário elegível"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "Encriptar imagem com age"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "Confirmação exata"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "Execução e acompanhamento"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "Clientes registados: {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "Clientes registados: {count} · erros de inspeção: {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "Histórico do cliente"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr ""
+msgstr "Identidade autenticada e detalhes"
 
 #. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr ""
+msgstr "Confirme explicitamente o IGMP e a rede isolada antes de iniciar o multicast."
 
 #. English source: Image encryption
 msgid "client_image_encryption"
-msgstr ""
+msgstr "Encriptação da imagem"
 
 #. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr ""
+msgstr "Inspecione primeiro a tarefa remota…"
 
 #. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr ""
+msgstr "Autenticar TLS e inspecionar tarefa"
 
 #. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr ""
+msgstr "Erros de inspeção"
 
 #. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr ""
+msgstr "A aguardar inspeção autenticada…"
 
 #. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr ""
+msgstr "Carregando interfaces IPv4 ativas…"
 
 #. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr ""
+msgstr "O servidor não devolveu uma definição de tarefa válida."
 
 #. English source: Client inventory
 msgid "client_inventory"
-msgstr ""
+msgstr "Inventário do cliente"
 
 #. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr ""
+msgstr "Consultando o inventário local…"
 
 #. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr ""
+msgstr "Dispositivos locais: {devices} · volumes LVM elegíveis: {volumes} · interfaces ativas: {interfaces}"
 
 #. English source: Job identifier
 msgid "client_job_identifier"
-msgstr ""
+msgstr "Identificador da tarefa"
 
 #. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr ""
+msgstr "UUID de DeploymentJob"
 
 #. English source: Client jobs
 msgid "client_jobs"
@@ -777,155 +777,155 @@ msgstr "Tarefas do cliente"
 
 #. English source: Client limit
 msgid "client_limit"
-msgstr ""
+msgstr "Limite de clientes"
 
 #. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr ""
+msgstr "Interface IPv4 local"
 
 #. English source: Local destination
 msgid "client_local_target"
-msgstr ""
+msgstr "Destino local"
 
 #. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr ""
+msgstr "Confirmo o multicast numa rede isolada com IGMP verificado"
 
 #. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr ""
+msgstr "Apenas numa rede isolada com IGMP verificado"
 
 #. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr ""
+msgstr "O multicast exige confirmação explícita de IGMP/rede isolada."
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr ""
+msgstr "Não existe inspeção autenticada."
 
 #. English source: No encryption
 msgid "client_no_encryption"
-msgstr ""
+msgstr "Sem encriptação"
 
 #. English source: No job has been started.
 msgid "client_not_started"
-msgstr ""
+msgstr "Nenhuma tarefa foi iniciada."
 
 #. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr ""
+msgstr "A operação do cliente não foi concluída: "
 
 #. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr ""
+msgstr "Inspeção TLS do servidor, seleção segura do destino local e execução e acompanhamento do cliente."
 
 #. English source: Query Client status
 msgid "client_query_status"
-msgstr ""
+msgstr "Consultar estado do cliente"
 
 #. English source: Querying Clients…
 msgid "client_querying"
-msgstr ""
+msgstr "Consultando clientes…"
 
 #. English source: Refresh
 msgid "client_refresh"
-msgstr ""
+msgstr "Atualizar"
 
 #. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr ""
+msgstr "Atualizar histórico do cliente"
 
 #. English source: Result
 msgid "client_result"
-msgstr ""
+msgstr "Resultado"
 
 #. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr ""
+msgstr "Selecione um método de compressão válido."
 
 #. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr ""
+msgstr "Selecione uma interface IPv4 ativa…"
 
 #. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr ""
+msgstr "Selecione um destino local…"
 
 #. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr ""
+msgstr "Selecione um destino local após inspecionar o servidor"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Selecione um destino local e uma interface IPv4 ativa."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Servidor Feclora"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Anfitrião ou endereço do servidor Feclora"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Inspeção do servidor"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Introduza o servidor, o UUID da tarefa e uma interface IPv4 ativa."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Iniciar operação do cliente"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Iniciando o cliente; o backend voltará a verificar a identidade, o destino e a confirmação…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Estado"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Consultando o estado do cliente…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Cliente"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Tarefa"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Estado"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "TLS e identidade do servidor verificados; nenhuma operação foi iniciada."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "Verificando TLS e a identidade do servidor…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Transferência e proteção"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Escreva exatamente: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "Estado da configuração"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "Funções configuradas"
 
 #. English source: Continue
 msgid "continue"
@@ -933,43 +933,43 @@ msgstr "Continuar"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "Caminho do arquivo de origem protegido"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "Página atual"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "Entregar senha ao trabalhador PXE"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "Clientes"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "Implementação"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "Eventos"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "Estado"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "Histórico de implementações e eventos persistidos."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "UUID de DeploymentJob (opcional para arquivo local)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -977,43 +977,43 @@ msgstr "Histórico de implantações"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Dispositivos detetados"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Confirmo que esta interface/rede pode fornecer DHCP autoritativo"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "Autorização DHCP"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "Fim do intervalo DHCP"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "Início do intervalo DHCP"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "Servidor DNS"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "As transferências têm de permanecer dentro do diretório pessoal."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "Exportar destinatários age"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Diretório de exportação"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Configuração do Feclora"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,335 +1021,335 @@ msgstr "Bem-vindo ao Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "e mais {count}"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "AVISO: {count} registro(s) exigem inspeção manual: {identifiers}{remainder}. Não retome nem repita as operações afetadas até concluir a inspeção."
 
 #. English source: History query
 msgid "history_query"
-msgstr ""
+msgstr "Consulta do histórico"
 
 #. English source: Could not query records:
 msgid "history_query_failed"
-msgstr ""
+msgstr "Não foi possível consultar os registros:"
 
 #. English source: Unknown record
 msgid "history_unknown_record"
-msgstr ""
+msgstr "Registro desconhecido"
 
 #. English source: Host and platform
 msgid "host_platform"
-msgstr ""
+msgstr "Anfitrião e plataforma"
 
 #. English source: Detected host name and platform.
 msgid "host_platform_detected"
-msgstr ""
+msgstr "Nome do anfitrião e plataforma detetados."
 
 #. English source: Host, platform, services and certificates
 msgid "host_platform_services_certificates"
-msgstr ""
+msgstr "Anfitrião, plataforma, serviços e certificados"
 
 #. English source: HTTP/HTTPS URL
 msgid "http_https_url"
-msgstr ""
+msgstr "URL HTTP/HTTPS"
 
 #. English source: HTTP port
 msgid "http_port"
-msgstr ""
+msgstr "Porta HTTP"
 
 #. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr ""
+msgstr "Introduza um caminho absoluto de arquivo dentro da imagem."
 
 #. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr ""
+msgstr "Explore um sistema de arquivos de partição verificado e guarde arquivos em ~/Downloads."
 
 #. English source: Browse directory
 msgid "image_browse_directory"
-msgstr ""
+msgstr "Explorar diretório"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "Não foi possível explorar a imagem: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "Exploração e transferência"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "A explorar"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "Cancelamento"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "Cancelar extração"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "Repositório e imagem"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "Selecione um repositório e uma imagem de disco disponível."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "Não foi possível carregar o catálogo"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Verifique o repositório e selecione-o novamente para tentar outra vez."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Imagem de disco"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Transferir para ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "O backend devolveu dados de transferência inválidos."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Não foi possível transferir o arquivo: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Não foi possível guardar o arquivo: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(diretório vazio)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Extrair partição como imagem"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "A extração não é suportada em repositórios só de leitura."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "A extração para um repositório de arquivos exige uma montagem e identidade verificadas."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Extração aceite: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Extrair uma partição como imagem para um repositório montado, verificado e com permissões de escrita."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Extração de partições"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Extração "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Extração "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "/caminho/para/arquivo"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "Arquivo guardado: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Inspecionar tabela de partições"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Inspecione a imagem de disco selecionada antes de continuar."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Inspecionar estrutura"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Inspeção e verificação"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Verificar o manifesto, a tabela de partições e os hashes da imagem."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Verificação da integridade"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} partições · {bytes} bytes · setor lógico de {sector} bytes"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Carregando catálogo"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Consultando as imagens disponíveis no repositório selecionado."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Carregando imagens de disco…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Carregando repositórios…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Repositório local"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "O backend não devolveu operation_id."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Não existem imagens de disco"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Este repositório ainda não contém imagens de disco que possam ser inspecionadas."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Não existem imagens disponíveis"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Falha na operação de imagem: "
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "Estado da operação"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "Inspeção verificada de imagens de disco, exploração do sistema de arquivos e extração de partições."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "Partição"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "Caminho dentro do sistema de arquivos"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Não foi possível consultar o progresso; a tarefa mantém o seu ID: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "só de leitura"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "A recuperar acompanhamento da extração "
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "Repositório"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Não foi possível consultar o repositório selecionado: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "Solicitando extração da partição…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "Resultado e atividade"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "Estado das operações e conteúdo do diretório inspecionado."
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "Transferência segura"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "Selecione uma imagem de disco."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "Selecione uma partição…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "Inspecione primeiro a imagem…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "Selecione uma partição da tabela verificada."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "Arquivo de origem (caminho absoluto)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "Iniciar extração"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "O estado consultado não corresponde à extração {operation_id}; a consulta será repetida."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "O estado devolvido pertence a outra operação."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Resultado da verificação: "
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "Tabela verificada"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Verificando todos os artefactos e hashes…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "Verificar integridade completa"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Verificando manifesto e tabela de partições…"
 
 #. English source: Images
 msgid "images"
@@ -1357,63 +1357,63 @@ msgstr "Imagens"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "Configuração inicial"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Erros de inspeção"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "erros de inspeção"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "Os registros afetados não devem ser retomados nem repetidos até serem inspecionados manualmente."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "A API de inventário não comunicou quaisquer dispositivos de armazenamento."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Dispositivos detetados"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Dispositivo detetado e componentes subordinados."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "Sistema de arquivos"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "Modelo"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "Montagens"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "Nenhum dispositivo de armazenamento detetado"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "Dispositivo sem caminho"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "Lendo inventário de armazenamento…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "Tamanho"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "Tipo"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "Inventário"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "Inventário hierárquico dos dispositivos, partições e volumes detetados."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "Estado do inventário"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "Gateway IPv4"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Rede isolada (DHCP autoritativo)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Rotação de chaves"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "Layout do teclado"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "A disposição selecionada é aplicada através da API do sistema local."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Disposição do teclado"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Idioma da interface"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Escolha o idioma que o Feclora irá utilizar."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Idioma da interface"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,31 +1469,31 @@ msgstr "As demais telas operacionais serão traduzidas nas próximas atualizaç�
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Duração da concessão"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Arquivo local"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Consulta do estado local"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Caminho local / URL / caminho relativo do repositório"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Manutenção"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Duração máxima"
 
 #. English source: Multicast
 msgid "multicast"
-msgstr ""
+msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -1501,115 +1501,115 @@ msgstr "Rede"
 
 #. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr ""
+msgstr "Perfil ativo do NetworkManager"
 
 #. English source: IPv4 address
 msgid "network_address"
-msgstr ""
+msgstr "Endereço IPv4"
 
 #. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr ""
+msgstr "Perfil aplicado e verificado; ponto de controlo confirmado."
 
 #. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr ""
+msgstr "Aplicando perfil com ponto de controlo de 120 segundos…"
 
 #. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr ""
+msgstr "Aplicar configuração (reversão automática em caso de falha)"
 
 #. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr ""
+msgstr "Endereço IPv4 atualmente associado"
 
 #. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr ""
+msgstr "Automático (DHCP)"
 
 #. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr ""
+msgstr "Servidores DNS IPv4 separados por vírgulas"
 
 #. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr ""
+msgstr "Gateway IPv4 (opcional)"
 
 #. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr ""
+msgstr "Endereço, prefixo, gateway ou DNS inválido: "
 
 #. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr ""
+msgstr "Selecione um perfil ativo e configure DHCP ou um endereço estático."
 
 #. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr ""
+msgstr "Ligação IPv4"
 
 #. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr ""
+msgstr "Manual (IPv4 estático)"
 
 #. English source: IPv4 method
 msgid "network_method"
-msgstr ""
+msgstr "Método IPv4"
 
 #. English source: Network mode
 msgid "network_mode"
-msgstr ""
+msgstr "Modo de rede"
 
 #. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr ""
+msgstr "Não foi possível concluir a operação de rede: "
 
 #. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr ""
+msgstr "Configuração IPv4 para perfis ativos do NetworkManager, protegida por ponto de controlo e reversão automática."
 
 #. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr ""
+msgstr "Prefixo CIDR (1–32)"
 
 #. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr ""
+msgstr "O prefixo tem de estar entre 1 e 32."
 
 #. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr ""
+msgstr "O perfil tem de estar ativo e corresponder à interface selecionada."
 
 #. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr ""
+msgstr "Carregando perfis…"
 
 #. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr ""
+msgstr "Selecione uma interface e um endereço…"
 
 #. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr ""
+msgstr "Selecione a interface e o endereço…"
 
 #. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr ""
+msgstr "Selecione um perfil ativo…"
 
 #. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr ""
+msgstr "Selecione um perfil ativo e um endereço IPv4 na respetiva interface."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
-msgstr ""
+msgstr "Não foi solicitada qualquer publicação."
 
 #. English source: One-time age passphrase
 msgid "one_time_age_passphrase"
-msgstr ""
+msgstr "Senha age de utilização única"
 
 #. English source: The backend did not return operation_id.
 msgid "operation_id_missing"
-msgstr ""
+msgstr "O backend não devolveu operation_id."
 
 #. English source: Operation log
 msgid "operation_log"
@@ -1621,239 +1621,239 @@ msgstr "Operações"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Ação"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "ATENÇÃO: não repita as operações afetadas até à inspeção manual."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " bytes"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "O pedido só é aceite com a frase exata CANCEL <operation_id>."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Não foi possível solicitar o cancelamento de "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Cancelamento controlado"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Cancelamento solicitado para "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "A resposta de cancelamento não corresponde à operação solicitada."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · A operação poderá continuar ativa; pode tentar novamente."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Cancelar operação selecionada"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "O cancelamento não foi confirmado para "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; o trabalhador poderá demorar a parar. O estado final será verificado."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Operação "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " cancelada."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "A operação selecionada não suporta cancelamento."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Histórico persistente de operações locais, incluindo erros e estados terminais."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Detalhes"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Não repita as operações afetadas até os erros de inspeção terem sido analisados."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Nenhuma operação registada"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "As operações locais serão apresentadas aqui quando forem executadas."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Confirmação exata"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Não repita as operações afetadas até estes erros serem analisados."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Registros que o backend não conseguiu inspecionar completamente."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Erros de inspeção"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Último evento"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Operação local"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Alguns registros exigem inspeção manual"
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "O backend não comunicou erros de inspeção."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Nenhuma operação registada"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "A operação selecionada não pode ser cancelada"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "O destino poderá ficar parcialmente modificado"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Progresso"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Consultando operações…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Não foi possível ler o registro de operações: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Não foi possível ler o registro"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Lendo registro persistente…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Atualizar registro"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Atualizar histórico"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Operações registadas"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Operações registadas"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Os estados vazios e os resultados são apresentados separadamente."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Solicitar cancelamento"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Selecione uma operação…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Nenhuma operação registada"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Selecione uma operação registada."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Estado"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Estado do registro"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Consultar o histórico persistido das operações locais."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Resumo da operação"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Escreva exatamente: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Erro de inspeção sem detalhes"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Registro desconhecido"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "desconhecido"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
-msgstr ""
+msgstr "Servidor DNS IPv4 opcional"
 
 #. English source: Optional IPv4 gateway
 msgid "optional_ipv4_gateway"
-msgstr ""
+msgstr "Gateway IPv4 opcional"
 
 #. English source: Maximum clients (optional)
 msgid "optional_max_clients"
-msgstr ""
+msgstr "Número máximo de clientes (opcional)"
 
 #. English source: Maximum duration in seconds (optional)
 msgid "optional_max_duration"
-msgstr ""
+msgstr "Duração máxima em segundos (opcional)"
 
 #. English source: Overview
 msgid "overview"
@@ -1861,571 +1861,571 @@ msgstr "Visão geral"
 
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
-msgstr ""
+msgstr "Estado do sistema, configuração de funções e serviços locais."
 
 #. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ""
+msgstr ". Verificando o progresso…"
 
 #. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr ""
+msgstr "Selecione um repositório de destino válido."
 
 #. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr ""
+msgstr "Solicitando exportação P2V do S3…"
 
 #. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr ""
+msgstr "Selecione um repositório de arquivos válido."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Introduza IDs válidos para a imagem QCOW2 de origem e para a nova imagem."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "Solicitando importação P2V…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Introduza um ID válido para a imagem QCOW2 antiga."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "Operação P2V aceite: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "O estado devolvido não corresponde à operação "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "Operação P2V "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "Operação P2V "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "Não foi possível consultar o progresso P2V; a manter o ID da operação "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "; a tentar novamente."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Selecione um repositório de origem S3 com permissões de escrita."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "Não foi possível iniciar a operação P2V: "
 
 #. English source: Path or URL
 msgid "path_or_url"
-msgstr ""
+msgstr "Caminho ou URL"
 
 #. English source: Preflight without changes
 msgid "preflight_no_changes"
-msgstr ""
+msgstr "Verificação prévia sem alterações"
 
 #. English source: Prepare TLS identity
 msgid "prepare_tls_identity"
-msgstr ""
+msgstr "Preparar identidade TLS"
 
 #. English source: Status queried through the privileged API
 msgid "privileged_api_status"
-msgstr ""
+msgstr "Estado consultado através da API privilegiada"
 
 #. English source: available
 msgid "profile_available"
-msgstr ""
+msgstr "disponível"
 
 #. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr ""
+msgstr "O backend não devolveu operation_id."
 
 #. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr ""
+msgstr "Cancelar operação ativa"
 
 #. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr ""
+msgstr "Solicitar cancelamento do restauro"
 
 #. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr ""
+msgstr "Confirmação exata"
 
 #. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr ""
+msgstr "Tem de corresponder ao destino selecionado."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
-msgstr ""
+msgstr "ERASE /dev/…"
 
 #. English source: consumed
 msgid "profile_consumed"
-msgstr ""
+msgstr "utilizado"
 
 #. English source: Create profile
 msgid "profile_create"
-msgstr ""
+msgstr "Criar perfil"
 
 #. English source: Profile definition
 msgid "profile_definition"
-msgstr ""
+msgstr "Definição do perfil"
 
 #. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr ""
+msgstr "A criação de um perfil não inicia um restauro."
 
 #. English source: Disk
 msgid "profile_disk"
-msgstr ""
+msgstr "Disco"
 
 #. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr ""
+msgstr "Introduza um nome para o perfil e uma data de expiração."
 
 #. English source: Execute restore profile
 msgid "profile_execute"
-msgstr ""
+msgstr "Executar perfil de restauro"
 
 #. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr ""
+msgstr "Solicitando a execução do perfil de utilização única…"
 
 #. English source: Controlled execution
 msgid "profile_execution"
-msgstr ""
+msgstr "Execução controlada"
 
 #. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr ""
+msgstr "A execução exige confirmação exata do disco físico detetado."
 
 #. English source: Expiry
 msgid "profile_expiry"
-msgstr ""
+msgstr "Expiração"
 
 #. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr ""
+msgstr "A data tem de ser futura e incluir um fuso horário."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
-msgstr ""
+msgstr "2027-01-31T23:59:59+01:00"
 
 #. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr ""
+msgstr "Data de expiração ISO-8601 inválida: "
 
 #. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr ""
+msgstr "Data ISO-8601 com fuso horário."
 
 #. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr ""
+msgstr "Carregando discos…"
 
 #. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr ""
+msgstr "Carregando perfis…"
 
 #. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr ""
+msgstr "Carregando repositórios…"
 
 #. English source: Profile name
 msgid "profile_name"
-msgstr ""
+msgstr "Nome do perfil"
 
 #. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr ""
+msgstr "Nome descritivo do perfil"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Sem correspondência"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Não existem perfis disponíveis"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Não existem imagens de disco RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Não existem discos com identidade estável"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Não existem repositórios válidos"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Selecione um repositório válido."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "O perfil tem de estar disponível e o disco detetado tem de ser confirmado exatamente: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Falha na operação do perfil: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Perfis de restauro de utilização única associados à identidade do disco físico e à data de expiração."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "Selecione o repositório persistente do perfil."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "Imagem de disco RAW"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "A recuperar acompanhamento do restauro "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "Repositório persistente"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "Tem de estar montado, verificado e com permissões de escrita."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
-msgstr ""
+msgstr "Restauro aceite pelo trabalhador persistente: "
 
 #. English source: Restore 
 msgid "profile_restore_status_prefix"
-msgstr ""
+msgstr "Restauro "
 
 #. English source: Restore 
 msgid "profile_restore_terminal_prefix"
-msgstr ""
+msgstr "Restauro "
 
 #. English source: Result
 msgid "profile_result"
-msgstr ""
+msgstr "Resultado"
 
 #. English source: Save single-use profile
 msgid "profile_save_one_time"
-msgstr ""
+msgstr "Guardar perfil de utilização única"
 
 #. English source: Saved profile
 msgid "profile_saved"
-msgstr ""
+msgstr "Perfil guardado"
 
 #. English source: Persisted profiles: {count}. They are single-use and are not executed when created.
 msgid "profile_saved_count"
-msgstr ""
+msgstr "Perfis persistidos: {count}. São de utilização única e não são executados quando criados."
 
 #. English source: Profile saved, not armed or executed: 
 msgid "profile_saved_not_armed_prefix"
-msgstr ""
+msgstr "Perfil guardado, não armado nem executado: "
 
 #. English source: Saving profile; it is not armed or executed yet…
 msgid "profile_saving"
-msgstr ""
+msgstr "Salvando perfil; ainda não está armado nem foi executado…"
 
 #. English source: Select a RAW disk image…
 msgid "profile_select_raw_image"
-msgstr ""
+msgstr "Selecione uma imagem de disco RAW…"
 
 #. English source: Select a saved profile.
 msgid "profile_select_saved"
-msgstr ""
+msgstr "Selecione um perfil guardado."
 
 #. English source: Select a repository, RAW image and disk with stable identity.
 msgid "profile_select_source_target"
-msgstr ""
+msgstr "Selecione um repositório, uma imagem RAW e um disco com identidade estável."
 
 #. English source: Source and destination
 msgid "profile_source_target"
-msgstr ""
+msgstr "Origem e destino"
 
 #. English source: Select a persisted RAW image and a disk with stable physical identity.
 msgid "profile_source_target_desc"
-msgstr ""
+msgstr "Selecione uma imagem RAW persistida e um disco com identidade física estável."
 
 #. English source: Start restore
 msgid "profile_start_restore"
-msgstr ""
+msgstr "Iniciar restauro"
 
 #. English source: Returned status belongs to another operation; the query will be retried.
 msgid "profile_status_mismatch"
-msgstr ""
+msgstr "O estado devolvido pertence a outra operação; a consulta será repetida."
 
 #. English source: Could not query status; keep the job ID: 
 msgid "profile_status_query_failed_prefix"
-msgstr ""
+msgstr "Não foi possível consultar o estado; mantenha o ID da tarefa: "
 
 #. English source: Destination disk
 msgid "profile_target_disk"
-msgstr ""
+msgstr "Disco de destino"
 
 #. English source: Requires WWN or serial number.
 msgid "profile_target_identity"
-msgstr ""
+msgstr "Exige WWN ou número de série."
 
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
-msgstr ""
+msgstr "Diretório protegido de exportação do servidor"
 
 #. English source: Proxy DHCP (existing network)
 msgid "proxy_dhcp"
-msgstr ""
+msgstr "DHCP proxy (rede existente)"
 
 #. English source: Publication
 msgid "publication"
-msgstr ""
+msgstr "Publicação"
 
 #. English source: Validate and publish PXE answer
 msgid "publish_validate_pxe"
-msgstr ""
+msgstr "Validar e publicar resposta PXE"
 
 #. English source: Published answer UUID
 msgid "published_answer_uuid"
-msgstr ""
+msgstr "UUID da resposta publicada"
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Não foi possível entregar a senha age: "
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "Não existe nenhuma senha age pendente."
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "Este ambiente não é um cliente Live PXE sem supervisão."
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "A senha já foi entregue ao trabalhador PXE."
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "Introduza a senha age pendente."
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "Não foi possível consultar o pedido age: "
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "Consultando o estado do pedido age…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "O trabalhador PXE está à espera de uma senha age de utilização única."
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "Especifique o caminho do arquivo JSON local."
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "Não foi possível concluir a operação da resposta PXE: "
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "Não foi possível preparar a publicação: "
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "O backend irá validar a resposta e o estado PXE ativo antes da publicação…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "Não foi possível carregar os repositórios para respostas PXE: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "Selecione um repositório, um UUID e um caminho relativo."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "Introduza o UUID da resposta a revogar."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "Revogando resposta PXE e script iPXE…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "O arquivo tem de ter entre 1 byte e 64 KiB."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "Especifique um URL HTTP/HTTPS e um UUID de tarefa."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "Validar, publicar e revogar respostas de instalação"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "Defina e valide o perfil de rede antes de iniciar os serviços"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "A porta, o limite de clientes e a duração têm de ser números inteiros."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "Falha na validação do perfil PXE: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "Serviços PXE"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "Erro nos serviços PXE: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "Iniciar PXE"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "Iniciando serviços PXE…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "Parar PXE"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
-msgstr ""
+msgstr "Parando serviços PXE…"
 
 #. English source: PXE profile not validated.
 msgid "pxe_unvalidated"
-msgstr ""
+msgstr "O perfil PXE não foi validado."
 
 #. English source: Validate a PXE profile before starting services.
 msgid "pxe_validate_before_start"
-msgstr ""
+msgstr "Valide um perfil PXE antes de iniciar os serviços."
 
 #. English source: The validated profile was not retained; validate it again.
 msgid "pxe_validated_profile_lost"
-msgstr ""
+msgstr "O perfil validado não foi retido; valide-o novamente."
 
 #. English source: Validating PXE profile…
 msgid "pxe_validation_in_progress"
-msgstr ""
+msgstr "A validar o perfil PXE…"
 
 #. English source: Query the current status again
 msgid "query_current_status"
-msgstr ""
+msgstr "Consultar novamente o estado atual"
 
 #. English source: Querying
 msgid "querying"
-msgstr ""
+msgstr "Consultando"
 
 #. English source: Querying age request…
 msgid "querying_age_request"
-msgstr ""
+msgstr "Consultando pedido age…"
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
-msgstr ""
+msgstr "Consultando configuração…"
 
 #. English source: Querying records…
 msgid "querying_records"
-msgstr ""
+msgstr "Consultando registros…"
 
 #. English source: Querying server status…
 msgid "querying_server"
-msgstr ""
+msgstr "Consultando estado do servidor…"
 
 #. English source: Querying status, PXE and interfaces…
 msgid "querying_server_pxe_interfaces"
-msgstr ""
+msgstr "Consultando estado do servidor, PXE e interfaces…"
 
 #. English source: Querying services…
 msgid "querying_services"
-msgstr ""
+msgstr "Consultando serviços…"
 
 #. English source: Querying system status…
 msgid "querying_system"
-msgstr ""
+msgstr "Consultando estado do sistema…"
 
 #. English source: Readable records
 msgid "readable_records"
-msgstr ""
+msgstr "Registros legíveis"
 
 #. English source: Reading inventory…
 msgid "reading_inventory"
-msgstr ""
+msgstr "Lendo inventário…"
 
 #. English source: Records
 msgid "records"
-msgstr ""
+msgstr "Registros"
 
 #. English source: Affected records
 msgid "recovery_affected_records"
-msgstr ""
+msgstr "Registros afetados"
 
 #. English source: Job
 msgid "recovery_col_job"
-msgstr ""
+msgstr "Tarefa"
 
 #. English source: Pending
 msgid "recovery_col_pending"
-msgstr ""
+msgstr "Pendente"
 
 #. English source: Progress
 msgid "recovery_col_progress"
-msgstr ""
+msgstr "Progresso"
 
 #. English source: Recovered
 msgid "recovery_col_recovered"
-msgstr ""
+msgstr "Recuperado"
 
 #. English source: Source
 msgid "recovery_col_source"
-msgstr ""
+msgstr "Origem"
 
 #. English source: State
 msgid "recovery_col_state"
-msgstr ""
+msgstr "Estado"
 
 #. English source: Persistent ddrescue jobs. Mapfiles allow interrupted recoveries to resume.
 msgid "recovery_description"
-msgstr ""
+msgstr "Tarefas ddrescue persistentes. Os mapfiles permitem retomar recuperações interrompidas."
 
 #. English source: No recovery jobs
 msgid "recovery_empty"
-msgstr ""
+msgstr "Nenhuma tarefa de recuperação"
 
 #. English source: Persistent ddrescue jobs will appear here.
 msgid "recovery_empty_desc"
-msgstr ""
+msgstr "As tarefas ddrescue persistentes serão apresentadas aqui."
 
 #. English source: Do not resume or repeat affected jobs until manual inspection.
 msgid "recovery_inspection_desc"
-msgstr ""
+msgstr "Não retome nem repita tarefas afetadas até à inspeção manual."
 
 #. English source: Inspection errors
 msgid "recovery_inspection_errors"
-msgstr ""
+msgstr "Erros de inspeção"
 
 #. English source: interrupted jobs retain their mapfile for resumption
 msgid "recovery_interrupted_hint"
-msgstr ""
+msgstr "as tarefas interrompidas mantêm o respetivo mapfile para retoma"
 
 #. English source: ddrescue jobs
 msgid "recovery_jobs"
@@ -2433,303 +2433,303 @@ msgstr "Recuperações ddrescue"
 
 #. English source: Progress, pending bytes and partial recovery results.
 msgid "recovery_jobs_desc"
-msgstr ""
+msgstr "Progresso, bytes pendentes e resultados parciais da recuperação."
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
-msgstr ""
+msgstr "Consultando tarefas de recuperação…"
 
 #. English source: Could not query recovery jobs
 msgid "recovery_read_failed"
-msgstr ""
+msgstr "Não foi possível consultar tarefas de recuperação"
 
 #. English source: Could not query ddrescue jobs: 
 msgid "recovery_read_failed_desc"
-msgstr ""
+msgstr "Não foi possível consultar tarefas ddrescue: "
 
 #. English source: Reading ddrescue jobs…
 msgid "recovery_reading"
-msgstr ""
+msgstr "Lendo tarefas ddrescue…"
 
 #. English source: Refresh recoveries
 msgid "recovery_refresh_button"
-msgstr ""
+msgstr "Atualizar recuperações"
 
 #. English source: Refresh history
 msgid "recovery_refresh_title"
-msgstr ""
+msgstr "Atualizar histórico"
 
 #. English source: Recovery status
 msgid "recovery_status"
-msgstr ""
+msgstr "Estado da recuperação"
 
 #. English source: Persistent ddrescue jobs and their mapfiles.
 msgid "recovery_status_desc"
-msgstr ""
+msgstr "Tarefas ddrescue persistentes e respetivos mapfiles."
 
 #. English source: Job summary
 msgid "recovery_summary"
-msgstr ""
+msgstr "Resumo da tarefa"
 
 #. English source: Recovery jobs
 msgid "recovery_summary_count"
-msgstr ""
+msgstr "Tarefas de recuperação"
 
 #. English source: Refresh
 msgid "refresh"
-msgstr ""
+msgstr "Atualizar"
 
 #. English source: Refresh age inventory
 msgid "refresh_age_inventory"
-msgstr ""
+msgstr "Atualizar inventário age"
 
 #. English source: Refresh history
 msgid "refresh_history"
-msgstr ""
+msgstr "Atualizar histórico"
 
 #. English source: Refresh inventory
 msgid "refresh_inventory"
-msgstr ""
+msgstr "Atualizar inventário"
 
 #. English source: Refresh recipients
 msgid "refresh_recipients"
-msgstr ""
+msgstr "Atualizar destinatários"
 
 #. English source: Refresh status
 msgid "refresh_status"
-msgstr ""
+msgstr "Atualizar estado"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "Ação"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "armar tarefa"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "cancelar tarefa"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "A ação remota não foi concluída: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "reconciliar tarefa"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "Executando {action}…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "iniciar serviço"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "consultar estado"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "parar serviço"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "Consultar estado|Iniciar serviço|Atualizar estado|Armar tarefa|Cancelar tarefa|Parar serviço|Reconciliar interrupção"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "A tarefa tem de estar criada; escreva exatamente: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "O backend não devolveu uma definição válida."
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "Verificando se existem trabalhadores e clientes ativos antes de parar…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "Confirmação"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "Frase exata exigida pela ação selecionada"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "Criar / importar definição de tarefa de implementação"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "Definição da tarefa"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "A definição tem de ser um objeto JSON."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "Serviço de implementação"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "Baixando e validar a definição; nenhum serviço será iniciado…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "Executar"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "Executar ação"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "Não foi possível ler o arquivo: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "Destino"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "Imagem/origem"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "Operação"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "Transporte"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "Tarefas remotas persistidas e respetivo estado dos clientes."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "Importar definição"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "Caminho local / URL / caminho relativo"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "Origem da importação"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "Arquivo local|URL HTTP/HTTPS|Repositório montado|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "Importar e validar definição"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "Definição importada; reveja-a e guarde-a explicitamente."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "A tarefa tem de estar interrompida; escreva exatamente: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "Tarefa ou ação inválida."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "JSON inválido: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "Carregando tarefas…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "Nenhuma ação executada."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "Não existem clientes ligados"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "Caminho ou URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "Tarefa remota"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "Repositório"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "Selecione um repositório e um caminho relativo."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "Resultado"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "Guardar definição"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "O SCP exige um repositório SSHFS com credenciais SSH protegidas."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "Selecione uma tarefa…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr ""
+msgstr "Selecione uma tarefa persistida."
 
 #. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr ""
+msgstr "Selecione um repositório…"
 
 #. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr ""
+msgstr "Selecione uma origem válida."
 
 #. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr ""
+msgstr "Selecione uma origem válida."
 
 #. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr ""
+msgstr "Apenas uma definição nova e não interrompida pode iniciar o serviço."
 
 #. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr ""
+msgstr "Não é possível parar uma operação de trabalhador ou cliente ativa."
 
 #. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr ""
+msgstr "Introduza um URL HTTP ou HTTPS."
 
 #. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr ""
+msgstr "Validar JSON antes de guardar"
 
 #. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr ""
+msgstr "Validar e guardar definição JSON"
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr ""
+msgstr "A validar e guardar a definição; nenhum serviço será iniciado…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2737,507 +2737,507 @@ msgstr "Tarefas remotas"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "Renovar certificado"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "Confirmação da renovação"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "Ação"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "Ação do repositório concluída: "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "Falha na ação do repositório: "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "Selecione uma ação válida."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr ""
+msgstr "A ação exige que o repositório esteja desmontado."
 
 #. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr ""
+msgstr "Executando {action} para {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. English source: Bucket
 msgid "repo_bucket"
-msgstr ""
+msgstr "Bucket"
 
 #. English source: Check
 msgid "repo_check"
-msgstr ""
+msgstr "Verificar"
 
 #. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr ""
+msgstr "Introduza um ID, tipo e caminho de arquivo de origem válidos."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
-msgstr ""
+msgstr "ID da credencial"
 
 #. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr ""
+msgstr "Importando credencial encriptada…"
 
 #. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr ""
+msgstr "Não é possível remover: a credencial está referenciada por um repositório."
 
 #. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr ""
+msgstr "A credencial selecionada é inválida."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
-msgstr ""
+msgstr "Tipo de credencial"
 
 #. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr ""
+msgstr "Removendo credencial; o backend voltará a verificar as respetivas referências…"
 
 #. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr ""
+msgstr "Selecione uma credencial."
 
 #. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr ""
+msgstr "A credencial já não está disponível."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
-msgstr ""
+msgstr "Importar arquivos de credenciais protegidos e gerir o respetivo ciclo de vida."
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "Definição {provider} carregada; guarde as alterações no formulário."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "Salvando definição {provider}…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "Repositórios remotos de arquivos e S3 disponíveis para operações."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "Editar definição"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "Endpoint"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "URL do endpoint (opcional)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "Exportar"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "Imagem QCOW2 a exportar"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "Exportar pacote P2V legado do S3"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "Repositório S3 de origem para exportação"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "Caminho NFS, partilha SMB ou caminho SSHFS exportado"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "Caminho ou recurso exportado"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "ID: letras minúsculas, números e hífenes"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "Identificador"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "Importar"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Importar credencial"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Importar pacote P2V legado"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Repositório de origem para importação"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Credencial instalada"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "O repositório selecionado não tem um ID válido."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Inventário remoto"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "known_hosts protegido"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Selecionar known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Compatibilidade P2V legado"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Importar pacotes QCOW2 antigos de um repositório de arquivos; exportar pacotes antigos do S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Identificador QCOW2 legado"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Repositório local"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Gestão de repositórios"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Verificar, montar, desmontar, editar ou remover definições existentes."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Montar"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Modo de montagem"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Montado"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "montado e verificado"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Nome"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Novo identificador de imagem Feclora"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Destino (opcional; vazio = repositório local)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "Resultado P2V"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Permissões"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Porta"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "A porta tem de ser um número inteiro."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "A porta tem de estar entre 1 e 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Prefixo"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Prefixo (opcional)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Fornecedor"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Fornecedor de repositório não reconhecido."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
-msgstr ""
+msgstr "Consultando repositórios…"
 
 #. English source: Read-only
 msgid "repo_read_only_column"
-msgstr ""
+msgstr "Só de leitura"
 
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
-msgstr ""
+msgstr "Montar em modo só de leitura"
 
 #. English source: Recovering P2V tracking 
 msgid "repo_recovering_p2v"
-msgstr ""
+msgstr "A recuperar acompanhamento P2V "
 
 #. English source: Refresh repositories
 msgid "repo_refresh"
-msgstr ""
+msgstr "Atualizar repositórios"
 
 #. English source: Refresh inventory
 msgid "repo_refresh_inventory"
-msgstr ""
+msgstr "Atualizar inventário"
 
 #. English source: Region
 msgid "repo_region"
-msgstr ""
+msgstr "Região"
 
 #. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
 msgid "repo_remote_desc"
-msgstr ""
+msgstr "As chaves SSH, known_hosts e credenciais SMB são selecionadas a partir de credenciais protegidas."
 
 #. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr ""
+msgstr "ID inválido; são necessários o servidor e o caminho remoto."
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
-msgstr ""
+msgstr "Repositórios SSHFS, NFS e SMB/CIFS"
 
 #. English source: Remove
 msgid "repo_remove"
-msgstr ""
+msgstr "Remover"
 
 #. English source: Removal confirmation
 msgid "repo_remove_confirmation"
-msgstr ""
+msgstr "Confirmação da remoção"
 
 #. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr ""
+msgstr "Para remover, escreva exatamente: REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
-msgstr ""
+msgstr "Remover credencial não referenciada"
 
 #. English source: To remove: REMOVE identifier
 msgid "repo_remove_phrase"
-msgstr ""
+msgstr "Para remover: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "Substituir credencial existente"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "Substituição"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "Resultado"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "Executar ação do repositório"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "O S3 só suporta a verificação ou remoção da respetiva definição."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "Credencial S3"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "A autenticação referencia uma credencial S3 importada anteriormente; não introduza aqui nenhum segredo."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "ID do repositório S3"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "Definição S3 carregada; guarde as alterações no formulário S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "Repositório S3 só de leitura"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "Repositórios S3"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "O ID S3, a região, o bucket e a credencial são obrigatórios e têm de ser válidos."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "Salvando definição S3…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "Guardar definição"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "Guardar definição S3"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "Guardar definição SSHFS"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
-msgstr ""
+msgstr "Selecionar credencial…"
 
 #. English source: Refresh to select…
 msgid "repo_select_refresh"
-msgstr ""
+msgstr "Atualize para selecionar…"
 
 #. English source: Select repository…
 msgid "repo_select_repository"
-msgstr ""
+msgstr "Selecionar repositório…"
 
 #. English source: Select a repository.
 msgid "repo_select_required"
-msgstr ""
+msgstr "Selecione um repositório."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
-msgstr ""
+msgstr "Selecionar repositório S3…"
 
 #. English source: Select S3 credential…
 msgid "repo_select_s3_credential"
-msgstr ""
+msgstr "Selecionar credencial S3…"
 
 #. English source: Server
 msgid "repo_server"
-msgstr ""
+msgstr "Servidor"
 
 #. English source: Server or address
 msgid "repo_server_address"
-msgstr ""
+msgstr "Servidor ou endereço"
 
 #. English source: Protected SMB credential
 msgid "repo_smb_credential"
-msgstr ""
+msgstr "Credencial SMB protegida"
 
 #. English source: Select SMB credential…
 msgid "repo_smb_credential_select"
-msgstr ""
+msgstr "Selecionar credencial SMB…"
 
 #. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr ""
+msgstr "SMB/CIFS exige um nome de usuário e uma credencial encriptada."
 
 #. English source: Source file
 msgid "repo_source_file"
-msgstr ""
+msgstr "Arquivo de origem"
 
 #. English source: Protected source file path
 msgid "repo_source_file_hint"
-msgstr ""
+msgstr "Caminho do arquivo de origem protegido"
 
 #. English source: Source QCOW2 image
 msgid "repo_source_image"
-msgstr ""
+msgstr "Imagem QCOW2 de origem"
 
 #. English source: Protected SSH key
 msgid "repo_ssh_key"
-msgstr ""
+msgstr "Chave SSH protegida"
 
 #. English source: Select SSH key…
 msgid "repo_ssh_key_select"
-msgstr ""
+msgstr "Selecionar chave SSH…"
 
 #. English source: SSH/SMB port (optional)
 msgid "repo_ssh_smb_port"
-msgstr ""
+msgstr "Porta SSH/SMB (opcional)"
 
 #. English source: SSH/SMB user
 msgid "repo_ssh_smb_user"
-msgstr ""
+msgstr "Usuário SSH/SMB"
 
 #. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr ""
+msgstr "SSHFS exige um nome de usuário, uma chave privada e um known_hosts protegido."
 
 #. English source: Repository status
 msgid "repo_status"
-msgstr ""
+msgstr "Estado do repositório"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Repositórios disponíveis: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
-msgstr ""
+msgstr "Credenciais systemd encriptadas"
 
 #. English source: Type
 msgid "repo_type_column"
-msgstr ""
+msgstr "Tipo"
 
 #. English source: Unmount
 msgid "repo_unmount"
-msgstr ""
+msgstr "Desmontar"
 
 #. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr ""
+msgstr "Desmonte e verifique o estado desmontado antes de editar."
 
 #. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr ""
+msgstr "Uma definição montada não pode ser editada; desmonte-a primeiro."
 
 #. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr ""
+msgstr "Um repositório só pode ser desmontado quando a identidade da montagem estiver verificada."
 
 #. English source: User
 msgid "repo_user"
-msgstr ""
+msgstr "Usuário"
 
 #. English source: Verified
 msgid "repo_verified_column"
-msgstr ""
+msgstr "Verificado"
 
 #. English source: Repositories
 msgid "repositories"
@@ -3245,19 +3245,19 @@ msgstr "Repositórios"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Não foi possível carregar os repositórios: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr ""
+msgstr "Carregando repositórios de arquivos e S3…"
 
 #. English source: Repository
 msgid "repository"
-msgstr ""
+msgstr "Repositório"
 
 #. English source: Request status
 msgid "request_status"
-msgstr ""
+msgstr "Estado do pedido"
 
 #. English source: Restore profiles
 msgid "restore_profiles"
@@ -3265,59 +3265,59 @@ msgstr "Perfis de restauração"
 
 #. English source: Result
 msgid "result"
-msgstr ""
+msgstr "Resultado"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Revogação"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "Revogar resposta PXE"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Confirmação da rotação"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "Rodar chave TLS"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Guardar preferências e continuar"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Não foi possível guardar o idioma:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Este tela ainda não foi migrado. As respetivas operações continuam disponíveis na interface de produção."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Entrega de segredo"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Secções"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Selecione uma interface com um endereço IPv4."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Selecionar repositório…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Selecione a interface do servidor e o endereço IPv4."
 
 #. English source: Server configuration
 msgid "server"
@@ -3325,167 +3325,167 @@ msgstr "Configuração do servidor"
 
 #. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
 msgid "server_admin_description"
-msgstr ""
+msgstr "Administração do servidor, TLS, PXE, publicação/revogação de respostas e gestão de destinatários age."
 
 #. English source: Server administration error:
 msgid "server_admin_error"
-msgstr ""
+msgstr "Erro de administração do servidor:"
 
 #. English source: Enter the Client recipient inventory path.
 msgid "server_age_client_inventory_required"
-msgstr ""
+msgstr "Introduza o caminho do inventário de destinatários do cliente."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Introduza o diretório de exportação protegido."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Disponibilidade das funções Servidor e Cliente."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
-msgstr ""
+msgstr "Serviços PXE, identidade TLS e estado operacional"
 
 #. English source: Initial setup and maintenance operations protected by exact confirmation
 msgid "server_identity_description"
-msgstr ""
+msgstr "Configuração inicial e operações de manutenção protegidas por confirmação exata"
 
 #. English source: Identity and TLS certificates
 msgid "server_identity_tls"
-msgstr ""
+msgstr "Identidade e certificados TLS"
 
 #. English source: Server interface
 msgid "server_interface"
-msgstr ""
+msgstr "Interface do servidor"
 
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
-msgstr ""
+msgstr "Carregando interfaces…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Destinatários do servidor"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Selecione uma interface/endereço ativo…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Estado do servidor"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
-msgstr ""
+msgstr "Não foi possível consultar o estado do servidor: "
 
 #. English source: Services
 msgid "services"
-msgstr ""
+msgstr "Serviços"
 
 #. English source: Start PXE services
 msgid "start_pxe"
-msgstr ""
+msgstr "Iniciar serviços PXE"
 
 #. English source: Status
 msgid "status"
-msgstr ""
+msgstr "Estado"
 
 #. English source: Status reported by the local API.
 msgid "status_reported_by_local_api"
-msgstr ""
+msgstr "Estado comunicado pela API local."
 
 #. English source: Stop PXE services
 msgid "stop_pxe"
-msgstr ""
+msgstr "Parar serviços PXE"
 
 #. English source: Storage detection
 msgid "storage_detection"
-msgstr ""
+msgstr "Deteção de armazenamento"
 
 #. English source: Summary
 msgid "summary"
-msgstr ""
+msgstr "Resumo"
 
 #. English source: Certificate
 msgid "sys_certificate_prefix"
-msgstr ""
+msgstr "Certificado"
 
 #. English source: Client: configured
 msgid "sys_client_configured"
-msgstr ""
+msgstr "Cliente: configurado"
 
 #. English source: Client configured
 msgid "sys_client_detail"
-msgstr ""
+msgstr "Cliente configurado"
 
 #. English source: Client: not configured
 msgid "sys_client_not_configured"
-msgstr ""
+msgstr "Cliente: não configurado"
 
 #. English source: Host
 msgid "sys_host_label"
-msgstr ""
+msgstr "Anfitrião"
 
 #. English source: Interface
 msgid "sys_interface_prefix"
-msgstr ""
+msgstr "Interface"
 
 #. English source: No
 msgid "sys_no"
-msgstr ""
+msgstr "Não"
 
 #. English source: No additional details
 msgid "sys_no_details"
-msgstr ""
+msgstr "Sem detalhes adicionais"
 
 #. English source: The API did not report any services.
 msgid "sys_no_services"
-msgstr ""
+msgstr "A API não comunicou quaisquer serviços."
 
 #. English source: The API did not report services or certificates.
 msgid "sys_no_services_or_certs"
-msgstr ""
+msgstr "A API não comunicou serviços nem certificados."
 
 #. English source: System
 msgid "sys_platform_label"
-msgstr ""
+msgstr "Sistema"
 
 #. English source: PXE
 msgid "sys_pxe_label"
-msgstr ""
+msgstr "PXE"
 
 #. English source: Querying system status…
 msgid "sys_querying"
-msgstr ""
+msgstr "Consultando estado do sistema…"
 
 #. English source: Querying configuration…
 msgid "sys_querying_configuration"
-msgstr ""
+msgstr "Consultando configuração…"
 
 #. English source: Querying services…
 msgid "sys_querying_services"
-msgstr ""
+msgstr "Consultando serviços…"
 
 #. English source: Server: configured
 msgid "sys_server_configured"
-msgstr ""
+msgstr "Servidor: configurado"
 
 #. English source: Server configured
 msgid "sys_server_detail"
-msgstr ""
+msgstr "Servidor configurado"
 
 #. English source: Server: not configured
 msgid "sys_server_not_configured"
-msgstr ""
+msgstr "Servidor: não configurado"
 
 #. English source: Service
 msgid "sys_service_prefix"
-msgstr ""
+msgstr "Serviço"
 
 #. English source: Yes
 msgid "sys_yes"
-msgstr ""
+msgstr "Sim"
 
 #. English source: System
 msgid "system"
@@ -3493,35 +3493,35 @@ msgstr "Sistema"
 
 #. English source: System status, services and certificates detected by the privileged backend.
 msgid "system_description"
-msgstr ""
+msgstr "Estado do sistema, serviços e certificados detetados pelo backend privilegiado."
 
 #. English source: Configuration, services and certificates
 msgid "system_details"
-msgstr ""
+msgstr "Configuração, serviços e certificados"
 
 #. English source: Breakdown of system and service status.
 msgid "system_details_description"
-msgstr ""
+msgstr "Discriminação do estado do sistema e dos serviços."
 
 #. English source: System identity
 msgid "system_identity"
-msgstr ""
+msgstr "Identidade do sistema"
 
 #. English source: Information from the privileged backend; this view does not change configuration.
 msgid "system_read_only"
-msgstr ""
+msgstr "Informações do backend privilegiado; esta vista não altera a configuração."
 
 #. English source: System services
 msgid "system_services"
-msgstr ""
+msgstr "Serviços do sistema"
 
 #. English source: System status
 msgid "system_status"
-msgstr ""
+msgstr "Estado do sistema"
 
 #. English source: System summary
 msgid "system_summary"
-msgstr ""
+msgstr "Resumo do sistema"
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
@@ -3533,28 +3533,28 @@ msgstr "Abrir terminal root"
 
 #. English source: Root terminal request sent.
 msgid "terminal_request_sent"
-msgstr ""
+msgstr "Pedido de terminal root enviado."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
-msgstr ""
+msgstr "Renovação TLS"
 
 #. English source: Type exactly RENEW SERVER CERTIFICATE.
 msgid "type_exact_renew"
-msgstr ""
+msgstr "Escreva exatamente RENEW SERVER CERTIFICATE."
 
 #. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
 msgid "type_exact_rotate"
-msgstr ""
+msgstr "Escreva exatamente ROTATE SERVER TLS KEYPAIR."
 
 #. English source: Unattended PXE answers
 msgid "unattended_pxe_answers"
-msgstr ""
+msgstr "Respostas PXE sem supervisão"
 
 #. English source: Validate profile
 msgid "validate_profile"
-msgstr ""
+msgstr "Validar perfil"
 
 #. English source: Validation result
 msgid "validation_result"
-msgstr ""
+msgstr "Resultado da validação"
