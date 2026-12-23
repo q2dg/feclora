@@ -3983,7 +3983,7 @@ class FecloraGTK:
 
         result_group = Adw.PreferencesGroup(
             title=self.tr("image_result_activity"),
-            description="Estado de las operaciones y contenido del directorio inspeccionado.",
+            description=self.tr("image_result_activity_desc"),
         )
         self.page_body.append(result_group)
         self.image_result = Gtk.Label(label="", xalign=0)
@@ -4107,7 +4107,7 @@ class FecloraGTK:
         self._image_browse_generation = getattr(self, "_image_browse_generation", 0) + 1
         self.image_layout = None
         self.image_session_id = ""
-        self.image_partition.set_model(Gtk.StringList.new(["Inspecciona primero la imagen…"]))
+        self.image_partition.set_model(Gtk.StringList.new([self.tr("image_select_partition_first")]))
         self.image_partition.set_selected(0)
         self.image_listing.set_text("")
         self.image_result.set_text("")
@@ -4160,7 +4160,7 @@ class FecloraGTK:
     def _inspect_selected_image(self, _button: Gtk.Button) -> None:
         image = self._selected_image()
         if not image:
-            self.image_result.set_text("Selecciona una imagen de disco.")
+            self.image_result.set_text(self.tr("image_select_image"))
             return
         params = {"image_id": image["image_id"]}
         repository_id = self._image_repository_id()
@@ -4405,9 +4405,9 @@ class FecloraGTK:
         operation_id = result.get("operation_id")
         if not isinstance(operation_id, str) or not operation_id:
             self._image_extraction_errors = getattr(self, "_image_extraction_errors", [])
-            self._image_extraction_errors.append("El backend no devolvió operation_id.")
+            self._image_extraction_errors.append(self.tr("image_missing_operation_id"))
             if self._image_view_is_current(page_generation, window_generation, catalog_generation):
-                self.image_result.set_text("El backend no devolvió operation_id.")
+                self.image_result.set_text(self.tr("image_missing_operation_id"))
             return
         self._image_operation_results = getattr(self, "_image_operation_results", {})
         self._image_operation_results[operation_id] = {"accepted": result, "status": None}
