@@ -3205,7 +3205,7 @@ msgstr "Stav úložiště"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Dostupná úložiště: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
@@ -3245,7 +3245,7 @@ msgstr "Repozitáře"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "Úložiště nelze načíst: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
@@ -3269,55 +3269,55 @@ msgstr "Výsledek"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Odvolání"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "Odvolat odpověď PXE"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Potvrzení rotace"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "Rotovat klíč TLS"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Uložit předvolby a pokračovat"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "Jazyk nelze uložit:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Tato obrazovka ještě nebyla migrována. Její operace zůstávají dostupné v produkčním rozhraní."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Předání tajemství"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Sekce"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Vyberte rozhraní s adresou IPv4."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Vyberte úložiště…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Vyberte rozhraní serveru a adresu IPv4."
 
 #. English source: Server configuration
 msgid "server"
@@ -3337,11 +3337,11 @@ msgstr "Zadejte cestu k inventáři příjemců klienta."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Zadejte chráněný exportní adresář."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "Dostupnost rolí Server a Client."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
@@ -3365,15 +3365,15 @@ msgstr "Načítání rozhraní…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Příjemci serveru"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Vyberte aktivní rozhraní/adresu…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Stav serveru"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
