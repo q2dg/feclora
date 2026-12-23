@@ -820,6 +820,12 @@ class ControlFramingTests(unittest.TestCase):
                 with self.assertRaisesRegex(DeploymentControlError, "non-standard JSON constant"):
                     receive_control_message(fake)
 
+    def test_rejects_overflowing_json_float(self):
+        payload = b'{"type":"progress","value":1e999}'
+        fake = FakeSocket(struct.pack("!I", len(payload)) + payload)
+        with self.assertRaisesRegex(DeploymentControlError, "non-finite JSON number"):
+            receive_control_message(fake)
+
     def test_inspect_deployment_job_does_not_send_client_ready(self):
         job = make_job()
         fake = FakeSocket(frame({
