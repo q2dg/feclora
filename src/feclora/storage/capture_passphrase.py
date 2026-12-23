@@ -34,7 +34,7 @@ def _directory(*, create: bool) -> Path:
     except OSError as exc:
         raise CapturePassphraseError("volatile passphrase directory is unavailable") from exc
     if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
-            or info.st_uid != 0 or info.st_mode & 0o077):
+            or info.st_uid != os.geteuid() or info.st_mode & 0o077):
         raise CapturePassphraseError("volatile passphrase directory must be root-owned mode 0700")
     return DIRECTORY
 
@@ -98,7 +98,7 @@ def consume(operation_id: str, *, timeout: float = 120.0, poll_interval: float =
                 raise CapturePassphraseError("volatile passphrase was concurrently consumed") from exc
             if (path_info.st_dev, path_info.st_ino) != (info.st_dev, info.st_ino):
                 raise CapturePassphraseError("volatile passphrase changed while being consumed")
-            if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
                     or stat.S_IMODE(info.st_mode) != 0o600 or info.st_size > 1024
                     or info.st_nlink != 1):
                 raise CapturePassphraseError("volatile passphrase file has unsafe type, owner, links, mode or size")
