@@ -765,7 +765,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('f"REMOVE {identifier}"', self.source)
         self.assertIn('credential_management', self.source)
         self.assertIn('repository_management_rows', self.source)
-        self.assertIn('f"Definición {provider} cargada; guarda los cambios en el formulario."', self.source)
+        self.assertIn('self.tr("repo_definition_loaded")', self.source)
         self.assertIn('self.remote_id.set_editable(False)', self.source)
         self.assertIn('self.s3_id.set_editable(False)', self.source)
         self.assertIn('self.remote_id.set_editable(True)', self.source)
@@ -1267,7 +1267,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
                     "repo_s3_repositories", "repo_systemd_credentials", "repo_remove_phrase",
                     "repo_save_sshfs", "repo_save_s3", "repo_remove_credential",
                     "repo_s3_required_fields", "remote_job_scp_sshfs_required",
-                    "remote_job_select_valid_source"}
+                    "remote_job_select_valid_source", "repo_definition_loaded",
+                    "repo_remove_confirmation_prefix", "repo_action_running",
+                    "repo_definition_saving", "repo_summary_count",
+                    "remote_job_armed_confirmation", "remote_job_confirmation",
+                    "remote_job_interrupted_confirmation", "remote_job_action_running",
+                    "remote_job_action_start_service", "remote_job_action_status",
+                    "remote_job_action_arm", "remote_job_action_cancel",
+                    "remote_job_action_reconcile", "remote_job_action_stop"}
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
