@@ -317,403 +317,403 @@ msgstr "Image-ID"
 
 #. English source: Image repository
 msgid "cap_image_repository"
-msgstr ""
+msgstr "Imagerepository"
 
 #. English source: The selected image does not match the restore type.
 msgid "cap_image_type_mismatch"
-msgstr ""
+msgstr "De geselecteerde image komt niet overeen met het hersteltype."
 
 #. English source: Incremental parent (optional)
 msgid "cap_incremental_parent"
-msgstr ""
+msgstr "Incrementele ouder (optioneel)"
 
 #. English source: The incremental parent path must be absolute.
 msgid "cap_incremental_parent_absolute"
-msgstr ""
+msgstr "Het pad van de incrementele ouder moet absoluut zijn."
 
 #. English source: Invalid identifier.
 msgid "cap_invalid_identifier"
-msgstr ""
+msgstr "Ongeldige identificatie."
 
 #. English source: Loading devices…
 msgid "cap_loading_devices"
-msgstr ""
+msgstr "Apparaten laden…"
 
 #. English source: Loading images…
 msgid "cap_loading_images"
-msgstr ""
+msgstr "Images laden…"
 
 #. English source: Loading repositories…
 msgid "cap_loading_repositories"
-msgstr ""
+msgstr "Repositories laden…"
 
 #. English source: /mounted/destination/directory
 msgid "cap_mounted_path"
-msgstr ""
+msgstr "/gekoppelde/doelmap"
 
 #. English source: No compatible devices
 msgid "cap_no_compatible_devices"
-msgstr ""
+msgstr "Geen compatibele apparaten"
 
 #. English source: No compatible targets
 msgid "cap_no_compatible_targets"
-msgstr ""
+msgstr "Geen compatibele doelen"
 
 #. English source: No compression
 msgid "cap_no_compression"
-msgstr ""
+msgstr "Geen compressie"
 
 #. English source: Operation
 msgid "cap_operation"
-msgstr ""
+msgstr "Bewerking"
 
 #. English source: Operation accepted: 
 msgid "cap_operation_accepted_prefix"
-msgstr ""
+msgstr "Bewerking geaccepteerd: "
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
-msgstr ""
+msgstr "Bewerking mislukt: "
 
 #. English source: Operation 
 msgid "cap_operation_status_prefix"
-msgstr ""
+msgstr "Bewerking "
 
 #. English source: Operation 
 msgid "cap_operation_terminal_prefix"
-msgstr ""
+msgstr "Bewerking "
 
 #. English source: P2V source disks
 msgid "cap_p2v_source_disks"
-msgstr ""
+msgstr "P2V-bronschijven"
 
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
-msgstr ""
+msgstr "Optioneel: pad naar bovenliggend subvolume"
 
 #. English source: Partitions
 msgid "cap_partitions"
-msgstr ""
+msgstr "Partities"
 
 #. English source: One-time passphrase
 msgid "cap_passphrase"
-msgstr ""
+msgstr "Eenmalige wachtwoordzin"
 
 #. English source: Encrypt with one-time passphrase
 msgid "cap_passphrase_encrypt"
-msgstr ""
+msgstr "Versleutelen met eenmalige wachtwoordzin"
 
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
-msgstr ""
+msgstr "Versleuteling met wachtwoordzin"
 
 #. English source: Progress
 msgid "cap_progress"
-msgstr ""
+msgstr "Voortgang"
 
 #. English source: Could not query progress; the operation remains identified as active: 
 msgid "cap_progress_query_failed_prefix"
-msgstr ""
+msgstr "Voortgang kon niet worden opgevraagd; de bewerking blijft als actief geïdentificeerd: "
 
 #. English source: Proportional restore to smaller disk
 msgid "cap_proportional_restore"
-msgstr ""
+msgstr "Proportioneel herstel naar kleinere schijf"
 
 #. English source: Source disks for proportional restore
 msgid "cap_proportional_source_disks"
-msgstr ""
+msgstr "Bronschijven voor proportioneel herstel"
 
 #. English source: Querying inventory…
 msgid "cap_query_inventory"
-msgstr ""
+msgstr "Inventaris opvragen…"
 
 #. English source: Receive Btrfs stream
 msgid "cap_receive_btrfs"
-msgstr ""
+msgstr "Btrfs-stream ontvangen"
 
 #. English source: Received parent (optional)
 msgid "cap_received_parent"
-msgstr ""
+msgstr "Ontvangen ouder (optioneel)"
 
 #. English source: Optional: received parent subvolume path
 msgid "cap_received_parent_path"
-msgstr ""
+msgstr "Optioneel: pad naar ontvangen oudersubvolume"
 
 #. English source: Recover disk with ddrescue
 msgid "cap_recover_disk"
-msgstr ""
+msgstr "Schijf herstellen met ddrescue"
 
 #. English source: Recovery and deployment artifact build
 msgid "cap_recovery_deployment_artifacts"
-msgstr ""
+msgstr "Herstel- en implementatieartefacten bouwen"
 
 #. English source: Recovery finalization
 msgid "cap_recovery_finalization"
-msgstr ""
+msgstr "Herstel afronden"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id"
-msgstr ""
+msgstr "Herstel-ID"
 
 #. English source: Recovery ID
 msgid "cap_recovery_id_title"
-msgstr ""
+msgstr "Herstel-ID"
 
 #. English source: Build recovery ISO
 msgid "cap_recovery_iso"
-msgstr ""
+msgstr "Herstel-ISO bouwen"
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id"
-msgstr ""
+msgstr "Hersteltaak-ID"
 
 #. English source: Enter a valid recovery job identifier.
 msgid "cap_recovery_job_id_required"
-msgstr ""
+msgstr "Voer een geldige hersteltaak-ID in."
 
 #. English source: Recovery job ID
 msgid "cap_recovery_job_id_title"
-msgstr ""
+msgstr "Hersteltaak-ID"
 
 #. English source: Select the reference source disk.
 msgid "cap_reference_source_required"
-msgstr ""
+msgstr "Selecteer de referentiebronschijf."
 
 #. English source: Refresh inventory: both disks require major:minor identity.
 msgid "cap_refresh_inventory_identity"
-msgstr ""
+msgstr "Inventaris vernieuwen: beide schijven vereisen een major:minor-identiteit."
 
 #. English source: The repository must be mounted, verified and writable.
 msgid "cap_repository_writable_required"
-msgstr ""
+msgstr "De repository moet gekoppeld, geverifieerd en schrijfbaar zijn."
 
 #. English source: Request cancellation
 msgid "cap_request_cancel"
-msgstr ""
+msgstr "Annulering aanvragen"
 
 #. English source: Requesting Btrfs capture…
 msgid "cap_requesting_btrfs_capture"
-msgstr ""
+msgstr "Btrfs-vastlegging aanvragen…"
 
 #. English source: Requesting Btrfs receive…
 msgid "cap_requesting_btrfs_receive"
-msgstr ""
+msgstr "Btrfs-ontvangst aanvragen…"
 
 #. English source: Requesting capture…
 msgid "cap_requesting_capture"
-msgstr ""
+msgstr "Vastlegging aanvragen…"
 
 #. English source: Requesting ddrescue recovery…
 msgid "cap_requesting_ddrescue"
-msgstr ""
+msgstr "ddrescue-herstel aanvragen…"
 
 #. English source: Requesting destructive operation…
 msgid "cap_requesting_destructive"
-msgstr ""
+msgstr "Destructieve bewerking aanvragen…"
 
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
-msgstr ""
+msgstr "Genereren van bundel aanvragen…"
 
 #. English source: Requesting P2V capture…
 msgid "cap_requesting_p2v"
-msgstr ""
+msgstr "P2V-vastlegging aanvragen…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"
-msgstr ""
+msgstr "Afronding van herstel aanvragen…"
 
 #. English source: Restore disk
 msgid "cap_restore_disk"
-msgstr ""
+msgstr "Schijf herstellen"
 
 #. English source: Restore logical volume
 msgid "cap_restore_lv"
-msgstr ""
+msgstr "Logisch volume herstellen"
 
 #. English source: Restore partition
 msgid "cap_restore_partition"
-msgstr ""
+msgstr "Partitie herstellen"
 
 #. English source: Restore Stratis filesystem
 msgid "cap_restore_stratis"
-msgstr ""
+msgstr "Stratis-bestandssysteem herstellen"
 
 #. English source: Restore targets · disks
 msgid "cap_restore_target_disks"
-msgstr ""
+msgstr "Hersteldoelen · schijven"
 
 #. English source: Restore targets · partitions
 msgid "cap_restore_target_partitions"
-msgstr ""
+msgstr "Hersteldoelen · partities"
 
 #. English source: Result
 msgid "cap_result"
-msgstr ""
+msgstr "Resultaat"
 
 #. English source: Resume existing recovery (mapfile)
 msgid "cap_resume_existing"
-msgstr ""
+msgstr "Bestaand herstel hervatten (mapfile)"
 
 #. English source: Resume recovery
 msgid "cap_resume_recovery"
-msgstr ""
+msgstr "Herstel hervatten"
 
 #. English source: Recovering operation tracking 
 msgid "cap_resume_tracking"
-msgstr ""
+msgstr "Voortgang van bewerking hervatten "
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
-msgstr ""
+msgstr "Herhaalpogingen (vast)"
 
 #. English source: Select a valid image and repository.
 msgid "cap_select_image_repository_required"
-msgstr ""
+msgstr "Selecteer een geldige image en repository."
 
 #. English source: Source
 msgid "cap_source"
-msgstr ""
+msgstr "Bron"
 
 #. English source: Select a valid source disk.
 msgid "cap_source_disk_required"
-msgstr ""
+msgstr "Selecteer een geldige bronschijf."
 
 #. English source: Select a source disk and enter a valid image identifier.
 msgid "cap_source_image_id_required"
-msgstr ""
+msgstr "Selecteer een bronschijf en voer een geldige image-ID in."
 
 #. English source: Source, destination and image
 msgid "cap_source_target_image"
-msgstr ""
+msgstr "Bron, doel en image"
 
 #. English source: Start disk capture
 msgid "cap_start_capture"
-msgstr ""
+msgstr "Schijfvastlegging starten"
 
 #. English source: Start capture: {label}
 msgid "cap_start_capture_label"
-msgstr ""
+msgstr "Vastlegging starten: {label}"
 
 #. English source: Start clone
 msgid "cap_start_clone"
-msgstr ""
+msgstr "Klonen starten"
 
 #. English source: Start ddrescue recovery
 msgid "cap_start_ddrescue_recovery"
-msgstr ""
+msgstr "ddrescue-herstel starten"
 
 #. English source: Start operation
 msgid "cap_start_operation"
-msgstr ""
+msgstr "Bewerking starten"
 
 #. English source: Start restore
 msgid "cap_start_restore"
-msgstr ""
+msgstr "Herstel starten"
 
 #. English source: Stratis XFS filesystems
 msgid "cap_stratis_xfs"
-msgstr ""
+msgstr "Stratis XFS-bestandssystemen"
 
 #. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
 msgid "cap_stream_destination_required"
-msgstr ""
+msgstr "Voer een stream-ID en een absoluut doelmappad in; ook de ouder moet absoluut zijn als deze is opgegeven."
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_id_title"
-msgstr ""
+msgstr "Btrfs-stream-ID"
 
 #. English source: Btrfs stream identifier
 msgid "cap_stream_identifier"
-msgstr ""
+msgstr "Btrfs-stream-ID"
 
 #. English source: /path/to/subvolume
 msgid "cap_subvolume_path"
-msgstr ""
+msgstr "/pad/naar/subvolume"
 
 #. English source: Inventory and operation selection
 msgid "cap_summary_group"
-msgstr ""
+msgstr "Inventaris en bewerkingsselectie"
 
 #. English source: Destination
 msgid "cap_target"
-msgstr ""
+msgstr "Doel"
 
 #. English source: Enter the WWN and/or serial number of the authorized target.
 msgid "cap_target_identity_required"
-msgstr ""
+msgstr "Voer de WWN en/of het serienummer van het geautoriseerde doel in."
 
 #. English source: Target serial number (optional)
 msgid "cap_target_serial"
-msgstr ""
+msgstr "Serienummer van doel (optioneel)"
 
 #. English source: The target must be strictly smaller than the reference source disk.
 msgid "cap_target_smaller_than_source"
-msgstr ""
+msgstr "Het doel moet strikt kleiner zijn dan de referentiebronschijf."
 
 #. English source: Target WWN (optional)
 msgid "cap_target_wwn"
-msgstr ""
+msgstr "WWN van doel (optioneel)"
 
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
-msgstr ""
+msgstr "Geen compatibele images"
 
 #. English source: The returned status belongs to another operation; the query will be retried.
 msgid "capture_status_wrong_operation"
-msgstr ""
+msgstr "De geretourneerde status hoort bij een andere bewerking; de aanvraag wordt opnieuw geprobeerd."
 
 #. English source: Client age inventory path
 msgid "client_age_inventory_path"
-msgstr ""
+msgstr "Pad naar age-clientinventaris"
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr ""
+msgstr "Meld u eerst aan en inspecteer de servert taak."
 
 #. English source: Compression
 msgid "client_compression"
-msgstr ""
+msgstr "Compressie"
 
 #. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr ""
+msgstr "Typ exact ERASE doel of READ doel"
 
 #. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr ""
+msgstr "Exacte bevestiging: {phrase}"
 
 #. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr ""
+msgstr "Geauthenticeerde verbinding en inspectie"
 
 #. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr ""
+msgstr "Geschikte inventaris"
 
 #. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr ""
+msgstr "Image versleutelen met age"
 
 #. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr ""
+msgstr "Exacte bevestiging"
 
 #. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr ""
+msgstr "Uitvoering en voortgang"
 
 #. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr ""
+msgstr "Geregistreerde clients: {count}"
 
 #. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr ""
+msgstr "Geregistreerde clients: {count} · inspectiefouten: {errors}"
 
 #. English source: Client history
 msgid "client_history_title"
-msgstr ""
+msgstr "Clientgeschiedenis"
 
 #. English source: Authenticated identity and details
 msgid "client_identity_details"
