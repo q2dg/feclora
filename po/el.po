@@ -2941,63 +2941,63 @@ msgstr "Προσάρτηση"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "Λειτουργία προσάρτησης"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "Προσαρτημένο"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "προσαρτημένο και επαληθευμένο"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "Όνομα"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "Αναγνωριστικό νέας εικόνας Feclora"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "Προορισμός (προαιρετικό· κενό = τοπικό αποθετήριο)"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "Αποτέλεσμα P2V"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "Δικαιώματα"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "Θύρα"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "Η θύρα πρέπει να είναι ακέραιος αριθμός."
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "Η θύρα πρέπει να είναι μεταξύ 1 και 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "Πρόθεμα"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "Πρόθεμα (προαιρετικό)"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "Πάροχος"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "Μη αναγνωρισμένος πάροχος αποθετηρίου."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
