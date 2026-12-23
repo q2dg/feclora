@@ -4,6 +4,7 @@ from pathlib import Path
 
 from feclora.ui_catalog import (
     CLIENT_JOB_COMPRESSION,
+    KEYMAPS,
     KEYBOARD_LAYOUTS,
     LANGUAGES,
     UI_LANGUAGES,
@@ -30,6 +31,13 @@ class UICatalogTests(unittest.TestCase):
         )
         # Every supported locale is selectable; PO catalogs are validated separately.
         self.assertTrue(all(code in MESSAGES for code in codes))
+
+    def test_every_offered_keyboard_layout_is_accepted_by_backend(self):
+        offered = {value for _label, value in KEYBOARD_LAYOUTS}
+        self.assertTrue(offered.issubset(KEYMAPS))
+        self.assertEqual(KEYMAPS["pt_BR"], "br-abnt2")
+        self.assertEqual(KEYMAPS["bg"], "bg_bds-utf8")
+        self.assertEqual(KEYMAPS["cz"], "cz-us-qwertz")
 
     def test_navigation_catalog_has_a_message_key_for_every_page(self):
         page_ids = {page_id for page_id, _label in PAGES}
