@@ -438,6 +438,12 @@ class DeploymentJobTests(unittest.TestCase):
                 with self.assertRaisesRegex(JobValidationError, "Duplicate job field"):
                     DeploymentJob.from_json(document)
 
+    def test_from_json_rejects_non_finite_and_overflowing_numbers(self):
+        for number in ("NaN", "Infinity", "-Infinity", "1e999"):
+            document = json.dumps(valid_job()).replace('"schema_version": 1', f'"schema_version": {number}')
+            with self.subTest(number=number), self.assertRaisesRegex(JobValidationError, "non-finite JSON number"):
+                DeploymentJob.from_json(document)
+
     def test_rejects_invalid_json_and_unsupported_schema(self):
         with self.assertRaisesRegex(JobValidationError, "valid JSON"):
             DeploymentJob.from_json("{")
