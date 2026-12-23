@@ -3806,13 +3806,16 @@ def _remote_repository_action(action: str, params: dict[str, Any]) -> dict[str, 
             if kind not in CREDENTIAL_KINDS:
                 raise APIError("unsupported credential kind")
             store = SystemdCredentialStore()
-            if _remote_repository_manager().credential_is_referenced(str(store._path(identifier, kind))):
-                raise APIError("credential is still referenced by a saved repository; update or remove that repository first")
-            if kind == "s3":
-                from feclora.storage.s3_repository_manager import S3RepositoryManager
-                if S3RepositoryManager().credential_is_referenced(identifier):
-                    raise APIError("credential is still referenced by a saved S3 repository; update or remove that repository first")
-            store.remove(identifier, kind)
+            # Hold the common lifecycle lock across both reference checks and
+            # unlink. Repository add/update operations take the same lock.
+            with store.lifecycle_lock():
+                if _remote_repository_manager().credential_is_referenced(str(store._path(identifier, kind))):
+                    raise APIError("credential is still referenced by a saved repository; update or remove that repository first")
+                if kind == "s3":
+                    from feclora.storage.s3_repository_manager import S3RepositoryManager
+                    if S3RepositoryManager().credential_is_referenced(identifier):
+                        raise APIError("credential is still referenced by a saved S3 repository; update or remove that repository first")
+                store.remove(identifier, kind)
             return {"removed": True, "id": identifier, "kind": kind}
         if action == "systemd_credentials":
             if params:
