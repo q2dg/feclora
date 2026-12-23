@@ -6,6 +6,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import stat
 import threading
 from datetime import datetime, timezone
@@ -291,7 +292,7 @@ class DeploymentJournal:
             if mac is None:
                 continue
             if (not isinstance(mac, str)
-                    or not __import__("re").fullmatch(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", mac)):
+                    or not re.fullmatch(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", mac)):
                 raise DeploymentJournalError("journal contains an invalid client identity")
             authorized_clients = job.get("authorized_clients")
             if (not isinstance(authorized_clients, list)
