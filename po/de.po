@@ -1621,223 +1621,223 @@ msgstr "Vorgänge"
 
 #. English source: Action
 msgid "oplog_action"
-msgstr ""
+msgstr "Aktion"
 
 #. English source: ATTENTION: do not repeat affected operations until manual inspection.
 msgid "oplog_attention"
-msgstr ""
+msgstr "ACHTUNG: Betroffene Vorgänge erst nach manueller Prüfung wiederholen."
 
 #. English source:  bytes
 msgid "oplog_bytes"
-msgstr ""
+msgstr " Byte"
 
 #. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
 msgid "oplog_cancel_desc"
-msgstr ""
+msgstr "Die Anforderung wird nur mit der exakten Phrase CANCEL <operation_id> angenommen."
 
 #. English source: Could not request cancellation for 
 msgid "oplog_cancel_failed"
-msgstr ""
+msgstr "Abbruch konnte nicht angefordert werden für "
 
 #. English source: Controlled cancellation
 msgid "oplog_cancel_group"
-msgstr ""
+msgstr "Kontrollierter Abbruch"
 
 #. English source: Cancellation requested for 
 msgid "oplog_cancel_requested"
-msgstr ""
+msgstr "Abbruch angefordert für "
 
 #. English source: Cancellation response does not match the requested operation.
 msgid "oplog_cancel_response_mismatch"
-msgstr ""
+msgstr "Die Abbruchantwort stimmt nicht mit dem angeforderten Vorgang überein."
 
 #. English source:  · The operation may still be active; you can retry.
 msgid "oplog_cancel_retry"
-msgstr ""
+msgstr " · Der Vorgang ist möglicherweise noch aktiv; Sie können es erneut versuchen."
 
 #. English source: Cancel selected operation
 msgid "oplog_cancel_selected"
-msgstr ""
+msgstr "Ausgewählten Vorgang abbrechen"
 
 #. English source: Cancellation was not confirmed for 
 msgid "oplog_cancel_unconfirmed"
-msgstr ""
+msgstr "Abbruch wurde nicht bestätigt für "
 
 #. English source: ; the worker may take time to stop. Final state will be checked.
 msgid "oplog_cancel_worker"
-msgstr ""
+msgstr "; das Beenden des Workers kann einige Zeit dauern. Der Endzustand wird überprüft."
 
 #. English source: Operation 
 msgid "oplog_cancelled"
-msgstr ""
+msgstr "Vorgang "
 
 #. English source:  is cancelled.
 msgid "oplog_cancelled_suffix"
-msgstr ""
+msgstr " wurde abgebrochen."
 
 #. English source: The selected operation does not support cancellation.
 msgid "oplog_cannot_cancel"
-msgstr ""
+msgstr "Der ausgewählte Vorgang unterstützt keinen Abbruch."
 
 #. English source: CANCEL <operation_id>
 msgid "oplog_confirmation_hint"
-msgstr ""
+msgstr "CANCEL <operation_id>"
 
 #. English source: Persistent history of local operations, including errors and terminal states.
 msgid "oplog_description"
-msgstr ""
+msgstr "Dauerhafter Verlauf lokaler Vorgänge einschließlich Fehlern und Endzuständen."
 
 #. English source: Details
 msgid "oplog_details"
-msgstr ""
+msgstr "Details"
 
 #. English source: Do not repeat affected operations until inspection errors have been reviewed.
 msgid "oplog_do_not_repeat"
-msgstr ""
+msgstr "Betroffene Vorgänge erst wiederholen, nachdem die Prüfungsfehler überprüft wurden."
 
 #. English source: No registered operations
 msgid "oplog_empty"
-msgstr ""
+msgstr "Keine registrierten Vorgänge"
 
 #. English source: Local operations will appear here when executed.
 msgid "oplog_empty_desc"
-msgstr ""
+msgstr "Lokale Vorgänge werden hier nach ihrer Ausführung angezeigt."
 
 #. English source: Exact confirmation
 msgid "oplog_exact_confirmation"
-msgstr ""
+msgstr "Exakte Bestätigung"
 
 #. English source: Do not repeat affected operations until these errors are reviewed.
 msgid "oplog_group_no_repeat"
-msgstr ""
+msgstr "Betroffene Vorgänge erst wiederholen, nachdem diese Fehler überprüft wurden."
 
 #. English source: ID
 msgid "oplog_id"
-msgstr ""
+msgstr "ID"
 
 #. English source: Records the backend could not inspect completely.
 msgid "oplog_inspection_desc"
-msgstr ""
+msgstr "Einträge, die das Backend nicht vollständig prüfen konnte."
 
 #. English source: Inspection errors
 msgid "oplog_inspection_errors"
-msgstr ""
+msgstr "Prüfungsfehler"
 
 #. English source: Last event
 msgid "oplog_last_event"
-msgstr ""
+msgstr "Letztes Ereignis"
 
 #. English source: Local operation
 msgid "oplog_local_operation"
-msgstr ""
+msgstr "Lokaler Vorgang"
 
 #. English source: Some records require manual inspection
 msgid "oplog_manual_review"
-msgstr ""
+msgstr "Einige Einträge erfordern eine manuelle Prüfung."
 
 #. English source: No inspection errors reported by the backend.
 msgid "oplog_no_inspection"
-msgstr ""
+msgstr "Das Backend hat keine Prüfungsfehler gemeldet."
 
 #. English source: No registered operations
 msgid "oplog_no_records"
-msgstr ""
+msgstr "Keine registrierten Vorgänge"
 
 #. English source: The selected operation cannot be cancelled
 msgid "oplog_not_cancellable"
-msgstr ""
+msgstr "Der ausgewählte Vorgang kann nicht abgebrochen werden"
 
 #. English source: Destination may be partially modified
 msgid "oplog_partial_destination"
-msgstr ""
+msgstr "Das Ziel kann teilweise verändert sein"
 
 #. English source: Progress
 msgid "oplog_progress"
-msgstr ""
+msgstr "Fortschritt"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Vorgänge werden abgefragt…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Vorgangsprotokoll konnte nicht gelesen werden: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Protokoll konnte nicht gelesen werden"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Dauerhaftes Protokoll wird gelesen…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Protokoll aktualisieren"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Verlauf aktualisieren"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Registrierte Vorgänge"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Registrierte Vorgänge"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Leere Zustände und Ergebnisse werden getrennt angezeigt."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Abbruch anfordern"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Vorgang auswählen…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Keine Vorgänge registriert"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Wählen Sie einen registrierten Vorgang aus."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Zustand"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Protokollstatus"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
-msgstr ""
+msgstr "Den gespeicherten Verlauf lokaler Vorgänge abfragen."
 
 #. English source: Operation summary
 msgid "oplog_summary"
-msgstr ""
+msgstr "Vorgangszusammenfassung"
 
 #. English source: Type exactly: 
 msgid "oplog_type_exact"
-msgstr ""
+msgstr "Geben Sie exakt Folgendes ein: "
 
 #. English source: Inspection error without details
 msgid "oplog_unknown_inspection_error"
-msgstr ""
+msgstr "Prüfungsfehler ohne Details"
 
 #. English source: Unknown record
 msgid "oplog_unknown_record"
-msgstr ""
+msgstr "Unbekannter Eintrag"
 
 #. English source: unknown
 msgid "oplog_unknown_state"
-msgstr ""
+msgstr "unbekannt"
 
 #. English source: Optional IPv4 DNS server
 msgid "optional_ipv4_dns"
