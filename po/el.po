@@ -5,35 +5,35 @@ msgstr "Language: el\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "Ενέργειες"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "Επηρεαζόμενες εγγραφές"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "Εξαγωγή διακομιστή, απογραφή πελατών και παράδοση εφάπαξ συνθηματικού"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "Κρυπτογράφηση age και παραλήπτες"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "Συνθηματικό age"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "Αίτημα συνθηματικού age"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "Αναγνωριστικό απάντησης"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "Πηγή απάντησης"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,19 +49,19 @@ msgstr "Η διάταξη πληκτρολογίου εφαρμόστηκε."
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "Εφαρμογή επιλεγμένης διάταξης"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "Εφαρμογή διάταξης πληκτρολογίου…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "Επιστροφή στην πλοήγηση"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "Εισαγάγετε απόλυτη διαδρομή προς αρχείο ISO."
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
@@ -69,23 +69,23 @@ msgstr ""
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "Κρυπτογράφηση με παραλήπτες age"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "Κρυπτογράφηση παραληπτών"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "Εφάπαξ συνθηματικό age (μόνο για δίσκο RAW)"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "Το συνθηματικό age παραδόθηκε στη λειτουργία."
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "Απόλυτη διαδρομή βασικού ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
@@ -117,11 +117,11 @@ msgstr ""
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "Δημιουργία πακέτου ανάπτυξης"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "Δημιουργία ISO ανάκτησης"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
@@ -133,7 +133,7 @@ msgstr ""
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "Ακύρωση ενεργής λειτουργίας"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"

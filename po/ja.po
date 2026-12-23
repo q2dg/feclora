@@ -5,35 +5,35 @@ msgstr "Language: ja\nProject-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Ty
 
 #. English source: Actions
 msgid "actions"
-msgstr ""
+msgstr "操作"
 
 #. English source: Affected records
 msgid "affected_records"
-msgstr ""
+msgstr "影響を受けるレコード"
 
 #. English source: Server export, Client inventory and one-time passphrase delivery
 msgid "age_description"
-msgstr ""
+msgstr "サーバーのエクスポート、クライアントのインベントリ、一時パスフレーズの受け渡し"
 
 #. English source: age encryption and recipients
 msgid "age_encryption_recipients"
-msgstr ""
+msgstr "age 暗号化と受信者"
 
 #. English source: age passphrase
 msgid "age_passphrase"
-msgstr ""
+msgstr "age パスフレーズ"
 
 #. English source: age passphrase request
 msgid "age_passphrase_request"
-msgstr ""
+msgstr "age パスフレーズの要求"
 
 #. English source: Answer ID
 msgid "answer_id"
-msgstr ""
+msgstr "回答 ID"
 
 #. English source: Answer source
 msgid "answer_source"
-msgstr ""
+msgstr "回答元"
 
 #. English source: Could not apply keyboard layout:
 msgid "apply_error"
@@ -49,19 +49,19 @@ msgstr "キーボード配列を適用しました。"
 
 #. English source: Apply selected layout
 msgid "apply_selected_layout"
-msgstr ""
+msgstr "選択したレイアウトを適用"
 
 #. English source: Applying keyboard layout…
 msgid "applying_keyboard"
-msgstr ""
+msgstr "キーボードレイアウトを適用しています…"
 
 #. English source: Back to navigation
 msgid "back_to_navigation"
-msgstr ""
+msgstr "ナビゲーションに戻る"
 
 #. English source: Enter an absolute path to an .iso file.
 msgid "cap_absolute_iso_required"
-msgstr ""
+msgstr "ISO ファイルの絶対パスを入力してください。"
 
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
@@ -69,23 +69,23 @@ msgstr ""
 
 #. English source: Encrypt with age recipients
 msgid "cap_age_encrypt"
-msgstr ""
+msgstr "age の受信者で暗号化"
 
 #. English source: Recipient encryption
 msgid "cap_age_encryption"
-msgstr ""
+msgstr "受信者暗号化"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr ""
+msgstr "一時 age パスフレーズ（RAW ディスクのみ）"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
-msgstr ""
+msgstr "age パスフレーズを操作に渡しました。"
 
 #. English source: Absolute path of base ISO
 msgid "cap_base_iso"
-msgstr ""
+msgstr "ベース ISO の絶対パス"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
@@ -117,11 +117,11 @@ msgstr ""
 
 #. English source: Build deployment bundle
 msgid "cap_build_deployment_bundle"
-msgstr ""
+msgstr "デプロイメントバンドルを作成"
 
 #. English source: Build recovery ISO
 msgid "cap_build_recovery_iso"
-msgstr ""
+msgstr "リカバリー ISO を作成"
 
 #. English source: Bundle name
 msgid "cap_bundle_name"
@@ -133,7 +133,7 @@ msgstr ""
 
 #. English source: Cancel active operation
 msgid "cap_cancel_active"
-msgstr ""
+msgstr "実行中の操作をキャンセル"
 
 #. English source: Could not request cancellation; the operation may still be active: 
 msgid "cap_cancel_request_failed_prefix"
