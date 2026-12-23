@@ -38,6 +38,13 @@ class MulticastRuntimeTests(unittest.TestCase):
     def test_rendezvous_group_is_deterministic_and_distinct(self):
         self.assertEqual(rendezvous_group_for("239.10.10.1"), "239.10.10.2")
         self.assertEqual(rendezvous_group_for("239.255.255.255"), "239.255.255.254")
+        self.assertEqual(rendezvous_group_for("239.0.0.0"), "239.0.0.1")
+
+    def test_rendezvous_group_rejects_addresses_outside_supported_scope(self):
+        for address in ("not-an-address", "192.0.2.1", "224.0.0.1", "ff02::1"):
+            with self.subTest(address=address):
+                with self.assertRaises(MulticastDeploymentError):
+                    rendezvous_group_for(address)
 
     def test_udpcast_config_matches_multi_client_job(self):
         config = udpcast_config_for_job(multicast_job(), min_receivers=2)
