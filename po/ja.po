@@ -1,0 +1,3444 @@
+# Feclora GTK operator interface translations.
+# msgid values are stable keys; English source copy is kept in translator comments.
+msgid ""
+msgstr "Language: ja\\nProject-Id-Version: Feclora\\nMIME-Version: 1.0\\nContent-Type: text/plain; charset=UTF-8\\nContent-Transfer-Encoding: 8bit\\nPlural-Forms: nplurals=1; plural=0;\\n"
+
+#. English source: Actions
+msgid "actions"
+msgstr ""
+
+#. English source: Affected records
+msgid "affected_records"
+msgstr ""
+
+#. English source: Server export, Client inventory and one-time passphrase delivery
+msgid "age_description"
+msgstr ""
+
+#. English source: age encryption and recipients
+msgid "age_encryption_recipients"
+msgstr ""
+
+#. English source: age passphrase
+msgid "age_passphrase"
+msgstr ""
+
+#. English source: age passphrase request
+msgid "age_passphrase_request"
+msgstr ""
+
+#. English source: Answer ID
+msgid "answer_id"
+msgstr ""
+
+#. English source: Answer source
+msgid "answer_source"
+msgstr ""
+
+#. English source: Could not apply keyboard layout:
+msgid "apply_error"
+msgstr "キーボード配列を適用できませんでした:"
+
+#. English source: Apply keyboard layout
+msgid "apply_keyboard"
+msgstr "キーボード配列を適用"
+
+#. English source: Keyboard layout applied.
+msgid "apply_ok"
+msgstr "キーボード配列を適用しました。"
+
+#. English source: Apply selected layout
+msgid "apply_selected_layout"
+msgstr ""
+
+#. English source: Applying keyboard layout…
+msgid "applying_keyboard"
+msgstr ""
+
+#. English source: Back to navigation
+msgid "back_to_navigation"
+msgstr ""
+
+#. English source: Enter an absolute path to an .iso file.
+msgid "cap_absolute_iso_required"
+msgstr ""
+
+#. English source: Could not deliver the age passphrase; cancellation was requested: 
+msgid "cap_age_delivery_failed_prefix"
+msgstr ""
+
+#. English source: Encrypt with age recipients
+msgid "cap_age_encrypt"
+msgstr ""
+
+#. English source: Recipient encryption
+msgid "cap_age_encryption"
+msgstr ""
+
+#. English source: One-time age passphrase (RAW disk only)
+msgid "cap_age_passphrase_hint"
+msgstr ""
+
+#. English source: Age passphrase delivered to the operation.
+msgid "cap_age_phrase_delivered"
+msgstr ""
+
+#. English source: Absolute path of base ISO
+msgid "cap_base_iso"
+msgstr ""
+
+#. English source: /absolute/path/feclora-live.iso
+msgid "cap_base_iso_hint"
+msgstr ""
+
+#. English source: Btrfs
+msgid "cap_btrfs"
+msgstr ""
+
+#. English source: Absolute paths for incremental capture and stream reception.
+msgid "cap_btrfs_desc"
+msgstr ""
+
+#. English source: Enter an absolute Btrfs subvolume path and a valid stream identifier.
+msgid "cap_btrfs_receive_required"
+msgstr ""
+
+#. English source: Absolute path of Btrfs subvolume
+msgid "cap_btrfs_source"
+msgstr ""
+
+#. English source: Btrfs subvolumes (manual path)
+msgid "cap_btrfs_subvolumes_manual"
+msgstr ""
+
+#. English source: Mounted Btrfs destination directory
+msgid "cap_btrfs_target"
+msgstr ""
+
+#. English source: Build deployment bundle
+msgid "cap_build_deployment_bundle"
+msgstr ""
+
+#. English source: Build recovery ISO
+msgid "cap_build_recovery_iso"
+msgstr ""
+
+#. English source: Bundle name
+msgid "cap_bundle_name"
+msgstr ""
+
+#. English source: Enter a bundle name.
+msgid "cap_bundle_name_required"
+msgstr ""
+
+#. English source: Cancel active operation
+msgid "cap_cancel_active"
+msgstr ""
+
+#. English source: Could not request cancellation; the operation may still be active: 
+msgid "cap_cancel_request_failed_prefix"
+msgstr ""
+
+#. English source: Cancellation requested. The write may leave the destination partially modified.
+msgid "cap_cancel_requested_warning"
+msgstr ""
+
+#. English source: Capture Btrfs subvolume
+msgid "cap_capture_btrfs"
+msgstr ""
+
+#. English source: Capture entire disk
+msgid "cap_capture_disk"
+msgstr ""
+
+#. English source: Capture logical volume
+msgid "cap_capture_lv"
+msgstr ""
+
+#. English source: Capture partition
+msgid "cap_capture_partition"
+msgstr ""
+
+#. English source: Capture virtual QCOW2 disk (P2V)
+msgid "cap_capture_qcow2"
+msgstr ""
+
+#. English source: Capture Stratis filesystem
+msgid "cap_capture_stratis"
+msgstr ""
+
+#. English source: Clone disk
+msgid "cap_clone_disk"
+msgstr ""
+
+#. English source: Clone partition
+msgid "cap_clone_partition"
+msgstr ""
+
+#. English source: Source disks for cloning
+msgid "cap_clone_source_disks"
+msgstr ""
+
+#. English source: Select a compatible image.
+msgid "cap_compatible_image_required"
+msgstr ""
+
+#. English source: Select a compatible target.
+msgid "cap_compatible_target_required"
+msgstr ""
+
+#. English source: Compression
+msgid "cap_compression"
+msgstr ""
+
+#. English source: Confirmation and generation
+msgid "cap_confirmation_generation"
+msgstr ""
+
+#. English source: Destructive actions require the exact phrase associated with the destination.
+msgid "cap_confirmation_hint"
+msgstr ""
+
+#. English source: Type exactly: 
+msgid "cap_confirmation_prefix"
+msgstr ""
+
+#. English source: Select a destination or image to show the exact phrase
+msgid "cap_confirmation_select_target"
+msgstr ""
+
+#. English source: ddrescue recovery
+msgid "cap_ddrescue"
+msgstr ""
+
+#. English source: Build deployment bundle
+msgid "cap_deployment_bundle"
+msgstr ""
+
+#. English source: DeploymentJob (JSON)
+msgid "cap_deployment_job_json"
+msgstr ""
+
+#. English source: Invalid DeploymentJob JSON: 
+msgid "cap_deployment_job_json_invalid_prefix"
+msgstr ""
+
+#. English source: DeploymentJob must be a JSON object.
+msgid "cap_deployment_job_json_object"
+msgstr ""
+
+#. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
+msgid "cap_description"
+msgstr ""
+
+#. English source: Destructive confirmation
+msgid "cap_destructive_confirmation"
+msgstr ""
+
+#. English source: {label} detected: {count}
+msgid "cap_detected_count"
+msgstr ""
+
+#. English source: Supported devices
+msgid "cap_devices"
+msgstr ""
+
+#. English source: Select a whole disk and enter a valid recovery ID.
+msgid "cap_disk_recovery_id_required"
+msgstr ""
+
+#. English source: Disks
+msgid "cap_disks"
+msgstr ""
+
+#. English source: Disks for ddrescue recovery
+msgid "cap_disks_for_ddrescue"
+msgstr ""
+
+#. English source: Select two different devices.
+msgid "cap_distinct_devices_required"
+msgstr ""
+
+#. English source: Enter a secret passphrase to encrypt the RAW capture.
+msgid "cap_encryption_phrase_required"
+msgstr ""
+
+#. English source: ERASE /dev/… or BUILD <image>
+msgid "cap_erase_build_hint"
+msgstr ""
+
+#. English source: Execution and tracking
+msgid "cap_execution_tracking"
+msgstr ""
+
+#. English source: Existing image
+msgid "cap_existing_image"
+msgstr ""
+
+#. English source: Finalize ddrescue recovery
+msgid "cap_finalize_ddrescue_recovery"
+msgstr ""
+
+#. English source: Finalize ddrescue recovery
+msgid "cap_finalize_recovery"
+msgstr ""
+
+#. English source: Format and protection
+msgid "cap_format_protection"
+msgstr ""
+
+#. English source: Feclora RAW
+msgid "cap_format_raw"
+msgstr ""
+
+#. English source: Bundle generation requires a whole-disk image.
+msgid "cap_full_disk_image_required"
+msgstr ""
+
+#. English source: Healthy logical volumes
+msgid "cap_healthy_lvm_volumes"
+msgstr ""
+
+#. English source: Image format
+msgid "cap_image_format"
+msgstr ""
+
+#. English source: Image identifier
+msgid "cap_image_id"
+msgstr ""
+
+#. English source: Image identifier
+msgid "cap_image_id_hint"
+msgstr ""
+
+#. English source: Image identifier
+msgid "cap_image_id_title"
+msgstr ""
+
+#. English source: Image repository
+msgid "cap_image_repository"
+msgstr ""
+
+#. English source: The selected image does not match the restore type.
+msgid "cap_image_type_mismatch"
+msgstr ""
+
+#. English source: Incremental parent (optional)
+msgid "cap_incremental_parent"
+msgstr ""
+
+#. English source: The incremental parent path must be absolute.
+msgid "cap_incremental_parent_absolute"
+msgstr ""
+
+#. English source: Invalid identifier.
+msgid "cap_invalid_identifier"
+msgstr ""
+
+#. English source: Loading devices…
+msgid "cap_loading_devices"
+msgstr ""
+
+#. English source: Loading images…
+msgid "cap_loading_images"
+msgstr ""
+
+#. English source: Loading repositories…
+msgid "cap_loading_repositories"
+msgstr ""
+
+#. English source: /mounted/destination/directory
+msgid "cap_mounted_path"
+msgstr ""
+
+#. English source: No compatible devices
+msgid "cap_no_compatible_devices"
+msgstr ""
+
+#. English source: No compatible targets
+msgid "cap_no_compatible_targets"
+msgstr ""
+
+#. English source: No compression
+msgid "cap_no_compression"
+msgstr ""
+
+#. English source: Operation
+msgid "cap_operation"
+msgstr ""
+
+#. English source: Operation accepted: 
+msgid "cap_operation_accepted_prefix"
+msgstr ""
+
+#. English source: Operation failed: 
+msgid "cap_operation_failed_prefix"
+msgstr ""
+
+#. English source: Operation 
+msgid "cap_operation_status_prefix"
+msgstr ""
+
+#. English source: Operation 
+msgid "cap_operation_terminal_prefix"
+msgstr ""
+
+#. English source: P2V source disks
+msgid "cap_p2v_source_disks"
+msgstr ""
+
+#. English source: Optional: parent subvolume path
+msgid "cap_parent_path"
+msgstr ""
+
+#. English source: Partitions
+msgid "cap_partitions"
+msgstr ""
+
+#. English source: One-time passphrase
+msgid "cap_passphrase"
+msgstr ""
+
+#. English source: Encrypt with one-time passphrase
+msgid "cap_passphrase_encrypt"
+msgstr ""
+
+#. English source: Passphrase encryption
+msgid "cap_passphrase_encryption"
+msgstr ""
+
+#. English source: Progress
+msgid "cap_progress"
+msgstr ""
+
+#. English source: Could not query progress; the operation remains identified as active: 
+msgid "cap_progress_query_failed_prefix"
+msgstr ""
+
+#. English source: Proportional restore to smaller disk
+msgid "cap_proportional_restore"
+msgstr ""
+
+#. English source: Source disks for proportional restore
+msgid "cap_proportional_source_disks"
+msgstr ""
+
+#. English source: Querying inventory…
+msgid "cap_query_inventory"
+msgstr ""
+
+#. English source: Receive Btrfs stream
+msgid "cap_receive_btrfs"
+msgstr ""
+
+#. English source: Received parent (optional)
+msgid "cap_received_parent"
+msgstr ""
+
+#. English source: Optional: received parent subvolume path
+msgid "cap_received_parent_path"
+msgstr ""
+
+#. English source: Recover disk with ddrescue
+msgid "cap_recover_disk"
+msgstr ""
+
+#. English source: Recovery and deployment artifact build
+msgid "cap_recovery_deployment_artifacts"
+msgstr ""
+
+#. English source: Recovery finalization
+msgid "cap_recovery_finalization"
+msgstr ""
+
+#. English source: Recovery ID
+msgid "cap_recovery_id"
+msgstr ""
+
+#. English source: Recovery ID
+msgid "cap_recovery_id_title"
+msgstr ""
+
+#. English source: Build recovery ISO
+msgid "cap_recovery_iso"
+msgstr ""
+
+#. English source: Recovery job ID
+msgid "cap_recovery_job_id"
+msgstr ""
+
+#. English source: Enter a valid recovery job identifier.
+msgid "cap_recovery_job_id_required"
+msgstr ""
+
+#. English source: Recovery job ID
+msgid "cap_recovery_job_id_title"
+msgstr ""
+
+#. English source: Select the reference source disk.
+msgid "cap_reference_source_required"
+msgstr ""
+
+#. English source: Refresh inventory: both disks require major:minor identity.
+msgid "cap_refresh_inventory_identity"
+msgstr ""
+
+#. English source: The repository must be mounted, verified and writable.
+msgid "cap_repository_writable_required"
+msgstr ""
+
+#. English source: Request cancellation
+msgid "cap_request_cancel"
+msgstr ""
+
+#. English source: Requesting Btrfs capture…
+msgid "cap_requesting_btrfs_capture"
+msgstr ""
+
+#. English source: Requesting Btrfs receive…
+msgid "cap_requesting_btrfs_receive"
+msgstr ""
+
+#. English source: Requesting capture…
+msgid "cap_requesting_capture"
+msgstr ""
+
+#. English source: Requesting ddrescue recovery…
+msgid "cap_requesting_ddrescue"
+msgstr ""
+
+#. English source: Requesting destructive operation…
+msgid "cap_requesting_destructive"
+msgstr ""
+
+#. English source: Requesting bundle generation…
+msgid "cap_requesting_generation"
+msgstr ""
+
+#. English source: Requesting P2V capture…
+msgid "cap_requesting_p2v"
+msgstr ""
+
+#. English source: Requesting recovery finalization…
+msgid "cap_requesting_recovery_finalization"
+msgstr ""
+
+#. English source: Restore disk
+msgid "cap_restore_disk"
+msgstr ""
+
+#. English source: Restore logical volume
+msgid "cap_restore_lv"
+msgstr ""
+
+#. English source: Restore partition
+msgid "cap_restore_partition"
+msgstr ""
+
+#. English source: Restore Stratis filesystem
+msgid "cap_restore_stratis"
+msgstr ""
+
+#. English source: Restore targets · disks
+msgid "cap_restore_target_disks"
+msgstr ""
+
+#. English source: Restore targets · partitions
+msgid "cap_restore_target_partitions"
+msgstr ""
+
+#. English source: Result
+msgid "cap_result"
+msgstr ""
+
+#. English source: Resume existing recovery (mapfile)
+msgid "cap_resume_existing"
+msgstr ""
+
+#. English source: Resume recovery
+msgid "cap_resume_recovery"
+msgstr ""
+
+#. English source: Recovering operation tracking 
+msgid "cap_resume_tracking"
+msgstr ""
+
+#. English source: Retry passes (fixed)
+msgid "cap_retry_passes"
+msgstr ""
+
+#. English source: Select a valid image and repository.
+msgid "cap_select_image_repository_required"
+msgstr ""
+
+#. English source: Source
+msgid "cap_source"
+msgstr ""
+
+#. English source: Select a valid source disk.
+msgid "cap_source_disk_required"
+msgstr ""
+
+#. English source: Select a source disk and enter a valid image identifier.
+msgid "cap_source_image_id_required"
+msgstr ""
+
+#. English source: Source, destination and image
+msgid "cap_source_target_image"
+msgstr ""
+
+#. English source: Start disk capture
+msgid "cap_start_capture"
+msgstr ""
+
+#. English source: Start capture: {label}
+msgid "cap_start_capture_label"
+msgstr ""
+
+#. English source: Start clone
+msgid "cap_start_clone"
+msgstr ""
+
+#. English source: Start ddrescue recovery
+msgid "cap_start_ddrescue_recovery"
+msgstr ""
+
+#. English source: Start operation
+msgid "cap_start_operation"
+msgstr ""
+
+#. English source: Start restore
+msgid "cap_start_restore"
+msgstr ""
+
+#. English source: Stratis XFS filesystems
+msgid "cap_stratis_xfs"
+msgstr ""
+
+#. English source: Enter a stream identifier and an absolute destination directory; the parent, if supplied, must also be absolute.
+msgid "cap_stream_destination_required"
+msgstr ""
+
+#. English source: Btrfs stream identifier
+msgid "cap_stream_id_title"
+msgstr ""
+
+#. English source: Btrfs stream identifier
+msgid "cap_stream_identifier"
+msgstr ""
+
+#. English source: /path/to/subvolume
+msgid "cap_subvolume_path"
+msgstr ""
+
+#. English source: Inventory and operation selection
+msgid "cap_summary_group"
+msgstr ""
+
+#. English source: Destination
+msgid "cap_target"
+msgstr ""
+
+#. English source: Enter the WWN and/or serial number of the authorized target.
+msgid "cap_target_identity_required"
+msgstr ""
+
+#. English source: Target serial number (optional)
+msgid "cap_target_serial"
+msgstr ""
+
+#. English source: The target must be strictly smaller than the reference source disk.
+msgid "cap_target_smaller_than_source"
+msgstr ""
+
+#. English source: Target WWN (optional)
+msgid "cap_target_wwn"
+msgstr ""
+
+#. English source: Client age inventory path
+msgid "client_age_inventory_path"
+msgstr ""
+
+#. English source: Autentica't i inspecciona primer la tasca del servidor.
+msgid "client_authenticate_inspect_first"
+msgstr ""
+
+#. English source: Compressió
+msgid "client_compression"
+msgstr ""
+
+#. English source: Escriu exactament ERASE destinació o READ destinació
+msgid "client_confirmation_hint"
+msgstr ""
+
+#. English source: Confirmació exacta: {phrase}
+msgid "client_confirmation_prefix"
+msgstr ""
+
+#. English source: Connexió i inspecció autenticada
+msgid "client_connection_group"
+msgstr ""
+
+#. English source: Inventari elegible
+msgid "client_eligible_inventory"
+msgstr ""
+
+#. English source: Xifra la imatge amb age
+msgid "client_encrypt_age"
+msgstr ""
+
+#. English source: Confirmació exacta
+msgid "client_exact_confirmation"
+msgstr ""
+
+#. English source: Execució i seguiment
+msgid "client_execution_tracking"
+msgstr ""
+
+#. English source: Clients registrats: {count}
+msgid "client_history_count"
+msgstr ""
+
+#. English source: Clients registrats: {count} · errors d'inspecció: {errors}
+msgid "client_history_count_errors"
+msgstr ""
+
+#. English source: Historial de clients
+msgid "client_history_title"
+msgstr ""
+
+#. English source: Identitat i detalls autenticats
+msgid "client_identity_details"
+msgstr ""
+
+#. English source: Confirma explícitament IGMP i la xarxa aïllada abans d'iniciar l'operació multicast.
+msgid "client_igmp_required"
+msgstr ""
+
+#. English source: Xifratge de la imatge
+msgid "client_image_encryption"
+msgstr ""
+
+#. English source: Inspecciona primer la tasca remota…
+msgid "client_inspect_first"
+msgstr ""
+
+#. English source: Autentica TLS i inspecciona la tasca
+msgid "client_inspect_server"
+msgstr ""
+
+#. English source: Errors d'inspecció
+msgid "client_inspection_errors"
+msgstr ""
+
+#. English source: S'està esperant la inspecció autenticada…
+msgid "client_inspection_waiting"
+msgstr ""
+
+#. English source: S'estan consultant les interfícies IPv4 actives…
+msgid "client_interfaces_loading"
+msgstr ""
+
+#. English source: El servidor no ha retornat una definició de tasca vàlida.
+msgid "client_invalid_job_definition"
+msgstr ""
+
+#. English source: Client inventory
+msgid "client_inventory"
+msgstr ""
+
+#. English source: S'està consultant l'inventari local…
+msgid "client_inventory_querying"
+msgstr ""
+
+#. English source: Dispositius locals: {devices} · volums LVM elegibles: {volumes} · interfícies actives: {interfaces}
+msgid "client_inventory_summary"
+msgstr ""
+
+#. English source: Identificador de la tasca
+msgid "client_job_identifier"
+msgstr ""
+
+#. English source: UUID del DeploymentJob
+msgid "client_job_uuid_hint"
+msgstr ""
+
+#. English source: Client jobs
+msgid "client_jobs"
+msgstr "クライアントジョブ"
+
+#. English source: Client limit
+msgid "client_limit"
+msgstr ""
+
+#. English source: Interfície IPv4 local
+msgid "client_local_interface"
+msgstr ""
+
+#. English source: Destinació local
+msgid "client_local_target"
+msgstr ""
+
+#. English source: Confirmo multicast en una xarxa aïllada amb IGMP verificat
+msgid "client_multicast_ack"
+msgstr ""
+
+#. English source: Només en una xarxa aïllada amb IGMP verificat
+msgid "client_multicast_hint"
+msgstr ""
+
+#. English source: La tasca multicast requereix confirmació explícita d'IGMP/xarxa aïllada.
+msgid "client_multicast_start_requires_igmp"
+msgstr ""
+
+#. English source: Sense inspecció autenticada.
+msgid "client_no_authenticated_inspection"
+msgstr ""
+
+#. English source: Sense xifratge
+msgid "client_no_encryption"
+msgstr ""
+
+#. English source: No s'ha iniciat cap tasca.
+msgid "client_not_started"
+msgstr ""
+
+#. English source: L'operació del client no s'ha completat: 
+msgid "client_operation_failed_prefix"
+msgstr ""
+
+#. English source: Inspecció TLS del servidor, selecció segura de destinació local i execució/seguiment del client.
+msgid "client_page_description"
+msgstr ""
+
+#. English source: Consulta l'estat del client
+msgid "client_query_status"
+msgstr ""
+
+#. English source: S'estan consultant els clients…
+msgid "client_querying"
+msgstr ""
+
+#. English source: Actualitza
+msgid "client_refresh"
+msgstr ""
+
+#. English source: Actualitza l'historial de clients
+msgid "client_refresh_history"
+msgstr ""
+
+#. English source: Resultat
+msgid "client_result"
+msgstr ""
+
+#. English source: Selecciona un mètode de compressió vàlid.
+msgid "client_select_compression"
+msgstr ""
+
+#. English source: Selecciona una interfície IPv4 activa…
+msgid "client_select_interface"
+msgstr ""
+
+#. English source: Selecciona una destinació local…
+msgid "client_select_local_target"
+msgstr ""
+
+#. English source: Selecciona una destinació local després d'inspeccionar el servidor
+msgid "client_select_target_after_inspection"
+msgstr ""
+
+#. English source: Selecciona una destinació local i una interfície IPv4 activa.
+msgid "client_select_target_interface"
+msgstr ""
+
+#. English source: Servidor Feclora
+msgid "client_server"
+msgstr ""
+
+#. English source: Amfitrió o adreça del servidor Feclora
+msgid "client_server_hint"
+msgstr ""
+
+#. English source: Inspecció del servidor
+msgid "client_server_inspection"
+msgstr ""
+
+#. English source: Indica el servidor, l'UUID i una interfície IPv4 activa.
+msgid "client_server_job_interface_required"
+msgstr ""
+
+#. English source: Inicia l'operació del client
+msgid "client_start_operation"
+msgstr ""
+
+#. English source: S'està iniciant el client; el backend tornarà a comprovar la identitat, la destinació i la confirmació…
+msgid "client_starting"
+msgstr ""
+
+#. English source: Estat
+msgid "client_status"
+msgstr ""
+
+#. English source: S'està consultant l'estat del client…
+msgid "client_status_querying"
+msgstr ""
+
+#. English source: Client
+msgid "client_table_client"
+msgstr ""
+
+#. English source: Tasca
+msgid "client_table_job"
+msgstr ""
+
+#. English source: Estat
+msgid "client_table_state"
+msgstr ""
+
+#. English source: TLS i identitat del servidor verificats; no s'ha iniciat cap operació.
+msgid "client_tls_verified_no_start"
+msgstr ""
+
+#. English source: S'està verificant TLS i la identitat del servidor…
+msgid "client_tls_verifying"
+msgstr ""
+
+#. English source: Transferència i protecció
+msgid "client_transfer_protection"
+msgstr ""
+
+#. English source: Escriu exactament: 
+msgid "client_type_confirmation"
+msgstr ""
+
+#. English source: Configuration status
+msgid "configuration_status"
+msgstr ""
+
+#. English source: Configured roles
+msgid "configured_roles"
+msgstr ""
+
+#. English source: Continue
+msgid "continue"
+msgstr "続行"
+
+#. English source: Protected source file path
+msgid "credential_source_path_hint"
+msgstr ""
+
+#. English source: Current page
+msgid "current_page"
+msgstr ""
+
+#. English source: Deliver passphrase to PXE worker
+msgid "deliver_passphrase_worker"
+msgstr ""
+
+#. English source: DeploymentJob
+msgid "deployment_job"
+msgstr ""
+
+#. English source: DeploymentJob UUID (optional for local file)
+msgid "deployment_job_optional"
+msgstr ""
+
+#. English source: Deployment history
+msgid "deployments"
+msgstr "展開履歴"
+
+#. English source: Detected devices
+msgid "detected_devices"
+msgstr ""
+
+#. English source: I confirm this interface/network may provide authoritative DHCP
+msgid "dhcp_authoritative_confirm"
+msgstr ""
+
+#. English source: DHCP authorization
+msgid "dhcp_authorization"
+msgstr ""
+
+#. English source: DHCP range end
+msgid "dhcp_range_end"
+msgstr ""
+
+#. English source: DHCP range start
+msgid "dhcp_range_start"
+msgstr ""
+
+#. English source: DNS server
+msgid "dns_server"
+msgstr ""
+
+#. English source: Export age recipients
+msgid "export_age_recipients"
+msgstr ""
+
+#. English source: Export directory
+msgid "export_directory"
+msgstr ""
+
+#. English source: Feclora configuration
+msgid "feclora_configuration"
+msgstr ""
+
+#. English source: Welcome to Feclora
+msgid "first_title"
+msgstr "Feclora へようこそ"
+
+#. English source: and {count} more
+msgid "history_inspection_remainder"
+msgstr ""
+
+#. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
+msgid "history_inspection_warning"
+msgstr ""
+
+#. English source: History query
+msgid "history_query"
+msgstr ""
+
+#. English source: Could not query records:
+msgid "history_query_failed"
+msgstr ""
+
+#. English source: Unknown record
+msgid "history_unknown_record"
+msgstr ""
+
+#. English source: Host and platform
+msgid "host_platform"
+msgstr ""
+
+#. English source: Detected host name and platform.
+msgid "host_platform_detected"
+msgstr ""
+
+#. English source: Host, platform, services and certificates
+msgid "host_platform_services_certificates"
+msgstr ""
+
+#. English source: HTTP/HTTPS URL
+msgid "http_https_url"
+msgstr ""
+
+#. English source: HTTP port
+msgid "http_port"
+msgstr ""
+
+#. English source: Indica una ruta absoluta de fitxer dins de la imatge.
+msgid "image_absolute_path_required"
+msgstr ""
+
+#. English source: Explora el filesystem d'una partició verificada i desa fitxers a ~/Downloads.
+msgid "image_browse_desc"
+msgstr ""
+
+#. English source: Explora el directori
+msgid "image_browse_directory"
+msgstr ""
+
+#. English source: No s'ha pogut explorar la imatge: 
+msgid "image_browse_error_prefix"
+msgstr ""
+
+#. English source: Exploració i descàrrega
+msgid "image_browse_group"
+msgstr ""
+
+#. English source: Exploració
+msgid "image_browsing"
+msgstr ""
+
+#. English source: Cancel·lació
+msgid "image_cancel"
+msgstr ""
+
+#. English source: Cancel·la l'extracció
+msgid "image_cancel_extraction"
+msgstr ""
+
+#. English source: Repositori i imatge
+msgid "image_catalog_group"
+msgstr ""
+
+#. English source: Selecciona el repositori i una imatge de disc disponible.
+msgid "image_catalog_group_desc"
+msgstr ""
+
+#. English source: No s'ha pogut carregar el catàleg
+msgid "image_catalog_load_error"
+msgstr ""
+
+#. English source: Comprova el repositori i torna'l a seleccionar per reintentar-ho.
+msgid "image_catalog_load_error_desc"
+msgstr ""
+
+#. English source: Imatge de disc
+msgid "image_disk_image"
+msgstr ""
+
+#. English source: Descarrega a ~/Downloads
+msgid "image_download"
+msgstr ""
+
+#. English source: El backend ha retornat dades de descàrrega no vàlides.
+msgid "image_download_data_invalid"
+msgstr ""
+
+#. English source: No s'ha pogut descarregar el fitxer: 
+msgid "image_download_error_prefix"
+msgstr ""
+
+#. English source: No s'ha pogut desar el fitxer: 
+msgid "image_download_save_failed_prefix"
+msgstr ""
+
+#. English source: (directori buit)
+msgid "image_empty_directory"
+msgstr ""
+
+#. English source: Extreu la partició com a imatge
+msgid "image_extract_partition"
+msgstr ""
+
+#. English source: L'extracció no admet repositoris de només lectura.
+msgid "image_extract_readonly"
+msgstr ""
+
+#. English source: L'extracció en un repositori de fitxers requereix muntatge i identitat verificats.
+msgid "image_extract_remote_unverified"
+msgstr ""
+
+#. English source: Extracció acceptada: 
+msgid "image_extraction_accepted"
+msgstr ""
+
+#. English source: Extreu una partició com a imatge en un repositori muntat, verificat i amb permisos d'escriptura.
+msgid "image_extraction_desc"
+msgstr ""
+
+#. English source: Extracció de particions
+msgid "image_extraction_group"
+msgstr ""
+
+#. English source: Extracció 
+msgid "image_extraction_status_prefix"
+msgstr ""
+
+#. English source: Extracció 
+msgid "image_extraction_terminal_prefix"
+msgstr ""
+
+#. English source: /ruta/al/fitxer
+msgid "image_file_path_hint"
+msgstr ""
+
+#. English source: Fitxer desat: 
+msgid "image_file_saved_prefix"
+msgstr ""
+
+#. English source: Inspecciona la taula de particions
+msgid "image_inspect_partition_table"
+msgstr ""
+
+#. English source: Inspecciona la imatge de disc seleccionada abans de continuar.
+msgid "image_inspect_selected_first"
+msgstr ""
+
+#. English source: Inspecció de l'estructura
+msgid "image_inspect_structure"
+msgstr ""
+
+#. English source: Inspecció i verificació
+msgid "image_inspection_group"
+msgstr ""
+
+#. English source: Verifica el manifest, la taula de particions i els hashes de la imatge.
+msgid "image_inspection_group_desc"
+msgstr ""
+
+#. English source: Verificació de la integritat
+msgid "image_integrity"
+msgstr ""
+
+#. English source: {message} · {partitions} particions · {bytes} bytes · sector lògic {sector} bytes
+msgid "image_layout_summary"
+msgstr ""
+
+#. English source: S'està carregant el catàleg
+msgid "image_loading_catalog"
+msgstr ""
+
+#. English source: S'estan consultant les imatges disponibles al repositori seleccionat.
+msgid "image_loading_catalog_desc"
+msgstr ""
+
+#. English source: S'estan carregant les imatges de disc…
+msgid "image_loading_images"
+msgstr ""
+
+#. English source: S'estan carregant els repositoris…
+msgid "image_loading_repositories"
+msgstr ""
+
+#. English source: Repositori local
+msgid "image_local_repository"
+msgstr ""
+
+#. English source: El backend no ha retornat operation_id.
+msgid "image_missing_operation_id"
+msgstr ""
+
+#. English source: No hi ha imatges de disc
+msgid "image_no_disk_images"
+msgstr ""
+
+#. English source: Aquest repositori encara no conté imatges de disc inspeccionables.
+msgid "image_no_disk_images_desc"
+msgstr ""
+
+#. English source: No hi ha imatges disponibles
+msgid "image_no_images_available"
+msgstr ""
+
+#. English source: L'operació d'imatge ha fallat: 
+msgid "image_operation_failed_prefix"
+msgstr ""
+
+#. English source: Estat de l'operació
+msgid "image_operation_status"
+msgstr ""
+
+#. English source: Inspecció verificada d'imatges de disc, exploració de fitxers i extracció de particions.
+msgid "image_page_description"
+msgstr ""
+
+#. English source: Partició
+msgid "image_partition"
+msgstr ""
+
+#. English source: {partition} · {filesystem} · {path}
+msgid "image_partition_summary"
+msgstr ""
+
+#. English source: Ruta dins del filesystem
+msgid "image_path_inside_fs"
+msgstr ""
+
+#. English source: No s'ha pogut consultar el progrés; la tasca conserva el seu ID: 
+msgid "image_progress_query_failed_prefix"
+msgstr ""
+
+#. English source: només lectura
+msgid "image_read_only_suffix"
+msgstr ""
+
+#. English source: S'està recuperant el seguiment de l'extracció 
+msgid "image_recover_tracking_prefix"
+msgstr ""
+
+#. English source: Repositori
+msgid "image_repository"
+msgstr ""
+
+#. English source: No s'ha pogut consultar el repositori seleccionat: 
+msgid "image_repository_query_failed_prefix"
+msgstr ""
+
+#. English source: S'està sol·licitant l'extracció de la partició…
+msgid "image_request_extract"
+msgstr ""
+
+#. English source: Resultat i activitat
+msgid "image_result_activity"
+msgstr ""
+
+#. English source: Estat de les operacions i contingut del directori inspeccionat.
+msgid "image_result_activity_desc"
+msgstr ""
+
+#. English source: S3
+msgid "image_s3_suffix"
+msgstr ""
+
+#. English source: Descàrrega segura
+msgid "image_safe_download"
+msgstr ""
+
+#. English source: Selecciona una imatge de disc.
+msgid "image_select_image"
+msgstr ""
+
+#. English source: Selecciona una partició…
+msgid "image_select_partition"
+msgstr ""
+
+#. English source: Inspecciona primer la imatge…
+msgid "image_select_partition_first"
+msgstr ""
+
+#. English source: Selecciona una partició de la taula verificada.
+msgid "image_select_partition_verified"
+msgstr ""
+
+#. English source: Fitxer d'origen (ruta absoluta)
+msgid "image_source_file_absolute"
+msgstr ""
+
+#. English source: Inicia l'extracció
+msgid "image_start_extraction"
+msgstr ""
+
+#. English source: L'estat consultat no correspon a l'extracció {operation_id}; es tornarà a consultar.
+msgid "image_status_mismatch"
+msgstr ""
+
+#. English source: L'estat retornat pertany a una altra operació.
+msgid "image_status_mismatch_error"
+msgstr ""
+
+#. English source: Resultat de la verificació: 
+msgid "image_verification_result_prefix"
+msgstr ""
+
+#. English source: Taula verificada
+msgid "image_verified_table"
+msgstr ""
+
+#. English source: S'estan verificant tots els artefactes i els seus hashes…
+msgid "image_verify_artifacts"
+msgstr ""
+
+#. English source: Verifica la integritat completa
+msgid "image_verify_integrity"
+msgstr ""
+
+#. English source: S'està verificant el manifest i la taula de particions…
+msgid "image_verify_manifest"
+msgstr ""
+
+#. English source: Images
+msgid "images"
+msgstr "イメージ"
+
+#. English source: Initial setup
+msgid "initial_setup"
+msgstr ""
+
+#. English source: Inspection errors
+msgid "inspection_errors"
+msgstr ""
+
+#. English source: inspection errors
+msgid "inspection_errors_count"
+msgstr ""
+
+#. English source: Affected records must not be resumed or repeated until manually inspected.
+msgid "inspection_hold"
+msgstr ""
+
+#. English source: The inventory API did not report any storage devices.
+msgid "inv_api_no_devices"
+msgstr ""
+
+#. English source: Detected devices
+msgid "inv_count"
+msgstr ""
+
+#. English source: Detected device and subordinate components.
+msgid "inv_device_desc"
+msgstr ""
+
+#. English source: Filesystem
+msgid "inv_filesystem"
+msgstr ""
+
+#. English source: Model
+msgid "inv_model"
+msgstr ""
+
+#. English source: Mounts
+msgid "inv_mounts"
+msgstr ""
+
+#. English source: No storage devices detected
+msgid "inv_no_devices"
+msgstr ""
+
+#. English source: Device without path
+msgid "inv_no_path"
+msgstr ""
+
+#. English source: Reading storage inventory…
+msgid "inv_reading"
+msgstr ""
+
+#. English source: Size
+msgid "inv_size"
+msgstr ""
+
+#. English source: Type
+msgid "inv_type"
+msgstr ""
+
+#. English source: Inventory
+msgid "inventory"
+msgstr "ストレージ一覧"
+
+#. English source: Hierarchical inventory of detected devices, partitions and volumes.
+msgid "inventory_description"
+msgstr ""
+
+#. English source: Inventory status
+msgid "inventory_status"
+msgstr ""
+
+#. English source: IPv4 gateway
+msgid "ipv4_gateway"
+msgstr ""
+
+#. English source: Isolated network (authoritative DHCP)
+msgid "isolated_network"
+msgstr ""
+
+#. English source: Key rotation
+msgid "key_rotation"
+msgstr ""
+
+#. English source: Keyboard layout
+msgid "keyboard"
+msgstr "キーボード配列"
+
+#. English source: The selected layout is applied through the local system API.
+msgid "keyboard_group_description"
+msgstr ""
+
+#. English source: Keyboard layout
+msgid "keyboard_group_title"
+msgstr ""
+
+#. English source: Interface language
+msgid "language"
+msgstr "インターフェース言語"
+
+#. English source: Choose the language Feclora will use.
+msgid "language_group_description"
+msgstr ""
+
+#. English source: Interface language
+msgid "language_group_title"
+msgstr ""
+
+#. English source: More operational screens are being translated in subsequent updates.
+msgid "language_scope"
+msgstr "その他の運用画面は今後の更新で翻訳します。"
+
+#. English source: Lease duration
+msgid "lease_duration"
+msgstr ""
+
+#. English source: Local file
+msgid "local_file"
+msgstr ""
+
+#. English source: Local status query
+msgid "local_status_query"
+msgstr ""
+
+#. English source: Local path / URL / relative repository path
+msgid "local_url_repository_path"
+msgstr ""
+
+#. English source: Maintenance
+msgid "maintenance"
+msgstr ""
+
+#. English source: Maximum duration
+msgid "max_duration"
+msgstr ""
+
+#. English source: Multicast
+msgid "multicast"
+msgstr ""
+
+#. English source: Network
+msgid "network"
+msgstr "ネットワーク"
+
+#. English source: Perfil actiu de NetworkManager
+msgid "network_active_profile"
+msgstr ""
+
+#. English source: Adreça IPv4
+msgid "network_address"
+msgstr ""
+
+#. English source: Perfil aplicat i verificat; checkpoint confirmat.
+msgid "network_applied_verified"
+msgstr ""
+
+#. English source: S'està aplicant el perfil amb un checkpoint de 120 segons…
+msgid "network_apply_checkpoint"
+msgstr ""
+
+#. English source: Aplica la configuració (rollback automàtic si falla)
+msgid "network_apply_rollback"
+msgstr ""
+
+#. English source: Adreça IPv4 actualment associada
+msgid "network_associated_ipv4"
+msgstr ""
+
+#. English source: Automàtica (DHCP)
+msgid "network_dhcp_auto"
+msgstr ""
+
+#. English source: DNS IPv4 separats per comes
+msgid "network_dns_comma_separated"
+msgstr ""
+
+#. English source: Passarel·la IPv4 (opcional)
+msgid "network_gateway_optional"
+msgstr ""
+
+#. English source: Adreça, prefix, passarel·la o DNS no vàlid: 
+msgid "network_invalid_address_settings_prefix"
+msgstr ""
+
+#. English source: Selecciona un perfil actiu i configura DHCP o una adreça estàtica.
+msgid "network_ipv4_description"
+msgstr ""
+
+#. English source: Connexió IPv4
+msgid "network_ipv4_group"
+msgstr ""
+
+#. English source: Manual (IPv4 estàtica)
+msgid "network_manual_static"
+msgstr ""
+
+#. English source: Mètode IPv4
+msgid "network_method"
+msgstr ""
+
+#. English source: Network mode
+msgid "network_mode"
+msgstr ""
+
+#. English source: No s'ha pogut completar l'operació de xarxa: 
+msgid "network_operation_failed_prefix"
+msgstr ""
+
+#. English source: Configuració IPv4 dels perfils actius de NetworkManager, protegida per checkpoint i rollback automàtic.
+msgid "network_page_description"
+msgstr ""
+
+#. English source: Prefix CIDR (1–32)
+msgid "network_prefix_cidr"
+msgstr ""
+
+#. English source: El prefix ha d'estar entre 1 i 32.
+msgid "network_prefix_range_error"
+msgstr ""
+
+#. English source: El perfil ha d'estar actiu i coincidir amb la interfície seleccionada.
+msgid "network_profile_active_match"
+msgstr ""
+
+#. English source: S'estan carregant els perfils…
+msgid "network_profiles_loading"
+msgstr ""
+
+#. English source: Selecciona una interfície i una adreça…
+msgid "network_select_interface"
+msgstr ""
+
+#. English source: Selecciona una interfície i una adreça…
+msgid "network_select_interface_address"
+msgstr ""
+
+#. English source: Selecciona un perfil actiu…
+msgid "network_select_profile"
+msgstr ""
+
+#. English source: Selecciona un perfil actiu i una adreça IPv4 de la seva interfície.
+msgid "network_select_profile_active"
+msgstr ""
+
+#. English source: No publication requested.
+msgid "no_publication_requested"
+msgstr ""
+
+#. English source: One-time age passphrase
+msgid "one_time_age_passphrase"
+msgstr ""
+
+#. English source: Operation log
+msgid "operation_log"
+msgstr "操作ログ"
+
+#. English source: Operations
+msgid "operations"
+msgstr "操作"
+
+#. English source: Action
+msgid "oplog_action"
+msgstr ""
+
+#. English source: ATTENTION: do not repeat affected operations until manual inspection.
+msgid "oplog_attention"
+msgstr ""
+
+#. English source:  bytes
+msgid "oplog_bytes"
+msgstr ""
+
+#. English source: The request is accepted only with the exact phrase CANCEL <operation_id>.
+msgid "oplog_cancel_desc"
+msgstr ""
+
+#. English source: Could not request cancellation for 
+msgid "oplog_cancel_failed"
+msgstr ""
+
+#. English source: Controlled cancellation
+msgid "oplog_cancel_group"
+msgstr ""
+
+#. English source: Cancellation requested for 
+msgid "oplog_cancel_requested"
+msgstr ""
+
+#. English source: Cancellation response does not match the requested operation.
+msgid "oplog_cancel_response_mismatch"
+msgstr ""
+
+#. English source:  · The operation may still be active; you can retry.
+msgid "oplog_cancel_retry"
+msgstr ""
+
+#. English source: Cancel selected operation
+msgid "oplog_cancel_selected"
+msgstr ""
+
+#. English source: Cancellation was not confirmed for 
+msgid "oplog_cancel_unconfirmed"
+msgstr ""
+
+#. English source: ; the worker may take time to stop. Final state will be checked.
+msgid "oplog_cancel_worker"
+msgstr ""
+
+#. English source: Operation 
+msgid "oplog_cancelled"
+msgstr ""
+
+#. English source:  is cancelled.
+msgid "oplog_cancelled_suffix"
+msgstr ""
+
+#. English source: The selected operation does not support cancellation.
+msgid "oplog_cannot_cancel"
+msgstr ""
+
+#. English source: CANCEL <operation_id>
+msgid "oplog_confirmation_hint"
+msgstr ""
+
+#. English source: Persistent history of local operations, including errors and terminal states.
+msgid "oplog_description"
+msgstr ""
+
+#. English source: Details
+msgid "oplog_details"
+msgstr ""
+
+#. English source: Do not repeat affected operations until inspection errors have been reviewed.
+msgid "oplog_do_not_repeat"
+msgstr ""
+
+#. English source: No registered operations
+msgid "oplog_empty"
+msgstr ""
+
+#. English source: Local operations will appear here when executed.
+msgid "oplog_empty_desc"
+msgstr ""
+
+#. English source: Exact confirmation
+msgid "oplog_exact_confirmation"
+msgstr ""
+
+#. English source: Do not repeat affected operations until these errors are reviewed.
+msgid "oplog_group_no_repeat"
+msgstr ""
+
+#. English source: ID
+msgid "oplog_id"
+msgstr ""
+
+#. English source: Records the backend could not inspect completely.
+msgid "oplog_inspection_desc"
+msgstr ""
+
+#. English source: Inspection errors
+msgid "oplog_inspection_errors"
+msgstr ""
+
+#. English source: Last event
+msgid "oplog_last_event"
+msgstr ""
+
+#. English source: Local operation
+msgid "oplog_local_operation"
+msgstr ""
+
+#. English source: Some records require manual inspection
+msgid "oplog_manual_review"
+msgstr ""
+
+#. English source: No inspection errors reported by the backend.
+msgid "oplog_no_inspection"
+msgstr ""
+
+#. English source: No registered operations
+msgid "oplog_no_records"
+msgstr ""
+
+#. English source: The selected operation cannot be cancelled
+msgid "oplog_not_cancellable"
+msgstr ""
+
+#. English source: Destination may be partially modified
+msgid "oplog_partial_destination"
+msgstr ""
+
+#. English source: Progress
+msgid "oplog_progress"
+msgstr ""
+
+#. English source: Querying operations…
+msgid "oplog_querying"
+msgstr ""
+
+#. English source: Could not read the operation log: 
+msgid "oplog_read_failed"
+msgstr ""
+
+#. English source: Could not read the log
+msgid "oplog_read_failed_title"
+msgstr ""
+
+#. English source: Reading durable log…
+msgid "oplog_reading"
+msgstr ""
+
+#. English source: Refresh log
+msgid "oplog_refresh_button"
+msgstr ""
+
+#. English source: Refresh history
+msgid "oplog_refresh_title"
+msgstr ""
+
+#. English source: Registered operations
+msgid "oplog_registered"
+msgstr ""
+
+#. English source: Registered operations
+msgid "oplog_registered_count"
+msgstr ""
+
+#. English source: Empty states and results are shown separately.
+msgid "oplog_registered_desc"
+msgstr ""
+
+#. English source: Request cancellation
+msgid "oplog_request_cancel"
+msgstr ""
+
+#. English source: Select operation…
+msgid "oplog_select"
+msgstr ""
+
+#. English source: No operations registered
+msgid "oplog_select_none"
+msgstr ""
+
+#. English source: Select a registered operation.
+msgid "oplog_select_record"
+msgstr ""
+
+#. English source: State
+msgid "oplog_state"
+msgstr ""
+
+#. English source: Log status
+msgid "oplog_status"
+msgstr ""
+
+#. English source: Query the persisted history of local operations.
+msgid "oplog_status_desc"
+msgstr ""
+
+#. English source: Operation summary
+msgid "oplog_summary"
+msgstr ""
+
+#. English source: Type exactly: 
+msgid "oplog_type_exact"
+msgstr ""
+
+#. English source: Inspection error without details
+msgid "oplog_unknown_inspection_error"
+msgstr ""
+
+#. English source: Unknown record
+msgid "oplog_unknown_record"
+msgstr ""
+
+#. English source: unknown
+msgid "oplog_unknown_state"
+msgstr ""
+
+#. English source: Optional IPv4 DNS server
+msgid "optional_ipv4_dns"
+msgstr ""
+
+#. English source: Optional IPv4 gateway
+msgid "optional_ipv4_gateway"
+msgstr ""
+
+#. English source: Maximum clients (optional)
+msgid "optional_max_clients"
+msgstr ""
+
+#. English source: Maximum duration in seconds (optional)
+msgid "optional_max_duration"
+msgstr ""
+
+#. English source: Overview
+msgid "overview"
+msgstr "概要"
+
+#. English source: System status, role configuration and local services.
+msgid "overview_description"
+msgstr ""
+
+#. English source: . S'està consultant el progrés…
+msgid "p2v_checking_progress"
+msgstr ""
+
+#. English source: Selecciona un repositori de destinació vàlid.
+msgid "p2v_destination_required"
+msgstr ""
+
+#. English source: S'està sol·licitant l'exportació P2V des de S3…
+msgid "p2v_export_starting"
+msgstr ""
+
+#. English source: Selecciona un repositori de fitxers vàlid.
+msgid "p2v_file_repository_required"
+msgstr ""
+
+#. English source: Indica identificadors vàlids per a la imatge QCOW2 d'origen i la nova imatge.
+msgid "p2v_image_ids_required"
+msgstr ""
+
+#. English source: S'està sol·licitant la importació P2V…
+msgid "p2v_import_starting"
+msgstr ""
+
+#. English source: Indica un identificador QCOW2 heretat vàlid.
+msgid "p2v_legacy_image_id_required"
+msgstr ""
+
+#. English source: Operació P2V acceptada: 
+msgid "p2v_operation_accepted"
+msgstr ""
+
+#. English source: L'estat consultat no correspon a l'operació 
+msgid "p2v_operation_mismatch"
+msgstr ""
+
+#. English source: Operació P2V 
+msgid "p2v_operation_status_prefix"
+msgstr ""
+
+#. English source: Operació P2V 
+msgid "p2v_operation_terminal_prefix"
+msgstr ""
+
+#. English source: No s'ha pogut consultar el progrés P2V; es conserva l'ID 
+msgid "p2v_progress_error"
+msgstr ""
+
+#. English source: ; es tornarà a provar.
+msgid "p2v_retrying"
+msgstr ""
+
+#. English source: Selecciona un repositori S3 d'origen amb permisos d'escriptura.
+msgid "p2v_s3_source_required"
+msgstr ""
+
+#. English source: No s'ha pogut iniciar l'operació P2V: 
+msgid "p2v_start_error"
+msgstr ""
+
+#. English source: Path or URL
+msgid "path_or_url"
+msgstr ""
+
+#. English source: Preflight without changes
+msgid "preflight_no_changes"
+msgstr ""
+
+#. English source: Prepare TLS identity
+msgid "prepare_tls_identity"
+msgstr ""
+
+#. English source: Status queried through the privileged API
+msgid "privileged_api_status"
+msgstr ""
+
+#. English source: disponible
+msgid "profile_available"
+msgstr ""
+
+#. English source: El backend no ha retornat operation_id.
+msgid "profile_backend_missing_operation_id"
+msgstr ""
+
+#. English source: Cancel·la l'operació activa
+msgid "profile_cancel_active"
+msgstr ""
+
+#. English source: Sol·licita la cancel·lació de la restauració
+msgid "profile_cancel_restore"
+msgstr ""
+
+#. English source: Confirmació exacta
+msgid "profile_confirmation"
+msgstr ""
+
+#. English source: Ha de coincidir amb la destinació seleccionada.
+msgid "profile_confirmation_desc"
+msgstr ""
+
+#. English source: ERASE /dev/…
+msgid "profile_confirmation_hint"
+msgstr ""
+
+#. English source: consumit
+msgid "profile_consumed"
+msgstr ""
+
+#. English source: Crea el perfil
+msgid "profile_create"
+msgstr ""
+
+#. English source: Definició del perfil
+msgid "profile_definition"
+msgstr ""
+
+#. English source: Crear un perfil no inicia la restauració.
+msgid "profile_definition_desc"
+msgstr ""
+
+#. English source: Disc
+msgid "profile_disk"
+msgstr ""
+
+#. English source: Indica el nom i la caducitat del perfil.
+msgid "profile_enter_name_expiry"
+msgstr ""
+
+#. English source: Executa el perfil de restauració
+msgid "profile_execute"
+msgstr ""
+
+#. English source: S'està sol·licitant l'execució del perfil d'un sol ús…
+msgid "profile_execute_requesting"
+msgstr ""
+
+#. English source: Execució controlada
+msgid "profile_execution"
+msgstr ""
+
+#. English source: L'execució exigeix confirmar exactament el disc físic detectat.
+msgid "profile_execution_desc"
+msgstr ""
+
+#. English source: Caducitat
+msgid "profile_expiry"
+msgstr ""
+
+#. English source: La data ha de ser futura i incloure una zona horària.
+msgid "profile_expiry_future_timezone"
+msgstr ""
+
+#. English source: 2027-01-31T23:59:59+01:00
+msgid "profile_expiry_hint"
+msgstr ""
+
+#. English source: Caducitat ISO-8601 no vàlida: 
+msgid "profile_expiry_invalid_prefix"
+msgstr ""
+
+#. English source: Data ISO-8601 amb zona horària.
+msgid "profile_expiry_timezone"
+msgstr ""
+
+#. English source: S'estan carregant els discs…
+msgid "profile_loading_disks"
+msgstr ""
+
+#. English source: S'estan carregant els perfils…
+msgid "profile_loading_profiles"
+msgstr ""
+
+#. English source: S'estan carregant els repositoris…
+msgid "profile_loading_repositories"
+msgstr ""
+
+#. English source: Nom del perfil
+msgid "profile_name"
+msgstr ""
+
+#. English source: Nom descriptiu del perfil
+msgid "profile_name_hint"
+msgstr ""
+
+#. English source: Sense coincidència
+msgid "profile_no_match"
+msgstr ""
+
+#. English source: No hi ha perfils disponibles
+msgid "profile_no_profiles"
+msgstr ""
+
+#. English source: No hi ha imatges RAW de disc
+msgid "profile_no_raw_images"
+msgstr ""
+
+#. English source: No hi ha discs amb identitat estable
+msgid "profile_no_stable_disks"
+msgstr ""
+
+#. English source: No hi ha repositoris vàlids
+msgid "profile_no_valid_repositories"
+msgstr ""
+
+#. English source: Selecciona un repositori vàlid.
+msgid "profile_no_valid_repository"
+msgstr ""
+
+#. English source: El perfil ha d'estar disponible i cal confirmar exactament el disc detectat: 
+msgid "profile_not_available_prefix"
+msgstr ""
+
+#. English source: L'operació del perfil ha fallat: 
+msgid "profile_operation_failed_prefix"
+msgstr ""
+
+#. English source: Perfils de restauració d'un sol ús, vinculats a la identitat física del disc i amb caducitat.
+msgid "profile_page_description"
+msgstr ""
+
+#. English source: Selecciona el repositori persistent del perfil.
+msgid "profile_persist_repository_required"
+msgstr ""
+
+#. English source: Imatge RAW de disc
+msgid "profile_raw_image"
+msgstr ""
+
+#. English source: S'està recuperant el seguiment de la restauració 
+msgid "profile_recover_tracking_prefix"
+msgstr ""
+
+#. English source: Repositori persistent
+msgid "profile_repository"
+msgstr ""
+
+#. English source: Ha d'estar muntat, verificat i ha de permetre escriptura.
+msgid "profile_repository_desc"
+msgstr ""
+
+#. English source: Restauració acceptada pel worker persistent: 
+msgid "profile_restore_accepted_prefix"
+msgstr ""
+
+#. English source: Restauració 
+msgid "profile_restore_status_prefix"
+msgstr ""
+
+#. English source: Restauració 
+msgid "profile_restore_terminal_prefix"
+msgstr ""
+
+#. English source: Resultat
+msgid "profile_result"
+msgstr ""
+
+#. English source: Desa el perfil d'un sol ús
+msgid "profile_save_one_time"
+msgstr ""
+
+#. English source: Perfil desat
+msgid "profile_saved"
+msgstr ""
+
+#. English source: Perfils persistits: {count}. Són d'un sol ús i no s'executen quan es creen.
+msgid "profile_saved_count"
+msgstr ""
+
+#. English source: Perfil desat, no armat ni executat: 
+msgid "profile_saved_not_armed_prefix"
+msgstr ""
+
+#. English source: S'està desant el perfil; encara no s'ha armat ni executat…
+msgid "profile_saving"
+msgstr ""
+
+#. English source: Selecciona una imatge RAW de disc…
+msgid "profile_select_raw_image"
+msgstr ""
+
+#. English source: Selecciona un perfil desat.
+msgid "profile_select_saved"
+msgstr ""
+
+#. English source: Selecciona un repositori, una imatge RAW i un disc amb identitat estable.
+msgid "profile_select_source_target"
+msgstr ""
+
+#. English source: Origen i destinació
+msgid "profile_source_target"
+msgstr ""
+
+#. English source: Selecciona una imatge RAW persistent i un disc identificat físicament.
+msgid "profile_source_target_desc"
+msgstr ""
+
+#. English source: Inicia la restauració
+msgid "profile_start_restore"
+msgstr ""
+
+#. English source: L'estat retornat pertany a una altra operació; es tornarà a consultar.
+msgid "profile_status_mismatch"
+msgstr ""
+
+#. English source: No s'ha pogut consultar l'estat; conserva l'ID de la tasca: 
+msgid "profile_status_query_failed_prefix"
+msgstr ""
+
+#. English source: Disc de destinació
+msgid "profile_target_disk"
+msgstr ""
+
+#. English source: Cal un WWN o número de sèrie.
+msgid "profile_target_identity"
+msgstr ""
+
+#. English source: Protected server export directory
+msgid "protected_server_export_directory"
+msgstr ""
+
+#. English source: Proxy DHCP (existing network)
+msgid "proxy_dhcp"
+msgstr ""
+
+#. English source: Publication
+msgid "publication"
+msgstr ""
+
+#. English source: Validate and publish PXE answer
+msgid "publish_validate_pxe"
+msgstr ""
+
+#. English source: Published answer UUID
+msgid "published_answer_uuid"
+msgstr ""
+
+#. English source: Could not deliver the age passphrase: 
+msgid "pxe_age_delivery_failed_prefix"
+msgstr ""
+
+#. English source: There is no pending age passphrase.
+msgid "pxe_age_no_pending"
+msgstr ""
+
+#. English source: This environment is not an unattended Live PXE Client.
+msgid "pxe_age_not_unattended_client"
+msgstr ""
+
+#. English source: The passphrase has already been delivered to the PXE worker.
+msgid "pxe_age_phrase_delivered"
+msgstr ""
+
+#. English source: Enter the pending age passphrase.
+msgid "pxe_age_phrase_required"
+msgstr ""
+
+#. English source: Could not query the age request: 
+msgid "pxe_age_status_failed_prefix"
+msgstr ""
+
+#. English source: Querying age request status…
+msgid "pxe_age_status_querying"
+msgstr ""
+
+#. English source: The PXE worker is waiting for a one-time age passphrase.
+msgid "pxe_age_worker_waiting"
+msgstr ""
+
+#. English source: Could not complete the PXE answer operation: 
+msgid "pxe_answer_operation_error"
+msgstr ""
+
+#. English source: Could not prepare publication: 
+msgid "pxe_answer_publish_error"
+msgstr ""
+
+#. English source: The backend will validate the answer and active PXE state before publication…
+msgid "pxe_answer_publish_wait"
+msgstr ""
+
+#. English source: Could not load repositories for PXE answers: 
+msgid "pxe_answer_repositories_error"
+msgstr ""
+
+#. English source: Enter the UUID of the answer to revoke.
+msgid "pxe_answer_revoke_id_required"
+msgstr ""
+
+#. English source: Revoking PXE answer and iPXE script…
+msgid "pxe_answer_revoking"
+msgstr ""
+
+#. English source: Validate, publish and revoke installation answers
+msgid "pxe_answers_description"
+msgstr ""
+
+#. English source: Define and validate the network profile before starting services
+msgid "pxe_description"
+msgstr ""
+
+#. English source: Port, client limit and duration must be integers.
+msgid "pxe_integer_fields_required"
+msgstr ""
+
+#. English source: PXE profile validation failed: 
+msgid "pxe_profile_validation_failed"
+msgstr ""
+
+#. English source: PXE services
+msgid "pxe_services"
+msgstr ""
+
+#. English source: PXE services error: 
+msgid "pxe_services_error"
+msgstr ""
+
+#. English source: PXE start
+msgid "pxe_start"
+msgstr ""
+
+#. English source: Starting PXE services…
+msgid "pxe_starting_services"
+msgstr ""
+
+#. English source: PXE stop
+msgid "pxe_stop"
+msgstr ""
+
+#. English source: Stopping PXE services…
+msgid "pxe_stopping_services"
+msgstr ""
+
+#. English source: PXE profile not validated.
+msgid "pxe_unvalidated"
+msgstr ""
+
+#. English source: Validate a PXE profile before starting services.
+msgid "pxe_validate_before_start"
+msgstr ""
+
+#. English source: The validated profile was not retained; validate it again.
+msgid "pxe_validated_profile_lost"
+msgstr ""
+
+#. English source: Validating PXE profile…
+msgid "pxe_validation_in_progress"
+msgstr ""
+
+#. English source: Query the current status again
+msgid "query_current_status"
+msgstr ""
+
+#. English source: Querying
+msgid "querying"
+msgstr ""
+
+#. English source: Querying age request…
+msgid "querying_age_request"
+msgstr ""
+
+#. English source: Querying configuration…
+msgid "querying_configuration"
+msgstr ""
+
+#. English source: Querying records…
+msgid "querying_records"
+msgstr ""
+
+#. English source: Querying server status…
+msgid "querying_server"
+msgstr ""
+
+#. English source: Querying status, PXE and interfaces…
+msgid "querying_server_pxe_interfaces"
+msgstr ""
+
+#. English source: Querying services…
+msgid "querying_services"
+msgstr ""
+
+#. English source: Querying system status…
+msgid "querying_system"
+msgstr ""
+
+#. English source: Readable records
+msgid "readable_records"
+msgstr ""
+
+#. English source: Reading inventory…
+msgid "reading_inventory"
+msgstr ""
+
+#. English source: Records
+msgid "records"
+msgstr ""
+
+#. English source: Affected records
+msgid "recovery_affected_records"
+msgstr ""
+
+#. English source: Job
+msgid "recovery_col_job"
+msgstr ""
+
+#. English source: Pending
+msgid "recovery_col_pending"
+msgstr ""
+
+#. English source: Progress
+msgid "recovery_col_progress"
+msgstr ""
+
+#. English source: Recovered
+msgid "recovery_col_recovered"
+msgstr ""
+
+#. English source: Source
+msgid "recovery_col_source"
+msgstr ""
+
+#. English source: State
+msgid "recovery_col_state"
+msgstr ""
+
+#. English source: Persistent ddrescue jobs. Mapfiles allow interrupted recoveries to resume.
+msgid "recovery_description"
+msgstr ""
+
+#. English source: No recovery jobs
+msgid "recovery_empty"
+msgstr ""
+
+#. English source: Persistent ddrescue jobs will appear here.
+msgid "recovery_empty_desc"
+msgstr ""
+
+#. English source: Do not resume or repeat affected jobs until manual inspection.
+msgid "recovery_inspection_desc"
+msgstr ""
+
+#. English source: Inspection errors
+msgid "recovery_inspection_errors"
+msgstr ""
+
+#. English source: interrupted jobs retain their mapfile for resumption
+msgid "recovery_interrupted_hint"
+msgstr ""
+
+#. English source: ddrescue jobs
+msgid "recovery_jobs"
+msgstr "ddrescue 復旧"
+
+#. English source: Progress, pending bytes and partial recovery results.
+msgid "recovery_jobs_desc"
+msgstr ""
+
+#. English source: Querying recovery jobs…
+msgid "recovery_querying"
+msgstr ""
+
+#. English source: Could not query recovery jobs
+msgid "recovery_read_failed"
+msgstr ""
+
+#. English source: Could not query ddrescue jobs: 
+msgid "recovery_read_failed_desc"
+msgstr ""
+
+#. English source: Reading ddrescue jobs…
+msgid "recovery_reading"
+msgstr ""
+
+#. English source: Refresh recoveries
+msgid "recovery_refresh_button"
+msgstr ""
+
+#. English source: Refresh history
+msgid "recovery_refresh_title"
+msgstr ""
+
+#. English source: Recovery status
+msgid "recovery_status"
+msgstr ""
+
+#. English source: Persistent ddrescue jobs and their mapfiles.
+msgid "recovery_status_desc"
+msgstr ""
+
+#. English source: Job summary
+msgid "recovery_summary"
+msgstr ""
+
+#. English source: Recovery jobs
+msgid "recovery_summary_count"
+msgstr ""
+
+#. English source: Refresh
+msgid "refresh"
+msgstr ""
+
+#. English source: Refresh age inventory
+msgid "refresh_age_inventory"
+msgstr ""
+
+#. English source: Refresh history
+msgid "refresh_history"
+msgstr ""
+
+#. English source: Refresh inventory
+msgid "refresh_inventory"
+msgstr ""
+
+#. English source: Refresh recipients
+msgid "refresh_recipients"
+msgstr ""
+
+#. English source: Refresh status
+msgid "refresh_status"
+msgstr ""
+
+#. English source: Acció
+msgid "remote_job_action"
+msgstr ""
+
+#. English source: armar la tasca
+msgid "remote_job_action_arm"
+msgstr ""
+
+#. English source: cancel·lar la tasca
+msgid "remote_job_action_cancel"
+msgstr ""
+
+#. English source: L'acció remota no s'ha completat: 
+msgid "remote_job_action_failed"
+msgstr ""
+
+#. English source: reconciliar la tasca
+msgid "remote_job_action_reconcile"
+msgstr ""
+
+#. English source: S'està executant {action}…
+msgid "remote_job_action_running"
+msgstr ""
+
+#. English source: iniciar el servei
+msgid "remote_job_action_start_service"
+msgstr ""
+
+#. English source: consultar l'estat
+msgid "remote_job_action_status"
+msgstr ""
+
+#. English source: aturar el servei
+msgid "remote_job_action_stop"
+msgstr ""
+
+#. English source: Consulta l'estat|Inicia el servei|Actualitza l'estat|Autoritza el treball|Cancel·la el treball|Atura el servei|Reconcilia el treball interromput
+msgid "remote_job_actions"
+msgstr ""
+
+#. English source: La tasca ha d'estar creada i cal escriure exactament: {expected}
+msgid "remote_job_armed_confirmation"
+msgstr ""
+
+#. English source: El backend no ha retornat una definició vàlida.
+msgid "remote_job_backend_invalid_definition"
+msgstr ""
+
+#. English source: S'està comprovant que no hi hagi workers ni clients actius abans d'aturar…
+msgid "remote_job_checking_idle_before_stop"
+msgstr ""
+
+#. English source: Escriu exactament: {expected}
+msgid "remote_job_confirmation"
+msgstr ""
+
+#. English source: Frase exacta requerida per l'acció seleccionada
+msgid "remote_job_confirmation_placeholder"
+msgstr ""
+
+#. English source: Crear / importar definició de treball
+msgid "remote_job_create_import_title"
+msgstr ""
+
+#. English source: Definició del treball
+msgid "remote_job_definition"
+msgstr ""
+
+#. English source: Servei de desplegament
+msgid "remote_job_deployment_service"
+msgstr ""
+
+#. English source: S'està baixant i validant la definició; no s'iniciarà cap servei…
+msgid "remote_job_downloading_validating"
+msgstr ""
+
+#. English source: Executa
+msgid "remote_job_execute"
+msgstr ""
+
+#. English source: Executa l'acció
+msgid "remote_job_execute_action"
+msgstr ""
+
+#. English source: No s'ha pogut llegir el fitxer: 
+msgid "remote_job_file_read_error"
+msgstr ""
+
+#. English source: Treballs remots persistits i estat dels seus clients.
+msgid "remote_job_history_description"
+msgstr ""
+
+#. English source: Importa la definició
+msgid "remote_job_import_definition"
+msgstr ""
+
+#. English source: Ruta local / URL / ruta relativa
+msgid "remote_job_import_path_placeholder"
+msgstr ""
+
+#. English source: Origen d'importació
+msgid "remote_job_import_source"
+msgstr ""
+
+#. English source: Fitxer local|URL HTTP/HTTPS|Repositori muntat|SCP · SSHFS
+msgid "remote_job_import_sources"
+msgstr ""
+
+#. English source: Importa i valida la definició
+msgid "remote_job_import_validate"
+msgstr ""
+
+#. English source: Definició importada; revisa-la i desa-la explícitament.
+msgid "remote_job_imported_review_save"
+msgstr ""
+
+#. English source: La tasca ha d'estar interrompuda i cal escriure exactament: {expected}
+msgid "remote_job_interrupted_confirmation"
+msgstr ""
+
+#. English source: Treball o acció no vàlids.
+msgid "remote_job_invalid_job_action"
+msgstr ""
+
+#. English source: JSON no vàlid: 
+msgid "remote_job_invalid_json"
+msgstr ""
+
+#. English source: S'estan actualitzant els treballs…
+msgid "remote_job_loading"
+msgstr ""
+
+#. English source: No s'ha executat cap acció.
+msgid "remote_job_no_action"
+msgstr ""
+
+#. English source: No connectats
+msgid "remote_job_no_clients"
+msgstr ""
+
+#. English source: Ruta o URL
+msgid "remote_job_path_url"
+msgstr ""
+
+#. English source: Treball remot
+msgid "remote_job_remote_job"
+msgstr ""
+
+#. English source: Repositori
+msgid "remote_job_repository"
+msgstr ""
+
+#. English source: Selecciona un repositori i una ruta relativa.
+msgid "remote_job_repository_path_required"
+msgstr ""
+
+#. English source: Resultat
+msgid "remote_job_result"
+msgstr ""
+
+#. English source: Desa la definició
+msgid "remote_job_save_definition"
+msgstr ""
+
+#. English source: SCP requereix un repositori SSHFS amb credencials SSH protegides.
+msgid "remote_job_scp_sshfs_required"
+msgstr ""
+
+#. English source: Selecciona un treball…
+msgid "remote_job_select_job"
+msgstr ""
+
+#. English source: Selecciona un treball persistit.
+msgid "remote_job_select_persisted"
+msgstr ""
+
+#. English source: Selecciona un repositori…
+msgid "remote_job_select_repository"
+msgstr ""
+
+#. English source: Selecciona un origen vàlid.
+msgid "remote_job_select_valid_source"
+msgstr ""
+
+#. English source: Selecciona un origen vàlid.
+msgid "remote_job_source_required"
+msgstr ""
+
+#. English source: Només s'inicia el servei d'una definició nova no interrompuda.
+msgid "remote_job_start_only_new"
+msgstr ""
+
+#. English source: No s'atura cap worker ni cap operació de client en curs.
+msgid "remote_job_stop_active_blocked"
+msgstr ""
+
+#. English source: Indica una URL HTTP o HTTPS.
+msgid "remote_job_url_required"
+msgstr ""
+
+#. English source: Valida el JSON abans de desar-lo
+msgid "remote_job_validate_before_save"
+msgstr ""
+
+#. English source: Valida i desa la definició JSON
+msgid "remote_job_validate_save_json"
+msgstr ""
+
+#. English source: S'està validant i desant la definició; no s'inicia cap servei…
+msgid "remote_job_validating_saving"
+msgstr ""
+
+#. English source: Remote jobs
+msgid "remote_jobs"
+msgstr "リモートジョブ"
+
+#. English source: Renew certificate
+msgid "renew_certificate"
+msgstr ""
+
+#. English source: Renewal confirmation
+msgid "renew_confirmation"
+msgstr ""
+
+#. English source: Action
+msgid "repo_action"
+msgstr ""
+
+#. English source: Acció completada: 
+msgid "repo_action_complete"
+msgstr ""
+
+#. English source: L'operació del repositori ha fallat: 
+msgid "repo_action_failed"
+msgstr ""
+
+#. English source: Selecciona una acció vàlida.
+msgid "repo_action_invalid"
+msgstr ""
+
+#. English source: L'acció requereix que l'estat de muntatge sigui unmounted.
+msgid "repo_action_requires_unmounted"
+msgstr ""
+
+#. English source: S'està executant {action} per a {identifier}…
+msgid "repo_action_running"
+msgstr ""
+
+#. English source: Apply
+msgid "repo_apply"
+msgstr ""
+
+#. English source: Bucket
+msgid "repo_bucket"
+msgstr ""
+
+#. English source: Check
+msgid "repo_check"
+msgstr ""
+
+#. English source: Indica un ID vàlid, tipus i ruta del fitxer d'origen.
+msgid "repo_credential_fields_required"
+msgstr ""
+
+#. English source: Credential ID
+msgid "repo_credential_id"
+msgstr ""
+
+#. English source: S'està important la credencial xifrada…
+msgid "repo_credential_importing"
+msgstr ""
+
+#. English source: No es pot eliminar: la credencial està referenciada per un repositori.
+msgid "repo_credential_in_use"
+msgstr ""
+
+#. English source: La credencial seleccionada no és vàlida.
+msgid "repo_credential_invalid"
+msgstr ""
+
+#. English source: Credential type
+msgid "repo_credential_kind"
+msgstr ""
+
+#. English source: S'està eliminant la credencial; el backend tornarà a comprovar-ne les referències…
+msgid "repo_credential_removing"
+msgstr ""
+
+#. English source: Selecciona una credencial.
+msgid "repo_credential_select"
+msgstr ""
+
+#. English source: La credencial ja no està disponible.
+msgid "repo_credential_unavailable"
+msgstr ""
+
+#. English source: Import protected credential files and manage their lifecycle.
+msgid "repo_credentials_desc"
+msgstr ""
+
+#. English source: Definició {provider} carregada; desa els canvis al formulari.
+msgid "repo_definition_loaded"
+msgstr ""
+
+#. English source: S'està desant la definició {provider}…
+msgid "repo_definition_saving"
+msgstr ""
+
+#. English source: Remote file and S3 repositories available to operations.
+msgid "repo_description"
+msgstr ""
+
+#. English source: Edit definition
+msgid "repo_edit"
+msgstr ""
+
+#. English source: Endpoint
+msgid "repo_endpoint"
+msgstr ""
+
+#. English source: Endpoint URL (optional)
+msgid "repo_endpoint_hint"
+msgstr ""
+
+#. English source: Export
+msgid "repo_export"
+msgstr ""
+
+#. English source: QCOW2 image to export
+msgid "repo_export_image"
+msgstr ""
+
+#. English source: Export legacy P2V bundle from S3
+msgid "repo_export_legacy"
+msgstr ""
+
+#. English source: Source S3 repository for export
+msgid "repo_export_source"
+msgstr ""
+
+#. English source: Exported NFS path, SMB share or SSHFS path
+msgid "repo_exported_path"
+msgstr ""
+
+#. English source: Exported path or resource
+msgid "repo_exported_resource"
+msgstr ""
+
+#. English source: ID: lowercase letters, numbers and hyphens
+msgid "repo_id_hint"
+msgstr ""
+
+#. English source: Identifier
+msgid "repo_identifier"
+msgstr ""
+
+#. English source: Import
+msgid "repo_import"
+msgstr ""
+
+#. English source: Import credential
+msgid "repo_import_credential"
+msgstr ""
+
+#. English source: Import legacy P2V bundle
+msgid "repo_import_legacy"
+msgstr ""
+
+#. English source: Source repository for import
+msgid "repo_import_source"
+msgstr ""
+
+#. English source: Installed credential
+msgid "repo_installed_credential"
+msgstr ""
+
+#. English source: El repositori seleccionat no té un ID vàlid.
+msgid "repo_invalid_selected"
+msgstr ""
+
+#. English source: Remote inventory
+msgid "repo_inventory"
+msgstr ""
+
+#. English source: Protected known_hosts
+msgid "repo_known_hosts"
+msgstr ""
+
+#. English source: Select known_hosts…
+msgid "repo_known_hosts_select"
+msgstr ""
+
+#. English source: Legacy P2V compatibility
+msgid "repo_legacy_p2v"
+msgstr ""
+
+#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
+msgid "repo_legacy_p2v_desc"
+msgstr ""
+
+#. English source: Legacy QCOW2 identifier
+msgid "repo_legacy_qcow2_id"
+msgstr ""
+
+#. English source: Local repository
+msgid "repo_local"
+msgstr ""
+
+#. English source: Repository management
+msgid "repo_management"
+msgstr ""
+
+#. English source: Check, mount, unmount, edit or remove existing definitions.
+msgid "repo_management_desc"
+msgstr ""
+
+#. English source: Mount
+msgid "repo_mount"
+msgstr ""
+
+#. English source: Mount mode
+msgid "repo_mount_mode"
+msgstr ""
+
+#. English source: New Feclora image identifier
+msgid "repo_new_image_id"
+msgstr ""
+
+#. English source: Destination (optional; empty = local repository)
+msgid "repo_optional_local"
+msgstr ""
+
+#. English source: P2V result
+msgid "repo_p2v_result"
+msgstr ""
+
+#. English source: Permissions
+msgid "repo_permissions"
+msgstr ""
+
+#. English source: Port
+msgid "repo_port"
+msgstr ""
+
+#. English source: El port ha de ser un nombre enter.
+msgid "repo_port_integer"
+msgstr ""
+
+#. English source: El port ha d'estar entre 1 i 65535.
+msgid "repo_port_range"
+msgstr ""
+
+#. English source: Prefix
+msgid "repo_prefix"
+msgstr ""
+
+#. English source: Prefix (optional)
+msgid "repo_prefix_hint"
+msgstr ""
+
+#. English source: Provider
+msgid "repo_provider"
+msgstr ""
+
+#. English source: Proveïdor de repositori desconegut.
+msgid "repo_provider_unknown"
+msgstr ""
+
+#. English source: Querying repositories…
+msgid "repo_querying"
+msgstr ""
+
+#. English source: Mount read-only
+msgid "repo_read_only_mount"
+msgstr ""
+
+#. English source: Recovering P2V tracking 
+msgid "repo_recovering_p2v"
+msgstr ""
+
+#. English source: Refresh repositories
+msgid "repo_refresh"
+msgstr ""
+
+#. English source: Refresh inventory
+msgid "repo_refresh_inventory"
+msgstr ""
+
+#. English source: Region
+msgid "repo_region"
+msgstr ""
+
+#. English source: SSH keys, known_hosts and SMB credentials are selected from protected credentials.
+msgid "repo_remote_desc"
+msgstr ""
+
+#. English source: ID no vàlid; el servidor i la ruta remota són obligatoris.
+msgid "repo_remote_fields_required"
+msgstr ""
+
+#. English source: SSHFS, NFS and SMB/CIFS repositories
+msgid "repo_remote_types"
+msgstr ""
+
+#. English source: Remove
+msgid "repo_remove"
+msgstr ""
+
+#. English source: Removal confirmation
+msgid "repo_remove_confirmation"
+msgstr ""
+
+#. English source: Per eliminar, escriu exactament: REMOVE 
+msgid "repo_remove_confirmation_prefix"
+msgstr ""
+
+#. English source: Remove unreferenced credential
+msgid "repo_remove_credential"
+msgstr ""
+
+#. English source: To remove: REMOVE identifier
+msgid "repo_remove_phrase"
+msgstr ""
+
+#. English source: Replace existing credential
+msgid "repo_replace_credential"
+msgstr ""
+
+#. English source: Replacement
+msgid "repo_replacement"
+msgstr ""
+
+#. English source: Result
+msgid "repo_result"
+msgstr ""
+
+#. English source: Run repository action
+msgid "repo_run_action"
+msgstr ""
+
+#. English source: S3 només permet comprovar o eliminar-ne la definició.
+msgid "repo_s3_actions_limited"
+msgstr ""
+
+#. English source: S3 credential
+msgid "repo_s3_credential"
+msgstr ""
+
+#. English source: Authentication references a previously imported S3 credential; no secret is entered here.
+msgid "repo_s3_desc"
+msgstr ""
+
+#. English source: S3 repository ID
+msgid "repo_s3_id"
+msgstr ""
+
+#. English source: Definició S3 carregada; desa els canvis al formulari S3.
+msgid "repo_s3_loaded"
+msgstr ""
+
+#. English source: Read-only S3 repository
+msgid "repo_s3_read_only"
+msgstr ""
+
+#. English source: S3 repositories
+msgid "repo_s3_repositories"
+msgstr ""
+
+#. English source: L'ID S3, la regió, el bucket i la credencial són obligatoris i han de ser vàlids.
+msgid "repo_s3_required_fields"
+msgstr ""
+
+#. English source: S'està desant la definició S3…
+msgid "repo_s3_saving"
+msgstr ""
+
+#. English source: Save definition
+msgid "repo_save_definition"
+msgstr ""
+
+#. English source: Save S3 definition
+msgid "repo_save_s3"
+msgstr ""
+
+#. English source: Save SSHFS definition
+msgid "repo_save_sshfs"
+msgstr ""
+
+#. English source: Select credential…
+msgid "repo_select_credential"
+msgstr ""
+
+#. English source: Refresh to select…
+msgid "repo_select_refresh"
+msgstr ""
+
+#. English source: Select repository…
+msgid "repo_select_repository"
+msgstr ""
+
+#. English source: Selecciona un repositori.
+msgid "repo_select_required"
+msgstr ""
+
+#. English source: Select S3 repository…
+msgid "repo_select_s3"
+msgstr ""
+
+#. English source: Select S3 credential…
+msgid "repo_select_s3_credential"
+msgstr ""
+
+#. English source: Server
+msgid "repo_server"
+msgstr ""
+
+#. English source: Server or address
+msgid "repo_server_address"
+msgstr ""
+
+#. English source: Protected SMB credential
+msgid "repo_smb_credential"
+msgstr ""
+
+#. English source: Select SMB credential…
+msgid "repo_smb_credential_select"
+msgstr ""
+
+#. English source: SMB/CIFS requereix usuari i credencial xifrada.
+msgid "repo_smb_credentials_required"
+msgstr ""
+
+#. English source: Source file
+msgid "repo_source_file"
+msgstr ""
+
+#. English source: Protected source file path
+msgid "repo_source_file_hint"
+msgstr ""
+
+#. English source: Source QCOW2 image
+msgid "repo_source_image"
+msgstr ""
+
+#. English source: Protected SSH key
+msgid "repo_ssh_key"
+msgstr ""
+
+#. English source: Select SSH key…
+msgid "repo_ssh_key_select"
+msgstr ""
+
+#. English source: SSH/SMB port (optional)
+msgid "repo_ssh_smb_port"
+msgstr ""
+
+#. English source: SSH/SMB user
+msgid "repo_ssh_smb_user"
+msgstr ""
+
+#. English source: SSHFS requereix usuari, clau privada i known_hosts protegits.
+msgid "repo_sshfs_credentials_required"
+msgstr ""
+
+#. English source: Repository status
+msgid "repo_status"
+msgstr ""
+
+#. English source: Repositoris disponibles: {count}
+msgid "repo_summary_count"
+msgstr ""
+
+#. English source: Encrypted systemd credentials
+msgid "repo_systemd_credentials"
+msgstr ""
+
+#. English source: Unmount
+msgid "repo_unmount"
+msgstr ""
+
+#. English source: Desmunta i verifica l'estat unmounted abans d'editar.
+msgid "repo_unmount_before_edit"
+msgstr ""
+
+#. English source: No es pot editar una definició muntada; desmunta-la primer.
+msgid "repo_unmount_before_update"
+msgstr ""
+
+#. English source: Només es desmunta un repositori amb la identitat de muntatge verificada.
+msgid "repo_unmount_requires_verified"
+msgstr ""
+
+#. English source: User
+msgid "repo_user"
+msgstr ""
+
+#. English source: Repositories
+msgid "repositories"
+msgstr "リポジトリ"
+
+#. English source: No s'han pogut consultar els repositoris: 
+msgid "repositories_load_error"
+msgstr ""
+
+#. English source: S'estan consultant els repositoris de fitxers i S3…
+msgid "repositories_loading"
+msgstr ""
+
+#. English source: Repository
+msgid "repository"
+msgstr ""
+
+#. English source: Request status
+msgid "request_status"
+msgstr ""
+
+#. English source: Restore profiles
+msgid "restore_profiles"
+msgstr "復元プロファイル"
+
+#. English source: Result
+msgid "result"
+msgstr ""
+
+#. English source: Revocation
+msgid "revocation"
+msgstr ""
+
+#. English source: Revoke PXE answer
+msgid "revoke_pxe_answer"
+msgstr ""
+
+#. English source: Rotation confirmation
+msgid "rotate_confirmation"
+msgstr ""
+
+#. English source: Rotate TLS key
+msgid "rotate_tls_key"
+msgstr ""
+
+#. English source: Save preferences and continue
+msgid "save_continue"
+msgstr ""
+
+#. English source: Could not save language:
+msgid "save_language_error"
+msgstr ""
+
+#. English source: SCP · SSHFS
+msgid "scp_sshfs"
+msgstr ""
+
+#. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
+msgid "screen_not_migrated"
+msgstr ""
+
+#. English source: Secret delivery
+msgid "secret_delivery"
+msgstr ""
+
+#. English source: Sections
+msgid "sections"
+msgstr ""
+
+#. English source: Select an interface with an IPv4 address.
+msgid "select_ipv4_interface"
+msgstr ""
+
+#. English source: Select repository…
+msgid "select_repository"
+msgstr ""
+
+#. English source: Select the server interface and IPv4 address.
+msgid "select_server_interface_address"
+msgstr ""
+
+#. English source: Server configuration
+msgid "server"
+msgstr "サーバー設定"
+
+#. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
+msgid "server_admin_description"
+msgstr ""
+
+#. English source: Server administration error:
+msgid "server_admin_error"
+msgstr ""
+
+#. English source: Enter the Client recipient inventory path.
+msgid "server_age_client_inventory_required"
+msgstr ""
+
+#. English source: Enter the protected export directory.
+msgid "server_age_directory_required"
+msgstr ""
+
+#. English source: Availability of Server and Client roles.
+msgid "server_client_roles_availability"
+msgstr ""
+
+#. English source: PXE services, TLS identity and operational health
+msgid "server_health"
+msgstr ""
+
+#. English source: Initial setup and maintenance operations protected by exact confirmation
+msgid "server_identity_description"
+msgstr ""
+
+#. English source: Identity and TLS certificates
+msgid "server_identity_tls"
+msgstr ""
+
+#. English source: Server interface
+msgid "server_interface"
+msgstr ""
+
+#. English source: Loading interfaces…
+msgid "server_interfaces_loading"
+msgstr ""
+
+#. English source: Server recipients
+msgid "server_recipients"
+msgstr ""
+
+#. English source: Server status
+msgid "server_status"
+msgstr ""
+
+#. English source: Could not query Server status: 
+msgid "server_status_failed_prefix"
+msgstr ""
+
+#. English source: Services
+msgid "services"
+msgstr ""
+
+#. English source: Start PXE services
+msgid "start_pxe"
+msgstr ""
+
+#. English source: Status
+msgid "status"
+msgstr ""
+
+#. English source: Status reported by the local API.
+msgid "status_reported_by_local_api"
+msgstr ""
+
+#. English source: Stop PXE services
+msgid "stop_pxe"
+msgstr ""
+
+#. English source: Storage detection
+msgid "storage_detection"
+msgstr ""
+
+#. English source: Summary
+msgid "summary"
+msgstr ""
+
+#. English source: Certificate
+msgid "sys_certificate_prefix"
+msgstr ""
+
+#. English source: Client: configured
+msgid "sys_client_configured"
+msgstr ""
+
+#. English source: Client configured
+msgid "sys_client_detail"
+msgstr ""
+
+#. English source: Client: not configured
+msgid "sys_client_not_configured"
+msgstr ""
+
+#. English source: No
+msgid "sys_no"
+msgstr ""
+
+#. English source: No additional details
+msgid "sys_no_details"
+msgstr ""
+
+#. English source: The API did not report any services.
+msgid "sys_no_services"
+msgstr ""
+
+#. English source: The API did not report services or certificates.
+msgid "sys_no_services_or_certs"
+msgstr ""
+
+#. English source: Querying system status…
+msgid "sys_querying"
+msgstr ""
+
+#. English source: Querying configuration…
+msgid "sys_querying_configuration"
+msgstr ""
+
+#. English source: Querying services…
+msgid "sys_querying_services"
+msgstr ""
+
+#. English source: Server: configured
+msgid "sys_server_configured"
+msgstr ""
+
+#. English source: Server configured
+msgid "sys_server_detail"
+msgstr ""
+
+#. English source: Server: not configured
+msgid "sys_server_not_configured"
+msgstr ""
+
+#. English source: Service
+msgid "sys_service_prefix"
+msgstr ""
+
+#. English source: Yes
+msgid "sys_yes"
+msgstr ""
+
+#. English source: System
+msgid "system"
+msgstr "システム"
+
+#. English source: System status, services and certificates detected by the privileged backend.
+msgid "system_description"
+msgstr ""
+
+#. English source: Configuration, services and certificates
+msgid "system_details"
+msgstr ""
+
+#. English source: Breakdown of system and service status.
+msgid "system_details_description"
+msgstr ""
+
+#. English source: System identity
+msgid "system_identity"
+msgstr ""
+
+#. English source: Information from the privileged backend; this view does not change configuration.
+msgid "system_read_only"
+msgstr ""
+
+#. English source: System services
+msgid "system_services"
+msgstr ""
+
+#. English source: System status
+msgid "system_status"
+msgstr ""
+
+#. English source: System summary
+msgid "system_summary"
+msgstr ""
+
+#. English source: Rescue, disk imaging and network deployment appliance
+msgid "tagline"
+msgstr "レスキュー、ディスクイメージ、ネットワーク展開アプライアンス"
+
+#. English source: Open root terminal
+msgid "terminal"
+msgstr "root ターミナルを開く"
+
+#. English source: Root terminal request sent.
+msgid "terminal_request_sent"
+msgstr ""
+
+#. English source: TLS renewal
+msgid "tls_renewal"
+msgstr ""
+
+#. English source: Type exactly RENEW SERVER CERTIFICATE.
+msgid "type_exact_renew"
+msgstr ""
+
+#. English source: Type exactly ROTATE SERVER TLS KEYPAIR.
+msgid "type_exact_rotate"
+msgstr ""
+
+#. English source: Unattended PXE answers
+msgid "unattended_pxe_answers"
+msgstr ""
+
+#. English source: Validate profile
+msgid "validate_profile"
+msgstr ""
+
+#. English source: Validation result
+msgid "validation_result"
+msgstr ""
