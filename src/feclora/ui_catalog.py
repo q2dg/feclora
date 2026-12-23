@@ -3355,15 +3355,10 @@ for _code, _messages in MESSAGES.items():
 for _code, _messages in GTK_MESSAGES.items():
     TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 
-# Only native-speaker-reviewed locales are shipped in the production UI.
-# Other complete PO catalogs remain drafts until their translations are reviewed.
-_SHIPPED_UI_LOCALES = frozenset({
-    "en", "es", "ca", "gl", "eu", "fr", "de", "it", "pt", "pt_BR",
-    "zh_CN", "pl", "nl", "sv", "fi",
-})
-UI_LANGUAGES = tuple(
-    (label, code) for label, code in LANGUAGES if code in _SHIPPED_UI_LOCALES
-)
+# All 25 supported locales have complete gettext catalogs and are exposed
+# in the operator language selector. Linguistic review can refine translations
+# without blocking users from selecting their preferred interface language.
+UI_LANGUAGES = LANGUAGES
 
 for _code, _messages in MESSAGES.items():
     MESSAGES[_code] = {
