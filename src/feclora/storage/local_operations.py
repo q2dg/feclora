@@ -416,14 +416,24 @@ class LocalOperationStore:
                 encoded = _canonical(event) + b"\n"
                 if len(encoded) > MAX_EVENT_BYTES or info.st_size + len(encoded) > MAX_JOURNAL_BYTES:
                     raise LocalOperationError("operation journal size limit exceeded")
-                view = memoryview(encoded)
-                while view:
-                    written = os.write(fd, view)
-                    if written <= 0:
-                        raise LocalOperationError("short write while appending operation event")
-                    view = view[written:]
-                os.fsync(fd)
-                os.fsync(directory_fd)
+                try:
+                    view = memoryview(encoded)
+                    while view:
+                        written = os.write(fd, view)
+                        if written <= 0:
+                            raise LocalOperationError("short write while appending operation event")
+                        view = view[written:]
+                    os.fsync(fd)
+                    os.fsync(directory_fd)
+                except Exception as exc:
+                    try:
+                        os.ftruncate(fd, info.st_size)
+                        os.fsync(fd)
+                        os.fsync(directory_fd)
+                    except OSError as rollback_exc:
+                        if hasattr(exc, "add_note"):
+                            exc.add_note(f"operation journal append rollback also failed: {rollback_exc}")
+                    raise
                 return event
             finally:
                 os.close(fd)
