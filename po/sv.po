@@ -1073,283 +1073,283 @@ msgstr "Bläddra i katalog"
 
 #. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr ""
+msgstr "Kunde inte bläddra i avbildningen: "
 
 #. English source: Browsing and download
 msgid "image_browse_group"
-msgstr ""
+msgstr "Bläddring och nedladdning"
 
 #. English source: Browsing
 msgid "image_browsing"
-msgstr ""
+msgstr "Bläddrar"
 
 #. English source: Cancellation
 msgid "image_cancel"
-msgstr ""
+msgstr "Avbrytning"
 
 #. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr ""
+msgstr "Avbryt extrahering"
 
 #. English source: Repository and image
 msgid "image_catalog_group"
-msgstr ""
+msgstr "Arkiv och avbildning"
 
 #. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr ""
+msgstr "Välj ett arkiv och en tillgänglig diskavbildning."
 
 #. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr ""
+msgstr "Kunde inte läsa in katalogen"
 
 #. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr ""
+msgstr "Kontrollera arkivet och välj det igen för att försöka på nytt."
 
 #. English source: Disk image
 msgid "image_disk_image"
-msgstr ""
+msgstr "Diskavbildning"
 
 #. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr ""
+msgstr "Ladda ned till ~/Downloads"
 
 #. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr ""
+msgstr "Backend returnerade ogiltiga nedladdningsdata."
 
 #. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr ""
+msgstr "Kunde inte ladda ned filen: "
 
 #. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr ""
+msgstr "Kunde inte spara filen: "
 
 #. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr ""
+msgstr "(tom katalog)"
 
 #. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr ""
+msgstr "Extrahera partition som avbildning"
 
 #. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr ""
+msgstr "Extrahering stöds inte för skrivskyddade arkiv."
 
 #. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr ""
+msgstr "Extrahering till ett filarkiv kräver verifierad montering och identitet."
 
 #. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr ""
+msgstr "Extrahering accepterad: "
 
 #. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr ""
+msgstr "Extrahera en partition som avbildning till ett monterat, verifierat och skrivbart arkiv."
 
 #. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr ""
+msgstr "Partitionsextrahering"
 
 #. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr ""
+msgstr "Extrahering "
 
 #. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr ""
+msgstr "Extrahering "
 
 #. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr ""
+msgstr "/sökväg/till/fil"
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr ""
+msgstr "Fil sparad: "
 
 #. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr ""
+msgstr "Inspektera partitionstabell"
 
 #. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr ""
+msgstr "Inspektera den valda diskavbildningen innan du fortsätter."
 
 #. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr ""
+msgstr "Inspektera struktur"
 
 #. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr ""
+msgstr "Inspektion och verifiering"
 
 #. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr ""
+msgstr "Verifiera manifestet, partitionstabellen och avbildningens hashvärden."
 
 #. English source: Integrity verification
 msgid "image_integrity"
-msgstr ""
+msgstr "Integritetsverifiering"
 
 #. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr ""
+msgstr "{message} · {partitions} partitioner · {bytes} byte · logisk sektor {sector} byte"
 
 #. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr ""
+msgstr "Läser in katalog"
 
 #. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr ""
+msgstr "Hämtar tillgängliga avbildningar i det valda arkivet."
 
 #. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr ""
+msgstr "Läser in diskavbildningar…"
 
 #. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr ""
+msgstr "Läser in arkiv…"
 
 #. English source: Local repository
 msgid "image_local_repository"
-msgstr ""
+msgstr "Lokalt arkiv"
 
 #. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr ""
+msgstr "Backend returnerade inte operation_id."
 
 #. English source: No disk images
 msgid "image_no_disk_images"
-msgstr ""
+msgstr "Inga diskavbildningar"
 
 #. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr ""
+msgstr "Det här arkivet innehåller ännu inga inspekterbara diskavbildningar."
 
 #. English source: No images available
 msgid "image_no_images_available"
-msgstr ""
+msgstr "Inga avbildningar tillgängliga"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Avbildningsåtgärden misslyckades: "
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "Åtgärdsstatus"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "Verifierad inspektion av diskavbildningar, filsystembläddring och partitionsextrahering."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "Partition"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "Sökväg i filsystemet"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Kunde inte hämta förloppet; jobbet behåller sitt ID: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "skrivskyddad"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "Återställer extraheringsspårning "
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "Arkiv"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Kunde inte hämta det valda arkivet: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "Begär partitionsextrahering…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "Resultat och aktivitet"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "Åtgärdernas status och innehållet i den inspekterade katalogen."
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "Säker nedladdning"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "Välj en diskavbildning."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "Välj en partition…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "Inspektera avbildningen först…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "Välj en partition från den verifierade tabellen."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "Källfil (absolut sökväg)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "Starta extrahering"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "Den hämtade statusen motsvarar inte extraheringen {operation_id}; förfrågan kommer att göras om."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "Den returnerade statusen tillhör en annan åtgärd."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Verifieringsresultat: "
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "Verifierad tabell"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Verifierar alla artefakter och hashvärden…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "Verifiera fullständig integritet"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Verifierar manifest och partitionstabell…"
 
 #. English source: Images
 msgid "images"
@@ -1357,63 +1357,63 @@ msgstr "Diskavbilder"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "Första konfiguration"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Inspektionsfel"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "inspektionsfel"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "Berörda poster får inte återupptas eller upprepas förrän de har inspekterats manuellt."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
-msgstr ""
+msgstr "Inventerings-API:t rapporterade inga lagringsenheter."
 
 #. English source: Detected devices
 msgid "inv_count"
-msgstr ""
+msgstr "Identifierade enheter"
 
 #. English source: Detected device and subordinate components.
 msgid "inv_device_desc"
-msgstr ""
+msgstr "Identifierad enhet och underordnade komponenter."
 
 #. English source: Filesystem
 msgid "inv_filesystem"
-msgstr ""
+msgstr "Filsystem"
 
 #. English source: Model
 msgid "inv_model"
-msgstr ""
+msgstr "Modell"
 
 #. English source: Mounts
 msgid "inv_mounts"
-msgstr ""
+msgstr "Monteringar"
 
 #. English source: No storage devices detected
 msgid "inv_no_devices"
-msgstr ""
+msgstr "Inga lagringsenheter identifierade"
 
 #. English source: Device without path
 msgid "inv_no_path"
-msgstr ""
+msgstr "Enhet utan sökväg"
 
 #. English source: Reading storage inventory…
 msgid "inv_reading"
-msgstr ""
+msgstr "Läser lagringsinventering…"
 
 #. English source: Size
 msgid "inv_size"
-msgstr ""
+msgstr "Storlek"
 
 #. English source: Type
 msgid "inv_type"
-msgstr ""
+msgstr "Typ"
 
 #. English source: Inventory
 msgid "inventory"
@@ -1421,23 +1421,23 @@ msgstr "Inventering"
 
 #. English source: Hierarchical inventory of detected devices, partitions and volumes.
 msgid "inventory_description"
-msgstr ""
+msgstr "Hierarkisk inventering av identifierade enheter, partitioner och volymer."
 
 #. English source: Inventory status
 msgid "inventory_status"
-msgstr ""
+msgstr "Inventeringsstatus"
 
 #. English source: IPv4 gateway
 msgid "ipv4_gateway"
-msgstr ""
+msgstr "IPv4-gateway"
 
 #. English source: Isolated network (authoritative DHCP)
 msgid "isolated_network"
-msgstr ""
+msgstr "Isolerat nätverk (auktoritativ DHCP)"
 
 #. English source: Key rotation
 msgid "key_rotation"
-msgstr ""
+msgstr "Nyckelrotation"
 
 #. English source: Keyboard layout
 msgid "keyboard"
@@ -1445,11 +1445,11 @@ msgstr "Tangentbordslayout"
 
 #. English source: The selected layout is applied through the local system API.
 msgid "keyboard_group_description"
-msgstr ""
+msgstr "Den valda layouten tillämpas via det lokala systemets API."
 
 #. English source: Keyboard layout
 msgid "keyboard_group_title"
-msgstr ""
+msgstr "Tangentbordslayout"
 
 #. English source: Interface language
 msgid "language"
@@ -1457,11 +1457,11 @@ msgstr "Gränssnittsspråk"
 
 #. English source: Choose the language Feclora will use.
 msgid "language_group_description"
-msgstr ""
+msgstr "Välj vilket språk Feclora ska använda."
 
 #. English source: Interface language
 msgid "language_group_title"
-msgstr ""
+msgstr "Gränssnittsspråk"
 
 #. English source: More operational screens are being translated in subsequent updates.
 msgid "language_scope"
@@ -1469,27 +1469,27 @@ msgstr "Övriga driftvyer översätts i kommande uppdateringar."
 
 #. English source: Lease duration
 msgid "lease_duration"
-msgstr ""
+msgstr "Lånetid"
 
 #. English source: Local file
 msgid "local_file"
-msgstr ""
+msgstr "Lokal fil"
 
 #. English source: Local status query
 msgid "local_status_query"
-msgstr ""
+msgstr "Lokal statusförfrågan"
 
 #. English source: Local path / URL / relative repository path
 msgid "local_url_repository_path"
-msgstr ""
+msgstr "Lokal sökväg / URL / relativ arkivsökväg"
 
 #. English source: Maintenance
 msgid "maintenance"
-msgstr ""
+msgstr "Underhåll"
 
 #. English source: Maximum duration
 msgid "max_duration"
-msgstr ""
+msgstr "Maximal varaktighet"
 
 #. English source: Multicast
 msgid "multicast"
