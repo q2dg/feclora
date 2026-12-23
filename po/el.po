@@ -857,67 +857,67 @@ msgstr "Επιλέξτε τοπικό προορισμό μετά την επι�
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Επιλέξτε τοπικό προορισμό και ενεργή διεπαφή IPv4."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Διακομιστής Feclora"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Κεντρικός υπολογιστής ή διεύθυνση διακομιστή Feclora"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Επιθεώρηση διακομιστή"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Εισαγάγετε τον διακομιστή, το UUID εργασίας και μια ενεργή διεπαφή IPv4."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Έναρξη λειτουργίας πελάτη"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Εκκίνηση πελάτη· το backend θα επαληθεύσει ξανά την ταυτότητα, τον προορισμό και την επιβεβαίωση…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Κατάσταση"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Ερώτημα κατάστασης πελάτη…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Πελάτης"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Εργασία"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Κατάσταση"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "Το TLS και η ταυτότητα διακομιστή επαληθεύτηκαν· δεν ξεκίνησε καμία λειτουργία."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "Επαλήθευση TLS και ταυτότητας διακομιστή…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Μεταφορά και προστασία"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Πληκτρολογήστε ακριβώς: "
 
 #. English source: Configuration status
 msgid "configuration_status"

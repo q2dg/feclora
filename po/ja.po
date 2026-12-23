@@ -857,67 +857,67 @@ msgstr "サーバーを検査した後にローカル宛先を選択してくだ
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "ローカル宛先とアクティブな IPv4 インターフェースを選択してください。"
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Feclora サーバー"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Feclora サーバーのホストまたはアドレス"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "サーバー検査"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "サーバー、ジョブ UUID、アクティブな IPv4 インターフェースを入力してください。"
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "クライアント操作を開始"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "クライアントを開始中。バックエンドが ID、宛先、確認を再検証します…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "状態"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "クライアント状態を照会中…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "クライアント"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "ジョブ"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "状態"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "サーバー TLS と ID を検証しました。操作は開始されていません。"
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "TLS とサーバー ID を検証中…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "転送と保護"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "正確に入力してください: "
 
 #. English source: Configuration status
 msgid "configuration_status"

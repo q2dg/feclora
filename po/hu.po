@@ -857,67 +857,67 @@ msgstr "Válasszon helyi célt a Kiszolgáló ellenőrzése után"
 
 #. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr ""
+msgstr "Helyi cél és aktív IPv4-interfész kiválasztása."
 
 #. English source: Feclora Server
 msgid "client_server"
-msgstr ""
+msgstr "Feclora Kiszolgáló"
 
 #. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr ""
+msgstr "Feclora Kiszolgáló gazdagépe vagy címe"
 
 #. English source: Server inspection
 msgid "client_server_inspection"
-msgstr ""
+msgstr "Kiszolgáló ellenőrzése"
 
 #. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr ""
+msgstr "Adja meg a Kiszolgálót, a feladat UUID-jét és egy aktív IPv4-interfészt."
 
 #. English source: Start Client operation
 msgid "client_start_operation"
-msgstr ""
+msgstr "Ügyfélművelet indítása"
 
 #. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr ""
+msgstr "Ügyfél indítása; a háttérszolgáltatás újra ellenőrzi az identitást, a célt és a megerősítést…"
 
 #. English source: Status
 msgid "client_status"
-msgstr ""
+msgstr "Állapot"
 
 #. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr ""
+msgstr "Ügyfélállapot lekérdezése…"
 
 #. English source: Client
 msgid "client_table_client"
-msgstr ""
+msgstr "Ügyfél"
 
 #. English source: Job
 msgid "client_table_job"
-msgstr ""
+msgstr "Feladat"
 
 #. English source: State
 msgid "client_table_state"
-msgstr ""
+msgstr "Állapot"
 
 #. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr ""
+msgstr "A Kiszolgáló TLS-kapcsolata és identitása ellenőrizve; művelet nem indult."
 
 #. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr ""
+msgstr "TLS és Kiszolgáló-identitás ellenőrzése…"
 
 #. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr ""
+msgstr "Átvitel és védelem"
 
 #. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr ""
+msgstr "Pontosan ezt írja be: "
 
 #. English source: Configuration status
 msgid "configuration_status"
