@@ -42,6 +42,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Check out source for published-route verification
+        uses: actions/checkout@v7
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v5
@@ -50,6 +52,8 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
+          find docs -type f -name '*.md' -print | sort > "$RUNNER_TEMP/documentation-pages.txt"
+          test -s "$RUNNER_TEMP/documentation-pages.txt"
           while IFS= read -r source; do
             relative="${source#docs/}"
             if [[ "${relative}" == "index.md" ]]; then
@@ -61,4 +65,4 @@ jobs:
             curl --fail --silent --show-error --location \
               --retry 8 --retry-all-errors --retry-delay 5 \
               "${PAGE_URL%/}${route}" --output /dev/null
-          done < <(find docs -type f -name '*.md' -print | sort)
+          done < "$RUNNER_TEMP/documentation-pages.txt"
