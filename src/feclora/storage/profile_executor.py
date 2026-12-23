@@ -83,16 +83,26 @@ def _consume_profile_once(profile_id: str, ledger_path: str | os.PathLike[str]) 
                     "profile_id": profile_id,
                     "status": "consumed",
                 }, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
-                view = memoryview(payload)
-                while view:
-                    written = os.write(fd, view)
-                    if written <= 0:
-                        raise RestoreProfileError("short write while consuming restore profile")
-                    view = view[written:]
-                os.fsync(fd)
+                try:
+                    view = memoryview(payload)
+                    while view:
+                        written = os.write(fd, view)
+                        if written <= 0:
+                            raise RestoreProfileError("short write while consuming restore profile")
+                        view = view[written:]
+                    os.fsync(fd)
+                    os.fsync(dir_fd)
+                except Exception as exc:
+                    try:
+                        os.ftruncate(fd, info.st_size)
+                        os.fsync(fd)
+                        os.fsync(dir_fd)
+                    except OSError as rollback_exc:
+                        if hasattr(exc, "add_note"):
+                            exc.add_note(f"profile consumption ledger rollback also failed: {rollback_exc}")
+                    raise
             finally:
                 os.close(fd)
-            os.fsync(dir_fd)
         finally:
             os.close(dir_fd)
     except RestoreProfileError:
