@@ -404,6 +404,39 @@ class S3RepositoryTests(unittest.TestCase):
             self.assertNotIn(manifest_key, client.objects)
             self.assertEqual(repository.list_images(), [])
 
+    def test_upload_recovers_when_manifest_commit_succeeds_but_response_is_lost(self):
+        class LostManifestResponseS3(_S3):
+            def put_object(self, *, Bucket, Key, Body, IfNoneMatch=None, Metadata=None,
+                           ContentLength=None, ContentType=None):
+                result = super().put_object(
+                    Bucket=Bucket, Key=Key, Body=Body, IfNoneMatch=IfNoneMatch,
+                    Metadata=Metadata, ContentLength=ContentLength, ContentType=ContentType,
+                )
+                if Key.endswith(".manifest.json"):
+                    raise TimeoutError("response lost after server commit")
+                return result
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payload = b"manifest response lost after successful commit"
+            (root / "image.raw").write_bytes(payload)
+            artifact = ImageArtifact(
+                filename="image.raw", role="partition-image", format="raw",
+                compression="none", size_bytes=len(payload), partition_id="p1",
+                sha256=hashlib.sha256(payload).hexdigest(),
+            )
+            manifest = ImageManifest(
+                image_id="lost-response", image_type="partition",
+                source_size_bytes=len(payload), logical_sector_size=512,
+                partition_table="none", artifacts=(artifact,),
+            )
+            (root / "lost-response.manifest.json").write_text(manifest.to_json(), encoding="utf-8")
+            client = LostManifestResponseS3()
+            repository = S3ObjectRepository(_config(), client=client)
+            result = repository.upload_image_set(root, "lost-response")
+            self.assertTrue(result["committed"])
+            self.assertEqual([item["image_id"] for item in repository.list_images()], ["lost-response"])
+
     def test_inventory_rejects_oversized_manifest_without_unbounded_read(self):
         client = _S3()
         client.objects["server-a/images/oversized.manifest.json"] = (
