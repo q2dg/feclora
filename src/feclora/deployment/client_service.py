@@ -182,6 +182,30 @@ def _write_private_json(path: Path, value: dict[str, Any]) -> None:
         raise
 
 
+def _remove_pending_request(path: Path, job_id: str) -> None:
+    """Remove only this job's validated private request, if it survived process exit."""
+    try:
+        info = os.lstat(path)
+    except FileNotFoundError:
+        return
+    except OSError as exc:
+        raise ClientJobServiceError("cannot inspect pending Client request during cleanup") from exc
+    if (not stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)
+            or info.st_uid != 0 or info.st_mode & 0o077
+            or info.st_nlink != 1 or info.st_size > 8192):
+        raise ClientJobServiceError("pending Client job request is unsafe during interruption cleanup")
+    request = _read_private_json(path, limit=8192)
+    if request.get("job_id") != job_id:
+        raise ClientJobServiceError("pending Client request belongs to a different job")
+    try:
+        current = os.lstat(path)
+    except FileNotFoundError:
+        return
+    if (current.st_dev, current.st_ino) != (info.st_dev, info.st_ino):
+        raise ClientJobServiceError("pending Client request changed during interruption cleanup")
+    path.unlink()
+
+
 def mark_client_job_interrupted(job_id: str) -> None:
     """Mark a nonterminal Client record after its systemd process has exited."""
     _ensure_directory()
@@ -206,7 +230,7 @@ def mark_client_job_interrupted(job_id: str) -> None:
             "updated_at": datetime.now(timezone.utc).isoformat(),
         }
         _write_private_json(status_path, status)
-        request_path.unlink()
+        _remove_pending_request(request_path, job_id)
         return
     status = _read_private_json(status_path, limit=16384)
     if status.get("phase") not in TERMINAL_PHASES:
@@ -217,6 +241,10 @@ def mark_client_job_interrupted(job_id: str) -> None:
             "updated_at": datetime.now(timezone.utc).isoformat(),
         })
         _write_private_json(status_path, status)
+    # A crash can occur after the first status is atomically written but
+    # before run() unlinks the durable request. Reconcile that window too,
+    # including when the status was already terminal.
+    _remove_pending_request(request_path, job_id)
 
 
 
