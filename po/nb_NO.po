@@ -1237,7 +1237,7 @@ msgstr "Ingen tilgjengelige avbildninger"
 
 #. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr ""
+msgstr "Bildeoperasjonen mislyktes: "
 
 #. English source: Operation status
 msgid "image_operation_status"
@@ -1253,7 +1253,7 @@ msgstr "Partisjon"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
-msgstr ""
+msgstr "{partition} · {filesystem} · {path}"
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
@@ -1261,15 +1261,15 @@ msgstr "Sti i filsystemet"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr ""
+msgstr "Kunne ikke hente fremdrift; jobben beholder ID-en sin: "
 
 #. English source: read-only
 msgid "image_read_only_suffix"
-msgstr ""
+msgstr "skrivebeskyttet"
 
 #. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr ""
+msgstr "Gjenoppretter sporing av uttrekk "
 
 #. English source: Repository
 msgid "image_repository"
@@ -1277,7 +1277,7 @@ msgstr "Kodelager"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr ""
+msgstr "Kunne ikke spørre det valgte kodelageret: "
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
@@ -1293,7 +1293,7 @@ msgstr "Status for operasjoner og innholdet i den undersøkte katalogen."
 
 #. English source: S3
 msgid "image_s3_suffix"
-msgstr ""
+msgstr "S3"
 
 #. English source: Safe download
 msgid "image_safe_download"
@@ -1333,7 +1333,7 @@ msgstr "Den returnerte statusen tilhører en annen operasjon."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr ""
+msgstr "Verifiseringsresultat: "
 
 #. English source: Verified table
 msgid "image_verified_table"
@@ -1341,7 +1341,7 @@ msgstr "Verifisert tabell"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr ""
+msgstr "Kontrollerer alle artefakter og hasher…"
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
@@ -1349,7 +1349,7 @@ msgstr "Kontroller full integritet"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr ""
+msgstr "Kontrollerer manifest og partisjonstabell…"
 
 #. English source: Images
 msgid "images"
@@ -1361,15 +1361,15 @@ msgstr "Førstegangsoppsett"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
-msgstr ""
+msgstr "Inspeksjonsfeil"
 
 #. English source: inspection errors
 msgid "inspection_errors_count"
-msgstr ""
+msgstr "inspeksjonsfeil"
 
 #. English source: Affected records must not be resumed or repeated until manually inspected.
 msgid "inspection_hold"
-msgstr ""
+msgstr "Berørte oppføringer må ikke gjenopptas eller gjentas før de er kontrollert manuelt."
 
 #. English source: The inventory API did not report any storage devices.
 msgid "inv_api_no_devices"
