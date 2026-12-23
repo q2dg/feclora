@@ -52,7 +52,7 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -euo pipefail
-          find docs -type f -name '*.md' -print | sort > "$RUNNER_TEMP/documentation-pages.txt"
+          find docs -maxdepth 1 -type f -name '*.md' -print | sort > "$RUNNER_TEMP/documentation-pages.txt"
           test -s "$RUNNER_TEMP/documentation-pages.txt"
           while IFS= read -r source; do
             relative="${source#docs/}"
