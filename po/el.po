@@ -185,47 +185,47 @@ msgstr "Επιλέξτε συμβατή εικόνα."
 
 #. English source: Select a compatible target.
 msgid "cap_compatible_target_required"
-msgstr ""
+msgstr "Επιλέξτε συμβατό προορισμό."
 
 #. English source: Compression
 msgid "cap_compression"
-msgstr ""
+msgstr "Συμπίεση"
 
 #. English source: Confirmation and generation
 msgid "cap_confirmation_generation"
-msgstr ""
+msgstr "Επιβεβαίωση και δημιουργία"
 
 #. English source: Destructive actions require the exact phrase associated with the destination.
 msgid "cap_confirmation_hint"
-msgstr ""
+msgstr "Οι καταστροφικές ενέργειες απαιτούν την ακριβή φράση που αντιστοιχεί στον προορισμό."
 
 #. English source: Type exactly: 
 msgid "cap_confirmation_prefix"
-msgstr ""
+msgstr "Πληκτρολογήστε ακριβώς: "
 
 #. English source: Select a destination or image to show the exact phrase
 msgid "cap_confirmation_select_target"
-msgstr ""
+msgstr "Επιλέξτε προορισμό ή εικόνα για να εμφανιστεί η ακριβής φράση"
 
 #. English source: ddrescue recovery
 msgid "cap_ddrescue"
-msgstr ""
+msgstr "Ανάκτηση ddrescue"
 
 #. English source: Build deployment bundle
 msgid "cap_deployment_bundle"
-msgstr ""
+msgstr "Δημιουργία πακέτου ανάπτυξης"
 
 #. English source: DeploymentJob (JSON)
 msgid "cap_deployment_job_json"
-msgstr ""
+msgstr "DeploymentJob (JSON)"
 
 #. English source: Invalid DeploymentJob JSON: 
 msgid "cap_deployment_job_json_invalid_prefix"
-msgstr ""
+msgstr "Μη έγκυρο JSON DeploymentJob: "
 
 #. English source: DeploymentJob must be a JSON object.
 msgid "cap_deployment_job_json_object"
-msgstr ""
+msgstr "Το DeploymentJob πρέπει να είναι αντικείμενο JSON."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
@@ -233,35 +233,35 @@ msgstr ""
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
-msgstr ""
+msgstr "Επιβεβαίωση καταστροφικής ενέργειας"
 
 #. English source: {label} detected: {count}
 msgid "cap_detected_count"
-msgstr ""
+msgstr "Εντοπίστηκαν {label}: {count}"
 
 #. English source: Supported devices
 msgid "cap_devices"
-msgstr ""
+msgstr "Υποστηριζόμενες συσκευές"
 
 #. English source: Select a whole disk and enter a valid recovery ID.
 msgid "cap_disk_recovery_id_required"
-msgstr ""
+msgstr "Επιλέξτε ολόκληρο δίσκο και εισαγάγετε έγκυρο αναγνωριστικό ανάκτησης."
 
 #. English source: Disks
 msgid "cap_disks"
-msgstr ""
+msgstr "Δίσκοι"
 
 #. English source: Disks for ddrescue recovery
 msgid "cap_disks_for_ddrescue"
-msgstr ""
+msgstr "Δίσκοι για ανάκτηση ddrescue"
 
 #. English source: Select two different devices.
 msgid "cap_distinct_devices_required"
-msgstr ""
+msgstr "Επιλέξτε δύο διαφορετικές συσκευές."
 
 #. English source: Enter a secret passphrase to encrypt the RAW capture.
 msgid "cap_encryption_phrase_required"
-msgstr ""
+msgstr "Εισαγάγετε μυστική φράση πρόσβασης για την κρυπτογράφηση της λήψης RAW."
 
 #. English source: ERASE /dev/… or BUILD <image>
 msgid "cap_erase_build_hint"
@@ -269,15 +269,15 @@ msgstr ""
 
 #. English source: Execution and tracking
 msgid "cap_execution_tracking"
-msgstr ""
+msgstr "Εκτέλεση και παρακολούθηση"
 
 #. English source: Existing image
 msgid "cap_existing_image"
-msgstr ""
+msgstr "Υπάρχουσα εικόνα"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_ddrescue_recovery"
-msgstr ""
+msgstr "Ολοκλήρωση ανάκτησης ddrescue"
 
 #. English source: Finalize ddrescue recovery
 msgid "cap_finalize_recovery"
@@ -285,15 +285,15 @@ msgstr ""
 
 #. English source: Format and protection
 msgid "cap_format_protection"
-msgstr ""
+msgstr "Μορφή και προστασία"
 
 #. English source: Feclora RAW
 msgid "cap_format_raw"
-msgstr ""
+msgstr "Feclora RAW"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
-msgstr ""
+msgstr "Η δημιουργία πακέτου απαιτεί εικόνα ολόκληρου δίσκου."
 
 #. English source: Healthy logical volumes
 msgid "cap_healthy_lvm_volumes"
