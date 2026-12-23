@@ -27,6 +27,22 @@ _ARTIFACT_FORMATS = {"raw", "partclone", "qcow2"}
 _COMPRESSIONS = {"none", "gzip", "zstd", "xz", "lz4"}
 
 
+MAX_MANIFEST_BYTES = 1024 * 1024
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate manifest field: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"non-finite JSON number: {value}")
+
+
 _STORAGE_SCOPES = {
     "whole_disk_bytes", "partition_bytes", "logical_volume_bytes", "stratis_filesystem_bytes",
     "encrypted_container_bytes", "decrypted_mapping_bytes",
@@ -345,10 +361,19 @@ class ImageManifest:
 
     @classmethod
     def from_json(cls, document: str) -> "ImageManifest":
+        if not isinstance(document, str):
+            raise ManifestValidationError("Manifest must be UTF-8 JSON text")
         try:
-            value = json.loads(document)
-        except (TypeError, json.JSONDecodeError) as exc:
-            raise ManifestValidationError("Manifest is not valid JSON") from exc
+            if len(document.encode("utf-8")) > MAX_MANIFEST_BYTES:
+                raise ManifestValidationError("Manifest exceeds the 1 MiB size limit")
+            value = json.loads(
+                document, object_pairs_hook=_unique_json_object,
+                parse_constant=_reject_json_constant,
+            )
+        except ManifestValidationError:
+            raise
+        except (TypeError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+            raise ManifestValidationError("Manifest is not valid, unambiguous JSON") from exc
         return cls.from_dict(value)
 
     def to_dict(self) -> dict[str, Any]:

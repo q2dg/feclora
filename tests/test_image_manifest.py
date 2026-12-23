@@ -45,6 +45,21 @@ def disk_manifest(**changes):
 
 
 class ImageManifestTests(unittest.TestCase):
+    def test_manifest_rejects_duplicate_fields_and_non_finite_numbers(self):
+        duplicate = disk_manifest()
+        import json
+        encoded = json.dumps(duplicate, separators=(",", ":"))
+        encoded = encoded.replace('"schema_version":1', '"schema_version":1,"schema_version":1', 1)
+        with self.assertRaisesRegex(ManifestValidationError, "unambiguous JSON"):
+            ImageManifest.from_json(encoded)
+        non_finite = encoded.replace('"schema_version":1,"schema_version":1', '"schema_version":NaN')
+        with self.assertRaisesRegex(ManifestValidationError, "unambiguous JSON"):
+            ImageManifest.from_json(non_finite)
+
+    def test_manifest_rejects_documents_over_one_mib(self):
+        with self.assertRaisesRegex(ManifestValidationError, "1 MiB"):
+            ImageManifest.from_json(" " * (1024 * 1024 + 1))
+
     def test_validates_and_round_trips_disk_manifest(self):
         manifest = ImageManifest.from_dict(disk_manifest())
         decoded = ImageManifest.from_json(manifest.to_json())

@@ -648,8 +648,13 @@ class S3ObjectRepository:
         manifest_key = self._manifest_key(image_id)
         try:
             response = self.client.get_object(Bucket=self.config.bucket, Key=manifest_key)
-            manifest_bytes = response["Body"].read()
-            response["Body"].close()
+            body = response["Body"]
+            try:
+                manifest_bytes = body.read(MAX_MANIFEST_BYTES + 1)
+            finally:
+                body.close()
+            if len(manifest_bytes) > MAX_MANIFEST_BYTES:
+                raise S3RepositoryError("remote image manifest exceeds the 1 MiB size limit")
             manifest = ImageManifest.from_json(manifest_bytes.decode("utf-8"))
         except Exception as exc:
             raise S3RepositoryError(f"committed image manifest is unavailable or invalid: {exc}") from exc
