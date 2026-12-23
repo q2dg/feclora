@@ -66,6 +66,30 @@ class ProfileConsumptionLedgerTests(unittest.TestCase):
             with self.assertRaisesRegex(RestoreProfileError, "already been consumed"):
                 _consume_profile_once("profile-123", ledger)
 
+    def test_partial_consumption_append_rolls_back_without_corrupting_ledger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "consumed.jsonl"
+            _consume_profile_once("profile-123", ledger)
+            original = ledger.read_bytes()
+            real_write = os.write
+            calls = 0
+
+            def partial_then_fail(fd, data):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    return real_write(fd, data[:max(1, len(data) // 2)])
+                raise OSError(28, "simulated ledger disk full")
+
+            with patch("feclora.storage.profile_executor.os.write", side_effect=partial_then_fail):
+                with self.assertRaisesRegex(RestoreProfileError, "simulated ledger disk full"):
+                    _consume_profile_once("profile-456", ledger)
+
+            self.assertEqual(ledger.read_bytes(), original)
+            _consume_profile_once("profile-456", ledger)
+            records = [json.loads(line) for line in ledger.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual([item["profile_id"] for item in records], ["profile-123", "profile-456"])
+
     def test_corrupt_ledger_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
             ledger = Path(directory) / "consumed.jsonl"
