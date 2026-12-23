@@ -1,4 +1,6 @@
 import base64
+import hashlib
+import io
 import json
 import stat
 import struct
@@ -144,7 +146,9 @@ class ImageBrowserTests(unittest.TestCase):
         cache = self.repository / "session"
         cache.mkdir(mode=0o700)
         staged = cache / "disk.raw"
-        staged.write_bytes(b"x" * 4096)
+        payload = b"x" * 4096
+        staged.write_bytes(payload)
+        (cache / "disk.raw.sha256").write_text(hashlib.sha256(payload).hexdigest() + "\\n")
         with patch("feclora.storage.disk_restore._verified_artifact_stream") as verified:
             path, image_format = image_browser._prepare_image(
                 manifest, self.repository, cache, None,
@@ -152,6 +156,44 @@ class ImageBrowserTests(unittest.TestCase):
         verified.assert_not_called()
         self.assertEqual(path, staged)
         self.assertEqual(image_format, "raw")
+
+    def test_redecodes_cached_raw_image_if_same_size_contents_are_corrupted(self):
+        from contextlib import nullcontext
+
+        artifact = SimpleNamespace(
+            role="disk-image", format="raw", compression="gzip",
+            encryption="none", filename="disk.raw.gz", sha256="a" * 64,
+        )
+        manifest = SimpleNamespace(artifacts=[artifact], source_size_bytes=4096)
+        (self.repository / artifact.filename).write_bytes(b"compressed")
+        cache = self.repository / "session"
+        cache.mkdir(mode=0o700)
+        staged = cache / "disk.raw"
+        original = b"x" * 4096
+        staged.write_bytes(original)
+        (cache / "disk.raw.sha256").write_text(hashlib.sha256(original).hexdigest() + "\\n")
+        staged.write_bytes(b"z" * 4096)
+
+        with patch(
+            "feclora.storage.disk_restore._verified_artifact_stream",
+            return_value=nullcontext(io.BytesIO(b"compressed")),
+        ), patch(
+            "feclora.storage.disk_restore._preflight_decoded_size",
+        ), patch(
+            "feclora.storage.disk_restore._decoded_stream",
+            return_value=io.BytesIO(b"y" * 4096),
+        ):
+            path, image_format = image_browser._prepare_image(
+                manifest, self.repository, cache, None,
+            )
+
+        self.assertEqual(path, staged)
+        self.assertEqual(image_format, "raw")
+        self.assertEqual(staged.read_bytes(), b"y" * 4096)
+        self.assertEqual(
+            (cache / "disk.raw.sha256").read_text(),
+            hashlib.sha256(b"y" * 4096).hexdigest() + "\\n",
+        )
 
     def test_qcow2_header_rejects_backing_file_before_qemu_inspection(self):
         header = bytearray(104)
