@@ -1757,63 +1757,63 @@ msgstr "Fremdrift"
 
 #. English source: Querying operations…
 msgid "oplog_querying"
-msgstr ""
+msgstr "Spør etter operasjoner…"
 
 #. English source: Could not read the operation log: 
 msgid "oplog_read_failed"
-msgstr ""
+msgstr "Kunne ikke lese operasjonsloggen: "
 
 #. English source: Could not read the log
 msgid "oplog_read_failed_title"
-msgstr ""
+msgstr "Kunne ikke lese loggen"
 
 #. English source: Reading durable log…
 msgid "oplog_reading"
-msgstr ""
+msgstr "Leser varig logg…"
 
 #. English source: Refresh log
 msgid "oplog_refresh_button"
-msgstr ""
+msgstr "Oppdater logg"
 
 #. English source: Refresh history
 msgid "oplog_refresh_title"
-msgstr ""
+msgstr "Oppdater historikk"
 
 #. English source: Registered operations
 msgid "oplog_registered"
-msgstr ""
+msgstr "Registrerte operasjoner"
 
 #. English source: Registered operations
 msgid "oplog_registered_count"
-msgstr ""
+msgstr "Registrerte operasjoner"
 
 #. English source: Empty states and results are shown separately.
 msgid "oplog_registered_desc"
-msgstr ""
+msgstr "Tomme tilstander og resultater vises separat."
 
 #. English source: Request cancellation
 msgid "oplog_request_cancel"
-msgstr ""
+msgstr "Be om avbryting"
 
 #. English source: Select operation…
 msgid "oplog_select"
-msgstr ""
+msgstr "Velg operasjon…"
 
 #. English source: No operations registered
 msgid "oplog_select_none"
-msgstr ""
+msgstr "Ingen registrerte operasjoner"
 
 #. English source: Select a registered operation.
 msgid "oplog_select_record"
-msgstr ""
+msgstr "Velg en registrert operasjon."
 
 #. English source: State
 msgid "oplog_state"
-msgstr ""
+msgstr "Tilstand"
 
 #. English source: Log status
 msgid "oplog_status"
-msgstr ""
+msgstr "Loggstatus"
 
 #. English source: Query the persisted history of local operations.
 msgid "oplog_status_desc"
