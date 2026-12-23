@@ -403,16 +403,28 @@ class PXEAdmission:
                          | getattr(os, "O_NOFOLLOW", 0), 0o600)
             try:
                 metadata = os.fstat(fd)
-                if not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.geteuid():
+                if (not stat.S_ISREG(metadata.st_mode) or metadata.st_uid != os.geteuid()
+                        or metadata.st_nlink != 1):
                     raise PXEAdmissionError("PXE report journal file is unsafe")
+                if metadata.st_size + len(payload) > 8 * 1024 * 1024:
+                    raise PXEAdmissionError("PXE report journal has reached its 8 MiB retention limit")
                 os.fchmod(fd, 0o600)
-                view = memoryview(payload)
-                while view:
-                    count = os.write(fd, view)
-                    if count <= 0:
-                        raise PXEAdmissionError("short write to PXE report journal")
-                    view = view[count:]
-                os.fsync(fd)
+                try:
+                    view = memoryview(payload)
+                    while view:
+                        count = os.write(fd, view)
+                        if count <= 0:
+                            raise PXEAdmissionError("short write to PXE report journal")
+                        view = view[count:]
+                    os.fsync(fd)
+                except Exception as exc:
+                    try:
+                        os.ftruncate(fd, metadata.st_size)
+                        os.fsync(fd)
+                    except OSError as rollback_exc:
+                        if hasattr(exc, "add_note"):
+                            exc.add_note(f"PXE report journal rollback also failed: {rollback_exc}")
+                    raise
             finally:
                 os.close(fd)
             return True
