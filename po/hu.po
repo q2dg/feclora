@@ -3205,7 +3205,7 @@ msgstr "Tároló állapota"
 
 #. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr ""
+msgstr "Elérhető tárolók: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
@@ -3245,7 +3245,7 @@ msgstr "Adattárak"
 
 #. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr ""
+msgstr "A tárolók betöltése nem sikerült: "
 
 #. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
@@ -3269,55 +3269,55 @@ msgstr "Eredmény"
 
 #. English source: Revocation
 msgid "revocation"
-msgstr ""
+msgstr "Visszavonás"
 
 #. English source: Revoke PXE answer
 msgid "revoke_pxe_answer"
-msgstr ""
+msgstr "PXE-válasz visszavonása"
 
 #. English source: Rotation confirmation
 msgid "rotate_confirmation"
-msgstr ""
+msgstr "Kulcsforgatás megerősítése"
 
 #. English source: Rotate TLS key
 msgid "rotate_tls_key"
-msgstr ""
+msgstr "TLS-kulcs cseréje"
 
 #. English source: Save preferences and continue
 msgid "save_continue"
-msgstr ""
+msgstr "Beállítások mentése és folytatás"
 
 #. English source: Could not save language:
 msgid "save_language_error"
-msgstr ""
+msgstr "A nyelv mentése nem sikerült:"
 
 #. English source: SCP · SSHFS
 msgid "scp_sshfs"
-msgstr ""
+msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr ""
+msgstr "Ez a képernyő még nincs átállítva. Műveletei továbbra is elérhetők az éles felületen."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
-msgstr ""
+msgstr "Titok kézbesítése"
 
 #. English source: Sections
 msgid "sections"
-msgstr ""
+msgstr "Szakaszok"
 
 #. English source: Select an interface with an IPv4 address.
 msgid "select_ipv4_interface"
-msgstr ""
+msgstr "Válasszon IPv4-címmel rendelkező csatolót."
 
 #. English source: Select repository…
 msgid "select_repository"
-msgstr ""
+msgstr "Tároló kiválasztása…"
 
 #. English source: Select the server interface and IPv4 address.
 msgid "select_server_interface_address"
-msgstr ""
+msgstr "Válassza ki a kiszolgáló csatolóját és IPv4-címét."
 
 #. English source: Server configuration
 msgid "server"
@@ -3337,11 +3337,11 @@ msgstr "Adja meg az ügyfél címzettleltárának elérési útját."
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
-msgstr ""
+msgstr "Adja meg a védett exportkönyvtárat."
 
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
-msgstr ""
+msgstr "A Server és Client szerepkörök elérhetősége."
 
 #. English source: PXE services, TLS identity and operational health
 msgid "server_health"
@@ -3365,15 +3365,15 @@ msgstr "Hálózati csatolók betöltése…"
 
 #. English source: Server recipients
 msgid "server_recipients"
-msgstr ""
+msgstr "Kiszolgáló címzettjei"
 
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
-msgstr ""
+msgstr "Aktív csatoló/cím kiválasztása…"
 
 #. English source: Server status
 msgid "server_status"
-msgstr ""
+msgstr "Kiszolgáló állapota"
 
 #. English source: Could not query Server status: 
 msgid "server_status_failed_prefix"
