@@ -2821,63 +2821,63 @@ msgstr "استيراد ملفات بيانات الاعتماد المحمية �
 
 #. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr ""
+msgstr "تم تحميل تعريف {provider}؛ احفظ التغييرات في النموذج."
 
 #. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr ""
+msgstr "جارٍ حفظ تعريف {provider}…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
-msgstr ""
+msgstr "مستودعات الملفات البعيدة وS3 المتاحة للعمليات."
 
 #. English source: Edit definition
 msgid "repo_edit"
-msgstr ""
+msgstr "تحرير التعريف"
 
 #. English source: Endpoint
 msgid "repo_endpoint"
-msgstr ""
+msgstr "نقطة النهاية"
 
 #. English source: Endpoint URL (optional)
 msgid "repo_endpoint_hint"
-msgstr ""
+msgstr "عنوان URL لنقطة النهاية (اختياري)"
 
 #. English source: Export
 msgid "repo_export"
-msgstr ""
+msgstr "تصدير"
 
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
-msgstr ""
+msgstr "صورة QCOW2 المراد تصديرها"
 
 #. English source: Export legacy P2V bundle from S3
 msgid "repo_export_legacy"
-msgstr ""
+msgstr "تصدير حزمة P2V القديمة من S3"
 
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
-msgstr ""
+msgstr "مستودع S3 المصدر للتصدير"
 
 #. English source: Exported NFS path, SMB share or SSHFS path
 msgid "repo_exported_path"
-msgstr ""
+msgstr "مسار NFS المُصدّر أو مشاركة SMB أو مسار SSHFS"
 
 #. English source: Exported path or resource
 msgid "repo_exported_resource"
-msgstr ""
+msgstr "المسار أو المورد المُصدّر"
 
 #. English source: ID: lowercase letters, numbers and hyphens
 msgid "repo_id_hint"
-msgstr ""
+msgstr "المعرّف: أحرف صغيرة وأرقام وواصلات"
 
 #. English source: Identifier
 msgid "repo_identifier"
-msgstr ""
+msgstr "المعرّف"
 
 #. English source: Import
 msgid "repo_import"
-msgstr ""
+msgstr "استيراد"
 
 #. English source: Import credential
 msgid "repo_import_credential"
