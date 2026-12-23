@@ -148,7 +148,7 @@ class ImageBrowserTests(unittest.TestCase):
         staged = cache / "disk.raw"
         payload = b"x" * 4096
         staged.write_bytes(payload)
-        (cache / "disk.raw.sha256").write_text(hashlib.sha256(payload).hexdigest() + "\\n")
+        (cache / "disk.raw.sha256").write_text(hashlib.sha256(payload).hexdigest() + "\n")
         with patch("feclora.storage.disk_restore._verified_artifact_stream") as verified:
             path, image_format = image_browser._prepare_image(
                 manifest, self.repository, cache, None,
@@ -171,7 +171,7 @@ class ImageBrowserTests(unittest.TestCase):
         staged = cache / "disk.raw"
         original = b"x" * 4096
         staged.write_bytes(original)
-        (cache / "disk.raw.sha256").write_text(hashlib.sha256(original).hexdigest() + "\\n")
+        (cache / "disk.raw.sha256").write_text(hashlib.sha256(original).hexdigest() + "\n")
         staged.write_bytes(b"z" * 4096)
 
         with patch(
@@ -192,7 +192,7 @@ class ImageBrowserTests(unittest.TestCase):
         self.assertEqual(staged.read_bytes(), b"y" * 4096)
         self.assertEqual(
             (cache / "disk.raw.sha256").read_text(),
-            hashlib.sha256(b"y" * 4096).hexdigest() + "\\n",
+            hashlib.sha256(b"y" * 4096).hexdigest() + "\n",
         )
 
     def test_qcow2_header_rejects_backing_file_before_qemu_inspection(self):
