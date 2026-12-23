@@ -370,6 +370,14 @@ class DeploymentServiceCommandTests(unittest.TestCase):
                 ):
                     DeploymentService(job.job_id)
 
+    def test_s3_repository_id_collision_with_filesystem_registry_is_rejected(self):
+        from feclora.deployment.service import _assert_repository_id_unambiguous
+        with mock.patch("feclora.storage.repository_manager.RemoteRepositoryManager") as manager:
+            manager.return_value.contains.return_value = True
+            with self.assertRaisesRegex(DeploymentServiceError, "ambiguous.*filesystem and S3"):
+                _assert_repository_id_unambiguous("archive")
+        manager.return_value.contains.assert_called_once_with("archive")
+
     def test_s3_client_capture_is_published_inside_transfer_callback(self):
         service = DeploymentService.__new__(DeploymentService)
         service.job = SimpleNamespace(
