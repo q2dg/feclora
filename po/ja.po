@@ -1881,47 +1881,47 @@ msgstr "有効なファイルリポジトリを選択してください。"
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "ソース QCOW2 イメージと新しいイメージの有効な ID を入力してください。"
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "P2V インポートを要求中…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "旧 QCOW2 イメージの有効な ID を入力してください。"
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "P2V 操作を受け付けました: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "返された状態が次の操作と一致しません: "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "P2V 操作 "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "P2V 操作が終了しました "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "P2V の進行状況を照会できませんでした。操作 ID は保持されます "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "。再試行します。"
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "書き込み可能な S3 ソースリポジトリを選択してください。"
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "P2V 操作を開始できませんでした: "
 
 #. English source: Path or URL
 msgid "path_or_url"
@@ -2085,23 +2085,23 @@ msgstr "物理ディスク ID と有効期限に紐付けられた使い捨て�
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "プロファイルの永続リポジトリを選択してください。"
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "RAW ディスクイメージ"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "復元の追跡情報を復元中 "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "永続リポジトリ"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "マウント済みで、検証済みかつ書き込み可能である必要があります。"
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
