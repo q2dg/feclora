@@ -1304,7 +1304,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "Extracción de particiones",
             "Resultado y actividad",
         ):
-            self.assertIn(f'title={title}', page)
+            self.assertIn(f'title="{title}"', page)
             self.assertIn("Adw.PreferencesGroup(", page)
         self.assertIn("def add_image_row(", page)
         self.assertIn("row.add_suffix(widget)", page)
