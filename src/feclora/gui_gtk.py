@@ -3657,7 +3657,7 @@ class FecloraGTK:
         self.profile_inventory_devices = self._flatten_devices(inventory.get("devices"))
         disks = [item for item in self.profile_inventory_devices if item.get("type") == "disk" and (item.get("wwn") or item.get("serial"))]
         self.profile_target_devices = disks
-        labels = [f"{item.get('path')} · {item.get('model') or 'Disco'} · {item.get('wwn') or item.get('serial')}" for item in disks]
+        labels = [f"{item.get('path')} · {item.get('model') or self.tr('profile_disk')} · {item.get('wwn') or item.get('serial')}" for item in disks]
         self.profile_target.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_stable_disks")]))
         self.profile_target.set_selected(0)
 
@@ -3712,7 +3712,7 @@ class FecloraGTK:
     def _populate_restore_profiles(self, result: dict[str, Any]) -> None:
         self.profile_records = [item for item in result.get("profiles", []) if isinstance(item, dict) and item.get("profile_id")]
         labels = [
-            f"{item.get('profile_id')} · {item.get('name') or '—'} · {item.get('target_path') or 'Sin coincidencia'} · {'consumido' if item.get('consumed') else 'disponible'}"
+            f"{item.get('profile_id')} · {item.get('name') or '—'} · {item.get('target_path') or self.tr('profile_no_match')} · {self.tr('profile_consumed') if item.get('consumed') else self.tr('profile_available')}"
             for item in self.profile_records
         ]
         self.profile_select.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_profiles")]))
