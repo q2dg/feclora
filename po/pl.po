@@ -2049,263 +2049,263 @@ msgstr "Opisowa nazwa profilu"
 
 #. English source: No match
 msgid "profile_no_match"
-msgstr ""
+msgstr "Brak dopasowania"
 
 #. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr ""
+msgstr "Brak dostępnych profili"
 
 #. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr ""
+msgstr "Brak obrazów dysków RAW"
 
 #. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr ""
+msgstr "Brak dysków o stabilnej tożsamości"
 
 #. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr ""
+msgstr "Brak prawidłowych repozytoriów"
 
 #. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr ""
+msgstr "Wybierz prawidłowe repozytorium."
 
 #. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr ""
+msgstr "Profil musi być dostępny, a wykryty dysk musi zostać dokładnie potwierdzony: "
 
 #. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr ""
+msgstr "Operacja profilu nie powiodła się: "
 
 #. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr ""
+msgstr "Jednorazowe profile przywracania powiązane z tożsamością dysku fizycznego i datą wygaśnięcia."
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "Wybierz trwałe repozytorium profilu."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "Obraz dysku RAW"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "Odtwarzanie śledzenia przywracania "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "Repozytorium trwałe"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "Musi być zamontowane, zweryfikowane i zapisywalne."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
-msgstr ""
+msgstr "Trwały worker zaakceptował przywracanie: "
 
 #. English source: Restore 
 msgid "profile_restore_status_prefix"
-msgstr ""
+msgstr "Przywracanie "
 
 #. English source: Restore 
 msgid "profile_restore_terminal_prefix"
-msgstr ""
+msgstr "Przywracanie "
 
 #. English source: Result
 msgid "profile_result"
-msgstr ""
+msgstr "Wynik"
 
 #. English source: Save single-use profile
 msgid "profile_save_one_time"
-msgstr ""
+msgstr "Zapisz profil jednorazowy"
 
 #. English source: Saved profile
 msgid "profile_saved"
-msgstr ""
+msgstr "Zapisany profil"
 
 #. English source: Persisted profiles: {count}. They are single-use and are not executed when created.
 msgid "profile_saved_count"
-msgstr ""
+msgstr "Zapisane profile: {count}. Są jednorazowe i nie są wykonywane podczas tworzenia."
 
 #. English source: Profile saved, not armed or executed: 
 msgid "profile_saved_not_armed_prefix"
-msgstr ""
+msgstr "Profil zapisany, ale nieuzbrojony ani niewykonany: "
 
 #. English source: Saving profile; it is not armed or executed yet…
 msgid "profile_saving"
-msgstr ""
+msgstr "Zapisywanie profilu; nie jest jeszcze uzbrojony ani wykonywany…"
 
 #. English source: Select a RAW disk image…
 msgid "profile_select_raw_image"
-msgstr ""
+msgstr "Wybierz obraz dysku RAW…"
 
 #. English source: Select a saved profile.
 msgid "profile_select_saved"
-msgstr ""
+msgstr "Wybierz zapisany profil."
 
 #. English source: Select a repository, RAW image and disk with stable identity.
 msgid "profile_select_source_target"
-msgstr ""
+msgstr "Wybierz repozytorium, obraz RAW i dysk o stabilnej tożsamości."
 
 #. English source: Source and destination
 msgid "profile_source_target"
-msgstr ""
+msgstr "Źródło i miejsce docelowe"
 
 #. English source: Select a persisted RAW image and a disk with stable physical identity.
 msgid "profile_source_target_desc"
-msgstr ""
+msgstr "Wybierz zapisany obraz RAW i dysk o stabilnej tożsamości fizycznej."
 
 #. English source: Start restore
 msgid "profile_start_restore"
-msgstr ""
+msgstr "Rozpocznij przywracanie"
 
 #. English source: Returned status belongs to another operation; the query will be retried.
 msgid "profile_status_mismatch"
-msgstr ""
+msgstr "Zwrócony stan dotyczy innej operacji; zapytanie zostanie ponowione."
 
 #. English source: Could not query status; keep the job ID: 
 msgid "profile_status_query_failed_prefix"
-msgstr ""
+msgstr "Nie można pobrać stanu; zachowaj identyfikator zadania: "
 
 #. English source: Destination disk
 msgid "profile_target_disk"
-msgstr ""
+msgstr "Dysk docelowy"
 
 #. English source: Requires WWN or serial number.
 msgid "profile_target_identity"
-msgstr ""
+msgstr "Wymagany WWN lub numer seryjny."
 
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
-msgstr ""
+msgstr "Chroniony katalog eksportu serwera"
 
 #. English source: Proxy DHCP (existing network)
 msgid "proxy_dhcp"
-msgstr ""
+msgstr "Proxy DHCP (istniejąca sieć)"
 
 #. English source: Publication
 msgid "publication"
-msgstr ""
+msgstr "Publikacja"
 
 #. English source: Validate and publish PXE answer
 msgid "publish_validate_pxe"
-msgstr ""
+msgstr "Zweryfikuj i opublikuj odpowiedź PXE"
 
 #. English source: Published answer UUID
 msgid "published_answer_uuid"
-msgstr ""
+msgstr "UUID opublikowanej odpowiedzi"
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "Nie można dostarczyć hasła age: "
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "Brak oczekującego hasła age."
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "To środowisko nie jest bezobsługowym klientem Live PXE."
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "Hasło zostało już dostarczone do workera PXE."
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "Podaj oczekujące hasło age."
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "Nie można sprawdzić żądania age: "
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "Sprawdzanie stanu żądania age…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "Worker PXE oczekuje na jednorazowe hasło age."
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "Podaj lokalną ścieżkę pliku JSON."
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "Nie można ukończyć operacji odpowiedzi PXE: "
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "Nie można przygotować publikacji: "
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "Backend zweryfikuje odpowiedź i aktywny stan PXE przed publikacją…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "Nie można wczytać repozytoriów dla odpowiedzi PXE: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
-msgstr ""
+msgstr "Wybierz repozytorium, UUID i ścieżkę względną."
 
 #. English source: Enter the UUID of the answer to revoke.
 msgid "pxe_answer_revoke_id_required"
-msgstr ""
+msgstr "Podaj UUID odpowiedzi do unieważnienia."
 
 #. English source: Revoking PXE answer and iPXE script…
 msgid "pxe_answer_revoking"
-msgstr ""
+msgstr "Unieważnianie odpowiedzi PXE i skryptu iPXE…"
 
 #. English source: The file must be between 1 byte and 64 KiB.
 msgid "pxe_answer_size_invalid"
-msgstr ""
+msgstr "Plik musi mieć rozmiar od 1 bajta do 64 KiB."
 
 #. English source: Specify an HTTP/HTTPS URL and job UUID.
 msgid "pxe_answer_url_and_job_required"
-msgstr ""
+msgstr "Podaj adres URL HTTP/HTTPS i UUID zadania."
 
 #. English source: Validate, publish and revoke installation answers
 msgid "pxe_answers_description"
-msgstr ""
+msgstr "Definiowanie, weryfikowanie, publikowanie i unieważnianie odpowiedzi instalacyjnych"
 
 #. English source: Define and validate the network profile before starting services
 msgid "pxe_description"
-msgstr ""
+msgstr "Zdefiniuj i zweryfikuj profil sieciowy przed uruchomieniem usług"
 
 #. English source: Port, client limit and duration must be integers.
 msgid "pxe_integer_fields_required"
-msgstr ""
+msgstr "Port, limit klientów i czas trwania muszą być liczbami całkowitymi."
 
 #. English source: PXE profile validation failed: 
 msgid "pxe_profile_validation_failed"
-msgstr ""
+msgstr "Weryfikacja profilu PXE nie powiodła się: "
 
 #. English source: PXE services
 msgid "pxe_services"
-msgstr ""
+msgstr "Usługi PXE"
 
 #. English source: PXE services error: 
 msgid "pxe_services_error"
-msgstr ""
+msgstr "Błąd usług PXE: "
 
 #. English source: PXE start
 msgid "pxe_start"
-msgstr ""
+msgstr "Uruchom PXE"
 
 #. English source: Starting PXE services…
 msgid "pxe_starting_services"
-msgstr ""
+msgstr "Uruchamianie usług PXE…"
 
 #. English source: PXE stop
 msgid "pxe_stop"
-msgstr ""
+msgstr "Zatrzymaj PXE"
 
 #. English source: Stopping PXE services…
 msgid "pxe_stopping_services"
