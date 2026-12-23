@@ -118,6 +118,10 @@ class S3RepositoryTests(unittest.TestCase):
             _config(endpoint_url="http://objects.example.test")
         with self.assertRaises(S3RepositoryError):
             _config(prefix="../other-bucket")
+        with self.assertRaises(S3RepositoryError):
+            _config(endpoint_url="https://objects.example.test:65536")
+        with self.assertRaises(S3RepositoryError):
+            _config(endpoint_url="https://[malformed")
 
     def test_upload_publishes_manifest_after_verified_payload(self):
         with tempfile.TemporaryDirectory() as temporary:
