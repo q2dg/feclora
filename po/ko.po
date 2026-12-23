@@ -2561,71 +2561,71 @@ msgstr "선택한 작업에 필요한 정확한 문구"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr ""
+msgstr "배포 작업 정의 생성 / 가져오기"
 
 #. English source: Job definition
 msgid "remote_job_definition"
-msgstr ""
+msgstr "작업 정의"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
-msgstr ""
+msgstr "정의는 JSON 객체여야 합니다."
 
 #. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr ""
+msgstr "배포 서비스"
 
 #. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr ""
+msgstr "정의를 다운로드하고 검증하는 중입니다. 서비스는 시작되지 않습니다…"
 
 #. English source: Execute
 msgid "remote_job_execute"
-msgstr ""
+msgstr "실행"
 
 #. English source: Run action
 msgid "remote_job_execute_action"
-msgstr ""
+msgstr "작업 실행"
 
 #. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr ""
+msgstr "파일을 읽을 수 없습니다: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
-msgstr ""
+msgstr "대상"
 
 #. English source: Image/source
 msgid "remote_job_history_column_image_source"
-msgstr ""
+msgstr "이미지 / 소스"
 
 #. English source: Operation
 msgid "remote_job_history_column_operation"
-msgstr ""
+msgstr "작업"
 
 #. English source: Transport
 msgid "remote_job_history_column_transport"
-msgstr ""
+msgstr "전송"
 
 #. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr ""
+msgstr "저장된 원격 작업 및 클라이언트 상태."
 
 #. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr ""
+msgstr "정의 가져오기"
 
 #. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr ""
+msgstr "로컬 경로 / URL / 상대 경로"
 
 #. English source: Import source
 msgid "remote_job_import_source"
-msgstr ""
+msgstr "가져오기 소스"
 
 #. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr ""
+msgstr "로컬 파일|HTTP/HTTPS URL|마운트된 저장소|SCP · SSHFS"
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
