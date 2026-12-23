@@ -2437,67 +2437,67 @@ msgstr "Ход выполнения, оставшиеся байты и част
 
 #. English source: Querying recovery jobs…
 msgid "recovery_querying"
-msgstr ""
+msgstr "Запрос заданий восстановления…"
 
 #. English source: Could not query recovery jobs
 msgid "recovery_read_failed"
-msgstr ""
+msgstr "Не удалось запросить задания восстановления"
 
 #. English source: Could not query ddrescue jobs: 
 msgid "recovery_read_failed_desc"
-msgstr ""
+msgstr "Не удалось запросить задания ddrescue: "
 
 #. English source: Reading ddrescue jobs…
 msgid "recovery_reading"
-msgstr ""
+msgstr "Чтение заданий ddrescue…"
 
 #. English source: Refresh recoveries
 msgid "recovery_refresh_button"
-msgstr ""
+msgstr "Обновить восстановления"
 
 #. English source: Refresh history
 msgid "recovery_refresh_title"
-msgstr ""
+msgstr "Обновить историю"
 
 #. English source: Recovery status
 msgid "recovery_status"
-msgstr ""
+msgstr "Состояние восстановления"
 
 #. English source: Persistent ddrescue jobs and their mapfiles.
 msgid "recovery_status_desc"
-msgstr ""
+msgstr "Постоянные задания ddrescue и их файлы mapfile."
 
 #. English source: Job summary
 msgid "recovery_summary"
-msgstr ""
+msgstr "Сводка задания"
 
 #. English source: Recovery jobs
 msgid "recovery_summary_count"
-msgstr ""
+msgstr "Задания восстановления"
 
 #. English source: Refresh
 msgid "refresh"
-msgstr ""
+msgstr "Обновить"
 
 #. English source: Refresh age inventory
 msgid "refresh_age_inventory"
-msgstr ""
+msgstr "Обновить инвентаризацию age"
 
 #. English source: Refresh history
 msgid "refresh_history"
-msgstr ""
+msgstr "Обновить историю"
 
 #. English source: Refresh inventory
 msgid "refresh_inventory"
-msgstr ""
+msgstr "Обновить инвентаризацию"
 
 #. English source: Refresh recipients
 msgid "refresh_recipients"
-msgstr ""
+msgstr "Обновить получателей"
 
 #. English source: Refresh status
 msgid "refresh_status"
-msgstr ""
+msgstr "Обновить состояние"
 
 #. English source: Action
 msgid "remote_job_action"
