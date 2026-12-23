@@ -215,12 +215,47 @@ class S3ObjectRepository:
     def _exists(self, key: str) -> bool:
         return self._head(key) is not None
 
+    def _verify_remote_object(self, key: str, expected_sha256: str, expected_size: int) -> None:
+        """Verify the actual bytes of an existing immutable object.
+
+        S3 user metadata is only an assertion supplied by the uploader; it is
+        not evidence that the object body has the advertised digest. Read the
+        body with a strict size bound before reusing an existing key.
+        """
+        try:
+            response = self.client.get_object(Bucket=self.config.bucket, Key=key)
+            body = response["Body"]
+            digest = hashlib.sha256()
+            size = 0
+            try:
+                while True:
+                    chunk = body.read(_CHUNK)
+                    if not chunk:
+                        break
+                    size += len(chunk)
+                    if size > expected_size:
+                        raise S3RepositoryError(
+                            f"existing S3 object exceeds its expected size: {key}"
+                        )
+                    digest.update(chunk)
+            finally:
+                body.close()
+        except S3RepositoryError:
+            raise
+        except Exception as exc:
+            raise S3RepositoryError(f"cannot verify existing S3 object {key}: {exc}") from exc
+        if size != expected_size or digest.hexdigest() != expected_sha256:
+            raise S3RepositoryError(
+                f"existing S3 object failed size or SHA-256 verification: {key}"
+            )
+
     def _put_file(self, path: Path, key: str, expected_sha256: str, expected_size: int) -> None:
         existing = self._head(key)
         if existing is not None:
             metadata = existing.get("Metadata", {})
             if (existing.get("ContentLength") == expected_size
                     and metadata.get("sha256") == expected_sha256):
+                self._verify_remote_object(key, expected_sha256, expected_size)
                 return
             raise S3RepositoryError(f"refusing to overwrite a different existing S3 object: {key}")
         if path.stat().st_size != expected_size:
