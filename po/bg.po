@@ -1881,47 +1881,47 @@ msgstr "Изберете валидно хранилище за файлове."
 
 #. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr ""
+msgstr "Въведете валидни идентификатори за изходния QCOW2 образ и новия образ."
 
 #. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr ""
+msgstr "Заявка за P2V импортиране…"
 
 #. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr ""
+msgstr "Въведете валиден идентификатор за стария QCOW2 образ."
 
 #. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr ""
+msgstr "Операцията P2V е приета: "
 
 #. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr ""
+msgstr "Върнатото състояние не съответства на операцията "
 
 #. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr ""
+msgstr "Операция P2V "
 
 #. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr ""
+msgstr "Операцията P2V приключи "
 
 #. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr ""
+msgstr "Заявката за напредъка на P2V е неуспешна; идентификаторът на операцията се запазва "
 
 #. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr ""
+msgstr "; повторен опит."
 
 #. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr ""
+msgstr "Изберете хранилище източник в S3 с възможност за запис."
 
 #. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr ""
+msgstr "Неуспешно стартиране на операция P2V: "
 
 #. English source: Path or URL
 msgid "path_or_url"
@@ -2085,23 +2085,23 @@ msgstr "Профили за еднократно възстановяване, �
 
 #. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr ""
+msgstr "Изберете постоянното хранилище на профила."
 
 #. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr ""
+msgstr "RAW образ на диск"
 
 #. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr ""
+msgstr "Възстановяване на проследяването на възстановяването "
 
 #. English source: Persistent repository
 msgid "profile_repository"
-msgstr ""
+msgstr "Постоянно хранилище"
 
 #. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr ""
+msgstr "Трябва да е монтирано, проверено и с възможност за запис."
 
 #. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
