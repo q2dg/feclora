@@ -33,6 +33,13 @@ class ShellValidationTests(unittest.TestCase):
         self.assertNotIn("custom fedora", gui_requirements)
         self.assertNotIn("rebuilds", gui_requirements)
 
+    def test_build_host_dependencies_have_one_source_of_truth(self):
+        installer = (ROOT / "build/install-host-deps.sh").read_text(encoding="utf-8")
+        self.assertIn("packages=(\\n  lorax\\n  lorax-lmc-virt\\n  qemu-kvm\\n  edk2-ovmf\\n  xorriso\\n  dracut\\n  gettext\\n)", installer)
+        self.assertIn('dnf install -y "${packages[@]}"', installer)
+        self.assertNotIn("host-packages.txt", installer)
+        self.assertFalse((ROOT / "build/host-packages.txt").exists())
+
     def test_privileged_shell_allowlist_matches_python_api_dispatch(self):
         helper = (ROOT / "feclora/data/feclora-api").read_text(encoding="utf-8")
         api = (ROOT / "feclora/api.py").read_text(encoding="utf-8")
