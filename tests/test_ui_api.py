@@ -72,7 +72,7 @@ class APIClientTests(unittest.TestCase):
 
     def test_root_helper_changes_to_trusted_directory_before_python_import(self):
         helper = (ROOT / "src/feclora/data/feclora-api").read_text(encoding="utf-8")
-        change_directory = helper.index("\\ncd /\\n")
+        change_directory = helper.index("\ncd /\n")
         python_exec = helper.index("exec /usr/bin/python3 -m feclora.api")
         self.assertLess(change_directory, python_exec)
 
