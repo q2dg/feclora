@@ -333,11 +333,29 @@ class DeploymentServiceCommandTests(unittest.TestCase):
             })
             journal({
                 "timestamp": "2026-11-17T00:00:02+00:00",
-                "job_id": job.job_id, "event": "job_armed", "job_state": "armed",
+                "job_id": job.job_id, "event": "client_connected",
+                "job_state": "created", "client_mac": "02:00:00:00:00:01",
+                "client_state": "connected",
             })
             journal({
                 "timestamp": "2026-11-17T00:00:03+00:00",
+                "job_id": job.job_id, "event": "client_ready",
+                "job_state": "created", "client_mac": "02:00:00:00:00:01",
+                "client_state": "ready",
+            })
+            journal({
+                "timestamp": "2026-11-17T00:00:04+00:00",
+                "job_id": job.job_id, "event": "job_armed", "job_state": "armed",
+            })
+            journal({
+                "timestamp": "2026-11-17T00:00:05+00:00",
                 "job_id": job.job_id, "event": "job_running", "job_state": "running",
+            })
+            journal({
+                "timestamp": "2026-11-17T00:00:06+00:00",
+                "job_id": job.job_id, "event": "client_running",
+                "job_state": "running", "client_mac": "02:00:00:00:00:01",
+                "client_state": "running",
             })
 
             with mock.patch(
