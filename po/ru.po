@@ -89,7 +89,7 @@ msgstr "Абсолютный путь к базовому ISO"
 
 #. English source: /absolute/path/feclora-live.iso
 msgid "cap_base_iso_hint"
-msgstr " /абсолютный/путь/feclora-live.iso"
+msgstr "/абсолютный/путь/feclora-live.iso"
 
 #. English source: Btrfs
 msgid "cap_btrfs"
