@@ -2881,63 +2881,63 @@ msgstr "Импортировать"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "Импортировать учётные данные"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "Импортировать устаревший пакет P2V"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "Исходный репозиторий для импорта"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "Установленные учётные данные"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "У выбранного репозитория нет допустимого идентификатора."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "Удалённая инвентаризация"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "Защищённый known_hosts"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "Выберите known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "Совместимость с устаревшим P2V"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "Импорт устаревших пакетов QCOW2 из файлового репозитория; экспорт устаревших пакетов в S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "Идентификатор устаревшего QCOW2"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "Локальный репозиторий"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "Управление репозиториями"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "Проверка, монтирование, размонтирование, изменение или удаление существующих определений."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "Монтировать"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
