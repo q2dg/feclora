@@ -29,7 +29,9 @@ class GettextCatalogTests(unittest.TestCase):
         self.assertEqual(set(TRANSLATION_SOURCES), codes)
         self.assertTrue(all(TRANSLATION_SOURCES[code] for code in codes))
         english_keys = set(TRANSLATION_SOURCES["en"])
-        for code in codes - {"en"}:
+        self.assertEqual(set(TRANSLATION_SOURCES["es"]), english_keys)
+        self.assertEqual(set(TRANSLATION_SOURCES["ca"]), english_keys)
+        for code in codes - {"en", "es", "ca"}:
             with self.subTest(language=code):
                 self.assertTrue(set(TRANSLATION_SOURCES[code]).issubset(english_keys))
                 self.assertNotEqual(TRANSLATION_SOURCES[code], TRANSLATION_SOURCES["en"])

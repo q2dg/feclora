@@ -667,109 +667,109 @@ msgstr "The returned status belongs to another operation; the query will be retr
 msgid "client_age_inventory_path"
 msgstr "Client age inventory path"
 
-#. English source: Autentica't i inspecciona primer la tasca del servidor.
+#. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
-msgstr "Autentica't i inspecciona primer la tasca del servidor."
+msgstr "Authenticate and inspect the Server job first."
 
-#. English source: Compressió
+#. English source: Compression
 msgid "client_compression"
-msgstr "Compressió"
+msgstr "Compression"
 
-#. English source: Escriu exactament ERASE destinació o READ destinació
+#. English source: Type exactly ERASE destination or READ destination
 msgid "client_confirmation_hint"
-msgstr "Escriu exactament ERASE destinació o READ destinació"
+msgstr "Type exactly ERASE destination or READ destination"
 
-#. English source: Confirmació exacta: {phrase}
+#. English source: Exact confirmation: {phrase}
 msgid "client_confirmation_prefix"
-msgstr "Confirmació exacta: {phrase}"
+msgstr "Exact confirmation: {phrase}"
 
-#. English source: Connexió i inspecció autenticada
+#. English source: Authenticated connection and inspection
 msgid "client_connection_group"
-msgstr "Connexió i inspecció autenticada"
+msgstr "Authenticated connection and inspection"
 
-#. English source: Inventari elegible
+#. English source: Eligible inventory
 msgid "client_eligible_inventory"
-msgstr "Inventari elegible"
+msgstr "Eligible inventory"
 
-#. English source: Xifra la imatge amb age
+#. English source: Encrypt image with age
 msgid "client_encrypt_age"
-msgstr "Xifra la imatge amb age"
+msgstr "Encrypt image with age"
 
-#. English source: Confirmació exacta
+#. English source: Exact confirmation
 msgid "client_exact_confirmation"
-msgstr "Confirmació exacta"
+msgstr "Exact confirmation"
 
-#. English source: Execució i seguiment
+#. English source: Execution and tracking
 msgid "client_execution_tracking"
-msgstr "Execució i seguiment"
+msgstr "Execution and tracking"
 
-#. English source: Clients registrats: {count}
+#. English source: Registered Clients: {count}
 msgid "client_history_count"
-msgstr "Clients registrats: {count}"
+msgstr "Registered Clients: {count}"
 
-#. English source: Clients registrats: {count} · errors d'inspecció: {errors}
+#. English source: Registered Clients: {count} · inspection errors: {errors}
 msgid "client_history_count_errors"
-msgstr "Clients registrats: {count} · errors d'inspecció: {errors}"
+msgstr "Registered Clients: {count} · inspection errors: {errors}"
 
-#. English source: Historial de clients
+#. English source: Client history
 msgid "client_history_title"
-msgstr "Historial de clients"
+msgstr "Client history"
 
-#. English source: Identitat i detalls autenticats
+#. English source: Authenticated identity and details
 msgid "client_identity_details"
-msgstr "Identitat i detalls autenticats"
+msgstr "Authenticated identity and details"
 
-#. English source: Confirma explícitament IGMP i la xarxa aïllada abans d'iniciar l'operació multicast.
+#. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
 msgid "client_igmp_required"
-msgstr "Confirma explícitament IGMP i la xarxa aïllada abans d'iniciar l'operació multicast."
+msgstr "Explicitly confirm IGMP and the isolated network before starting multicast."
 
-#. English source: Xifratge de la imatge
+#. English source: Image encryption
 msgid "client_image_encryption"
-msgstr "Xifratge de la imatge"
+msgstr "Image encryption"
 
-#. English source: Inspecciona primer la tasca remota…
+#. English source: Inspect the remote job first…
 msgid "client_inspect_first"
-msgstr "Inspecciona primer la tasca remota…"
+msgstr "Inspect the remote job first…"
 
-#. English source: Autentica TLS i inspecciona la tasca
+#. English source: Authenticate TLS and inspect job
 msgid "client_inspect_server"
-msgstr "Autentica TLS i inspecciona la tasca"
+msgstr "Authenticate TLS and inspect job"
 
-#. English source: Errors d'inspecció
+#. English source: Inspection errors
 msgid "client_inspection_errors"
-msgstr "Errors d'inspecció"
+msgstr "Inspection errors"
 
-#. English source: S'està esperant la inspecció autenticada…
+#. English source: Waiting for authenticated inspection…
 msgid "client_inspection_waiting"
-msgstr "S'està esperant la inspecció autenticada…"
+msgstr "Waiting for authenticated inspection…"
 
-#. English source: S'estan consultant les interfícies IPv4 actives…
+#. English source: Loading active IPv4 interfaces…
 msgid "client_interfaces_loading"
-msgstr "S'estan consultant les interfícies IPv4 actives…"
+msgstr "Loading active IPv4 interfaces…"
 
-#. English source: El servidor no ha retornat una definició de tasca vàlida.
+#. English source: The Server did not return a valid job definition.
 msgid "client_invalid_job_definition"
-msgstr "El servidor no ha retornat una definició de tasca vàlida."
+msgstr "The Server did not return a valid job definition."
 
 #. English source: Client inventory
 msgid "client_inventory"
 msgstr "Client inventory"
 
-#. English source: S'està consultant l'inventari local…
+#. English source: Querying local inventory…
 msgid "client_inventory_querying"
-msgstr "S'està consultant l'inventari local…"
+msgstr "Querying local inventory…"
 
-#. English source: Dispositius locals: {devices} · volums LVM elegibles: {volumes} · interfícies actives: {interfaces}
+#. English source: Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}
 msgid "client_inventory_summary"
-msgstr "Dispositius locals: {devices} · volums LVM elegibles: {volumes} · interfícies actives: {interfaces}"
+msgstr "Local devices: {devices} · eligible LVM volumes: {volumes} · active interfaces: {interfaces}"
 
-#. English source: Identificador de la tasca
+#. English source: Job identifier
 msgid "client_job_identifier"
-msgstr "Identificador de la tasca"
+msgstr "Job identifier"
 
-#. English source: UUID del DeploymentJob
+#. English source: DeploymentJob UUID
 msgid "client_job_uuid_hint"
-msgstr "UUID del DeploymentJob"
+msgstr "DeploymentJob UUID"
 
 #. English source: Client jobs
 msgid "client_jobs"
@@ -779,145 +779,145 @@ msgstr "Client jobs"
 msgid "client_limit"
 msgstr "Client limit"
 
-#. English source: Interfície IPv4 local
+#. English source: Local IPv4 interface
 msgid "client_local_interface"
-msgstr "Interfície IPv4 local"
+msgstr "Local IPv4 interface"
 
-#. English source: Destinació local
+#. English source: Local destination
 msgid "client_local_target"
-msgstr "Destinació local"
+msgstr "Local destination"
 
-#. English source: Confirmo multicast en una xarxa aïllada amb IGMP verificat
+#. English source: I confirm multicast on an isolated network with verified IGMP
 msgid "client_multicast_ack"
-msgstr "Confirmo multicast en una xarxa aïllada amb IGMP verificat"
+msgstr "I confirm multicast on an isolated network with verified IGMP"
 
-#. English source: Només en una xarxa aïllada amb IGMP verificat
+#. English source: Only on an isolated network with verified IGMP
 msgid "client_multicast_hint"
-msgstr "Només en una xarxa aïllada amb IGMP verificat"
+msgstr "Only on an isolated network with verified IGMP"
 
-#. English source: La tasca multicast requereix confirmació explícita d'IGMP/xarxa aïllada.
+#. English source: Multicast requires explicit IGMP/isolated-network confirmation.
 msgid "client_multicast_start_requires_igmp"
-msgstr "La tasca multicast requereix confirmació explícita d'IGMP/xarxa aïllada."
+msgstr "Multicast requires explicit IGMP/isolated-network confirmation."
 
-#. English source: Sense inspecció autenticada.
+#. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
-msgstr "Sense inspecció autenticada."
+msgstr "No authenticated inspection."
 
-#. English source: Sense xifratge
+#. English source: No encryption
 msgid "client_no_encryption"
-msgstr "Sense xifratge"
+msgstr "No encryption"
 
-#. English source: No s'ha iniciat cap tasca.
+#. English source: No job has been started.
 msgid "client_not_started"
-msgstr "No s'ha iniciat cap tasca."
+msgstr "No job has been started."
 
-#. English source: L'operació del client no s'ha completat: 
+#. English source: Client operation did not complete: 
 msgid "client_operation_failed_prefix"
-msgstr "L'operació del client no s'ha completat: "
+msgstr "Client operation did not complete: "
 
-#. English source: Inspecció TLS del servidor, selecció segura de destinació local i execució/seguiment del client.
+#. English source: TLS inspection of the Server, safe local destination selection, and Client execution and tracking.
 msgid "client_page_description"
-msgstr "Inspecció TLS del servidor, selecció segura de destinació local i execució/seguiment del client."
+msgstr "TLS inspection of the Server, safe local destination selection, and Client execution and tracking."
 
-#. English source: Consulta l'estat del client
+#. English source: Query Client status
 msgid "client_query_status"
-msgstr "Consulta l'estat del client"
+msgstr "Query Client status"
 
-#. English source: S'estan consultant els clients…
+#. English source: Querying Clients…
 msgid "client_querying"
-msgstr "S'estan consultant els clients…"
+msgstr "Querying Clients…"
 
-#. English source: Actualitza
+#. English source: Refresh
 msgid "client_refresh"
-msgstr "Actualitza"
+msgstr "Refresh"
 
-#. English source: Actualitza l'historial de clients
+#. English source: Refresh Client history
 msgid "client_refresh_history"
-msgstr "Actualitza l'historial de clients"
+msgstr "Refresh Client history"
 
-#. English source: Resultat
+#. English source: Result
 msgid "client_result"
-msgstr "Resultat"
+msgstr "Result"
 
-#. English source: Selecciona un mètode de compressió vàlid.
+#. English source: Select a valid compression method.
 msgid "client_select_compression"
-msgstr "Selecciona un mètode de compressió vàlid."
+msgstr "Select a valid compression method."
 
-#. English source: Selecciona una interfície IPv4 activa…
+#. English source: Select an active IPv4 interface…
 msgid "client_select_interface"
-msgstr "Selecciona una interfície IPv4 activa…"
+msgstr "Select an active IPv4 interface…"
 
-#. English source: Selecciona una destinació local…
+#. English source: Select local destination…
 msgid "client_select_local_target"
-msgstr "Selecciona una destinació local…"
+msgstr "Select local destination…"
 
-#. English source: Selecciona una destinació local després d'inspeccionar el servidor
+#. English source: Select a local destination after inspecting the Server
 msgid "client_select_target_after_inspection"
-msgstr "Selecciona una destinació local després d'inspeccionar el servidor"
+msgstr "Select a local destination after inspecting the Server"
 
-#. English source: Selecciona una destinació local i una interfície IPv4 activa.
+#. English source: Select a local destination and an active IPv4 interface.
 msgid "client_select_target_interface"
-msgstr "Selecciona una destinació local i una interfície IPv4 activa."
+msgstr "Select a local destination and an active IPv4 interface."
 
-#. English source: Servidor Feclora
+#. English source: Feclora Server
 msgid "client_server"
-msgstr "Servidor Feclora"
+msgstr "Feclora Server"
 
-#. English source: Amfitrió o adreça del servidor Feclora
+#. English source: Feclora Server host or address
 msgid "client_server_hint"
-msgstr "Amfitrió o adreça del servidor Feclora"
+msgstr "Feclora Server host or address"
 
-#. English source: Inspecció del servidor
+#. English source: Server inspection
 msgid "client_server_inspection"
-msgstr "Inspecció del servidor"
+msgstr "Server inspection"
 
-#. English source: Indica el servidor, l'UUID i una interfície IPv4 activa.
+#. English source: Enter the Server, job UUID and an active IPv4 interface.
 msgid "client_server_job_interface_required"
-msgstr "Indica el servidor, l'UUID i una interfície IPv4 activa."
+msgstr "Enter the Server, job UUID and an active IPv4 interface."
 
-#. English source: Inicia l'operació del client
+#. English source: Start Client operation
 msgid "client_start_operation"
-msgstr "Inicia l'operació del client"
+msgstr "Start Client operation"
 
-#. English source: S'està iniciant el client; el backend tornarà a comprovar la identitat, la destinació i la confirmació…
+#. English source: Starting Client; the backend will re-check identity, destination and confirmation…
 msgid "client_starting"
-msgstr "S'està iniciant el client; el backend tornarà a comprovar la identitat, la destinació i la confirmació…"
+msgstr "Starting Client; the backend will re-check identity, destination and confirmation…"
 
-#. English source: Estat
+#. English source: Status
 msgid "client_status"
-msgstr "Estat"
+msgstr "Status"
 
-#. English source: S'està consultant l'estat del client…
+#. English source: Querying Client status…
 msgid "client_status_querying"
-msgstr "S'està consultant l'estat del client…"
+msgstr "Querying Client status…"
 
 #. English source: Client
 msgid "client_table_client"
 msgstr "Client"
 
-#. English source: Tasca
+#. English source: Job
 msgid "client_table_job"
-msgstr "Tasca"
+msgstr "Job"
 
-#. English source: Estat
+#. English source: State
 msgid "client_table_state"
-msgstr "Estat"
+msgstr "State"
 
-#. English source: TLS i identitat del servidor verificats; no s'ha iniciat cap operació.
+#. English source: Server TLS and identity verified; no operation was started.
 msgid "client_tls_verified_no_start"
-msgstr "TLS i identitat del servidor verificats; no s'ha iniciat cap operació."
+msgstr "Server TLS and identity verified; no operation was started."
 
-#. English source: S'està verificant TLS i la identitat del servidor…
+#. English source: Verifying TLS and Server identity…
 msgid "client_tls_verifying"
-msgstr "S'està verificant TLS i la identitat del servidor…"
+msgstr "Verifying TLS and Server identity…"
 
-#. English source: Transferència i protecció
+#. English source: Transfer and protection
 msgid "client_transfer_protection"
-msgstr "Transferència i protecció"
+msgstr "Transfer and protection"
 
-#. English source: Escriu exactament: 
+#. English source: Type exactly: 
 msgid "client_type_confirmation"
-msgstr "Escriu exactament: "
+msgstr "Type exactly: "
 
 #. English source: Configuration status
 msgid "configuration_status"
@@ -1059,297 +1059,297 @@ msgstr "HTTP/HTTPS URL"
 msgid "http_port"
 msgstr "HTTP port"
 
-#. English source: Indica una ruta absoluta de fitxer dins de la imatge.
+#. English source: Enter an absolute file path inside the image.
 msgid "image_absolute_path_required"
-msgstr "Indica una ruta absoluta de fitxer dins de la imatge."
+msgstr "Enter an absolute file path inside the image."
 
-#. English source: Explora el filesystem d'una partició verificada i desa fitxers a ~/Downloads.
+#. English source: Explore a verified partition filesystem and save files in ~/Downloads.
 msgid "image_browse_desc"
-msgstr "Explora el filesystem d'una partició verificada i desa fitxers a ~/Downloads."
+msgstr "Explore a verified partition filesystem and save files in ~/Downloads."
 
-#. English source: Explora el directori
+#. English source: Browse directory
 msgid "image_browse_directory"
-msgstr "Explora el directori"
+msgstr "Browse directory"
 
-#. English source: No s'ha pogut explorar la imatge: 
+#. English source: Could not browse image: 
 msgid "image_browse_error_prefix"
-msgstr "No s'ha pogut explorar la imatge: "
+msgstr "Could not browse image: "
 
-#. English source: Exploració i descàrrega
+#. English source: Browsing and download
 msgid "image_browse_group"
-msgstr "Exploració i descàrrega"
+msgstr "Browsing and download"
 
-#. English source: Exploració
+#. English source: Browsing
 msgid "image_browsing"
-msgstr "Exploració"
+msgstr "Browsing"
 
-#. English source: Cancel·lació
+#. English source: Cancellation
 msgid "image_cancel"
-msgstr "Cancel·lació"
+msgstr "Cancellation"
 
-#. English source: Cancel·la l'extracció
+#. English source: Cancel extraction
 msgid "image_cancel_extraction"
-msgstr "Cancel·la l'extracció"
+msgstr "Cancel extraction"
 
-#. English source: Repositori i imatge
+#. English source: Repository and image
 msgid "image_catalog_group"
-msgstr "Repositori i imatge"
+msgstr "Repository and image"
 
-#. English source: Selecciona el repositori i una imatge de disc disponible.
+#. English source: Select a repository and an available disk image.
 msgid "image_catalog_group_desc"
-msgstr "Selecciona el repositori i una imatge de disc disponible."
+msgstr "Select a repository and an available disk image."
 
-#. English source: No s'ha pogut carregar el catàleg
+#. English source: Could not load catalog
 msgid "image_catalog_load_error"
-msgstr "No s'ha pogut carregar el catàleg"
+msgstr "Could not load catalog"
 
-#. English source: Comprova el repositori i torna'l a seleccionar per reintentar-ho.
+#. English source: Check the repository and select it again to retry.
 msgid "image_catalog_load_error_desc"
-msgstr "Comprova el repositori i torna'l a seleccionar per reintentar-ho."
+msgstr "Check the repository and select it again to retry."
 
-#. English source: Imatge de disc
+#. English source: Disk image
 msgid "image_disk_image"
-msgstr "Imatge de disc"
+msgstr "Disk image"
 
-#. English source: Descarrega a ~/Downloads
+#. English source: Download to ~/Downloads
 msgid "image_download"
-msgstr "Descarrega a ~/Downloads"
+msgstr "Download to ~/Downloads"
 
-#. English source: El backend ha retornat dades de descàrrega no vàlides.
+#. English source: The backend returned invalid download data.
 msgid "image_download_data_invalid"
-msgstr "El backend ha retornat dades de descàrrega no vàlides."
+msgstr "The backend returned invalid download data."
 
-#. English source: No s'ha pogut descarregar el fitxer: 
+#. English source: Could not download file: 
 msgid "image_download_error_prefix"
-msgstr "No s'ha pogut descarregar el fitxer: "
+msgstr "Could not download file: "
 
-#. English source: No s'ha pogut desar el fitxer: 
+#. English source: Could not save file: 
 msgid "image_download_save_failed_prefix"
-msgstr "No s'ha pogut desar el fitxer: "
+msgstr "Could not save file: "
 
-#. English source: (directori buit)
+#. English source: (empty directory)
 msgid "image_empty_directory"
-msgstr "(directori buit)"
+msgstr "(empty directory)"
 
-#. English source: Extreu la partició com a imatge
+#. English source: Extract partition as image
 msgid "image_extract_partition"
-msgstr "Extreu la partició com a imatge"
+msgstr "Extract partition as image"
 
-#. English source: L'extracció no admet repositoris de només lectura.
+#. English source: Extraction does not support read-only repositories.
 msgid "image_extract_readonly"
-msgstr "L'extracció no admet repositoris de només lectura."
+msgstr "Extraction does not support read-only repositories."
 
-#. English source: L'extracció en un repositori de fitxers requereix muntatge i identitat verificats.
+#. English source: Extraction to a file repository requires a verified mount and identity.
 msgid "image_extract_remote_unverified"
-msgstr "L'extracció en un repositori de fitxers requereix muntatge i identitat verificats."
+msgstr "Extraction to a file repository requires a verified mount and identity."
 
-#. English source: Extracció acceptada: 
+#. English source: Extraction accepted: 
 msgid "image_extraction_accepted"
-msgstr "Extracció acceptada: "
+msgstr "Extraction accepted: "
 
-#. English source: Extreu una partició com a imatge en un repositori muntat, verificat i amb permisos d'escriptura.
+#. English source: Extract a partition as an image into a mounted, verified and writable repository.
 msgid "image_extraction_desc"
-msgstr "Extreu una partició com a imatge en un repositori muntat, verificat i amb permisos d'escriptura."
+msgstr "Extract a partition as an image into a mounted, verified and writable repository."
 
-#. English source: Extracció de particions
+#. English source: Partition extraction
 msgid "image_extraction_group"
-msgstr "Extracció de particions"
+msgstr "Partition extraction"
 
-#. English source: Extracció 
+#. English source: Extraction 
 msgid "image_extraction_status_prefix"
-msgstr "Extracció "
+msgstr "Extraction "
 
-#. English source: Extracció 
+#. English source: Extraction 
 msgid "image_extraction_terminal_prefix"
-msgstr "Extracció "
+msgstr "Extraction "
 
-#. English source: /ruta/al/fitxer
+#. English source: /path/to/file
 msgid "image_file_path_hint"
-msgstr "/ruta/al/fitxer"
+msgstr "/path/to/file"
 
-#. English source: Fitxer desat: 
+#. English source: File saved: 
 msgid "image_file_saved_prefix"
-msgstr "Fitxer desat: "
+msgstr "File saved: "
 
-#. English source: Inspecciona la taula de particions
+#. English source: Inspect partition table
 msgid "image_inspect_partition_table"
-msgstr "Inspecciona la taula de particions"
+msgstr "Inspect partition table"
 
-#. English source: Inspecciona la imatge de disc seleccionada abans de continuar.
+#. English source: Inspect the selected disk image before continuing.
 msgid "image_inspect_selected_first"
-msgstr "Inspecciona la imatge de disc seleccionada abans de continuar."
+msgstr "Inspect the selected disk image before continuing."
 
-#. English source: Inspecció de l'estructura
+#. English source: Structure inspection
 msgid "image_inspect_structure"
-msgstr "Inspecció de l'estructura"
+msgstr "Structure inspection"
 
-#. English source: Inspecció i verificació
+#. English source: Inspection and verification
 msgid "image_inspection_group"
-msgstr "Inspecció i verificació"
+msgstr "Inspection and verification"
 
-#. English source: Verifica el manifest, la taula de particions i els hashes de la imatge.
+#. English source: Verify the manifest, partition table and image hashes.
 msgid "image_inspection_group_desc"
-msgstr "Verifica el manifest, la taula de particions i els hashes de la imatge."
+msgstr "Verify the manifest, partition table and image hashes."
 
-#. English source: Verificació de la integritat
+#. English source: Integrity verification
 msgid "image_integrity"
-msgstr "Verificació de la integritat"
+msgstr "Integrity verification"
 
-#. English source: {message} · {partitions} particions · {bytes} bytes · sector lògic {sector} bytes
+#. English source: {message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes
 msgid "image_layout_summary"
-msgstr "{message} · {partitions} particions · {bytes} bytes · sector lògic {sector} bytes"
+msgstr "{message} · {partitions} partitions · {bytes} bytes · logical sector {sector} bytes"
 
-#. English source: S'està carregant el catàleg
+#. English source: Loading catalog
 msgid "image_loading_catalog"
-msgstr "S'està carregant el catàleg"
+msgstr "Loading catalog"
 
-#. English source: S'estan consultant les imatges disponibles al repositori seleccionat.
+#. English source: Querying available images in the selected repository.
 msgid "image_loading_catalog_desc"
-msgstr "S'estan consultant les imatges disponibles al repositori seleccionat."
+msgstr "Querying available images in the selected repository."
 
-#. English source: S'estan carregant les imatges de disc…
+#. English source: Loading disk images…
 msgid "image_loading_images"
-msgstr "S'estan carregant les imatges de disc…"
+msgstr "Loading disk images…"
 
-#. English source: S'estan carregant els repositoris…
+#. English source: Loading repositories…
 msgid "image_loading_repositories"
-msgstr "S'estan carregant els repositoris…"
+msgstr "Loading repositories…"
 
-#. English source: Repositori local
+#. English source: Local repository
 msgid "image_local_repository"
-msgstr "Repositori local"
+msgstr "Local repository"
 
-#. English source: El backend no ha retornat operation_id.
+#. English source: The backend did not return operation_id.
 msgid "image_missing_operation_id"
-msgstr "El backend no ha retornat operation_id."
+msgstr "The backend did not return operation_id."
 
-#. English source: No hi ha imatges de disc
+#. English source: No disk images
 msgid "image_no_disk_images"
-msgstr "No hi ha imatges de disc"
+msgstr "No disk images"
 
-#. English source: Aquest repositori encara no conté imatges de disc inspeccionables.
+#. English source: This repository does not yet contain inspectable disk images.
 msgid "image_no_disk_images_desc"
-msgstr "Aquest repositori encara no conté imatges de disc inspeccionables."
+msgstr "This repository does not yet contain inspectable disk images."
 
-#. English source: No hi ha imatges disponibles
+#. English source: No images available
 msgid "image_no_images_available"
-msgstr "No hi ha imatges disponibles"
+msgstr "No images available"
 
-#. English source: L'operació d'imatge ha fallat: 
+#. English source: Image operation failed: 
 msgid "image_operation_failed_prefix"
-msgstr "L'operació d'imatge ha fallat: "
+msgstr "Image operation failed: "
 
-#. English source: Estat de l'operació
+#. English source: Operation status
 msgid "image_operation_status"
-msgstr "Estat de l'operació"
+msgstr "Operation status"
 
-#. English source: Inspecció verificada d'imatges de disc, exploració de fitxers i extracció de particions.
+#. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr "Inspecció verificada d'imatges de disc, exploració de fitxers i extracció de particions."
+msgstr "Verified disk-image inspection, filesystem browsing and partition extraction."
 
-#. English source: Partició
+#. English source: Partition
 msgid "image_partition"
-msgstr "Partició"
+msgstr "Partition"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
 msgstr "{partition} · {filesystem} · {path}"
 
-#. English source: Ruta dins del filesystem
+#. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr "Ruta dins del filesystem"
+msgstr "Path inside filesystem"
 
-#. English source: No s'ha pogut consultar el progrés; la tasca conserva el seu ID: 
+#. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
-msgstr "No s'ha pogut consultar el progrés; la tasca conserva el seu ID: "
+msgstr "Could not query progress; the job retains its ID: "
 
-#. English source: només lectura
+#. English source: read-only
 msgid "image_read_only_suffix"
-msgstr "només lectura"
+msgstr "read-only"
 
-#. English source: S'està recuperant el seguiment de l'extracció 
+#. English source: Recovering extraction tracking 
 msgid "image_recover_tracking_prefix"
-msgstr "S'està recuperant el seguiment de l'extracció "
+msgstr "Recovering extraction tracking "
 
-#. English source: Repositori
+#. English source: Repository
 msgid "image_repository"
-msgstr "Repositori"
+msgstr "Repository"
 
-#. English source: No s'ha pogut consultar el repositori seleccionat: 
+#. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
-msgstr "No s'ha pogut consultar el repositori seleccionat: "
+msgstr "Could not query the selected repository: "
 
-#. English source: S'està sol·licitant l'extracció de la partició…
+#. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr "S'està sol·licitant l'extracció de la partició…"
+msgstr "Requesting partition extraction…"
 
-#. English source: Resultat i activitat
+#. English source: Result and activity
 msgid "image_result_activity"
-msgstr "Resultat i activitat"
+msgstr "Result and activity"
 
-#. English source: Estat de les operacions i contingut del directori inspeccionat.
+#. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr "Estat de les operacions i contingut del directori inspeccionat."
+msgstr "Status of operations and contents of the inspected directory."
 
 #. English source: S3
 msgid "image_s3_suffix"
 msgstr "S3"
 
-#. English source: Descàrrega segura
+#. English source: Safe download
 msgid "image_safe_download"
-msgstr "Descàrrega segura"
+msgstr "Safe download"
 
-#. English source: Selecciona una imatge de disc.
+#. English source: Select a disk image.
 msgid "image_select_image"
-msgstr "Selecciona una imatge de disc."
+msgstr "Select a disk image."
 
-#. English source: Selecciona una partició…
+#. English source: Select a partition…
 msgid "image_select_partition"
-msgstr "Selecciona una partició…"
+msgstr "Select a partition…"
 
-#. English source: Inspecciona primer la imatge…
+#. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr "Inspecciona primer la imatge…"
+msgstr "Inspect the image first…"
 
-#. English source: Selecciona una partició de la taula verificada.
+#. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr "Selecciona una partició de la taula verificada."
+msgstr "Select a partition from the verified table."
 
-#. English source: Fitxer d'origen (ruta absoluta)
+#. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr "Fitxer d'origen (ruta absoluta)"
+msgstr "Source file (absolute path)"
 
-#. English source: Inicia l'extracció
+#. English source: Start extraction
 msgid "image_start_extraction"
-msgstr "Inicia l'extracció"
+msgstr "Start extraction"
 
-#. English source: L'estat consultat no correspon a l'extracció {operation_id}; es tornarà a consultar.
+#. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr "L'estat consultat no correspon a l'extracció {operation_id}; es tornarà a consultar."
+msgstr "The queried status does not correspond to extraction {operation_id}; the query will be retried."
 
-#. English source: L'estat retornat pertany a una altra operació.
+#. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr "L'estat retornat pertany a una altra operació."
+msgstr "The returned status belongs to another operation."
 
-#. English source: Resultat de la verificació: 
+#. English source: Verification result: 
 msgid "image_verification_result_prefix"
-msgstr "Resultat de la verificació: "
+msgstr "Verification result: "
 
-#. English source: Taula verificada
+#. English source: Verified table
 msgid "image_verified_table"
-msgstr "Taula verificada"
+msgstr "Verified table"
 
-#. English source: S'estan verificant tots els artefactes i els seus hashes…
+#. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
-msgstr "S'estan verificant tots els artefactes i els seus hashes…"
+msgstr "Verifying all artifacts and hashes…"
 
-#. English source: Verifica la integritat completa
+#. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr "Verifica la integritat completa"
+msgstr "Verify full integrity"
 
-#. English source: S'està verificant el manifest i la taula de particions…
+#. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
-msgstr "S'està verificant el manifest i la taula de particions…"
+msgstr "Verifying manifest and partition table…"
 
 #. English source: Images
 msgid "images"
@@ -1499,105 +1499,105 @@ msgstr "Multicast"
 msgid "network"
 msgstr "Network"
 
-#. English source: Perfil actiu de NetworkManager
+#. English source: Active NetworkManager profile
 msgid "network_active_profile"
-msgstr "Perfil actiu de NetworkManager"
+msgstr "Active NetworkManager profile"
 
-#. English source: Adreça IPv4
+#. English source: IPv4 address
 msgid "network_address"
-msgstr "Adreça IPv4"
+msgstr "IPv4 address"
 
-#. English source: Perfil aplicat i verificat; checkpoint confirmat.
+#. English source: Profile applied and verified; checkpoint confirmed.
 msgid "network_applied_verified"
-msgstr "Perfil aplicat i verificat; checkpoint confirmat."
+msgstr "Profile applied and verified; checkpoint confirmed."
 
-#. English source: S'està aplicant el perfil amb un checkpoint de 120 segons…
+#. English source: Applying profile with a 120-second checkpoint…
 msgid "network_apply_checkpoint"
-msgstr "S'està aplicant el perfil amb un checkpoint de 120 segons…"
+msgstr "Applying profile with a 120-second checkpoint…"
 
-#. English source: Aplica la configuració (rollback automàtic si falla)
+#. English source: Apply configuration (automatic rollback on failure)
 msgid "network_apply_rollback"
-msgstr "Aplica la configuració (rollback automàtic si falla)"
+msgstr "Apply configuration (automatic rollback on failure)"
 
-#. English source: Adreça IPv4 actualment associada
+#. English source: Currently associated IPv4 address
 msgid "network_associated_ipv4"
-msgstr "Adreça IPv4 actualment associada"
+msgstr "Currently associated IPv4 address"
 
-#. English source: Automàtica (DHCP)
+#. English source: Automatic (DHCP)
 msgid "network_dhcp_auto"
-msgstr "Automàtica (DHCP)"
+msgstr "Automatic (DHCP)"
 
-#. English source: DNS IPv4 separats per comes
+#. English source: Comma-separated IPv4 DNS servers
 msgid "network_dns_comma_separated"
-msgstr "DNS IPv4 separats per comes"
+msgstr "Comma-separated IPv4 DNS servers"
 
-#. English source: Passarel·la IPv4 (opcional)
+#. English source: IPv4 gateway (optional)
 msgid "network_gateway_optional"
-msgstr "Passarel·la IPv4 (opcional)"
+msgstr "IPv4 gateway (optional)"
 
-#. English source: Adreça, prefix, passarel·la o DNS no vàlid: 
+#. English source: Invalid address, prefix, gateway or DNS: 
 msgid "network_invalid_address_settings_prefix"
-msgstr "Adreça, prefix, passarel·la o DNS no vàlid: "
+msgstr "Invalid address, prefix, gateway or DNS: "
 
-#. English source: Selecciona un perfil actiu i configura DHCP o una adreça estàtica.
+#. English source: Select an active profile and configure DHCP or a static address.
 msgid "network_ipv4_description"
-msgstr "Selecciona un perfil actiu i configura DHCP o una adreça estàtica."
+msgstr "Select an active profile and configure DHCP or a static address."
 
-#. English source: Connexió IPv4
+#. English source: IPv4 connection
 msgid "network_ipv4_group"
-msgstr "Connexió IPv4"
+msgstr "IPv4 connection"
 
-#. English source: Manual (IPv4 estàtica)
+#. English source: Manual (static IPv4)
 msgid "network_manual_static"
-msgstr "Manual (IPv4 estàtica)"
+msgstr "Manual (static IPv4)"
 
-#. English source: Mètode IPv4
+#. English source: IPv4 method
 msgid "network_method"
-msgstr "Mètode IPv4"
+msgstr "IPv4 method"
 
 #. English source: Network mode
 msgid "network_mode"
 msgstr "Network mode"
 
-#. English source: No s'ha pogut completar l'operació de xarxa: 
+#. English source: Network operation could not be completed: 
 msgid "network_operation_failed_prefix"
-msgstr "No s'ha pogut completar l'operació de xarxa: "
+msgstr "Network operation could not be completed: "
 
-#. English source: Configuració IPv4 dels perfils actius de NetworkManager, protegida per checkpoint i rollback automàtic.
+#. English source: IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback.
 msgid "network_page_description"
-msgstr "Configuració IPv4 dels perfils actius de NetworkManager, protegida per checkpoint i rollback automàtic."
+msgstr "IPv4 configuration for active NetworkManager profiles, protected by checkpoint and automatic rollback."
 
-#. English source: Prefix CIDR (1–32)
+#. English source: CIDR prefix (1–32)
 msgid "network_prefix_cidr"
-msgstr "Prefix CIDR (1–32)"
+msgstr "CIDR prefix (1–32)"
 
-#. English source: El prefix ha d'estar entre 1 i 32.
+#. English source: The prefix must be between 1 and 32.
 msgid "network_prefix_range_error"
-msgstr "El prefix ha d'estar entre 1 i 32."
+msgstr "The prefix must be between 1 and 32."
 
-#. English source: El perfil ha d'estar actiu i coincidir amb la interfície seleccionada.
+#. English source: The profile must be active and match the selected interface.
 msgid "network_profile_active_match"
-msgstr "El perfil ha d'estar actiu i coincidir amb la interfície seleccionada."
+msgstr "The profile must be active and match the selected interface."
 
-#. English source: S'estan carregant els perfils…
+#. English source: Loading profiles…
 msgid "network_profiles_loading"
-msgstr "S'estan carregant els perfils…"
+msgstr "Loading profiles…"
 
-#. English source: Selecciona una interfície i una adreça…
+#. English source: Select an interface and address…
 msgid "network_select_interface"
-msgstr "Selecciona una interfície i una adreça…"
+msgstr "Select an interface and address…"
 
-#. English source: Selecciona una interfície i una adreça…
+#. English source: Select interface and address…
 msgid "network_select_interface_address"
-msgstr "Selecciona una interfície i una adreça…"
+msgstr "Select interface and address…"
 
-#. English source: Selecciona un perfil actiu…
+#. English source: Select an active profile…
 msgid "network_select_profile"
-msgstr "Selecciona un perfil actiu…"
+msgstr "Select an active profile…"
 
-#. English source: Selecciona un perfil actiu i una adreça IPv4 de la seva interfície.
+#. English source: Select an active profile and an IPv4 address on its interface.
 msgid "network_select_profile_active"
-msgstr "Selecciona un perfil actiu i una adreça IPv4 de la seva interfície."
+msgstr "Select an active profile and an IPv4 address on its interface."
 
 #. English source: No publication requested.
 msgid "no_publication_requested"
@@ -1863,65 +1863,65 @@ msgstr "Overview"
 msgid "overview_description"
 msgstr "System status, role configuration and local services."
 
-#. English source: . S'està consultant el progrés…
+#. English source: . Checking progress…
 msgid "p2v_checking_progress"
-msgstr ". S'està consultant el progrés…"
+msgstr ". Checking progress…"
 
-#. English source: Selecciona un repositori de destinació vàlid.
+#. English source: Select a valid destination repository.
 msgid "p2v_destination_required"
-msgstr "Selecciona un repositori de destinació vàlid."
+msgstr "Select a valid destination repository."
 
-#. English source: S'està sol·licitant l'exportació P2V des de S3…
+#. English source: Requesting P2V export from S3…
 msgid "p2v_export_starting"
-msgstr "S'està sol·licitant l'exportació P2V des de S3…"
+msgstr "Requesting P2V export from S3…"
 
-#. English source: Selecciona un repositori de fitxers vàlid.
+#. English source: Select a valid file repository.
 msgid "p2v_file_repository_required"
-msgstr "Selecciona un repositori de fitxers vàlid."
+msgstr "Select a valid file repository."
 
-#. English source: Indica identificadors vàlids per a la imatge QCOW2 d'origen i la nova imatge.
+#. English source: Enter valid IDs for the source QCOW2 image and the new image.
 msgid "p2v_image_ids_required"
-msgstr "Indica identificadors vàlids per a la imatge QCOW2 d'origen i la nova imatge."
+msgstr "Enter valid IDs for the source QCOW2 image and the new image."
 
-#. English source: S'està sol·licitant la importació P2V…
+#. English source: Requesting P2V import…
 msgid "p2v_import_starting"
-msgstr "S'està sol·licitant la importació P2V…"
+msgstr "Requesting P2V import…"
 
-#. English source: Indica un identificador QCOW2 heretat vàlid.
+#. English source: Enter a valid legacy QCOW2 image ID.
 msgid "p2v_legacy_image_id_required"
-msgstr "Indica un identificador QCOW2 heretat vàlid."
+msgstr "Enter a valid legacy QCOW2 image ID."
 
-#. English source: Operació P2V acceptada: 
+#. English source: P2V operation accepted: 
 msgid "p2v_operation_accepted"
-msgstr "Operació P2V acceptada: "
+msgstr "P2V operation accepted: "
 
-#. English source: L'estat consultat no correspon a l'operació 
+#. English source: The returned status does not match operation 
 msgid "p2v_operation_mismatch"
-msgstr "L'estat consultat no correspon a l'operació "
+msgstr "The returned status does not match operation "
 
-#. English source: Operació P2V 
+#. English source: P2V operation 
 msgid "p2v_operation_status_prefix"
-msgstr "Operació P2V "
+msgstr "P2V operation "
 
-#. English source: Operació P2V 
+#. English source: P2V operation 
 msgid "p2v_operation_terminal_prefix"
-msgstr "Operació P2V "
+msgstr "P2V operation "
 
-#. English source: No s'ha pogut consultar el progrés P2V; es conserva l'ID 
+#. English source: Could not query P2V progress; retaining operation ID 
 msgid "p2v_progress_error"
-msgstr "No s'ha pogut consultar el progrés P2V; es conserva l'ID "
+msgstr "Could not query P2V progress; retaining operation ID "
 
-#. English source: ; es tornarà a provar.
+#. English source: ; retrying.
 msgid "p2v_retrying"
-msgstr "; es tornarà a provar."
+msgstr "; retrying."
 
-#. English source: Selecciona un repositori S3 d'origen amb permisos d'escriptura.
+#. English source: Select a writable S3 source repository.
 msgid "p2v_s3_source_required"
-msgstr "Selecciona un repositori S3 d'origen amb permisos d'escriptura."
+msgstr "Select a writable S3 source repository."
 
-#. English source: No s'ha pogut iniciar l'operació P2V: 
+#. English source: Could not start P2V operation: 
 msgid "p2v_start_error"
-msgstr "No s'ha pogut iniciar l'operació P2V: "
+msgstr "Could not start P2V operation: "
 
 #. English source: Path or URL
 msgid "path_or_url"
@@ -1939,245 +1939,245 @@ msgstr "Prepare TLS identity"
 msgid "privileged_api_status"
 msgstr "Status queried through the privileged API"
 
-#. English source: disponible
+#. English source: available
 msgid "profile_available"
-msgstr "disponible"
+msgstr "available"
 
-#. English source: El backend no ha retornat operation_id.
+#. English source: The backend did not return operation_id.
 msgid "profile_backend_missing_operation_id"
-msgstr "El backend no ha retornat operation_id."
+msgstr "The backend did not return operation_id."
 
-#. English source: Cancel·la l'operació activa
+#. English source: Cancel active operation
 msgid "profile_cancel_active"
-msgstr "Cancel·la l'operació activa"
+msgstr "Cancel active operation"
 
-#. English source: Sol·licita la cancel·lació de la restauració
+#. English source: Request restore cancellation
 msgid "profile_cancel_restore"
-msgstr "Sol·licita la cancel·lació de la restauració"
+msgstr "Request restore cancellation"
 
-#. English source: Confirmació exacta
+#. English source: Exact confirmation
 msgid "profile_confirmation"
-msgstr "Confirmació exacta"
+msgstr "Exact confirmation"
 
-#. English source: Ha de coincidir amb la destinació seleccionada.
+#. English source: Must match the selected destination.
 msgid "profile_confirmation_desc"
-msgstr "Ha de coincidir amb la destinació seleccionada."
+msgstr "Must match the selected destination."
 
 #. English source: ERASE /dev/…
 msgid "profile_confirmation_hint"
 msgstr "ERASE /dev/…"
 
-#. English source: consumit
+#. English source: consumed
 msgid "profile_consumed"
-msgstr "consumit"
+msgstr "consumed"
 
-#. English source: Crea el perfil
+#. English source: Create profile
 msgid "profile_create"
-msgstr "Crea el perfil"
+msgstr "Create profile"
 
-#. English source: Definició del perfil
+#. English source: Profile definition
 msgid "profile_definition"
-msgstr "Definició del perfil"
+msgstr "Profile definition"
 
-#. English source: Crear un perfil no inicia la restauració.
+#. English source: Creating a profile does not start a restore.
 msgid "profile_definition_desc"
-msgstr "Crear un perfil no inicia la restauració."
+msgstr "Creating a profile does not start a restore."
 
-#. English source: Disc
+#. English source: Disk
 msgid "profile_disk"
-msgstr "Disc"
+msgstr "Disk"
 
-#. English source: Indica el nom i la caducitat del perfil.
+#. English source: Enter a profile name and expiry.
 msgid "profile_enter_name_expiry"
-msgstr "Indica el nom i la caducitat del perfil."
+msgstr "Enter a profile name and expiry."
 
-#. English source: Executa el perfil de restauració
+#. English source: Execute restore profile
 msgid "profile_execute"
-msgstr "Executa el perfil de restauració"
+msgstr "Execute restore profile"
 
-#. English source: S'està sol·licitant l'execució del perfil d'un sol ús…
+#. English source: Requesting execution of the single-use profile…
 msgid "profile_execute_requesting"
-msgstr "S'està sol·licitant l'execució del perfil d'un sol ús…"
+msgstr "Requesting execution of the single-use profile…"
 
-#. English source: Execució controlada
+#. English source: Controlled execution
 msgid "profile_execution"
-msgstr "Execució controlada"
+msgstr "Controlled execution"
 
-#. English source: L'execució exigeix confirmar exactament el disc físic detectat.
+#. English source: Execution requires exact confirmation of the detected physical disk.
 msgid "profile_execution_desc"
-msgstr "L'execució exigeix confirmar exactament el disc físic detectat."
+msgstr "Execution requires exact confirmation of the detected physical disk."
 
-#. English source: Caducitat
+#. English source: Expiry
 msgid "profile_expiry"
-msgstr "Caducitat"
+msgstr "Expiry"
 
-#. English source: La data ha de ser futura i incloure una zona horària.
+#. English source: The date must be in the future and include a timezone.
 msgid "profile_expiry_future_timezone"
-msgstr "La data ha de ser futura i incloure una zona horària."
+msgstr "The date must be in the future and include a timezone."
 
 #. English source: 2027-01-31T23:59:59+01:00
 msgid "profile_expiry_hint"
 msgstr "2027-01-31T23:59:59+01:00"
 
-#. English source: Caducitat ISO-8601 no vàlida: 
+#. English source: Invalid ISO-8601 expiry: 
 msgid "profile_expiry_invalid_prefix"
-msgstr "Caducitat ISO-8601 no vàlida: "
+msgstr "Invalid ISO-8601 expiry: "
 
-#. English source: Data ISO-8601 amb zona horària.
+#. English source: ISO-8601 date with timezone.
 msgid "profile_expiry_timezone"
-msgstr "Data ISO-8601 amb zona horària."
+msgstr "ISO-8601 date with timezone."
 
-#. English source: S'estan carregant els discs…
+#. English source: Loading disks…
 msgid "profile_loading_disks"
-msgstr "S'estan carregant els discs…"
+msgstr "Loading disks…"
 
-#. English source: S'estan carregant els perfils…
+#. English source: Loading profiles…
 msgid "profile_loading_profiles"
-msgstr "S'estan carregant els perfils…"
+msgstr "Loading profiles…"
 
-#. English source: S'estan carregant els repositoris…
+#. English source: Loading repositories…
 msgid "profile_loading_repositories"
-msgstr "S'estan carregant els repositoris…"
+msgstr "Loading repositories…"
 
-#. English source: Nom del perfil
+#. English source: Profile name
 msgid "profile_name"
-msgstr "Nom del perfil"
+msgstr "Profile name"
 
-#. English source: Nom descriptiu del perfil
+#. English source: Descriptive profile name
 msgid "profile_name_hint"
-msgstr "Nom descriptiu del perfil"
+msgstr "Descriptive profile name"
 
-#. English source: Sense coincidència
+#. English source: No match
 msgid "profile_no_match"
-msgstr "Sense coincidència"
+msgstr "No match"
 
-#. English source: No hi ha perfils disponibles
+#. English source: No profiles available
 msgid "profile_no_profiles"
-msgstr "No hi ha perfils disponibles"
+msgstr "No profiles available"
 
-#. English source: No hi ha imatges RAW de disc
+#. English source: No RAW disk images
 msgid "profile_no_raw_images"
-msgstr "No hi ha imatges RAW de disc"
+msgstr "No RAW disk images"
 
-#. English source: No hi ha discs amb identitat estable
+#. English source: No disks with stable identity
 msgid "profile_no_stable_disks"
-msgstr "No hi ha discs amb identitat estable"
+msgstr "No disks with stable identity"
 
-#. English source: No hi ha repositoris vàlids
+#. English source: No valid repositories
 msgid "profile_no_valid_repositories"
-msgstr "No hi ha repositoris vàlids"
+msgstr "No valid repositories"
 
-#. English source: Selecciona un repositori vàlid.
+#. English source: Select a valid repository.
 msgid "profile_no_valid_repository"
-msgstr "Selecciona un repositori vàlid."
+msgstr "Select a valid repository."
 
-#. English source: El perfil ha d'estar disponible i cal confirmar exactament el disc detectat: 
+#. English source: The profile must be available and the detected disk must be confirmed exactly: 
 msgid "profile_not_available_prefix"
-msgstr "El perfil ha d'estar disponible i cal confirmar exactament el disc detectat: "
+msgstr "The profile must be available and the detected disk must be confirmed exactly: "
 
-#. English source: L'operació del perfil ha fallat: 
+#. English source: Profile operation failed: 
 msgid "profile_operation_failed_prefix"
-msgstr "L'operació del perfil ha fallat: "
+msgstr "Profile operation failed: "
 
-#. English source: Perfils de restauració d'un sol ús, vinculats a la identitat física del disc i amb caducitat.
+#. English source: Single-use restore profiles bound to physical disk identity and expiry.
 msgid "profile_page_description"
-msgstr "Perfils de restauració d'un sol ús, vinculats a la identitat física del disc i amb caducitat."
+msgstr "Single-use restore profiles bound to physical disk identity and expiry."
 
-#. English source: Selecciona el repositori persistent del perfil.
+#. English source: Select the profile's persistent repository.
 msgid "profile_persist_repository_required"
-msgstr "Selecciona el repositori persistent del perfil."
+msgstr "Select the profile's persistent repository."
 
-#. English source: Imatge RAW de disc
+#. English source: RAW disk image
 msgid "profile_raw_image"
-msgstr "Imatge RAW de disc"
+msgstr "RAW disk image"
 
-#. English source: S'està recuperant el seguiment de la restauració 
+#. English source: Recovering restore tracking 
 msgid "profile_recover_tracking_prefix"
-msgstr "S'està recuperant el seguiment de la restauració "
+msgstr "Recovering restore tracking "
 
-#. English source: Repositori persistent
+#. English source: Persistent repository
 msgid "profile_repository"
-msgstr "Repositori persistent"
+msgstr "Persistent repository"
 
-#. English source: Ha d'estar muntat, verificat i ha de permetre escriptura.
+#. English source: Must be mounted, verified and writable.
 msgid "profile_repository_desc"
-msgstr "Ha d'estar muntat, verificat i ha de permetre escriptura."
+msgstr "Must be mounted, verified and writable."
 
-#. English source: Restauració acceptada pel worker persistent: 
+#. English source: Restore accepted by the durable worker: 
 msgid "profile_restore_accepted_prefix"
-msgstr "Restauració acceptada pel worker persistent: "
+msgstr "Restore accepted by the durable worker: "
 
-#. English source: Restauració 
+#. English source: Restore 
 msgid "profile_restore_status_prefix"
-msgstr "Restauració "
+msgstr "Restore "
 
-#. English source: Restauració 
+#. English source: Restore 
 msgid "profile_restore_terminal_prefix"
-msgstr "Restauració "
+msgstr "Restore "
 
-#. English source: Resultat
+#. English source: Result
 msgid "profile_result"
-msgstr "Resultat"
+msgstr "Result"
 
-#. English source: Desa el perfil d'un sol ús
+#. English source: Save single-use profile
 msgid "profile_save_one_time"
-msgstr "Desa el perfil d'un sol ús"
+msgstr "Save single-use profile"
 
-#. English source: Perfil desat
+#. English source: Saved profile
 msgid "profile_saved"
-msgstr "Perfil desat"
+msgstr "Saved profile"
 
-#. English source: Perfils persistits: {count}. Són d'un sol ús i no s'executen quan es creen.
+#. English source: Persisted profiles: {count}. They are single-use and are not executed when created.
 msgid "profile_saved_count"
-msgstr "Perfils persistits: {count}. Són d'un sol ús i no s'executen quan es creen."
+msgstr "Persisted profiles: {count}. They are single-use and are not executed when created."
 
-#. English source: Perfil desat, no armat ni executat: 
+#. English source: Profile saved, not armed or executed: 
 msgid "profile_saved_not_armed_prefix"
-msgstr "Perfil desat, no armat ni executat: "
+msgstr "Profile saved, not armed or executed: "
 
-#. English source: S'està desant el perfil; encara no s'ha armat ni executat…
+#. English source: Saving profile; it is not armed or executed yet…
 msgid "profile_saving"
-msgstr "S'està desant el perfil; encara no s'ha armat ni executat…"
+msgstr "Saving profile; it is not armed or executed yet…"
 
-#. English source: Selecciona una imatge RAW de disc…
+#. English source: Select a RAW disk image…
 msgid "profile_select_raw_image"
-msgstr "Selecciona una imatge RAW de disc…"
+msgstr "Select a RAW disk image…"
 
-#. English source: Selecciona un perfil desat.
+#. English source: Select a saved profile.
 msgid "profile_select_saved"
-msgstr "Selecciona un perfil desat."
+msgstr "Select a saved profile."
 
-#. English source: Selecciona un repositori, una imatge RAW i un disc amb identitat estable.
+#. English source: Select a repository, RAW image and disk with stable identity.
 msgid "profile_select_source_target"
-msgstr "Selecciona un repositori, una imatge RAW i un disc amb identitat estable."
+msgstr "Select a repository, RAW image and disk with stable identity."
 
-#. English source: Origen i destinació
+#. English source: Source and destination
 msgid "profile_source_target"
-msgstr "Origen i destinació"
+msgstr "Source and destination"
 
-#. English source: Selecciona una imatge RAW persistent i un disc identificat físicament.
+#. English source: Select a persisted RAW image and a disk with stable physical identity.
 msgid "profile_source_target_desc"
-msgstr "Selecciona una imatge RAW persistent i un disc identificat físicament."
+msgstr "Select a persisted RAW image and a disk with stable physical identity."
 
-#. English source: Inicia la restauració
+#. English source: Start restore
 msgid "profile_start_restore"
-msgstr "Inicia la restauració"
+msgstr "Start restore"
 
-#. English source: L'estat retornat pertany a una altra operació; es tornarà a consultar.
+#. English source: Returned status belongs to another operation; the query will be retried.
 msgid "profile_status_mismatch"
-msgstr "L'estat retornat pertany a una altra operació; es tornarà a consultar."
+msgstr "Returned status belongs to another operation; the query will be retried."
 
-#. English source: No s'ha pogut consultar l'estat; conserva l'ID de la tasca: 
+#. English source: Could not query status; keep the job ID: 
 msgid "profile_status_query_failed_prefix"
-msgstr "No s'ha pogut consultar l'estat; conserva l'ID de la tasca: "
+msgstr "Could not query status; keep the job ID: "
 
-#. English source: Disc de destinació
+#. English source: Destination disk
 msgid "profile_target_disk"
-msgstr "Disc de destinació"
+msgstr "Destination disk"
 
-#. English source: Cal un WWN o número de sèrie.
+#. English source: Requires WWN or serial number.
 msgid "profile_target_identity"
-msgstr "Cal un WWN o número de sèrie."
+msgstr "Requires WWN or serial number."
 
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
@@ -2499,97 +2499,97 @@ msgstr "Refresh recipients"
 msgid "refresh_status"
 msgstr "Refresh status"
 
-#. English source: Acció
+#. English source: Action
 msgid "remote_job_action"
-msgstr "Acció"
+msgstr "Action"
 
-#. English source: armar la tasca
+#. English source: arm job
 msgid "remote_job_action_arm"
-msgstr "armar la tasca"
+msgstr "arm job"
 
-#. English source: cancel·lar la tasca
+#. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr "cancel·lar la tasca"
+msgstr "cancel job"
 
-#. English source: L'acció remota no s'ha completat: 
+#. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr "L'acció remota no s'ha completat: "
+msgstr "Remote action did not complete: "
 
-#. English source: reconciliar la tasca
+#. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr "reconciliar la tasca"
+msgstr "reconcile job"
 
-#. English source: S'està executant {action}…
+#. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr "S'està executant {action}…"
+msgstr "Executing {action}…"
 
-#. English source: iniciar el servei
+#. English source: start service
 msgid "remote_job_action_start_service"
-msgstr "iniciar el servei"
+msgstr "start service"
 
-#. English source: consultar l'estat
+#. English source: query status
 msgid "remote_job_action_status"
-msgstr "consultar l'estat"
+msgstr "query status"
 
-#. English source: aturar el servei
+#. English source: stop service
 msgid "remote_job_action_stop"
-msgstr "aturar el servei"
+msgstr "stop service"
 
-#. English source: Consulta l'estat|Inicia el servei|Actualitza l'estat|Autoritza el treball|Cancel·la el treball|Atura el servei|Reconcilia el treball interromput
+#. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr "Consulta l'estat|Inicia el servei|Actualitza l'estat|Autoritza el treball|Cancel·la el treball|Atura el servei|Reconcilia el treball interromput"
+msgstr "Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted"
 
-#. English source: La tasca ha d'estar creada i cal escriure exactament: {expected}
+#. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr "La tasca ha d'estar creada i cal escriure exactament: {expected}"
+msgstr "The job must be created; type exactly: {expected}"
 
-#. English source: El backend no ha retornat una definició vàlida.
+#. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr "El backend no ha retornat una definició vàlida."
+msgstr "The backend did not return a valid definition."
 
-#. English source: S'està comprovant que no hi hagi workers ni clients actius abans d'aturar…
+#. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr "S'està comprovant que no hi hagi workers ni clients actius abans d'aturar…"
+msgstr "Checking for active workers and clients before stopping…"
 
-#. English source: Escriu exactament: {expected}
+#. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr "Escriu exactament: {expected}"
+msgstr "Confirmation"
 
-#. English source: Frase exacta requerida per l'acció seleccionada
+#. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr "Frase exacta requerida per l'acció seleccionada"
+msgstr "Exact phrase required by the selected action"
 
-#. English source: Crear / importar definició de treball
+#. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
-msgstr "Crear / importar definició de treball"
+msgstr "Create / import deployment job definition"
 
-#. English source: Definició del treball
+#. English source: Job definition
 msgid "remote_job_definition"
-msgstr "Definició del treball"
+msgstr "Job definition"
 
 #. English source: The definition must be a JSON object.
 msgid "remote_job_definition_object_required"
 msgstr "The definition must be a JSON object."
 
-#. English source: Servei de desplegament
+#. English source: Deployment service
 msgid "remote_job_deployment_service"
-msgstr "Servei de desplegament"
+msgstr "Deployment service"
 
-#. English source: S'està baixant i validant la definició; no s'iniciarà cap servei…
+#. English source: Downloading and validating definition; no service will be started…
 msgid "remote_job_downloading_validating"
-msgstr "S'està baixant i validant la definició; no s'iniciarà cap servei…"
+msgstr "Downloading and validating definition; no service will be started…"
 
-#. English source: Executa
+#. English source: Execute
 msgid "remote_job_execute"
-msgstr "Executa"
+msgstr "Execute"
 
-#. English source: Executa l'acció
+#. English source: Run action
 msgid "remote_job_execute_action"
-msgstr "Executa l'acció"
+msgstr "Run action"
 
-#. English source: No s'ha pogut llegir el fitxer: 
+#. English source: Could not read file: 
 msgid "remote_job_file_read_error"
-msgstr "No s'ha pogut llegir el fitxer: "
+msgstr "Could not read file: "
 
 #. English source: Destination
 msgid "remote_job_history_column_destination"
@@ -2607,129 +2607,129 @@ msgstr "Operation"
 msgid "remote_job_history_column_transport"
 msgstr "Transport"
 
-#. English source: Treballs remots persistits i estat dels seus clients.
+#. English source: Persisted remote jobs and their client status.
 msgid "remote_job_history_description"
-msgstr "Treballs remots persistits i estat dels seus clients."
+msgstr "Persisted remote jobs and their client status."
 
-#. English source: Importa la definició
+#. English source: Import definition
 msgid "remote_job_import_definition"
-msgstr "Importa la definició"
+msgstr "Import definition"
 
-#. English source: Ruta local / URL / ruta relativa
+#. English source: Local path / URL / relative path
 msgid "remote_job_import_path_placeholder"
-msgstr "Ruta local / URL / ruta relativa"
+msgstr "Local path / URL / relative path"
 
-#. English source: Origen d'importació
+#. English source: Import source
 msgid "remote_job_import_source"
-msgstr "Origen d'importació"
+msgstr "Import source"
 
-#. English source: Fitxer local|URL HTTP/HTTPS|Repositori muntat|SCP · SSHFS
+#. English source: Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS
 msgid "remote_job_import_sources"
-msgstr "Fitxer local|URL HTTP/HTTPS|Repositori muntat|SCP · SSHFS"
+msgstr "Local file|HTTP/HTTPS URL|Mounted repository|SCP · SSHFS"
 
-#. English source: Importa i valida la definició
+#. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr "Importa i valida la definició"
+msgstr "Import and validate definition"
 
-#. English source: Definició importada; revisa-la i desa-la explícitament.
+#. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr "Definició importada; revisa-la i desa-la explícitament."
+msgstr "Definition imported; review it and save explicitly."
 
-#. English source: La tasca ha d'estar interrompuda i cal escriure exactament: {expected}
+#. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr "La tasca ha d'estar interrompuda i cal escriure exactament: {expected}"
+msgstr "The job must be interrupted; type exactly: {expected}"
 
-#. English source: Treball o acció no vàlids.
+#. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr "Treball o acció no vàlids."
+msgstr "Invalid job or action."
 
-#. English source: JSON no vàlid: 
+#. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr "JSON no vàlid: "
+msgstr "Invalid JSON: "
 
-#. English source: S'estan actualitzant els treballs…
+#. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr "S'estan actualitzant els treballs…"
+msgstr "Loading jobs…"
 
-#. English source: No s'ha executat cap acció.
+#. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr "No s'ha executat cap acció."
+msgstr "No action executed."
 
-#. English source: No connectats
+#. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr "No connectats"
+msgstr "No connected clients"
 
-#. English source: Ruta o URL
+#. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr "Ruta o URL"
+msgstr "Path or URL"
 
-#. English source: Treball remot
+#. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr "Treball remot"
+msgstr "Remote job"
 
-#. English source: Repositori
+#. English source: Repository
 msgid "remote_job_repository"
-msgstr "Repositori"
+msgstr "Repository"
 
-#. English source: Selecciona un repositori i una ruta relativa.
+#. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr "Selecciona un repositori i una ruta relativa."
+msgstr "Select a repository and relative path."
 
-#. English source: Resultat
+#. English source: Result
 msgid "remote_job_result"
-msgstr "Resultat"
+msgstr "Result"
 
-#. English source: Desa la definició
+#. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr "Desa la definició"
+msgstr "Save definition"
 
-#. English source: SCP requereix un repositori SSHFS amb credencials SSH protegides.
+#. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr "SCP requereix un repositori SSHFS amb credencials SSH protegides."
+msgstr "SCP requires an SSHFS repository with protected SSH credentials."
 
-#. English source: Selecciona un treball…
+#. English source: Select job…
 msgid "remote_job_select_job"
-msgstr "Selecciona un treball…"
+msgstr "Select job…"
 
-#. English source: Selecciona un treball persistit.
+#. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr "Selecciona un treball persistit."
+msgstr "Select a persisted job."
 
-#. English source: Selecciona un repositori…
+#. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr "Selecciona un repositori…"
+msgstr "Select repository…"
 
-#. English source: Selecciona un origen vàlid.
+#. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr "Selecciona un origen vàlid."
+msgstr "Select a valid source."
 
-#. English source: Selecciona un origen vàlid.
+#. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr "Selecciona un origen vàlid."
+msgstr "Select a valid source."
 
-#. English source: Només s'inicia el servei d'una definició nova no interrompuda.
+#. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr "Només s'inicia el servei d'una definició nova no interrompuda."
+msgstr "Only a new, non-interrupted definition can start the service."
 
-#. English source: No s'atura cap worker ni cap operació de client en curs.
+#. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr "No s'atura cap worker ni cap operació de client en curs."
+msgstr "An active worker or client operation cannot be stopped."
 
-#. English source: Indica una URL HTTP o HTTPS.
+#. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr "Indica una URL HTTP o HTTPS."
+msgstr "Enter an HTTP or HTTPS URL."
 
-#. English source: Valida el JSON abans de desar-lo
+#. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr "Valida el JSON abans de desar-lo"
+msgstr "Validate JSON before saving"
 
-#. English source: Valida i desa la definició JSON
+#. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr "Valida i desa la definició JSON"
+msgstr "Validate and save JSON definition"
 
-#. English source: S'està validant i desant la definició; no s'inicia cap servei…
+#. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr "S'està validant i desant la definició; no s'inicia cap servei…"
+msgstr "Validating and saving definition; no service will be started…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2747,25 +2747,25 @@ msgstr "Renewal confirmation"
 msgid "repo_action"
 msgstr "Action"
 
-#. English source: Acció completada: 
+#. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr "Acció completada: "
+msgstr "Repository action completed: "
 
-#. English source: L'operació del repositori ha fallat: 
+#. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr "L'operació del repositori ha fallat: "
+msgstr "Repository action failed: "
 
-#. English source: Selecciona una acció vàlida.
+#. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr "Selecciona una acció vàlida."
+msgstr "Select a valid action."
 
-#. English source: L'acció requereix que l'estat de muntatge sigui unmounted.
+#. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
-msgstr "L'acció requereix que l'estat de muntatge sigui unmounted."
+msgstr "The action requires the mount state to be unmounted."
 
-#. English source: S'està executant {action} per a {identifier}…
+#. English source: Running {action} for {identifier}…
 msgid "repo_action_running"
-msgstr "S'està executant {action} per a {identifier}…"
+msgstr "Running {action} for {identifier}…"
 
 #. English source: Apply
 msgid "repo_apply"
@@ -2779,53 +2779,53 @@ msgstr "Bucket"
 msgid "repo_check"
 msgstr "Check"
 
-#. English source: Indica un ID vàlid, tipus i ruta del fitxer d'origen.
+#. English source: Enter a valid ID, type, and source file path.
 msgid "repo_credential_fields_required"
-msgstr "Indica un ID vàlid, tipus i ruta del fitxer d'origen."
+msgstr "Enter a valid ID, type, and source file path."
 
 #. English source: Credential ID
 msgid "repo_credential_id"
 msgstr "Credential ID"
 
-#. English source: S'està important la credencial xifrada…
+#. English source: Importing encrypted credential…
 msgid "repo_credential_importing"
-msgstr "S'està important la credencial xifrada…"
+msgstr "Importing encrypted credential…"
 
-#. English source: No es pot eliminar: la credencial està referenciada per un repositori.
+#. English source: Cannot remove: the credential is referenced by a repository.
 msgid "repo_credential_in_use"
-msgstr "No es pot eliminar: la credencial està referenciada per un repositori."
+msgstr "Cannot remove: the credential is referenced by a repository."
 
-#. English source: La credencial seleccionada no és vàlida.
+#. English source: The selected credential is invalid.
 msgid "repo_credential_invalid"
-msgstr "La credencial seleccionada no és vàlida."
+msgstr "The selected credential is invalid."
 
 #. English source: Credential type
 msgid "repo_credential_kind"
 msgstr "Credential type"
 
-#. English source: S'està eliminant la credencial; el backend tornarà a comprovar-ne les referències…
+#. English source: Removing credential; the backend will check its references again…
 msgid "repo_credential_removing"
-msgstr "S'està eliminant la credencial; el backend tornarà a comprovar-ne les referències…"
+msgstr "Removing credential; the backend will check its references again…"
 
-#. English source: Selecciona una credencial.
+#. English source: Select a credential.
 msgid "repo_credential_select"
-msgstr "Selecciona una credencial."
+msgstr "Select a credential."
 
-#. English source: La credencial ja no està disponible.
+#. English source: The credential is no longer available.
 msgid "repo_credential_unavailable"
-msgstr "La credencial ja no està disponible."
+msgstr "The credential is no longer available."
 
 #. English source: Import protected credential files and manage their lifecycle.
 msgid "repo_credentials_desc"
 msgstr "Import protected credential files and manage their lifecycle."
 
-#. English source: Definició {provider} carregada; desa els canvis al formulari.
+#. English source: Definition {provider} loaded; save changes in the form.
 msgid "repo_definition_loaded"
-msgstr "Definició {provider} carregada; desa els canvis al formulari."
+msgstr "Definition {provider} loaded; save changes in the form."
 
-#. English source: S'està desant la definició {provider}…
+#. English source: Saving {provider} definition…
 msgid "repo_definition_saving"
-msgstr "S'està desant la definició {provider}…"
+msgstr "Saving {provider} definition…"
 
 #. English source: Remote file and S3 repositories available to operations.
 msgid "repo_description"
@@ -2895,9 +2895,9 @@ msgstr "Source repository for import"
 msgid "repo_installed_credential"
 msgstr "Installed credential"
 
-#. English source: El repositori seleccionat no té un ID vàlid.
+#. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr "El repositori seleccionat no té un ID vàlid."
+msgstr "The selected repository has no valid ID."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
@@ -2975,13 +2975,13 @@ msgstr "Permissions"
 msgid "repo_port"
 msgstr "Port"
 
-#. English source: El port ha de ser un nombre enter.
+#. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr "El port ha de ser un nombre enter."
+msgstr "Port must be an integer."
 
-#. English source: El port ha d'estar entre 1 i 65535.
+#. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr "El port ha d'estar entre 1 i 65535."
+msgstr "Port must be between 1 and 65535."
 
 #. English source: Prefix
 msgid "repo_prefix"
@@ -2995,9 +2995,9 @@ msgstr "Prefix (optional)"
 msgid "repo_provider"
 msgstr "Provider"
 
-#. English source: Proveïdor de repositori desconegut.
+#. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr "Proveïdor de repositori desconegut."
+msgstr "Unrecognized repository provider."
 
 #. English source: Querying repositories…
 msgid "repo_querying"
@@ -3031,9 +3031,9 @@ msgstr "Region"
 msgid "repo_remote_desc"
 msgstr "SSH keys, known_hosts and SMB credentials are selected from protected credentials."
 
-#. English source: ID no vàlid; el servidor i la ruta remota són obligatoris.
+#. English source: Invalid ID; server and remote path are required.
 msgid "repo_remote_fields_required"
-msgstr "ID no vàlid; el servidor i la ruta remota són obligatoris."
+msgstr "Invalid ID; server and remote path are required."
 
 #. English source: SSHFS, NFS and SMB/CIFS repositories
 msgid "repo_remote_types"
@@ -3047,9 +3047,9 @@ msgstr "Remove"
 msgid "repo_remove_confirmation"
 msgstr "Removal confirmation"
 
-#. English source: Per eliminar, escriu exactament: REMOVE 
+#. English source: To remove, type exactly: REMOVE 
 msgid "repo_remove_confirmation_prefix"
-msgstr "Per eliminar, escriu exactament: REMOVE "
+msgstr "To remove, type exactly: REMOVE "
 
 #. English source: Remove unreferenced credential
 msgid "repo_remove_credential"
@@ -3075,9 +3075,9 @@ msgstr "Result"
 msgid "repo_run_action"
 msgstr "Run repository action"
 
-#. English source: S3 només permet comprovar o eliminar-ne la definició.
+#. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr "S3 només permet comprovar o eliminar-ne la definició."
+msgstr "S3 only supports checking or removing its definition."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
@@ -3091,9 +3091,9 @@ msgstr "Authentication references a previously imported S3 credential; no secret
 msgid "repo_s3_id"
 msgstr "S3 repository ID"
 
-#. English source: Definició S3 carregada; desa els canvis al formulari S3.
+#. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr "Definició S3 carregada; desa els canvis al formulari S3."
+msgstr "S3 definition loaded; save the changes in the S3 form."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
@@ -3103,13 +3103,13 @@ msgstr "Read-only S3 repository"
 msgid "repo_s3_repositories"
 msgstr "S3 repositories"
 
-#. English source: L'ID S3, la regió, el bucket i la credencial són obligatoris i han de ser vàlids.
+#. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr "L'ID S3, la regió, el bucket i la credencial són obligatoris i han de ser vàlids."
+msgstr "S3 ID, region, bucket and credential are required and must be valid."
 
-#. English source: S'està desant la definició S3…
+#. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr "S'està desant la definició S3…"
+msgstr "Saving S3 definition…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
@@ -3135,9 +3135,9 @@ msgstr "Refresh to select…"
 msgid "repo_select_repository"
 msgstr "Select repository…"
 
-#. English source: Selecciona un repositori.
+#. English source: Select a repository.
 msgid "repo_select_required"
-msgstr "Selecciona un repositori."
+msgstr "Select a repository."
 
 #. English source: Select S3 repository…
 msgid "repo_select_s3"
@@ -3163,9 +3163,9 @@ msgstr "Protected SMB credential"
 msgid "repo_smb_credential_select"
 msgstr "Select SMB credential…"
 
-#. English source: SMB/CIFS requereix usuari i credencial xifrada.
+#. English source: SMB/CIFS requires a username and encrypted credential.
 msgid "repo_smb_credentials_required"
-msgstr "SMB/CIFS requereix usuari i credencial xifrada."
+msgstr "SMB/CIFS requires a username and encrypted credential."
 
 #. English source: Source file
 msgid "repo_source_file"
@@ -3195,17 +3195,17 @@ msgstr "SSH/SMB port (optional)"
 msgid "repo_ssh_smb_user"
 msgstr "SSH/SMB user"
 
-#. English source: SSHFS requereix usuari, clau privada i known_hosts protegits.
+#. English source: SSHFS requires a username, private key, and protected known_hosts.
 msgid "repo_sshfs_credentials_required"
-msgstr "SSHFS requereix usuari, clau privada i known_hosts protegits."
+msgstr "SSHFS requires a username, private key, and protected known_hosts."
 
 #. English source: Repository status
 msgid "repo_status"
 msgstr "Repository status"
 
-#. English source: Repositoris disponibles: {count}
+#. English source: Available repositories: {count}
 msgid "repo_summary_count"
-msgstr "Repositoris disponibles: {count}"
+msgstr "Available repositories: {count}"
 
 #. English source: Encrypted systemd credentials
 msgid "repo_systemd_credentials"
@@ -3219,17 +3219,17 @@ msgstr "Type"
 msgid "repo_unmount"
 msgstr "Unmount"
 
-#. English source: Desmunta i verifica l'estat unmounted abans d'editar.
+#. English source: Unmount and verify the unmounted state before editing.
 msgid "repo_unmount_before_edit"
-msgstr "Desmunta i verifica l'estat unmounted abans d'editar."
+msgstr "Unmount and verify the unmounted state before editing."
 
-#. English source: No es pot editar una definició muntada; desmunta-la primer.
+#. English source: A mounted definition cannot be edited; unmount it first.
 msgid "repo_unmount_before_update"
-msgstr "No es pot editar una definició muntada; desmunta-la primer."
+msgstr "A mounted definition cannot be edited; unmount it first."
 
-#. English source: Només es desmunta un repositori amb la identitat de muntatge verificada.
+#. English source: A repository can only be unmounted when its mount identity is verified.
 msgid "repo_unmount_requires_verified"
-msgstr "Només es desmunta un repositori amb la identitat de muntatge verificada."
+msgstr "A repository can only be unmounted when its mount identity is verified."
 
 #. English source: User
 msgid "repo_user"
@@ -3243,13 +3243,13 @@ msgstr "Verified"
 msgid "repositories"
 msgstr "Repositories"
 
-#. English source: No s'han pogut consultar els repositoris: 
+#. English source: Could not load repositories: 
 msgid "repositories_load_error"
-msgstr "No s'han pogut consultar els repositoris: "
+msgstr "Could not load repositories: "
 
-#. English source: S'estan consultant els repositoris de fitxers i S3…
+#. English source: Loading file and S3 repositories…
 msgid "repositories_loading"
-msgstr "S'estan consultant els repositoris de fitxers i S3…"
+msgstr "Loading file and S3 repositories…"
 
 #. English source: Repository
 msgid "repository"
