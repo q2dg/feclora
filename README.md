@@ -1,6 +1,8 @@
 # Feclora
 
-Feclora targets Fedora Linux 45 and its system Python 3.15. Python 3.12 and 3.14 are not supported CI targets.\n\nFeclora is a Fedora-based Live appliance for disk and partition imaging,
+Feclora targets Fedora Linux 45 and its system Python 3.15. Python 3.12 and 3.14 are not supported CI targets.
+
+Feclora is a Fedora-based Live appliance for disk and partition imaging,
 local and remote cloning, recovery and network deployment. **GTK4/PyGObject/
 libadwaita on Weston is the production operator interface on tty1.** The
 independent root maintenance terminal remains on tty2.
