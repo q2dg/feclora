@@ -2591,6 +2591,22 @@ msgstr ""
 msgid "remote_job_file_read_error"
 msgstr ""
 
+#. English source: Destination
+msgid "remote_job_history_column_destination"
+msgstr "Destino"
+
+#. English source: Image/source
+msgid "remote_job_history_column_image_source"
+msgstr "Imagen/origen"
+
+#. English source: Operation
+msgid "remote_job_history_column_operation"
+msgstr "Operación"
+
+#. English source: Transport
+msgid "remote_job_history_column_transport"
+msgstr "Transporte"
+
 #. English source: Treballs remots persistits i estat dels seus clients.
 msgid "remote_job_history_description"
 msgstr ""
@@ -2930,6 +2946,10 @@ msgstr "Modo de montaje"
 #. English source: Mounted
 msgid "repo_mounted_column"
 msgstr "Montado"
+
+#. English source: mounted and verified
+msgid "repo_mounted_verified_suffix"
+msgstr "montado y verificado"
 
 #. English source: Name
 msgid "repo_name_column"

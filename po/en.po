@@ -2591,6 +2591,22 @@ msgstr "Executa l'acció"
 msgid "remote_job_file_read_error"
 msgstr "No s'ha pogut llegir el fitxer: "
 
+#. English source: Destination
+msgid "remote_job_history_column_destination"
+msgstr "Destination"
+
+#. English source: Image/source
+msgid "remote_job_history_column_image_source"
+msgstr "Image/source"
+
+#. English source: Operation
+msgid "remote_job_history_column_operation"
+msgstr "Operation"
+
+#. English source: Transport
+msgid "remote_job_history_column_transport"
+msgstr "Transport"
+
 #. English source: Treballs remots persistits i estat dels seus clients.
 msgid "remote_job_history_description"
 msgstr "Treballs remots persistits i estat dels seus clients."
@@ -2930,6 +2946,10 @@ msgstr "Mount mode"
 #. English source: Mounted
 msgid "repo_mounted_column"
 msgstr "Mounted"
+
+#. English source: mounted and verified
+msgid "repo_mounted_verified_suffix"
+msgstr "mounted and verified"
 
 #. English source: Name
 msgid "repo_name_column"
