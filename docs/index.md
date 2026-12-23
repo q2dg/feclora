@@ -26,6 +26,7 @@ description: Fedora Live disk imaging, cloning, recovery and network deployment.
 <li><a href="./OPERATIONS.html">Operations — backup, upgrade and rollback</a></li>
 <li><a href="./BUILD.html">Build and software validation — maintainer procedure</a></li>
 <li><a href="./ROADMAP.html">Roadmap — remaining engineering work</a></li>
+<li><a href="./AUDIT-FINDINGS.html">Audit findings and verification log — review scope, evidence and open findings</a></li>
 <li><a href="./GUIDES.html#engineering-references">Engineering references — implementation contracts</a></li>
 </ul></section>
 <footer class="landing-footer"><span>Feclora · Fedora Live imaging and deployment</span><a href="https://github.com/q2dg/feclora">Source code ↗</a></footer>
