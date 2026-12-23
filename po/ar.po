@@ -3061,67 +3061,67 @@ msgstr "للإزالة: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "استبدال بيانات اعتماد موجودة"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "الاستبدال"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "النتيجة"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "تنفيذ إجراء المستودع"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "يدعم S3 فقط التحقق من تعريفه أو إزالته."
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "بيانات اعتماد S3"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "تشير المصادقة إلى بيانات اعتماد S3 مستوردة مسبقًا؛ لا تُدخل أي سر هنا."
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "معرّف مستودع S3"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "تم تحميل تعريف S3؛ احفظ التغييرات في نموذج S3."
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "مستودع S3 للقراءة فقط"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "مستودعات S3"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "يجب أن يكون معرّف S3 والمنطقة والحاوية وبيانات الاعتماد موجودة وصالحة."
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "جارٍ حفظ تعريف S3…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "حفظ التعريف"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "حفظ تعريف S3"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "حفظ تعريف SSHFS"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
