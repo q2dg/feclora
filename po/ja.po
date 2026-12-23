@@ -2501,63 +2501,63 @@ msgstr "状態を更新"
 
 #. English source: Action
 msgid "remote_job_action"
-msgstr ""
+msgstr "アクション"
 
 #. English source: arm job
 msgid "remote_job_action_arm"
-msgstr ""
+msgstr "ジョブを起動可能にする"
 
 #. English source: cancel job
 msgid "remote_job_action_cancel"
-msgstr ""
+msgstr "ジョブをキャンセル"
 
 #. English source: Remote action did not complete: 
 msgid "remote_job_action_failed"
-msgstr ""
+msgstr "リモート操作が完了しませんでした: "
 
 #. English source: reconcile job
 msgid "remote_job_action_reconcile"
-msgstr ""
+msgstr "ジョブを整合"
 
 #. English source: Executing {action}…
 msgid "remote_job_action_running"
-msgstr ""
+msgstr "{action} を実行中…"
 
 #. English source: start service
 msgid "remote_job_action_start_service"
-msgstr ""
+msgstr "サービスを開始"
 
 #. English source: query status
 msgid "remote_job_action_status"
-msgstr ""
+msgstr "状態を照会"
 
 #. English source: stop service
 msgid "remote_job_action_stop"
-msgstr ""
+msgstr "サービスを停止"
 
 #. English source: Check status|Start service|Refresh status|Arm job|Cancel job|Stop service|Reconcile interrupted
 msgid "remote_job_actions"
-msgstr ""
+msgstr "状態を確認|サービスを開始|状態を更新|ジョブを起動可能にする|ジョブをキャンセル|サービスを停止|中断した操作を整合"
 
 #. English source: The job must be created; type exactly: {expected}
 msgid "remote_job_armed_confirmation"
-msgstr ""
+msgstr "ジョブを作成する必要があります。次を正確に入力: {expected}"
 
 #. English source: The backend did not return a valid definition.
 msgid "remote_job_backend_invalid_definition"
-msgstr ""
+msgstr "バックエンドから有効な定義が返されませんでした。"
 
 #. English source: Checking for active workers and clients before stopping…
 msgid "remote_job_checking_idle_before_stop"
-msgstr ""
+msgstr "停止前にアクティブなワーカーとクライアントを確認中…"
 
 #. English source: Confirmation
 msgid "remote_job_confirmation"
-msgstr ""
+msgstr "確認"
 
 #. English source: Exact phrase required by the selected action
 msgid "remote_job_confirmation_placeholder"
-msgstr ""
+msgstr "選択した操作で必要な正確なフレーズ"
 
 #. English source: Create / import deployment job definition
 msgid "remote_job_create_import_title"
