@@ -3061,67 +3061,67 @@ msgstr "削除するには: REMOVE identifier"
 
 #. English source: Replace existing credential
 msgid "repo_replace_credential"
-msgstr ""
+msgstr "既存の認証情報を置き換え"
 
 #. English source: Replacement
 msgid "repo_replacement"
-msgstr ""
+msgstr "置き換え"
 
 #. English source: Result
 msgid "repo_result"
-msgstr ""
+msgstr "結果"
 
 #. English source: Run repository action
 msgid "repo_run_action"
-msgstr ""
+msgstr "リポジトリ操作を実行"
 
 #. English source: S3 only supports checking or removing its definition.
 msgid "repo_s3_actions_limited"
-msgstr ""
+msgstr "S3 では定義の確認または削除のみサポートされています。"
 
 #. English source: S3 credential
 msgid "repo_s3_credential"
-msgstr ""
+msgstr "S3 認証情報"
 
 #. English source: Authentication references a previously imported S3 credential; no secret is entered here.
 msgid "repo_s3_desc"
-msgstr ""
+msgstr "認証には事前にインポートした S3 認証情報を使用します。ここにシークレットを入力しないでください。"
 
 #. English source: S3 repository ID
 msgid "repo_s3_id"
-msgstr ""
+msgstr "S3 リポジトリ ID"
 
 #. English source: S3 definition loaded; save the changes in the S3 form.
 msgid "repo_s3_loaded"
-msgstr ""
+msgstr "S3 の定義を読み込みました。S3 フォームで変更を保存してください。"
 
 #. English source: Read-only S3 repository
 msgid "repo_s3_read_only"
-msgstr ""
+msgstr "読み取り専用 S3 リポジトリ"
 
 #. English source: S3 repositories
 msgid "repo_s3_repositories"
-msgstr ""
+msgstr "S3 リポジトリ"
 
 #. English source: S3 ID, region, bucket and credential are required and must be valid.
 msgid "repo_s3_required_fields"
-msgstr ""
+msgstr "S3 ID、リージョン、バケット、認証情報は必須で、有効である必要があります。"
 
 #. English source: Saving S3 definition…
 msgid "repo_s3_saving"
-msgstr ""
+msgstr "S3 定義を保存中…"
 
 #. English source: Save definition
 msgid "repo_save_definition"
-msgstr ""
+msgstr "定義を保存"
 
 #. English source: Save S3 definition
 msgid "repo_save_s3"
-msgstr ""
+msgstr "S3 定義を保存"
 
 #. English source: Save SSHFS definition
 msgid "repo_save_sshfs"
-msgstr ""
+msgstr "SSHFS 定義を保存"
 
 #. English source: Select credential…
 msgid "repo_select_credential"
