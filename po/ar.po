@@ -1241,15 +1241,15 @@ msgstr ""
 
 #. English source: Operation status
 msgid "image_operation_status"
-msgstr ""
+msgstr "حالة العملية"
 
 #. English source: Verified disk-image inspection, filesystem browsing and partition extraction.
 msgid "image_page_description"
-msgstr ""
+msgstr "فحص صور الأقراص الموثّق، واستعراض أنظمة الملفات، واستخراج الأقسام."
 
 #. English source: Partition
 msgid "image_partition"
-msgstr ""
+msgstr "قسم"
 
 #. English source: {partition} · {filesystem} · {path}
 msgid "image_partition_summary"
@@ -1257,7 +1257,7 @@ msgstr ""
 
 #. English source: Path inside filesystem
 msgid "image_path_inside_fs"
-msgstr ""
+msgstr "المسار داخل نظام الملفات"
 
 #. English source: Could not query progress; the job retains its ID: 
 msgid "image_progress_query_failed_prefix"
@@ -1273,7 +1273,7 @@ msgstr ""
 
 #. English source: Repository
 msgid "image_repository"
-msgstr ""
+msgstr "المستودع"
 
 #. English source: Could not query the selected repository: 
 msgid "image_repository_query_failed_prefix"
@@ -1281,15 +1281,15 @@ msgstr ""
 
 #. English source: Requesting partition extraction…
 msgid "image_request_extract"
-msgstr ""
+msgstr "جارٍ طلب استخراج القسم…"
 
 #. English source: Result and activity
 msgid "image_result_activity"
-msgstr ""
+msgstr "النتيجة والنشاط"
 
 #. English source: Status of operations and contents of the inspected directory.
 msgid "image_result_activity_desc"
-msgstr ""
+msgstr "حالة العمليات ومحتويات الدليل الذي تم فحصه."
 
 #. English source: S3
 msgid "image_s3_suffix"
@@ -1297,39 +1297,39 @@ msgstr ""
 
 #. English source: Safe download
 msgid "image_safe_download"
-msgstr ""
+msgstr "تنزيل آمن"
 
 #. English source: Select a disk image.
 msgid "image_select_image"
-msgstr ""
+msgstr "حدد صورة قرص."
 
 #. English source: Select a partition…
 msgid "image_select_partition"
-msgstr ""
+msgstr "حدد قسمًا…"
 
 #. English source: Inspect the image first…
 msgid "image_select_partition_first"
-msgstr ""
+msgstr "افحص الصورة أولًا…"
 
 #. English source: Select a partition from the verified table.
 msgid "image_select_partition_verified"
-msgstr ""
+msgstr "حدد قسمًا من الجدول الذي تم التحقق منه."
 
 #. English source: Source file (absolute path)
 msgid "image_source_file_absolute"
-msgstr ""
+msgstr "ملف المصدر (مسار مطلق)"
 
 #. English source: Start extraction
 msgid "image_start_extraction"
-msgstr ""
+msgstr "بدء الاستخراج"
 
 #. English source: The queried status does not correspond to extraction {operation_id}; the query will be retried.
 msgid "image_status_mismatch"
-msgstr ""
+msgstr "لا تتطابق الحالة التي تم الاستعلام عنها مع عملية الاستخراج {operation_id}؛ ستتم إعادة محاولة الاستعلام."
 
 #. English source: The returned status belongs to another operation.
 msgid "image_status_mismatch_error"
-msgstr ""
+msgstr "الحالة المُعادة تخص عملية أخرى."
 
 #. English source: Verification result: 
 msgid "image_verification_result_prefix"
@@ -1337,7 +1337,7 @@ msgstr ""
 
 #. English source: Verified table
 msgid "image_verified_table"
-msgstr ""
+msgstr "الجدول الذي تم التحقق منه"
 
 #. English source: Verifying all artifacts and hashes…
 msgid "image_verify_artifacts"
@@ -1345,7 +1345,7 @@ msgstr ""
 
 #. English source: Verify full integrity
 msgid "image_verify_integrity"
-msgstr ""
+msgstr "التحقق من السلامة الكاملة"
 
 #. English source: Verifying manifest and partition table…
 msgid "image_verify_manifest"
@@ -1357,7 +1357,7 @@ msgstr "الصور"
 
 #. English source: Initial setup
 msgid "initial_setup"
-msgstr ""
+msgstr "الإعداد الأولي"
 
 #. English source: Inspection errors
 msgid "inspection_errors"
