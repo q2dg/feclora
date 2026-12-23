@@ -2629,67 +2629,67 @@ msgstr "Τοπικό αρχείο|URL HTTP/HTTPS|Προσαρτημένο απο
 
 #. English source: Import and validate definition
 msgid "remote_job_import_validate"
-msgstr ""
+msgstr "Εισαγωγή και επικύρωση ορισμού"
 
 #. English source: Definition imported; review it and save explicitly.
 msgid "remote_job_imported_review_save"
-msgstr ""
+msgstr "Ο ορισμός εισήχθη· ελέγξτε τον και αποθηκεύστε τον ρητά."
 
 #. English source: The job must be interrupted; type exactly: {expected}
 msgid "remote_job_interrupted_confirmation"
-msgstr ""
+msgstr "Η εργασία πρέπει να διακοπεί· πληκτρολογήστε ακριβώς: {expected}"
 
 #. English source: Invalid job or action.
 msgid "remote_job_invalid_job_action"
-msgstr ""
+msgstr "Μη έγκυρη εργασία ή ενέργεια."
 
 #. English source: Invalid JSON: 
 msgid "remote_job_invalid_json"
-msgstr ""
+msgstr "Μη έγκυρο JSON: "
 
 #. English source: Loading jobs…
 msgid "remote_job_loading"
-msgstr ""
+msgstr "Φόρτωση εργασιών…"
 
 #. English source: No action executed.
 msgid "remote_job_no_action"
-msgstr ""
+msgstr "Δεν εκτελέστηκε καμία ενέργεια."
 
 #. English source: No connected clients
 msgid "remote_job_no_clients"
-msgstr ""
+msgstr "Δεν υπάρχουν συνδεδεμένοι πελάτες"
 
 #. English source: Path or URL
 msgid "remote_job_path_url"
-msgstr ""
+msgstr "Διαδρομή ή URL"
 
 #. English source: Remote job
 msgid "remote_job_remote_job"
-msgstr ""
+msgstr "Απομακρυσμένη εργασία"
 
 #. English source: Repository
 msgid "remote_job_repository"
-msgstr ""
+msgstr "Αποθετήριο"
 
 #. English source: Select a repository and relative path.
 msgid "remote_job_repository_path_required"
-msgstr ""
+msgstr "Επιλέξτε αποθετήριο και σχετική διαδρομή."
 
 #. English source: Result
 msgid "remote_job_result"
-msgstr ""
+msgstr "Αποτέλεσμα"
 
 #. English source: Save definition
 msgid "remote_job_save_definition"
-msgstr ""
+msgstr "Αποθήκευση ορισμού"
 
 #. English source: SCP requires an SSHFS repository with protected SSH credentials.
 msgid "remote_job_scp_sshfs_required"
-msgstr ""
+msgstr "Το SCP απαιτεί αποθετήριο SSHFS με προστατευμένα διαπιστευτήρια SSH."
 
 #. English source: Select job…
 msgid "remote_job_select_job"
-msgstr ""
+msgstr "Επιλέξτε εργασία…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
