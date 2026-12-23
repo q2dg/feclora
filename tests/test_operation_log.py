@@ -7,6 +7,32 @@ from feclora.storage.operation_log import OperationLogError, append_event, opera
 
 
 class OperationLogTests(unittest.TestCase):
+    def test_partial_append_failure_rolls_back_to_last_valid_event(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "operations.jsonl")
+            append_event(path, {"operation_id": "first", "status": "started"})
+            original = Path(path).read_bytes()
+            real_write = os.write
+            calls = 0
+
+            def partial_then_fail(fd, data):
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    return real_write(fd, data[:max(1, len(data) // 2)])
+                raise OSError(28, "simulated operation log disk full")
+
+            with patch("feclora.storage.operation_log.os.write", side_effect=partial_then_fail):
+                with self.assertRaisesRegex(OperationLogError, "simulated operation log disk full"):
+                    append_event(path, {"operation_id": "second", "status": "started"})
+
+            self.assertEqual(Path(path).read_bytes(), original)
+            append_event(path, {"operation_id": "second", "status": "started"})
+            events = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
+            self.assertEqual([item["operation_id"] for item in events], ["first", "second"])
+
     def test_records_started_and_completed_events(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "logs", "operations.jsonl")
