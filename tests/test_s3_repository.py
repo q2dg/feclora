@@ -150,6 +150,57 @@ class S3RepositoryTests(unittest.TestCase):
             self.assertEqual(downloaded_manifest.name, "lv-one.manifest.json")
             self.assertEqual((destination / "lv-one.raw").read_bytes(), payload)
 
+    def test_upload_commits_the_exact_manifest_snapshot_that_was_validated(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            payload = b"snapshot-bound image payload"
+            (root / "image.raw").write_bytes(payload)
+            artifact = ImageArtifact(
+                filename="image.raw", role="partition-image", format="raw",
+                compression="none", size_bytes=len(payload), partition_id="p1",
+                sha256=hashlib.sha256(payload).hexdigest(),
+            )
+            manifest = ImageManifest(
+                image_id="snapshot", image_type="partition",
+                source_size_bytes=len(payload), logical_sector_size=512,
+                partition_table="none", artifacts=(artifact,),
+            )
+            manifest_path = root / "snapshot.manifest.json"
+            original_manifest = manifest.to_json().encode("utf-8")
+            manifest_path.write_bytes(original_manifest)
+            client = _S3()
+            repository = S3ObjectRepository(_config(), client=client)
+            original_put = repository._put_file
+
+            def mutate_manifest_after_payload_upload(*args):
+                original_put(*args)
+                manifest_path.write_text("{}", encoding="utf-8")
+
+            repository._put_file = mutate_manifest_after_payload_upload
+            repository.upload_image_set(root, "snapshot")
+            self.assertEqual(
+                client.objects["server-a/images/snapshot.manifest.json"][0],
+                original_manifest,
+            )
+
+    def test_bounded_local_metadata_reader_rejects_oversized_files_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            oversized = root / "oversized.json"
+            oversized.write_bytes(b"x" * 17)
+            with self.assertRaisesRegex(S3RepositoryError, "bounded regular file"):
+                S3ObjectRepository._read_regular_file_bounded(
+                    oversized, 16, "test metadata",
+                )
+            target = root / "target.json"
+            target.write_bytes(b"{}")
+            link = root / "link.json"
+            link.symlink_to(target)
+            with self.assertRaises(S3RepositoryError):
+                S3ObjectRepository._read_regular_file_bounded(
+                    link, 16, "test metadata",
+                )
+
     def test_upload_rejects_existing_object_with_forged_matching_sha256_metadata(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
