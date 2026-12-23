@@ -2941,63 +2941,63 @@ msgstr "マウント"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
-msgstr ""
+msgstr "マウントモード"
 
 #. English source: Mounted
 msgid "repo_mounted_column"
-msgstr ""
+msgstr "マウント済み"
 
 #. English source: mounted and verified
 msgid "repo_mounted_verified_suffix"
-msgstr ""
+msgstr "マウント済み・検証済み"
 
 #. English source: Name
 msgid "repo_name_column"
-msgstr ""
+msgstr "名前"
 
 #. English source: New Feclora image identifier
 msgid "repo_new_image_id"
-msgstr ""
+msgstr "新しい Feclora イメージ ID"
 
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
-msgstr ""
+msgstr "宛先（任意。空欄の場合はローカルリポジトリ）"
 
 #. English source: P2V result
 msgid "repo_p2v_result"
-msgstr ""
+msgstr "P2V の結果"
 
 #. English source: Permissions
 msgid "repo_permissions"
-msgstr ""
+msgstr "権限"
 
 #. English source: Port
 msgid "repo_port"
-msgstr ""
+msgstr "ポート"
 
 #. English source: Port must be an integer.
 msgid "repo_port_integer"
-msgstr ""
+msgstr "ポートは整数である必要があります。"
 
 #. English source: Port must be between 1 and 65535.
 msgid "repo_port_range"
-msgstr ""
+msgstr "ポートは 1～65535 の範囲である必要があります。"
 
 #. English source: Prefix
 msgid "repo_prefix"
-msgstr ""
+msgstr "プレフィックス"
 
 #. English source: Prefix (optional)
 msgid "repo_prefix_hint"
-msgstr ""
+msgstr "プレフィックス（任意）"
 
 #. English source: Provider
 msgid "repo_provider"
-msgstr ""
+msgstr "プロバイダー"
 
 #. English source: Unrecognized repository provider.
 msgid "repo_provider_unknown"
-msgstr ""
+msgstr "認識できないリポジトリプロバイダーです。"
 
 #. English source: Querying repositories…
 msgid "repo_querying"
