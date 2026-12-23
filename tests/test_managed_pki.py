@@ -27,10 +27,14 @@ class ManagedPKITests(unittest.TestCase):
                 try:
                     time.sleep(0.02)
                     if argv[1:3] == ["req", "-x509"]:
-                        Path(argv[argv.index("-keyout") + 1]).write_text("CA KEY", encoding="ascii")
+                        ca_key = Path(argv[argv.index("-keyout") + 1])
+                        ca_key.write_text("CA KEY", encoding="ascii")
+                        ca_key.chmod(0o600)
                         Path(argv[argv.index("-out") + 1]).write_text("CA CERT", encoding="ascii")
                     elif argv[1:2] == ["req"]:
-                        Path(argv[argv.index("-keyout") + 1]).write_text("SERVER KEY", encoding="ascii")
+                        server_key = Path(argv[argv.index("-keyout") + 1])
+                        server_key.write_text("SERVER KEY", encoding="ascii")
+                        server_key.chmod(0o600)
                         Path(argv[argv.index("-out") + 1]).write_text("SERVER CSR", encoding="ascii")
                     elif argv[1:3] == ["x509", "-req"]:
                         Path(argv[argv.index("-out") + 1]).write_text("SERVER CERT", encoding="ascii")
@@ -47,7 +51,10 @@ class ManagedPKITests(unittest.TestCase):
                 except Exception as exc:
                     failures.append(exc)
 
-            with patch("feclora.deployment.managed_pki._root_only_directory", return_value=root):
+            with (
+                patch("feclora.deployment.managed_pki._root_only_directory", return_value=root),
+                patch("feclora.deployment.managed_pki._regular_file"),
+            ):
                 threads = [threading.Thread(target=initialize) for _ in range(2)]
                 for thread in threads:
                     thread.start()
