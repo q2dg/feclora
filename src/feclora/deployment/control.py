@@ -69,6 +69,10 @@ def send_control_message(sock: Any, payload: Mapping[str, Any]) -> None:
     sock.sendall(struct.pack("!I", len(encoded)) + encoded)
 
 
+def _reject_json_constant(value: str) -> None:
+    raise DeploymentControlError(f"non-standard JSON constant is not permitted: {value}")
+
+
 def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -86,6 +90,7 @@ def receive_control_message(sock: Any, *, expected_type: str | None = None) -> d
         payload = json.loads(
             _recv_exact(sock, length).decode("ascii"),
             object_pairs_hook=_reject_duplicate_keys,
+            parse_constant=_reject_json_constant,
         )
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise DeploymentControlError(f"invalid deployment control JSON: {exc}") from exc
