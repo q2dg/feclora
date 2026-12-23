@@ -302,26 +302,31 @@ class RemoteRepositoryManager:
         """Replace a repository definition only while it is unmounted and unused."""
         if not isinstance(definition, dict):
             raise RepositoryManagerError("repository definition must be an object")
-        repo = _repository(identifier, definition, owner_uid=self.owner_uid)
+        from feclora.storage.systemd_credential_store import SystemdCredentialStore
         lock_fd = self._acquire_usage_lock(identifier, exclusive=True)
         try:
-            with self._registry_lock():
-                entries = self._load()
-                if identifier not in entries:
-                    raise RepositoryManagerError("unknown repository ID")
-                mountpoint = self.mount_root / identifier
-                _private_directory(mountpoint, create=False, owner_uid=self.owner_uid)
-                if self._is_mounted(str(mountpoint)):
-                    raise RepositoryManagerError("unmount the repository before editing its definition")
-                entries[identifier] = {
-                    "provider": repo.provider, "host": repo.host, "remote_path": repo.remote_path,
-                    "username": repo.username, "credential_file": repo.credential_file,
-                    "identity_file": repo.identity_file, "known_hosts_file": repo.known_hosts_file,
-                    "port": repo.port,
-                    "read_only": repo.read_only,
-                }
-                _write_registry(entries, self.registry, owner_uid=self.owner_uid)
-                return {"id": identifier, "updated": True, "provider": repo.provider}
+            with SystemdCredentialStore(
+                self.credential_root, effective_uid=self.effective_uid,
+                owner_uid=self.owner_uid,
+            ).lifecycle_lock():
+                repo = _repository(identifier, definition, owner_uid=self.owner_uid)
+                with self._registry_lock():
+                    entries = self._load()
+                    if identifier not in entries:
+                        raise RepositoryManagerError("unknown repository ID")
+                    mountpoint = self.mount_root / identifier
+                    _private_directory(mountpoint, create=False, owner_uid=self.owner_uid)
+                    if self._is_mounted(str(mountpoint)):
+                        raise RepositoryManagerError("unmount the repository before editing its definition")
+                    entries[identifier] = {
+                        "provider": repo.provider, "host": repo.host, "remote_path": repo.remote_path,
+                        "username": repo.username, "credential_file": repo.credential_file,
+                        "identity_file": repo.identity_file, "known_hosts_file": repo.known_hosts_file,
+                        "port": repo.port,
+                        "read_only": repo.read_only,
+                    }
+                    _write_registry(entries, self.registry, owner_uid=self.owner_uid)
+                    return {"id": identifier, "updated": True, "provider": repo.provider}
         finally:
             os.close(lock_fd)
 
@@ -341,27 +346,32 @@ class RemoteRepositoryManager:
             raise RepositoryManagerError("repository ID must contain 1-48 lowercase letters, digits or hyphens")
         if not isinstance(definition, dict):
             raise RepositoryManagerError("repository definition must be an object")
-        repo = _repository(identifier, definition, owner_uid=self.owner_uid)
-        mountpoint = self.mount_root / identifier
-        with self._registry_lock():
-            entries = self._load()
-            if identifier in entries:
-                raise RepositoryManagerError("repository ID already exists")
-            if os.path.lexists(mountpoint):
-                raise RepositoryManagerError("repository mountpoint already exists outside the registry")
-            mountpoint.mkdir(mode=0o700)
-            entries[identifier] = {
-                "provider": repo.provider, "host": repo.host, "remote_path": repo.remote_path,
-                "username": repo.username, "credential_file": repo.credential_file,
-                "identity_file": repo.identity_file, "known_hosts_file": repo.known_hosts_file,
-                "port": repo.port,
-                "read_only": repo.read_only,
-            }
-            try:
-                _write_registry(entries, self.registry, owner_uid=self.owner_uid)
-            except Exception:
-                mountpoint.rmdir()
-                raise
+        from feclora.storage.systemd_credential_store import SystemdCredentialStore
+        with SystemdCredentialStore(
+            self.credential_root, effective_uid=self.effective_uid,
+            owner_uid=self.owner_uid,
+        ).lifecycle_lock():
+            repo = _repository(identifier, definition, owner_uid=self.owner_uid)
+            mountpoint = self.mount_root / identifier
+            with self._registry_lock():
+                entries = self._load()
+                if identifier in entries:
+                    raise RepositoryManagerError("repository ID already exists")
+                if os.path.lexists(mountpoint):
+                    raise RepositoryManagerError("repository mountpoint already exists outside the registry")
+                mountpoint.mkdir(mode=0o700)
+                entries[identifier] = {
+                    "provider": repo.provider, "host": repo.host, "remote_path": repo.remote_path,
+                    "username": repo.username, "credential_file": repo.credential_file,
+                    "identity_file": repo.identity_file, "known_hosts_file": repo.known_hosts_file,
+                    "port": repo.port,
+                    "read_only": repo.read_only,
+                }
+                try:
+                    _write_registry(entries, self.registry, owner_uid=self.owner_uid)
+                except Exception:
+                    mountpoint.rmdir()
+                    raise
         return {"id": identifier, "mountpoint": str(mountpoint), "provider": repo.provider}
 
     def mount(self, identifier: str) -> dict[str, Any]:
