@@ -921,11 +921,11 @@ msgstr "Въведете точно: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "Състояние на конфигурацията"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "Конфигурирани роли"
 
 #. English source: Continue
 msgid "continue"
@@ -933,15 +933,15 @@ msgstr "Продължи"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "Защитен път до изходния файл"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "Текуща страница"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "Предаване на паролата на PXE работника"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
@@ -977,43 +977,43 @@ msgstr "История на внедряванията"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "Открити устройства"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "Потвърждавам, че този интерфейс/мрежа може да предоставя авторитетен DHCP"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "DHCP разрешение"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "Край на DHCP диапазона"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "Начало на DHCP диапазона"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "DNS сървър"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "Изтеглянията трябва да останат в домашната директория."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "Експортиране на age получатели"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "Директория за експортиране"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Конфигурация на Feclora"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,11 +1021,11 @@ msgstr "Добре дошли във Feclora"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "и още {count}"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "ПРЕДУПРЕЖДЕНИЕ: {count} запис(а) изискват ръчна проверка: {identifiers}{remainder}. Не възобновявайте и не повтаряйте засегнатите операции, докато проверката не приключи."
 
 #. English source: History query
 msgid "history_query"
