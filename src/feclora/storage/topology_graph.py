@@ -67,7 +67,7 @@ def build_storage_graph(inventory: dict[str, Any]) -> dict[str, Any]:
         if filesystem:
             fs_uuid = device.get("uuid")
             fs_id = add_node(
-                "filesystem:" + str(fs_uuid or path), "filesystem",
+                "filesystem:" + path, "filesystem",
                 filesystem=filesystem, uuid=fs_uuid, label=device.get("label"),
                 mountpoints=device.get("mountpoints", []),
             )
@@ -185,8 +185,7 @@ def build_storage_graph(inventory: dict[str, Any]) -> dict[str, Any]:
                 matched_device = next((node for node in nodes.values()
                                        if node["id"] == matched_device_id), None)
                 if matched_device and matched_device.get("filesystem"):
-                    filesystem_uuid = matched_device.get("uuid")
-                    filesystem_id = "filesystem:" + str(filesystem_uuid or matched_device.get("path"))
+                    filesystem_id = "filesystem:" + str(matched_device.get("path"))
                     if filesystem_id in nodes:
                         add_edge(lv_id, filesystem_id, "hosts_filesystem")
 
