@@ -110,6 +110,18 @@ def parse_po(path: Path) -> dict[str, str]:
     return entries
 
 
+def translation_values(language: str, path: Path, english: dict[str, str]) -> dict[str, str]:
+    """Merge existing PO translations over dictionary seeds without overwriting translators."""
+    if language == "en":
+        return dict(english)
+    values = dict(TRANSLATION_SOURCES.get(language, {}))
+    if path.is_file():
+        # Existing PO entries are authoritative, including intentionally empty
+        # values. New template keys are seeded from the legacy authored map.
+        values.update(parse_po(path))
+    return values
+
+
 def validate_catalog(
     path: Path, english: dict[str, str], *, require_complete: bool = True
 ) -> list[str]:
@@ -166,8 +178,10 @@ def main() -> int:
         pot = pot.replace("Language: en\n", "")
         (args.po_dir / "feclora.pot").write_text(pot, encoding="utf-8")
         for _label, language in LANGUAGES:
-            content = render_catalog(language, english, TRANSLATION_SOURCES.get(language, {}))
-            (args.po_dir / f"{language}.po").write_text(content, encoding="utf-8")
+            path = args.po_dir / f"{language}.po"
+            translated = translation_values(language, path, english)
+            content = render_catalog(language, english, translated)
+            path.write_text(content, encoding="utf-8")
 
     errors = []
     for _label, language in LANGUAGES:
