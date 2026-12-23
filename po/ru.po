@@ -2693,43 +2693,43 @@ msgstr "Выберите задание…"
 
 #. English source: Select a persisted job.
 msgid "remote_job_select_persisted"
-msgstr ""
+msgstr "Выберите сохранённое задание."
 
 #. English source: Select repository…
 msgid "remote_job_select_repository"
-msgstr ""
+msgstr "Выберите репозиторий…"
 
 #. English source: Select a valid source.
 msgid "remote_job_select_valid_source"
-msgstr ""
+msgstr "Выберите допустимый источник."
 
 #. English source: Select a valid source.
 msgid "remote_job_source_required"
-msgstr ""
+msgstr "Выберите допустимый источник."
 
 #. English source: Only a new, non-interrupted definition can start the service.
 msgid "remote_job_start_only_new"
-msgstr ""
+msgstr "Запустить службу может только новое, не прерванное определение."
 
 #. English source: An active worker or client operation cannot be stopped.
 msgid "remote_job_stop_active_blocked"
-msgstr ""
+msgstr "Активную операцию обработчика или клиента нельзя остановить."
 
 #. English source: Enter an HTTP or HTTPS URL.
 msgid "remote_job_url_required"
-msgstr ""
+msgstr "Введите допустимый URL HTTP или HTTPS."
 
 #. English source: Validate JSON before saving
 msgid "remote_job_validate_before_save"
-msgstr ""
+msgstr "Проверить JSON перед сохранением"
 
 #. English source: Validate and save JSON definition
 msgid "remote_job_validate_save_json"
-msgstr ""
+msgstr "Проверить и сохранить определение JSON"
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
-msgstr ""
+msgstr "Проверка и сохранение определения; служба не будет запущена…"
 
 #. English source: Remote jobs
 msgid "remote_jobs"
@@ -2737,27 +2737,27 @@ msgstr "Удалённые задания"
 
 #. English source: Renew certificate
 msgid "renew_certificate"
-msgstr ""
+msgstr "Обновить сертификат"
 
 #. English source: Renewal confirmation
 msgid "renew_confirmation"
-msgstr ""
+msgstr "Подтверждение обновления"
 
 #. English source: Action
 msgid "repo_action"
-msgstr ""
+msgstr "Действие"
 
 #. English source: Repository action completed: 
 msgid "repo_action_complete"
-msgstr ""
+msgstr "Действие с репозиторием завершено: "
 
 #. English source: Repository action failed: 
 msgid "repo_action_failed"
-msgstr ""
+msgstr "Не удалось выполнить действие с репозиторием: "
 
 #. English source: Select a valid action.
 msgid "repo_action_invalid"
-msgstr ""
+msgstr "Выберите допустимое действие."
 
 #. English source: The action requires the mount state to be unmounted.
 msgid "repo_action_requires_unmounted"
