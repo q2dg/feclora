@@ -63,10 +63,13 @@ For a multi-Client restore, the GTK job form can select either the local
 Server image repository or a mounted, verified SSHFS/NFS/SMB repository. The
 job journal stores only the managed repository ID, not a path. The Server
 resolves that ID again when the persistent deployment service starts, validates
-the manifest and each artifact's exact size and SHA-256 digest, then streams
-from that mount to each selected READY Client (unicast) or to the complete
-READY receiver set (UDPcast multicast). The Server-authenticated TLS control
-session protects the transfer channel.
+the manifest and each artifact's exact size and SHA-256 digest. Unicast
+streams artifact bytes over the Server-authenticated TLS control/data channel.
+Multicast sends job control and the manifest over TLS, then distributes artifact
+bytes through UDPcast to the READY receiver set; each Client verifies the
+received artifact digest against the TLS-delivered manifest before restore and
+verifies its destination by read-back. TLS does not encrypt the UDPcast data
+plane.
 Keep the repository mounted until all Client terminal results have been
 collected. The remote repository's files must satisfy Feclora's root-owned
 image-manifest checks; NFS root-squash may prevent this.
