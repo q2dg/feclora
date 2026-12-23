@@ -2881,63 +2881,63 @@ msgstr "استيراد"
 
 #. English source: Import credential
 msgid "repo_import_credential"
-msgstr ""
+msgstr "استيراد بيانات اعتماد"
 
 #. English source: Import legacy P2V bundle
 msgid "repo_import_legacy"
-msgstr ""
+msgstr "استيراد حزمة P2V القديمة"
 
 #. English source: Source repository for import
 msgid "repo_import_source"
-msgstr ""
+msgstr "مستودع المصدر للاستيراد"
 
 #. English source: Installed credential
 msgid "repo_installed_credential"
-msgstr ""
+msgstr "بيانات اعتماد مثبتة"
 
 #. English source: The selected repository has no valid ID.
 msgid "repo_invalid_selected"
-msgstr ""
+msgstr "لا يحتوي المستودع المحدد على معرّف صالح."
 
 #. English source: Remote inventory
 msgid "repo_inventory"
-msgstr ""
+msgstr "الجرد البعيد"
 
 #. English source: Protected known_hosts
 msgid "repo_known_hosts"
-msgstr ""
+msgstr "ملف known_hosts محمي"
 
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
-msgstr ""
+msgstr "حدد known_hosts…"
 
 #. English source: Legacy P2V compatibility
 msgid "repo_legacy_p2v"
-msgstr ""
+msgstr "التوافق مع P2V القديم"
 
 #. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
 msgid "repo_legacy_p2v_desc"
-msgstr ""
+msgstr "استيراد حزم QCOW2 القديمة من مستودع ملفات؛ وتصدير الحزم القديمة من S3."
 
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
-msgstr ""
+msgstr "معرّف QCOW2 القديم"
 
 #. English source: Local repository
 msgid "repo_local"
-msgstr ""
+msgstr "مستودع محلي"
 
 #. English source: Repository management
 msgid "repo_management"
-msgstr ""
+msgstr "إدارة المستودعات"
 
 #. English source: Check, mount, unmount, edit or remove existing definitions.
 msgid "repo_management_desc"
-msgstr ""
+msgstr "التحقق من التعريفات الحالية أو تركيبها أو إلغاء تركيبها أو تحريرها أو إزالتها."
 
 #. English source: Mount
 msgid "repo_mount"
-msgstr ""
+msgstr "تركيب"
 
 #. English source: Mount mode
 msgid "repo_mount_mode"
