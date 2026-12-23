@@ -35,7 +35,23 @@ def main(argv: list[str] | None = None) -> int:
             reference = store.put(args.id, args.kind, source, replace=args.replace)
             print(reference["path"])
         else:
-            store.remove(args.id, args.kind)
+            # Keep the CLI's destructive path under the same cross-manager
+            # lifecycle lock as the API so a referenced credential cannot be
+            # removed through this alternate entry point.
+            with store.lifecycle_lock():
+                from feclora.storage.repository_manager import RemoteRepositoryManager
+                credential_path = str(store._path(args.id, args.kind))
+                if RemoteRepositoryManager().credential_is_referenced(credential_path):
+                    raise SystemdCredentialStoreError(
+                        "credential is still referenced by a saved remote repository"
+                    )
+                if args.kind == "s3":
+                    from feclora.storage.s3_repository_manager import S3RepositoryManager
+                    if S3RepositoryManager().credential_is_referenced(args.id):
+                        raise SystemdCredentialStoreError(
+                            "credential is still referenced by a saved S3 repository"
+                        )
+                store.remove(args.id, args.kind)
             print("Encrypted credential removed.")
         return 0
     except (CredentialSourceError, SystemdCredentialStoreError) as exc:
