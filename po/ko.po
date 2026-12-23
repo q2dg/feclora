@@ -945,31 +945,31 @@ msgstr ""
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
-msgstr ""
+msgstr "클라이언트"
 
 #. English source: Deployment
 msgid "deployment_history_column_deployment"
-msgstr ""
+msgstr "배포"
 
 #. English source: Events
 msgid "deployment_history_column_events"
-msgstr ""
+msgstr "이벤트"
 
 #. English source: Status
 msgid "deployment_history_column_status"
-msgstr ""
+msgstr "상태"
 
 #. English source: Deployment history and persisted events.
 msgid "deployment_history_description"
-msgstr ""
+msgstr "배포 기록 및 저장된 이벤트."
 
 #. English source: DeploymentJob
 msgid "deployment_job"
-msgstr ""
+msgstr "DeploymentJob"
 
 #. English source: DeploymentJob UUID (optional for local file)
 msgid "deployment_job_optional"
-msgstr ""
+msgstr "DeploymentJob UUID(로컬 파일에서는 선택 사항)"
 
 #. English source: Deployment history
 msgid "deployments"
@@ -2201,55 +2201,55 @@ msgstr ""
 
 #. English source: Could not deliver the age passphrase: 
 msgid "pxe_age_delivery_failed_prefix"
-msgstr ""
+msgstr "age 암호 구문을 전달하지 못했습니다: "
 
 #. English source: There is no pending age passphrase.
 msgid "pxe_age_no_pending"
-msgstr ""
+msgstr "대기 중인 age 암호 구문이 없습니다."
 
 #. English source: This environment is not an unattended Live PXE Client.
 msgid "pxe_age_not_unattended_client"
-msgstr ""
+msgstr "이 환경은 무인 Live PXE 클라이언트가 아닙니다."
 
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
-msgstr ""
+msgstr "암호 구문이 이미 PXE 작업자에게 전달되었습니다."
 
 #. English source: Enter the pending age passphrase.
 msgid "pxe_age_phrase_required"
-msgstr ""
+msgstr "대기 중인 age 암호 구문을 입력하세요."
 
 #. English source: Could not query the age request: 
 msgid "pxe_age_status_failed_prefix"
-msgstr ""
+msgstr "age 요청을 조회하지 못했습니다: "
 
 #. English source: Querying age request status…
 msgid "pxe_age_status_querying"
-msgstr ""
+msgstr "age 요청 상태 조회 중…"
 
 #. English source: The PXE worker is waiting for a one-time age passphrase.
 msgid "pxe_age_worker_waiting"
-msgstr ""
+msgstr "PXE 작업자가 일회용 age 암호 구문을 기다리고 있습니다."
 
 #. English source: Specify the local JSON file path.
 msgid "pxe_answer_local_path_required"
-msgstr ""
+msgstr "로컬 JSON 파일 경로를 지정하세요."
 
 #. English source: Could not complete the PXE answer operation: 
 msgid "pxe_answer_operation_error"
-msgstr ""
+msgstr "PXE 응답 작업을 완료하지 못했습니다: "
 
 #. English source: Could not prepare publication: 
 msgid "pxe_answer_publish_error"
-msgstr ""
+msgstr "게시를 준비하지 못했습니다: "
 
 #. English source: The backend will validate the answer and active PXE state before publication…
 msgid "pxe_answer_publish_wait"
-msgstr ""
+msgstr "게시 전에 백엔드가 응답과 활성 PXE 상태를 검증합니다…"
 
 #. English source: Could not load repositories for PXE answers: 
 msgid "pxe_answer_repositories_error"
-msgstr ""
+msgstr "PXE 응답용 저장소를 불러오지 못했습니다: "
 
 #. English source: Select a repository, UUID and relative path.
 msgid "pxe_answer_repository_fields_required"
