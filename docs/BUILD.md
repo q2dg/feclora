@@ -61,7 +61,9 @@ make build FEDORA_INSTALL_ISO="$FEDORA_INSTALL_ISO"
 
 `make validate` checks native Wayland configuration, Fedora package selection,
 tty1/tty2 ownership, Python source compilation and hardware-independent unit
-tests. It does not build an ISO or certify the runtime on physical hardware.
+tests. GitHub Actions runs this suite on Python 3.12 and 3.14; the latter
+matches the Fedora 45 system-Python baseline. It does not build an ISO or
+certify the runtime on physical hardware.
 
 The ISO build stages the Python application, adds it to a temporary installer
 ISO, and runs `livemedia-creator` with QEMU virtualization. The resulting
