@@ -263,7 +263,9 @@ class DeploymentJournal:
         for index, event in enumerate(events):
             event_kind = event.get("event")
             recorded_job_state = event.get("job_state")
-            if (event_kind not in allowed_job_states
+            if (not isinstance(event_kind, str)
+                    or not isinstance(recorded_job_state, str)
+                    or event_kind not in allowed_job_states
                     or recorded_job_state not in allowed_job_states[event_kind]
                     or (event_kind == "job_created") != (index == 0)):
                 raise DeploymentJournalError(
@@ -290,7 +292,8 @@ class DeploymentJournal:
                 raise DeploymentJournalError("journal contains an invalid client identity")
             state = event.get("client_state")
             if state is not None and event.get("event") != "client_progress":
-                if state not in {"connected", "ready", "running", "succeeded", "failed", "disconnected"}:
+                if (not isinstance(state, str)
+                        or state not in {"connected", "ready", "running", "succeeded", "failed", "disconnected"}):
                     raise DeploymentJournalError("journal contains an unknown client state")
                 previous_state = clients.get(mac, {}).get("state")
                 if state not in allowed_client_transitions.get(previous_state, set()):
@@ -331,7 +334,8 @@ class DeploymentJournal:
                     raise DeploymentJournalError("journal contains Client progress outside a running Client state")
                 progress[mac] = copy.deepcopy(snapshot)
         job_state = events[-1].get("job_state")
-        if job_state not in {"created", "armed", "running", "completed", "failed", "cancelled"}:
+        if (not isinstance(job_state, str)
+                or job_state not in {"created", "armed", "running", "completed", "failed", "cancelled"}):
             raise DeploymentJournalError("journal contains an unknown job state")
         operator_reconciled = events[-1].get("event") == "operator_reconciled"
         client_states = [record["state"] for record in clients.values()]
