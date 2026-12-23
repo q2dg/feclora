@@ -376,8 +376,34 @@ class DeploymentJournal:
             or (job_state == "created" and bool(clients))
             or (job_state == "created" and has_service_start and not clean_unarmed_stop)
         )
-        if operator_reconciled and job_state != "failed":
-            raise DeploymentJournalError("operator reconciliation must close the interrupted job as failed")
+        if operator_reconciled:
+            if job_state != "failed":
+                raise DeploymentJournalError("operator reconciliation must close the interrupted job as failed")
+            prior_events = events[:-1]
+            prior_state = prior_events[-1].get("job_state") if prior_events else None
+            prior_was_armed = any(
+                item.get("event") == "job_armed"
+                or item.get("job_state") in {"armed", "running"}
+                for item in prior_events
+            )
+            prior_has_service_start = any(
+                item.get("event") == "service_started" for item in prior_events
+            )
+            prior_clean_stop = (
+                prior_events[-1].get("event") == "service_stopped"
+                and prior_state == "created" and not clients and not prior_was_armed
+            ) if prior_events else False
+            prior_interrupted = (
+                prior_state in {"armed", "running"}
+                or (prior_state == "cancelled" and prior_was_armed)
+                or (prior_state == "created" and prior_was_armed)
+                or (prior_state == "created" and bool(clients))
+                or (prior_state == "created" and prior_has_service_start and not prior_clean_stop)
+            )
+            if not prior_interrupted:
+                raise DeploymentJournalError(
+                    "operator reconciliation cannot overwrite a non-interrupted or terminal job"
+                )
         return {
             "job_id": self.job_id,
             "job": dict(job),
