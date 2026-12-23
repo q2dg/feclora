@@ -921,11 +921,11 @@ msgstr "정확히 입력하세요: "
 
 #. English source: Configuration status
 msgid "configuration_status"
-msgstr ""
+msgstr "구성 상태"
 
 #. English source: Configured roles
 msgid "configured_roles"
-msgstr ""
+msgstr "구성된 역할"
 
 #. English source: Continue
 msgid "continue"
@@ -933,15 +933,15 @@ msgstr "계속"
 
 #. English source: Protected source file path
 msgid "credential_source_path_hint"
-msgstr ""
+msgstr "보호된 소스 파일 경로"
 
 #. English source: Current page
 msgid "current_page"
-msgstr ""
+msgstr "현재 페이지"
 
 #. English source: Deliver passphrase to PXE worker
 msgid "deliver_passphrase_worker"
-msgstr ""
+msgstr "PXE 작업자에게 암호 구문 전달"
 
 #. English source: Clients
 msgid "deployment_history_column_clients"
@@ -977,43 +977,43 @@ msgstr "배포 기록"
 
 #. English source: Detected devices
 msgid "detected_devices"
-msgstr ""
+msgstr "감지된 장치"
 
 #. English source: I confirm this interface/network may provide authoritative DHCP
 msgid "dhcp_authoritative_confirm"
-msgstr ""
+msgstr "이 인터페이스/네트워크가 권한 있는 DHCP를 제공할 수 있음을 확인합니다"
 
 #. English source: DHCP authorization
 msgid "dhcp_authorization"
-msgstr ""
+msgstr "DHCP 권한 부여"
 
 #. English source: DHCP range end
 msgid "dhcp_range_end"
-msgstr ""
+msgstr "DHCP 범위 끝"
 
 #. English source: DHCP range start
 msgid "dhcp_range_start"
-msgstr ""
+msgstr "DHCP 범위 시작"
 
 #. English source: DNS server
 msgid "dns_server"
-msgstr ""
+msgstr "DNS 서버"
 
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
-msgstr ""
+msgstr "다운로드는 홈 디렉터리 안에 있어야 합니다."
 
 #. English source: Export age recipients
 msgid "export_age_recipients"
-msgstr ""
+msgstr "age 수신자 내보내기"
 
 #. English source: Export directory
 msgid "export_directory"
-msgstr ""
+msgstr "내보내기 디렉터리"
 
 #. English source: Feclora configuration
 msgid "feclora_configuration"
-msgstr ""
+msgstr "Feclora 구성"
 
 #. English source: Welcome to Feclora
 msgid "first_title"
@@ -1021,11 +1021,11 @@ msgstr "Feclora에 오신 것을 환영합니다"
 
 #. English source: and {count} more
 msgid "history_inspection_remainder"
-msgstr ""
+msgstr "및 {count}개 더"
 
 #. English source: WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.
 msgid "history_inspection_warning"
-msgstr ""
+msgstr "경고: {count}개 레코드를 수동으로 검사해야 합니다: {identifiers}{remainder}. 검사가 완료될 때까지 해당 작업을 재개하거나 반복하지 마세요."
 
 #. English source: History query
 msgid "history_query"
