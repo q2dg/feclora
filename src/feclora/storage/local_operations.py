@@ -283,16 +283,25 @@ class LocalOperationStore:
             fd = os.open(self._name(identifier, "json"), os.O_WRONLY | os.O_CREAT | os.O_EXCL
                          | getattr(os, "O_NOFOLLOW", 0), 0o600, dir_fd=directory_fd)
             try:
-                view = memoryview(payload + b"\n")
-                while view:
-                    written = os.write(fd, view)
-                    if written <= 0:
-                        raise LocalOperationError("short write while persisting operation definition")
-                    view = view[written:]
-                os.fsync(fd)
+                try:
+                    view = memoryview(payload + b"\n")
+                    while view:
+                        written = os.write(fd, view)
+                        if written <= 0:
+                            raise LocalOperationError("short write while persisting operation definition")
+                        view = view[written:]
+                    os.fsync(fd)
+                    os.fsync(directory_fd)
+                except Exception as exc:
+                    try:
+                        os.unlink(self._name(identifier, "json"), dir_fd=directory_fd)
+                        os.fsync(directory_fd)
+                    except OSError as rollback_exc:
+                        if hasattr(exc, "add_note"):
+                            exc.add_note(f"operation definition rollback also failed: {rollback_exc}")
+                    raise
             finally:
                 os.close(fd)
-            os.fsync(directory_fd)
         except FileExistsError as exc:
             raise LocalOperationError("operation identifier already exists") from exc
         except OSError as exc:
