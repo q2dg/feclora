@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import os
 import re
+import fcntl
+import threading
 import shutil
 import stat
 import subprocess
@@ -80,8 +82,37 @@ def initialize_server_pki(
     runner: Callable[..., Any] | None = None,
     openssl: str = "/usr/bin/openssl",
 ) -> dict[str, str]:
-    """Create a local CA and TLS Server identity exactly once."""
+    """Create a local CA and TLS Server identity exactly once, under a process lock."""
     root = _root_only_directory(directory)
+    lock_path = os.path.join(root, ".pki-initialize.lock")
+    try:
+        lock_fd = os.open(
+            lock_path,
+            os.O_RDWR | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0),
+            0o600,
+        )
+    except OSError as exc:
+        raise PKIError(f"cannot safely open PKI initialization lock: {exc}") from exc
+    try:
+        lock_info = os.fstat(lock_fd)
+        if (not stat.S_ISREG(lock_info.st_mode) or lock_info.st_uid != os.geteuid()
+                or lock_info.st_nlink != 1 or lock_info.st_mode & 0o077):
+            raise PKIError("PKI initialization lock must be a private, singly linked regular file")
+        fcntl.flock(lock_fd, fcntl.LOCK_EX)
+        return _initialize_server_pki_locked(root, runner=runner, openssl=openssl)
+    finally:
+        try:
+            fcntl.flock(lock_fd, fcntl.LOCK_UN)
+        finally:
+            os.close(lock_fd)
+
+
+def _initialize_server_pki_locked(
+    root: str,
+    *,
+    runner: Callable[..., Any] | None,
+    openssl: str,
+) -> dict[str, str]:
     paths = {
         "ca_key": os.path.join(root, "ca.key"),
         "ca_file": os.path.join(root, "ca.crt"),
