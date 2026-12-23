@@ -350,6 +350,13 @@ def _managed_repository(repository_id: str, image_id: str):
         s3_manager = None
         s3_ids = set()
     if repository_id in s3_ids:
+        from feclora.storage.repository_manager import (
+            REGISTRY as REMOTE_REGISTRY, RemoteRepositoryManager,
+        )
+        if RemoteRepositoryManager(registry=REMOTE_REGISTRY).contains(repository_id):
+            raise PXEAnswerClientError(
+                "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
+            )
         usage_fd = s3_manager.acquire_usage_lock(repository_id)
         try:
             object_repository = s3_manager.repository(repository_id)
