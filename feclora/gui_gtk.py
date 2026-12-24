@@ -387,7 +387,7 @@ class FecloraGTK:
         """Open the existing operation form with a semantic operation preselected."""
         self._select_page(None, "operations")
         try:
-            self.capture_kind.set_selected(capture_operation_index(operation_id))
+            self._set_capture_operation(operation_id)
         except (KeyError, AttributeError):
             self.toast_overlay.add_toast(Adw.Toast.new(self.tr("workflow_unavailable")))
 
@@ -554,9 +554,20 @@ class FecloraGTK:
             self.capture_summary.set_selectable(True)
             summary_group = capture_group(self.tr("cap_summary_group"))
             capture_row(summary_group, self.tr("cap_devices"), self.capture_summary)
+            self.capture_family = Gtk.DropDown.new_from_strings([
+                self.tr("workflow_family_clone"),
+                self.tr("workflow_family_image"),
+                self.tr("workflow_family_restore"),
+                self.tr("workflow_family_p2v"),
+                self.tr("workflow_family_advanced"),
+            ])
+            self.capture_family.connect("notify::selected", self._capture_family_changed)
+            capture_row(summary_group, self.tr("workflow_family"), self.capture_family)
+            self.capture_operation_ids = []
             self.capture_kind = Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS])
             self.capture_kind.connect("notify::selected", self._capture_mode_changed)
             capture_row(summary_group, self.tr("cap_operation"), self.capture_kind)
+            self.capture_family.set_selected(0)
             self.capture_workflow_hint = Gtk.Label(label="", xalign=0)
             self.capture_workflow_hint.set_wrap(True)
             self.capture_workflow_hint.set_selectable(True)
@@ -5080,7 +5091,7 @@ class FecloraGTK:
         self._update_capture_image_options()
 
     def _update_capture_image_options(self) -> None:
-        operation_id = capture_operation_id(self.capture_kind.get_selected())
+        operation_id = self._selected_capture_operation_id()
         expected_type = {
             "restore_disk": "disk",
             "restore_partition": "partition",
@@ -5182,8 +5193,55 @@ class FecloraGTK:
             if page_generation == self._page_generation and generation == self._capture_catalog_generation else None,
         )
 
+    def _selected_capture_operation_id(self) -> str | None:
+        index = self.capture_kind.get_selected()
+        if index >= len(getattr(self, "capture_operation_ids", [])):
+            return None
+        return self.capture_operation_ids[index]
+
+    def _capture_family_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
+        family = self.capture_family.get_selected()
+        family_ids = {
+            0: {"clone_disk", "clone_disk_batch", "clone_partition"},
+            1: {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"},
+            2: {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"},
+            3: {"capture_p2v"},
+            4: {item.operation_id for item in CAPTURE_OPERATIONS} - {
+                "clone_disk", "clone_disk_batch", "clone_partition",
+                "capture_disk", "capture_partition", "capture_logical_volume",
+                "capture_stratis_filesystem", "capture_btrfs_subvolume",
+                "restore_disk", "restore_partition", "restore_logical_volume",
+                "restore_stratis_filesystem", "restore_proportional_disk",
+                "capture_p2v",
+            },
+        }
+        selected_ids = family_ids.get(family, family_ids[0])
+        operations = [item for item in CAPTURE_OPERATIONS if item.operation_id in selected_ids]
+        self.capture_operation_ids = [item.operation_id for item in operations]
+        self.capture_kind.set_model(Gtk.StringList.new([
+            self.tr(item.label_key) for item in operations
+        ] or [self.tr("workflow_no_operations")]))
+        self.capture_kind.set_selected(0)
+        self.capture_kind.set_sensitive(bool(operations))
+        self._capture_mode_changed(self.capture_kind, None)
+
+    def _set_capture_operation(self, operation_id: str) -> None:
+        family_by_operation = {
+            "clone_disk": 0, "clone_disk_batch": 0, "clone_partition": 0,
+            "capture_disk": 1, "capture_partition": 1,
+            "capture_logical_volume": 1, "capture_stratis_filesystem": 1,
+            "capture_btrfs_subvolume": 1,
+            "restore_disk": 2, "restore_partition": 2,
+            "restore_logical_volume": 2, "restore_stratis_filesystem": 2,
+            "restore_proportional_disk": 2,
+            "capture_p2v": 3,
+        }
+        self.capture_family.set_selected(family_by_operation.get(operation_id, 4))
+        if operation_id in self.capture_operation_ids:
+            self.capture_kind.set_selected(self.capture_operation_ids.index(operation_id))
+
     def _capture_mode_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
-        operation_id = capture_operation_id(self.capture_kind.get_selected())
+        operation_id = self._selected_capture_operation_id()
         self._update_capture_image_options()
         is_btrfs_capture = operation_id == "capture_btrfs_subvolume"
         is_btrfs_receive = operation_id == "receive_btrfs_subvolume"
@@ -5291,7 +5349,7 @@ class FecloraGTK:
         self._update_capture_confirmation_hint()
 
     def _update_capture_confirmation_hint(self, _widget: Gtk.DropDown | None = None, _pspec: Any = None) -> None:
-        operation_id = capture_operation_id(self.capture_kind.get_selected())
+        operation_id = self._selected_capture_operation_id()
         phrase = ""
         if operation_id == "build_recovery_iso":
             index = self.capture_image_select.get_selected()
@@ -5359,7 +5417,7 @@ class FecloraGTK:
         import re
         index = self.capture_source.get_selected()
         image_id = self.capture_image_id.get_text().strip()
-        operation_id = capture_operation_id(self.capture_kind.get_selected())
+        operation_id = self._selected_capture_operation_id()
         # Every operation branch can share the submission path below; keep the
         # optional one-shot secret defined even for restore/clone operations.
         capture_passphrase = ""
@@ -5581,9 +5639,9 @@ class FecloraGTK:
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
             self.capture_result.set_text(self.tr("cap_invalid_identifier"))
             return
-        qcow2 = capture_operation_id(self.capture_kind.get_selected()) == "capture_disk" and self.capture_format.get_selected() == 1
+        qcow2 = self._selected_capture_operation_id() == "capture_disk" and self.capture_format.get_selected() == 1
         compression = ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()]
-        operation_id = capture_operation_id(self.capture_kind.get_selected())
+        operation_id = self._selected_capture_operation_id()
         if operation_id == "capture_disk":
             passphrase_encryption = self.capture_passphrase_toggle.get_active() and not qcow2
             params = {
