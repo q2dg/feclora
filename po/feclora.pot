@@ -327,6 +327,10 @@ msgstr ""
 msgid "cap_format_raw"
 msgstr ""
 
+#. English source: Standalone partition image. The filesystem will be opened directly.
+msgid "cap_standalone_partition_hint"
+msgstr ""
+
 #. English source: Partclone bundle format.
 msgid "cap_format_bundle"
 msgstr ""

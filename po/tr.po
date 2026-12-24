@@ -327,6 +327,10 @@ msgstr "Biçim ve koruma"
 msgid "cap_format_raw"
 msgstr "Feclora RAW"
 
+#. English source: Standalone partition image. The filesystem will be opened directly.
+msgid "cap_standalone_partition_hint"
+msgstr "Standalone partition image. The filesystem will be opened directly."
+
 #. English source: Partclone bundle format.
 msgid "cap_format_bundle"
 msgstr "Partclone bundle (RAW fallback)"

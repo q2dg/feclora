@@ -327,6 +327,10 @@ msgstr "Format i protecció"
 msgid "cap_format_raw"
 msgstr "RAW de Feclora"
 
+#. English source: Standalone partition image. The filesystem will be opened directly.
+msgid "cap_standalone_partition_hint"
+msgstr "Imatge de partició independent. El sistema de fitxers s'obrirà directament."
+
 #. English source: Partclone bundle format.
 msgid "cap_format_bundle"
 msgstr "Paquet Partclone (RAW alternatiu)"
