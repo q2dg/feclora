@@ -97,6 +97,9 @@ def validate_restore_target_compatibility(image, target):
         raise OperationPlanError("restore destination is marked read-only")
     if target.get("mountpoints"):
         raise OperationPlanError("restore destination has mounted filesystems; unmount it first")
+    expected_image_type = "disk" if target.get("type") == "disk" else "partition"
+    if image.get("image_type") != expected_image_type:
+        raise OperationPlanError("image type does not match the restore destination")
     if not isinstance(image_size, int) or isinstance(image_size, bool) or image_size <= 0:
         raise OperationPlanError("image source capacity is unavailable; refusing an unverified restore")
     if not isinstance(target_size, int) or isinstance(target_size, bool) or target_size <= 0:
