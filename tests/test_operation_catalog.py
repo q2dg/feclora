@@ -61,7 +61,7 @@ class CaptureOperationCatalogTests(unittest.TestCase):
             self.assertIn("capture_operation_id(self.capture_kind.get_selected())", method)
             self.assertNotRegex(
                 method,
-                r"\\bkind\\s*(?:==|!=|in\\s*\\{|not\\s+in\\s*\\{)",
+                r"\bkind\s*(?:==|!=|in\s*\{|not\s+in\s*\{)",
             )
 
 
