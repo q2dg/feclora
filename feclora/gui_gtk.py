@@ -6121,10 +6121,6 @@ class FecloraGTK:
             count += self._append_inventory_device(group, device)
         self.inventory_summary.set_text(f"{self.tr('inv_count')}: {count}")
 
-    def _select_placeholder(self, _button: Gtk.Button, page_id: str) -> None:
-        self._select_page(_button, page_id)
-
-
 def main() -> None:
     if not os.environ.get("WAYLAND_DISPLAY"):
         raise RuntimeError("Feclora GTK requires a native Wayland session (WAYLAND_DISPLAY missing)")
