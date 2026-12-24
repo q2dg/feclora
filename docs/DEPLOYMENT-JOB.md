@@ -59,8 +59,7 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   resulting LUKS2 JSON metadata, and leaves the mapping closed. The Client
   must have `cryptsetup`; age-encrypted artifacts additionally need its local
   age identity. No passphrase or keyslot material is sent as a deployment
-  control field. Opened-mapping plaintext images and LUKS2-on-LV remain
-  unsupported. The persistent service
+  control field. The persistent service
   and GTK API independently validate the selected LV against healthy local
   LVM topology before reporting READY.
 - `authorized_clients`: non-empty allowlist of unique unicast MAC addresses.
