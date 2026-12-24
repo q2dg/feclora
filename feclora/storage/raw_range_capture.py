@@ -53,6 +53,8 @@ def capture_raw_disk_range(
     source_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
+    compression: str = "none",
+    compression_level: int | None = None,
 ) -> ImageArtifact:
     """Capture a bounded byte range as a boot-area RAW artifact.
 
@@ -116,6 +118,9 @@ def capture_raw_disk_range(
                 repo, filename, counted, role="boot-area", image_format="raw",
                 source_offset_bytes=source_offset_bytes,
                 source_length_bytes=source_length_bytes,
+                compression=compression,
+                compression_level=compression_level,
+                compression_executable=(executables or {}).get(compression),
             )
         except ArtifactWriteError as exc:
             stop_process(process)
