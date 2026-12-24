@@ -385,6 +385,7 @@ MESSAGES = {
         "cap_operation_failed_prefix": "Operation failed: ",
         "history_unknown_record": "Unknown record",
         "cap_format_raw": "Feclora RAW",
+        "cap_format_bundle": "Paquete Partclone (RAW alternativo)",
         "cap_compression": "Compression",
         "history_inspection_warning": "WARNING: {count} record(s) require manual inspection: {identifiers}{remainder}. Do not resume or repeat affected operations until inspection is complete.",
         "history_inspection_remainder": "and {count} more",
