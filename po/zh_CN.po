@@ -1167,6 +1167,14 @@ msgstr "无法保存文件："
 msgid "image_empty_directory"
 msgstr "（空目录）"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "激活目录以打开它，或激活文件以选择下载。"
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "已选择文件。使用“下载”安全保存。"
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "将分区提取为映像"
