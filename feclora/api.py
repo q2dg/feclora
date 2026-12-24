@@ -130,7 +130,9 @@ def _assert_unambiguous_repository_id(repository_id: str) -> None:
     """Reject an ID shared by the filesystem and S3 repository registries."""
     filesystem_manager = _remote_repository_manager()
     try:
-        if filesystem_manager.contains(repository_id) or _local_repository_manager().contains(repository_id):
+        if filesystem_manager.contains(repository_id) or (
+            repository_id.startswith("local-") and _local_repository_manager().contains(repository_id)
+        ):
             raise APIError(
                 "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
             )
@@ -170,20 +172,23 @@ def _operation_repository_context(
     if s3_definition is not None:
         _assert_unambiguous_repository_id(repository_id)
     if s3_definition is None and repository_id.startswith("local-"):
-        manager = _local_repository_manager()
-        lease_fd = None
-        try:
-            lease_fd = manager.acquire_usage_lock(repository_id)
-            repository = Path(manager.resolve(repository_id, write=write))
-        except Exception as exc:
-            if lease_fd is not None:
+        local_manager = _local_repository_manager()
+        if local_manager.contains(repository_id):
+            if _remote_repository_manager().contains(repository_id):
+                raise APIError("repository ID is ambiguous between local and remote filesystem repositories")
+            lease_fd = None
+            try:
+                lease_fd = local_manager.acquire_usage_lock(repository_id)
+                repository = Path(local_manager.resolve(repository_id, write=write))
+            except Exception as exc:
+                if lease_fd is not None:
+                    os.close(lease_fd)
+                raise APIError(f"selected local partition repository is not safely available: {exc}") from exc
+            try:
+                yield repository
+            finally:
                 os.close(lease_fd)
-            raise APIError(f"selected local partition repository is not safely available: {exc}") from exc
-        try:
-            yield repository
-        finally:
-            os.close(lease_fd)
-        return
+            return
     if s3_definition is None:
         manager = _remote_repository_manager()
         lease_fd = None
@@ -747,8 +752,10 @@ def _images(repository_id: str | None = None) -> list[dict[str, Any]]:
             if lease_fd is not None:
                 os.close(lease_fd)
 
-    if repository_id.startswith("local-"):
+    if repository_id.startswith("local-") and _local_repository_manager().contains(repository_id):
         manager = _local_repository_manager()
+        if _remote_repository_manager().contains(repository_id):
+            raise APIError("repository ID is ambiguous between local and remote filesystem repositories")
         lease_fd = None
         try:
             lease_fd = manager.acquire_usage_lock(repository_id)
