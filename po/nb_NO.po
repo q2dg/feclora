@@ -1167,6 +1167,14 @@ msgstr "Kunne ikke lagre filen: "
 msgid "image_empty_directory"
 msgstr "(tom katalog)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Aktiver en mappe for å åpne den, eller en fil for å velge den for nedlasting."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Filen er valgt. Bruk Last ned for å lagre den trygt."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Trekk ut partisjon som bilde"
