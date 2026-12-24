@@ -32,7 +32,7 @@ def _parse_binding(value: str, target_type: str) -> tuple[str, dict[str, str | N
     if target_type == "partition" and not partuuid:
         raise AnswerGenerationError("partition targets require PARTUUID and parent WWN and/or serial")
     if not wwn and not serial:
-        raise AnswerGenerationError("each Client requires a parent-disk WWN or serial")
+        raise AnswerGenerationError("each Client requires a WWN, serial, or both for the parent disk")
     if target_type == "disk" and partuuid:
         raise AnswerGenerationError("whole-disk bindings must not include PARTUUID")
     return mac, {"wwn": wwn or None, "serial": serial or None, "partuuid": partuuid or None}
