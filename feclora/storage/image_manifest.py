@@ -155,6 +155,8 @@ class ImageArtifact:
     filesystem: str | None = None
     encryption: str = "none"
     compression_level: int | None = None
+    source_offset_bytes: int | None = None
+    source_length_bytes: int | None = None
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "ImageArtifact":
@@ -163,6 +165,7 @@ class ImageArtifact:
         allowed = {
             "filename", "role", "format", "compression", "size_bytes",
             "sha256", "partition_id", "filesystem", "encryption", "compression_level",
+            "source_offset_bytes", "source_length_bytes",
         }
         unknown = set(value) - allowed
         missing = allowed - set(value) - {"partition_id", "filesystem", "encryption", "compression_level"}
@@ -228,7 +231,19 @@ class ImageArtifact:
             raise ManifestValidationError("QCOW2 is only valid for an uncompressed, unencrypted whole-disk image artifact")
         if role not in {"partition-image", "logical-volume-image", "stratis-filesystem-image"} and filesystem is not None:
             raise ManifestValidationError("filesystem is only valid for partition or logical-volume image artifacts")
-        return cls(filename, role, image_format, compression, size, digest, partition_id, filesystem, encryption, compression_level)
+        source_offset = value.get("source_offset_bytes")
+        source_length = value.get("source_length_bytes")
+        if (source_offset is None) != (source_length is None):
+            raise ManifestValidationError("source range offset and length must be provided together")
+        if source_offset is not None:
+            if (isinstance(source_offset, bool) or not isinstance(source_offset, int) or source_offset < 0
+                    or isinstance(source_length, bool) or not isinstance(source_length, int) or source_length <= 0):
+                raise ManifestValidationError("source range offset/length are invalid")
+            if role != "boot-area" or image_format != "raw":
+                raise ManifestValidationError("source byte ranges are only valid for raw boot-area artifacts")
+        if role == "boot-area" and source_offset is None:
+            raise ManifestValidationError("boot-area artifacts require an explicit source byte range")
+        return cls(filename, role, image_format, compression, size, digest, partition_id, filesystem, encryption, compression_level, source_offset, source_length)
 
     def to_dict(self) -> dict[str, Any]:
         result = {
@@ -247,6 +262,9 @@ class ImageArtifact:
             result["encryption"] = self.encryption
         if self.compression_level is not None:
             result["compression_level"] = self.compression_level
+        if self.source_offset_bytes is not None:
+            result["source_offset_bytes"] = self.source_offset_bytes
+            result["source_length_bytes"] = self.source_length_bytes
         return result
 
 
@@ -408,6 +426,39 @@ class ImageManifest:
         if image_type != "disk" and raw_partitions:
             raise ManifestValidationError("Partition layout is only valid for whole-disk images")
         partitions = tuple(PartitionLayoutEntry.from_dict(item) for item in raw_partitions)
+        if image_type == "disk":
+            bundle_artifacts = [item for item in artifacts if item.role == "partition-image"]
+            range_artifacts = [item for item in artifacts if item.role == "boot-area"]
+            if bundle_artifacts or range_artifacts:
+                if any(item.role == "disk-image" for item in artifacts):
+                    raise ManifestValidationError("Disk images cannot mix a monolithic disk-image artifact with bundle payloads")
+                if not partitions:
+                    raise ManifestValidationError("Partition bundle requires a normalized partition layout")
+                expected_ids = {f"p{item.number}" for item in partitions}
+                actual_ids = [item.partition_id for item in bundle_artifacts]
+                if set(actual_ids) != expected_ids or len(actual_ids) != len(expected_ids):
+                    raise ManifestValidationError("Partition bundle must contain exactly one payload for every partition")
+                partition_by_id = {f"p{item.number}": item for item in partitions}
+                coverage = []
+                for artifact in bundle_artifacts:
+                    part = partition_by_id[artifact.partition_id]
+                    offset = part.start_lba * sector_size
+                    length = part.size_lba * sector_size
+                    coverage.append((offset, offset + length, artifact.filename))
+                for artifact in range_artifacts:
+                    end = artifact.source_offset_bytes + artifact.source_length_bytes
+                    if end > source_size:
+                        raise ManifestValidationError("Raw source range exceeds disk geometry")
+                    coverage.append((artifact.source_offset_bytes, end, artifact.filename))
+                coverage.sort()
+                cursor = 0
+                for start, end, filename in coverage:
+                    if start != cursor:
+                        reason = "overlap" if start < cursor else "uncovered source bytes"
+                        raise ManifestValidationError(f"Partition bundle has {reason} before artifact {filename}")
+                    cursor = end
+                if cursor != source_size:
+                    raise ManifestValidationError("Partition bundle does not account for every source byte")
         if partitions:
             numbers = [item.number for item in partitions]
             if len(numbers) != len(set(numbers)):
