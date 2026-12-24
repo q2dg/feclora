@@ -504,6 +504,7 @@ MESSAGES = {
         "recovery_interrupted_hint": "interrupted jobs retain their mapfile for resumption",
         "recovery_read_failed": "Could not query recovery jobs",
         "recovery_read_failed_desc": "Could not query ddrescue jobs: ",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "es": {
         "first_title": "Bienvenido a Feclora",
@@ -954,6 +955,7 @@ MESSAGES = {
         "recovery_interrupted_hint": "los trabajos interrumpidos conservan su mapfile para reanudación",
         "recovery_read_failed": "No se pudieron consultar los trabajos",
         "recovery_read_failed_desc": "No se pudieron consultar los trabajos ddrescue: ",
+        "cap_standalone_partition_hint": "Imagen de partición independiente. El sistema de archivos se abrirá directamente.",
     },
     "ca": {
         "first_title": "Benvingut a Feclora",
@@ -1403,6 +1405,7 @@ MESSAGES = {
         "recovery_interrupted_hint": "els treballs interromputs conserven el mapfile per reprendre'ls",
         "recovery_read_failed": "No s'han pogut consultar els treballs",
         "recovery_read_failed_desc": "No s'han pogut consultar els treballs ddrescue: ",
+        "cap_standalone_partition_hint": "Imatge de partició independent. El sistema de fitxers s'obrirà directament.",
     },
     "gl": {
         "first_title": "Benvido a Feclora",
@@ -1447,6 +1450,7 @@ MESSAGES = {
         "apply_ok": "Distribución do teclado aplicada.",
         "apply_error": "Non se puido aplicar a distribución do teclado:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "eu": {
         "first_title": "Ongi etorri Feclora-ra",
@@ -1491,6 +1495,7 @@ MESSAGES = {
         "apply_ok": "Teklatuaren diseinua aplikatu da.",
         "apply_error": "Ezin izan da teklatuaren diseinua aplikatu:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "fr": {
         "first_title": "Bienvenue dans Feclora",
@@ -1535,6 +1540,7 @@ MESSAGES = {
         "apply_ok": "Disposition du clavier appliquée.",
         "apply_error": "Impossible d’appliquer la disposition du clavier :",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "de": {
         "first_title": "Willkommen bei Feclora",
@@ -1579,6 +1585,7 @@ MESSAGES = {
         "apply_ok": "Tastaturbelegung angewendet.",
         "apply_error": "Tastaturbelegung konnte nicht angewendet werden:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "it": {
         "first_title": "Benvenuto in Feclora",
@@ -1623,6 +1630,7 @@ MESSAGES = {
         "apply_ok": "Layout della tastiera applicato.",
         "apply_error": "Impossibile applicare il layout della tastiera:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "pt": {
         "first_title": "Bem-vindo ao Feclora",
@@ -1667,6 +1675,7 @@ MESSAGES = {
         "apply_ok": "Disposição do teclado aplicada.",
         "apply_error": "Não foi possível aplicar a disposição do teclado:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "ru": {
         "first_title": "Добро пожаловать в Feclora",
@@ -1711,6 +1720,7 @@ MESSAGES = {
         "apply_ok": "Раскладка клавиатуры применена.",
         "apply_error": "Не удалось применить раскладку клавиатуры:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "tr": {
         "first_title": "Feclora'ya hoş geldiniz",
@@ -1755,6 +1765,7 @@ MESSAGES = {
         "apply_ok": "Klavye düzeni uygulandı.",
         "apply_error": "Klavye düzeni uygulanamadı:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "ar": {
         "first_title": "مرحبًا بك في Feclora",
@@ -1799,6 +1810,7 @@ MESSAGES = {
         "apply_ok": "تم تطبيق تخطيط لوحة المفاتيح.",
         "apply_error": "تعذر تطبيق تخطيط لوحة المفاتيح:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "ja": {
         "first_title": "Feclora へようこそ",
@@ -1843,6 +1855,7 @@ MESSAGES = {
         "apply_ok": "キーボード配列を適用しました。",
         "apply_error": "キーボード配列を適用できませんでした:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "pt_BR": {
         "first_title": "Bem-vindo ao Feclora",
@@ -1887,6 +1900,7 @@ MESSAGES = {
         "apply_ok": "Layout do teclado aplicado.",
         "apply_error": "Não foi possível aplicar o layout do teclado:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "zh_CN": {
         "first_title": "欢迎使用 Feclora",
@@ -1931,6 +1945,7 @@ MESSAGES = {
         "apply_ok": "键盘布局已应用。",
         "apply_error": "无法应用键盘布局：",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "pl": {
         "first_title": "Witamy w Feclora",
@@ -1975,6 +1990,7 @@ MESSAGES = {
         "apply_ok": "Układ klawiatury został zastosowany.",
         "apply_error": "Nie udało się zastosować układu klawiatury:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "nl": {
         "first_title": "Welkom bij Feclora",
@@ -2019,6 +2035,7 @@ MESSAGES = {
         "apply_ok": "Toetsenbordindeling toegepast.",
         "apply_error": "Toepassen van toetsenbordindeling mislukt:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "ko": {
         "first_title": "Feclora에 오신 것을 환영합니다",
@@ -2063,6 +2080,7 @@ MESSAGES = {
         "apply_ok": "키보드 배열을 적용했습니다.",
         "apply_error": "키보드 배열을 적용하지 못했습니다:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "el": {
         "first_title": "Καλώς ήρθατε στο Feclora",
@@ -2107,6 +2125,7 @@ MESSAGES = {
         "apply_ok": "Η διάταξη πληκτρολογίου εφαρμόστηκε.",
         "apply_error": "Δεν ήταν δυνατή η εφαρμογή της διάταξης πληκτρολογίου:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "cs": {
         "first_title": "Vítejte ve Feclora",
@@ -2151,6 +2170,7 @@ MESSAGES = {
         "apply_ok": "Rozložení klávesnice bylo použito.",
         "apply_error": "Rozložení klávesnice se nepodařilo použít:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "sv": {
         "first_title": "Välkommen till Feclora",
@@ -2195,6 +2215,7 @@ MESSAGES = {
         "apply_ok": "Tangentbordslayouten har tillämpats.",
         "apply_error": "Det gick inte att tillämpa tangentbordslayouten:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "fi": {
         "first_title": "Tervetuloa Fecloraan",
@@ -2239,6 +2260,7 @@ MESSAGES = {
         "apply_ok": "Näppäimistöasettelu otettu käyttöön.",
         "apply_error": "Näppäimistöasettelun käyttöönotto epäonnistui:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "hu": {
         "first_title": "Üdvözli a Feclora",
@@ -2283,6 +2305,7 @@ MESSAGES = {
         "apply_ok": "A billentyűzetkiosztás alkalmazva.",
         "apply_error": "A billentyűzetkiosztás alkalmazása nem sikerült:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "bg": {
         "first_title": "Добре дошли във Feclora",
@@ -2327,6 +2350,7 @@ MESSAGES = {
         "apply_ok": "Клавиатурната подредба е приложена.",
         "apply_error": "Клавиатурната подредба не може да бъде приложена:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
     "nb_NO": {
         "first_title": "Velkommen til Feclora",
@@ -2371,6 +2395,7 @@ MESSAGES = {
         "apply_ok": "Tastaturoppsettet er tatt i bruk.",
         "apply_error": "Kunne ikke bruke tastaturoppsettet:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
+        "cap_standalone_partition_hint": "Standalone partition image. The filesystem will be opened directly.",
     },
 }
 KEYBOARD_LAYOUTS = (
