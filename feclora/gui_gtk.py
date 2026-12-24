@@ -32,6 +32,7 @@ from gi.repository import Adw, Gtk, GLib
 from feclora.gtk_api import GtkAPIClient
 from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
 from feclora.operation_catalog import CAPTURE_OPERATIONS
+from feclora.operation_families import OPERATION_FAMILIES, family_for_operation, operations_for_family
 from feclora.operation_plan import OperationPlanError, build_operation_plan
 
 
@@ -5203,23 +5204,11 @@ class FecloraGTK:
         return self.capture_operation_ids[index]
 
     def _capture_family_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
-        family = self.capture_family.get_selected()
-        family_ids = {
-            0: {"clone_disk", "clone_disk_batch", "clone_partition"},
-            1: {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"},
-            2: {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"},
-            3: {"capture_p2v"},
-            4: {item.operation_id for item in CAPTURE_OPERATIONS} - {
-                "clone_disk", "clone_disk_batch", "clone_partition",
-                "capture_disk", "capture_partition", "capture_logical_volume",
-                "capture_stratis_filesystem", "capture_btrfs_subvolume",
-                "restore_disk", "restore_partition", "restore_logical_volume",
-                "restore_stratis_filesystem", "restore_proportional_disk",
-                "capture_p2v",
-            },
-        }
-        selected_ids = family_ids.get(family, family_ids[0])
-        operations = [item for item in CAPTURE_OPERATIONS if item.operation_id in selected_ids]
+        family_index = self.capture_family.get_selected()
+        if family_index >= len(OPERATION_FAMILIES):
+            family_index = 0
+        family = OPERATION_FAMILIES[family_index]
+        operations = operations_for_family(family.family_id)
         self.capture_operation_ids = [item.operation_id for item in operations]
         self.capture_kind.set_model(Gtk.StringList.new([
             self.tr(item.label_key) for item in operations
@@ -5229,17 +5218,12 @@ class FecloraGTK:
         self._capture_mode_changed(self.capture_kind, None)
 
     def _set_capture_operation(self, operation_id: str) -> None:
-        family_by_operation = {
-            "clone_disk": 0, "clone_disk_batch": 0, "clone_partition": 0,
-            "capture_disk": 1, "capture_partition": 1,
-            "capture_logical_volume": 1, "capture_stratis_filesystem": 1,
-            "capture_btrfs_subvolume": 1,
-            "restore_disk": 2, "restore_partition": 2,
-            "restore_logical_volume": 2, "restore_stratis_filesystem": 2,
-            "restore_proportional_disk": 2,
-            "capture_p2v": 3,
-        }
-        self.capture_family.set_selected(family_by_operation.get(operation_id, 4))
+        family_id = family_for_operation(operation_id)
+        family_index = next(
+            index for index, family in enumerate(OPERATION_FAMILIES)
+            if family.family_id == family_id
+        )
+        self.capture_family.set_selected(family_index)
         if operation_id in self.capture_operation_ids:
             self.capture_kind.set_selected(self.capture_operation_ids.index(operation_id))
 
