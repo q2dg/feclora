@@ -32,6 +32,7 @@ from gi.repository import Adw, Gtk, GLib
 from feclora.gtk_api import GtkAPIClient
 from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
 from feclora.operation_catalog import CAPTURE_OPERATIONS, capture_operation_id
+from feclora.operation_plan import OperationPlanError, build_operation_plan
 
 
 class FecloraGTK:
@@ -5022,12 +5023,18 @@ class FecloraGTK:
         self._submit_capture_operation(action, params, passphrase=capture_passphrase)
 
     def _submit_capture_operation(self, action: str, params: dict[str, Any], passphrase: str = "") -> None:
+        try:
+            plan = build_operation_plan(action, params)
+        except OperationPlanError as exc:
+            self.capture_start.set_sensitive(True)
+            self.capture_result.set_text(self.tr("cap_operation_failed_prefix") + str(exc))
+            return
         self._capture_request_generation = getattr(self, "_capture_request_generation", 0) + 1
         request_generation = self._capture_request_generation
         page_generation = self._capture_page_generation
         self.api.submit(
-            action,
-            params,
+            plan.operation_id,
+            dict(plan.parameters),
             on_success=lambda result: self._capture_accepted(
                 result, page_generation, request_generation, passphrase
             ),
