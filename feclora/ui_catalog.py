@@ -1446,6 +1446,7 @@ MESSAGES = {
         "recovery_jobs": "Recuperacións ddrescue",
         "apply_ok": "Distribución do teclado aplicada.",
         "apply_error": "Non se puido aplicar a distribución do teclado:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "eu": {
         "first_title": "Ongi etorri Feclora-ra",
@@ -1489,6 +1490,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue berreskuratzeak",
         "apply_ok": "Teklatuaren diseinua aplikatu da.",
         "apply_error": "Ezin izan da teklatuaren diseinua aplikatu:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "fr": {
         "first_title": "Bienvenue dans Feclora",
@@ -1532,6 +1534,7 @@ MESSAGES = {
         "recovery_jobs": "Récupérations ddrescue",
         "apply_ok": "Disposition du clavier appliquée.",
         "apply_error": "Impossible d’appliquer la disposition du clavier :"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "de": {
         "first_title": "Willkommen bei Feclora",
@@ -1575,6 +1578,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue-Wiederherstellungen",
         "apply_ok": "Tastaturbelegung angewendet.",
         "apply_error": "Tastaturbelegung konnte nicht angewendet werden:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "it": {
         "first_title": "Benvenuto in Feclora",
@@ -1618,6 +1622,7 @@ MESSAGES = {
         "recovery_jobs": "Ripristini ddrescue",
         "apply_ok": "Layout della tastiera applicato.",
         "apply_error": "Impossibile applicare il layout della tastiera:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "pt": {
         "first_title": "Bem-vindo ao Feclora",
@@ -1661,6 +1666,7 @@ MESSAGES = {
         "recovery_jobs": "Recuperações ddrescue",
         "apply_ok": "Disposição do teclado aplicada.",
         "apply_error": "Não foi possível aplicar a disposição do teclado:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ru": {
         "first_title": "Добро пожаловать в Feclora",
@@ -1704,6 +1710,7 @@ MESSAGES = {
         "recovery_jobs": "Восстановление ddrescue",
         "apply_ok": "Раскладка клавиатуры применена.",
         "apply_error": "Не удалось применить раскладку клавиатуры:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "tr": {
         "first_title": "Feclora'ya hoş geldiniz",
@@ -1747,6 +1754,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue kurtarmaları",
         "apply_ok": "Klavye düzeni uygulandı.",
         "apply_error": "Klavye düzeni uygulanamadı:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ar": {
         "first_title": "مرحبًا بك في Feclora",
@@ -1790,6 +1798,7 @@ MESSAGES = {
         "recovery_jobs": "استعادات ddrescue",
         "apply_ok": "تم تطبيق تخطيط لوحة المفاتيح.",
         "apply_error": "تعذر تطبيق تخطيط لوحة المفاتيح:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ja": {
         "first_title": "Feclora へようこそ",
@@ -1833,6 +1842,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue 復旧",
         "apply_ok": "キーボード配列を適用しました。",
         "apply_error": "キーボード配列を適用できませんでした:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "pt_BR": {
         "first_title": "Bem-vindo ao Feclora",
@@ -1876,6 +1886,7 @@ MESSAGES = {
         "recovery_jobs": "Recuperações ddrescue",
         "apply_ok": "Layout do teclado aplicado.",
         "apply_error": "Não foi possível aplicar o layout do teclado:",
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "zh_CN": {
         "first_title": "欢迎使用 Feclora",
@@ -1919,6 +1930,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue 恢复",
         "apply_ok": "键盘布局已应用。",
         "apply_error": "无法应用键盘布局："
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "pl": {
         "first_title": "Witamy w Feclora",
@@ -1962,6 +1974,7 @@ MESSAGES = {
         "recovery_jobs": "Odzyskiwanie ddrescue",
         "apply_ok": "Układ klawiatury został zastosowany.",
         "apply_error": "Nie udało się zastosować układu klawiatury:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "nl": {
         "first_title": "Welkom bij Feclora",
@@ -2005,6 +2018,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue-herstel",
         "apply_ok": "Toetsenbordindeling toegepast.",
         "apply_error": "Toepassen van toetsenbordindeling mislukt:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ko": {
         "first_title": "Feclora에 오신 것을 환영합니다",
@@ -2048,6 +2062,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue 복구",
         "apply_ok": "키보드 배열을 적용했습니다.",
         "apply_error": "키보드 배열을 적용하지 못했습니다:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "el": {
         "first_title": "Καλώς ήρθατε στο Feclora",
@@ -2091,6 +2106,7 @@ MESSAGES = {
         "recovery_jobs": "Ανάκτηση ddrescue",
         "apply_ok": "Η διάταξη πληκτρολογίου εφαρμόστηκε.",
         "apply_error": "Δεν ήταν δυνατή η εφαρμογή της διάταξης πληκτρολογίου:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "cs": {
         "first_title": "Vítejte ve Feclora",
@@ -2134,6 +2150,7 @@ MESSAGES = {
         "recovery_jobs": "Obnova ddrescue",
         "apply_ok": "Rozložení klávesnice bylo použito.",
         "apply_error": "Rozložení klávesnice se nepodařilo použít:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "sv": {
         "first_title": "Välkommen till Feclora",
@@ -2177,6 +2194,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue-återställning",
         "apply_ok": "Tangentbordslayouten har tillämpats.",
         "apply_error": "Det gick inte att tillämpa tangentbordslayouten:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "fi": {
         "first_title": "Tervetuloa Fecloraan",
@@ -2220,6 +2238,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue-palautus",
         "apply_ok": "Näppäimistöasettelu otettu käyttöön.",
         "apply_error": "Näppäimistöasettelun käyttöönotto epäonnistui:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "hu": {
         "first_title": "Üdvözli a Feclora",
@@ -2263,6 +2282,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue-helyreállítás",
         "apply_ok": "A billentyűzetkiosztás alkalmazva.",
         "apply_error": "A billentyűzetkiosztás alkalmazása nem sikerült:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "bg": {
         "first_title": "Добре дошли във Feclora",
@@ -2306,6 +2326,7 @@ MESSAGES = {
         "recovery_jobs": "Възстановяване с ddrescue",
         "apply_ok": "Клавиатурната подредба е приложена.",
         "apply_error": "Клавиатурната подредба не може да бъде приложена:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "nb_NO": {
         "first_title": "Velkommen til Feclora",
@@ -2349,6 +2370,7 @@ MESSAGES = {
         "recovery_jobs": "ddrescue-gjenoppretting",
         "apply_ok": "Tastaturoppsettet er tatt i bruk.",
         "apply_error": "Kunne ikke bruke tastaturoppsettet:"
+        "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
 }
 KEYBOARD_LAYOUTS = (
