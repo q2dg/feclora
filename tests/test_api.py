@@ -1911,9 +1911,11 @@ class APITests(unittest.TestCase):
                 {"target": "/dev/sdc", "status": "completed", "bytes_copied": 4096},
             ],
         }
-        with patch("feclora.api._device", side_effect=lambda value, _label: value), \\
-             patch("feclora.storage.disk_clone_batch.clone_disks", return_value=expected) as clone, \\
-             patch("feclora.api._emit"):
+        with (
+            patch("feclora.api._device", side_effect=lambda value, _label: value),
+            patch("feclora.storage.disk_clone_batch.clone_disks", return_value=expected) as clone,
+            patch("feclora.api._emit"),
+        ):
             result = _execute_operation("clone_disk_batch", {
                 "source": "/dev/sda", "targets": targets, "confirmation": confirmation,
             }, "batch-operation")
@@ -1922,9 +1924,11 @@ class APITests(unittest.TestCase):
 
     def test_local_disk_clone_batch_rejects_bad_target_list_before_clone(self):
         from feclora.api import _execute_operation
-        with patch("feclora.api._device", side_effect=lambda value, _label: value), \\
-             patch("feclora.storage.disk_clone_batch.clone_disks") as clone, \\
-             patch("feclora.api._emit"):
+        with (
+            patch("feclora.api._device", side_effect=lambda value, _label: value),
+            patch("feclora.storage.disk_clone_batch.clone_disks") as clone,
+            patch("feclora.api._emit"),
+        ):
             with self.assertRaisesRegex(APIError, "1 to 32"):
                 _execute_operation("clone_disk_batch", {
                     "source": "/dev/sda", "targets": [], "confirmation": "confirm",
