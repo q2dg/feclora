@@ -22,6 +22,32 @@ claim that a workflow is available merely because it appears in this specificati
 8. Keep administrative pages (Server, Clients, repositories, network, history,
    inventory and system) outside the operation wizard.
 
+## Existing integration baseline
+
+The requested workflows do not all enter through one screen yet. The current
+GTK integration is split deliberately across the local Operations form, the
+three-stage Remote Jobs builder, the Images browser and the Server/PXE panels.
+The local Operations form now advances progressively through task selection,
+source/destination, operation-specific options and review/execution. The
+Remote Jobs builder retains its existing operation/client/review stages.
+
+| Requested action | Existing backend and GTK entry point | Boundary to preserve |
+|---|---|---|
+| Local partition/disk clone; local disk to multiple disks | Implemented in Operations; batch targets run sequentially with independent results | No partition-to-multiple batch workflow is implied |
+| Remote disk/partition clone between Live nodes | Implemented through Remote Jobs and the Server/Client clone stream | Unicast one-to-one; both endpoints need the Live environment and local device approval |
+| Partition/disk image to local or remote repository | Implemented in Operations and repository selection | Filesystem repositories include local, SSHFS, NFS and SMB/CIFS; S3 support is provider/operation-specific |
+| Physical disk to QCOW2 (P2V) | Implemented in Operations | QCOW2 is self-contained and does not use the RAW path's separate age encryption or compression |
+| Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
+| Remote disk/partition restore to one or multiple Live nodes | Implemented through Remote Jobs / DeploymentJob; ISO and PXE Live clients use the shared restore dispatcher | Per-client target selection/binding and readiness remain mandatory; unicast/multicast is separate from ISO/PXE boot |
+| Unattended remote disk/partition restore | Implemented for schema-v1 shared HTTP(S) answer documents | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding |
+| Unattended local restore | Local restore profiles support unattended whole-disk restore | This is a root-owned local profile, not an HTTP answer URL; local unattended partition restore is not exposed by that profile path |
+| Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and selected partitions | It does not browse a standalone partition-image artifact as a filesystem image |
+| Optional age encryption on image creation | Implemented for compatible RAW disk and partition image artifacts | Do not show age for QCOW2 P2V; private identities never belong in an answer file |
+
+This table describes existing implementation, not hardware acceptance. A GTK
+control is enabled only where the corresponding API/backend contract exists;
+missing combinations must remain unavailable until implemented and tested.
+
 ## Shared assistant
 
 ### Step 0 — Language and keyboard
