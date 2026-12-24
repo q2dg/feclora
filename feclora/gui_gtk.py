@@ -5515,11 +5515,13 @@ class FecloraGTK:
                 for target in targets
             ]
             summary = (
-                f"Operation: batch disk clone\nSource: {source} "
+                f"{self.tr('cap_review_operation')}: batch disk clone\n"
+                f"{self.tr('cap_review_source')}: {source} "
                 f"({source_identity}, {source_device.get('size_bytes')} bytes)\n"
-                "Destinations (all contents will be overwritten):\n"
+                f"{self.tr('cap_review_destinations')} "
+                f"({self.tr('cap_review_overwrite')})\n"
                 + "\n".join(target_details)
-                + "\nConfirmation phrase: " + expected
+                + f"\n{self.tr('cap_review_confirmation')}: " + expected
             )
             self._confirm_destructive_capture(
                 summary,
@@ -5613,13 +5615,13 @@ class FecloraGTK:
             )
             target_device = self.capture_target_devices[target_index]
             summary = (
-                f"Operation: {operation_id}\n"
-                + source_details
+                f"{self.tr('cap_review_operation')}: {operation_id}\n"
+                + source_details.replace("Source:", self.tr("cap_review_source") + ":")
                 + image_details + ("\n" if image_details else "")
-                + f"Destination: {target} ({target_device.get('major_minor')}, "
-                f"{target_device.get('size_bytes')} bytes)\n"
-                "WARNING: destination data will be overwritten.\n"
-                + "Confirmation phrase: " + expected
+                + f"{self.tr('cap_review_destination')}: {target} "
+                f"({target_device.get('major_minor')}, {target_device.get('size_bytes')} bytes)\n"
+                + self.tr("cap_review_warning") + "\n"
+                + f"{self.tr('cap_review_confirmation')}: " + expected
             )
             self._confirm_destructive_capture(
                 summary,
