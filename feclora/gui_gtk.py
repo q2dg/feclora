@@ -2580,8 +2580,17 @@ class FecloraGTK:
                 f"Operation: {payload['operation']} · Target: {payload['target_type']}",
                 f"Image: {payload.get('image_id') or '—'} · Repository: {payload.get('repository_id') or '—'}",
                 f"Transport: {payload['transport']} · Start policy: {payload['start_policy']}",
+                f"Network interface: {payload.get('network_interface') or '—'}",
+                f"Post-action: {payload.get('post_action') or 'none'}",
                 f"Authorized Clients: {len(clients)}",
             ]
+            if payload["transport"] == "multicast":
+                lines.append(
+                    f"Multicast endpoint: {payload.get('multicast_group') or '—'}:"
+                    f"{payload.get('multicast_port') or '—'}"
+                )
+            if payload["operation"] == "clone":
+                lines.append(f"Server source device: {payload.get('source_device') or '—'}")
             for mac in clients:
                 binding = bindings.get(mac)
                 if binding:
@@ -2590,7 +2599,7 @@ class FecloraGTK:
                 else:
                     lines.append(f"• {mac} → interactive local target selection")
             if payload["operation"] in {"restore", "clone"}:
-                lines.append("DESTRUCTIVE: destination data may be overwritten after each Client confirms READY.")
+                lines.append("DESTRUCTIVE: destination data will be overwritten; each Client must pass local preflight and READY confirmation.")
             if payload["start_policy"] == "automatic":
                 lines.append("AUTOMATIC: starts when every authorized Client is READY; no manual ARM.")
             self.remote_job_review.set_text("\n".join(lines))
