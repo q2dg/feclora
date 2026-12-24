@@ -357,6 +357,15 @@ def _restore_disk_bundle(
             )
         raw_path = os.path.join(temporary, "disk.raw")
         raw_fd = os.open(raw_path, os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600)
+        def write_at(offset: int, data: bytes) -> None:
+            view = memoryview(data)
+            position = offset
+            while view:
+                written = os.pwrite(raw_fd, view, position)
+                if written <= 0:
+                    raise DiskRestoreError("short write while materializing bundle data")
+                position += written
+                view = view[written:]
         try:
             os.ftruncate(raw_fd, manifest.source_size_bytes)
             for artifact in ranges:
@@ -372,7 +381,7 @@ def _restore_disk_bundle(
                             chunk = decoded.read(min(1024 * 1024, length - written))
                             if not chunk:
                                 break
-                            os.pwrite(raw_fd, chunk, offset + written)
+                            write_at(offset + written, chunk)
                             written += len(chunk)
                         extra = decoded.read(1)
                         if written != length or extra:
@@ -486,7 +495,7 @@ def _restore_disk_bundle(
                                 chunk = restored.read(1024 * 1024)
                                 if not chunk:
                                     break
-                                os.pwrite(raw_fd, chunk, offset + copied)
+                                write_at(offset + copied, chunk)
                                 copied += len(chunk)
                         if copied != length:
                             raise DiskRestoreError(f"short read while assembling partition {partition_id}")
