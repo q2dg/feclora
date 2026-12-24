@@ -69,19 +69,6 @@ class PXEOperationHistoryTests(unittest.TestCase):
 
 
 class APITests(unittest.TestCase):
-    def test_direct_operation_parameters_are_validated_once_before_locking(self):
-        source = Path("feclora/api.py").read_text(encoding="utf-8")
-        start = source.index("def _run_operation(")
-        end = source.find("\ndef ", start + 1)
-        validator = source[start:end]
-        start = source.index("def _run_operation_locked(")
-        end = source.find("\ndef ", start + 1)
-        locked = source[start:end]
-        self.assertIn("operation_fields = {", validator)
-        self.assertIn("_run_operation_locked(action, params)", validator)
-        self.assertNotIn("operation_fields = {", locked)
-        self.assertNotIn("accepted_params", locked)
-
     def test_stratis_capture_has_only_one_dispatch_implementation(self):
         source = Path("feclora/api.py").read_text(encoding="utf-8")
         start = source.index("def _execute_operation(")
@@ -727,25 +714,17 @@ class APITests(unittest.TestCase):
                     {"image_id": "wrong-size"}
                 )
 
-    def test_partition_extraction_runs_through_the_durable_local_journal(self):
-        from contextlib import nullcontext
-        from feclora.api import _run_operation
-
+    def test_partition_extraction_dispatches_to_the_durable_local_operation_queue(self):
         params = {"image_id": "whole-disk", "selector": "PARTUUID=abc"}
-        with patch("feclora.api._storage_operation_lock", return_value=nullcontext()), patch(
-            "feclora.storage.operation_log.operation_record"
-        ) as record, patch(
-            "feclora.api._execute_operation", return_value={"image_id": "whole-disk-part-123"}
-        ) as execute:
-            record.return_value.__enter__.return_value = "operation-123"
-            result = _run_operation("extract_partition_image", params)
+        queued = {"operation_id": "operation-123", "state": "queued"}
+        with patch("feclora.api._submit_local_operation", return_value=queued) as submit:
+            result = dispatch({"action": "extract_partition_image", "params": params})
 
-        record.assert_called_once_with(
-            "extract_partition_image", "whole-disk", image_id="whole-disk",
-            log_path="/var/lib/feclora/operations.jsonl",
-        )
-        execute.assert_called_once_with("extract_partition_image", params, "operation-123")
-        self.assertEqual(result, {"image_id": "whole-disk-part-123"})
+        submit.assert_called_once_with({
+            "operation": "extract_partition_image",
+            "operation_params": params,
+        })
+        self.assertEqual(result, queued)
 
     def test_symmetric_disk_capture_accepts_one_shot_passphrase(self):
         operation_id = "00000000-0000-4000-8000-000000000001"
