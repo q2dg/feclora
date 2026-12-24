@@ -359,13 +359,6 @@ def _restore_disk_bundle(
         raise DiskRestoreError("partition bundle contains an unsupported artifact role")
     if set(partition_artifacts) != set(partitions):
         raise DiskRestoreError("partition bundle payloads do not match the manifest layout")
-    # Verify the separately stored partition-table metadata too; disk bytes
-    # remain authoritative because the table itself is also present in RAW ranges.
-    with _verified_artifact_stream(
-        repository, table_artifacts[0], age_identity_file, available.get("age"), age_passphrase,
-    ) as table_stream:
-        while table_stream.read(1024 * 1024):
-            pass
     largest_partition = max(
         (item.size_lba * manifest.logical_sector_size for item in manifest.partitions),
         default=0,
@@ -385,6 +378,29 @@ def _restore_disk_bundle(
             raise DiskRestoreError(
                 f"insufficient bundle staging space: need {required} bytes, have {available_bytes}"
             )
+        table_copy_path = os.path.join(temporary, "partition-table.raw")
+        table_digest = hashlib.sha256()
+        table_size = 0
+        with _verified_artifact_stream(
+            repository, table_artifacts[0], age_identity_file, available.get("age"), age_passphrase,
+        ) as table_stored:
+            decoded_table = _decoded_stream(table_stored, table_artifacts[0].compression, available)
+            try:
+                with open(table_copy_path, "xb") as table_output:
+                    while True:
+                        chunk = decoded_table.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        table_output.write(chunk)
+                        table_digest.update(chunk)
+                        table_size += len(chunk)
+                    if hasattr(decoded_table, "finish"):
+                        decoded_table.finish()
+                    table_output.flush()
+                    os.fsync(table_output.fileno())
+            finally:
+                if decoded_table is not table_stored:
+                    decoded_table.close()
         raw_path = os.path.join(temporary, "disk.raw")
         raw_fd = os.open(raw_path, os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600)
         def write_at(offset: int, data: bytes) -> None:
@@ -545,11 +561,18 @@ def _restore_disk_bundle(
             "source_size_bytes": manifest.source_size_bytes,
             "logical_sector_size": manifest.logical_sector_size,
             "partition_table": manifest.partition_table,
-            "artifacts": [{
-                "filename": "disk.raw", "role": "disk-image", "format": "raw",
-                "compression": "none", "size_bytes": raw_info.st_size,
-                "sha256": digest.hexdigest(),
-            }],
+            "artifacts": [
+                {
+                    "filename": "partition-table.raw", "role": "partition-table", "format": "raw",
+                    "compression": "none", "size_bytes": table_size,
+                    "sha256": table_digest.hexdigest(),
+                },
+                {
+                    "filename": "disk.raw", "role": "disk-image", "format": "raw",
+                    "compression": "none", "size_bytes": raw_info.st_size,
+                    "sha256": digest.hexdigest(),
+                },
+            ],
         })
         raw_manifest_path = os.path.join(temporary, "image.manifest.json")
         with open(raw_manifest_path, "x", encoding="utf-8") as output:
