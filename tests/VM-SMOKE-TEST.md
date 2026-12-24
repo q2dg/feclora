@@ -44,8 +44,9 @@ the visible manual checks below.
       sudo rule; no unrestricted passwordless shell is available.
 - [ ] Storage inventory, confirmation prompts and operation failures remain
       readable and actionable in the current GTK interface.
-- [ ] The root filesystem and session credentials are ephemeral; no browser, Xorg/XWayland, desktop environment or display manager is installed;
-      Weston is the kiosk compositor; no desktop environment or display manager is installed.
+- [ ] The root filesystem and session credentials are ephemeral. No browser,
+      Xorg/XWayland server, general-purpose desktop environment or display
+      manager is installed; Weston is the kiosk compositor.
 - [ ] Kernel command line, firmware details, ISO checksum and test results are
       recorded.
 
