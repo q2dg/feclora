@@ -676,6 +676,22 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._image_repository_id() == repository_id", current)
         self.assertIn("(self._selected_image() or {}).get(\"image_id\") == image_id", current)
 
+    def test_remote_jobs_uses_three_stage_review_before_job_creation(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
+        step = ast.get_source_segment(self.source, self.methods["_set_remote_job_wizard_step"])
+        review = ast.get_source_segment(self.source, self.methods["_refresh_remote_job_review"])
+        create = ast.get_source_segment(self.source, self.methods["_create_remote_job_from_form"])
+        for key in ("remote_job_wizard_step1", "remote_job_wizard_step2", "remote_job_wizard_review",
+                    "remote_job_wizard_back", "remote_job_wizard_next"):
+            self.assertIn(f'self.tr("{key}")', page)
+        self.assertIn("self.remote_job_wizard_groups[field_stage[name]].add(row)", page)
+        self.assertIn("group.set_visible(index == step)", step)
+        self.assertIn("self._refresh_remote_job_review()", step)
+        self.assertIn("payload[\"authorized_clients\"]", review)
+        self.assertIn("interactive local target selection", review)
+        self.assertIn("DESTRUCTIVE:", review)
+        self.assertIn('self.api.submit(\n            "create_deployment_job", {"job": job}', create)
+
     def test_remote_deployment_and_client_history_pages_use_persistent_api(self):
         for action in ('self.api.submit(', '"deployment_jobs"', "self._history_page(self.tr('remote_job_history_description')"):
             self.assertIn(action, self.source)
