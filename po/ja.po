@@ -327,6 +327,10 @@ msgstr "形式と保護"
 msgid "cap_format_raw"
 msgstr "Feclora RAW"
 
+#. English source: Partclone bundle format.
+msgid "cap_format_bundle"
+msgstr "Partclone bundle (RAW fallback)"
+
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
 msgstr "バンドルの生成にはディスク全体のイメージが必要です。"
