@@ -163,7 +163,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         applied = ast.get_source_segment(self.source, self.methods["_keyboard_layout_applied"])
         continued = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
         self.assertIn('self.tr("keyboard_tty_only")', applied)
-        self.assertIn('self.tr("keyboard_tty_only")', continued)
+        self.assertIn('self.tr("wayland_restart_requested")', continued)
 
     def test_initial_keyboard_query_does_not_overwrite_manual_selection(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
@@ -261,16 +261,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.toast_overlay.add_toast(", terminal)
         self.assertNotIn("self.status.set_text", terminal)
 
-    def test_continue_applies_selected_keyboard_before_navigation(self):
+    def test_continue_configures_weston_before_controlled_restart(self):
         continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
         accepted = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
         failed = ast.get_source_segment(self.source, self.methods["_welcome_configuration_failed"])
-        self.assertIn('"set_keyboard_layout"', continue_method)
+        self.assertIn('"configure_wayland_keyboard"', continue_method)
         self.assertIn('"layout": layout', continue_method)
+        self.assertIn('"language": self.language', continue_method)
         self.assertIn("self.continue_button.set_sensitive(False)", continue_method)
         self.assertIn("_welcome_configuration_applied(layout, welcome_generation)", continue_method)
-        self.assertIn("_keyboard_layout_applied(layout, welcome_generation)", accepted)
-        self.assertIn("self._show_navigation()", accepted)
+        self.assertIn('self.tr("wayland_restart_requested")', accepted)
+        self.assertNotIn("self._show_navigation()", accepted)
         self.assertIn("self.continue_button.set_sensitive(True)", failed)
         self.assertIn("welcome_generation != self._welcome_generation", failed)
 
