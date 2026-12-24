@@ -120,6 +120,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('icon.set_from_icon_name("emblem-ok-symbolic" if selected else "go-next-symbolic")', select)
         self.assertIn("for navigation_id, row in self.navigation_rows.items()", select)
 
+    def test_continue_waits_for_saved_keyboard_layout_or_manual_choice(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
+        changed = ast.get_source_segment(self.source, self.methods["_keyboard_selection_changed"])
+        accepted = ast.get_source_segment(self.source, self.methods["_accept_keyboard_layout"])
+        self.assertIn("self._keyboard_preferences_loaded = False", init)
+        self.assertIn("self.continue_button.set_sensitive(self._keyboard_preferences_loaded or self._keyboard_selection_touched)", welcome)
+        self.assertIn("self.continue_button.set_sensitive(True)", changed)
+        self.assertIn("self._keyboard_preferences_loaded = True", accepted)
+        self.assertIn("self.continue_button.set_sensitive(True)", accepted)
+
     def test_initial_keyboard_query_does_not_overwrite_manual_selection(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
