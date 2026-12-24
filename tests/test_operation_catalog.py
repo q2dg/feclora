@@ -42,11 +42,14 @@ class CaptureOperationCatalogTests(unittest.TestCase):
     def test_gtk_selector_and_operation_logic_use_semantic_catalog_ids(self):
         source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
         self.assertIn(
-            "from feclora.operation_catalog import CAPTURE_OPERATIONS, capture_operation_id",
+            "from feclora.operation_catalog import CAPTURE_OPERATIONS",
             source,
         )
         self.assertIn(
-            "Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS])",
+            "self.capture_family = Gtk.DropDown.new_from_strings([",
+        )
+        self.assertIn("self.capture_operation_ids = [item.operation_id for item in operations]", source)
+        self.assertIn("Gtk.DropDown.new_from_strings([self.tr(item.label_key) for item in operations]",
             source,
         )
         for method_name in (
@@ -58,7 +61,7 @@ class CaptureOperationCatalogTests(unittest.TestCase):
             start = source.index(f"    def {method_name}(")
             end = source.find("\n    def ", start + 8)
             method = source[start:end if end >= 0 else len(source)]
-            self.assertIn("capture_operation_id(self.capture_kind.get_selected())", method)
+            self.assertIn("self._selected_capture_operation_id()", method)
             self.assertNotRegex(
                 method,
                 r"\bkind\s*(?:==|!=|in\s*\{|not\s+in\s*\{)",
