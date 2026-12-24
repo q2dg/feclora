@@ -83,6 +83,55 @@ class ImageManifestTests(unittest.TestCase):
                 "partitions": [{"number": 1, "start_lba": 0, "size_lba": 10, "type": "8300"}],
             })
 
+    def _complete_bundle(self):
+        return {
+            "schema_version": 1, "image_id": "bundle", "image_type": "disk",
+            "source_size_bytes": 5120, "logical_sector_size": 512, "partition_table": "gpt",
+            "partitions": [{"number": 1, "start_lba": 2, "size_lba": 4, "type": "8300", "filesystem": "ext4"}],
+            "artifacts": [
+                artifact(filename="p1.partclone.zst", partition_id="p1"),
+                artifact(filename="head.raw", role="boot-area", format="raw", compression="none",
+                         partition_id=None, size_bytes=1024, source_offset_bytes=0, source_length_bytes=1024),
+                artifact(filename="tail.raw", role="boot-area", format="raw", compression="none",
+                         partition_id=None, size_bytes=2048, source_offset_bytes=3072, source_length_bytes=2048),
+                artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none",
+                         partition_id=None),
+            ],
+        }
+
+    def test_complete_partition_bundle_accounts_for_every_source_byte(self):
+        manifest = ImageManifest.from_dict(self._complete_bundle())
+        decoded = ImageManifest.from_json(manifest.to_json())
+        ranges = [item for item in decoded.artifacts if item.role == "boot-area"]
+        self.assertEqual([(item.source_offset_bytes, item.source_length_bytes) for item in ranges],
+                         [(0, 1024), (3072, 2048)])
+
+    def test_partition_bundle_rejects_uncovered_or_overlapping_raw_ranges(self):
+        value = self._complete_bundle()
+        value["artifacts"][2]["source_offset_bytes"] = 3000
+        with self.assertRaisesRegex(ManifestValidationError, "overlap"):
+            ImageManifest.from_dict(value)
+        value = self._complete_bundle()
+        value["artifacts"][2]["source_offset_bytes"] = 3584
+        value["artifacts"][2]["source_length_bytes"] = 1536
+        value["artifacts"][2]["size_bytes"] = 1536
+        with self.assertRaisesRegex(ManifestValidationError, "uncovered"):
+            ImageManifest.from_dict(value)
+
+    def test_partition_bundle_requires_exactly_one_payload_per_partition(self):
+        value = self._complete_bundle()
+        value["artifacts"] = [item for item in value["artifacts"] if item.get("partition_id") != "p1"]
+        with self.assertRaisesRegex(ManifestValidationError, "exactly one payload"):
+            ImageManifest.from_dict(value)
+
+    def test_raw_source_ranges_are_only_valid_for_boot_area_artifacts(self):
+        with self.assertRaisesRegex(ManifestValidationError, "only valid"):
+            ImageManifest.from_dict({
+                "schema_version": 1, "image_id": "part-range", "image_type": "partition",
+                "source_size_bytes": 5120, "logical_sector_size": 512, "partition_table": "none",
+                "artifacts": [artifact(source_offset_bytes=0, source_length_bytes=5120)],
+            })
+
     def test_manifest_rejects_duplicate_fields_and_non_finite_numbers(self):
         duplicate = disk_manifest()
         import json
