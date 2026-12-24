@@ -47,6 +47,7 @@ class CaptureOperationCatalogTests(unittest.TestCase):
         )
         self.assertIn(
             "self.capture_family = Gtk.DropDown.new_from_strings([",
+            source,
         )
         self.assertIn("self.capture_operation_ids = [item.operation_id for item in operations]", source)
         self.assertIn("Gtk.DropDown.new_from_strings([self.tr(item.label_key) for item in operations]",
