@@ -20,6 +20,7 @@ for file in \
   feclora/gtk_api.py feclora/ui_api.py feclora/api.py \
   feclora/data/feclora-api feclora/data/feclora-gtk.service \
   feclora/data/feclora-runtime.conf feclora/data/weston-default.ini \
+  feclora/data/feclora-gtk-restart.service \
   feclora/data/feclora-gtk-ready feclora/data/feclora-root-terminal.service \
   feclora/data/feclora-local-operation-recovery.service \
   tests/test_gtk_api.py tests/test_gtk_frontend.py tests/test_kiosk_boot.py \
