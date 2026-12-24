@@ -46,7 +46,10 @@ def disk_manifest(**changes):
 
 class ImageManifestTests(unittest.TestCase):
     def test_partition_layout_is_normalized_validated_and_round_trips(self):
-        value = disk_manifest(source_size_bytes=10000000, partitions=[
+        value = disk_manifest(source_size_bytes=10000000, artifacts=[
+            artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
+            artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
+        ], partitions=[
             {"number": 1, "start_lba": 2048, "size_lba": 4096, "type": "8300",
              "unique_id": "part-1", "name": "root", "flags": ["boot"], "filesystem": "ext4"},
             {"number": 2, "start_lba": 8192, "size_lba": 2048, "type": "8200"},
@@ -60,13 +63,22 @@ class ImageManifestTests(unittest.TestCase):
         base = {"number": 1, "start_lba": 2048, "size_lba": 4096, "type": "8300"}
         overlapping = [base, {"number": 2, "start_lba": 4096, "size_lba": 2048, "type": "8200"}]
         with self.assertRaisesRegex(ManifestValidationError, "overlap"):
-            ImageManifest.from_dict(disk_manifest(partitions=overlapping))
+            ImageManifest.from_dict(disk_manifest(artifacts=[
+            artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
+            artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
+        ], partitions=overlapping))
         outside = [{**base, "start_lba": 1900, "size_lba": 100000}]
         with self.assertRaisesRegex(ManifestValidationError, "exceeds"):
-            ImageManifest.from_dict(disk_manifest(partitions=outside))
+            ImageManifest.from_dict(disk_manifest(artifacts=[
+            artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
+            artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
+        ], partitions=outside))
         unordered = [dict(base, number=2, start_lba=8192), dict(base, number=1, start_lba=2048)]
         with self.assertRaisesRegex(ManifestValidationError, "ordered"):
-            ImageManifest.from_dict(disk_manifest(partitions=unordered))
+            ImageManifest.from_dict(disk_manifest(artifacts=[
+            artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
+            artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
+        ], partitions=unordered))
 
     def test_partition_layout_rejects_duplicate_numbers_and_non_disk_scope(self):
         duplicate = [
@@ -74,7 +86,10 @@ class ImageManifestTests(unittest.TestCase):
             {"number": 1, "start_lba": 4096, "size_lba": 1024, "type": "8300"},
         ]
         with self.assertRaisesRegex(ManifestValidationError, "unique"):
-            ImageManifest.from_dict(disk_manifest(partitions=duplicate))
+            ImageManifest.from_dict(disk_manifest(artifacts=[
+            artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
+            artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
+        ], partitions=duplicate))
         with self.assertRaisesRegex(ManifestValidationError, "only valid"):
             ImageManifest.from_dict({
                 "schema_version": 1, "image_id": "part-layout", "image_type": "partition",
