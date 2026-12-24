@@ -356,10 +356,13 @@ def _restore_disk_bundle(
         (item.size_lba * manifest.logical_sector_size for item in manifest.partitions),
         default=0,
     )
+    partclone_staging = sum(
+        partitions[partition_id].size_lba * manifest.logical_sector_size
+        for partition_id, artifact in partition_artifacts.items()
+        if artifact.format == "partclone"
+    )
     with tempfile.TemporaryDirectory(prefix="feclora-bundle-restore-") as temporary:
-        required = (manifest.source_size_bytes + largest_partition
-                    + sum(item.size_bytes for item in partition_artifacts.values() if item.format == "partclone")
-                    + 64 * 1024 * 1024)
+        required = manifest.source_size_bytes + largest_partition + partclone_staging + 64 * 1024 * 1024
         try:
             available_bytes = shutil.disk_usage(temporary).free
         except OSError as exc:
