@@ -68,7 +68,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_language_selection_is_session_only_and_not_persisted(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
-        self.assertIn('self.language = "es"', init)
+        self.assertIn('self.language = "en"', init)
         self.assertNotIn("_load_language", self.source)
         self.assertNotIn("_save_language", self.source)
         self.assertNotIn("_language_path", self.source)
