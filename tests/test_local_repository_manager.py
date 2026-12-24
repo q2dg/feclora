@@ -37,7 +37,7 @@ class LocalRepositoryManagerTests(unittest.TestCase):
             "fstype": "ext4",
             "options": "rw,relatime",
             "uuid": self.uuid,
-            "major:minor": self.major_minor,
+            "maj:min": self.major_minor,
         }
 
     def tearDown(self):
@@ -83,7 +83,7 @@ class LocalRepositoryManagerTests(unittest.TestCase):
         record = {**self.record, "uuid": "different-filesystem"}
         self.assertEqual(self.manager(record=record).list(), [])
 
-        record = {**self.record, "major:minor": "999:999"}
+        record = {**self.record, "maj:min": "999:999"}
         self.assertEqual(self.manager(record=record).list(), [])
 
     def test_rejects_root_and_unmounted_filesystems(self):
