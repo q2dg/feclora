@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from typing import Callable, Mapping
 
-from .artifact_writer import write_artifact
+from .artifact_writer import ArtifactWriteError, write_artifact
 from .capture import CaptureCancelled, CaptureError, capture_partition
 from .disk_bundle_plan import DiskBundlePlanError, plan_whole_disk_bundle
 from .image_manifest import ImageManifest, ManifestValidationError, PartitionLayoutEntry
@@ -199,6 +199,7 @@ def capture_disk_bundle(
                     popen_factory=popen_factory, source_safety_check=safety,
                     effective_uid=effective_uid,
                     progress_callback=progress_callback,
+                    compression=compression, compression_level=compression_level,
                 )
             else:
                 number = segment.partition_number
@@ -243,7 +244,7 @@ def capture_disk_bundle(
         except (FileExistsError, ImagePublicationError) as exc:
             raise DiskBundleCaptureError(f"cannot publish disk bundle: {exc}") from exc
         return manifest
-    except (OSError, ManifestValidationError, RawRangeCaptureError) as exc:
+    except (OSError, ArtifactWriteError, ManifestValidationError, RawRangeCaptureError) as exc:
         raise DiskBundleCaptureError(f"disk bundle capture failed: {exc}") from exc
     finally:
         shutil.rmtree(stage, ignore_errors=True)
