@@ -31,7 +31,7 @@ from gi.repository import Adw, Gtk, GLib
 
 from feclora.gtk_api import GtkAPIClient
 from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
-from feclora.operation_catalog import CAPTURE_OPERATIONS, capture_operation_id
+from feclora.operation_catalog import CAPTURE_OPERATIONS, capture_operation_id, capture_operation_index
 from feclora.operation_plan import OperationPlanError, build_operation_plan
 
 
@@ -383,6 +383,14 @@ class FecloraGTK:
         self._navigation_split_collapsed(self.navigation_split, None)
         self._select_page(None, "overview")
 
+    def _open_operation_workflow(self, _button: Gtk.Button, operation_id: str) -> None:
+        """Open the existing operation form with a semantic operation preselected."""
+        self._select_page(None, "operations")
+        try:
+            self.capture_kind.set_selected(capture_operation_index(operation_id))
+        except (KeyError, AttributeError):
+            self.toast_overlay.add_toast(Adw.Toast.new(self.tr("workflow_unavailable")))
+
     def _clear_page(self) -> None:
         child = self.page_body.get_first_child()
         while child is not None:
@@ -416,6 +424,26 @@ class FecloraGTK:
                 row.add_suffix(widget)
                 group.add(row)
                 return row
+
+            quick_group = Adw.PreferencesGroup(
+                title=self.tr("quick_workflows"),
+                description=self.tr("quick_workflows_description"),
+            )
+            self.page_body.append(quick_group)
+            for label_key, operation_id in (
+                ("quick_clone", "clone_disk"),
+                ("quick_create_image", "capture_disk"),
+                ("quick_restore", "restore_disk"),
+                ("quick_p2v", "capture_p2v"),
+            ):
+                launch = Gtk.Button(label=self.tr("quick_start"))
+                launch.add_css_class("suggested-action")
+                launch.connect("clicked", self._open_operation_workflow, operation_id)
+                overview_row(quick_group, self.tr(label_key), launch)
+
+            recover = Gtk.Button(label=self.tr("quick_open"))
+            recover.connect("clicked", lambda _button: self._select_page(None, "images"))
+            overview_row(quick_group, self.tr("quick_recover_files"), recover)
 
             identity_group = Adw.PreferencesGroup(
                 title=self.tr("system_identity"),
