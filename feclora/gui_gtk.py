@@ -44,6 +44,7 @@ class FecloraGTK:
         self.keyboard_layout = "us"
         self.keyboard_selection = "us"
         self._keyboard_selection_touched = False
+        self._keyboard_preferences_loaded = False
         self._keyboard_layout_loading = False
         self.api = GtkAPIClient()
         self.window = Adw.ApplicationWindow(application=application)
@@ -139,10 +140,15 @@ class FecloraGTK:
         if index < len(KEYBOARD_LAYOUTS):
             self.keyboard_selection = KEYBOARD_LAYOUTS[index][1]
             self._keyboard_selection_touched = True
+            if hasattr(self, "continue_button"):
+                self.continue_button.set_sensitive(True)
 
     def _accept_keyboard_layout(self, result: dict[str, Any]) -> None:
         layout = result.get("layout")
         values = [value for _label, value in KEYBOARD_LAYOUTS]
+        self._keyboard_preferences_loaded = True
+        if hasattr(self, "continue_button"):
+            self.continue_button.set_sensitive(True)
         if layout in values:
             self.keyboard_layout = layout
             if not self._keyboard_selection_touched:
@@ -238,6 +244,7 @@ class FecloraGTK:
         actions_group.add(apply_row)
         self.continue_button = Gtk.Button(label=self.tr("continue"))
         self.continue_button.add_css_class("suggested-action")
+        self.continue_button.set_sensitive(self._keyboard_preferences_loaded or self._keyboard_selection_touched)
         self.continue_button.connect("clicked", self._continue)
         continue_row = Adw.ActionRow(title=self.tr("save_continue"))
         continue_row.add_suffix(self.continue_button)
