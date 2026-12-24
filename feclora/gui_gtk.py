@@ -2868,6 +2868,38 @@ class FecloraGTK:
         target_row.set_activatable_widget(self.client_target)
         target_group.add(target_row)
 
+        binding_group = Adw.PreferencesGroup(title=self.tr("client_binding_helper_title"))
+        self.page_body.append(binding_group)
+        self.client_binding_type = Gtk.DropDown.new_from_strings([
+            self.tr("remote_job_form_disk"), self.tr("remote_job_form_partition"),
+        ])
+        binding_type_row = Adw.ActionRow(title=self.tr("client_binding_target_type"))
+        binding_type_row.add_suffix(self.client_binding_type)
+        binding_type_row.set_activatable_widget(self.client_binding_type)
+        binding_group.add(binding_type_row)
+        self.client_binding_device = Gtk.DropDown.new_from_strings([self.tr("client_inventory_querying")])
+        binding_device_row = Adw.ActionRow(title=self.tr("client_binding_device"))
+        binding_device_row.add_suffix(self.client_binding_device)
+        binding_device_row.set_activatable_widget(self.client_binding_device)
+        binding_group.add(binding_device_row)
+        self.client_binding_generate = Gtk.Button(label=self.tr("client_binding_generate"))
+        self.client_binding_generate.connect("clicked", self._generate_client_target_binding)
+        binding_generate_row = Adw.ActionRow(title=self.tr("client_binding_generate"))
+        binding_generate_row.add_suffix(self.client_binding_generate)
+        binding_generate_row.set_activatable_widget(self.client_binding_generate)
+        binding_group.add(binding_generate_row)
+        self.client_binding_result = Gtk.Entry()
+        self.client_binding_result.set_editable(False)
+        self.client_binding_result.set_hexpand(True)
+        self.client_binding_result.set_placeholder_text(self.tr("client_binding_copy_hint"))
+        binding_result_row = Adw.ActionRow(title=self.tr("client_binding_copy_hint"))
+        binding_result_row.add_suffix(self.client_binding_result)
+        binding_group.add(binding_result_row)
+        self._client_binding_targets = {"disk": [], "partition": []}
+        self.client_binding_type.connect("notify::selected", self._refresh_client_binding_targets)
+        self.client_binding_device.set_sensitive(False)
+        self.client_binding_generate.set_sensitive(False)
+
         transfer_group = Adw.PreferencesGroup(title=self.tr("client_transfer_protection"))
         self.page_body.append(transfer_group)
         self.client_compression = Gtk.DropDown.new_from_strings([label for label, _value in CLIENT_JOB_COMPRESSION])
@@ -3024,7 +3056,94 @@ class FecloraGTK:
                 if len(matches) == 1:
                     logical.append({**matches[0], "path": volume.get("path"), "size_bytes": size})
         self._client_logical_volumes = logical
+        self._build_client_binding_targets()
         self._update_client_inventory_summary()
+
+    def _build_client_binding_targets(self) -> None:
+        targets: dict[str, list[tuple[str, str]]] = {"disk": [], "partition": []}
+        devices = getattr(self, "_client_inventory_devices", [])
+        for device in devices:
+            if not isinstance(device, dict) or not isinstance(device.get("path"), str):
+                continue
+            if device.get("type") == "disk":
+                if device.get("wwn") or device.get("serial"):
+                    size = device.get("size_bytes")
+                    size_label = f" · {size / (1024 ** 3):.1f} GiB" if isinstance(size, int) and size > 0 else ""
+                    model = str(device.get("model") or device.get("name") or "disk").strip()
+                    targets["disk"].append((device["path"], f"{device['path']} · {model}{size_label}"))
+            if device.get("type") == "part":
+                partuuid = device.get("partuuid")
+                parents = [
+                    parent for parent in devices
+                    if parent.get("type") == "disk"
+                    and any(child is device or (
+                        isinstance(child, dict) and child.get("path") == device.get("path")
+                    ) for child in (parent.get("children") or []))
+                ]
+                if len(parents) != 1 or not partuuid:
+                    continue
+                parent = parents[0]
+                if not (parent.get("wwn") or parent.get("serial")):
+                    continue
+                size = device.get("size_bytes")
+                size_label = f" · {size / (1024 ** 3):.1f} GiB" if isinstance(size, int) and size > 0 else ""
+                targets["partition"].append((
+                    device["path"],
+                    f"{device['path']} · {parent.get('path')} · PARTUUID {partuuid}{size_label}",
+                ))
+        self._client_binding_targets = targets
+        self._refresh_client_binding_targets()
+
+    def _refresh_client_binding_targets(self, *_args: Any) -> None:
+        if not hasattr(self, "client_binding_device"):
+            return
+        selected = self.client_binding_type.get_selected()
+        target_type = "partition" if selected == 1 else "disk"
+        targets = self._client_binding_targets.get(target_type, [])
+        labels = [self.tr("client_binding_select_target")] + [label for _path, label in targets]
+        self.client_binding_device.set_model(Gtk.StringList.new(labels))
+        self.client_binding_device.set_selected(0)
+        self.client_binding_device.set_sensitive(bool(targets))
+        self.client_binding_generate.set_sensitive(bool(targets))
+        if not targets:
+            self.client_binding_result.set_text(self.tr("client_binding_no_stable_target"))
+        else:
+            self.client_binding_result.set_text("")
+
+    def _generate_client_target_binding(self, _button: Gtk.Button) -> None:
+        selected_type = self.client_binding_type.get_selected()
+        target_type = "partition" if selected_type == 1 else "disk"
+        targets = self._client_binding_targets.get(target_type, [])
+        selected = self.client_binding_device.get_selected()
+        if selected == 0 or selected - 1 >= len(targets):
+            self.client_binding_result.set_text(self.tr("client_binding_select_target"))
+            return
+        device_path = targets[selected - 1][0]
+        page_generation = self._client_page_generation
+        self.client_binding_generate.set_sensitive(False)
+        self.client_binding_result.set_text(self.tr("client_binding_generating"))
+        self.api.submit(
+            "client_target_binding",
+            {"target_type": target_type, "device_path": device_path},
+            on_success=lambda result: self._client_binding_generated(result, page_generation),
+            on_error=lambda error: self._client_binding_failed(error, page_generation),
+        )
+
+    def _client_binding_generated(self, result: dict[str, Any], page_generation: int) -> None:
+        if page_generation != self._client_page_generation:
+            return
+        binding = result.get("binding")
+        if not isinstance(binding, str) or not binding:
+            self._client_binding_failed(self.tr("client_binding_invalid_response"), page_generation)
+            return
+        self.client_binding_result.set_text(binding)
+        self.client_binding_generate.set_sensitive(True)
+
+    def _client_binding_failed(self, error: Any, page_generation: int) -> None:
+        if page_generation != self._client_page_generation:
+            return
+        self.client_binding_result.set_text(self.tr("client_binding_error") + str(error))
+        self.client_binding_generate.set_sensitive(True)
 
     def _update_client_inventory_summary(self) -> None:
         if hasattr(self, "client_inventory_summary"):
