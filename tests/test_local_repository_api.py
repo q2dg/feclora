@@ -20,8 +20,8 @@ _INVENTORY = {
     "devices": [{
         "path": "/dev/sda", "type": "disk", "major_minor": "8:0",
         "children": [
-            {"path": "/dev/sda1", "type": "partition", "major_minor": "8:1", "children": []},
-            {"path": "/dev/sda2", "type": "partition", "major_minor": "8:2", "children": []},
+            {"path": "/dev/sda1", "type": "part", "major_minor": "8:1", "children": []},
+            {"path": "/dev/sda2", "type": "part", "major_minor": "8:2", "children": []},
         ],
     }],
 }
