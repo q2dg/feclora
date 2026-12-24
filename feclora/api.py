@@ -130,7 +130,7 @@ def _assert_unambiguous_repository_id(repository_id: str) -> None:
     """Reject an ID shared by the filesystem and S3 repository registries."""
     filesystem_manager = _remote_repository_manager()
     try:
-        if filesystem_manager.contains(repository_id):
+        if filesystem_manager.contains(repository_id) or _local_repository_manager().contains(repository_id):
             raise APIError(
                 "repository ID is ambiguous: it exists in both filesystem and S3 repositories"
             )
@@ -169,6 +169,21 @@ def _operation_repository_context(
     s3_definition = next((item for item in manager.list() if item["id"] == repository_id), None)
     if s3_definition is not None:
         _assert_unambiguous_repository_id(repository_id)
+    if s3_definition is None and repository_id.startswith("local-"):
+        manager = _local_repository_manager()
+        lease_fd = None
+        try:
+            lease_fd = manager.acquire_usage_lock(repository_id)
+            repository = Path(manager.resolve(repository_id, write=write))
+        except Exception as exc:
+            if lease_fd is not None:
+                os.close(lease_fd)
+            raise APIError(f"selected local partition repository is not safely available: {exc}") from exc
+        try:
+            yield repository
+        finally:
+            os.close(lease_fd)
+        return
     if s3_definition is None:
         manager = _remote_repository_manager()
         lease_fd = None
@@ -728,6 +743,19 @@ def _images(repository_id: str | None = None) -> list[dict[str, Any]]:
             return manager.repository(repository_id).list_images()
         except Exception as exc:
             raise APIError(f"S3 image inventory failed: {exc}") from exc
+        finally:
+            if lease_fd is not None:
+                os.close(lease_fd)
+
+    if repository_id.startswith("local-"):
+        manager = _local_repository_manager()
+        lease_fd = None
+        try:
+            lease_fd = manager.acquire_usage_lock(repository_id)
+            path = Path(manager.resolve(repository_id, write=False))
+            return _filesystem_images(path)
+        except Exception as exc:
+            raise APIError(f"local partition repository image inventory failed: {exc}") from exc
         finally:
             if lease_fd is not None:
                 os.close(lease_fd)
@@ -3896,6 +3924,11 @@ def _remote_repository_manager():
     return RemoteRepositoryManager()
 
 
+def _local_repository_manager():
+    from feclora.storage.local_repository_manager import LocalRepositoryManager
+    return LocalRepositoryManager()
+
+
 @contextmanager
 def _repository_namespace_lock():
     """Serialize creation across the filesystem and S3 repository ID namespaces."""
@@ -4455,6 +4488,13 @@ def dispatch(request: Any) -> dict[str, Any]:
         }
     if action in {"systemd_credentials", "put_systemd_credential", "remove_systemd_credential"}:
         return _remote_repository_action(action, params)
+    if action == "local_repositories":
+        if params:
+            raise APIError("local_repositories does not accept parameters")
+        try:
+            return {"repositories": _local_repository_manager().list()}
+        except Exception as exc:
+            raise APIError(f"cannot inspect local partition repositories: {exc}") from exc
     if action in {"remote_repositories", "add_remote_repository", "update_remote_repository", "check_remote_repository", "mount_remote_repository", "unmount_remote_repository", "remove_remote_repository"}:
         return _remote_repository_action(action, params)
     if action in {"s3_repositories", "add_s3_repository", "update_s3_repository", "check_s3_repository", "remove_s3_repository", "s3_repository_images"}:
