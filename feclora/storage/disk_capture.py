@@ -157,7 +157,10 @@ def capture_disk(
         table_text = _run_metadata(sfdisk_command, run)
         if not table_text.strip():
             table_text = "# No partition table reported by sfdisk; raw disk image preserves all sectors.\n"
-    partitions = parse_sfdisk_dump(table_text)
+    try:
+        partitions = parse_sfdisk_dump(table_text)
+    except ManifestValidationError as exc:
+        raise DiskCaptureError(f"invalid sfdisk partition layout: {exc}") from exc
 
     disk_suffix = {
         "none": ".raw", "gzip": ".raw.gz", "xz": ".raw.xz",
