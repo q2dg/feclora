@@ -14,6 +14,7 @@ from pathlib import Path
 from feclora.storage.artifact_writer import write_artifact
 from feclora.storage.disk_capture import _parse_lsblk_geometry, _run_metadata
 from feclora.storage.image_manifest import ImageArtifact, ImageManifest
+from feclora.storage.sfdisk_layout import parse_sfdisk_dump
 from feclora.storage.image_publication import publish_image_set
 from feclora.storage.p2v import P2VError, convert_block_device_to_qcow2
 from feclora.storage.privilege import PrivilegeError, privileged_argv
@@ -78,6 +79,7 @@ def capture_qcow2_disk(
             table_text = _run_metadata(command, runner)
             if not table_text.strip():
                 raise QCOW2CaptureError("sfdisk returned an empty partition table")
+        partitions = parse_sfdisk_dump(table_text)
         disk_path = stage / names[0]
         disk_info = os.lstat(disk_path)
         disk_artifact = ImageArtifact(
@@ -92,6 +94,7 @@ def capture_qcow2_disk(
             "schema_version": 1, "image_id": image_id, "image_type": "disk",
             "source_size_bytes": source_size, "logical_sector_size": sector_size,
             "partition_table": table_type,
+            "partitions": [partition.to_dict() for partition in partitions],
             "artifacts": [disk_artifact.to_dict(), table_artifact.to_dict()],
         })
         manifest_path = stage / names[2]
