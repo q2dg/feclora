@@ -1167,6 +1167,14 @@ msgstr "Nem sikerült menteni a fájlt: "
 msgid "image_empty_directory"
 msgstr "(üres könyvtár)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Aktiváljon egy könyvtárat a megnyitásához, vagy válasszon ki egy fájlt letöltésre."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Fájl kiválasztva. A biztonságos mentéshez használja a Letöltés gombot."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Partíció kinyerése lemezképként"
