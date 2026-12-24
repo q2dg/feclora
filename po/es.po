@@ -3899,3 +3899,39 @@ msgstr "Otras / avanzadas"
 #. English source: No operations in this category.
 msgid "workflow_no_operations"
 msgstr "No hay operaciones en esta categoría."
+
+#. English source: Operation cancelled; no changes were made.
+msgid "cap_operation_review_cancelled"
+msgstr "Operación cancelada; no se han realizado cambios."
+
+#. English source: Operation
+msgid "cap_review_operation"
+msgstr "Operación"
+
+#. English source: Source
+msgid "cap_review_source"
+msgstr "Origen"
+
+#. English source: Image
+msgid "cap_review_image"
+msgstr "Imagen"
+
+#. English source: Destinations
+msgid "cap_review_destinations"
+msgstr "Destinos"
+
+#. English source: All destination contents will be overwritten.
+msgid "cap_review_overwrite"
+msgstr "Se sobrescribirán todos los datos de los destinos."
+
+#. English source: Destination
+msgid "cap_review_destination"
+msgstr "Destino"
+
+#. English source: WARNING: destination data will be overwritten.
+msgid "cap_review_warning"
+msgstr "ATENCIÓN: se sobrescribirán los datos del destino."
+
+#. English source: Confirmation phrase
+msgid "cap_review_confirmation"
+msgstr "Frase de confirmación"
