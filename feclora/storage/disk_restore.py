@@ -302,6 +302,229 @@ def _restore_qcow2_disk(
         return manifest
 
 
+
+def _restore_disk_bundle(
+    manifest: ImageManifest,
+    repository: str,
+    target_path: str,
+    *,
+    confirmation: str,
+    executables: dict[str, str | None] | None,
+    device_validator: Callable[[str], bool] | None,
+    runner: Callable[..., Any] | None,
+    popen_factory: Callable[..., Any] | None,
+    target_safety_check: Callable[[str], None] | None,
+    effective_uid: Callable[[], int] | None,
+    progress_callback: Callable[[int, int], None] | None,
+    age_identity_file: str | os.PathLike[str] | None,
+    age_passphrase: str | None,
+    pre_write_callback: Callable[[], None] | None,
+) -> ImageManifest:
+    """Materialize a verified partition bundle as RAW before touching the target."""
+    import json
+
+    available = executables or {}
+    partclone_map = {
+        "btrfs": "partclone.btrfs", "ext2": "partclone.extfs",
+        "ext3": "partclone.extfs", "ext4": "partclone.ext4",
+        "exfat": "partclone.exfat", "fat": "partclone.fat",
+        "fat12": "partclone.fat", "fat16": "partclone.fat",
+        "fat32": "partclone.fat", "vfat": "partclone.fat",
+        "f2fs": "partclone.f2fs", "ntfs": "partclone.ntfs",
+        "ntfs3": "partclone.ntfs", "xfs": "partclone.xfs",
+    }
+    partitions = {f"p{item.number}": item for item in manifest.partitions}
+    partition_artifacts = {
+        item.partition_id: item for item in manifest.artifacts
+        if item.role == "partition-image"
+    }
+    ranges = [item for item in manifest.artifacts if item.role == "boot-area"]
+    if set(partition_artifacts) != set(partitions):
+        raise DiskRestoreError("partition bundle payloads do not match the manifest layout")
+    largest_partition = max(
+        (item.size_lba * manifest.logical_sector_size for item in manifest.partitions),
+        default=0,
+    )
+    with tempfile.TemporaryDirectory(prefix="feclora-bundle-restore-") as temporary:
+        required = manifest.source_size_bytes + largest_partition + 64 * 1024 * 1024
+        try:
+            available_bytes = shutil.disk_usage(temporary).free
+        except OSError as exc:
+            raise DiskRestoreError(f"cannot check bundle staging capacity: {exc}") from exc
+        if available_bytes < required:
+            raise DiskRestoreError(
+                f"insufficient bundle staging space: need {required} bytes, have {available_bytes}"
+            )
+        raw_path = os.path.join(temporary, "disk.raw")
+        raw_fd = os.open(raw_path, os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            os.ftruncate(raw_fd, manifest.source_size_bytes)
+            for artifact in ranges:
+                offset = artifact.source_offset_bytes
+                length = artifact.source_length_bytes
+                with _verified_artifact_stream(
+                    repository, artifact, age_identity_file, available.get("age"), age_passphrase,
+                ) as stored:
+                    decoded = _decoded_stream(stored, artifact.compression, available)
+                    written = 0
+                    try:
+                        while written < length:
+                            chunk = decoded.read(min(1024 * 1024, length - written))
+                            if not chunk:
+                                break
+                            os.pwrite(raw_fd, chunk, offset + written)
+                            written += len(chunk)
+                        extra = decoded.read(1)
+                        if written != length or extra:
+                            raise DiskRestoreError("decoded RAW range length differs from its manifest range")
+                        if hasattr(decoded, "finish"):
+                            decoded.finish()
+                    except (OSError, EOFError, lzma.LZMAError, zlib.error, CompressionError) as exc:
+                        raise DiskRestoreError(f"RAW range decompression failed: {exc}") from exc
+                    finally:
+                        if decoded is not stored:
+                            decoded.close()
+
+            for partition_id, artifact in partition_artifacts.items():
+                partition = partitions[partition_id]
+                offset = partition.start_lba * manifest.logical_sector_size
+                length = partition.size_lba * manifest.logical_sector_size
+                with _verified_artifact_stream(
+                    repository, artifact, age_identity_file, available.get("age"), age_passphrase,
+                ) as stored:
+                    decoded = _decoded_stream(stored, artifact.compression, available)
+                    if artifact.format == "raw":
+                        written = 0
+                        try:
+                            while written < length:
+                                chunk = decoded.read(min(1024 * 1024, length - written))
+                                if not chunk:
+                                    break
+                                os.pwrite(raw_fd, chunk, offset + written)
+                                written += len(chunk)
+                            if written != length or decoded.read(1):
+                                raise DiskRestoreError(
+                                    f"RAW partition {partition_id} length differs from its declared geometry"
+                                )
+                            if hasattr(decoded, "finish"):
+                                decoded.finish()
+                        except (OSError, EOFError, lzma.LZMAError, zlib.error, CompressionError) as exc:
+                            raise DiskRestoreError(f"partition {partition_id} decompression failed: {exc}") from exc
+                        finally:
+                            if decoded is not stored:
+                                decoded.close()
+                    elif artifact.format == "partclone":
+                        partclone_name = partclone_map.get(artifact.filesystem or "")
+                        executable = available.get(partclone_name) if partclone_name else None
+                        executable = executable or (shutil.which(partclone_name) if partclone_name else None)
+                        if not executable:
+                            raise DiskRestoreError(
+                                f"Partclone restore utility is unavailable for {artifact.filesystem!r}"
+                            )
+                        partclone_image = os.path.join(temporary, f"{partition_id}.partclone")
+                        with open(partclone_image, "xb") as image_file:
+                            try:
+                                while True:
+                                    chunk = decoded.read(1024 * 1024)
+                                    if not chunk:
+                                        break
+                                    image_file.write(chunk)
+                                if hasattr(decoded, "finish"):
+                                    decoded.finish()
+                                image_file.flush()
+                                os.fsync(image_file.fileno())
+                            except (OSError, EOFError, lzma.LZMAError, zlib.error, CompressionError) as exc:
+                                raise DiskRestoreError(
+                                    f"Partclone artifact {partition_id} decompression failed: {exc}"
+                                ) from exc
+                            finally:
+                                if decoded is not stored:
+                                    decoded.close()
+                        output_path = os.path.join(temporary, f"{partition_id}.raw")
+                        output_fd = os.open(output_path, os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600)
+                        try:
+                            os.ftruncate(output_fd, length)
+                        finally:
+                            os.close(output_fd)
+                        stderr_file = tempfile.TemporaryFile(mode="w+b")
+                        process = None
+                        try:
+                            argv = privileged_argv(
+                                [executable, "-r", "-F", "-f", "1", "-s", partclone_image, "-o", output_path],
+                                effective_uid=effective_uid,
+                            )
+                            process = (popen_factory or subprocess.Popen)(
+                                argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                stderr=stderr_file, close_fds=True,
+                            )
+                            return_code = process.wait()
+                            if return_code != 0:
+                                stderr_file.seek(0, os.SEEK_END)
+                                stderr_file.seek(max(0, stderr_file.tell() - 8192))
+                                detail = stderr_file.read(8192).decode("utf-8", errors="replace").strip()
+                                raise DiskRestoreError(
+                                    f"Partclone restore failed for {partition_id} (status {return_code})"
+                                    + (f": {detail}" if detail else "")
+                                )
+                        except (OSError, PrivilegeError, subprocess.SubprocessError) as exc:
+                            stop_process(process)
+                            raise DiskRestoreError(f"could not restore Partclone partition {partition_id}: {exc}") from exc
+                        finally:
+                            stop_process(process)
+                            stderr_file.close()
+                        try:
+                            output_info = os.lstat(output_path)
+                        except OSError as exc:
+                            raise DiskRestoreError(f"Partclone did not create {partition_id} output") from exc
+                        if not stat.S_ISREG(output_info.st_mode) or output_info.st_size != length:
+                            raise DiskRestoreError(
+                                f"Partclone output for {partition_id} does not match partition geometry"
+                            )
+                        with open(output_path, "rb") as restored:
+                            copied = 0
+                            while True:
+                                chunk = restored.read(1024 * 1024)
+                                if not chunk:
+                                    break
+                                os.pwrite(raw_fd, chunk, offset + copied)
+                                copied += len(chunk)
+                        if copied != length:
+                            raise DiskRestoreError(f"short read while assembling partition {partition_id}")
+                    else:
+                        raise DiskRestoreError(f"unsupported partition artifact format: {artifact.format}")
+            os.fsync(raw_fd)
+        finally:
+            os.close(raw_fd)
+
+        digest = hashlib.sha256()
+        with open(raw_path, "rb") as raw_stream:
+            for chunk in iter(lambda: raw_stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        raw_info = os.stat(raw_path, follow_symlinks=False)
+        raw_manifest = ImageManifest.from_dict({
+            "schema_version": 1, "image_id": manifest.image_id, "image_type": "disk",
+            "source_size_bytes": manifest.source_size_bytes,
+            "logical_sector_size": manifest.logical_sector_size,
+            "partition_table": manifest.partition_table,
+            "artifacts": [{
+                "filename": "disk.raw", "role": "disk-image", "format": "raw",
+                "compression": "none", "size_bytes": raw_info.st_size,
+                "sha256": digest.hexdigest(),
+            }],
+        })
+        raw_manifest_path = os.path.join(temporary, "image.manifest.json")
+        with open(raw_manifest_path, "x", encoding="utf-8") as output:
+            output.write(raw_manifest.to_json())
+        restore_disk(
+            raw_manifest_path, temporary, target_path, confirmation=confirmation,
+            executables=executables, device_validator=device_validator, runner=runner,
+            popen_factory=popen_factory, target_safety_check=target_safety_check,
+            effective_uid=effective_uid, progress_callback=progress_callback,
+            pre_write_callback=pre_write_callback,
+        )
+    return manifest
+
+
 def restore_disk(
     manifest_path: str | os.PathLike[str],
     repository: str | os.PathLike[str],
@@ -360,6 +583,17 @@ def restore_disk(
     if manifest.image_type != "disk":
         raise DiskRestoreError("whole-disk restore requires a disk image manifest")
     disk_artifacts = [item for item in manifest.artifacts if item.role == "disk-image"]
+    if not disk_artifacts and manifest.partitions and any(
+        item.role in {"partition-image", "boot-area"} for item in manifest.artifacts
+    ):
+        return _restore_disk_bundle(
+            manifest, repo, target_path, confirmation=confirmation,
+            executables=executables, device_validator=device_validator, runner=runner,
+            popen_factory=popen_factory, target_safety_check=target_safety_check,
+            effective_uid=effective_uid, progress_callback=progress_callback,
+            age_identity_file=age_identity_file, age_passphrase=age_passphrase,
+            pre_write_callback=pre_write_callback,
+        )
     if len(disk_artifacts) != 1:
         raise DiskRestoreError("manifest must contain exactly one disk-image artifact")
     if disk_artifacts[0].format == "qcow2":
