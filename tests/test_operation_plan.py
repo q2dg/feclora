@@ -83,7 +83,7 @@ class OperationPlanTests(unittest.TestCase):
             validate_clone_device_compatibility({**source, "type": None}, [target])
 
     def test_batch_clone_preflight_checks_every_target(self):
-        source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000}
+        source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000, "type": "disk"}
         first = {"path": "/dev/sdb", "major_minor": "8:16", "size_bytes": 1000, "type": "disk"}
         second = {"path": "/dev/sdc", "major_minor": "8:32", "size_bytes": 1200, "type": "disk"}
         validate_clone_device_compatibility(source, [first, second])
