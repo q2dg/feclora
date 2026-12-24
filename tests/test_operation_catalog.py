@@ -32,6 +32,12 @@ class CaptureOperationCatalogTests(unittest.TestCase):
     def test_every_operation_has_a_translation_key_and_category(self):
         self.assertTrue(all(item.label_key and item.category for item in CAPTURE_OPERATIONS))
 
+    def test_capture_catalog_covers_the_shared_api_operation_catalog(self):
+        from feclora.ui_catalog import OPERATIONS
+        shared_ids = {action for _label, action in OPERATIONS}
+        capture_ids = set(CAPTURE_OPERATION_BY_ID)
+        self.assertEqual(capture_ids, shared_ids)
+
 
 if __name__ == "__main__":
     unittest.main()
