@@ -176,6 +176,11 @@ class LocalOperationWorkerTests(unittest.TestCase):
         from feclora.storage.local_operation_service import _device_lock_fds
         with tempfile.TemporaryDirectory() as root:
             original_stat = os.stat
+            original_lstat = os.lstat
+            def fake_lstat(path, *args, **kwargs):
+                if str(path) in {str(Path(root) / "runtime"), str(Path(root) / "locks")}:
+                    return SimpleNamespace(st_mode=stat.S_IFDIR | 0o700, st_uid=0)
+                return original_lstat(path, *args, **kwargs)
             def fake_stat(path, *args, **kwargs):
                 if str(path).startswith("/dev/"):
                     number = {"/dev/sda": 8, "/dev/sdb": 16, "/dev/sdc": 32}[str(path)]
@@ -185,6 +190,7 @@ class LocalOperationWorkerTests(unittest.TestCase):
                 patch("feclora.storage.local_operation_service.RUNTIME", Path(root) / "runtime"),
                 patch("feclora.storage.local_operation_service.DEVICE_LOCKS", Path(root) / "locks"),
                 patch("feclora.storage.local_operation_service.os.stat", side_effect=fake_stat),
+                patch("feclora.storage.local_operation_service.os.lstat", side_effect=fake_lstat),
                 patch("feclora.storage.local_operation_service.os.open", side_effect=[10, 11, 12]),
                 patch("feclora.storage.local_operation_service.os.fstat", return_value=SimpleNamespace(
                     st_mode=stat.S_IFREG | 0o600, st_uid=0,
