@@ -63,19 +63,19 @@ class ImageManifestTests(unittest.TestCase):
         base = {"number": 1, "start_lba": 2048, "size_lba": 4096, "type": "8300"}
         overlapping = [base, {"number": 2, "start_lba": 4096, "size_lba": 2048, "type": "8200"}]
         with self.assertRaisesRegex(ManifestValidationError, "overlap"):
-            ImageManifest.from_dict(disk_manifest(artifacts=[
+            ImageManifest.from_dict(disk_manifest(source_size_bytes=10000000, artifacts=[
             artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
             artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
         ], partitions=overlapping))
         outside = [{**base, "start_lba": 1900, "size_lba": 100000}]
         with self.assertRaisesRegex(ManifestValidationError, "exceeds"):
-            ImageManifest.from_dict(disk_manifest(artifacts=[
+            ImageManifest.from_dict(disk_manifest(source_size_bytes=10000000, artifacts=[
             artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
             artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
         ], partitions=outside))
         unordered = [dict(base, number=2, start_lba=8192), dict(base, number=1, start_lba=2048)]
         with self.assertRaisesRegex(ManifestValidationError, "ordered"):
-            ImageManifest.from_dict(disk_manifest(artifacts=[
+            ImageManifest.from_dict(disk_manifest(source_size_bytes=10000000, artifacts=[
             artifact(filename="disk.raw", role="disk-image", format="raw", compression="none", partition_id=None),
             artifact(filename="table.sfdisk", role="partition-table", format="raw", compression="none", partition_id=None),
         ], partitions=unordered))
