@@ -178,6 +178,8 @@ install -d "$TARGET_ROOT/usr/local/bin" "$TARGET_ROOT/usr/libexec/feclora"
 install -d "$TARGET_ROOT/usr/share/feclora"
 install -d "$TARGET_ROOT/usr/lib/tmpfiles.d"
 install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-image-browser-cache.conf" "$TARGET_ROOT/usr/lib/tmpfiles.d/feclora-image-browser-cache.conf"
+install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-runtime.conf" "$TARGET_ROOT/usr/lib/tmpfiles.d/feclora-runtime.conf"
+install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/weston-default.ini" "$TARGET_ROOT/usr/share/feclora/weston-default.ini"
 chroot "$TARGET_ROOT" /usr/sbin/restorecon -RF \
   /usr/share/feclora/python/feclora
 install -m 0755 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-api" "$TARGET_ROOT/usr/libexec/feclora/feclora-api"
