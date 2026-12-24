@@ -46,9 +46,8 @@ unlock, mount, snapshot, format or modify storage.
 - **Btrfs:** supported single-device Btrfs partitions can be captured as
   filesystem/block-device images. The manifest records the filesystem UUID
   and verified device count; restore requires a single-device count and one
-  matching complete-filesystem dependency before any writer starts. Multi-device
-  filesystems are rejected by partition capture and restore rather than being
-  flattened onto one target. Read-only inventory now records Data/Metadata/
+  matching complete-filesystem dependency before any writer starts. The image
+  must represent the complete filesystem on one supported source device. Read-only inventory now records Data/Metadata/
   System allocation profiles (for example `single` or `DUP`) for filesystems
   that are already mounted; it does not mount sources or alter the filesystem.
   Profile inventory is observational. Subvolume UUIDs, when present, are provenance only.
