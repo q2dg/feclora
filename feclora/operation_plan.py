@@ -73,6 +73,31 @@ def validate_clone_device_compatibility(source, targets):
         if target_size < source_size:
             raise OperationPlanError("clone destination is smaller than the source")
 
+
+def validate_restore_target_compatibility(image, target):
+    """Fail closed when a disk/partition restore target is not safely writable."""
+    target_path = target.get("path")
+    target_identity = target.get("major_minor")
+    target_size = target.get("size_bytes")
+    image_size = image.get("source_size_bytes")
+    if not isinstance(target_path, str) or not target_path.strip():
+        raise OperationPlanError("restore destination path is unavailable")
+    if not isinstance(target_identity, str) or not target_identity.strip():
+        raise OperationPlanError("restore destination identity is unavailable; refresh inventory")
+    if target.get("type") not in {"disk", "part"}:
+        raise OperationPlanError("restore destination must be a disk or partition")
+    if target.get("read_only"):
+        raise OperationPlanError("restore destination is marked read-only")
+    if target.get("mountpoints"):
+        raise OperationPlanError("restore destination has mounted filesystems; unmount it first")
+    if not isinstance(image_size, int) or isinstance(image_size, bool) or image_size <= 0:
+        raise OperationPlanError("image source capacity is unavailable; refusing an unverified restore")
+    if not isinstance(target_size, int) or isinstance(target_size, bool) or target_size <= 0:
+        raise OperationPlanError("restore destination capacity is unavailable; refresh inventory")
+    if target_size < image_size:
+        raise OperationPlanError("restore destination is smaller than the image source")
+
+
 def build_operation_plan(
     operation_id: str,
     parameters: Mapping[str, Any],
