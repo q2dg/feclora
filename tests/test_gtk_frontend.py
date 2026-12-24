@@ -89,7 +89,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             content = (ROOT / "po" / f"{language}.po").read_text(encoding="utf-8")
             for key in keys:
                 with self.subTest(language=language, key=key):
-                    needle = f'msgid "{key}"\\nmsgstr "'
+                    needle = f'msgid "{key}"\nmsgstr "'
                     self.assertEqual(content.count(needle), 1)
                     translation = content.split(needle, 1)[1].split('"', 1)[0]
                     self.assertTrue(translation.strip())
