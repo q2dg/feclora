@@ -1925,7 +1925,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("build_job_definition", form_payload)
         self.assertIn("confirm_destructive=", form_payload)
         self.assertIn('action == "create_deployment_job_visual"', self.source)
-        self.assertIn("self._remote_job_form_id = None", self.methods["_remote_job_action_done"].__str__() if False else self.source)
+        action_done = ast.get_source_segment(self.source, self.methods["_remote_job_action_done"])
+        self.assertIn('if action == "create_deployment_job_visual":', action_done)
+        self.assertIn("self._remote_job_form_id = None", action_done)
 
 if __name__ == "__main__":
     unittest.main()
