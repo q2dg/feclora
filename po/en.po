@@ -231,6 +231,10 @@ msgstr "DeploymentJob must be a JSON object."
 msgid "cap_description"
 msgstr "Local capture, restore and clone operations. For node-to-node cloning, multicast deployment and PXE clients, use Remote jobs and Deployments. Destructive writes require exact destination confirmation."
 
+#. English source: Workflow guidance
+msgid "cap_workflow_guidance"
+msgstr "Workflow guidance"
+
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
 msgstr "Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted."
