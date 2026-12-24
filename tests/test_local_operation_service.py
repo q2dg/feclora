@@ -145,6 +145,32 @@ class LocalOperationWorkerTests(unittest.TestCase):
         with self.assertRaisesRegex(LocalOperationCancelled, "cancellation requested"):
             _cancel_on_sigterm(15, None)
 
+    def test_batch_clone_locks_source_and_every_destination(self):
+        import stat
+        from pathlib import Path
+        from types import SimpleNamespace
+        from feclora.storage.local_operation_service import _device_lock_fds
+        with tempfile.TemporaryDirectory() as root:
+            original_stat = os.stat
+            def fake_stat(path, *args, **kwargs):
+                if str(path).startswith("/dev/"):
+                    number = {"/dev/sda": 8, "/dev/sdb": 16, "/dev/sdc": 32}[str(path)]
+                    return SimpleNamespace(st_mode=stat.S_IFBLK | 0o600, st_rdev=os.makedev(8, number))
+                return original_stat(path, *args, **kwargs)
+            with patch("feclora.storage.local_operation_service.RUNTIME", Path(root) / "runtime"), \\
+                 patch("feclora.storage.local_operation_service.DEVICE_LOCKS", Path(root) / "locks"), \\
+                 patch("feclora.storage.local_operation_service.os.stat", side_effect=fake_stat), \\
+                 patch("feclora.storage.local_operation_service.os.open", side_effect=[10, 11, 12]), \\
+                 patch("feclora.storage.local_operation_service.os.fstat", return_value=SimpleNamespace(
+                     st_mode=stat.S_IFREG | 0o600, st_uid=0,
+                 )), \\
+                 patch("feclora.storage.local_operation_service.fcntl.flock"):
+                fds = _device_lock_fds({
+                    "source": "/dev/sda", "targets": ["/dev/sdb", "/dev/sdc"],
+                    "confirmation": "CLONE /dev/sda TO /dev/sdb, /dev/sdc",
+                })
+        self.assertEqual(fds, [10, 11, 12])
+
     def test_worker_records_cancelled_state_and_partial_restore_warning(self):
         store = Mock()
         store.definition.return_value = {
