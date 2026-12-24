@@ -5,6 +5,7 @@ from feclora.operation_plan import (
     DESTRUCTIVE_OPERATIONS,
     OperationPlanError,
     build_operation_plan,
+    validate_clone_device_compatibility,
 )
 
 
@@ -55,6 +56,26 @@ class OperationPlanTests(unittest.TestCase):
                 "target": "/dev/sdb1",
                 "confirmation": "ERASE /dev/sdb1 FROM /dev/sda1",
             })
+
+
+    def test_clone_preflight_requires_distinct_inventory_identity_and_capacity(self):
+        source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000}
+        target = {"path": "/dev/sdb", "major_minor": "8:16", "size_bytes": 1200}
+        validate_clone_device_compatibility(source, [target])
+        with self.assertRaisesRegex(OperationPlanError, "same device"):
+            validate_clone_device_compatibility(source, [{**target, "major_minor": "8:0"}])
+        with self.assertRaisesRegex(OperationPlanError, "smaller"):
+            validate_clone_device_compatibility(source, [{**target, "size_bytes": 999}])
+        with self.assertRaisesRegex(OperationPlanError, "refresh inventory"):
+            validate_clone_device_compatibility(source, [{**target, "major_minor": None}])
+
+    def test_batch_clone_preflight_checks_every_target(self):
+        source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000}
+        first = {"path": "/dev/sdb", "major_minor": "8:16", "size_bytes": 1000}
+        second = {"path": "/dev/sdc", "major_minor": "8:32", "size_bytes": 1200}
+        validate_clone_device_compatibility(source, [first, second])
+        with self.assertRaisesRegex(OperationPlanError, "smaller"):
+            validate_clone_device_compatibility(source, [first, {**second, "size_bytes": 900}])
 
     def test_restore_requires_image_identifier(self):
         with self.assertRaisesRegex(OperationPlanError, "image identifier"):
