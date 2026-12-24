@@ -168,6 +168,18 @@ Server startup resolves the same ID again and verifies the image trust policy
 before accepting the job. The selected mount must remain available for the
 lifetime of the restore.
 
+The GTK Remote Jobs editor is organized as a three-stage wizard: (1) operation,
+target type, transport and image/source; (2) authorized Clients, stable per-Client
+target bindings and start/network policy; (3) a review of the resolved job,
+per-Client target identity or interactive local selection, destructive-write
+warning and explicit confirmation. Moving between stages only changes the
+visible form section; it does not create, publish or arm a job. The final
+"Save definition" action still passes the assembled document through the
+privileged API and the shared schema validator. The advanced JSON editor and
+import workflow remain available for exact schema-level work. The Server does
+not invent remote inventory: operators generate stable bindings on each Live
+Client using its local inventory helper and paste them into stage 2.
+
 GTK's remote restore workflow exposes mounted, verified repositories.
 Unicast and UDPcast multicast restore use the same selected repository. Save
 and direct clone jobs do not accept `repository_id`; Client captures continue
