@@ -1284,7 +1284,7 @@ MESSAGES = {
         "cap_operation_failed_prefix": "L'operació ha fallat: ",
         "history_unknown_record": "Registre desconegut",
         "cap_format_raw": "RAW de Feclora",
-        "cap_format_bundle": "Paquete Partclone (RAW alternativo)",
+        "cap_format_bundle": "Paquet Partclone (RAW alternatiu)",
         "cap_compression": "Compressió",
         "history_inspection_warning": "ATENCIÓ: {count} registre(s) requereixen inspecció manual: {identifiers}{remainder}. No reprenguis ni repeteixis les operacions afectades fins a completar la inspecció.",
         "history_inspection_remainder": "i {count} més",
