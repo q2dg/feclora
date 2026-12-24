@@ -258,7 +258,7 @@ class DeploymentJobTests(unittest.TestCase):
         job = DeploymentJob.from_dict(payload)
         self.assertEqual(
             DeploymentJob.from_json(job.to_json()).target_bindings,
-            (("52:54:00:12:34:56", "0x5000CCA123456789", "DISK-001"),),
+            (("52:54:00:12:34:56", "0x5000CCA123456789", "DISK-001", None),),
         )
         self.assertTrue(job.authorizes_target("52:54:00:12:34:56", {
             "wwn": "0x5000cca123456789", "serial": "DISK-001",
@@ -279,11 +279,23 @@ class DeploymentJobTests(unittest.TestCase):
                 "52:54:00:12:34:56": {"wwn": "wwn-1", "serial": None},
             }))
 
-    def test_stable_target_bindings_require_whole_disk_targets(self):
-        with self.assertRaisesRegex(JobValidationError, "whole-disk"):
+    def test_partition_target_binding_requires_parent_identity_and_partuuid(self):
+        job = DeploymentJob.from_dict(valid_job(
+            authorized_clients=["52:54:00:12:34:56"],
+            target_type="partition",
+            target_bindings={"52:54:00:12:34:56": {
+                "wwn": "wwn-1", "serial": None, "partuuid": "PART-UUID-1",
+            }},
+        ))
+        self.assertTrue(job.authorizes_target("52:54:00:12:34:56", {
+            "wwn": "wwn-1", "serial": None, "partuuid": "part-uuid-1",
+        }))
+        self.assertFalse(job.authorizes_target("52:54:00:12:34:56", {
+            "wwn": "wwn-1", "serial": None, "partuuid": "PART-UUID-2",
+        }))
+        with self.assertRaisesRegex(JobValidationError, "PARTUUID"):
             DeploymentJob.from_dict(valid_job(
-                authorized_clients=["52:54:00:12:34:56"],
-                target_type="partition",
+                authorized_clients=["52:54:00:12:34:56"], target_type="partition",
                 target_bindings={"52:54:00:12:34:56": {"wwn": "wwn-1", "serial": None}},
             ))
 
