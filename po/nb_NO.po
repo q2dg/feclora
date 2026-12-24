@@ -3902,36 +3902,36 @@ msgstr "No operations in this category."
 
 #. English source: Operation cancelled; no changes were made.
 msgid "cap_operation_review_cancelled"
-msgstr "Operation cancelled; no changes were made."
+msgstr "Operasjonen ble avbrutt; ingen endringer ble gjort."
 
 #. English source: Operation
 msgid "cap_review_operation"
-msgstr "Operation"
+msgstr "Operasjon"
 
 #. English source: Source
 msgid "cap_review_source"
-msgstr "Source"
+msgstr "Kilde"
 
 #. English source: Image
 msgid "cap_review_image"
-msgstr "Image"
+msgstr "Avbildning"
 
 #. English source: Destinations
 msgid "cap_review_destinations"
-msgstr "Destinations"
+msgstr "Mål"
 
 #. English source: All destination contents will be overwritten.
 msgid "cap_review_overwrite"
-msgstr "All destination contents will be overwritten."
+msgstr "Alt innhold på målene vil bli overskrevet."
 
 #. English source: Destination
 msgid "cap_review_destination"
-msgstr "Destination"
+msgstr "Mål"
 
 #. English source: WARNING: destination data will be overwritten.
 msgid "cap_review_warning"
-msgstr "WARNING: destination data will be overwritten."
+msgstr "ADVARSEL: data på målet vil bli overskrevet."
 
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
-msgstr "Confirmation phrase"
+msgstr "Bekreftelsesfrase"
