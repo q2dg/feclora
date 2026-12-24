@@ -225,6 +225,53 @@ def _device_lock_fds(params: dict[str, Any]) -> list[int]:
         raise
 
 
+def _safe_operation_result(action: str, result: dict[str, Any]) -> dict[str, Any]:
+    """Keep only bounded, typed engine results in the durable operation journal."""
+    allowed = {
+        "profile_id", "image_id", "image_type", "source_image_id", "target",
+        "source", "target_directory", "send_mode", "bytes_copied", "verified",
+        "encrypted", "compression", "encryption", "artifact_count", "repository_path",
+        "output_path", "restored_size_bytes", "source_size_bytes", "filesystem_plan",
+        "sha256", "virtual_size_bytes", "file_size_bytes", "artifacts_verified",
+        "published", "manifest_sha256", "payload_size_bytes", "boot_catalog_preserved",
+        "bundle_id", "job_id", "client_count", "transport", "file_count",
+        "bundle_manifest", "output_directory",
+    }
+    safe = {
+        key: value for key, value in result.items()
+        if key in allowed and isinstance(value, (str, int, bool, type(None), list))
+    }
+    if action == "clone_disk_batch":
+        for key in ("target_count", "completed_count", "failed_count"):
+            value = result.get(key)
+            if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+                safe[key] = value
+        if isinstance(result.get("cancelled"), bool):
+            safe["cancelled"] = result["cancelled"]
+        raw_results = result.get("results")
+        if isinstance(raw_results, list):
+            outcomes = []
+            for item in raw_results[:32]:
+                if not isinstance(item, dict):
+                    continue
+                target = item.get("target")
+                status = item.get("status")
+                if not isinstance(target, str) or not target.startswith("/dev/"):
+                    continue
+                if status not in {"completed", "failed", "cancelled", "not_started"}:
+                    continue
+                outcome: dict[str, Any] = {"target": target[:128], "status": status}
+                copied = item.get("bytes_copied")
+                if isinstance(copied, int) and not isinstance(copied, bool) and copied >= 0:
+                    outcome["bytes_copied"] = copied
+                error = item.get("error")
+                if isinstance(error, str):
+                    outcome["error"] = error[:256]
+                outcomes.append(outcome)
+            safe["results"] = outcomes
+    return safe
+
+
 def execute(operation_id: str) -> int:
     if os.geteuid() != 0:
         raise LocalOperationError("local storage worker must run as root")
@@ -264,18 +311,7 @@ def execute(operation_id: str) -> int:
                 )
                 forwarder.flush()
             store.append(operation_id, "verifying", {"message": "Storage engine returned successfully"})
-            safe_result = {
-                key: value for key, value in result.items()
-                if key in {"profile_id", "image_id", "image_type", "source_image_id", "target",
-                           "source", "target_directory", "send_mode", "bytes_copied", "verified", "encrypted", "compression", "encryption",
-                           "artifact_count", "repository_path", "output_path", "restored_size_bytes", "source_size_bytes", "filesystem_plan", "sha256",
-                           "virtual_size_bytes", "file_size_bytes",
-                           "artifacts_verified", "published", "manifest_sha256",
-                           "sha256", "payload_size_bytes", "boot_catalog_preserved",
-                           "bundle_id", "job_id", "client_count", "transport",
-                           "file_count", "bundle_manifest", "output_directory"}
-                and isinstance(value, (str, int, bool, type(None), list))
-            }
+            safe_result = _safe_operation_result(definition["action"], result)
             store.append(operation_id, "completed", safe_result)
         return 0
     except LocalOperationCancelled:
