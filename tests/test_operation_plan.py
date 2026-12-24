@@ -27,6 +27,20 @@ class OperationPlanTests(unittest.TestCase):
                 with self.assertRaises(OperationPlanError):
                     build_operation_plan(operation_id, {"target": "/dev/sdb"})
 
+    def test_batch_clone_requires_distinct_source_and_unique_targets(self):
+        plan = build_operation_plan("clone_disk_batch", {
+            "source": "/dev/sda",
+            "targets": ["/dev/sdb", "/dev/sdc"],
+            "confirmation": "CLONE /dev/sda TO /dev/sdb, /dev/sdc",
+        })
+        self.assertTrue(plan.destructive)
+        self.assertEqual(plan.parameters["targets"], ["/dev/sdb", "/dev/sdc"])
+        for targets in ([], ["/dev/sdb", "/dev/sdb"], ["/dev/sda"]):
+            with self.subTest(targets=targets), self.assertRaises(OperationPlanError):
+                build_operation_plan("clone_disk_batch", {
+                    "source": "/dev/sda", "targets": targets, "confirmation": "confirm",
+                })
+
     def test_clone_requires_distinct_source_and_target(self):
         with self.assertRaisesRegex(OperationPlanError, "must differ"):
             build_operation_plan("clone_disk", {
