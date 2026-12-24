@@ -92,7 +92,7 @@ class DeploymentJob:
     source_device: str | None = None
     source_identity_json: str | None = None
     repository_id: str | None = None
-    target_bindings: tuple[tuple[str, str | None, str | None], ...] = ()
+    target_bindings: tuple[tuple[str, str | None, str | None, str | None], ...] = ()
     post_action: str = "none"
     boot_method: str = "iso"
     confirm_destructive: bool = False
@@ -228,8 +228,8 @@ class DeploymentJob:
 
         raw_bindings = payload.get("target_bindings", {})
         if not isinstance(raw_bindings, dict) or len(raw_bindings) > len(normalized_clients):
-            raise JobValidationError("target_bindings must map selected Client MACs to stable WWN/serial selectors")
-        bindings: list[tuple[str, str | None, str | None]] = []
+            raise JobValidationError("target_bindings must map selected Client MACs to stable disk or partition identities")
+        bindings: list[tuple[str, str | None, str | None, str | None]] = []
         seen_binding_macs: set[str] = set()
         for raw_mac, selector in raw_bindings.items():
             if not isinstance(raw_mac, str) or not _MAC_RE.fullmatch(raw_mac):
@@ -237,24 +237,28 @@ class DeploymentJob:
             mac = raw_mac.lower()
             if mac not in normalized_clients or mac in seen_binding_macs:
                 raise JobValidationError("target_bindings may reference each selected Client only once")
-            if not isinstance(selector, dict) or set(selector) != {"wwn", "serial"}:
-                raise JobValidationError("each target binding must contain exactly wwn and serial")
-            wwn, serial = selector["wwn"], selector["serial"]
-            if wwn is None and serial is None:
-                raise JobValidationError("each target binding requires a WWN, serial number, or both")
-            for value, label in ((wwn, "WWN"), (serial, "serial")):
+            if not isinstance(selector, dict) or set(selector) != {"wwn", "serial", "partuuid"}:
+                raise JobValidationError("each target binding must contain exactly wwn, serial and partuuid")
+            wwn, serial, partuuid = selector["wwn"], selector["serial"], selector["partuuid"]
+            if target_type == "disk" and partuuid is not None:
+                raise JobValidationError("whole-disk target bindings must not include partuuid")
+            if target_type == "partition" and (partuuid is None or (wwn is None and serial is None)):
+                raise JobValidationError("partition bindings require PARTUUID and parent-disk WWN and/or serial")
+            if target_type not in {"disk", "partition"}:
+                raise JobValidationError("stable target bindings are supported only for disk and partition restores")
+            for value, label in ((wwn, "WWN"), (serial, "serial"), (partuuid, "PARTUUID")):
                 if value is not None and (
                     not isinstance(value, str) or not value or len(value) > 256
                     or value != value.strip() or any(ord(char) < 32 for char in value)
                 ):
                     raise JobValidationError(f"target binding {label} must be non-empty text without control characters")
-            bindings.append((mac, wwn, serial))
+            bindings.append((mac, wwn, serial, partuuid))
             seen_binding_macs.add(mac)
 
         if bindings and seen_binding_macs != set(normalized_clients):
             raise JobValidationError("stable target bindings must cover every selected Client in the job")
-        if bindings and (operation != "restore" or target_type != "disk"):
-            raise JobValidationError("stable WWN/serial target bindings currently require whole-disk restore jobs")
+        if bindings and (operation != "restore" or target_type not in {"disk", "partition"}):
+            raise JobValidationError("stable target bindings require disk or partition restore jobs")
 
         interface = payload.get("network_interface")
         if boot_method == "pxe":
@@ -408,8 +412,8 @@ class DeploymentJob:
             document["confirm_destructive"] = True
         if self.target_bindings:
             document["target_bindings"] = {
-                mac: {"wwn": wwn, "serial": serial}
-                for mac, wwn, serial in self.target_bindings
+                mac: {"wwn": wwn, "serial": serial, "partuuid": partuuid}
+                for mac, wwn, serial, partuuid in self.target_bindings
             }
         return document
 
@@ -432,7 +436,7 @@ class DeploymentJob:
         if not isinstance(mac_address, str) or not self.authorizes_client(mac_address):
             return False
         selector = next(
-            ((wwn, serial) for mac, wwn, serial in self.target_bindings
+            ((wwn, serial, partuuid) for mac, wwn, serial, partuuid in self.target_bindings
              if mac == mac_address.lower()),
             None,
         )
@@ -440,7 +444,7 @@ class DeploymentJob:
             return True
         if not isinstance(device, dict):
             return False
-        wwn, serial = selector
+        wwn, serial, partuuid = selector
         if wwn is not None:
             actual_wwn = device.get("wwn")
             if not isinstance(actual_wwn, str) or actual_wwn.strip().lower() != wwn.lower():
