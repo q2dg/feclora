@@ -1167,6 +1167,14 @@ msgstr "Datei konnte nicht gespeichert werden: "
 msgid "image_empty_directory"
 msgstr "(leeres Verzeichnis)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Aktiviere ein Verzeichnis, um es zu öffnen, oder eine Datei, um sie zum Herunterladen auszuwählen."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Datei ausgewählt. Verwende „Herunterladen“, um sie sicher zu speichern."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Partition als Image extrahieren"
