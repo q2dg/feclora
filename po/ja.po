@@ -3902,36 +3902,36 @@ msgstr "No operations in this category."
 
 #. English source: Operation cancelled; no changes were made.
 msgid "cap_operation_review_cancelled"
-msgstr "Operation cancelled; no changes were made."
+msgstr "操作はキャンセルされました。変更は行われていません。"
 
 #. English source: Operation
 msgid "cap_review_operation"
-msgstr "Operation"
+msgstr "操作"
 
 #. English source: Source
 msgid "cap_review_source"
-msgstr "Source"
+msgstr "ソース"
 
 #. English source: Image
 msgid "cap_review_image"
-msgstr "Image"
+msgstr "イメージ"
 
 #. English source: Destinations
 msgid "cap_review_destinations"
-msgstr "Destinations"
+msgstr "宛先"
 
 #. English source: All destination contents will be overwritten.
 msgid "cap_review_overwrite"
-msgstr "All destination contents will be overwritten."
+msgstr "すべての宛先の内容が上書きされます。"
 
 #. English source: Destination
 msgid "cap_review_destination"
-msgstr "Destination"
+msgstr "宛先"
 
 #. English source: WARNING: destination data will be overwritten.
 msgid "cap_review_warning"
-msgstr "WARNING: destination data will be overwritten."
+msgstr "警告：宛先のデータは上書きされます。"
 
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
-msgstr "Confirmation phrase"
+msgstr "確認フレーズ"
