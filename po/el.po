@@ -3902,36 +3902,36 @@ msgstr "No operations in this category."
 
 #. English source: Operation cancelled; no changes were made.
 msgid "cap_operation_review_cancelled"
-msgstr "Operation cancelled; no changes were made."
+msgstr "Η λειτουργία ακυρώθηκε· δεν έγιναν αλλαγές."
 
 #. English source: Operation
 msgid "cap_review_operation"
-msgstr "Operation"
+msgstr "Λειτουργία"
 
 #. English source: Source
 msgid "cap_review_source"
-msgstr "Source"
+msgstr "Πηγή"
 
 #. English source: Image
 msgid "cap_review_image"
-msgstr "Image"
+msgstr "Εικόνα"
 
 #. English source: Destinations
 msgid "cap_review_destinations"
-msgstr "Destinations"
+msgstr "Προορισμοί"
 
 #. English source: All destination contents will be overwritten.
 msgid "cap_review_overwrite"
-msgstr "All destination contents will be overwritten."
+msgstr "Όλα τα περιεχόμενα των προορισμών θα αντικατασταθούν."
 
 #. English source: Destination
 msgid "cap_review_destination"
-msgstr "Destination"
+msgstr "Προορισμός"
 
 #. English source: WARNING: destination data will be overwritten.
 msgid "cap_review_warning"
-msgstr "WARNING: destination data will be overwritten."
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: τα δεδομένα του προορισμού θα αντικατασταθούν."
 
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
-msgstr "Confirmation phrase"
+msgstr "Φράση επιβεβαίωσης"
