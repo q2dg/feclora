@@ -643,8 +643,16 @@ class FecloraGTK:
                 on_error=lambda error: self._capture_failed(error)
                 if operations_page_generation == self._page_generation else None,
             )
+            self._capture_local_repositories = None
             self._capture_remote_repositories = None
             self._capture_s3_repositories = None
+            self.api.submit(
+                "local_repositories",
+                on_success=lambda response: self._populate_capture_local_repositories(response)
+                if operations_page_generation == self._page_generation else None,
+                on_error=lambda error: self._capture_failed(error)
+                if operations_page_generation == self._page_generation else None,
+            )
             self.api.submit(
                 "remote_repositories",
                 on_success=lambda response: self._populate_capture_repositories(response)
@@ -4207,8 +4215,16 @@ class FecloraGTK:
 
         self.image_select.connect("notify::selected", self._image_selection_changed)
         self.image_partition.connect("notify::selected", self._image_partition_changed)
+        self._image_local_repositories = None
         self._image_remote_repositories = None
         self._image_s3_repositories = None
+        self.api.submit(
+            "local_repositories",
+            on_success=lambda result: self._populate_image_local_repositories(result)
+            if page_generation == self._image_page_generation and window_generation == self._page_generation else None,
+            on_error=lambda error: self._image_page_failed(error, page_generation, window_generation)
+            if page_generation == self._image_page_generation and window_generation == self._page_generation else None,
+        )
         self.api.submit(
             "remote_repositories",
             on_success=lambda result: self._populate_image_repositories(result)
@@ -4230,6 +4246,14 @@ class FecloraGTK:
             self.image_result.set_text(self.tr("image_recover_tracking_prefix") + pending_operation_id + "…")
             self._poll_image_extraction(pending_operation_id, page_generation, window_generation)
 
+    def _populate_image_local_repositories(self, result: dict[str, Any]) -> None:
+        self._image_local_repositories = [
+            {**item, "_repository_kind": "local-partition"}
+            for item in result.get("repositories", [])
+            if isinstance(item, dict) and item.get("id") and item.get("verified")
+        ]
+        self._finish_image_repository_loading()
+
     def _populate_image_repositories(self, result: dict[str, Any]) -> None:
         self._image_remote_repositories = [
             {**item, "_repository_kind": "remote"}
@@ -4247,11 +4271,11 @@ class FecloraGTK:
         self._finish_image_repository_loading()
 
     def _finish_image_repository_loading(self) -> None:
-        if self._image_remote_repositories is None or self._image_s3_repositories is None:
+        if self._image_local_repositories is None or self._image_remote_repositories is None or self._image_s3_repositories is None:
             return
-        self.image_repositories = self._image_remote_repositories + self._image_s3_repositories
+        self.image_repositories = self._image_local_repositories + self._image_remote_repositories + self._image_s3_repositories
         labels = [
-            str(item.get("id")) + (" · " + self.tr("image_s3_suffix") if item.get("_repository_kind") == "s3" else " · " + str(item.get("provider")))
+            str(item.get("id")) + (" · " + self.tr("image_s3_suffix") if item.get("_repository_kind") == "s3" else " · " + (str(item.get("filesystem")) + " · " + str(item.get("mountpoint")) if item.get("_repository_kind") == "local-partition" else str(item.get("provider"))))
             + (" · " + self.tr("image_read_only_suffix") if item.get("read_only") else "")
             for item in self.image_repositories
         ]
@@ -4808,6 +4832,13 @@ class FecloraGTK:
         )
         self.capture_image_select.set_selected(selected_index)
 
+    def _populate_capture_local_repositories(self, result: dict[str, Any]) -> None:
+        self._capture_local_repositories = [
+            item for item in result.get("repositories", [])
+            if isinstance(item, dict) and item.get("id") and item.get("verified") and not item.get("read_only")
+        ]
+        self._finish_capture_repository_loading()
+
     def _populate_capture_repositories(self, result: dict[str, Any]) -> None:
         self._capture_remote_repositories = [
             item for item in result.get("repositories", [])
@@ -4823,14 +4854,18 @@ class FecloraGTK:
         self._finish_capture_repository_loading()
 
     def _finish_capture_repository_loading(self) -> None:
+        local = getattr(self, "_capture_local_repositories", None)
         remote = getattr(self, "_capture_remote_repositories", None)
         s3 = getattr(self, "_capture_s3_repositories", None)
-        if remote is None or s3 is None:
+        if local is None or remote is None or s3 is None:
             return
         self.capture_repositories = [{"id": None, "_kind": "local"}] + [
-            {**item, "_kind": "remote"} for item in remote
-        ] + [{**item, "_kind": "s3"} for item in s3]
+            {**item, "_kind": "local-partition"} for item in local
+        ] + [{**item, "_kind": "remote"} for item in remote] + [{**item, "_kind": "s3"} for item in s3]
         labels = [self.tr("repo_local")] + [
+            f'{item.get("id")} · {item.get("filesystem")} · {item.get("mountpoint")}'
+            for item in local
+        ] + [
             f'{item.get("id")} · {item.get("provider")} · {self.tr("repo_mounted_verified_suffix")}'
             for item in remote
         ] + [
