@@ -25,6 +25,25 @@ table metadata and manifest-backed image set. RAW remains the path with
 optional gzip/xz/zstd/lz4 compression and age encryption; QCOW2 is stored
 without separate compression or age encryption.
 
+The GTK workflow also offers a **Partclone bundle** format. The bundle is
+still one whole-disk image with one v1 manifest: each supported partition is
+captured with its matching Partclone executable, unsupported or unidentified
+partitions fall back to RAW, and every gap or region outside a partition is
+stored as an exact byte-range RAW artifact. The manifest records the normalized
+partition layout and byte ranges, and validation requires those artifacts to
+cover the source disk exactly once with no gaps or overlaps. Compression and
+age encryption are applied to each payload artifact before manifest-last
+publication.
+
+Bundle restore first verifies every stored payload, decrypts and decompresses
+it into private local staging, and reconstructs a complete RAW disk image.
+Partclone payloads are materialized into partition-sized staging files; RAW
+partition payloads and exact boot-area ranges are placed at their recorded
+offsets. Only after the complete RAW image has been assembled does the existing
+whole-disk restore path write it to the selected target and perform read-back
+verification. The target is not touched if artifact verification, decryption,
+decompression or bundle materialization fails.
+
 The whole disk is captured with generic `dd if=DEVICE bs=4M status=none`.
 This deliberately does not use Partclone: Partclone is filesystem-aware and
 is used for individual supported partitions, while a raw disk stream preserves
