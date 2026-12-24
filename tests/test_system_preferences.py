@@ -94,7 +94,8 @@ class KeyboardLayoutTests(unittest.TestCase):
             with patch("feclora.system_preferences.RUNTIME_DIRECTORY", runtime), patch("feclora.system_preferences.WESTON_CONFIG", weston), patch("feclora.system_preferences.SESSION_STATE", session), patch("feclora.system_preferences.os.lstat", side_effect=trusted_lstat), patch("feclora.system_preferences.os.fchown"), patch("feclora.system_preferences.subprocess.run", side_effect=results) as run:
                 applied = configure_wayland_keyboard({"layout": "pt_BR", "language": "pt_BR"})
 
-            self.assertTrue(applied["wayland_applied"])
+            self.assertTrue(applied["wayland_configured"])
+            self.assertFalse(applied["wayland_applied"])
             self.assertTrue(applied["restart_requested"])
             self.assertFalse(applied["persistent"])
             self.assertEqual(applied["xkb_layout"], "br")
