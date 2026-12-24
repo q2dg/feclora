@@ -3675,7 +3675,7 @@ def _client_target_binding(params: dict[str, Any]) -> dict[str, str]:
     if set(params) != {"target_type", "device_path"}:
         raise APIError("client_target_binding requires target_type and device_path")
     target_type, device_path = params["target_type"], params["device_path"]
-    if target_type not in {"disk", "partition"}:
+    if not isinstance(target_type, str) or target_type not in {"disk", "partition"}:
         raise APIError("target_type must be disk or partition")
     if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
             or len(device_path) > 256 or os.path.normpath(device_path) != device_path
