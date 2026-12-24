@@ -1167,6 +1167,14 @@ msgstr "ファイルを保存できませんでした: "
 msgid "image_empty_directory"
 msgstr "（空のディレクトリー）"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "ディレクトリをアクティブにして開くか、ファイルをアクティブにしてダウンロード対象に選択します。"
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "ファイルを選択しました。「ダウンロード」を使用して安全に保存してください。"
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "パーティションをイメージとして抽出"
