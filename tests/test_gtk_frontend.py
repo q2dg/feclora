@@ -1902,6 +1902,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "remote_job_form_clients_placeholder", "remote_job_form_interface_placeholder",
             "remote_job_form_expected_placeholder", "remote_job_form_multicast_group_placeholder",
             "remote_job_form_multicast_port_placeholder",
+            "remote_job_form_restore", "remote_job_form_save", "remote_job_form_clone",
+            "remote_job_form_disk", "remote_job_form_partition", "remote_job_form_logical_volume",
+            "remote_job_form_unicast", "remote_job_form_multicast",
+            "remote_job_form_manual", "remote_job_form_expected_policy",
+            "remote_job_form_none", "remote_job_form_reboot", "remote_job_form_poweroff",
+            "remote_job_form_valid", "remote_job_form_required", "remote_job_form_invalid",
         }
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
