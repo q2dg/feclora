@@ -22,11 +22,6 @@ feature inventory or a release-acceptance checklist:
   disposable failing media, including an actual reboot/resume cycle on the
   shipped Live system; the engine itself is not an unimplemented feature.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
-  Coordinated multi-device block-image capture and profile-aware layer restore
-  remain outside the implemented scope.
-- **LUKS:** design an opened-mapping workflow only after plaintext byte scope,
-  key handling and restore semantics are explicitly approved. Opened-mapping
-  restore, LUKS2-on-LV restore, provisioning and rekeying are not implemented.
 - **Repository resilience:** expand automated failure-path coverage for
   SSHFS/NFS/SMB and S3, including stale mounts, provider outages, interrupted
   publication, cleanup and service restart.
