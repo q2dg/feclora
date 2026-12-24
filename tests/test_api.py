@@ -320,6 +320,51 @@ class APITests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertTrue(matches[0]["read_only"])
 
+    def test_client_target_binding_helper_builds_partition_binding_from_fresh_inventory(self):
+        inventory = {"devices": [{
+            "type": "disk", "path": "/dev/sda", "wwn": "naa.parent", "serial": "disk-serial",
+            "children": [
+                {"type": "part", "path": "/dev/sda1", "partuuid": "partition-guid"},
+            ],
+        }]}
+        config = SimpleNamespace(mac_address="52:54:00:12:34:56")
+        with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config), \
+             patch("feclora.api.collect_inventory", return_value=inventory):
+            result = dispatch({"action": "client_target_binding", "params": {
+                "target_type": "partition", "device_path": "/dev/sda1",
+            }})
+        self.assertEqual(result["binding"], "52:54:00:12:34:56=naa.parent|disk-serial|partition-guid")
+        self.assertEqual(result["device_path"], "/dev/sda1")
+
+    def test_client_target_binding_rejects_duplicate_partuuid(self):
+        inventory = {"devices": [{
+            "type": "disk", "path": "/dev/sda", "wwn": "naa.parent", "children": [
+                {"type": "part", "path": "/dev/sda1", "partuuid": "duplicate"},
+                {"type": "part", "path": "/dev/sda2", "partuuid": "duplicate"},
+            ],
+        }]}
+        config = SimpleNamespace(mac_address="52:54:00:12:34:56")
+        with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config), \
+             patch("feclora.api.collect_inventory", return_value=inventory):
+            with self.assertRaisesRegex(Exception, "not unique"):
+                dispatch({"action": "client_target_binding", "params": {
+                    "target_type": "partition", "device_path": "/dev/sda1",
+                }})
+
+    def test_client_target_binding_requires_stable_parent_identity(self):
+        inventory = {"devices": [{
+            "type": "disk", "path": "/dev/sda", "children": [
+                {"type": "part", "path": "/dev/sda1", "partuuid": "partition-guid"},
+            ],
+        }]}
+        config = SimpleNamespace(mac_address="52:54:00:12:34:56")
+        with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config), \
+             patch("feclora.api.collect_inventory", return_value=inventory):
+            with self.assertRaisesRegex(Exception, "neither WWN nor serial"):
+                dispatch({"action": "client_target_binding", "params": {
+                    "target_type": "partition", "device_path": "/dev/sda1",
+                }})
+
     def test_inventory_action_returns_only_inventory(self):
         with patch("feclora.api.collect_inventory", return_value={"devices": []}) as inventory:
             self.assertEqual(dispatch({"action": "inventory"}), {"devices": []})
