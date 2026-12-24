@@ -1821,6 +1821,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
         "clone_disk_batch": {"source", "targets", "confirmation"},
+        "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "capture_p2v": {"source", "image_id", "repository_id"},
@@ -3000,6 +3001,7 @@ def _run_operation(action: str, params: dict[str, Any]) -> dict[str, Any]:
         "restore_partition": {"image_id", "target", "confirmation", "repository_id"},
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
+        "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "export_p2v_s3": {"image_id", "source_repository_id", "destination_repository_id"},
@@ -3027,6 +3029,7 @@ def _run_operation_locked(action: str, params: dict[str, Any]) -> dict[str, Any]
         "restore_partition": {"image_id", "target", "confirmation", "repository_id"},
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
+        "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "export_p2v_s3": {"image_id", "source_repository_id", "destination_repository_id"},
@@ -4594,7 +4597,7 @@ def dispatch(request: Any) -> dict[str, Any]:
     if action in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem",
                   "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery",
                   "capture_p2v", "import_p2v", "export_p2v_s3", "restore_disk", "restore_partition",
-                  "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_partition", "extract_partition_image",
+                  "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "extract_partition_image",
                   "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "execute_restore_profile"}:
         return _submit_local_operation({"operation": action, "operation_params": params})
     raise APIError("unsupported API action")
