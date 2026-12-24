@@ -2357,7 +2357,7 @@ class FecloraGTK:
         wizard_nav.append(self.remote_job_wizard_back)
         self.remote_job_wizard_next = Gtk.Button(label=self.tr("remote_job_wizard_next"))
         self.remote_job_wizard_next.add_css_class("suggested-action")
-        self.remote_job_wizard_next.connect("clicked", lambda _button: self._set_remote_job_wizard_step(self._remote_job_wizard_step + 1))
+        self.remote_job_wizard_next.connect("clicked", self._advance_remote_job_wizard)
         wizard_nav.append(self.remote_job_wizard_next)
         create = Gtk.Button(label=self.tr("remote_job_save_definition"))
         create.connect("clicked", self._create_remote_job_from_form)
@@ -2538,7 +2538,7 @@ class FecloraGTK:
             return values[selected] if selected < len(values) else values[0]
         return widget.get_text().strip()
 
-    def _remote_job_form_payload(self) -> dict[str, Any]:
+    def _remote_job_form_payload(self, *, review: bool = False) -> dict[str, Any]:
         from feclora.deployment.job_builder import build_job_definition
 
         if self._remote_job_form_id is None:
@@ -2551,9 +2551,24 @@ class FecloraGTK:
         )}
         return build_job_definition(
             **values,
-            confirm_destructive=self.remote_job_form["confirm_destructive"].get_active(),
+            # Review can preview a destructive job before explicit confirmation.
+            # The create path never uses this preview-only bypass.
+            confirm_destructive=(
+                self.remote_job_form["confirm_destructive"].get_active() or review
+            ),
             job_id=self._remote_job_form_id,
         )
+
+    def _advance_remote_job_wizard(self, _button: Gtk.Button) -> None:
+        if self._remote_job_wizard_step == 1:
+            try:
+                self._remote_job_form_payload(review=True)
+            except Exception as error:
+                self.remote_job_wizard_status.set_text(
+                    self.tr("remote_job_form_required") + str(error)
+                )
+                return
+        self._set_remote_job_wizard_step(self._remote_job_wizard_step + 1)
 
     def _set_remote_job_wizard_step(self, step: int) -> None:
         step = max(0, min(2, step))
@@ -2573,7 +2588,7 @@ class FecloraGTK:
 
     def _refresh_remote_job_review(self) -> None:
         try:
-            payload = self._remote_job_form_payload()
+            payload = self._remote_job_form_payload(review=True)
             clients = payload["authorized_clients"]
             bindings = payload.get("target_bindings") or {}
             lines = [
