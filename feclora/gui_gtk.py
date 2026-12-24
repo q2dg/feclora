@@ -529,6 +529,10 @@ class FecloraGTK:
             self.capture_kind = Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS])
             self.capture_kind.connect("notify::selected", self._capture_mode_changed)
             capture_row(summary_group, self.tr("cap_operation"), self.capture_kind)
+            self.capture_workflow_hint = Gtk.Label(label="", xalign=0)
+            self.capture_workflow_hint.set_wrap(True)
+            self.capture_workflow_hint.set_selectable(True)
+            capture_row(summary_group, self.tr("cap_workflow_guidance"), self.capture_workflow_hint)
 
             source_group = capture_group(self.tr("cap_source_target_image"))
             self.capture_source = Gtk.DropDown.new_from_strings([self.tr("cap_loading_devices")])
@@ -4807,6 +4811,23 @@ class FecloraGTK:
         is_batch_clone = operation_id == "clone_disk_batch"
         is_recovery_iso = operation_id == "build_recovery_iso"
         is_bundle = operation_id == "build_deployment_bundle"
+        if operation_id == "capture_disk":
+            guidance_key = "cap_guidance_capture_disk"
+        elif operation_id == "capture_partition":
+            guidance_key = "cap_guidance_capture_partition"
+        elif is_restore:
+            guidance_key = "cap_guidance_restore"
+        elif is_batch_clone:
+            guidance_key = "cap_guidance_batch"
+        elif is_clone:
+            guidance_key = "cap_guidance_clone"
+        elif operation_id == "capture_p2v":
+            guidance_key = "cap_guidance_p2v"
+        elif is_recovery or is_finalize:
+            guidance_key = "cap_guidance_recovery"
+        else:
+            guidance_key = "cap_guidance_other"
+        self.capture_workflow_hint.set_text(self.tr(guidance_key))
         is_image_build = is_recovery_iso or is_bundle
         source_visible = not (is_btrfs_capture or is_btrfs_receive or is_finalize or (is_restore and not is_proportional) or is_image_build)
         self.capture_source_label.set_visible(source_visible)
