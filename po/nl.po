@@ -1167,6 +1167,14 @@ msgstr "Bestand kon niet worden opgeslagen: "
 msgid "image_empty_directory"
 msgstr "(lege map)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Activeer een map om deze te openen, of een bestand om het te selecteren voor downloaden."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Bestand geselecteerd. Gebruik Downloaden om het veilig op te slaan."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Partitie als image extraheren"
