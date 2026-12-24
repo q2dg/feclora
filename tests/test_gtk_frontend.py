@@ -1911,7 +1911,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         self.assertIn("self.remote_job_form = {}", page)
         self.assertIn("self._create_remote_job_from_form", page)
-        self.assertIn('Gtk.Expander(label="Advanced JSON definition (import / export)")', page)
+        self.assertIn('Gtk.Expander(label=self.tr("remote_job_form_advanced_json"))', page)
         self.assertIn('self._remote_job_form_changed()', page)
         self.assertIn('self.remote_job_form_rows["source_device"].set_visible(operation == "clone")', self.source)
         self.assertIn('self.api.submit(\n            "create_deployment_job", {"job": job}', self.source)
