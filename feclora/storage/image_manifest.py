@@ -168,7 +168,7 @@ class ImageArtifact:
             "source_offset_bytes", "source_length_bytes",
         }
         unknown = set(value) - allowed
-        missing = allowed - set(value) - {"partition_id", "filesystem", "encryption", "compression_level"}
+        missing = allowed - set(value) - {"partition_id", "filesystem", "encryption", "compression_level", "source_offset_bytes", "source_length_bytes"}
         if unknown:
             raise ManifestValidationError(f"Unknown artifact fields: {', '.join(sorted(unknown))}")
         if missing:
@@ -429,7 +429,7 @@ class ImageManifest:
         if image_type == "disk":
             bundle_artifacts = [item for item in artifacts if item.role == "partition-image"]
             range_artifacts = [item for item in artifacts if item.role == "boot-area"]
-            if bundle_artifacts or range_artifacts:
+            if partitions and (bundle_artifacts or range_artifacts):
                 if any(item.role == "disk-image" for item in artifacts):
                     raise ManifestValidationError("Disk images cannot mix a monolithic disk-image artifact with bundle payloads")
                 if not partitions:
