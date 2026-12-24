@@ -2268,19 +2268,19 @@ class FecloraGTK:
             self.remote_job_form_rows[name] = row
             widget.connect("changed", self._remote_job_form_changed)
 
-        add_form_dropdown("operation", self.tr("remote_job_history_column_operation"), ["restore", "save", "clone"])
-        add_form_dropdown("target_type", self.tr("remote_job_history_column_destination"), ["disk", "partition", "logical_volume"])
-        add_form_dropdown("transport", self.tr("remote_job_history_column_transport"), ["unicast", "multicast"])
+        add_form_dropdown("operation", self.tr("remote_job_history_column_operation"), [self.tr("remote_job_form_restore"), self.tr("remote_job_form_save"), self.tr("remote_job_form_clone")])
+        add_form_dropdown("target_type", self.tr("remote_job_history_column_destination"), [self.tr("remote_job_form_disk"), self.tr("remote_job_form_partition"), self.tr("remote_job_form_logical_volume")])
+        add_form_dropdown("transport", self.tr("remote_job_history_column_transport"), [self.tr("remote_job_form_unicast"), self.tr("remote_job_form_multicast")])
         add_form_entry("image_id", self.tr("remote_job_history_column_image_source"), self.tr("remote_job_form_image_placeholder"))
         add_form_entry("source_device", self.tr("remote_job_form_clone_source"), self.tr("remote_job_form_clone_placeholder"))
         add_form_entry("repository_id", self.tr("remote_job_repository"), self.tr("remote_job_form_repository_placeholder"))
         add_form_entry("authorized_clients", self.tr("remote_job_form_authorized_clients"), self.tr("remote_job_form_clients_placeholder"))
         add_form_entry("network_interface", self.tr("remote_job_form_network_interface"), self.tr("remote_job_form_interface_placeholder"))
-        add_form_dropdown("start_policy", self.tr("remote_job_form_start_policy"), ["manual", "expected_clients"])
+        add_form_dropdown("start_policy", self.tr("remote_job_form_start_policy"), [self.tr("remote_job_form_manual"), self.tr("remote_job_form_expected_policy")])
         add_form_entry("expected_clients", self.tr("remote_job_form_expected_clients"), self.tr("remote_job_form_expected_placeholder"))
         add_form_entry("multicast_group", self.tr("remote_job_form_multicast_group"), self.tr("remote_job_form_multicast_group_placeholder"))
         add_form_entry("multicast_port", self.tr("remote_job_form_multicast_port"), self.tr("remote_job_form_multicast_port_placeholder"))
-        add_form_dropdown("post_action", self.tr("remote_job_form_post_action"), ["none", "reboot", "poweroff"])
+        add_form_dropdown("post_action", self.tr("remote_job_form_post_action"), [self.tr("remote_job_form_none"), self.tr("remote_job_form_reboot"), self.tr("remote_job_form_poweroff")])
         self.remote_job_form["confirm_destructive"] = Gtk.CheckButton()
         confirm_row = Adw.ActionRow(title=self.tr("remote_job_form_confirm_destructive"))
         confirm_row.add_suffix(self.remote_job_form["confirm_destructive"])
@@ -2492,21 +2492,22 @@ class FecloraGTK:
         policy = self._remote_job_form_value("start_policy")
         self.remote_job_form_rows["image_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["source_device"].set_visible(operation == "clone")
+        self.remote_job_form_rows["repository_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["multicast_group"].set_visible(transport == "multicast")
         self.remote_job_form_rows["multicast_port"].set_visible(transport == "multicast")
         self.remote_job_form_rows["expected_clients"].set_visible(policy == "expected_clients")
         try:
             payload = self._remote_job_form_payload()
             self.remote_job_json.get_buffer().set_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n")
-            self.remote_job_result.set_text("Visual job definition is valid. Saving it will not start the deployment service.")
+            self.remote_job_result.set_text(self.tr("remote_job_form_valid"))
         except Exception as error:
-            self.remote_job_result.set_text("Complete the required fields: " + str(error))
+            self.remote_job_result.set_text(self.tr("remote_job_form_required") + str(error))
 
     def _create_remote_job_from_form(self, _button: Gtk.Button) -> None:
         try:
             job = self._remote_job_form_payload()
         except Exception as error:
-            self.remote_job_result.set_text("Invalid visual job definition: " + str(error))
+            self.remote_job_result.set_text(self.tr("remote_job_form_invalid") + str(error))
             return
         page_generation = self._remote_jobs_page_generation
         self.remote_job_json.get_buffer().set_text(json.dumps(job, ensure_ascii=False, indent=2) + "\\n")
