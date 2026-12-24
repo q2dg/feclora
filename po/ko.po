@@ -3902,36 +3902,36 @@ msgstr "No operations in this category."
 
 #. English source: Operation cancelled; no changes were made.
 msgid "cap_operation_review_cancelled"
-msgstr "Operation cancelled; no changes were made."
+msgstr "작업이 취소되었습니다. 변경 사항은 없습니다."
 
 #. English source: Operation
 msgid "cap_review_operation"
-msgstr "Operation"
+msgstr "작업"
 
 #. English source: Source
 msgid "cap_review_source"
-msgstr "Source"
+msgstr "원본"
 
 #. English source: Image
 msgid "cap_review_image"
-msgstr "Image"
+msgstr "이미지"
 
 #. English source: Destinations
 msgid "cap_review_destinations"
-msgstr "Destinations"
+msgstr "대상"
 
 #. English source: All destination contents will be overwritten.
 msgid "cap_review_overwrite"
-msgstr "All destination contents will be overwritten."
+msgstr "모든 대상 내용이 덮어써집니다."
 
 #. English source: Destination
 msgid "cap_review_destination"
-msgstr "Destination"
+msgstr "대상"
 
 #. English source: WARNING: destination data will be overwritten.
 msgid "cap_review_warning"
-msgstr "WARNING: destination data will be overwritten."
+msgstr "경고: 대상 데이터가 덮어써집니다."
 
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
-msgstr "Confirmation phrase"
+msgstr "확인 문구"
