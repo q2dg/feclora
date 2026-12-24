@@ -2515,7 +2515,7 @@ class FecloraGTK:
         self.api.submit(
             "create_deployment_job", {"job": job},
             on_success=lambda result, generation=page_generation: self._remote_job_action_done(
-                result, generation, action="create_deployment_job"
+                result, generation, action="create_deployment_job_visual"
             ),
             on_error=lambda error, generation=page_generation: self._remote_job_action_failed(error, generation),
         )
@@ -2715,6 +2715,9 @@ class FecloraGTK:
         self._remote_job_action_results = results
         if not self._remote_job_context_is_current(page_generation, job_id):
             return
+        if action == "create_deployment_job_visual":
+            self._remote_job_form_id = None
+            self._remote_job_form_changed()
         self.remote_job_confirmation.set_text("")
         self.remote_job_result.set_text(json.dumps(result, ensure_ascii=False, indent=2))
         generation = page_generation
