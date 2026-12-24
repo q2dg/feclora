@@ -26,8 +26,11 @@ claim that a workflow is available merely because it appears in this specificati
 
 ### Step 0 — Language and keyboard
 
-This remains the first screen on every boot. Save the selected language and apply
-the keyboard layout before entering the main application.
+This remains the first screen on every fresh Live boot. The separate Apply
+keyboard action changes Linux virtual consoles only. Continue saves the selected
+language and layout in `/run`, writes the Weston XKB configuration, and requests
+a controlled GTK/Weston restart; the restarted application then opens the main
+navigation. These choices do not survive a fresh boot.
 
 ### Step 1 — Task family
 
