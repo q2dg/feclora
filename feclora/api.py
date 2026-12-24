@@ -119,7 +119,12 @@ def _operation_repository(params: dict[str, Any], *, write: bool, create_local: 
     """Resolve a local or explicitly selected, identity-verified image repository."""
     repository_id = _repository_id(params)
     if repository_id is None:
-        return _repository(create=create_local)
+        repository = _repository(create=create_local)
+        if write:
+            # The Live root is an overlay: a successful write there would be
+            # lost on reboot while the UI reports an image as captured.
+            _persistent_repository(repository)
+        return repository
     try:
         return Path(_remote_repository_manager().resolve(repository_id, write=write))
     except Exception as exc:
