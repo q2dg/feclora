@@ -6,10 +6,32 @@ from contextlib import nullcontext
 from unittest.mock import Mock, patch
 
 from feclora.storage.local_operations import LocalOperationStore
-from feclora.storage.local_operation_service import _ProgressForwarder, _cancel_on_sigterm, _diagnostic_category, LocalOperationCancelled, execute, recover_interrupted
+from feclora.storage.local_operation_service import _ProgressForwarder, _cancel_on_sigterm, _diagnostic_category, _safe_operation_result, LocalOperationCancelled, execute, recover_interrupted
 
 
 class LocalOperationWorkerTests(unittest.TestCase):
+    def test_batch_clone_result_preserves_only_bounded_per_target_fields(self):
+        result = _safe_operation_result("clone_disk_batch", {
+            "source": "/dev/sda",
+            "target_count": 2,
+            "completed_count": 1,
+            "failed_count": 1,
+            "cancelled": False,
+            "results": [
+                {"target": "/dev/sdb", "status": "completed", "bytes_copied": 4096, "secret": "drop"},
+                {"target": "/dev/sdc", "status": "failed", "error": "busy" * 100},
+                {"target": "/etc/passwd", "status": "completed"},
+                {"target": "/dev/sdd", "status": "unknown"},
+            ],
+        })
+        self.assertEqual(result["completed_count"], 1)
+        self.assertEqual(result["failed_count"], 1)
+        self.assertEqual(result["results"][0], {
+            "target": "/dev/sdb", "status": "completed", "bytes_copied": 4096,
+        })
+        self.assertEqual(result["results"][1]["error"], "busy" * 64)
+        self.assertEqual(len(result["results"]), 2)
+
     def test_progress_is_written_to_durable_journal(self):
         with tempfile.TemporaryDirectory() as root:
             store = LocalOperationStore(os.path.join(root, "jobs"))
