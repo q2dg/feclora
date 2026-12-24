@@ -3808,3 +3808,26 @@ msgstr "The Client returned an invalid binding."
 msgid "client_binding_error"
 msgstr "Could not generate target binding: "
 
+#. English source: 1 · Operation and image
+msgid "remote_job_wizard_step1"
+msgstr "1 · Operació i imatge"
+
+#. English source: 2 · Clients and destinations
+msgid "remote_job_wizard_step2"
+msgstr "2 · Clients i destinacions"
+
+#. English source: 3 · Review and confirm
+msgid "remote_job_wizard_review"
+msgstr "3 · Revisar i confirmar"
+
+#. English source: Back
+msgid "remote_job_wizard_back"
+msgstr "Enrere"
+
+#. English source: Next
+msgid "remote_job_wizard_next"
+msgstr "Següent"
+
+#. English source: Step {step} of {total}
+msgid "remote_job_wizard_step_counter"
+msgstr "Pas {step} de {total}"
