@@ -679,7 +679,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_remote_jobs_uses_three_stage_review_before_job_creation(self):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         step = ast.get_source_segment(self.source, self.methods["_set_remote_job_wizard_step"])
+        advance = ast.get_source_segment(self.source, self.methods["_advance_remote_job_wizard"])
         review = ast.get_source_segment(self.source, self.methods["_refresh_remote_job_review"])
+        payload = ast.get_source_segment(self.source, self.methods["_remote_job_form_payload"])
         create = ast.get_source_segment(self.source, self.methods["_create_remote_job_from_form"])
         for key in ("remote_job_wizard_step1", "remote_job_wizard_step2", "remote_job_wizard_review",
                     "remote_job_wizard_back", "remote_job_wizard_next"):
@@ -687,6 +689,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.remote_job_wizard_groups[field_stage[name]].add(row)", page)
         self.assertIn("group.set_visible(index == step)", step)
         self.assertIn("self._refresh_remote_job_review()", step)
+        self.assertIn("self._remote_job_form_payload(review=True)", advance)
+        self.assertIn("or review", payload)
+        self.assertIn("self._remote_job_form_payload(review=True)", review)
         self.assertIn("payload[\"authorized_clients\"]", review)
         self.assertIn("interactive local target selection", review)
         self.assertIn("DESTRUCTIVE:", review)
