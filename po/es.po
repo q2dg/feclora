@@ -3766,3 +3766,45 @@ msgstr "Discos de destino (separados por comas)"
 #. English source: /dev/sdb, /dev/sdc
 msgid "cap_batch_targets_hint"
 msgstr "/dev/sdb, /dev/sdc"
+
+
+#. English source: Generate an unattended target binding
+msgid "client_binding_helper_title"
+msgstr "Generar una identidad de destino desatendida"
+
+#. English source: Destination type
+msgid "client_binding_target_type"
+msgstr "Tipo de destino"
+
+#. English source: Local destination
+msgid "client_binding_device"
+msgstr "Destino local"
+
+#. English source: Generate binding
+msgid "client_binding_generate"
+msgstr "Generar identidad"
+
+#. English source: Copy this value into the Server Remote Jobs form
+msgid "client_binding_copy_hint"
+msgstr "Copia este valor en el formulario Remote Jobs del servidor"
+
+#. English source: Select a destination
+msgid "client_binding_select_target"
+msgstr "Selecciona un destino"
+
+#. English source: No destination with the required stable identity was found.
+msgid "client_binding_no_stable_target"
+msgstr "No se encontró un destino con identidad estable."
+
+#. English source: Checking the current local inventory…
+msgid "client_binding_generating"
+msgstr "Comprobando el inventario local actual…"
+
+#. English source: The Client returned an invalid binding.
+msgid "client_binding_invalid_response"
+msgstr "El cliente devolvió una identidad no válida."
+
+#. English source: Could not generate target binding: 
+msgid "client_binding_error"
+msgstr "No se pudo generar la identidad del destino: "
+
