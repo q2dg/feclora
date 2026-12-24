@@ -231,6 +231,38 @@ msgstr "DeploymentJob debe ser un objeto JSON."
 msgid "cap_description"
 msgstr "Captura, restauración y clonación local. Para clonar entre nodos, desplegar por multicast y arrancar clientes PXE, utiliza Tareas remotas e Historial de despliegues. Las escrituras destructivas exigen confirmar exactamente el destino."
 
+#. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
+msgid "cap_guidance_capture_disk"
+msgstr "Lee el disco completo, incluida la tabla de particiones y las áreas de arranque. RAW permite compresión y cifrado age; QCOW2 es autocontenido y no se cifra con age."
+
+#. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
+msgid "cap_guidance_capture_partition"
+msgstr "Captura una partición existente. El origen debe estar desmontado y ser seguro para lectura. El repositorio puede ser local o remoto configurado."
+
+#. English source: Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation.
+msgid "cap_guidance_restore"
+msgstr "Restaura una imagen verificada en un destino compatible ya existente. Se sobrescribe el destino: comprueba su identidad y escribe la confirmación ERASE exacta."
+
+#. English source: Copies directly from source to destination; it does not create an image. The source is read-only and the destination is overwritten.
+msgid "cap_guidance_clone"
+msgstr "Copia directamente del origen al destino; no crea una imagen. El origen debe ser de solo lectura y el destino se sobrescribe."
+
+#. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
+msgid "cap_guidance_batch"
+msgstr "Clona un disco de origen en todos los destinos indicados. Cada destino es destructivo y debe superar sus propias comprobaciones de seguridad y geometría."
+
+#. English source: Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM.
+msgid "cap_guidance_p2v"
+msgstr "Convierte un disco físico en una imagen QCOW2 autocontenida. La compatibilidad de arranque y controladores debe validarse en una máquina virtual aislada."
+
+#. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
+msgid "cap_guidance_recovery"
+msgstr "Flujo de recuperación. Inspecciona el origen, el mapa persistente y el destino antes de iniciar o finalizar."
+
+#. English source: Review the selected operation's source, destination and repository fields before starting. Remote node workflows are configured under Remote jobs.
+msgid "cap_guidance_other"
+msgstr "Revisa los campos de origen, destino y repositorio de la operación antes de empezar. Los flujos entre nodos se configuran en Tareas remotas."
+
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
 msgstr "Confirmación destructiva"
