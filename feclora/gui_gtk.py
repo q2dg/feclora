@@ -4508,7 +4508,7 @@ class FecloraGTK:
                 parent_path = "/"
             parent_row = Gtk.ListBoxRow()
             parent_row.set_name("directory|" + parent_path)
-            parent_label = Gtk.Label(label="⬆ ..", xalign=0)
+            parent_label = Gtk.Label(label="⬆", xalign=0)
             parent_label.set_margin_top(6)
             parent_label.set_margin_bottom(6)
             parent_label.set_margin_start(8)
