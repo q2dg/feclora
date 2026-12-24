@@ -1167,6 +1167,14 @@ msgstr "Tiedostoa ei voitu tallentaa: "
 msgid "image_empty_directory"
 msgstr "(tyhjä hakemisto)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Avaa hakemisto aktivoimalla se tai valitse tiedosto ladattavaksi."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Tiedosto valittu. Tallenna se turvallisesti Lataa-toiminnolla."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Pura osio levykuvaksi"
