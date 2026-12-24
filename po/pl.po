@@ -1167,6 +1167,14 @@ msgstr "Nie można zapisać pliku: "
 msgid "image_empty_directory"
 msgstr "(pusty katalog)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Aktywuj katalog, aby go otworzyć, lub plik, aby wybrać go do pobrania."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Wybrano plik. Użyj opcji Pobierz, aby bezpiecznie go zapisać."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Wyodrębnij partycję jako obraz"
