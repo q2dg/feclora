@@ -243,6 +243,60 @@ def _operation_repository_context(
         os.close(s3_usage_fd)
 
 
+def _assert_local_repository_device_separation(
+    params: dict[str, Any], device_path: str, *, operation: str,
+) -> None:
+    """Prevent an imaging operation from overwriting or capturing its local repository."""
+    repository_id = _repository_id(params)
+    if repository_id is None or not repository_id.startswith("local-"):
+        return
+    try:
+        repositories = _local_repository_manager().list()
+        repository = next((item for item in repositories if item["id"] == repository_id), None)
+        if repository is None:
+            raise APIError("selected local repository is no longer mounted and identity-verified")
+        inventory = collect_inventory()
+        repo_devices = _find_inventory_device(inventory, repository["device"], "partition")
+        selected = next(
+            (item for kind in ("partition", "disk")
+             for item in _find_inventory_device(inventory, device_path, kind)),
+            None,
+        )
+        if len(repo_devices) != 1 or selected is None:
+            raise APIError("cannot establish the local repository or selected device identity")
+        repo_partition = repo_devices[0]
+        if operation in {"capture_partition", "restore_partition"}:
+            if selected.get("major_minor") == repo_partition.get("major_minor"):
+                raise APIError("the selected partition is the same partition that stores the image repository")
+            return
+
+        def parent_disk(path: str) -> str | None:
+            found: list[str] = []
+            def visit(items: Any, current_disk: str | None = None) -> None:
+                if not isinstance(items, list):
+                    return
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    disk = item.get("path") if item.get("type") == "disk" else current_disk
+                    if item.get("path") == path and disk:
+                        found.append(disk)
+                    visit(item.get("children"), disk)
+            visit(inventory.get("devices"))
+            return found[0] if len(set(found)) == 1 else None
+
+        repository_disk = parent_disk(repository["device"])
+        selected_disk = selected.get("path") if selected.get("type") == "disk" else parent_disk(device_path)
+        if repository_disk is None or selected_disk is None:
+            raise APIError("cannot establish physical-disk ancestry for the local repository")
+        if repository_disk == selected_disk:
+            raise APIError("whole-disk imaging cannot use a repository stored on the same physical disk")
+    except APIError:
+        raise
+    except Exception as exc:
+        raise APIError(f"cannot verify local repository/device separation: {exc}") from exc
+
+
 def _find_inventory_device(inventory: dict[str, Any], path: str, expected_type: str) -> list[dict[str, Any]]:
     """Find a device at any depth in lsblk's nested disk/partition tree."""
     matches: list[dict[str, Any]] = []
