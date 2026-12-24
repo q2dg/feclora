@@ -39,7 +39,8 @@ from feclora.operation_plan import OperationPlanError, build_operation_plan, val
 class FecloraGTK:
     def __init__(self, application: Adw.Application) -> None:
         self.application = application
-        self.language = self._load_language()
+        # A Live session starts from defaults; never read preferences from persistent HOME.
+        self.language = "es"
         self._gettext = self._load_gettext(self.language)
         self.keyboard_layout = "us"
         self.keyboard_selection = "us"
@@ -65,32 +66,11 @@ class FecloraGTK:
         self.api.submit("get_keyboard_layout", on_success=self._accept_keyboard_layout, on_error=self._show_error)
 
     @staticmethod
-    def _language_path() -> Path:
-        return Path(os.environ.get("HOME", str(Path.home()))) / ".config/feclora/language"
-
-    @classmethod
-    def _load_language(cls) -> str:
-        try:
-            code = cls._language_path().read_text(encoding="utf-8").strip()
-        except (OSError, UnicodeError):
-            return "es"
-        return code if code in {code for _label, code in UI_LANGUAGES} else "es"
-
-    @staticmethod
     def _load_gettext(code: str) -> gettext.NullTranslations:
         locale_dir = Path(__file__).resolve().parent / "locale"
         return gettext.translation(
             "feclora", localedir=str(locale_dir), languages=[code], fallback=True
         )
-
-    @classmethod
-    def _save_language(cls, code: str) -> None:
-        if code not in {code for _label, code in UI_LANGUAGES}:
-            raise ValueError("unsupported interface language")
-        path = cls._language_path()
-        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        path.write_text(code + "\n", encoding="utf-8")
-        path.chmod(0o600)
 
     def tr(self, key: str) -> str:
         translated = self._gettext.gettext(key)
@@ -302,11 +282,6 @@ class FecloraGTK:
         )
 
     def _continue(self, _button: Gtk.Button) -> None:
-        try:
-            self._save_language(self.language)
-        except OSError as exc:
-            self.status.set_text(f"{self.tr('save_language_error')} {exc}")
-            return
         self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1
         welcome_generation = self._welcome_generation
         index = self.keyboard_dropdown.get_selected()
