@@ -514,6 +514,19 @@ class GTKFrontendStructureTests(unittest.TestCase):
         partition_changed = ast.get_source_segment(self.source, self.methods["_image_partition_changed"])
         self.assertIn("_image_browse_generation", partition_changed)
 
+    def test_image_browser_has_selectable_directory_and_file_entries(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_images_page"])
+        render = ast.get_source_segment(self.source, self.methods["_show_image_directory"])
+        activate = ast.get_source_segment(self.source, self.methods["_image_entry_activated"])
+        self.assertIn("Gtk.ListBox()", page)
+        self.assertIn('connect("row-activated", self._image_entry_activated)', page)
+        self.assertIn("self.image_entry_list.append(row)", render)
+        self.assertIn('kind not in {"directory", "file"}', render)
+        self.assertIn('self.image_browse_path.set_text(path)', activate)
+        self.assertIn('self.image_download_path.set_text(path)', activate)
+        self.assertIn('self._browse_selected_image(None)', activate)
+        self.assertIn('self.tr("image_file_selected")', activate)
+
     def test_proportional_restore_requires_smaller_target_and_kernel_identities(self):
         self.assertIn('self.tr("cap_proportional_restore")', self.source)
         self.assertIn('"restore_proportional_disk"', self.source)
