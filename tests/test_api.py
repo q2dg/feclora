@@ -69,6 +69,16 @@ class PXEOperationHistoryTests(unittest.TestCase):
 
 
 class APITests(unittest.TestCase):
+    def test_stratis_capture_has_only_one_dispatch_implementation(self):
+        source = Path("feclora/api.py").read_text(encoding="utf-8")
+        start = source.index("def _execute_operation(")
+        end = source.find("\ndef ", start + 1)
+        implementation = source[start:end]
+        self.assertEqual(
+            implementation.count('elif action == "capture_stratis_filesystem":'),
+            1,
+        )
+
     def test_api_entrypoint_rejects_overflowing_json_float(self):
         request = '{"action":"status","params":{"value":1e999}}'
         with patch("feclora.api.os.geteuid", return_value=0), \
