@@ -270,7 +270,7 @@ class FecloraGTK:
         self.keyboard_selection = layout
         if welcome_generation is None or welcome_generation != self._welcome_generation:
             return
-        self.status.set_text(self.tr("apply_ok"))
+        self.status.set_text(self.tr("apply_ok") + " " + self.tr("keyboard_tty_only"))
 
     def _open_root_terminal(self, _button: Gtk.Button) -> None:
         self.api.submit(
@@ -298,6 +298,7 @@ class FecloraGTK:
         if welcome_generation != self._welcome_generation:
             return
         self._keyboard_layout_applied(layout, welcome_generation)
+        self.toast_overlay.add_toast(Adw.Toast.new(self.tr("apply_ok") + " " + self.tr("keyboard_tty_only")))
         self._show_navigation()
 
     def _welcome_configuration_failed(self, error: Exception, welcome_generation: int) -> None:
