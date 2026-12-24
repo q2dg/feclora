@@ -2541,7 +2541,13 @@ class FecloraGTK:
         try:
             payload = self._remote_job_form_payload()
             self.remote_job_json.get_buffer().set_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
-            self.remote_job_result.set_text(self.tr("remote_job_form_valid"))
+            summary = (
+                f"{payload['target_type']} · {len(payload['authorized_clients'])} Clients · "
+                f"{payload['transport']} · {payload['start_policy']}"
+            )
+            if policy == "automatic":
+                summary += " · starts when every authorized Client is READY"
+            self.remote_job_result.set_text(self.tr("remote_job_form_valid") + " " + summary)
         except Exception as error:
             self.remote_job_result.set_text(self.tr("remote_job_form_required") + str(error))
 
