@@ -231,6 +231,38 @@ msgstr "DeploymentJob må være et JSON-objekt."
 msgid "cap_description"
 msgstr "Lokal avbildning, gjenoppretting og kloning. Destruktive skrivinger krever nøyaktig bekreftelse av målet."
 
+#. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
+msgid "cap_guidance_capture_disk"
+msgstr "Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted."
+
+#. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
+msgid "cap_guidance_capture_partition"
+msgstr "Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository."
+
+#. English source: Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation.
+msgid "cap_guidance_restore"
+msgstr "Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation."
+
+#. English source: Copies directly from source to destination; it does not create an image. The source is read-only and the destination is overwritten.
+msgid "cap_guidance_clone"
+msgstr "Copies directly from source to destination; it does not create an image. The source is read-only and the destination is overwritten."
+
+#. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
+msgid "cap_guidance_batch"
+msgstr "Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks."
+
+#. English source: Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM.
+msgid "cap_guidance_p2v"
+msgstr "Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM."
+
+#. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
+msgid "cap_guidance_recovery"
+msgstr "Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing."
+
+#. English source: Review the selected operation's source, destination and repository fields before starting. Remote node workflows are configured under Remote jobs.
+msgid "cap_guidance_other"
+msgstr "Review the selected operation's source, destination and repository fields before starting. Remote node workflows are configured under Remote jobs."
+
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
 msgstr "Bekreftelse av destruktiv handling"
