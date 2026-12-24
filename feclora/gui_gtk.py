@@ -2278,6 +2278,10 @@ class FecloraGTK:
 
         # The visual builder is the normal path; JSON remains available for
         # advanced schemas and exact import/export round-tripping.
+        create_heading = Gtk.Label(label=self.tr('remote_job_definition'))
+        create_heading.add_css_class("heading")
+        create_heading.set_xalign(0)
+        self.page_body.append(create_heading)
         self.remote_job_form = {}
         self.remote_job_form_rows = {}
         self._remote_job_wizard_step = 0
