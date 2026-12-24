@@ -523,6 +523,28 @@ class LocalOperationStoreTests(unittest.TestCase):
         with self.assertRaisesRegex(LocalOperationError, "confirmation"):
             validate_definition(definition)
 
+    def test_batch_disk_clone_is_a_valid_durable_operation_with_exact_confirmation(self):
+        definition = {
+            "schema_version": 1,
+            "operation_id": "00000000-0000-4000-8000-000000000099",
+            "action": "clone_disk_batch",
+            "params": {
+                "source": "/dev/sda",
+                "targets": ["/dev/sdb", "/dev/sdc"],
+                "confirmation": "CLONE /dev/sda TO /dev/sdb, /dev/sdc",
+            },
+        }
+        self.assertEqual(validate_definition(definition)["action"], "clone_disk_batch")
+        for invalid_targets in (
+            [], ["/dev/sdb", "/dev/sdb"], ["/dev/sda"], ["relative"],
+        ):
+            invalid = {**definition, "params": {**definition["params"], "targets": invalid_targets}}
+            with self.subTest(targets=invalid_targets), self.assertRaises(LocalOperationError):
+                validate_definition(invalid)
+        invalid = {**definition, "params": {**definition["params"], "confirmation": "yes"}}
+        with self.assertRaisesRegex(LocalOperationError, "confirmation"):
+            validate_definition(invalid)
+
     def test_rejects_unknown_fields_and_actions(self):
         payload = {
             "schema_version": 1, "operation_id": "00000000-0000-4000-8000-000000000001",
