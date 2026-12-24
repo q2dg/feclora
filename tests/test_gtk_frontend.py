@@ -2060,15 +2060,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('if action == "create_deployment_job_visual":', action_done)
         self.assertIn("self._remote_job_form_id = None", action_done)
 
-if __name__ == "__main__":
-    unittest.main()
-,
-                        content,
-                        re.MULTILINE,
-                    )
-                    self.assertIsNotNone(match)
-                    self.assertTrue(match.group(1).strip())
-
     def test_frontend_uses_libadwaita_application_shell(self):
         self.assertIn('gi.require_version("Adw", "1")', self.source)
         self.assertIn("Adw.ApplicationWindow(application=application)", self.source)
