@@ -339,14 +339,27 @@ def _restore_disk_bundle(
         if item.role == "partition-image"
     }
     ranges = [item for item in manifest.artifacts if item.role == "boot-area"]
+    table_artifacts = [item for item in manifest.artifacts if item.role == "partition-table"]
+    if len(table_artifacts) != 1:
+        raise DiskRestoreError("partition bundle must contain exactly one partition-table artifact")
+    if any(item.role not in {"partition-table", "partition-image", "boot-area"}
+           for item in manifest.artifacts):
+        raise DiskRestoreError("partition bundle contains an unsupported artifact role")
     if set(partition_artifacts) != set(partitions):
         raise DiskRestoreError("partition bundle payloads do not match the manifest layout")
+    # Verify the separately stored partition-table metadata too; disk bytes
+    # remain authoritative because the table itself is also present in RAW ranges.
+    with _verified_artifact_stream(
+        repository, table_artifacts[0], age_identity_file, available.get("age"), age_passphrase,
+    ) as table_stream:
+        while table_stream.read(1024 * 1024):
+            pass
     largest_partition = max(
         (item.size_lba * manifest.logical_sector_size for item in manifest.partitions),
         default=0,
     )
     with tempfile.TemporaryDirectory(prefix="feclora-bundle-restore-") as temporary:
-        required = manifest.source_size_bytes + largest_partition + 64 * 1024 * 1024
+        required = (manifest.source_size_bytes + largest_partition\n                    + sum(item.size_bytes for item in partition_artifacts.values() if item.format == "partclone")\n                    + 64 * 1024 * 1024)
         try:
             available_bytes = shutil.disk_usage(temporary).free
         except OSError as exc:
