@@ -27,6 +27,8 @@ def parse_sfdisk_dump(document: str) -> tuple[PartitionLayoutEntry, ...]:
         if row is None:
             continue
         device, payload = row.groups()
+        if not device.startswith("/dev/"):
+            continue
         if not payload or payload.startswith("#"):
             continue
         number_match = _NUMBER_RE.search(device)
