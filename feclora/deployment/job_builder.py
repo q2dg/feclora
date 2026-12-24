@@ -24,6 +24,7 @@ def build_job_definition(
     multicast_port: str = "",
     post_action: str = "none",
     confirm_destructive: bool = False,
+    target_bindings: str = "",
     job_id: str | None = None,
 ) -> dict[str, Any]:
     """Build and validate a canonical schema-v1 job from operator form values.
@@ -60,6 +61,23 @@ def build_job_definition(
             payload["expected_clients"] = int(expected_clients)
         except (TypeError, ValueError):
             payload["expected_clients"] = expected_clients
+    if target_bindings.strip():
+        bindings: dict[str, dict[str, str | None]] = {}
+        for item in target_bindings.split(";"):
+            item = item.strip()
+            if not item:
+                continue
+            if "=" not in item:
+                raise ValueError("Each target binding must use MAC=WWN|SERIAL|PARTUUID")
+            mac, identity = item.split("=", 1)
+            fields = identity.split("|")
+            if len(fields) != 3:
+                raise ValueError("Each target binding must contain WWN|SERIAL|PARTUUID (leave unused values empty)")
+            wwn, serial, partuuid = (value.strip() or None for value in fields)
+            if mac.strip().lower() in bindings:
+                raise ValueError("A Client MAC may have only one target binding")
+            bindings[mac.strip().lower()] = {"wwn": wwn, "serial": serial, "partuuid": partuuid}
+        payload["target_bindings"] = bindings
 
     job = DeploymentJob.from_dict(payload).to_dict()
     if transport != "multicast":
