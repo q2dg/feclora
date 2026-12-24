@@ -383,12 +383,14 @@ class DeploymentJob:
             "authorized_clients": list(self.authorized_clients),
             "network_interface": self.network_interface,
             "transport": self.transport,
-            "multicast_group": self.multicast_group,
-            "multicast_port": self.multicast_port,
             "start_policy": self.start_policy,
             "expected_clients": self.expected_clients,
             "start_deadline": self.start_deadline,
         }
+        if self.multicast_group is not None:
+            document["multicast_group"] = self.multicast_group
+        if self.multicast_port is not None:
+            document["multicast_port"] = self.multicast_port
         # Keep pre-capacity schema-v1 journals byte-for-byte reconstructible.
         if self.staging_required_bytes is not None:
             document["staging_required_bytes"] = self.staging_required_bytes
