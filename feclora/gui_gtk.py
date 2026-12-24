@@ -4870,7 +4870,7 @@ class FecloraGTK:
                     self.capture_result.set_text(self.tr("cap_image_type_mismatch"))
                     return
                 expected = "ERASE " + target
-                action = {"restore_disk": "restore_disk", "restore_partition": "restore_partition", "restore_logical_volume": "restore_logical_volume", "restore_stratis_filesystem": "restore_stratis_filesystem", "restore_proportional_disk": "restore_proportional_disk"}[operation_id]
+                action = operation_id
                 params = {"image_id": image["image_id"], "target": target, "confirmation": confirmation}
                 if operation_id == "restore_proportional_disk":
                     if index >= len(getattr(self, "capture_devices", [])):
