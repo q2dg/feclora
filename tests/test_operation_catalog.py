@@ -1,0 +1,37 @@
+"""Tests for the semantic GTK capture-operation catalogue."""
+import unittest
+
+from feclora.operation_catalog import (
+    CAPTURE_OPERATIONS,
+    CAPTURE_OPERATION_BY_ID,
+    capture_operation_id,
+    capture_operation_index,
+)
+
+
+class CaptureOperationCatalogTests(unittest.TestCase):
+    def test_operation_ids_are_unique_and_selector_positions_are_stable(self):
+        identifiers = [item.operation_id for item in CAPTURE_OPERATIONS]
+        self.assertEqual(len(identifiers), len(set(identifiers)))
+        for index, identifier in enumerate(identifiers):
+            with self.subTest(operation=identifier):
+                self.assertEqual(capture_operation_id(index), identifier)
+                self.assertEqual(capture_operation_index(identifier), index)
+                self.assertIs(CAPTURE_OPERATION_BY_ID[identifier], CAPTURE_OPERATIONS[index])
+
+    def test_invalid_selector_positions_do_not_resolve(self):
+        self.assertIsNone(capture_operation_id(-1))
+        self.assertIsNone(capture_operation_id(len(CAPTURE_OPERATIONS)))
+        self.assertIsNone(capture_operation_id(True))
+        self.assertIsNone(capture_operation_id("0"))
+
+    def test_unknown_semantic_id_is_rejected(self):
+        with self.assertRaises(KeyError):
+            capture_operation_index("unknown-operation")
+
+    def test_every_operation_has_a_translation_key_and_category(self):
+        self.assertTrue(all(item.label_key and item.category for item in CAPTURE_OPERATIONS))
+
+
+if __name__ == "__main__":
+    unittest.main()
