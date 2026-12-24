@@ -2348,6 +2348,7 @@ class FecloraGTK:
         advanced_box.append(advanced_save)
         advanced.set_child(advanced_box)
         self._remote_job_form_id = None
+        self._remote_job_form_changed()
         import_group = Adw.PreferencesGroup(title=self.tr('remote_job_import_definition'))
         self.page_body.append(import_group)
         self.remote_import_source = Gtk.DropDown.new_from_strings(self.tr('remote_job_import_sources').split('|'))
