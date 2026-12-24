@@ -92,6 +92,19 @@ class LocalRepositoryManagerTests(unittest.TestCase):
         unmounted = {**self.device, "mountpoints": []}
         self.assertEqual(self.manager(device=unmounted).list(), [])
 
+    def test_duplicate_filesystem_uuids_are_not_selected_ambiguously(self):
+        duplicate = {**self.device, "path": "/dev/loop1p2", "major_minor": "7:2"}
+        manager = LocalRepositoryManager(
+            inventory_provider=lambda: {"devices": [self.device, duplicate]},
+            runner=lambda _command, **_kwargs: subprocess.CompletedProcess(
+                args=[], returncode=0,
+                stdout=json.dumps({"filesystems": [self.record]}), stderr="",
+            ),
+            which=lambda _name: "/usr/bin/findmnt",
+            effective_uid=lambda: 0,
+        )
+        self.assertEqual(manager.list(), [])
+
     def test_read_only_mount_is_reported_but_not_writable(self):
         record = {**self.record, "options": "ro,relatime"}
         repository = self.manager(record=record).list()[0]
