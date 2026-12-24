@@ -913,8 +913,8 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError("browse_image requires image_id, partition_index and path, with optional repository_id, download and session_id")
     image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
     partition_index = params.get("partition_index")
-    if isinstance(partition_index, bool) or not isinstance(partition_index, int) or not 1 <= partition_index <= 256:
-        raise APIError("partition_index must be an integer between 1 and 256")
+    if isinstance(partition_index, bool) or not isinstance(partition_index, int) or not 0 <= partition_index <= 256:
+        raise APIError("partition_index must be an integer between 0 and 256")
     guest_path = params.get("path")
     if not isinstance(guest_path, str) or len(guest_path) > 4096 or "\x00" in guest_path:
         raise APIError("path must be a string of at most 4096 characters")
@@ -933,13 +933,24 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
             manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
         except Exception as exc:
             raise APIError(f"cannot read selected disk image manifest: {exc}") from exc
-        if manifest.image_id != image_id or manifest.image_type != "disk":
-            raise APIError("image browsing requires the selected whole-disk image")
-        verified_layout = _inspect_image_layout_from_repository({"image_id": image_id}, repository)
-        if partition_index > len(verified_layout["partitions"]):
-            raise APIError("selected partition index is not present in the verified partition table")
-        partition_selector = verified_layout["partitions"][partition_index - 1]["selector"]
-        encrypted = any(item.role == "disk-image" and item.encryption == "age" for item in manifest.artifacts)
+        if manifest.image_id != image_id or manifest.image_type not in {"disk", "partition"}:
+            raise APIError("image browsing requires a whole-disk or standalone partition image")
+        if manifest.image_type == "disk":
+            if partition_index < 1:
+                raise APIError("whole-disk browsing requires a positive partition index")
+            verified_layout = _inspect_image_layout_from_repository({"image_id": image_id}, repository)
+            if partition_index > len(verified_layout["partitions"]):
+                raise APIError("selected partition index is not present in the verified partition table")
+            partition_selector = verified_layout["partitions"][partition_index - 1]["selector"]
+            expected_partition_count = len(verified_layout["partitions"])
+            artifact_role = "disk-image"
+        else:
+            if partition_index != 0:
+                raise APIError("standalone partition browsing requires partition_index zero")
+            partition_selector = None
+            expected_partition_count = None
+            artifact_role = "partition-image"
+        encrypted = any(item.role == artifact_role and item.encryption == "age" for item in manifest.artifacts)
         identity_paths: list[Path] = []
         pki = Path("/etc/feclora/pki")
         security = _security_material()
@@ -966,7 +977,7 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
                 return browse_image(
                     manifest_path, repository, partition_index, guest_path,
                     download=download,
-                    expected_partition_count=len(verified_layout["partitions"]),
+                    expected_partition_count=expected_partition_count,
                     expected_partition_selector=partition_selector,
                     age_identity_file=identity_file,
                     session_id=session_id,

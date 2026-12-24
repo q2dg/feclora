@@ -229,5 +229,41 @@ class ImageBrowserTests(unittest.TestCase):
                 image_browser._qcow2_info(self.image_path, 4096)
 
 
+    def test_browses_standalone_raw_partition_without_partition_table(self):
+        manifest = {
+            "schema_version": 1, "image_id": "partition-image",
+            "image_type": "partition", "source_size_bytes": 4096,
+            "logical_sector_size": 512, "partition_table": "none",
+            "artifacts": [{
+                "filename": "partition.raw", "role": "partition-image",
+                "format": "raw", "compression": "none", "size_bytes": 4096,
+                "sha256": "c" * 64, "partition_id": "sda1", "filesystem": "ext4",
+            }],
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (self.repository / "partition.raw").write_bytes(b"x" * 4096)
+        class PartitionGuestFS(FakeGuestFS):
+            def list_partitions(self):
+                return []
+            def list_filesystems(self):
+                return {"/dev/sda": "ext4"}
+        fake = PartitionGuestFS()
+        module = types.ModuleType("guestfs")
+        module.GuestFS = lambda **kwargs: fake
+        with patch.dict(sys.modules, {"guestfs": module}), patch(
+            "feclora.storage.image_browser._CACHE_PARENT", self.repository / "cache"
+        ), patch(
+            "feclora.storage.image_browser._prepare_partition_image",
+            return_value=(self.repository / "partition.raw", "raw"),
+        ):
+            result = image_browser.browse_image(self.manifest_path, self.repository, 0, "/")
+        self.assertEqual(result["filesystem"], "ext4")
+        self.assertEqual(result["partition"], "/dev/sda")
+        self.assertEqual(fake.mounted, ("/dev/sda", "/"))
+        self.assertEqual(fake.drive_options[1]["readonly"], 1)
+        self.assertTrue(fake.closed)
+
+
+
 if __name__ == "__main__":
     unittest.main()

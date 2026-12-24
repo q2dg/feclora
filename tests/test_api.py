@@ -209,6 +209,33 @@ class APITests(unittest.TestCase):
         self.assertEqual(browse.call_args.kwargs["expected_partition_selector"], "/dev/sda2")
         self.assertEqual(browse.call_args.kwargs["expected_partition_count"], 2)
 
+    def test_browse_standalone_partition_image_skips_partition_table_inspection(self):
+        from contextlib import contextmanager
+        from feclora.api import _browse_image
+
+        manifest_path = Path("/tmp/feclora-test-partition.manifest.json")
+        manifest = SimpleNamespace(
+            image_id="partition", image_type="partition",
+            artifacts=[SimpleNamespace(role="partition-image", encryption="none")],
+        )
+        @contextmanager
+        def repository_context(*args, **kwargs):
+            yield Path("/tmp")
+        with patch("feclora.api._operation_repository_context", repository_context), \\
+             patch("feclora.api._image_manifest", return_value=manifest_path), \\
+             patch("pathlib.Path.read_text", return_value="{}"), \\
+             patch("feclora.api.ImageManifest.from_json", return_value=manifest), \\
+             patch("feclora.api._inspect_image_layout_from_repository") as inspect, \\
+             patch("feclora.api._security_material", return_value={"age_decryption_available": False}), \\
+             patch("feclora.api._client_runtime_config", return_value=None), \\
+             patch("feclora.storage.image_browser.browse_image", return_value={"path": "/"}) as browse:
+            result = _browse_image({"image_id": "partition", "partition_index": 0, "path": "/"})
+        inspect.assert_not_called()
+        self.assertIsNone(browse.call_args.kwargs["expected_partition_selector"])
+        self.assertIsNone(browse.call_args.kwargs["expected_partition_count"])
+        self.assertEqual(browse.call_args.args[2], 0)
+        self.assertEqual(result, {"path": "/"})
+
     def test_logical_volume_capture_action_is_submitted_to_durable_worker(self):
         params = {
             "source": "/dev/vg0/data",

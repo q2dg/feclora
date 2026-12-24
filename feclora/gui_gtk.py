@@ -4665,8 +4665,8 @@ class FecloraGTK:
             )
 
     def _populate_image_catalog(self, result: dict[str, Any]) -> None:
-        self.image_catalog = [item for item in result.get("images", []) if isinstance(item, dict) and item.get("image_type") == "disk" and item.get("image_id")]
-        labels = [str(item["image_id"]) + " · " + str(item.get("source_size_bytes", 0)) + " bytes" for item in self.image_catalog]
+        self.image_catalog = [item for item in result.get("images", []) if isinstance(item, dict) and item.get("image_type") in {"disk", "partition"} and item.get("image_id")]
+        labels = [str(item["image_id"]) + " · " + ("Disk" if item.get("image_type") == "disk" else "Partition") + " · " + str(item.get("source_size_bytes", 0)) + " bytes" for item in self.image_catalog]
         self.image_select.set_model(Gtk.StringList.new(labels or []))
         self.image_select.set_selected(0)
         self.image_catalog_stack.set_visible_child_name("images" if self.image_catalog else "empty")
@@ -4736,6 +4736,23 @@ class FecloraGTK:
         if not image:
             self.image_result.set_text(self.tr("image_select_image"))
             return
+        if image.get("image_type") == "partition":
+            self._reset_image_layout()
+            layout = {
+                "image_id": image["image_id"],
+                "source_size_bytes": image.get("source_size_bytes", 0),
+                "logical_sector_size": image.get("logical_sector_size", "—"),
+                "partitions": [{"selector": "filesystem", "node": "filesystem",
+                                "size_bytes": image.get("source_size_bytes", 0)}],
+                "message": "Standalone partition image; its filesystem is opened directly.",
+            }
+            self.image_layout = layout
+            self.image_partition.set_model(Gtk.StringList.new([
+                self.tr("image_select_partition"), "Filesystem · " + str(image.get("source_size_bytes", 0)) + " bytes"
+            ]))
+            self.image_partition.set_selected(1)
+            self.image_result.set_text("Standalone partition image. The filesystem will be opened directly.")
+            return
         params = {"image_id": image["image_id"]}
         repository_id = self._image_repository_id()
         if repository_id:
@@ -4796,7 +4813,7 @@ class FecloraGTK:
 
     def _image_browse_params(self, download: bool = False) -> dict[str, Any]:
         image, index, _selector = self._selected_image_partition()
-        params = {"image_id": image["image_id"], "partition_index": index, "path": self.image_browse_path.get_text().strip() or "/"}
+        params = {"image_id": image["image_id"], "partition_index": 0 if image.get("image_type") == "partition" else index, "path": self.image_browse_path.get_text().strip() or "/"}
         repository_id = self._image_repository_id()
         if repository_id:
             params["repository_id"] = repository_id

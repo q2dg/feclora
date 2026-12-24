@@ -166,14 +166,13 @@ read-only, navigate directories and download individual regular files. The
 browser enforces safe relative paths, does not follow symbolic links and
 limits each download to 16 MiB.
 
-This browser is for supported filesystems inside a whole-disk image; it is
-not a general-purpose browser for every standalone partition-image format.
+The browser also opens standalone partition-image manifests directly:
+RAW partition bytes are inspected as a filesystem image, while Partclone
+streams are reconstructed into private RAW staging before read-only inspection.
 It does not expose LVM, LUKS mappings or multi-device Btrfs as browsable
 filesystems. If a file is not available through the browser, restore the image
 to a disposable virtual disk and mount it read-only in a separate recovery
-environment. The separate partition-extraction action can also publish a
-selected partition from a verified whole-disk image as a partition image; it
-does not itself extract arbitrary files.
+environment.
 
 ## Safety and verification checklist
 
