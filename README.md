@@ -30,8 +30,9 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
   acknowledgement. Real multi-host UDPcast/IGMP and disposable-media acceptance
   remain pending.
 - Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
-- Boot the same Live environment through PXE; optional unattended restore uses
-  validated answer files and has a narrower scope than interactive PXE.
+- Boot the same Live environment through PXE; unattended schema-v1 restore
+  supports whole disks and existing partitions through the same shared
+  DeploymentJob, using WWN/serial or parent-disk identity plus PARTUUID.
 - Capture Btrfs subvolume streams with full or incremental `btrfs send`,
   optional gzip/xz/zstd/lz4 compression and optional age encryption.
 - Optionally encrypt supported image artifacts with age. Artifact integrity
