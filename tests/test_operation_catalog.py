@@ -1,5 +1,6 @@
 """Tests for the semantic GTK capture-operation catalogue."""
 import unittest
+from pathlib import Path
 
 from feclora.operation_catalog import (
     CAPTURE_OPERATIONS,
@@ -37,6 +38,31 @@ class CaptureOperationCatalogTests(unittest.TestCase):
         shared_ids = {action for _label, action in OPERATIONS}
         capture_ids = set(CAPTURE_OPERATION_BY_ID)
         self.assertEqual(capture_ids, shared_ids)
+
+    def test_gtk_selector_and_operation_logic_use_semantic_catalog_ids(self):
+        source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
+        self.assertIn(
+            "from feclora.operation_catalog import CAPTURE_OPERATIONS, capture_operation_id",
+            source,
+        )
+        self.assertIn(
+            "Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS])",
+            source,
+        )
+        for method_name in (
+            "_update_capture_image_options",
+            "_capture_mode_changed",
+            "_update_capture_confirmation_hint",
+            "_start_disk_capture",
+        ):
+            start = source.index(f"    def {method_name}(")
+            end = source.find("\n    def ", start + 8)
+            method = source[start:end if end >= 0 else len(source)]
+            self.assertIn("capture_operation_id(self.capture_kind.get_selected())", method)
+            self.assertNotRegex(
+                method,
+                r"\\bkind\\s*(?:==|!=|in\\s*\\{|not\\s+in\\s*\\{)",
+            )
 
 
 if __name__ == "__main__":
