@@ -134,9 +134,11 @@ class _ProgressForwarder:
         if not isinstance(event, dict) or event.get("event") != "progress":
             return
         details: dict[str, Any] = {}
-        for key in ("bytes_done", "bytes_total"):
+        for key in ("bytes_done", "bytes_total", "target_index", "target_count"):
             value = event.get(key)
-            if value is None or (isinstance(value, int) and not isinstance(value, bool) and value >= 0):
+            if key in {"bytes_done", "bytes_total"} and value is None:
+                details[key] = None
+            elif isinstance(value, int) and not isinstance(value, bool) and value >= 0:
                 details[key] = value
         now = time.monotonic()
         details["elapsed_seconds"] = round(max(0.0, now - self.started_at), 3)
