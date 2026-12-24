@@ -252,7 +252,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertLess(assignments[0].lineno, submit_calls[0].lineno)
         self.assertIn('capture_passphrase = ""', method)
         capture_mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
-        self.assertIn("if kind != 0 or self.capture_format.get_selected() != 0:", capture_mode)
+        self.assertIn("if operation_id != "capture_disk" or self.capture_format.get_selected() != 0:", capture_mode)
         self.assertIn('self.capture_passphrase.set_text("")', capture_mode)
 
 
@@ -338,8 +338,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("target_directory", start)
         self.assertIn("parent_path", start)
         self.assertIn("startswith(\"/\")", start)
-        self.assertIn("kind == 4", mode)
-        self.assertIn("kind == 5", mode)
+        self.assertIn("operation_id == "capture_btrfs_subvolume"", mode)
+        self.assertIn("operation_id == "receive_btrfs_subvolume"", mode)
         self.assertIn('self.tr("cap_btrfs_subvolumes_manual")', mode)
 
     def test_btrfs_operations_preserve_selected_repository(self):
@@ -398,8 +398,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"finalize_recovery"', start)
         self.assertIn('"retry_passes"', start)
         self.assertIn('"resume"', start)
-        self.assertIn("kind == 6", mode)
-        self.assertIn("kind == 7", mode)
+        self.assertIn("operation_id == "recover_disk"", mode)
+        self.assertIn("operation_id == "finalize_recovery"", mode)
 
     def test_every_shared_local_operation_has_a_gtk_and_api_implementation(self):
         catalog = ast.parse(Path("feclora/ui_catalog.py").read_text(encoding="utf-8"))
@@ -1778,10 +1778,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.capture_passphrase_toggle.connect("toggled", self._capture_encryption_changed)', page)
         self.assertIn("self.capture_passphrase_toggle.set_active(False)", toggle)
         self.assertIn("self.capture_encrypt.set_active(False)", toggle)
-        self.assertIn("recipient_encryption_visible = kind in {0, 1, 2, 3, 4}", mode)
-        self.assertIn("passphrase_encryption_visible = kind == 0", mode)
+        self.assertIn("recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"}", mode)
+        self.assertIn("passphrase_encryption_visible = operation_id == "capture_disk"", mode)
         self.assertIn('"encrypt": (self.capture_encrypt.get_active() or passphrase_encryption) and not qcow2', start)
-        self.assertIn('if kind == 0 and not qcow2 and self.capture_passphrase_toggle.get_active():', start)
+        self.assertIn('if operation_id == "capture_disk" and not qcow2 and self.capture_passphrase_toggle.get_active():', start)
         self.assertIn('params["encrypt_passphrase"] = True', start)
         self.assertIn("capture_passphrase = self.capture_passphrase.get_text()", start)
 
