@@ -235,12 +235,12 @@ class FecloraGTK:
         apply_row.add_suffix(apply_button)
         apply_row.set_activatable_widget(apply_button)
         actions_group.add(apply_row)
-        continue_button = Gtk.Button(label=self.tr("continue"))
-        continue_button.add_css_class("suggested-action")
-        continue_button.connect("clicked", self._continue)
+        self.continue_button = Gtk.Button(label=self.tr("continue"))
+        self.continue_button.add_css_class("suggested-action")
+        self.continue_button.connect("clicked", self._continue)
         continue_row = Adw.ActionRow(title=self.tr("save_continue"))
-        continue_row.add_suffix(continue_button)
-        continue_row.set_activatable_widget(continue_button)
+        continue_row.add_suffix(self.continue_button)
+        continue_row.set_activatable_widget(self.continue_button)
         actions_group.add(continue_row)
         terminal_button = Gtk.Button(label=self.tr("terminal"))
         terminal_button.connect("clicked", self._open_root_terminal)
@@ -300,7 +300,28 @@ class FecloraGTK:
             self.status.set_text(f"{self.tr('save_language_error')} {exc}")
             return
         self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1
+        welcome_generation = self._welcome_generation
+        index = self.keyboard_dropdown.get_selected()
+        layout = KEYBOARD_LAYOUTS[index][1] if index < len(KEYBOARD_LAYOUTS) else "us"
+        self.continue_button.set_sensitive(False)
+        self.status.set_text(self.tr("applying_keyboard"))
+        self.api.submit(
+            "set_keyboard_layout", {"layout": layout},
+            on_success=lambda _result: self._welcome_configuration_applied(layout, welcome_generation),
+            on_error=lambda error: self._welcome_configuration_failed(error, welcome_generation),
+        )
+
+    def _welcome_configuration_applied(self, layout: str, welcome_generation: int) -> None:
+        if welcome_generation != self._welcome_generation:
+            return
+        self._keyboard_layout_applied(layout, welcome_generation)
         self._show_navigation()
+
+    def _welcome_configuration_failed(self, error: Exception, welcome_generation: int) -> None:
+        if welcome_generation != self._welcome_generation:
+            return
+        self.continue_button.set_sensitive(True)
+        self.status.set_text(f"{self.tr('apply_error')} {error}")
 
     def _show_navigation(self) -> None:
         sidebar = self._box(Gtk.Orientation.VERTICAL, 8)
