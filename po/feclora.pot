@@ -3667,6 +3667,18 @@ msgstr ""
 msgid "remote_job_form_authorized_clients"
 msgstr ""
 
+#. English source: Stable target bindings per Client
+msgid "remote_job_form_target_bindings"
+msgstr "Stable target bindings per Client"
+
+#. English source: One entry per Client: MAC=WWN|SERIAL|PARTUUID; leave PARTUUID empty for whole disks.
+msgid "remote_job_form_target_bindings_placeholder"
+msgstr "Enter one entry per Client: MAC=WWN|SERIAL|PARTUUID; for disk targets leave PARTUUID empty."
+
+#. English source: Automatic (unattended)
+msgid "remote_job_form_automatic"
+msgstr "Automatic (unattended)"
+
 #. English source: Server network interface
 msgid "remote_job_form_network_interface"
 msgstr ""
