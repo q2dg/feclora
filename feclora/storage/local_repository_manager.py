@@ -67,8 +67,10 @@ class LocalRepositoryManager:
             if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
                 raise LocalRepositoryError("findmnt did not return one exact mount record")
             row = rows[0]
-            return {key.lower(): str(row.get(key) or "") for key in
-                    ("TARGET", "SOURCE", "FSTYPE", "OPTIONS", "UUID", "MAJ:MIN")}
+            return {
+                key.lower(): str(row.get(key.lower(), row.get(key)) or "")
+                for key in ("TARGET", "SOURCE", "FSTYPE", "OPTIONS", "UUID", "MAJ:MIN")
+            }
         except LocalRepositoryError:
             raise
         except Exception as exc:
