@@ -309,6 +309,7 @@ def _restore_disk_bundle(
     target_path: str,
     *,
     confirmation: str,
+    initial_device_number: int | None,
     executables: dict[str, str | None] | None,
     device_validator: Callable[[str], bool] | None,
     runner: Callable[..., Any] | None,
@@ -322,6 +323,19 @@ def _restore_disk_bundle(
 ) -> ImageManifest:
     """Materialize a verified partition bundle as RAW before touching the target."""
     available = executables or {}
+    lsblk = available.get("lsblk") or shutil.which("lsblk")
+    if not lsblk:
+        raise DiskRestoreError("lsblk is required for whole-disk bundle restore")
+    target_size, target_sector_size = _target_geometry(target_path, lsblk, runner or subprocess.run)
+    if target_sector_size != manifest.logical_sector_size:
+        raise DiskRestoreError("target logical sector size differs from the bundle")
+    if target_size < manifest.source_size_bytes:
+        raise DiskRestoreError("target disk is smaller than the bundle source")
+    safety = target_safety_check or check_capture_source_safe
+    try:
+        safety(target_path)
+    except SourceSafetyError as exc:
+        raise DiskRestoreError(f"unsafe bundle restore target: {exc}") from exc
     partclone_map = {
         "btrfs": "partclone.btrfs", "ext2": "partclone.extfs",
         "ext3": "partclone.extfs", "ext4": "partclone.ext4",
@@ -540,9 +554,17 @@ def _restore_disk_bundle(
         raw_manifest_path = os.path.join(temporary, "image.manifest.json")
         with open(raw_manifest_path, "x", encoding="utf-8") as output:
             output.write(raw_manifest.to_json())
+        restore_validator = device_validator
+        if initial_device_number is not None:
+            def restore_validator(path: str) -> bool:
+                try:
+                    info = os.stat(path)
+                except OSError:
+                    return False
+                return stat.S_ISBLK(info.st_mode) and info.st_rdev == initial_device_number
         restore_disk(
             raw_manifest_path, temporary, target_path, confirmation=confirmation,
-            executables=executables, device_validator=device_validator, runner=runner,
+            executables=executables, device_validator=restore_validator, runner=runner,
             popen_factory=popen_factory, target_safety_check=target_safety_check,
             effective_uid=effective_uid, progress_callback=progress_callback,
             pre_write_callback=pre_write_callback,
@@ -613,6 +635,7 @@ def restore_disk(
     ):
         return _restore_disk_bundle(
             manifest, repo, target_path, confirmation=confirmation,
+            initial_device_number=initial_device_number,
             executables=executables, device_validator=device_validator, runner=runner,
             popen_factory=popen_factory, target_safety_check=target_safety_check,
             effective_uid=effective_uid, progress_callback=progress_callback,
