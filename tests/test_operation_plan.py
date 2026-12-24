@@ -60,8 +60,8 @@ class OperationPlanTests(unittest.TestCase):
 
 
     def test_clone_preflight_requires_distinct_inventory_identity_and_capacity(self):
-        source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000}
-        target = {"path": "/dev/sdb", "major_minor": "8:16", "size_bytes": 1200}
+        source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000, "type": "disk"}
+        target = {"path": "/dev/sdb", "major_minor": "8:16", "size_bytes": 1200, "type": "disk"}
         validate_clone_device_compatibility(source, [target])
         with self.assertRaisesRegex(OperationPlanError, "same device"):
             validate_clone_device_compatibility(source, [{**target, "major_minor": "8:0"}])
@@ -73,11 +73,19 @@ class OperationPlanTests(unittest.TestCase):
             validate_clone_device_compatibility(source, [{**target, "read_only": True}])
         with self.assertRaisesRegex(OperationPlanError, "mounted"):
             validate_clone_device_compatibility(source, [{**target, "mountpoints": ["/mnt/data"]}])
+        with self.assertRaisesRegex(OperationPlanError, "types must match"):
+            validate_clone_device_compatibility(source, [{**target, "type": "part"}])
+        with self.assertRaisesRegex(OperationPlanError, "unique physical devices"):
+            validate_clone_device_compatibility(source, [
+                target, {**target, "path": "/dev/disk/by-id/alias"}
+            ])
+        with self.assertRaisesRegex(OperationPlanError, "type is unavailable"):
+            validate_clone_device_compatibility({**source, "type": None}, [target])
 
     def test_batch_clone_preflight_checks_every_target(self):
         source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000}
-        first = {"path": "/dev/sdb", "major_minor": "8:16", "size_bytes": 1000}
-        second = {"path": "/dev/sdc", "major_minor": "8:32", "size_bytes": 1200}
+        first = {"path": "/dev/sdb", "major_minor": "8:16", "size_bytes": 1000, "type": "disk"}
+        second = {"path": "/dev/sdc", "major_minor": "8:32", "size_bytes": 1200, "type": "disk"}
         validate_clone_device_compatibility(source, [first, second])
         with self.assertRaisesRegex(OperationPlanError, "smaller"):
             validate_clone_device_compatibility(source, [first, {**second, "size_bytes": 900}])
