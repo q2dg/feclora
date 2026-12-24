@@ -3800,3 +3800,26 @@ msgstr ""
 msgid "client_binding_error"
 msgstr ""
 
+#. English source: 1 · Operation and image
+msgid "remote_job_wizard_step1"
+msgstr ""
+
+#. English source: 2 · Clients and destinations
+msgid "remote_job_wizard_step2"
+msgstr ""
+
+#. English source: 3 · Review and confirm
+msgid "remote_job_wizard_review"
+msgstr ""
+
+#. English source: Back
+msgid "remote_job_wizard_back"
+msgstr ""
+
+#. English source: Next
+msgid "remote_job_wizard_next"
+msgstr ""
+
+#. English source: Step {step} of {total}
+msgid "remote_job_wizard_step_counter"
+msgstr ""
