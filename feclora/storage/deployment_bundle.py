@@ -167,8 +167,8 @@ def build_deployment_bundle(
         manifest = ImageManifest.from_json(manifest_file.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ManifestValidationError) as exc:
         raise DeploymentBundleError(f"image manifest is invalid: {exc}") from exc
-    if manifest.image_type != "disk":
-        raise DeploymentBundleError("shared unattended restore bundle currently requires a whole-disk image manifest")
+    if manifest.image_type not in {"disk", "partition"}:
+        raise DeploymentBundleError("shared unattended restore bundle requires a disk or partition image manifest")
 
     answer_info = _regular_file(answer_file, "shared DeploymentJob answer")
     if not 0 < answer_info.st_size <= _MAX_ANSWER_BYTES:
@@ -178,11 +178,12 @@ def build_deployment_bundle(
         job = DeploymentJob.from_dict(answer_value)
     except (OSError, UnicodeError, json.JSONDecodeError, JobValidationError) as exc:
         raise DeploymentBundleError(f"shared answer is invalid: {exc}") from exc
-    if (job.operation != "restore" or job.target_type != "disk"
+    if (job.operation != "restore" or job.target_type != manifest.image_type
+            or job.target_type not in {"disk", "partition"}
             or job.start_policy != "automatic" or job.image_id != manifest.image_id
             or job.repository_id is None or not job.confirm_destructive
             or len(job.target_bindings) != len(job.authorized_clients)):
-        raise DeploymentBundleError("answer must be an automatic, destructive-confirmed whole-disk restore for this image with a repository and one target binding per Client")
+        raise DeploymentBundleError("answer must be an automatic, destructive-confirmed disk/partition restore matching this image with a repository and one target binding per Client")
     if job.transport == "multicast" and len(job.authorized_clients) < 2:
         raise DeploymentBundleError("multicast bundle requires at least two authorized Clients")
     canonical_answer = (job.to_json() + "\n").encode("utf-8")
