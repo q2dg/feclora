@@ -57,7 +57,6 @@ cannot be received unless at least one usable identity is configured.
   is not supported for Btrfs send streams.
 - The destination filesystem must already be mounted; Feclora does not create
   filesystems or mount targets.
-- This workflow does not provision or reconcile multi-device Btrfs topology.
 - It rejects nested subvolumes rather than attempting recursive orchestration.
 - It is distinct from the existing single-device Btrfs partition-image path.
 
