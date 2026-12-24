@@ -18,6 +18,7 @@ DESTRUCTIVE_OPERATIONS = frozenset({
     "restore_stratis_filesystem",
     "restore_proportional_disk",
     "clone_disk",
+    "clone_disk_batch",
     "clone_partition",
 })
 
@@ -57,11 +58,17 @@ def build_operation_plan(
             raise OperationPlanError("destructive operation requires explicit confirmation")
         confirmation_phrase = confirmation
 
-        if operation_id in {"clone_disk", "clone_partition"}:
+        if operation_id in {"clone_disk", "clone_partition", "clone_disk_batch"}:
             source = payload.get("source")
             if not isinstance(source, str) or not source.strip():
                 raise OperationPlanError("clone operation requires a source")
-            if source == target:
+            if operation_id == "clone_disk_batch":
+                targets = payload.get("targets")
+                if not isinstance(targets, (list, tuple)) or not targets or any(not isinstance(item, str) or not item.strip() for item in targets):
+                    raise OperationPlanError("batch clone requires one or more destination disks")
+                if len(targets) != len(set(targets)) or source in targets:
+                    raise OperationPlanError("batch clone destinations must be unique and differ from source")
+            elif source == target:
                 raise OperationPlanError("clone source and target must differ")
         elif not isinstance(payload.get("image_id"), str) or not payload["image_id"].strip():
             raise OperationPlanError("restore operation requires an image identifier")
