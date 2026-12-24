@@ -29,11 +29,23 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
             "02:00:00:00:00:01", "02:00:00:00:00:02",
         ])
         self.assertEqual(answer["target_bindings"]["02:00:00:00:00:02"],
-                         {"wwn": None, "serial": "disk-2"})
+                         {"wwn": None, "serial": "disk-2", "partuuid": None})
         self.assertEqual(answer["transport"], "multicast")
         self.assertEqual(answer["start_policy"], "automatic")
         self.assertTrue(answer["confirm_destructive"])
         self.assertNotIn("client_answers", answer)
+
+    def test_generates_partition_restore_with_parent_disk_and_partuuid(self):
+        answer = json.loads(GENERATOR.build_shared_answer(
+            image_id="partition-image", repository_id="primary",
+            clients=[
+                "02:00:00:00:00:01=naa.parent-1|serial-1|part-uuid-1",
+            ],
+            network_interface="enp2s0", transport="unicast",
+            target_type="partition",
+        ))
+        self.assertEqual(answer["target_type"], "partition")
+        self.assertEqual(answer["target_bindings"]["02:00:00:00:00:01"]["partuuid"], "part-uuid-1")
 
     def test_pxe_changes_only_boot_transport_interface(self):
         answer = json.loads(GENERATOR.build_shared_answer(
