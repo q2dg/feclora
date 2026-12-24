@@ -3831,3 +3831,71 @@ msgstr "Siguiente"
 #. English source: Step {step} of {total}
 msgid "remote_job_wizard_step_counter"
 msgstr "Paso {step} de {total}"
+
+#. English source: Start a workflow
+msgid "quick_workflows"
+msgstr "Iniciar un flujo de trabajo"
+
+#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
+msgid "quick_workflows_description"
+msgstr "Abre una tarea habitual con la operación preseleccionada. Revisa todos los orígenes y destinos antes de ejecutarla."
+
+#. English source: Clone a disk
+msgid "quick_clone"
+msgstr "Clonar un disco"
+
+#. English source: Create a disk image
+msgid "quick_create_image"
+msgstr "Crear una imagen de disco"
+
+#. English source: Restore a disk image
+msgid "quick_restore"
+msgstr "Restaurar una imagen de disco"
+
+#. English source: Convert a physical disk to QCOW2 (P2V)
+msgid "quick_p2v"
+msgstr "Convertir un disco físico a QCOW2 (P2V)"
+
+#. English source: Recover individual files
+msgid "quick_recover_files"
+msgstr "Recuperar archivos individuales"
+
+#. English source: Start
+msgid "quick_start"
+msgstr "Iniciar"
+
+#. English source: Open
+msgid "quick_open"
+msgstr "Abrir"
+
+#. English source: This workflow is not available in the current operation catalogue.
+msgid "workflow_unavailable"
+msgstr "Este flujo no está disponible en el catálogo de operaciones actual."
+
+#. English source: Workflow family
+msgid "workflow_family"
+msgstr "Familia de operación"
+
+#. English source: Clone
+msgid "workflow_family_clone"
+msgstr "Clonar"
+
+#. English source: Create image
+msgid "workflow_family_image"
+msgstr "Crear imagen"
+
+#. English source: Restore
+msgid "workflow_family_restore"
+msgstr "Restaurar"
+
+#. English source: P2V conversion
+msgid "workflow_family_p2v"
+msgstr "Conversión P2V"
+
+#. English source: Other / advanced
+msgid "workflow_family_advanced"
+msgstr "Otras / avanzadas"
+
+#. English source: No operations in this category.
+msgid "workflow_no_operations"
+msgstr "No hay operaciones en esta categoría."
