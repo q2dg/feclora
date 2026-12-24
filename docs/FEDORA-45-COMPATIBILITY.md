@@ -29,14 +29,21 @@ The GTK service starts Weston on DRM/KMS with kiosk-shell on tty1. The
 application selects GDK's Wayland backend, clears inherited X11 display
 variables and refuses to start without `WAYLAND_DISPLAY`. The service uses a
 dedicated PAM/logind session and libseat's logind backend; the independent
-root maintenance terminal remains on tty2. The keyboard selector currently applies the
-selected Linux keymap with `loadkeys`, so its effect is limited to virtual
-consoles (including the maintenance TTY). It does not change GTK input under
-Wayland: Weston owns the graphical XKB keymap and is currently launched with
-`--no-config`. The welcome screen explicitly reports this limitation rather
-than implying that the graphical keyboard has changed. A future implementation
-must configure Weston before compositor startup and handle a controlled
-compositor restart; `loadkeys` is not a Wayland keyboard configuration tool.
+root maintenance terminal remains on tty2.
+
+Weston reads its XKB settings from `/run/feclora/weston.ini`. A systemd-tmpfiles
+rule seeds that file from the packaged US default at boot. On the welcome
+screen, Continue validates the selected layout and interface language, writes
+the XKB configuration and session selections under `/run`, applies the Linux
+virtual-console keymap with `loadkeys`, and requests a controlled restart of
+`feclora-gtk.service`. The restarted GTK process restores the language and
+keyboard selection from the root-owned, read-only session file. These files
+are runtime state and disappear on reboot; no keyboard or language preference
+is written to persistent HOME or `/etc`.
+
+The separate Apply keyboard action still uses `loadkeys` only and therefore
+changes virtual consoles, not GTK input. Wayland input is configured through
+Weston's XKB settings, not through `loadkeys`.
 
 Kickstart excludes Xorg, XWayland and Openbox server packages. This policy
 applies to the graphical server/runtime path; Fedora's normal transitive
