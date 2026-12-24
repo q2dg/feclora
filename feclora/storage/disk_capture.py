@@ -13,6 +13,7 @@ from typing import Callable, Mapping
 from .artifact_writer import ArtifactWriteError, write_artifact
 from .capture import _is_block_device
 from .image_manifest import ImageManifest, ManifestValidationError
+from .sfdisk_layout import parse_sfdisk_dump
 from .image_publication import ImagePublicationError, publish_image_set
 from .image_security import ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase, preflight_image_security
 from .source_safety import SourceSafetyError, check_capture_source_safe
@@ -156,6 +157,7 @@ def capture_disk(
         table_text = _run_metadata(sfdisk_command, run)
         if not table_text.strip():
             table_text = "# No partition table reported by sfdisk; raw disk image preserves all sectors.\n"
+    partitions = parse_sfdisk_dump(table_text)
 
     disk_suffix = {
         "none": ".raw", "gzip": ".raw.gz", "xz": ".raw.xz",
@@ -240,6 +242,7 @@ def capture_disk(
             "source_size_bytes": source_size,
             "logical_sector_size": sector_size,
             "partition_table": table_type,
+            "partitions": [partition.to_dict() for partition in partitions],
             "artifacts": [disk_artifact.to_dict(), table_artifact.to_dict()],
         })
         manifest_temp = os.path.join(stage, manifest_filename)
