@@ -4581,6 +4581,12 @@ def dispatch(request: Any) -> dict[str, Any]:
             return set_keyboard_layout(params)
         except KeyboardLayoutError as exc:
             raise APIError(str(exc)) from exc
+    if action == "configure_wayland_keyboard":
+        from feclora.system_preferences import configure_wayland_keyboard, KeyboardLayoutError
+        try:
+            return configure_wayland_keyboard(params)
+        except KeyboardLayoutError as exc:
+            raise APIError(str(exc)) from exc
     if action == "check_capture_filesystem":
         if set(params) != {"source", "filesystem"}:
             raise APIError("check_capture_filesystem requires exactly source and filesystem")
