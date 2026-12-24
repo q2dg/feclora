@@ -87,10 +87,10 @@ def create_bundle(
         job = DeploymentJob.from_dict(answer_value)
     except (OSError, UnicodeError, json.JSONDecodeError, JobValidationError) as exc:
         raise BundleWorkflowError(f"shared DeploymentJob answer is invalid: {exc}") from exc
-    if (job.operation != "restore" or job.target_type != "disk"
+    if (job.operation != "restore" or job.target_type not in {"disk", "partition"}
             or job.start_policy != "automatic" or job.repository_id != repository_id
             or job.image_id != image_id or not job.confirm_destructive):
-        raise BundleWorkflowError("shared answer must be an automatic whole-disk restore for this repository and image")
+        raise BundleWorkflowError("shared answer must be an automatic disk/partition restore for this repository and image")
 
     if capture_source is not None:
         from feclora.storage.disk_capture import capture_disk
@@ -104,8 +104,8 @@ def create_bundle(
         manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ManifestValidationError) as exc:
         raise BundleWorkflowError(f"selected image manifest is unavailable or invalid: {exc}") from exc
-    if manifest.image_id != image_id or manifest.image_type != "disk":
-        raise BundleWorkflowError("selected image must be a Feclora whole-disk image with the requested ID")
+    if manifest.image_id != image_id or manifest.image_type != job.target_type:
+        raise BundleWorkflowError("selected image type must match the disk/partition target in the shared answer")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="feclora-bundle-iso-", dir=str(work_parent) if work_parent else None) as temporary:
