@@ -2702,6 +2702,17 @@ class RestoreProfileExecutionDispatchTests(unittest.TestCase):
                 with self.assertRaisesRegex(APIError, "dedicated persistent"):
                     _persistent_repository(Path(directory))
 
+    def test_local_image_writes_reject_the_ephemeral_live_repository(self):
+        from feclora.api import _operation_repository
+        repository = Path("/var/lib/feclora/images")
+        with patch("feclora.api._repository", return_value=repository), patch(
+            "feclora.api._persistent_repository",
+            side_effect=APIError("dedicated persistent mounted filesystem required"),
+        ) as verify:
+            with self.assertRaisesRegex(APIError, "dedicated persistent"):
+                _operation_repository({}, write=True)
+        verify.assert_called_once_with(repository)
+
 
 class PrivilegedHelperDispatchParityTests(unittest.TestCase):
     def test_shell_helper_allowlist_matches_python_dispatch(self):
