@@ -1886,6 +1886,38 @@ class APITests(unittest.TestCase):
                     self.fail("invalid repository ID must not enter the operation")
         manager.assert_not_called()
 
+    def test_local_disk_clone_batch_validates_devices_and_returns_per_target_results(self):
+        from feclora.api import _execute_operation
+        targets = ["/dev/sdb", "/dev/sdc"]
+        confirmation = "CLONE /dev/sda TO /dev/sdb, /dev/sdc"
+        expected = {
+            "source": "/dev/sda", "target_count": 2, "completed_count": 2,
+            "failed_count": 0, "cancelled": False,
+            "results": [
+                {"target": "/dev/sdb", "status": "completed", "bytes_copied": 4096},
+                {"target": "/dev/sdc", "status": "completed", "bytes_copied": 4096},
+            ],
+        }
+        with patch("feclora.api._device", side_effect=lambda value, _label: value), \\
+             patch("feclora.storage.disk_clone_batch.clone_disks", return_value=expected) as clone, \\
+             patch("feclora.api._emit"):
+            result = _execute_operation("clone_disk_batch", {
+                "source": "/dev/sda", "targets": targets, "confirmation": confirmation,
+            }, "batch-operation")
+        self.assertEqual(result["results"], expected["results"])
+        clone.assert_called_once()
+
+    def test_local_disk_clone_batch_rejects_bad_target_list_before_clone(self):
+        from feclora.api import _execute_operation
+        with patch("feclora.api._device", side_effect=lambda value, _label: value), \\
+             patch("feclora.storage.disk_clone_batch.clone_disks") as clone, \\
+             patch("feclora.api._emit"):
+            with self.assertRaisesRegex(APIError, "1 to 32"):
+                _execute_operation("clone_disk_batch", {
+                    "source": "/dev/sda", "targets": [], "confirmation": "confirm",
+                }, "batch-operation")
+        clone.assert_not_called()
+
     def test_local_disk_clone_persists_progress_in_operation_journal(self):
         from feclora.api import _clone_disk_progress
         with patch("feclora.storage.operation_log.record_progress") as record, patch(
