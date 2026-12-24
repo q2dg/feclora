@@ -97,7 +97,7 @@ the complete result directory before treating the build as successful.
 
 Generate the canonical schema-v1 `DeploymentJob` before running the bundle
 coordinator. Supply one `--client` argument per machine; the binding syntax is
-`MAC=WWN|SERIAL`. Either selector may be empty, but not both. The generated
+`MAC=WWN|SERIAL|PARTUUID`. For disk targets, leave PARTUUID empty; for partition targets, provide the partition-table PARTUUID and the parent disk WWN and/or serial. The generated
 file is a single fleet-wide answer, not a set of per-client files.
 
 ```bash
