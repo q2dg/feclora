@@ -33,7 +33,7 @@ from feclora.gtk_api import GtkAPIClient
 from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
 from feclora.operation_catalog import CAPTURE_OPERATIONS
 from feclora.operation_families import OPERATION_FAMILIES, family_for_operation, operations_for_family
-from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility
+from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility, validate_restore_target_compatibility
 
 
 class FecloraGTK:
@@ -5526,6 +5526,12 @@ class FecloraGTK:
                 if image.get("image_type") != expected_type:
                     self.capture_result.set_text(self.tr("cap_image_type_mismatch"))
                     return
+                if operation_id in {"restore_disk", "restore_partition"}:
+                    try:
+                        validate_restore_target_compatibility(image, self.capture_target_devices[target_index])
+                    except OperationPlanError as exc:
+                        self.capture_result.set_text(self.tr("cap_operation_failed_prefix") + str(exc))
+                        return
                 expected = "ERASE " + target
                 action = operation_id
                 params = {"image_id": image["image_id"], "target": target, "confirmation": confirmation}
