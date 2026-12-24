@@ -394,43 +394,42 @@ class ClientDeploymentService:
 
     @staticmethod
     def _find_unattended_disk(job: Any, mac_address: str) -> dict[str, Any]:
-        """Resolve exactly one whole disk using the job's stable per-Client selector."""
-        if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type != "disk":
-            raise ClientJobServiceError("unattended deployment supports unicast or multicast whole-disk restore only")
-        selector = next(
-            ((wwn, serial) for mac, wwn, serial in job.target_bindings if mac == mac_address.lower()),
-            None,
-        )
-        if selector is None or selector == (None, None):
-            raise ClientJobServiceError("unattended job must bind this Client to a WWN and/or serial number")
-        wwn, serial = selector
+        """Resolve one disk or pre-existing partition using stable parent identity."""
+        if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
+            raise ClientJobServiceError("unattended deployment supports unicast or multicast disk/partition restore only")
+        selector = next(((wwn, serial, partuuid) for mac, wwn, serial, partuuid in job.target_bindings if mac == mac_address.lower()), None)
+        if selector is None:
+            raise ClientJobServiceError("unattended job must bind this Client to a stable target identity")
+        wwn, serial, partuuid = selector
         inventory = collect_inventory()
-        matches: list[dict[str, Any]] = []
-
+        parents: list[dict[str, Any]] = []
         def visit(items: list[dict[str, Any]]) -> None:
             for item in items:
-                if isinstance(item, dict):
-                    if item.get("type") == "disk":
-                        actual_wwn = item.get("wwn")
-                        actual_serial = item.get("serial")
-                        wwn_ok = wwn is None or (
-                            isinstance(actual_wwn, str) and actual_wwn.strip().lower() == wwn.lower()
-                        )
-                        serial_ok = serial is None or (
-                            isinstance(actual_serial, str) and actual_serial.strip() == serial
-                        )
-                        if wwn_ok and serial_ok:
-                            matches.append(item)
-                    children = item.get("children")
-                    if isinstance(children, list):
-                        visit(children)
-
+                if not isinstance(item, dict):
+                    continue
+                if item.get("type") == "disk":
+                    actual_wwn, actual_serial = item.get("wwn"), item.get("serial")
+                    if ((wwn is None or (isinstance(actual_wwn, str) and actual_wwn.strip().lower() == wwn.lower()))
+                        and (serial is None or (isinstance(actual_serial, str) and actual_serial.strip() == serial))):
+                        parents.append(item)
+                children = item.get("children")
+                if isinstance(children, list):
+                    visit(children)
         visit(inventory.get("devices", []))
-        if len(matches) != 1:
-            raise ClientJobServiceError(
-                "unattended target selector must resolve exactly one local whole disk"
-            )
-        selected = matches[0]
+        if len(parents) != 1:
+            raise ClientJobServiceError("unattended parent-disk identity must resolve exactly one local whole disk")
+        parent = parents[0]
+        if job.target_type == "disk":
+            selected = parent
+        else:
+            children = parent.get("children")
+            matches = [item for item in children if isinstance(item, dict) and item.get("type") == "part"
+                       and isinstance(item.get("partuuid"), str)
+                       and item["partuuid"].strip().lower() == str(partuuid).lower()] if isinstance(children, list) else []
+            if len(matches) != 1:
+                raise ClientJobServiceError("PARTUUID must resolve exactly one existing partition on the bound parent disk")
+            selected = {**matches[0], "wwn": parent.get("wwn"), "serial": parent.get("serial"),
+                        "parent_path": parent.get("path"), "parent_major_minor": parent.get("major_minor")}
         path = selected.get("path")
         if not isinstance(path, str) or not path.startswith("/dev/") or os.path.normpath(path) != path:
             raise ClientJobServiceError("resolved unattended target has an invalid device path")
@@ -518,8 +517,8 @@ class ClientDeploymentService:
             def prepare_local_target(job):
                 nonlocal device_path, confirmation, network_interface, igmp_confirmed
                 if unattended:
-                    if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type != "disk":
-                        raise DeploymentControlError("unattended deployment supports unicast or multicast whole-disk restore only")
+                    if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
+                        raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
                     try:
                         resolved = self._find_unattended_disk(job, config.mac_address)
                     except ClientJobServiceError as exc:
