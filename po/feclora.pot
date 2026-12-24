@@ -3558,3 +3558,143 @@ msgstr ""
 #. English source: Validation result
 msgid "validation_result"
 msgstr ""
+
+#. English source: Clone source device
+msgid "remote_job_form_clone_source"
+msgstr ""
+
+#. English source: Restore
+msgid "remote_job_form_restore"
+msgstr ""
+
+#. English source: Capture
+msgid "remote_job_form_save"
+msgstr ""
+
+#. English source: Clone
+msgid "remote_job_form_clone"
+msgstr ""
+
+#. English source: Whole disk
+msgid "remote_job_form_disk"
+msgstr ""
+
+#. English source: Partition
+msgid "remote_job_form_partition"
+msgstr ""
+
+#. English source: Logical volume
+msgid "remote_job_form_logical_volume"
+msgstr ""
+
+#. English source: Unicast
+msgid "remote_job_form_unicast"
+msgstr ""
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr ""
+
+#. English source: Manual start
+msgid "remote_job_form_manual"
+msgstr ""
+
+#. English source: Minimum READY Clients
+msgid "remote_job_form_expected_policy"
+msgstr ""
+
+#. English source: No action
+msgid "remote_job_form_none"
+msgstr ""
+
+#. English source: Reboot
+msgid "remote_job_form_reboot"
+msgstr ""
+
+#. English source: Power off
+msgid "remote_job_form_poweroff"
+msgstr ""
+
+#. English source: Visual job definition is valid. Saving it will not start the deployment service.
+msgid "remote_job_form_valid"
+msgstr ""
+
+#. English source: Complete the required fields: 
+msgid "remote_job_form_required"
+msgstr ""
+
+#. English source: Invalid visual job definition: 
+msgid "remote_job_form_invalid"
+msgstr ""
+
+#. English source: Authorized Client MAC addresses
+msgid "remote_job_form_authorized_clients"
+msgstr ""
+
+#. English source: Server network interface
+msgid "remote_job_form_network_interface"
+msgstr ""
+
+#. English source: Start policy
+msgid "remote_job_form_start_policy"
+msgstr ""
+
+#. English source: Minimum READY Clients
+msgid "remote_job_form_expected_clients"
+msgstr ""
+
+#. English source: Multicast group (239.0.0.0/8)
+msgid "remote_job_form_multicast_group"
+msgstr ""
+
+#. English source: UDPcast portbase (even)
+msgid "remote_job_form_multicast_port"
+msgstr ""
+
+#. English source: Client post-action
+msgid "remote_job_form_post_action"
+msgstr ""
+
+#. English source: Confirm destructive deployment
+msgid "remote_job_form_confirm_destructive"
+msgstr ""
+
+#. English source: Advanced JSON definition (import / export)
+msgid "remote_job_form_advanced_json"
+msgstr ""
+
+#. English source: Build and validate a schema-v1 job without starting the deployment service.
+msgid "remote_job_form_save_subtitle"
+msgstr ""
+
+#. English source: Image identifier
+msgid "remote_job_form_image_placeholder"
+msgstr ""
+
+#. English source: /dev/sda
+msgid "remote_job_form_clone_placeholder"
+msgstr ""
+
+#. English source: managed repository ID (optional)
+msgid "remote_job_form_repository_placeholder"
+msgstr ""
+
+#. English source: 52:54:00:12:34:56, 52:54:00:12:34:57
+msgid "remote_job_form_clients_placeholder"
+msgstr ""
+
+#. English source: auto
+msgid "remote_job_form_interface_placeholder"
+msgstr ""
+
+#. English source: number of clients
+msgid "remote_job_form_expected_placeholder"
+msgstr ""
+
+#. English source: 239.10.10.10
+msgid "remote_job_form_multicast_group_placeholder"
+msgstr ""
+
+#. English source: 5000
+msgid "remote_job_form_multicast_port_placeholder"
+msgstr ""

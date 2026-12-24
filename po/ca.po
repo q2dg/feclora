@@ -3558,3 +3558,143 @@ msgstr "Valida el perfil"
 #. English source: Validation result
 msgid "validation_result"
 msgstr "Resultat de la validació"
+
+#. English source: Clone source device
+msgid "remote_job_form_clone_source"
+msgstr "Dispositiu d'origen de clonació"
+
+#. English source: Restore
+msgid "remote_job_form_restore"
+msgstr "Restaura"
+
+#. English source: Capture
+msgid "remote_job_form_save"
+msgstr "Captura"
+
+#. English source: Clone
+msgid "remote_job_form_clone"
+msgstr "Clona"
+
+#. English source: Whole disk
+msgid "remote_job_form_disk"
+msgstr "Disc complet"
+
+#. English source: Partition
+msgid "remote_job_form_partition"
+msgstr "Partició"
+
+#. English source: Logical volume
+msgid "remote_job_form_logical_volume"
+msgstr "Volum lògic"
+
+#. English source: Unicast
+msgid "remote_job_form_unicast"
+msgstr "Unidifusió"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multidifusió"
+
+#. English source: Manual start
+msgid "remote_job_form_manual"
+msgstr "Inici manual"
+
+#. English source: Minimum READY Clients
+msgid "remote_job_form_expected_policy"
+msgstr "Mínim de clients READY"
+
+#. English source: No action
+msgid "remote_job_form_none"
+msgstr "Cap acció"
+
+#. English source: Reboot
+msgid "remote_job_form_reboot"
+msgstr "Reinicia"
+
+#. English source: Power off
+msgid "remote_job_form_poweroff"
+msgstr "Apaga"
+
+#. English source: Visual job definition is valid. Saving it will not start the deployment service.
+msgid "remote_job_form_valid"
+msgstr "La definició visual és vàlida. Desar-la no iniciarà el servei de desplegament."
+
+#. English source: Complete the required fields: 
+msgid "remote_job_form_required"
+msgstr "Completa els camps obligatoris: "
+
+#. English source: Invalid visual job definition: 
+msgid "remote_job_form_invalid"
+msgstr "Definició visual no vàlida: "
+
+#. English source: Authorized Client MAC addresses
+msgid "remote_job_form_authorized_clients"
+msgstr "Adreces MAC dels clients autoritzats"
+
+#. English source: Server network interface
+msgid "remote_job_form_network_interface"
+msgstr "Interfície de xarxa del servidor"
+
+#. English source: Start policy
+msgid "remote_job_form_start_policy"
+msgstr "Política d'inici"
+
+#. English source: Minimum READY Clients
+msgid "remote_job_form_expected_clients"
+msgstr "Mínim de clients READY"
+
+#. English source: Multicast group (239.0.0.0/8)
+msgid "remote_job_form_multicast_group"
+msgstr "Grup multicast (239.0.0.0/8)"
+
+#. English source: UDPcast portbase (even)
+msgid "remote_job_form_multicast_port"
+msgstr "Port base UDPcast (parell)"
+
+#. English source: Client post-action
+msgid "remote_job_form_post_action"
+msgstr "Acció posterior del client"
+
+#. English source: Confirm destructive deployment
+msgid "remote_job_form_confirm_destructive"
+msgstr "Confirma el desplegament destructiu"
+
+#. English source: Advanced JSON definition (import / export)
+msgid "remote_job_form_advanced_json"
+msgstr "Definició JSON avançada (importa / exporta)"
+
+#. English source: Build and validate a schema-v1 job without starting the deployment service.
+msgid "remote_job_form_save_subtitle"
+msgstr "Construeix i valida una tasca schema-v1 sense iniciar el servei de desplegament."
+
+#. English source: Image identifier
+msgid "remote_job_form_image_placeholder"
+msgstr "Identificador de la imatge"
+
+#. English source: /dev/sda
+msgid "remote_job_form_clone_placeholder"
+msgstr "/dev/sda"
+
+#. English source: managed repository ID (optional)
+msgid "remote_job_form_repository_placeholder"
+msgstr "ID del repositori gestionat (opcional)"
+
+#. English source: 52:54:00:12:34:56, 52:54:00:12:34:57
+msgid "remote_job_form_clients_placeholder"
+msgstr "52:54:00:12:34:56, 52:54:00:12:34:57"
+
+#. English source: auto
+msgid "remote_job_form_interface_placeholder"
+msgstr "auto"
+
+#. English source: number of clients
+msgid "remote_job_form_expected_placeholder"
+msgstr "nombre de clients"
+
+#. English source: 239.10.10.10
+msgid "remote_job_form_multicast_group_placeholder"
+msgstr "239.10.10.10"
+
+#. English source: 5000
+msgid "remote_job_form_multicast_port_placeholder"
+msgstr "5000"
