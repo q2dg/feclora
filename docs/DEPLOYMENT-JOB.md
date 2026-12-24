@@ -76,9 +76,17 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   writing. A missing/duplicate PARTUUID, mismatched parent, or changed target
   fails closed. These identifiers reduce accidental mis-targeting; they are
   not cryptographic device attestation and may be spoofable. The Remote Jobs
-  visual form accepts one entry per Client as
+  visual Server form accepts one entry per Client as
   `MAC=WWN|SERIAL|PARTUUID` separated by semicolons; leave PARTUUID empty
-  for whole-disk targets. No /dev path is stored in the job.
+  for whole-disk targets. On each Live Client, the Client page provides a
+  local target-binding helper: select disk or partition, choose from the
+  current local inventory, and generate the MAC/WWN/serial/PARTUUID binding.
+  Copy that value into the Server form for the corresponding Client. The
+  helper re-reads inventory through the privileged API when generating the
+  binding, so a stale GUI selection fails closed. No /dev path is stored in
+  the job. The Server cannot remotely browse Client storage inventories
+  before a job session exists; bindings are therefore collected locally on
+  each Client rather than inferred from the Server's own disks.
 - `network_interface`: explicit Linux interface name for ISO/USB workflows;
   `auto` is reserved for PXE-booted Live clients that already have DHCP networking.
 - `transport`: `unicast` or `multicast`. Multicast requires an
