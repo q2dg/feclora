@@ -1,3 +1,4 @@
+import ast
 import re
 import unittest
 from pathlib import Path
@@ -17,6 +18,21 @@ from feclora.system_preferences import KEYMAPS
 
 
 class UICatalogTests(unittest.TestCase):
+    def test_message_dictionaries_do_not_silently_shadow_duplicate_keys(self):
+        tree = ast.parse(Path("feclora/ui_catalog.py").read_text(encoding="utf-8"))
+        assignment = next(
+            node for node in tree.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "MESSAGES" for target in node.targets)
+        )
+        for locale_node, messages_node in zip(assignment.value.keys, assignment.value.values):
+            locale = ast.literal_eval(locale_node)
+            keys = [ast.literal_eval(key) for key in messages_node.keys]
+            self.assertEqual(
+                len(keys), len(set(keys)),
+                f"duplicate translation keys in locale {locale}",
+            )
+
     def test_language_catalog_is_complete_and_unique(self):
         codes = [code for _label, code in LANGUAGES]
         self.assertEqual(len(codes), 25)
