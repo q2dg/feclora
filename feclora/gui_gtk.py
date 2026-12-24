@@ -690,9 +690,38 @@ class FecloraGTK:
             self.capture_result.set_wrap(True)
             self.capture_result.set_selectable(True)
             capture_row(execution_group, self.tr("cap_result"), self.capture_result)
+
+            # Progressive operation flow: select the task, choose devices and
+            # repositories, configure image options when relevant, then review.
+            self.capture_wizard_groups = {
+                "selection": summary_group,
+                "devices": source_group,
+                "format": format_group,
+                "btrfs": btrfs_group,
+                "recovery": recovery_group,
+                "review": confirmation_group,
+                "execution": execution_group,
+            }
+            self.capture_wizard_step = 0
+            self.capture_wizard_status = Gtk.Label(label="", xalign=0)
+            self.capture_wizard_status.set_wrap(True)
+            self.page_body.append(self.capture_wizard_status)
+            wizard_navigation = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            self.page_body.append(wizard_navigation)
+            self.capture_wizard_back = Gtk.Button(label=self.tr("remote_job_wizard_back"))
+            self.capture_wizard_back.connect(
+                "clicked", lambda _button: self._set_capture_wizard_step(self.capture_wizard_step - 1)
+            )
+            wizard_navigation.append(self.capture_wizard_back)
+            self.capture_wizard_next = Gtk.Button(label=self.tr("remote_job_wizard_next"))
+            self.capture_wizard_next.add_css_class("suggested-action")
+            self.capture_wizard_next.connect("clicked", self._advance_capture_wizard)
+            wizard_navigation.append(self.capture_wizard_next)
+
             self.capture_inventory_devices = []
             self.capture_inventory = {}
             self._capture_family_changed(self.capture_family, None)
+            self._set_capture_wizard_step(0)
 
             self.api.submit(
                 "inventory",
@@ -731,6 +760,7 @@ class FecloraGTK:
                 self.capture_start.set_sensitive(False)
                 self.capture_cancel.set_sensitive(True)
                 self.capture_result.set_text(self.tr("cap_resume_tracking") + active_operation_id + "…")
+                self._set_capture_wizard_step(3 if self._capture_wizard_has_options() else 2)
                 self._poll_capture_status(active_operation_id, operations_page_generation)
 
         else:
@@ -5231,6 +5261,8 @@ class FecloraGTK:
         self.capture_kind.set_selected(0)
         self.capture_kind.set_sensitive(bool(operations))
         self._capture_mode_changed(self.capture_kind, None)
+        if hasattr(self, "capture_wizard_groups"):
+            self._set_capture_wizard_step(0)
 
     def _set_capture_operation(self, operation_id: str) -> None:
         family_id = family_for_operation(operation_id)
@@ -5241,6 +5273,42 @@ class FecloraGTK:
         self.capture_family.set_selected(family_index)
         if operation_id in self.capture_operation_ids:
             self.capture_kind.set_selected(self.capture_operation_ids.index(operation_id))
+        if hasattr(self, "capture_wizard_groups"):
+            self._set_capture_wizard_step(1)
+
+    def _capture_wizard_has_options(self) -> bool:
+        return self._selected_capture_operation_id() in {
+            "capture_disk", "capture_partition", "capture_logical_volume",
+            "capture_stratis_filesystem", "capture_btrfs_subvolume",
+            "receive_btrfs_subvolume", "recover_disk", "finalize_recovery",
+            "capture_p2v",
+        }
+
+    def _set_capture_wizard_step(self, step: int) -> None:
+        if not hasattr(self, "capture_wizard_groups"):
+            return
+        steps = 4 if self._capture_wizard_has_options() else 3
+        step = max(0, min(int(step), steps - 1))
+        self.capture_wizard_step = step
+        operation_id = self._selected_capture_operation_id()
+        groups = self.capture_wizard_groups
+        groups["selection"].set_visible(step == 0)
+        groups["devices"].set_visible(step == 1)
+        groups["format"].set_visible(step == 2 and self._capture_wizard_has_options())
+        groups["btrfs"].set_visible(
+            step == 2 and operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}
+        )
+        groups["recovery"].set_visible(step == 2 and operation_id == "recover_disk")
+        groups["review"].set_visible(step == steps - 1)
+        groups["execution"].set_visible(step == steps - 1)
+        self.capture_wizard_status.set_text(
+            self.tr("remote_job_wizard_step_counter").format(step=step + 1, total=steps)
+        )
+        self.capture_wizard_back.set_visible(step > 0)
+        self.capture_wizard_next.set_visible(step < steps - 1)
+
+    def _advance_capture_wizard(self, _button: Gtk.Button) -> None:
+        self._set_capture_wizard_step(self.capture_wizard_step + 1)
 
     def _capture_mode_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
         operation_id = self._selected_capture_operation_id()
@@ -5286,7 +5354,7 @@ class FecloraGTK:
         image_id_visible = not (is_restore or is_clone or is_image_build or is_finalize)
         self.capture_image_id_label.set_visible(image_id_visible)
         self.capture_image_id.set_visible(image_id_visible)
-        self.capture_repository_label.set_visible(True)
+        self.capture_repository_label.set_visible(not is_clone)
         self.capture_base_iso_label.set_visible(is_image_build)
         self.capture_target_wwn_row.set_visible(is_recovery_iso)
         self.capture_target_serial_row.set_visible(is_recovery_iso)
@@ -5349,6 +5417,8 @@ class FecloraGTK:
         start_label = self.tr("cap_receive_btrfs") if operation_id == "receive_btrfs_subvolume" else self.tr("cap_start_ddrescue_recovery") if operation_id == "recover_disk" else self.tr("cap_finalize_ddrescue_recovery") if operation_id == "finalize_recovery" else self.tr("cap_proportional_restore") if is_proportional else self.tr("cap_capture_qcow2") if operation_id == "capture_p2v" else self.tr("cap_start_restore") if is_restore else self.tr("cap_start_clone") if is_clone else self.tr("cap_build_recovery_iso") if is_recovery_iso else self.tr("cap_build_deployment_bundle") if is_bundle else self.tr("cap_start_capture_label").format(label=label.lower())
         self.capture_start.set_label(start_label)
         self._update_capture_confirmation_hint()
+        if hasattr(self, "capture_wizard_groups"):
+            self._set_capture_wizard_step(self.capture_wizard_step)
 
     def _update_capture_confirmation_hint(self, _widget: Gtk.DropDown | None = None, _pspec: Any = None) -> None:
         operation_id = self._selected_capture_operation_id()

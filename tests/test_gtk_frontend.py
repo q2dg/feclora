@@ -301,6 +301,19 @@ class GTKFrontendStructureTests(unittest.TestCase):
         language = ast.get_source_segment(self.source, self.methods["_language_changed"])
         self.assertIn("self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]", language)
         self.assertIn("apply_ok", accepted)
+    def test_local_operation_form_uses_progressive_task_steps(self):
+        operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        set_step = ast.get_source_segment(self.source, self.methods["_set_capture_wizard_step"])
+        advance = ast.get_source_segment(self.source, self.methods["_advance_capture_wizard"])
+        self.assertIn('self.capture_wizard_groups = {', operations_page)
+        self.assertIn('"selection": summary_group', operations_page)
+        self.assertIn('"devices": source_group', operations_page)
+        self.assertIn('"format": format_group', operations_page)
+        self.assertIn('self._set_capture_wizard_step(0)', operations_page)
+        self.assertIn('self._capture_wizard_has_options()', set_step)
+        self.assertIn('groups["review"].set_visible(step == steps - 1)', set_step)
+        self.assertIn('self._set_capture_wizard_step(self.capture_wizard_step + 1)', advance)
+
     def test_operation_form_displays_contextual_workflow_guidance(self):
         operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
