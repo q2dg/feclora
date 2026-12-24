@@ -3758,3 +3758,45 @@ msgstr
 #. English source: /dev/sdb, /dev/sdc
 msgid "cap_batch_targets_hint"
 msgstr 
+
+
+#. English source: Generate an unattended target binding
+msgid "client_binding_helper_title"
+msgstr "Generate an unattended target binding"
+
+#. English source: Destination type
+msgid "client_binding_target_type"
+msgstr "Destination type"
+
+#. English source: Local destination
+msgid "client_binding_device"
+msgstr "Local destination"
+
+#. English source: Generate binding
+msgid "client_binding_generate"
+msgstr "Generate binding"
+
+#. English source: Copy this value into the Server Remote Jobs form
+msgid "client_binding_copy_hint"
+msgstr "Copy this value into the Server Remote Jobs form"
+
+#. English source: Select a destination
+msgid "client_binding_select_target"
+msgstr "Select a destination"
+
+#. English source: No destination with the required stable identity was found.
+msgid "client_binding_no_stable_target"
+msgstr "No destination with the required stable identity was found."
+
+#. English source: Checking the current local inventory…
+msgid "client_binding_generating"
+msgstr "Checking the current local inventory…"
+
+#. English source: The Client returned an invalid binding.
+msgid "client_binding_invalid_response"
+msgstr "The Client returned an invalid binding."
+
+#. English source: Could not generate target binding: 
+msgid "client_binding_error"
+msgstr "Could not generate target binding: "
+
