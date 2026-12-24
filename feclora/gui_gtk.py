@@ -5603,7 +5603,7 @@ class FecloraGTK:
                 else None
             )
             image_details = (
-                f"Image: {image.get('image_id')} ({image.get('image_type')}, "
+                f"{self.tr('cap_review_image')}: {image.get('image_id')} ({image.get('image_type')}, "
                 f"{image.get('source_size_bytes')} bytes)"
                 if operation_id not in {"clone_disk", "clone_partition"}
                 else ""
