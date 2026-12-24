@@ -9,6 +9,7 @@ import base64
 import gettext
 import json
 import os
+import stat
 import uuid
 from pathlib import Path
 from typing import Any
@@ -36,14 +37,38 @@ from feclora.operation_families import OPERATION_FAMILIES, family_for_operation,
 from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility, validate_restore_target_compatibility
 
 
+def _read_live_session_preferences() -> dict[str, str]:
+    path = Path("/run/feclora/session.json")
+    try:
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
+                or info.st_mode & 0o022 or info.st_size > 4096):
+            return {}
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return {}
+    if not isinstance(value, dict) or value.get("schema_version") != 1:
+        return {}
+    languages = {code for _label, code in UI_LANGUAGES}
+    layouts = {code for _label, code in KEYBOARD_LAYOUTS}
+    result: dict[str, str] = {}
+    if value.get("language") in languages:
+        result["language"] = value["language"]
+    if value.get("layout") in layouts:
+        result["layout"] = value["layout"]
+    return result
+
+
 class FecloraGTK:
     def __init__(self, application: Adw.Application) -> None:
         self.application = application
-        # A Live session starts from defaults; never read preferences from persistent HOME.
-        self.language = "en"
+        # Session selections live only in /run so a Weston restart preserves
+        # the welcome-screen choices without making them persistent across boots.
+        session_preferences = _read_live_session_preferences()
+        self.language = session_preferences.get("language", "en")
         self._gettext = self._load_gettext(self.language)
-        self.keyboard_layout = "us"
-        self.keyboard_selection = "us"
+        self.keyboard_layout = session_preferences.get("layout", "us")
+        self.keyboard_selection = self.keyboard_layout
         self._keyboard_selection_touched = False
         self._keyboard_preferences_loaded = False
         self._keyboard_layout_loading = False
@@ -289,7 +314,8 @@ class FecloraGTK:
         self.continue_button.set_sensitive(False)
         self.status.set_text(self.tr("applying_keyboard"))
         self.api.submit(
-            "set_keyboard_layout", {"layout": layout},
+            "configure_wayland_keyboard",
+            {"layout": layout, "language": self.language},
             on_success=lambda _result: self._welcome_configuration_applied(layout, welcome_generation),
             on_error=lambda error: self._welcome_configuration_failed(error, welcome_generation),
         )
@@ -297,9 +323,11 @@ class FecloraGTK:
     def _welcome_configuration_applied(self, layout: str, welcome_generation: int) -> None:
         if welcome_generation != self._welcome_generation:
             return
-        self._keyboard_layout_applied(layout, welcome_generation)
-        self.toast_overlay.add_toast(Adw.Toast.new(self.tr("apply_ok") + " " + self.tr("keyboard_tty_only")))
-        self._show_navigation()
+        self.keyboard_layout = layout
+        self.keyboard_selection = layout
+        self.status.set_text(self.tr("wayland_restart_requested"))
+        self.continue_button.set_sensitive(False)
+        self.toast_overlay.add_toast(Adw.Toast.new(self.tr("wayland_restart_requested")))
 
     def _welcome_configuration_failed(self, error: Exception, welcome_generation: int) -> None:
         if welcome_generation != self._welcome_generation:
