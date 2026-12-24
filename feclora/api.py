@@ -257,14 +257,15 @@ def _assert_local_repository_device_separation(
             raise APIError("selected local repository is no longer mounted and identity-verified")
         inventory = collect_inventory()
         repo_devices = _find_inventory_device(inventory, repository["device"], "part")
-        selected = next(
-            (item for kind in ("part", "disk")
-             for item in _find_inventory_device(inventory, device_path, kind)),
-            None,
-        )
-        if len(repo_devices) != 1 or selected is None:
+        selected_devices = [
+            item for kind in ("part", "disk")
+            for item in _find_inventory_device(inventory, device_path, kind)
+        ]
+        if (len(repo_devices) != 1 or len(selected_devices) != 1
+                or repo_devices[0].get("major_minor") != repository.get("major_minor")):
             raise APIError("cannot establish the local repository or selected device identity")
         repo_partition = repo_devices[0]
+        selected = selected_devices[0]
         if operation in {"capture_partition", "restore_partition"}:
             if selected.get("major_minor") == repo_partition.get("major_minor"):
                 raise APIError("the selected partition is the same partition that stores the image repository")
