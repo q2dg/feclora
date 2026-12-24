@@ -3902,36 +3902,36 @@ msgstr "No operations in this category."
 
 #. English source: Operation cancelled; no changes were made.
 msgid "cap_operation_review_cancelled"
-msgstr "Operation cancelled; no changes were made."
+msgstr "Eragiketa bertan behera utzi da; ez da aldaketarik egin."
 
 #. English source: Operation
 msgid "cap_review_operation"
-msgstr "Operation"
+msgstr "Eragiketa"
 
 #. English source: Source
 msgid "cap_review_source"
-msgstr "Source"
+msgstr "Iturburua"
 
 #. English source: Image
 msgid "cap_review_image"
-msgstr "Image"
+msgstr "Irudia"
 
 #. English source: Destinations
 msgid "cap_review_destinations"
-msgstr "Destinations"
+msgstr "Helburuak"
 
 #. English source: All destination contents will be overwritten.
 msgid "cap_review_overwrite"
-msgstr "All destination contents will be overwritten."
+msgstr "Helburuen eduki guztia gainidatziko da."
 
 #. English source: Destination
 msgid "cap_review_destination"
-msgstr "Destination"
+msgstr "Helburua"
 
 #. English source: WARNING: destination data will be overwritten.
 msgid "cap_review_warning"
-msgstr "WARNING: destination data will be overwritten."
+msgstr "KONTUZ: helburuko datuak gainidatziko dira."
 
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
-msgstr "Confirmation phrase"
+msgstr "Berrespen esaldia"
