@@ -65,18 +65,20 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   LVM topology before reporting READY.
 - `authorized_clients`: non-empty allowlist of unique unicast MAC addresses.
   MAC is the operational identifier used to select and track each Client in the job.
-- `target_bindings`: optional object for interactive whole-disk restore jobs,
-  keyed by selected Client MAC. For `start_policy: automatic`, it is mandatory
-  and must bind every authorized Client.
-  Each value contains exactly `wwn` and `serial`; at least one must be supplied.
-  The Client compares every supplied identifier with its own current device
-  inventory before READY. A mismatch or missing identifier rejects the
-  selected device. These hardware fields reduce accidental mis-targeting;
-  they are not cryptographic device attestation and may be spoofable. The Server GTK whole-disk restore workflow can collect a binding
-  for each selected Client; partition- and logical-volume target bindings are not currently
-  supported because those targets require local topology-aware selection. The
-  unattended answer workflow uses these bindings to resolve each whole-disk
-  target locally and still performs the normal pre-write identity revalidation.
+- `target_bindings`: optional per-Client stable destination map keyed by
+  selected Client MAC. For `start_policy: automatic`, it is mandatory and
+  must bind every authorized Client. Whole-disk values contain `wwn` and
+  `serial` (at least one required); partition values additionally contain
+  `partuuid`, and require the parent disk WWN and/or serial. PARTUUID is the
+  partition-table identifier, not the filesystem UUID. The Client resolves
+  exactly one existing partition under exactly one matching parent disk,
+  checks it before READY, and repeats the identity check immediately before
+  writing. A missing/duplicate PARTUUID, mismatched parent, or changed target
+  fails closed. These identifiers reduce accidental mis-targeting; they are
+  not cryptographic device attestation and may be spoofable. The Remote Jobs
+  visual form accepts one entry per Client as
+  `MAC=WWN|SERIAL|PARTUUID` separated by semicolons; leave PARTUUID empty
+  for whole-disk targets. No /dev path is stored in the job.
 - `network_interface`: explicit Linux interface name for ISO/USB workflows;
   `auto` is reserved for PXE-booted Live clients that already have DHCP networking.
 - `transport`: `unicast` or `multicast`. Multicast requires an
@@ -86,9 +88,9 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   threshold/deadline policies require exactly one matching parameter. Physical
   multicast clone always uses `manual`: every selected Client must be READY,
   then independently revalidate and open its destination and start its UDPcast
-  receiver before the Server sends data. `automatic` is reserved for unattended
-  whole-disk restore answer files with explicit destructive confirmation, a
-  managed repository and a stable target binding for every authorized Client.
+  receiver before the Server sends data. `automatic` is used for unattended disk or partition restore answer files
+  with explicit destructive confirmation, a managed repository and a stable
+  target binding for every authorized Client.
   Every authorized Client must reach READY before the Server automatically
   starts the job; no operator ARM action is expected.
 - `staging_required_bytes`: optional non-negative capacity requirement used
@@ -138,10 +140,12 @@ The shared answer-file workflow uses the same Server-authenticated TLS
 control plane and persistent deployment runtime as interactive Remote jobs.
 One schema-v1 JSON document is published once and consumed identically by every
 Client; each Client selects its own stable target binding by its local MAC.
-The answer is served through Caddy over the existing HTTP service, without
-per-Client answer variants or credentials. The Live downloader, repository
-resolution, target preflight and pre-write identity revalidation feed the
-existing whole-disk restore engine.
+Disk targets bind WWN/serial; partition targets bind the parent disk identity
+plus PARTUUID. The Client resolves only an existing partition and revalidates
+both parent and partition immediately before writing. The answer is served
+through Caddy over the existing HTTP service, without per-Client answer
+variants or credentials. Both target types use the shared disk/partition
+restore dispatcher and post-write verification.
 Other repository providers, replay/expiry controls and GTK result reconciliation
 remain software backlog; physical/network acceptance is optional. Do not infer authorization from PXE boot,
 a DHCP lease, a URL or a job UUID.
