@@ -33,7 +33,7 @@ from feclora.gtk_api import GtkAPIClient
 from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
 from feclora.operation_catalog import CAPTURE_OPERATIONS
 from feclora.operation_families import OPERATION_FAMILIES, family_for_operation, operations_for_family
-from feclora.operation_plan import OperationPlanError, build_operation_plan
+from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility
 
 
 class FecloraGTK:
@@ -5473,6 +5473,15 @@ class FecloraGTK:
             if not targets or any(target not in available_targets for target in targets) or len(targets) != len(set(targets)) or source in targets or len(targets) > 32:
                 self.capture_result.set_text(self.tr("cap_distinct_devices_required"))
                 return
+            source_device = sources[source_index]
+            target_by_path = {str(item.get("path")): item for item in getattr(self, "capture_target_devices", [])}
+            try:
+                validate_clone_device_compatibility(
+                    source_device, [target_by_path[target] for target in targets]
+                )
+            except OperationPlanError as exc:
+                self.capture_result.set_text(self.tr("cap_operation_failed_prefix") + str(exc))
+                return
             expected = "CLONE " + source + " TO " + ", ".join(targets)
             confirmation = self.capture_confirmation.get_text()
             if confirmation != expected:
@@ -5500,6 +5509,13 @@ class FecloraGTK:
                 expected = "ERASE " + target if operation_id == "clone_disk" else "ERASE " + target + " FROM " + source
                 action = "clone_disk" if operation_id == "clone_disk" else "clone_partition"
                 params = {"source": source, "target": target, "confirmation": confirmation}
+                try:
+                    validate_clone_device_compatibility(
+                        self.capture_devices[index], [self.capture_target_devices[target_index]]
+                    )
+                except OperationPlanError as exc:
+                    self.capture_result.set_text(self.tr("cap_operation_failed_prefix") + str(exc))
+                    return
             else:
                 image_index = self.capture_image_select.get_selected()
                 if image_index >= len(getattr(self, "capture_selectable_images", [])):
