@@ -46,13 +46,12 @@ reported as verified LUKS2 only when the JSON has a canonical UUID, valid
 encryption segments, consistent cipher and sector-size settings, and
 well-formed keyslot/token/config sections. The UUID returned by the separate
 `luksUUID` query must match the JSON UUID. Malformed or disagreeing metadata
-is reported as an inspection error and is not passed to the layer-aware
-capture planner.
+is reported as an inspection error and is rejected by LUKS2 image validation.
 
 Only a summary is retained: UUID, cipher, sector size, counts and metadata
 size. Keyslot and token payloads, passphrases and recovery material are never
 copied into the inventory. LUKS1 is identified separately and is not accepted
-by the LUKS2 layer-aware workflow.
+by LUKS2 image validation.
 
 ## Btrfs metadata discovery
 
@@ -78,14 +77,11 @@ accounting is not inferred (`used_bytes` remains null). The mounted
 GlobalReserve information. The root/chunk tree queries do not read file data;
 the root tree does expose subvolume names used to resolve paths.
 
-Coordinated snapshot-consistent capture and multi-device/profile imaging
-remain pending. Incomplete or ambiguous device sets are not flattened into
-standalone partition images.
+Incomplete or ambiguous device sets are not flattened into standalone partition images.
 
 The read-only capture planner consumes these observations before imaging. It
 requires every Btrfs member device and complete chunk-to-device stripe mapping,
 rejects unknown allocation profiles, and blocks a filesystem found mounted
 through either block-device mountpoints or Btrfs mount inventory. It does not
 create snapshots: capture is only considered when the filesystem is cleanly
-unmounted and remains quiescent. Snapshot-assisted capture and coordinated
-multi-device imaging/restoration remain unimplemented.
+unmounted and remains quiescent. The partition-image path accepts only single-device Btrfs filesystems.
