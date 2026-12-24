@@ -74,6 +74,20 @@ class DeploymentJobBuilderTests(unittest.TestCase):
                 start_policy="expected_clients", expected_clients="2",
             )
 
+    def test_visual_builder_creates_unattended_partition_target_map(self):
+        payload = build_job_definition(
+            operation="restore", target_type="partition", transport="multicast",
+            authorized_clients=CLIENT, image_id="partition-image",
+            repository_id="nas-images", network_interface="enp1s0",
+            start_policy="automatic", confirm_destructive=True,
+            multicast_group="239.10.10.10", multicast_port="5000",
+            target_bindings=f"{CLIENT}=parent-wwn||partition-guid",
+        )
+        self.assertEqual(payload["target_type"], "partition")
+        self.assertEqual(payload["target_bindings"][CLIENT], {
+            "wwn": "parent-wwn", "serial": None, "partuuid": "partition-guid",
+        })
+
     def test_job_id_can_be_kept_stable_across_form_preview_updates(self):
         job_id = "7e4f2e7d-71d7-4e31-bb7f-7c7b1c33b29e"
         first = build_job_definition(
