@@ -1445,7 +1445,7 @@ MESSAGES = {
         "system": "Sistema",
         "recovery_jobs": "Recuperacións ddrescue",
         "apply_ok": "Distribución do teclado aplicada.",
-        "apply_error": "Non se puido aplicar a distribución do teclado:"
+        "apply_error": "Non se puido aplicar a distribución do teclado:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "eu": {
@@ -1489,7 +1489,7 @@ MESSAGES = {
         "system": "Sistema",
         "recovery_jobs": "ddrescue berreskuratzeak",
         "apply_ok": "Teklatuaren diseinua aplikatu da.",
-        "apply_error": "Ezin izan da teklatuaren diseinua aplikatu:"
+        "apply_error": "Ezin izan da teklatuaren diseinua aplikatu:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "fr": {
@@ -1533,7 +1533,7 @@ MESSAGES = {
         "system": "Système",
         "recovery_jobs": "Récupérations ddrescue",
         "apply_ok": "Disposition du clavier appliquée.",
-        "apply_error": "Impossible d’appliquer la disposition du clavier :"
+        "apply_error": "Impossible d’appliquer la disposition du clavier :",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "de": {
@@ -1577,7 +1577,7 @@ MESSAGES = {
         "system": "System",
         "recovery_jobs": "ddrescue-Wiederherstellungen",
         "apply_ok": "Tastaturbelegung angewendet.",
-        "apply_error": "Tastaturbelegung konnte nicht angewendet werden:"
+        "apply_error": "Tastaturbelegung konnte nicht angewendet werden:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "it": {
@@ -1621,7 +1621,7 @@ MESSAGES = {
         "system": "Sistema",
         "recovery_jobs": "Ripristini ddrescue",
         "apply_ok": "Layout della tastiera applicato.",
-        "apply_error": "Impossibile applicare il layout della tastiera:"
+        "apply_error": "Impossibile applicare il layout della tastiera:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "pt": {
@@ -1665,7 +1665,7 @@ MESSAGES = {
         "system": "Sistema",
         "recovery_jobs": "Recuperações ddrescue",
         "apply_ok": "Disposição do teclado aplicada.",
-        "apply_error": "Não foi possível aplicar a disposição do teclado:"
+        "apply_error": "Não foi possível aplicar a disposição do teclado:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ru": {
@@ -1709,7 +1709,7 @@ MESSAGES = {
         "system": "Система",
         "recovery_jobs": "Восстановление ddrescue",
         "apply_ok": "Раскладка клавиатуры применена.",
-        "apply_error": "Не удалось применить раскладку клавиатуры:"
+        "apply_error": "Не удалось применить раскладку клавиатуры:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "tr": {
@@ -1753,7 +1753,7 @@ MESSAGES = {
         "system": "Sistem",
         "recovery_jobs": "ddrescue kurtarmaları",
         "apply_ok": "Klavye düzeni uygulandı.",
-        "apply_error": "Klavye düzeni uygulanamadı:"
+        "apply_error": "Klavye düzeni uygulanamadı:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ar": {
@@ -1797,7 +1797,7 @@ MESSAGES = {
         "system": "النظام",
         "recovery_jobs": "استعادات ddrescue",
         "apply_ok": "تم تطبيق تخطيط لوحة المفاتيح.",
-        "apply_error": "تعذر تطبيق تخطيط لوحة المفاتيح:"
+        "apply_error": "تعذر تطبيق تخطيط لوحة المفاتيح:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ja": {
@@ -1841,7 +1841,7 @@ MESSAGES = {
         "system": "システム",
         "recovery_jobs": "ddrescue 復旧",
         "apply_ok": "キーボード配列を適用しました。",
-        "apply_error": "キーボード配列を適用できませんでした:"
+        "apply_error": "キーボード配列を適用できませんでした:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "pt_BR": {
@@ -1929,7 +1929,7 @@ MESSAGES = {
         "system": "系统",
         "recovery_jobs": "ddrescue 恢复",
         "apply_ok": "键盘布局已应用。",
-        "apply_error": "无法应用键盘布局："
+        "apply_error": "无法应用键盘布局：",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "pl": {
@@ -1973,7 +1973,7 @@ MESSAGES = {
         "system": "System",
         "recovery_jobs": "Odzyskiwanie ddrescue",
         "apply_ok": "Układ klawiatury został zastosowany.",
-        "apply_error": "Nie udało się zastosować układu klawiatury:"
+        "apply_error": "Nie udało się zastosować układu klawiatury:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "nl": {
@@ -2017,7 +2017,7 @@ MESSAGES = {
         "system": "Systeem",
         "recovery_jobs": "ddrescue-herstel",
         "apply_ok": "Toetsenbordindeling toegepast.",
-        "apply_error": "Toepassen van toetsenbordindeling mislukt:"
+        "apply_error": "Toepassen van toetsenbordindeling mislukt:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "ko": {
@@ -2061,7 +2061,7 @@ MESSAGES = {
         "system": "시스템",
         "recovery_jobs": "ddrescue 복구",
         "apply_ok": "키보드 배열을 적용했습니다.",
-        "apply_error": "키보드 배열을 적용하지 못했습니다:"
+        "apply_error": "키보드 배열을 적용하지 못했습니다:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "el": {
@@ -2105,7 +2105,7 @@ MESSAGES = {
         "system": "Σύστημα",
         "recovery_jobs": "Ανάκτηση ddrescue",
         "apply_ok": "Η διάταξη πληκτρολογίου εφαρμόστηκε.",
-        "apply_error": "Δεν ήταν δυνατή η εφαρμογή της διάταξης πληκτρολογίου:"
+        "apply_error": "Δεν ήταν δυνατή η εφαρμογή της διάταξης πληκτρολογίου:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "cs": {
@@ -2149,7 +2149,7 @@ MESSAGES = {
         "system": "Systém",
         "recovery_jobs": "Obnova ddrescue",
         "apply_ok": "Rozložení klávesnice bylo použito.",
-        "apply_error": "Rozložení klávesnice se nepodařilo použít:"
+        "apply_error": "Rozložení klávesnice se nepodařilo použít:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "sv": {
@@ -2193,7 +2193,7 @@ MESSAGES = {
         "system": "System",
         "recovery_jobs": "ddrescue-återställning",
         "apply_ok": "Tangentbordslayouten har tillämpats.",
-        "apply_error": "Det gick inte att tillämpa tangentbordslayouten:"
+        "apply_error": "Det gick inte att tillämpa tangentbordslayouten:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "fi": {
@@ -2237,7 +2237,7 @@ MESSAGES = {
         "system": "Järjestelmä",
         "recovery_jobs": "ddrescue-palautus",
         "apply_ok": "Näppäimistöasettelu otettu käyttöön.",
-        "apply_error": "Näppäimistöasettelun käyttöönotto epäonnistui:"
+        "apply_error": "Näppäimistöasettelun käyttöönotto epäonnistui:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "hu": {
@@ -2281,7 +2281,7 @@ MESSAGES = {
         "system": "Rendszer",
         "recovery_jobs": "ddrescue-helyreállítás",
         "apply_ok": "A billentyűzetkiosztás alkalmazva.",
-        "apply_error": "A billentyűzetkiosztás alkalmazása nem sikerült:"
+        "apply_error": "A billentyűzetkiosztás alkalmazása nem sikerült:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "bg": {
@@ -2325,7 +2325,7 @@ MESSAGES = {
         "system": "Система",
         "recovery_jobs": "Възстановяване с ddrescue",
         "apply_ok": "Клавиатурната подредба е приложена.",
-        "apply_error": "Клавиатурната подредба не може да бъде приложена:"
+        "apply_error": "Клавиатурната подредба не може да бъде приложена:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
     "nb_NO": {
@@ -2369,7 +2369,7 @@ MESSAGES = {
         "system": "System",
         "recovery_jobs": "ddrescue-gjenoppretting",
         "apply_ok": "Tastaturoppsettet er tatt i bruk.",
-        "apply_error": "Kunne ikke bruke tastaturoppsettet:"
+        "apply_error": "Kunne ikke bruke tastaturoppsettet:",
         "cap_format_bundle": "Partclone bundle (RAW fallback)",
     },
 }
