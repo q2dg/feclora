@@ -23,7 +23,7 @@ class LocalRepositoryManagerTests(unittest.TestCase):
         self.major_minor = f"{os.major(device)}:{os.minor(device)}"
         self.uuid = "test-filesystem-uuid"
         self.device = {
-            "type": "partition",
+            "type": "part",
             "path": "/dev/loop0p2",
             "uuid": self.uuid,
             "major_minor": self.major_minor,
