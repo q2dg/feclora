@@ -42,7 +42,8 @@ unpublished credentials.
       DHCP/ProxyDHCP, BIOS/UEFI, answer publication/revocation, admission
       limits, repository resolution and restore failure paths.
 - [ ] Review visible UI strings and verify advertised locale coverage. Record
-      untranslated strings and test physical keyboard layouts and RTL behavior.
+      untranslated strings; identify and review the ten machine-generated catalogs
+      with native speakers; test physical keyboard layouts and RTL behavior.
 - [ ] Review Dependabot proposals and resolve CodeQL findings before release.
 - [ ] Add version-matched real screenshots where useful. Keep illustrative
       SVGs visibly labeled as mockups, never runtime evidence.
