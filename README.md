@@ -64,6 +64,7 @@ Start with the [step-by-step operator guides](https://q2dg.github.io/feclora/GET
 or browse the [complete guide index](https://q2dg.github.io/feclora/GUIDES.html).
 Technical references:
 
+- [Clonezilla workflow mapping to Feclora](docs/CLONEZILLA-WORKFLOW-MAPPING.md)
 - [Feature and compatibility matrix](docs/FEATURE-MATRIX.md)
 - [Btrfs subvolume send/receive](docs/BTRFS-SUBVOLUME-SEND-RECEIVE.md)
 - [Btrfs stream manifest contract](docs/BTRFS-SEND-MANIFEST.md)
