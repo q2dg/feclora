@@ -568,11 +568,11 @@ class FecloraGTK:
             self.capture_kind.connect("notify::selected", self._capture_mode_changed)
             capture_row(summary_group, self.tr("cap_operation"), self.capture_kind)
             self.capture_family.set_selected(0)
-            self._capture_family_changed(self.capture_family, None)
             self.capture_workflow_hint = Gtk.Label(label="", xalign=0)
             self.capture_workflow_hint.set_wrap(True)
             self.capture_workflow_hint.set_selectable(True)
             capture_row(summary_group, self.tr("cap_workflow_guidance"), self.capture_workflow_hint)
+            self._capture_family_changed(self.capture_family, None)
 
             source_group = capture_group(self.tr("cap_source_target_image"))
             self.capture_source = Gtk.DropDown.new_from_strings([self.tr("cap_loading_devices")])
