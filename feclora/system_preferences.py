@@ -96,6 +96,8 @@ def set_keyboard_layout(params: dict[str, Any], *, runner=None) -> dict[str, Any
         "layout": layout,
         "keymap": keymap,
         "applied": True,
-        "scope": "current Live session",
+        "scope": "Linux virtual consoles (TTY) only",
+        "wayland_applied": False,
+        "wayland_note": "The Weston/Wayland graphical keyboard layout is unchanged.",
         "persistent": False,
     }
