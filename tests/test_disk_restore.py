@@ -275,7 +275,7 @@ class DiskRestoreTests(unittest.TestCase):
     def test_restores_raw_partition_bundle_through_verified_disk_materialization(self):
         import json
         pieces = {
-            "table.sfdisk": b"label: dos\\n",
+            "table.sfdisk": b"label: dos\n",
             "before.raw": b"B" * 512,
             "partition.raw": b"P" * 1024,
             "after.raw": b"A" * 2560,
@@ -318,7 +318,7 @@ class DiskRestoreTests(unittest.TestCase):
             self.manifest, self.temp.name, "/dev/fake",
             confirmation="ERASE /dev/fake", executables=self.executables,
             device_validator=lambda _path: True,
-            runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\\n"),
+            runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\n"),
             target_safety_check=lambda _path: None, effective_uid=lambda: 0,
             popen_factory=factory,
         )
