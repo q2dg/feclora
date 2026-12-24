@@ -692,6 +692,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("DESTRUCTIVE:", review)
         self.assertIn('self.api.submit(\n            "create_deployment_job", {"job": job}', create)
 
+    def test_remote_jobs_wizard_labels_exist_in_primary_catalogs(self):
+        from feclora.ui_catalog import MESSAGES
+        keys = {
+            "remote_job_wizard_step1", "remote_job_wizard_step2",
+            "remote_job_wizard_review", "remote_job_wizard_back",
+            "remote_job_wizard_next", "remote_job_wizard_step_counter",
+        }
+        for language in ("en", "es", "ca"):
+            self.assertTrue(keys.issubset(MESSAGES[language]))
+
     def test_remote_deployment_and_client_history_pages_use_persistent_api(self):
         for action in ('self.api.submit(', '"deployment_jobs"', "self._history_page(self.tr('remote_job_history_description')"):
             self.assertIn(action, self.source)
