@@ -496,16 +496,11 @@ def _restore_disk_bundle(
                                 if decoded is not stored:
                                     decoded.close()
                         output_path = os.path.join(temporary, f"{partition_id}.raw")
-                        output_fd = os.open(output_path, os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600)
-                        try:
-                            os.ftruncate(output_fd, length)
-                        finally:
-                            os.close(output_fd)
                         stderr_file = tempfile.TemporaryFile(mode="w+b")
                         process = None
                         try:
                             argv = privileged_argv(
-                                [executable, "-r", "-F", "-f", "1", "-s", partclone_image, "-o", output_path],
+                                [executable, "-r", "--restore_raw_file", "-F", "-f", "1", "-s", partclone_image, "-o", output_path],
                                 effective_uid=effective_uid,
                             )
                             process = (popen_factory or subprocess.Popen)(
