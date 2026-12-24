@@ -491,7 +491,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('{"id": None, "_kind": "local"}', finish)
         self.assertIn('{**item, "_kind": "s3"}', finish)
         self.assertIn('"repository_images"', changed)
-        self.assertIn('self.capture_repository_label.set_visible(True)', mode)
+        self.assertIn('self.capture_repository_label.set_visible(not is_clone)', mode)
+        self.assertIn('self.capture_repository_label.set_visible(not is_clone)', mode)
         self.assertIn('self.tr("cap_image_repository")', self.source)
         self.assertIn('self.capture_repository.connect("notify::selected", self._capture_repository_changed)', self.source)
 
