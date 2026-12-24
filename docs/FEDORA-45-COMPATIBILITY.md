@@ -29,7 +29,14 @@ The GTK service starts Weston on DRM/KMS with kiosk-shell on tty1. The
 application selects GDK's Wayland backend, clears inherited X11 display
 variables and refuses to start without `WAYLAND_DISPLAY`. The service uses a
 dedicated PAM/logind session and libseat's logind backend; the independent
-root maintenance terminal remains on tty2.
+root maintenance terminal remains on tty2. The keyboard selector currently applies the
+selected Linux keymap with `loadkeys`, so its effect is limited to virtual
+consoles (including the maintenance TTY). It does not change GTK input under
+Wayland: Weston owns the graphical XKB keymap and is currently launched with
+`--no-config`. The welcome screen explicitly reports this limitation rather
+than implying that the graphical keyboard has changed. A future implementation
+must configure Weston before compositor startup and handle a controlled
+compositor restart; `loadkeys` is not a Wayland keyboard configuration tool.
 
 Kickstart excludes Xorg, XWayland and Openbox server packages. This policy
 applies to the graphical server/runtime path; Fedora's normal transitive
