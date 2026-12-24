@@ -3831,3 +3831,71 @@ msgstr "Next"
 #. English source: Step {step} of {total}
 msgid "remote_job_wizard_step_counter"
 msgstr "Step {step} of {total}"
+
+#. English source: Start a workflow
+msgid "quick_workflows"
+msgstr "Start a workflow"
+
+#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
+msgid "quick_workflows_description"
+msgstr "Open a common task with its operation preselected. Review all source and destination details before execution."
+
+#. English source: Clone a disk
+msgid "quick_clone"
+msgstr "Clone a disk"
+
+#. English source: Create a disk image
+msgid "quick_create_image"
+msgstr "Create a disk image"
+
+#. English source: Restore a disk image
+msgid "quick_restore"
+msgstr "Restore a disk image"
+
+#. English source: Convert a physical disk to QCOW2 (P2V)
+msgid "quick_p2v"
+msgstr "Convert a physical disk to QCOW2 (P2V)"
+
+#. English source: Recover individual files
+msgid "quick_recover_files"
+msgstr "Recover individual files"
+
+#. English source: Start
+msgid "quick_start"
+msgstr "Start"
+
+#. English source: Open
+msgid "quick_open"
+msgstr "Open"
+
+#. English source: This workflow is not available in the current operation catalogue.
+msgid "workflow_unavailable"
+msgstr "This workflow is not available in the current operation catalogue."
+
+#. English source: Workflow family
+msgid "workflow_family"
+msgstr "Workflow family"
+
+#. English source: Clone
+msgid "workflow_family_clone"
+msgstr "Clone"
+
+#. English source: Create image
+msgid "workflow_family_image"
+msgstr "Create image"
+
+#. English source: Restore
+msgid "workflow_family_restore"
+msgstr "Restore"
+
+#. English source: P2V conversion
+msgid "workflow_family_p2v"
+msgstr "P2V conversion"
+
+#. English source: Other / advanced
+msgid "workflow_family_advanced"
+msgstr "Other / advanced"
+
+#. English source: No operations in this category.
+msgid "workflow_no_operations"
+msgstr "No operations in this category."
