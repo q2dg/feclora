@@ -4751,7 +4751,7 @@ class FecloraGTK:
                 self.tr("image_select_partition"), "Filesystem · " + str(image.get("source_size_bytes", 0)) + " bytes"
             ]))
             self.image_partition.set_selected(1)
-            self.image_result.set_text("Standalone partition image. The filesystem will be opened directly.")
+            self.image_result.set_text(self.tr("cap_standalone_partition_hint"))
             return
         params = {"image_id": image["image_id"]}
         repository_id = self._image_repository_id()
