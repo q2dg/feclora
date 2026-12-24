@@ -3701,12 +3701,12 @@ msgstr "5000"
 
 #. English source: Clone disk to multiple targets
 msgid "cap_clone_disk_batch"
-msgstr Clone disk to multiple targets
+msgstr "Clone disk to multiple targets"
 
 #. English source: Destination disks (comma-separated)
 msgid "cap_batch_targets"
-msgstr Destination disks (comma-separated)
+msgstr "Destination disks (comma-separated)"
 
 #. English source: /dev/sdb, /dev/sdc
 msgid "cap_batch_targets_hint"
-msgstr /dev/sdb, /dev/sdc
+msgstr "/dev/sdb, /dev/sdc"
