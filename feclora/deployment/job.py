@@ -416,7 +416,10 @@ class DeploymentJob:
             document["confirm_destructive"] = True
         if self.target_bindings:
             document["target_bindings"] = {
-                mac: {"wwn": wwn, "serial": serial, "partuuid": partuuid}
+                mac: (
+                    {"wwn": wwn, "serial": serial, "partuuid": partuuid}
+                    if partuuid is not None else {"wwn": wwn, "serial": serial}
+                )
                 for mac, wwn, serial, partuuid in self.target_bindings
             }
         return document
