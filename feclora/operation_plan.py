@@ -52,7 +52,11 @@ def build_operation_plan(
     if destructive:
         target = payload.get("target")
         confirmation = payload.get("confirmation")
-        if not isinstance(target, str) or not target.strip():
+        if operation_id == "clone_disk_batch":
+            target = payload.get("targets")
+            if not isinstance(target, (list, tuple)) or not target:
+                raise OperationPlanError("batch clone requires destination disks")
+        elif not isinstance(target, str) or not target.strip():
             raise OperationPlanError("destructive operation requires a target")
         if not isinstance(confirmation, str) or not confirmation.strip():
             raise OperationPlanError("destructive operation requires explicit confirmation")
