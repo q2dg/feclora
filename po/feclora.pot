@@ -3698,3 +3698,15 @@ msgstr ""
 #. English source: 5000
 msgid "remote_job_form_multicast_port_placeholder"
 msgstr ""
+
+#. English source: Clone disk to multiple targets
+msgid "cap_clone_disk_batch"
+msgstr 
+
+#. English source: Destination disks (comma-separated)
+msgid "cap_batch_targets"
+msgstr 
+
+#. English source: /dev/sdb, /dev/sdc
+msgid "cap_batch_targets_hint"
+msgstr 
