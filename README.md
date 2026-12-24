@@ -54,10 +54,10 @@ send/receive, but requires a filesystem-backed repository and an already
 mounted destination Btrfs filesystem. It does not provision filesystems or
 reconcile multi-device block layouts.
 
-LVM logical volumes, raw LUKS2 containers and Stratis XFS filesystems have
-separate source/target restrictions. Opened-LUKS-mapping imaging,
-LUKS2-on-LV restore, coordinated multi-device Btrfs block imaging and
-profile-aware storage-layer restore are not implemented.
+LVM logical volumes, closed raw LUKS2 containers and Stratis XFS filesystems
+have distinct source and target requirements. These workflows operate only on
+existing, explicitly selected storage objects; consult the feature matrix for
+the supported combinations.
 
 ## Documentation
 
