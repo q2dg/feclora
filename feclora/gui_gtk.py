@@ -4835,7 +4835,7 @@ class FecloraGTK:
     def _populate_capture_local_repositories(self, result: dict[str, Any]) -> None:
         self._capture_local_repositories = [
             item for item in result.get("repositories", [])
-            if isinstance(item, dict) and item.get("id") and item.get("verified") and not item.get("read_only")
+            if isinstance(item, dict) and item.get("id") and item.get("verified")
         ]
         self._finish_capture_repository_loading()
 
