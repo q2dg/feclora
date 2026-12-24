@@ -67,17 +67,15 @@ Cancelling the GTK operation stops the producer and prevents publication.
 
 This workflow captures one partition only. It does not capture a partition
 table or whole-disk boot areas, create a destination partition, resize a
-filesystem, or provide a coordinated multi-device Btrfs snapshot. Multi-device
-Btrfs sources are rejected rather than partially imaged. A single-device
-Btrfs partition can be captured with `partclone.btrfs` when the required
-inventory identifies its filesystem UUID and device membership.
+filesystem. Btrfs partition capture is limited to single-device filesystems;
+this prevents an individual member device from being mistaken for a complete
+filesystem image. A supported source can be captured with `partclone.btrfs`
+when the required inventory identifies its filesystem UUID and device membership.
 
 A raw LUKS2 container is captured byte-for-byte only after `cryptsetup`
 verifies its version-2 header and UUID. LUKS1 and unknown headers fail closed
-for layer-aware capture. No passphrase or key is read. An opened crypt mapping
-may appear in topology inventory, but a dedicated mapping-image capture
-workflow is not exposed. LVM logical volumes use the separate manifest-backed
-LV capture workflow documented in [the image manifest guide](IMAGE-MANIFEST.html).
+for capture. No passphrase or key is read. LVM logical volumes use the separate
+manifest-backed LV capture workflow documented in [the image manifest guide](IMAGE-MANIFEST.html).
 
 In GTK's **Operations** workflow, choose partition capture, select the
 source partition, enter a unique image identifier, choose compression and
