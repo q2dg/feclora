@@ -34,6 +34,58 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             payload["target_bindings"] = target_bindings
         return DeploymentJob.from_dict(payload)
 
+    def test_unattended_partition_binding_resolves_partuuid_under_bound_parent(self):
+        from feclora.deployment.job import DeploymentJob
+        job = DeploymentJob.from_dict({
+            "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
+            "image_id": "partition-image", "target_type": "partition",
+            "authorized_clients": ["52:54:00:12:34:56"],
+            "target_bindings": {"52:54:00:12:34:56": {
+                "wwn": "parent-wwn", "serial": None, "partuuid": "partition-guid",
+            }},
+            "network_interface": "enp1s0", "transport": "unicast",
+            "start_policy": "automatic", "repository_id": "primary",
+            "confirm_destructive": True,
+        })
+        inventory = {"devices": [{
+            "type": "disk", "path": "/dev/sda", "wwn": "parent-wwn",
+            "serial": "parent-serial", "major_minor": "8:0",
+            "children": [
+                {"type": "part", "path": "/dev/sda1", "partuuid": "other-guid"},
+                {"type": "part", "path": "/dev/sda2", "partuuid": "partition-guid"},
+            ],
+        }]}
+        with mock.patch("feclora.deployment.client_service.collect_inventory", return_value=inventory):
+            selected = ClientDeploymentService._find_unattended_disk(job, "52:54:00:12:34:56")
+        self.assertEqual(selected["path"], "/dev/sda2")
+        self.assertEqual(selected["parent_path"], "/dev/sda")
+        self.assertEqual(selected["wwn"], "parent-wwn")
+        self.assertTrue(job.authorizes_target("52:54:00:12:34:56", selected))
+
+    def test_unattended_partition_binding_rejects_duplicate_partuuid(self):
+        from feclora.deployment.job import DeploymentJob
+        job = DeploymentJob.from_dict({
+            "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
+            "image_id": "partition-image", "target_type": "partition",
+            "authorized_clients": ["52:54:00:12:34:56"],
+            "target_bindings": {"52:54:00:12:34:56": {
+                "wwn": "parent-wwn", "serial": None, "partuuid": "duplicate-guid",
+            }},
+            "network_interface": "enp1s0", "transport": "unicast",
+            "start_policy": "automatic", "repository_id": "primary",
+            "confirm_destructive": True,
+        })
+        inventory = {"devices": [{
+            "type": "disk", "path": "/dev/sda", "wwn": "parent-wwn",
+            "children": [
+                {"type": "part", "path": "/dev/sda1", "partuuid": "duplicate-guid"},
+                {"type": "part", "path": "/dev/sda2", "partuuid": "duplicate-guid"},
+            ],
+        }]}
+        with mock.patch("feclora.deployment.client_service.collect_inventory", return_value=inventory):
+            with self.assertRaisesRegex(ClientJobServiceError, "exactly one existing partition"):
+                ClientDeploymentService._find_unattended_disk(job, "52:54:00:12:34:56")
+
     def test_find_device_resolves_only_unique_healthy_linear_or_thin_lv(self):
         inventory = {
             "devices": [{"type": "lvm", "path": "/dev/dm-2", "major_minor": "253:2", "size_bytes": 8 * 1024**3}],
