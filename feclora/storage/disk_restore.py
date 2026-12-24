@@ -321,8 +321,6 @@ def _restore_disk_bundle(
     pre_write_callback: Callable[[], None] | None,
 ) -> ImageManifest:
     """Materialize a verified partition bundle as RAW before touching the target."""
-    import json
-
     available = executables or {}
     partclone_map = {
         "btrfs": "partclone.btrfs", "ext2": "partclone.extfs",
@@ -359,7 +357,9 @@ def _restore_disk_bundle(
         default=0,
     )
     with tempfile.TemporaryDirectory(prefix="feclora-bundle-restore-") as temporary:
-        required = (manifest.source_size_bytes + largest_partition\n                    + sum(item.size_bytes for item in partition_artifacts.values() if item.format == "partclone")\n                    + 64 * 1024 * 1024)
+        required = (manifest.source_size_bytes + largest_partition
+                    + sum(item.size_bytes for item in partition_artifacts.values() if item.format == "partclone")
+                    + 64 * 1024 * 1024)
         try:
             available_bytes = shutil.disk_usage(temporary).free
         except OSError as exc:
@@ -422,7 +422,7 @@ def _restore_disk_bundle(
                                 chunk = decoded.read(min(1024 * 1024, length - written))
                                 if not chunk:
                                     break
-                                os.pwrite(raw_fd, chunk, offset + written)
+                                write_at(offset + written, chunk)
                                 written += len(chunk)
                             if written != length or decoded.read(1):
                                 raise DiskRestoreError(
