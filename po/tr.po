@@ -1167,6 +1167,14 @@ msgstr "Dosya kaydedilemedi: "
 msgid "image_empty_directory"
 msgstr "(boş dizin)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Bir dizini açmak için etkinleştirin veya indirmek üzere seçmek için bir dosyayı etkinleştirin."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Dosya seçildi. Güvenle kaydetmek için İndir'i kullanın."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Bölümü görüntü olarak çıkar"
