@@ -41,15 +41,19 @@ def validate_clone_device_compatibility(source, targets):
     source_path = source.get("path")
     source_identity = source.get("major_minor")
     source_size = source.get("size_bytes")
+    source_type = source.get("type")
     if not isinstance(source_path, str) or not source_path.strip():
         raise OperationPlanError("clone source path is unavailable")
     if not isinstance(source_identity, str) or not source_identity.strip():
         raise OperationPlanError("clone source identity is unavailable; refresh inventory")
+    if source_type not in {"disk", "part"}:
+        raise OperationPlanError("clone source type is unavailable or unsupported; refresh inventory")
     if not isinstance(source_size, int) or isinstance(source_size, bool) or source_size <= 0:
         raise OperationPlanError("clone source capacity is unavailable; refresh inventory")
     if not targets:
         raise OperationPlanError("clone requires at least one destination")
-    seen = set()
+    seen_paths = set()
+    seen_identities = set()
     for target in targets:
         target_path = target.get("path")
         target_identity = target.get("major_minor")
@@ -58,11 +62,14 @@ def validate_clone_device_compatibility(source, targets):
             raise OperationPlanError("clone destination path is unavailable")
         if not isinstance(target_identity, str) or not target_identity.strip():
             raise OperationPlanError("clone destination identity is unavailable; refresh inventory")
-        if target_path in seen:
-            raise OperationPlanError("clone destinations must be unique")
-        seen.add(target_path)
+        if target_path in seen_paths or target_identity in seen_identities:
+            raise OperationPlanError("clone destinations must be unique physical devices")
+        seen_paths.add(target_path)
+        seen_identities.add(target_identity)
         if target_identity == source_identity:
             raise OperationPlanError("clone source and destination resolve to the same device")
+        if target.get("type") != source_type:
+            raise OperationPlanError("clone source and destination types must match (disk-to-disk or partition-to-partition)")
         if target.get("read_only"):
             raise OperationPlanError("clone destination is marked read-only")
         mountpoints = target.get("mountpoints")
