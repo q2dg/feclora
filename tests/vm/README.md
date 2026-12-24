@@ -96,8 +96,8 @@ restore target is constrained to the exact loop partition created by the
 script. Do not edit it to point at a physical disk, production volume, or
 existing loop device. A successful run is evidence for this host/kernel/
 cryptsetup combination only; record the OS, kernel, cryptsetup version and
-commit SHA with the result. It does not replace hardware acceptance or test
-LUKS2-on-LV, opened-mapping restore, key rotation, or remote deployment.
+commit SHA with the result. It does not replace hardware acceptance; this harness validates only the
+unicast raw-container workflow.
 
 ## Cleanup
 
