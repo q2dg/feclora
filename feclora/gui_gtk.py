@@ -5599,7 +5599,8 @@ class FecloraGTK:
                 return
             source_device = (
                 self.capture_devices[index]
-                if operation_id in {"clone_disk", "clone_partition"}
+                if operation_id in {"clone_disk", "clone_partition", "restore_proportional_disk"}
+                and index < len(getattr(self, "capture_devices", []))
                 else None
             )
             image_details = (
