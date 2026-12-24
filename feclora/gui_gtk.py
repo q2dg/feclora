@@ -572,7 +572,6 @@ class FecloraGTK:
             self.capture_workflow_hint.set_wrap(True)
             self.capture_workflow_hint.set_selectable(True)
             capture_row(summary_group, self.tr("cap_workflow_guidance"), self.capture_workflow_hint)
-            self._capture_family_changed(self.capture_family, None)
 
             source_group = capture_group(self.tr("cap_source_target_image"))
             self.capture_source = Gtk.DropDown.new_from_strings([self.tr("cap_loading_devices")])
@@ -675,6 +674,9 @@ class FecloraGTK:
             self.capture_result.set_wrap(True)
             self.capture_result.set_selectable(True)
             capture_row(execution_group, self.tr("cap_result"), self.capture_result)
+            self.capture_inventory_devices = []
+            self.capture_inventory = {}
+            self._capture_family_changed(self.capture_family, None)
 
             self.api.submit(
                 "inventory",
