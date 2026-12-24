@@ -395,7 +395,7 @@ class ImageManifest:
         roles = [item.role for item in artifacts]
         if image_type == "disk" and "partition-table" not in roles:
             raise ManifestValidationError("Disk image requires a partition-table artifact")
-        if image_type == "disk" and not ({"disk-image", "partition-image"} & set(roles)):
+        if image_type == "disk" and not ({"disk-image", "partition-image"} & set(roles)) and not (partitions and "boot-area" in roles):
             raise ManifestValidationError("Disk image requires at least one data artifact")
         if image_type == "partition" and "partition-image" not in roles:
             raise ManifestValidationError("Partition image requires a partition-image artifact")
