@@ -11,9 +11,9 @@ Separate four concepts:
 1. **Source scope:** whole disk, partition, logical volume or supported volume.
 2. **Image representation:** RAW, QCOW2, Partclone bundle or a supported filesystem-native stream.
 3. **Target:** physical block device, partition or virtual-disk file.
-4. **Guest preparation:** optional OS-level adaptation for a virtual machine.
+4. **Virtualization adaptation:** an optional, integrated stage when materializing a whole-disk image for a virtual machine.
 
-RAW, QCOW2 and Partclone are representations, not separate user workflows. P2V is virtual-disk materialization from a whole-disk image, optionally followed by guest preparation. It is not a separate capture format.
+RAW, QCOW2 and Partclone are representations, not separate user workflows. P2V is the materialization of a whole-disk image as a virtual disk, with optional guest adaptation as part of that same operation. It is not a separate capture format or independent guest-preparation product.
 
 ## User workflows
 
@@ -39,7 +39,7 @@ One workflow inspects the manifest, validates the selected target and dispatches
 - RAW to physical disk: direct block write.
 - QCOW2 to physical disk: convert/stream to RAW, then write.
 - Partclone bundle to physical disk: recreate layout, then restore each partition with its declared writer.
-- Any supported whole-disk image to virtual-disk file: materialize as RAW or QCOW2.
+- Any supported whole-disk image to virtual-disk file: materialize as RAW or QCOW2, optionally adapting the guest OS for virtual hardware.
 
 Do not hide QCOW2 images from physical-disk restore merely because the stored format differs from the target; convert them. Filter only genuinely incompatible targets.
 
@@ -92,7 +92,7 @@ Then recreate validated MBR/GPT layout, restore each partition using its matchin
 
 Initial scope: whole-disk restore without automatic partition/filesystem resizing. Growth, proportional layout changes and selective partition restore can follow later.
 
-## P2V and virtual-disk materialization
+## Virtual-disk materialization and guest adaptation
 
 Any supported whole-disk image can be materialized as a virtual disk:
 
@@ -102,9 +102,29 @@ Any supported whole-disk image can be materialized as a virtual disk:
 
 Virtual output must be self-contained. Reject backing files and external QCOW2 data-file dependencies unless Feclora explicitly packages and verifies them.
 
-**QCOW2 conversion is not guest preparation.** Firmware mode, bootloader, storage controller, VirtIO drivers, initramfs modules, network configuration and physical-hardware dependencies may affect boot. Initial virtual materialization must clearly state that it does not repair/adapt the guest OS. Any later guest-preparation phase must work on a disposable copy, report every change and never mutate the stored source image.
+Guest adaptation is not a separate capture/restore workflow. It is an optional stage inside **materialize virtual disk**, because its purpose is to make the resulting virtual disk suitable for the target virtual hardware. The integrated operation is:
 
-Remove the separate P2V capture workflow and its legacy sidecar contract. Expose virtual output as an action/destination on an existing whole-disk image.
+1. Select a whole-disk image and virtual-disk output (RAW or QCOW2).
+2. Inspect the guest OS, boot mode, bootloader, storage stack and relevant filesystem/volume configuration.
+3. Resolve the target virtual hardware profile, including firmware mode and storage controller.
+4. Apply the selected adaptation policy to a private working copy of the materialized disk.
+5. Validate the resulting disk and publish it atomically, with a report of detected conditions, changes, warnings and unsupported cases.
+
+Adaptation must be capability-based and OS-specific; do not imply universal Linux or Windows support. Adapters may, where supported and necessary, prepare initramfs contents, enable required storage drivers (including VirtIO where appropriate), adjust bootloader configuration and account for BIOS/UEFI requirements. Network identity/configuration and physical-hardware dependencies must be treated conservatively; do not make broad changes without an explicit, documented policy.
+
+The stored source image and its artifacts are immutable. Never perform guest adaptation in place. If adaptation fails or the guest is unsupported, do not silently label the result ready to boot: preserve the option to materialize an unmodified virtual disk and report why adaptation was skipped or failed.
+
+Keep result states distinct:
+
+- **Materialized:** a structurally valid virtual-disk file was produced.
+- **Guest-prepared:** supported adaptation steps completed and were validated.
+- **Boot-tested:** the guest actually booted successfully under a specified VM firmware and virtual-hardware configuration.
+
+Conversion, filesystem checks or static inspection alone must never be reported as proof of bootability. Boot testing is a separate verification step and must record the VM configuration and outcome.
+
+Expose adaptation policy as part of the virtual-disk materialization operation (for example, no adaptation versus supported automatic adaptation, with explicit confirmation for risky changes). Do not expose guest preparation as an unrelated standalone utility or require it for ordinary image capture and physical restore.
+
+Remove the separate P2V capture workflow and its legacy sidecar contract. Expose virtual output as an action on an existing whole-disk image, whether the source image was captured from a physical disk or another supported source.
 
 ## Shared implementation
 
@@ -115,7 +135,8 @@ All representations use:
 - One atomic publication mechanism.
 - One job/progress/cancellation/error model.
 - One restore planner and destructive-target confirmation flow.
-- Format-specific capture/restore adapters with explicit capabilities.
+- Format-specific capture/restore/materialization adapters with explicit capabilities.
+- A guest-adaptation interface invoked by virtual-disk materialization, with isolated working-copy semantics and explicit platform capabilities.
 
 Avoid parallel RAW, QCOW2, Partclone and P2V orchestration implementations where shared orchestration plus adapters suffice.
 
@@ -127,13 +148,13 @@ Avoid parallel RAW, QCOW2, Partclone and P2V orchestration implementations where
 4. Implement RAW, QCOW2 and per-partition Partclone/raw bundle capture adapters.
 5. Implement inspection, restore planning, compatibility checks and fidelity reporting.
 6. Implement physical restore adapters, including QCOW2-to-RAW.
-7. Implement virtual materialization from every supported whole-disk representation.
-8. Unify GTK into one Create Image and one Restore Image workflow; expose virtual-disk output from an image, not a separate P2V capture flow.
-9. Remove superseded pre-release formats, duplicate orchestration and P2V sidecars/APIs after internal callers and tests have moved.
-10. Design guest preparation separately with disposable-copy semantics and explicit platform support.
+7. Implement virtual-disk materialization from every supported whole-disk representation.
+8. Define the guest-adaptation interface and isolated working-copy pipeline; implement only explicitly supported OS adapters and report unsupported guests without destructive fallback.
+9. Unify GTK into one Create Image and one Restore Image workflow; expose virtual-disk materialization and its adaptation policy from a whole-disk image, not as a separate P2V capture flow.
+10. Remove superseded pre-release formats, duplicate orchestration and P2V sidecars/APIs after internal callers and tests have moved.
 
 ## Acceptance tests
 
 Cover schema validation, path traversal, malformed/overlapping ranges, missing/corrupt artifacts, interrupted publication, source changes during capture, cancellation, writer dispatch, GPT and DOS/MBR, BIOS and UEFI, 512-byte and 4Kn sectors where supported, EFI/FAT, NTFS, ext4, XFS, raw-only special/unknown partitions, encrypted containers, undersized/larger targets, physical restore to disposable block devices and bundle-to-RAW/QCOW2 materialization.
 
-A QCOW2 structural check or successful conversion does not prove guest boot. Record VM boot acceptance separately for firmware and virtual storage-controller combinations.
+Guest-adaptation tests must verify that the source image remains unchanged, working-copy isolation, capability detection, supported and unsupported OS handling, firmware/controller compatibility checks, failure behavior and accurate change reporting. A QCOW2 structural check or successful conversion does not prove guest boot. Record VM boot acceptance separately for firmware and virtual storage-controller combinations.
