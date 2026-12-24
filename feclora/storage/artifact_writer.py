@@ -64,6 +64,8 @@ def write_artifact(
     compression_executable: str | None = None,
     partition_id: str | None = None,
     filesystem: str | None = None,
+    source_offset_bytes: int | None = None,
+    source_length_bytes: int | None = None,
     chunk_size: int = _CHUNK_SIZE,
 ) -> ImageArtifact:
     """Stream source into a new artifact and atomically publish it.
@@ -92,6 +94,17 @@ def write_artifact(
         raise ArtifactWriteError("chunk_size must be a positive integer")
     if not hasattr(source, "read"):
         raise ArtifactWriteError("source must be a binary readable stream")
+    if (source_offset_bytes is None) != (source_length_bytes is None):
+        raise ArtifactWriteError("source range offset and length must be provided together")
+    if source_offset_bytes is not None and (
+        isinstance(source_offset_bytes, bool) or not isinstance(source_offset_bytes, int)
+        or source_offset_bytes < 0 or isinstance(source_length_bytes, bool)
+        or not isinstance(source_length_bytes, int) or source_length_bytes <= 0
+        or role != "boot-area" or image_format != "raw"
+    ):
+        raise ArtifactWriteError("source ranges require a positive raw boot-area range")
+    if role == "boot-area" and source_offset_bytes is None:
+        raise ArtifactWriteError("boot-area artifacts require an explicit source range")
 
     directory_path = os.fspath(directory)
     try:
@@ -239,6 +252,8 @@ def write_artifact(
             partition_id=partition_id,
             filesystem=filesystem,
             compression_level=compression_level,
+            source_offset_bytes=source_offset_bytes,
+            source_length_bytes=source_length_bytes,
         )
     except ArtifactWriteError:
         raise
