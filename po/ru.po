@@ -1167,6 +1167,14 @@ msgstr "Не удалось сохранить файл: "
 msgid "image_empty_directory"
 msgstr "(пустой каталог)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Активируйте каталог, чтобы открыть его, или файл, чтобы выбрать его для загрузки."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Файл выбран. Используйте «Загрузить», чтобы безопасно сохранить его."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Извлечь раздел как образ"
