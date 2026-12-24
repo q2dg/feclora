@@ -5,9 +5,9 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed source baseline:** [`b66acae59da7c12281bf4e315f0f1e689e16c8a7`](https://github.com/q2dg/feclora/commit/b66acae59da7c12281bf4e315f0f1e689e16c8a7)
+- **Reviewed source baseline:** [`b53858ffe13eadefa8d87315530f06689740837e`](https://github.com/q2dg/feclora/commit/b53858ffe13eadefa8d87315530f06689740837e)
 - **Review date:** 2026-12-24
-- **Confirmed defects found across the recorded passes:** seventeen documentation, integration and maintainability defects; all have corrections committed directly to `main`.
+- **Confirmed defects found across the recorded passes:** eighteen documentation, integration and maintainability defects; all have corrections committed directly to `main`.
 - **Open, actionable findings:** none confirmed in the inspected scope. This is not a claim of exhaustive formal verification; owner-run ISO, hardware, firmware and multi-host network acceptance remains separate.
 
 A finding is recorded as a defect only when there is a specific affected path, a credible failure mode, and evidence sufficient to distinguish it from an intentional design choice. Hypotheses that lack a concrete reproducer or code path are not promoted to findings.
@@ -40,10 +40,18 @@ A finding is recorded as a defect only when there is a specific affected path, a
 - **AUD-2026-015 — Direct-operation parameter validation was duplicated before and after acquiring the storage lock.** `_run_operation()` validated the same action allowlist and exact parameter set that `_run_operation_locked()` immediately repeated. The second pass added no protection: the request object is local to the API call, and the locked helper has only the single validated caller. Keeping two copies created a drift risk and unnecessary validation work. **Status: fixed** in [`6905943`](https://github.com/q2dg/feclora/commit/69059433020500f918b6832577eb60aebccde869): the locked helper now documents that it receives an already-validated request. A regression test asserts validation remains centralized in [`656a5ab`](https://github.com/q2dg/feclora/commit/656a5ab8e9917e1bad9baa72caae95cd38ae15ef).
 - **AUD-2026-016 — An obsolete synchronous operation runner was unreachable from the privileged API, while its test exercised only that dead path.** `dispatch()` sends local operation actions to `_submit_local_operation()` and the systemd worker; no production call site invoked `_run_operation()` or `_run_operation_locked()`. The test `test_partition_extraction_runs_through_the_durable_local_journal` imported the obsolete helper directly and therefore did not verify the actual dispatch path. **Status: fixed** in [`355b770`](https://github.com/q2dg/feclora/commit/355b770ae0e2e55d120da775040e686f2d32159f): both unused helpers and the misleading test were removed, and the replacement test asserts that partition extraction is submitted to the real durable local-operation queue. This also eliminates the redundant duplicate validation described in AUD-2026-015.
 - **AUD-2026-017 — GTK retained an unused navigation callback wrapper.** `FecloraGTK._select_placeholder()` only forwarded to `_select_page()` and had no call site, leaving a stale method from an earlier navigation implementation. **Status: fixed** in [`b66acae`](https://github.com/q2dg/feclora/commit/b66acae59da7c12281bf4e315f0f1e689e16c8a7): the unused wrapper was removed; all active navigation rows connect directly to `_select_page()`.
+- **AUD-2026-018 — Feature traceability overstated Live reboot recovery and translation review status.** `docs/FEATURE-TRACEABILITY.md` still called the local operation lifecycle “durable” without the Live-session boundary and listed “reboot recovery” as owner acceptance, although the default `/var/lib/feclora` overlay is lost on reboot. It also described all catalog entries as authored despite ten machine-generated catalogs awaiting native-speaker review. **Status: fixed** in [`babf3fb`](https://github.com/q2dg/feclora/commit/babf3fbe180d2f1d0c8f8ae577dcfbe1d0fa7925) and [`b53858f`](https://github.com/q2dg/feclora/commit/b53858ffe13eadefa8d87315530f06689740837e): the traceability index now distinguishes process lifetime from reboot persistence and non-empty catalog completeness from linguistic review.
 
 ### Pending observations
 
-None currently documented as actionable. A general desire to re-check an area is not, by itself, a finding. If a later pass identifies a concrete race, invariant violation, missing test, or reproducible failure, add an entry here with:
+No additional confirmed code defect is currently established in the inspected scope. The following are genuine incomplete quality/acceptance items, not confirmed implementation defects:
+
+- Ten catalogs are documented as machine-generated and still need native-speaker linguistic review. The repository does not yet name those ten locale IDs in one stable review list; record the IDs and review outcomes before treating translation quality as accepted.
+- Arabic RTL is selectable, but visual acceptance remains pending. Visual review of all 25 locales is also an owner-run task.
+- GTK CI coverage includes source/contract regression tests and the QEMU first-frame smoke check; it does not exercise the complete interactive GTK navigation and Weston keyboard-layout application under a live compositor. The owner-run checklist covers that end-to-end acceptance.
+- The published site was built and its routes were checked by the Pages workflow. An independent fetch of the public URL from this audit environment was unavailable, so the workflow's deployment/route checks are the available publication evidence.
+
+A general desire to re-check an area is not, by itself, a finding. If a later pass identifies a concrete race, invariant violation, missing test, or reproducible failure, add an entry here with:
 - a stable identifier (for example, `AUD-YYYY-NNN`);
 - affected files and symbols;
 - the triggering conditions and impact;
@@ -86,6 +94,7 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-24 · `656a5ab` | Direct-operation parameter schema and storage-lock boundary | Found and fixed AUD-2026-015: removed an identical second validation pass from the locked helper and added a regression check that the schema remains centralized. |
 | 2026-12-24 · `39d1f12` | API operation call graph and regression-test reachability | Found and fixed AUD-2026-016: removed the unreachable synchronous runner and replaced its dead-path test with a dispatch-to-queue regression test. |
 | 2026-12-24 · `b66acae` | GTK private callback reachability | Found and fixed AUD-2026-017: removed the unreferenced navigation wrapper; active sidebar rows already call the real page selector directly. |
+| 2026-12-24 · `b53858f` | Feature traceability cross-check against Live persistence and gettext review state | Found and fixed AUD-2026-018: clarified that default Live journals are lost on reboot and that ten machine-generated catalogs still need native review. |
 | 2026-12-24 · `a4fd269` | Generated manifest/PXE/layout invariants, DeploymentJob↔PXE schema contract, feature traceability and exact-head CI | No additional defect confirmed in the new tests or referenced contracts. The new deterministic input corpus and cross-component contract tests pass in Project validation; CodeQL, documentation link audit and Pages deployment also pass on this exact commit. |
 
 ## CI and verification evidence
