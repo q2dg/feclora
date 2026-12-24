@@ -4030,6 +4030,34 @@ GTK_MESSAGES = {
         "validation_result": "Resultat de la validació",
     },
 }
+KEYBOARD_FEEDBACK_TRANSLATIONS = {
+    "en": {"keyboard_tty_only": "The graphical Wayland keyboard remains unchanged.", "wayland_restart_requested": "Wayland keyboard configured. Restarting the graphical session…"},
+    "es": {"keyboard_tty_only": "La distribución del teclado gráfico Wayland no ha cambiado.", "wayland_restart_requested": "Distribución Wayland configurada. Reiniciando la sesión gráfica…"},
+    "ca": {"keyboard_tty_only": "La distribució del teclat gràfic Wayland no ha canviat.", "wayland_restart_requested": "Distribució Wayland configurada. Reiniciant la sessió gràfica…"},
+    "gl": {"keyboard_tty_only": "O teclado gráfico Wayland non cambiou.", "wayland_restart_requested": "Teclado Wayland configurado. Reiniciando a sesión gráfica…"},
+    "eu": {"keyboard_tty_only": "Waylandeko teklatu grafikoa ez da aldatu.", "wayland_restart_requested": "Waylandeko teklatua konfiguratu da. Saio grafikoa berrabiarazten…"},
+    "fr": {"keyboard_tty_only": "Le clavier graphique Wayland n’a pas été modifié.", "wayland_restart_requested": "Clavier Wayland configuré. Redémarrage de la session graphique…"},
+    "de": {"keyboard_tty_only": "Die grafische Wayland-Tastaturbelegung bleibt unverändert.", "wayland_restart_requested": "Wayland-Tastatur konfiguriert. Grafische Sitzung wird neu gestartet…"},
+    "it": {"keyboard_tty_only": "La tastiera grafica Wayland non è stata modificata.", "wayland_restart_requested": "Tastiera Wayland configurata. Riavvio della sessione grafica…"},
+    "pt": {"keyboard_tty_only": "A disposição do teclado gráfico Wayland não foi alterada.", "wayland_restart_requested": "Teclado Wayland configurado. A reiniciar a sessão gráfica…"},
+    "pt_BR": {"keyboard_tty_only": "O layout do teclado gráfico Wayland não foi alterado.", "wayland_restart_requested": "Teclado Wayland configurado. Reiniciando a sessão gráfica…"},
+    "zh_CN": {"keyboard_tty_only": "Wayland 图形界面的键盘布局未更改。", "wayland_restart_requested": "Wayland 键盘已配置。正在重新启动图形会话…"},
+    "pl": {"keyboard_tty_only": "Układ klawiatury graficznej Wayland nie został zmieniony.", "wayland_restart_requested": "Skonfigurowano klawiaturę Wayland. Ponowne uruchamianie sesji graficznej…"},
+    "nl": {"keyboard_tty_only": "De grafische Wayland-toetsenbordindeling is niet gewijzigd.", "wayland_restart_requested": "Wayland-toetsenbord ingesteld. De grafische sessie wordt opnieuw gestart…"},
+    "ko": {"keyboard_tty_only": "Wayland 그래픽 키보드 배열은 변경되지 않았습니다.", "wayland_restart_requested": "Wayland 키보드를 설정했습니다. 그래픽 세션을 다시 시작합니다…"},
+    "el": {"keyboard_tty_only": "Το γραφικό πληκτρολόγιο Wayland δεν άλλαξε.", "wayland_restart_requested": "Το πληκτρολόγιο Wayland ρυθμίστηκε. Επανεκκίνηση της γραφικής συνεδρίας…"},
+    "cs": {"keyboard_tty_only": "Rozložení grafické klávesnice Wayland se nezměnilo.", "wayland_restart_requested": "Klávesnice Wayland je nastavena. Grafická relace se restartuje…"},
+    "sv": {"keyboard_tty_only": "Det grafiska Wayland-tangentbordet är oförändrat.", "wayland_restart_requested": "Wayland-tangentbordet har konfigurerats. Den grafiska sessionen startas om…"},
+    "fi": {"keyboard_tty_only": "Graafisen Wayland-näppäimistön asettelu ei muuttunut.", "wayland_restart_requested": "Wayland-näppäimistö on määritetty. Graafinen istunto käynnistetään uudelleen…"},
+    "hu": {"keyboard_tty_only": "A Wayland grafikus billentyűzetkiosztása nem változott.", "wayland_restart_requested": "A Wayland-billentyűzet beállítva. A grafikus munkamenet újraindul…"},
+    "bg": {"keyboard_tty_only": "Графичната клавиатурна подредба на Wayland не е променена.", "wayland_restart_requested": "Клавиатурата на Wayland е конфигурирана. Графичната сесия се рестартира…"},
+    "nb_NO": {"keyboard_tty_only": "Det grafiske Wayland-tastaturoppsettet er uendret.", "wayland_restart_requested": "Wayland-tastaturet er konfigurert. Den grafiske økten startes på nytt…"},
+    "ru": {"keyboard_tty_only": "Графическая раскладка клавиатуры Wayland не изменена.", "wayland_restart_requested": "Клавиатура Wayland настроена. Перезапуск графического сеанса…"},
+    "tr": {"keyboard_tty_only": "Wayland grafik klavye düzeni değiştirilmedi.", "wayland_restart_requested": "Wayland klavyesi yapılandırıldı. Grafik oturumu yeniden başlatılıyor…"},
+    "ar": {"keyboard_tty_only": "لم يتغير تخطيط لوحة المفاتيح الرسومية في Wayland.", "wayland_restart_requested": "تم إعداد لوحة مفاتيح Wayland. جارٍ إعادة تشغيل الجلسة الرسومية…"},
+    "ja": {"keyboard_tty_only": "Wayland のグラフィカルキーボード配列は変更されていません。", "wayland_restart_requested": "Wayland キーボードを設定しました。グラフィカルセッションを再起動しています…"},
+}
+
 # Preserve only authored translations before the runtime English fallback is merged.
 # The gettext exporter uses this source map so a fallback can never be mistaken for
 # a completed translation in another locale.
@@ -4037,6 +4065,8 @@ TRANSLATION_SOURCES = {code: {} for _label, code in LANGUAGES}
 for _code, _messages in MESSAGES.items():
     TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 for _code, _messages in GTK_MESSAGES.items():
+    TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
+for _code, _messages in KEYBOARD_FEEDBACK_TRANSLATIONS.items():
     TRANSLATION_SOURCES.setdefault(_code, {}).update(_messages)
 
 # All 25 supported locales have complete gettext catalogs and are exposed
@@ -4050,4 +4080,6 @@ for _code, _messages in MESSAGES.items():
         **_messages,
         **GTK_MESSAGES.get(_code, {}),
     }
+for _code, _messages in KEYBOARD_FEEDBACK_TRANSLATIONS.items():
+    MESSAGES[_code].update(_messages)
 del _code, _messages

@@ -3935,3 +3935,11 @@ msgstr "KONTUZ: helburuko datuak gainidatziko dira."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Berrespen esaldia"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Waylandeko teklatu grafikoa ez da aldatu."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Waylandeko teklatua konfiguratu da. Saio grafikoa berrabiarazten…"

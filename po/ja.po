@@ -3935,3 +3935,11 @@ msgstr "警告：宛先のデータは上書きされます。"
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "確認フレーズ"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Wayland のグラフィカルキーボード配列は変更されていません。"
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland キーボードを設定しました。グラフィカルセッションを再起動しています…"

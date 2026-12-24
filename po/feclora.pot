@@ -3823,3 +3823,11 @@ msgstr ""
 #. English source: Step {step} of {total}
 msgid "remote_job_wizard_step_counter"
 msgstr ""
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "The graphical Wayland keyboard remains unchanged."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland keyboard configured. Restarting the graphical session…"

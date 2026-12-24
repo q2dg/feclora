@@ -3935,3 +3935,11 @@ msgstr "FIGYELEM: a céladatok felül lesznek írva."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Megerősítő kifejezés"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "A Wayland grafikus billentyűzetkiosztása nem változott."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "A Wayland-billentyűzet beállítva. A grafikus munkamenet újraindul…"

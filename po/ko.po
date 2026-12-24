@@ -3935,3 +3935,11 @@ msgstr "경고: 대상 데이터가 덮어써집니다."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "확인 문구"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Wayland 그래픽 키보드 배열은 변경되지 않았습니다."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland 키보드를 설정했습니다. 그래픽 세션을 다시 시작합니다…"

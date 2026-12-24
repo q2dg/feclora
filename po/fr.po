@@ -3935,3 +3935,11 @@ msgstr "ATTENTION : les données de destination seront écrasées."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Phrase de confirmation"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Le clavier graphique Wayland n’a pas été modifié."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Clavier Wayland configuré. Redémarrage de la session graphique…"

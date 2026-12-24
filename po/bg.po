@@ -3935,3 +3935,11 @@ msgstr "ВНИМАНИЕ: данните в целта ще бъдат през�
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Фраза за потвърждение"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Графичната клавиатурна подредба на Wayland не е променена."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Клавиатурата на Wayland е конфигурирана. Графичната сесия се рестартира…"

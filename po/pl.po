@@ -3935,3 +3935,11 @@ msgstr "OSTRZEŻENIE: dane docelowe zostaną nadpisane."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Fraza potwierdzająca"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Układ klawiatury graficznej Wayland nie został zmieniony."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Skonfigurowano klawiaturę Wayland. Ponowne uruchamianie sesji graficznej…"

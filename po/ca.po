@@ -3935,3 +3935,11 @@ msgstr "ATENCIÓ: se sobreescriuran les dades de la destinació."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Frase de confirmació"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "La distribució del teclat gràfic Wayland no ha canviat."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Distribució Wayland configurada. Reiniciant la sessió gràfica…"

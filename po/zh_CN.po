@@ -3935,3 +3935,11 @@ msgstr "警告：目标数据将被覆盖。"
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "确认短语"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Wayland 图形界面的键盘布局未更改。"
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland 键盘已配置。正在重新启动图形会话…"

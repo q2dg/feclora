@@ -3935,3 +3935,11 @@ msgstr "WARNUNG: Die Zieldaten werden überschrieben."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Bestätigungsphrase"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Die grafische Wayland-Tastaturbelegung bleibt unverändert."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland-Tastatur konfiguriert. Grafische Sitzung wird neu gestartet…"

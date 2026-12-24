@@ -3935,3 +3935,11 @@ msgstr "ATTENZIONE: i dati della destinazione verranno sovrascritti."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Frase di conferma"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "La tastiera grafica Wayland non è stata modificata."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Tastiera Wayland configurata. Riavvio della sessione grafica…"

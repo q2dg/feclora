@@ -3935,3 +3935,11 @@ msgstr "VAROVÁNÍ: data v cíli budou přepsána."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Potvrzovací fráze"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Rozložení grafické klávesnice Wayland se nezměnilo."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Klávesnice Wayland je nastavena. Grafická relace se restartuje…"

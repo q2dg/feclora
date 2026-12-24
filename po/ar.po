@@ -3935,3 +3935,11 @@ msgstr "تحذير: ستتم الكتابة فوق بيانات الوجهة."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "عبارة التأكيد"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "لم يتغير تخطيط لوحة المفاتيح الرسومية في Wayland."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "تم إعداد لوحة مفاتيح Wayland. جارٍ إعادة تشغيل الجلسة الرسومية…"

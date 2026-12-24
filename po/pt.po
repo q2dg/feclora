@@ -3935,3 +3935,11 @@ msgstr "AVISO: os dados do destino serão substituídos."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Frase de confirmação"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "A disposição do teclado gráfico Wayland não foi alterada."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Teclado Wayland configurado. A reiniciar a sessão gráfica…"

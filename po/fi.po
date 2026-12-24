@@ -3935,3 +3935,11 @@ msgstr "VAROITUS: kohteen tiedot korvataan."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Vahvistuslause"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Graafisen Wayland-näppäimistön asettelu ei muuttunut."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland-näppäimistö on määritetty. Graafinen istunto käynnistetään uudelleen…"

@@ -3935,3 +3935,11 @@ msgstr "ВНИМАНИЕ: данные на целевом устройстве 
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Фраза подтверждения"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Графическая раскладка клавиатуры Wayland не изменена."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Клавиатура Wayland настроена. Перезапуск графического сеанса…"

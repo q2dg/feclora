@@ -3935,3 +3935,11 @@ msgstr "ADVARSEL: data på målet vil bli overskrevet."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Bekreftelsesfrase"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "Det grafiske Wayland-tastaturoppsettet er uendret."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland-tastaturet er konfigurert. Den grafiske økten startes på nytt…"

@@ -3935,3 +3935,11 @@ msgstr "WAARSCHUWING: doelgegevens worden overschreven."
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "Bevestigingszin"
+
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "De grafische Wayland-toetsenbordindeling is niet gewijzigd."
+
+#. English source: Wayland keyboard configured. Restarting the graphical session…
+msgid "wayland_restart_requested"
+msgstr "Wayland-toetsenbord ingesteld. De grafische sessie wordt opnieuw gestart…"
