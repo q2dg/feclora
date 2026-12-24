@@ -1924,6 +1924,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
+    def test_remote_job_visual_builder_writes_parseable_json_with_real_newline(self):
+        changed = ast.get_source_segment(self.source, self.methods["_remote_job_form_changed"])
+        create = ast.get_source_segment(self.source, self.methods["_create_remote_job_from_form"])
+        self.assertIn('json.dumps(payload, ensure_ascii=False, indent=2) + "\\n"', changed)
+        self.assertIn('json.dumps(job, ensure_ascii=False, indent=2) + "\\n"', create)
+        self.assertNotIn('indent=2) + "\\\\n"', changed)
+        self.assertNotIn('indent=2) + "\\\\n"', create)
+
     def test_remote_jobs_page_uses_visual_builder_with_advanced_json_fallback(self):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         self.assertIn("self.remote_job_form = {}", page)
