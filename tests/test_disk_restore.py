@@ -272,5 +272,60 @@ class DiskRestoreTests(unittest.TestCase):
             self.assertEqual(os.listdir(local_stage), [])
 
 
+    def test_restores_raw_partition_bundle_through_verified_disk_materialization(self):
+        import json
+        pieces = {
+            "table.sfdisk": b"label: dos\\n",
+            "before.raw": b"B" * 512,
+            "partition.raw": b"P" * 1024,
+            "after.raw": b"A" * 2560,
+        }
+        for filename, payload in pieces.items():
+            with open(os.path.join(self.temp.name, filename), "wb") as stream:
+                stream.write(payload)
+        manifest = {
+            "schema_version": 1, "image_id": "bundle-image", "image_type": "disk",
+            "source_size_bytes": 4096, "logical_sector_size": 512,
+            "partition_table": "mbr",
+            "partitions": [{"number": 1, "start_lba": 1, "size_lba": 2, "type": "83"}],
+            "artifacts": [
+                {"filename": "table.sfdisk", "role": "partition-table", "format": "raw",
+                 "compression": "none", "size_bytes": len(pieces["table.sfdisk"]),
+                 "sha256": hashlib.sha256(pieces["table.sfdisk"]).hexdigest()},
+                {"filename": "before.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 512,
+                 "sha256": hashlib.sha256(pieces["before.raw"]).hexdigest(),
+                 "source_offset_bytes": 0, "source_length_bytes": 512},
+                {"filename": "partition.raw", "role": "partition-image", "format": "raw",
+                 "compression": "none", "size_bytes": 1024,
+                 "sha256": hashlib.sha256(pieces["partition.raw"]).hexdigest(),
+                 "partition_id": "p1"},
+                {"filename": "after.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 2560,
+                 "sha256": hashlib.sha256(pieces["after.raw"]).hexdigest(),
+                 "source_offset_bytes": 1536, "source_length_bytes": 2560},
+            ],
+        }
+        with open(self.manifest, "w", encoding="utf-8") as stream:
+            json.dump(manifest, stream)
+        expected = pieces["before.raw"] + pieces["partition.raw"] + pieces["after.raw"]
+        processes = []
+        def factory(*args, **kwargs):
+            proc = FakeProcess(expected)
+            processes.append(proc)
+            return proc
+        result = restore_disk(
+            self.manifest, self.temp.name, "/dev/fake",
+            confirmation="ERASE /dev/fake", executables=self.executables,
+            device_validator=lambda _path: True,
+            runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\\n"),
+            target_safety_check=lambda _path: None, effective_uid=lambda: 0,
+            popen_factory=factory,
+        )
+        self.assertEqual(result.image_id, "bundle-image")
+        self.assertEqual(processes[0].stdin.getvalue(), expected)
+        self.assertEqual(len(processes), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
