@@ -2329,29 +2329,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 age_recipients_file=recipients_file if encrypt else None,
             )
         result = {"image_id": manifest.image_id, "image_type": manifest.image_type}
-    elif action == "capture_stratis_filesystem":
-        from feclora.storage.inventory import collect_inventory
-        from feclora.storage.stratis_filesystem_image_capture import capture_stratis_filesystem_image
-        source = _device(params["source"], "source")
-        image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
-        compression = _text(params, "compression", pattern=r"(?:none|gzip|xz|zstd|lz4)")
-        encrypt = params["encrypt"]
-        if not isinstance(encrypt, bool):
-            raise APIError("encrypt must be a boolean value")
-        security = _security_material()
-        if encrypt and not security["age_encryption_available"]:
-            raise APIError("initialize Feclora security keys before enabling age encryption")
-        recipients_file = _capture_material()
-        inventory = collect_inventory()
-        with _operation_repository_context(
-            params, write=True, create_local=True, upload_image_id=image_id,
-        ) as repository:
-            manifest = capture_stratis_filesystem_image(
-                source, image_id, repository, inventory,
-                compression=compression, progress_callback=_progress,
-                age_recipients_file=recipients_file if encrypt else None,
-            )
-        result = {"image_id": manifest.image_id, "image_type": manifest.image_type}
     elif action == "capture_logical_volume":
         from feclora.storage.inventory import collect_inventory
         from feclora.storage.logical_volume_image_capture import capture_logical_volume_image
