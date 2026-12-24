@@ -231,6 +231,10 @@ msgstr "DeploymentJob은 JSON 객체여야 합니다."
 msgid "cap_description"
 msgstr "로컬 캡처, 복원 및 복제 작업입니다. 파괴적 쓰기에는 대상에 대한 정확한 확인이 필요합니다."
 
+#. English source: Workflow guidance
+msgid "cap_workflow_guidance"
+msgstr "Workflow guidance"
+
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
 msgstr "Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted."
