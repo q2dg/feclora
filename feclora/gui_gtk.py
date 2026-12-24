@@ -4547,9 +4547,14 @@ class FecloraGTK:
     def _update_capture_image_options(self) -> None:
         operation_id = capture_operation_id(self.capture_kind.get_selected())
         expected_type = {
-            8: "disk", 9: "partition", 10: "logical_volume",
-            13: "stratis_filesystem", 14: "disk", 15: "disk", 16: "disk",
-        }.get(kind)
+            "restore_disk": "disk",
+            "restore_partition": "partition",
+            "restore_logical_volume": "logical_volume",
+            "restore_stratis_filesystem": "stratis_filesystem",
+            "restore_proportional_disk": "disk",
+            "build_recovery_iso": "disk",
+            "build_deployment_bundle": "disk",
+        }.get(operation_id)
         previous_id = None
         current = getattr(self, "capture_selectable_images", [])
         selected = self.capture_image_select.get_selected()
@@ -4865,7 +4870,7 @@ class FecloraGTK:
                     self.capture_result.set_text(self.tr("cap_image_type_mismatch"))
                     return
                 expected = "ERASE " + target
-                action = {8: "restore_disk", 9: "restore_partition", 10: "restore_logical_volume", 13: "restore_stratis_filesystem", 16: "restore_proportional_disk"}[kind]
+                action = {"restore_disk": "restore_disk", "restore_partition": "restore_partition", "restore_logical_volume": "restore_logical_volume", "restore_stratis_filesystem": "restore_stratis_filesystem", "restore_proportional_disk": "restore_proportional_disk"}[operation_id]
                 params = {"image_id": image["image_id"], "target": target, "confirmation": confirmation}
                 if operation_id == "restore_proportional_disk":
                     if index >= len(getattr(self, "capture_devices", [])):
