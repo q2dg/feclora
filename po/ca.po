@@ -1167,6 +1167,14 @@ msgstr "No s'ha pogut desar el fitxer: "
 msgid "image_empty_directory"
 msgstr "(directori buit)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Activa un directori per obrir-lo o un fitxer per seleccionar-lo i baixar-lo."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Fitxer seleccionat. Prem Baixa per desar-lo de manera segura."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Extreu la partició com a imatge"
