@@ -250,7 +250,8 @@ def configure_wayland_keyboard(params: dict[str, Any], *, runner=None) -> dict[s
         "language": language,
         "xkb_layout": xkb_layout,
         "xkb_variant": xkb_variant,
-        "wayland_applied": True,
+        "wayland_configured": True,
+        "wayland_applied": False,
         "restart_requested": True,
         "persistent": False,
     }
