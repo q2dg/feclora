@@ -29,7 +29,7 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
             "02:00:00:00:00:01", "02:00:00:00:00:02",
         ])
         self.assertEqual(answer["target_bindings"]["02:00:00:00:00:02"],
-                         {"wwn": None, "serial": "disk-2", "partuuid": None})
+                         {"wwn": None, "serial": "disk-2"})
         self.assertEqual(answer["transport"], "multicast")
         self.assertEqual(answer["start_policy"], "automatic")
         self.assertTrue(answer["confirm_destructive"])
