@@ -1167,6 +1167,14 @@ msgstr "Soubor se nepodařilo uložit: "
 msgid "image_empty_directory"
 msgstr "(prázdný adresář)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Aktivujte adresář pro jeho otevření nebo soubor pro výběr ke stažení."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Soubor je vybrán. Bezpečně jej uložíte tlačítkem Stáhnout."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Extrahovat oddíl jako obraz"
