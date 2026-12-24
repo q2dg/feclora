@@ -3097,29 +3097,7 @@ def _run_operation(action: str, params: dict[str, Any]) -> dict[str, Any]:
 
 
 def _run_operation_locked(action: str, params: dict[str, Any]) -> dict[str, Any]:
-    operation_fields = {
-        "capture_disk": {"source", "image_id", "compression", "encrypt", "repository_id"},
-        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id"},
-        "recover_disk": {"source", "image_id", "retry_passes", "resume", "repository_id"},
-        "finalize_recovery": {"job_id", "repository_id"},
-        "restore_disk": {"image_id", "target", "confirmation", "repository_id"},
-        "restore_partition": {"image_id", "target", "confirmation", "repository_id"},
-        "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
-        "clone_disk": {"source", "target", "confirmation"},
-        "clone_disk_batch": {"source", "targets", "confirmation"},
-        "clone_partition": {"source", "target", "confirmation"},
-        "extract_partition_image": {"image_id", "selector", "repository_id"},
-        "export_p2v_s3": {"image_id", "source_repository_id", "destination_repository_id"},
-    }
-    if action not in operation_fields:
-        raise APIError("operation parameters do not match the selected operation")
-    allowed_params = operation_fields[action]
-    if action == "export_p2v_s3":
-        accepted_params = (allowed_params, allowed_params - {"destination_repository_id"})
-    else:
-        accepted_params = (allowed_params, allowed_params - {"repository_id"})
-    if set(params) not in accepted_params:
-        raise APIError("operation parameters do not match the selected operation")
+    """Run an already-validated operation while the storage lock is held."""
     from feclora.storage.operation_log import operation_record
 
     target = params.get("target") or params.get("source") or params.get("image_id") or "unspecified"
