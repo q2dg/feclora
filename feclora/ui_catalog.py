@@ -1997,6 +1997,8 @@ GTK_MESSAGES = {
         "image_download_error_prefix": "Could not download file: ",
         "image_download_save_failed_prefix": "Could not save file: ",
         "image_empty_directory": "(empty directory)",
+        "image_entry_activation_hint": "Activate a directory to open it, or a file to select it for download.",
+        "image_file_selected": "File selected. Use Download to save it safely.",
         "image_extract_partition": "Extract partition as image",
         "image_extract_readonly": "Extraction does not support read-only repositories.",
         "image_extract_remote_unverified": "Extraction to a file repository requires a verified mount and identity.",
