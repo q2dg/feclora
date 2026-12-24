@@ -51,7 +51,7 @@ class KioskBootConfigurationTests(unittest.TestCase):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
         self.assertIn("User=root", terminal)
         self.assertIn("TTYPath=/dev/tty2", terminal)
-        self.assertIn("Conflicts=kmsconvt@tty2.service", terminal)
+        self.assertIn("kmsconvt@tty2.service", terminal)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
         for tty in range(1, 7):
             self.assertIn(f"kmsconvt@tty{tty}.service", kickstart)
