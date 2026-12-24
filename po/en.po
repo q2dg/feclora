@@ -237,7 +237,7 @@ msgstr "Workflow guidance"
 
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
-msgstr "Reads the whole disk into one manifest-backed image set. Supported filesystems use Partclone; unsupported partitions and disk gaps are preserved as RAW. Compression and age encryption are supported."
+msgstr "Reads a whole disk as RAW, QCOW2 or a Partclone bundle. RAW supports optional compression and age encryption; QCOW2 is self-contained; bundles use Partclone for supported filesystems and RAW for unsupported partitions and disk gaps."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
