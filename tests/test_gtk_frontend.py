@@ -159,6 +159,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._keyboard_preferences_loaded = True", accepted)
         self.assertIn("self.continue_button.set_sensitive(True)", accepted)
 
+    def test_keyboard_feedback_discloses_that_wayland_is_unchanged(self):
+        applied = ast.get_source_segment(self.source, self.methods["_keyboard_layout_applied"])
+        continued = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
+        self.assertIn('self.tr("keyboard_tty_only")', applied)
+        self.assertIn('self.tr("keyboard_tty_only")', continued)
+
     def test_initial_keyboard_query_does_not_overwrite_manual_selection(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
