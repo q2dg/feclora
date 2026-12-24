@@ -229,7 +229,7 @@ msgstr "DeploymentJob debe ser un objeto JSON."
 
 #. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
 msgid "cap_description"
-msgstr "Captura, restauración y clonación local. Las escrituras destructivas exigen confirmar exactamente el destino."
+msgstr "Captura, restauración y clonación local. Para clonar entre nodos, desplegar por multicast y arrancar clientes PXE, utiliza Tareas remotas e Historial de despliegues. Las escrituras destructivas exigen confirmar exactamente el destino."
 
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
