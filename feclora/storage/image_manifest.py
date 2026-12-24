@@ -251,6 +251,65 @@ class ImageArtifact:
 
 
 @dataclass(frozen=True)
+class PartitionLayoutEntry:
+    """Normalized partition geometry and identity within a whole-disk image."""
+
+    number: int
+    start_lba: int
+    size_lba: int
+    type: str
+    unique_id: str | None = None
+    name: str | None = None
+    flags: tuple[str, ...] = ()
+    filesystem: str | None = None
+
+    @classmethod
+    def from_dict(cls, value: dict[str, Any]) -> "PartitionLayoutEntry":
+        if not isinstance(value, dict):
+            raise ManifestValidationError("Each partition layout entry must be an object")
+        allowed = {"number", "start_lba", "size_lba", "type", "unique_id", "name", "flags", "filesystem"}
+        unknown = set(value) - allowed
+        missing = {"number", "start_lba", "size_lba", "type"} - set(value)
+        if unknown:
+            raise ManifestValidationError(f"Unknown partition layout fields: {', '.join(sorted(unknown))}")
+        if missing:
+            raise ManifestValidationError(f"Missing partition layout fields: {', '.join(sorted(missing))}")
+        number, start, size = value["number"], value["start_lba"], value["size_lba"]
+        if isinstance(number, bool) or not isinstance(number, int) or number < 1:
+            raise ManifestValidationError("Partition number must be a positive integer")
+        if isinstance(start, bool) or not isinstance(start, int) or start < 0:
+            raise ManifestValidationError("Partition start_lba must be a non-negative integer")
+        if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
+            raise ManifestValidationError("Partition size_lba must be a positive integer")
+        part_type = value["type"]
+        if not isinstance(part_type, str) or not part_type or len(part_type) > 128 or any(ord(ch) < 32 for ch in part_type):
+            raise ManifestValidationError("Partition type must be a short non-empty string")
+        normalized = {}
+        for key in ("unique_id", "name", "filesystem"):
+            item = value.get(key)
+            if item is not None and (not isinstance(item, str) or len(item) > 256 or any(ord(ch) < 32 for ch in item)):
+                raise ManifestValidationError(f"Partition {key} must be a string of at most 256 printable characters")
+            normalized[key] = item
+        flags = value.get("flags", [])
+        if not isinstance(flags, list) or any(
+            not isinstance(flag, str) or not flag or len(flag) > 64 or any(ord(ch) < 32 for ch in flag)
+            for flag in flags
+        ) or len(set(flags)) != len(flags):
+            raise ManifestValidationError("Partition flags must be a list of unique short strings")
+        return cls(number, start, size, part_type, normalized["unique_id"], normalized["name"], tuple(flags), normalized["filesystem"])
+
+    def to_dict(self) -> dict[str, Any]:
+        result = {"number": self.number, "start_lba": self.start_lba, "size_lba": self.size_lba, "type": self.type}
+        for key in ("unique_id", "name", "filesystem"):
+            value = getattr(self, key)
+            if value is not None:
+                result[key] = value
+        if self.flags:
+            result["flags"] = list(self.flags)
+        return result
+
+
+@dataclass(frozen=True)
 class ImageManifest:
     """Immutable manifest for a disk, partition or logical-volume image set."""
 
@@ -262,6 +321,7 @@ class ImageManifest:
     artifacts: tuple[ImageArtifact, ...]
     schema_version: int = 1
     storage: dict[str, Any] | None = None
+    partitions: tuple[PartitionLayoutEntry, ...] = ()
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "ImageManifest":
@@ -269,7 +329,7 @@ class ImageManifest:
             raise ManifestValidationError("Manifest must be a JSON object")
         allowed = {
             "schema_version", "image_id", "image_type", "source_size_bytes",
-            "logical_sector_size", "partition_table", "artifacts", "storage",
+            "logical_sector_size", "partition_table", "artifacts", "storage", "partitions",
         }
         unknown = set(value) - allowed
         missing = allowed - set(value) - {"storage"}
@@ -342,6 +402,28 @@ class ImageManifest:
         ):
             raise ManifestValidationError("Partition/logical-volume images cannot contain whole-disk metadata artifacts")
 
+        raw_partitions = value.get("partitions", [])
+        if not isinstance(raw_partitions, list):
+            raise ManifestValidationError("partitions must be a list")
+        if image_type != "disk" and raw_partitions:
+            raise ManifestValidationError("Partition layout is only valid for whole-disk images")
+        partitions = tuple(PartitionLayoutEntry.from_dict(item) for item in raw_partitions)
+        if partitions:
+            numbers = [item.number for item in partitions]
+            if len(numbers) != len(set(numbers)):
+                raise ManifestValidationError("Partition numbers must be unique")
+            ordered = sorted(partitions, key=lambda item: (item.start_lba, item.number))
+            if list(partitions) != ordered:
+                raise ManifestValidationError("Partition layout entries must be ordered by start_lba")
+            previous_end = 0
+            max_lba = source_size // sector_size
+            for item in partitions:
+                if item.start_lba < previous_end:
+                    raise ManifestValidationError("Partition layout ranges must not overlap")
+                if item.start_lba + item.size_lba > max_lba:
+                    raise ManifestValidationError("Partition layout range exceeds source disk geometry")
+                previous_end = item.start_lba + item.size_lba
+
         storage = value.get("storage")
         if image_type in {"logical_volume", "stratis_filesystem"} and storage is None:
             raise ManifestValidationError("Logical-volume and Stratis filesystem manifests require storage metadata")
@@ -356,6 +438,7 @@ class ImageManifest:
             partition_table=table,
             artifacts=artifacts,
             storage=storage,
+            partitions=partitions,
             schema_version=1,
         )
 
@@ -386,6 +469,7 @@ class ImageManifest:
             "partition_table": self.partition_table,
             "artifacts": [artifact.to_dict() for artifact in self.artifacts],
             **({"storage": self.storage} if self.storage is not None else {}),
+            **({"partitions": [partition.to_dict() for partition in self.partitions]} if self.partitions else {}),
         }
 
     def to_json(self) -> str:
