@@ -2882,6 +2882,12 @@ class FecloraGTK:
         binding_device_row.add_suffix(self.client_binding_device)
         binding_device_row.set_activatable_widget(self.client_binding_device)
         binding_group.add(binding_device_row)
+        refresh_binding_inventory = Gtk.Button(label=self.tr("refresh_inventory"))
+        refresh_binding_inventory.connect("clicked", self._refresh_client_binding_inventory)
+        refresh_binding_row = Adw.ActionRow(title=self.tr("refresh_inventory"))
+        refresh_binding_row.add_suffix(refresh_binding_inventory)
+        refresh_binding_row.set_activatable_widget(refresh_binding_inventory)
+        binding_group.add(refresh_binding_row)
         self.client_binding_generate = Gtk.Button(label=self.tr("client_binding_generate"))
         self.client_binding_generate.connect("clicked", self._generate_client_target_binding)
         binding_generate_row = Adw.ActionRow(title=self.tr("client_binding_generate"))
@@ -3058,6 +3064,18 @@ class FecloraGTK:
         self._client_logical_volumes = logical
         self._build_client_binding_targets()
         self._update_client_inventory_summary()
+
+    def _refresh_client_binding_inventory(self, _button: Gtk.Button) -> None:
+        page_generation = self._client_page_generation
+        self.client_binding_generate.set_sensitive(False)
+        self.client_binding_result.set_text(self.tr("client_binding_generating"))
+        self.api.submit(
+            "inventory",
+            on_success=lambda response: self._populate_client_inventory(
+                response, page_generation, self._page_generation,
+            ),
+            on_error=lambda error: self._client_binding_failed(error, page_generation),
+        )
 
     def _build_client_binding_targets(self) -> None:
         targets: dict[str, list[tuple[str, str]]] = {"disk": [], "partition": []}
