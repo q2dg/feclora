@@ -2279,7 +2279,6 @@ class FecloraGTK:
         # The visual builder is the normal path; JSON remains available for
         # advanced schemas and exact import/export round-tripping.
         self.remote_job_form = {}
-        self.remote_job_form = {}
         self.remote_job_form_rows = {}
         self._remote_job_wizard_step = 0
         self.remote_job_wizard_groups = [
