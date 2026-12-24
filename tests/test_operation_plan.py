@@ -68,6 +68,10 @@ class OperationPlanTests(unittest.TestCase):
             validate_clone_device_compatibility(source, [{**target, "size_bytes": 999}])
         with self.assertRaisesRegex(OperationPlanError, "refresh inventory"):
             validate_clone_device_compatibility(source, [{**target, "major_minor": None}])
+        with self.assertRaisesRegex(OperationPlanError, "read-only"):
+            validate_clone_device_compatibility(source, [{**target, "read_only": True}])
+        with self.assertRaisesRegex(OperationPlanError, "mounted"):
+            validate_clone_device_compatibility(source, [{**target, "mountpoints": ["/mnt/data"]}])
 
     def test_batch_clone_preflight_checks_every_target(self):
         source = {"path": "/dev/sda", "major_minor": "8:0", "size_bytes": 1000}
