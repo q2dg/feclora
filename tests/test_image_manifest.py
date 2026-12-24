@@ -45,6 +45,44 @@ def disk_manifest(**changes):
 
 
 class ImageManifestTests(unittest.TestCase):
+    def test_partition_layout_is_normalized_validated_and_round_trips(self):
+        value = disk_manifest(partitions=[
+            {"number": 1, "start_lba": 2048, "size_lba": 4096, "type": "8300",
+             "unique_id": "part-1", "name": "root", "flags": ["boot"], "filesystem": "ext4"},
+            {"number": 2, "start_lba": 8192, "size_lba": 2048, "type": "8200"},
+        ])
+        manifest = ImageManifest.from_dict(value)
+        self.assertEqual(manifest.partitions[0].number, 1)
+        self.assertEqual(manifest.partitions[0].flags, ("boot",))
+        self.assertEqual(ImageManifest.from_json(manifest.to_json()), manifest)
+
+    def test_partition_layout_rejects_overlap_out_of_bounds_and_unordered_entries(self):
+        base = {"number": 1, "start_lba": 2048, "size_lba": 4096, "type": "8300"}
+        overlapping = [base, {"number": 2, "start_lba": 4096, "size_lba": 2048, "type": "8200"}]
+        with self.assertRaisesRegex(ManifestValidationError, "overlap"):
+            ImageManifest.from_dict(disk_manifest(partitions=overlapping))
+        outside = [{**base, "start_lba": 1900, "size_lba": 100000}]
+        with self.assertRaisesRegex(ManifestValidationError, "exceeds"):
+            ImageManifest.from_dict(disk_manifest(partitions=outside))
+        unordered = [dict(base, number=2, start_lba=8192), dict(base, number=1, start_lba=2048)]
+        with self.assertRaisesRegex(ManifestValidationError, "ordered"):
+            ImageManifest.from_dict(disk_manifest(partitions=unordered))
+
+    def test_partition_layout_rejects_duplicate_numbers_and_non_disk_scope(self):
+        duplicate = [
+            {"number": 1, "start_lba": 2048, "size_lba": 1024, "type": "8300"},
+            {"number": 1, "start_lba": 4096, "size_lba": 1024, "type": "8300"},
+        ]
+        with self.assertRaisesRegex(ManifestValidationError, "unique"):
+            ImageManifest.from_dict(disk_manifest(partitions=duplicate))
+        with self.assertRaisesRegex(ManifestValidationError, "only valid"):
+            ImageManifest.from_dict({
+                "schema_version": 1, "image_id": "part-layout", "image_type": "partition",
+                "source_size_bytes": 1000000, "logical_sector_size": 512, "partition_table": "none",
+                "artifacts": [artifact()],
+                "partitions": [{"number": 1, "start_lba": 0, "size_lba": 10, "type": "8300"}],
+            })
+
     def test_manifest_rejects_duplicate_fields_and_non_finite_numbers(self):
         duplicate = disk_manifest()
         import json
