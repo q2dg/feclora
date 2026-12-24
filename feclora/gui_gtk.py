@@ -62,8 +62,9 @@ def _read_live_session_preferences() -> dict[str, str]:
 class FecloraGTK:
     def __init__(self, application: Adw.Application) -> None:
         self.application = application
-        # Session selections live only in /run so a Weston restart preserves
-        # the welcome-screen choices without making them persistent across boots.
+        # Session selections live only in /run. After the operator confirms
+        # them, the controlled Weston restart must resume at the main interface
+        # rather than returning to the welcome screen.
         session_preferences = _read_live_session_preferences()
         self.language = session_preferences.get("language", "en")
         self._gettext = self._load_gettext(self.language)
@@ -87,7 +88,10 @@ class FecloraGTK:
         self._boot_frame_clock_handler: int | None = None
         self.window.connect("map", self._on_window_map)
         self.window.connect("close-request", self._on_close_request)
-        self._show_welcome()
+        if {"language", "layout"}.issubset(session_preferences):
+            self._show_navigation()
+        else:
+            self._show_welcome()
         self.api.submit("get_keyboard_layout", on_success=self._accept_keyboard_layout, on_error=self._show_error)
 
     @staticmethod
