@@ -63,6 +63,11 @@ def validate_clone_device_compatibility(source, targets):
         seen.add(target_path)
         if target_identity == source_identity:
             raise OperationPlanError("clone source and destination resolve to the same device")
+        if target.get("read_only"):
+            raise OperationPlanError("clone destination is marked read-only")
+        mountpoints = target.get("mountpoints")
+        if mountpoints:
+            raise OperationPlanError("clone destination has mounted filesystems; unmount it first")
         if not isinstance(target_size, int) or isinstance(target_size, bool) or target_size <= 0:
             raise OperationPlanError("clone destination capacity is unavailable; refresh inventory")
         if target_size < source_size:
