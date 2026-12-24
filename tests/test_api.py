@@ -69,6 +69,19 @@ class PXEOperationHistoryTests(unittest.TestCase):
 
 
 class APITests(unittest.TestCase):
+    def test_direct_operation_parameters_are_validated_once_before_locking(self):
+        source = Path("feclora/api.py").read_text(encoding="utf-8")
+        start = source.index("def _run_operation(")
+        end = source.find("\ndef ", start + 1)
+        validator = source[start:end]
+        start = source.index("def _run_operation_locked(")
+        end = source.find("\ndef ", start + 1)
+        locked = source[start:end]
+        self.assertIn("operation_fields = {", validator)
+        self.assertIn("_run_operation_locked(action, params)", validator)
+        self.assertNotIn("operation_fields = {", locked)
+        self.assertNotIn("accepted_params", locked)
+
     def test_stratis_capture_has_only_one_dispatch_implementation(self):
         source = Path("feclora/api.py").read_text(encoding="utf-8")
         start = source.index("def _execute_operation(")
