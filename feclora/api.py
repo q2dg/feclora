@@ -256,9 +256,9 @@ def _assert_local_repository_device_separation(
         if repository is None:
             raise APIError("selected local repository is no longer mounted and identity-verified")
         inventory = collect_inventory()
-        repo_devices = _find_inventory_device(inventory, repository["device"], "partition")
+        repo_devices = _find_inventory_device(inventory, repository["device"], "part")
         selected = next(
-            (item for kind in ("partition", "disk")
+            (item for kind in ("part", "disk")
              for item in _find_inventory_device(inventory, device_path, kind)),
             None,
         )
