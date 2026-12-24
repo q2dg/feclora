@@ -76,13 +76,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "cap_review_warning", "cap_review_confirmation",
         )
         for _label, language in LANGUAGES:
-            catalog = ROOT / "po" / f"{language}.po"
-            content = catalog.read_text(encoding="utf-8")
+            content = (ROOT / "po" / f"{language}.po").read_text(encoding="utf-8")
             for key in keys:
                 with self.subTest(language=language, key=key):
-                    self.assertEqual(content.count(f'msgid "{key}"'), 1)
-                    match = re.search(
-                        rf'^msgid "{re.escape(key)}"\\nmsgstr "([^"]*)"        self.assertIn('gi.require_version("Adw", "1")', self.source)
+                    needle = f'msgid "{key}"\\nmsgstr "'
+                    self.assertEqual(content.count(needle), 1)
+                    translation = content.split(needle, 1)[1].split('"', 1)[0]
+                    self.assertTrue(translation.strip())
+
+    def test_frontend_uses_libadwaita_application_shell(self):
+        self.assertIn('gi.require_version("Adw", "1")', self.source)
         self.assertIn("Adw.ApplicationWindow(application=application)", self.source)
         self.assertIn("Adw.ToolbarView()", self.source)
         self.assertIn("Adw.HeaderBar()", self.source)
@@ -92,7 +95,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("Adw.Toast.new(message)", self.source)
         self.assertIn('app = Adw.Application(application_id="org.feclora.Appliance")', self.source)
         self.assertNotIn("Gtk.ApplicationWindow(application=application)", self.source)
-
     def test_navigation_uses_adaptive_libadwaita_split_view(self):
         self.assertIn("Adw.NavigationSplitView()", self.source)
         self.assertIn("Adw.NavigationPage.new(sidebar_scroller, \"Feclora\")", self.source)
