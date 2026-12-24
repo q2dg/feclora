@@ -174,6 +174,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.keyboard_layout = session_preferences.get("layout", "us")', init)
         self.assertIn("info.st_uid != 0", self.source)
 
+    def test_weston_restart_resumes_main_navigation_after_welcome_setup(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        self.assertIn('if {"language", "layout"}.issubset(session_preferences):', init)
+        self.assertIn("self._show_navigation()", init)
+        self.assertIn("self._show_welcome()", init)
+        self.assertLess(init.index("self._show_navigation()"), init.index("self._show_welcome()"))
+
     def test_initial_keyboard_query_does_not_overwrite_manual_selection(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
