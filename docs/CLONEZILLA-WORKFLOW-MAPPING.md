@@ -42,9 +42,13 @@ dispatcher. Clonezilla image directories are not directly interchangeable.
 | Disk → image in local partition | Operations → Capture disk; repository = Local | RAW image preserves partition table, boot sectors and unused sectors. Ensure enough repository capacity. |
 | Restore partition image from local partition | Operations → Restore partition; repository = Local | Target partition must already exist and be large enough. This does not create a partition table. |
 
-For any local repository on a different partition, first configure or mount
-that filesystem through **Repositories** and select its repository ID. Never
-select a repository located on the device being overwritten.
+The current GTK local-repository selector refers to Feclora's managed local
+repository; it is not a general-purpose picker for an arbitrary mounted local
+partition. Therefore, the exact Clonezilla pattern “save image to any other
+local partition” is not yet a complete end-user workflow unless that partition
+is provisioned as the Feclora repository by the system administrator. Do not
+assume that selecting Local automatically discovers or mounts another
+partition. Never place the repository on the device being overwritten.
 
 ## Remote one-to-one cloning
 
@@ -69,8 +73,8 @@ requirements.
 
 For either partition or disk capture, configure the destination repository
 first in **Repositories**. Supported filesystem-backed remote transports are
-SSHFS and NFS (also SMB/CIFS); S3-compatible repositories are also available
-for supported image-set workflows.
+SSHFS, NFS and SMB/CIFS; S3-compatible repositories are also available for
+supported image-set workflows.
 
 1. Add the remote repository with its server, exported path and protected
    credential references.
@@ -126,8 +130,11 @@ repeating a local restore on the Server.
   [unattended restore](UNATTENDED-RESTORE.md).
 
 Partition multicast/unattended support must not be inferred from whole-disk
-multicast support. Check the [feature matrix](FEATURE-MATRIX.md) for the
-exact target/transport combinations implemented on the current revision.
+multicast support. The shared unattended answer-file path is currently
+whole-disk oriented; interactive unicast has a broader dispatcher but still
+requires the selected job schema and target type to support the operation.
+Check the [feature matrix](FEATURE-MATRIX.md) for the exact target/transport
+combinations implemented on the current revision.
 Never treat test-double coverage as physical network acceptance.
 
 ## P2V: physical disk to QCOW2
