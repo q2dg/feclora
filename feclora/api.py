@@ -2077,6 +2077,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     elif action == "recover_disk":
         from feclora.storage.ddrescue_recovery import recover_block_device, DdrescueRecoveryError
         source = _device(params["source"], "source")
+        _assert_local_repository_device_separation(params, source, operation="capture_disk")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         retry_passes = params.get("retry_passes", 3)
         resume = params.get("resume", False)
@@ -2392,6 +2393,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     elif action == "capture_p2v":
         from feclora.storage.p2v import convert_block_device_to_qcow2
         source = _device(params["source"], "source")
+        _assert_local_repository_device_separation(params, source, operation="capture_disk")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         repository_id = params.get("repository_id")
         from feclora.storage.s3_repository_manager import S3RepositoryManager
