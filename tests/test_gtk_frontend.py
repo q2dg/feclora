@@ -1889,6 +1889,24 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.credential_confirmation.set_text", completed)
 
 
+    def test_visual_remote_job_form_labels_exist_in_supported_ui_dictionaries(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {
+            "remote_job_form_clone_source", "remote_job_form_authorized_clients",
+            "remote_job_form_network_interface", "remote_job_form_start_policy",
+            "remote_job_form_expected_clients", "remote_job_form_multicast_group",
+            "remote_job_form_multicast_port", "remote_job_form_post_action",
+            "remote_job_form_confirm_destructive", "remote_job_form_advanced_json",
+            "remote_job_form_save_subtitle", "remote_job_form_image_placeholder",
+            "remote_job_form_clone_placeholder", "remote_job_form_repository_placeholder",
+            "remote_job_form_clients_placeholder", "remote_job_form_interface_placeholder",
+            "remote_job_form_expected_placeholder", "remote_job_form_multicast_group_placeholder",
+            "remote_job_form_multicast_port_placeholder",
+        }
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
+
     def test_remote_jobs_page_uses_visual_builder_with_advanced_json_fallback(self):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         self.assertIn("self.remote_job_form = {}", page)
