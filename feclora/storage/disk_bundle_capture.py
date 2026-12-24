@@ -16,6 +16,8 @@ from .capture import CaptureCancelled, CaptureError, capture_partition
 from .disk_bundle_plan import DiskBundlePlanError, plan_whole_disk_bundle
 from .image_manifest import ImageManifest, ManifestValidationError, PartitionLayoutEntry
 from .image_publication import ImagePublicationError, publish_image_set
+from .image_security import (ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase,
+                             preflight_image_security)
 from .privilege import PrivilegeError, privileged_argv
 from .raw_range_capture import RawRangeCaptureError, capture_raw_disk_range
 from .sfdisk_layout import parse_sfdisk_dump
@@ -54,6 +56,8 @@ def capture_disk_bundle(
     source_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
+    age_recipients_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
 ) -> ImageManifest:
     """Capture each partition with Partclone where possible and RAW otherwise.
 
@@ -63,7 +67,16 @@ def capture_disk_bundle(
     """
     if not isinstance(image_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
         raise DiskBundleCaptureError("image_id must be a safe identifier")
+    if age_recipients_file is not None and age_passphrase is not None:
+        raise DiskBundleCaptureError("choose either age recipients or a symmetric passphrase, not both")
     available = dict(executables or {})
+    try:
+        preflight_image_security(
+            age_recipients_file=age_recipients_file,
+            age_executable=available.get("age"),
+        )
+    except ImageSecurityError as exc:
+        raise DiskBundleCaptureError(f"image security preflight failed: {exc}") from exc
     run = runner or subprocess.run
     validator = device_validator
     if validator is None:
@@ -176,6 +189,20 @@ def capture_disk_bundle(
     except DiskBundlePlanError as exc:
         raise DiskBundleCaptureError(f"cannot plan complete disk bundle: {exc}") from exc
 
+    age = available.get("age") or shutil.which("age")
+    def protect(artifact):
+        if age_recipients_file is not None:
+            return encrypt_artifact(
+                os.path.join(stage, artifact.filename), artifact, age_recipients_file,
+                age_executable=age,
+            )
+        if age_passphrase is not None:
+            return encrypt_artifact_with_passphrase(
+                os.path.join(stage, artifact.filename), artifact, age_passphrase,
+                age_executable=age,
+            )
+        return artifact
+
     stage = tempfile.mkdtemp(prefix=".feclora-disk-bundle-", dir=repo)
     manifest_name = image_id + ".manifest.json"
     table_name = image_id + ".sfdisk"
@@ -186,8 +213,9 @@ def capture_disk_bundle(
             stage, table_name, __import__("io").BytesIO(table_text.encode("utf-8")),
             role="partition-table", image_format="raw",
         )
+        table_artifact = protect(table_artifact)
         artifacts.append(table_artifact)
-        names.append(table_name)
+        names.append(table_artifact.filename)
 
         total = len(plan)
         for index, segment in enumerate(plan):
@@ -225,8 +253,9 @@ def capture_disk_bundle(
                     raise
                 except CaptureError as exc:
                     raise DiskBundleCaptureError(f"partition {number} capture failed: {exc}") from exc
+            artifact = protect(artifact)
             artifacts.append(artifact)
-            names.append(filename)
+            names.append(artifact.filename)
 
         manifest = ImageManifest.from_dict({
             "schema_version": 1, "image_id": image_id, "image_type": "disk",
@@ -246,7 +275,7 @@ def capture_disk_bundle(
         except (FileExistsError, ImagePublicationError) as exc:
             raise DiskBundleCaptureError(f"cannot publish disk bundle: {exc}") from exc
         return manifest
-    except (OSError, ArtifactWriteError, ManifestValidationError, RawRangeCaptureError) as exc:
+    except (OSError, ArtifactWriteError, ImageSecurityError, ManifestValidationError, RawRangeCaptureError) as exc:
         raise DiskBundleCaptureError(f"disk bundle capture failed: {exc}") from exc
     finally:
         shutil.rmtree(stage, ignore_errors=True)
