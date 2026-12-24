@@ -3675,6 +3675,18 @@ msgstr "Definición visual no válida: "
 msgid "remote_job_form_authorized_clients"
 msgstr "Direcciones MAC de los clientes autorizados"
 
+#. English source: Stable target bindings per Client
+msgid "remote_job_form_target_bindings"
+msgstr "Identidades estables de destino por cliente"
+
+#. English source: One entry per Client: MAC=WWN|SERIAL|PARTUUID; leave PARTUUID empty for whole disks.
+msgid "remote_job_form_target_bindings_placeholder"
+msgstr "Una entrada por cliente: MAC=WWN|SERIAL|PARTUUID; para discos, deja PARTUUID vacío."
+
+#. English source: Automatic (unattended)
+msgid "remote_job_form_automatic"
+msgstr "Automático (desatendido)"
+
 #. English source: Server network interface
 msgid "remote_job_form_network_interface"
 msgstr "Interfaz de red del servidor"
