@@ -4502,6 +4502,19 @@ class FecloraGTK:
         while child := self.image_entry_list.get_first_child():
             self.image_entry_list.remove(child)
         entries = result.get("entries") or []
+        if current_path != "/":
+            parent_path = str(PurePosixPath(current_path).parent)
+            if not parent_path.startswith("/"):
+                parent_path = "/"
+            parent_row = Gtk.ListBoxRow()
+            parent_row.set_name("directory|" + parent_path)
+            parent_label = Gtk.Label(label="⬆ ..", xalign=0)
+            parent_label.set_margin_top(6)
+            parent_label.set_margin_bottom(6)
+            parent_label.set_margin_start(8)
+            parent_label.set_margin_end(8)
+            parent_row.set_child(parent_label)
+            self.image_entry_list.append(parent_row)
         for item in entries:
             if not isinstance(item, dict):
                 continue
