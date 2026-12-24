@@ -103,7 +103,7 @@ class KeyboardLayoutTests(unittest.TestCase):
             self.assertIn("keymap_variant=abnt2", weston.read_text(encoding="utf-8"))
             self.assertEqual(__import__("json").loads(session.read_text(encoding="utf-8")), {"schema_version": 1, "layout": "pt_BR", "language": "pt_BR"})
             self.assertEqual(run.call_args_list[0].args[0], ["/usr/bin/loadkeys", "br-abnt2"])
-            self.assertEqual(run.call_args_list[1].args[0], ["/usr/bin/systemctl", "restart", "--no-block", "feclora-gtk.service"])
+            self.assertEqual(run.call_args_list[1].args[0], ["/usr/bin/systemctl", "start", "--no-block", "feclora-gtk-restart.service"])
 
     def test_weston_configuration_rejects_untrusted_layout_and_language(self):
         with patch("feclora.system_preferences.subprocess.run") as run:
