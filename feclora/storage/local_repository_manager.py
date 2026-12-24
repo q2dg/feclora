@@ -96,13 +96,18 @@ class LocalRepositoryManager:
     def list(self) -> list[dict[str, Any]]:
         self._root()
         result: list[dict[str, Any]] = []
-        seen: set[str] = set()
-        for device in self._devices():
+        devices = self._devices()
+        uuid_counts: dict[str, int] = {}
+        for candidate in devices:
+            candidate_uuid = candidate.get("uuid")
+            if isinstance(candidate_uuid, str) and candidate_uuid:
+                uuid_counts[candidate_uuid] = uuid_counts.get(candidate_uuid, 0) + 1
+        for device in devices:
             uuid = device.get("uuid")
             major_minor = device.get("major_minor")
             filesystem = device.get("filesystem")
             mountpoints = device.get("mountpoints") or []
-            if (not isinstance(uuid, str) or not uuid or uuid in seen
+            if (not isinstance(uuid, str) or not uuid or uuid_counts.get(uuid) != 1
                     or not isinstance(major_minor, str) or not major_minor
                     or filesystem not in _SUPPORTED_FILESYSTEMS
                     or not isinstance(mountpoints, list) or len(mountpoints) != 1):
@@ -126,7 +131,6 @@ class LocalRepositoryManager:
                     continue
                 options = set(record["options"].split(","))
                 identifier = self._identifier(uuid)
-                seen.add(uuid)
                 result.append({
                     "id": identifier, "provider": "local", "filesystem": filesystem,
                     "uuid": uuid, "device": device.get("path"), "major_minor": major_minor,
