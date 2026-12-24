@@ -2282,13 +2282,28 @@ class FecloraGTK:
         self.page_body.append(create_group)
         self.remote_job_form = {}
         self.remote_job_form_rows = {}
+        self._remote_job_wizard_step = 0
+        self.remote_job_wizard_groups = [
+            Adw.PreferencesGroup(title=self.tr("remote_job_wizard_step1")),
+            Adw.PreferencesGroup(title=self.tr("remote_job_wizard_step2")),
+            Adw.PreferencesGroup(title=self.tr("remote_job_wizard_review")),
+        ]
+        for wizard_group in self.remote_job_wizard_groups:
+            self.page_body.append(wizard_group)
+        field_stage = {
+            "operation": 0, "target_type": 0, "transport": 0, "image_id": 0,
+            "source_device": 0, "repository_id": 0,
+            "authorized_clients": 1, "target_bindings": 1, "network_interface": 1,
+            "start_policy": 1, "expected_clients": 1, "multicast_group": 1,
+            "multicast_port": 1, "post_action": 1,
+        }
 
         def add_form_dropdown(name: str, label: str, options: list[str]) -> None:
             widget = Gtk.DropDown.new_from_strings(options)
             row = Adw.ActionRow(title=label)
             row.add_suffix(widget)
             row.set_activatable_widget(widget)
-            create_group.add(row)
+            self.remote_job_wizard_groups[field_stage[name]].add(row)
             self.remote_job_form[name] = widget
             self.remote_job_form_rows[name] = row
             widget.connect("notify::selected", self._remote_job_form_changed)
@@ -2301,7 +2316,7 @@ class FecloraGTK:
             row = Adw.ActionRow(title=label)
             row.add_suffix(widget)
             row.set_activatable_widget(widget)
-            create_group.add(row)
+            self.remote_job_wizard_groups[field_stage[name]].add(row)
             self.remote_job_form[name] = widget
             self.remote_job_form_rows[name] = row
             widget.connect("changed", self._remote_job_form_changed)
@@ -2320,20 +2335,38 @@ class FecloraGTK:
         add_form_entry("multicast_group", self.tr("remote_job_form_multicast_group"), self.tr("remote_job_form_multicast_group_placeholder"))
         add_form_entry("multicast_port", self.tr("remote_job_form_multicast_port"), self.tr("remote_job_form_multicast_port_placeholder"))
         add_form_dropdown("post_action", self.tr("remote_job_form_post_action"), [self.tr("remote_job_form_none"), self.tr("remote_job_form_reboot"), self.tr("remote_job_form_poweroff")])
+        self.remote_job_review = Gtk.Label(label="", xalign=0)
+        self.remote_job_review.set_wrap(True)
+        self.remote_job_review.set_selectable(True)
+        review_row = Adw.ActionRow(title=self.tr("remote_job_wizard_review"))
+        review_row.add_suffix(self.remote_job_review)
+        self.remote_job_wizard_groups[2].add(review_row)
         self.remote_job_form["confirm_destructive"] = Gtk.CheckButton()
         confirm_row = Adw.ActionRow(title=self.tr("remote_job_form_confirm_destructive"))
         confirm_row.add_suffix(self.remote_job_form["confirm_destructive"])
         confirm_row.set_activatable_widget(self.remote_job_form["confirm_destructive"])
-        create_group.add(confirm_row)
+        self.remote_job_wizard_groups[2].add(confirm_row)
         self.remote_job_form_rows["confirm_destructive"] = confirm_row
         self.remote_job_form["confirm_destructive"].connect("toggled", self._remote_job_form_changed)
 
+        self.remote_job_wizard_status = Gtk.Label(label="", xalign=0)
+        self.remote_job_wizard_status.set_wrap(True)
+        self.page_body.append(self.remote_job_wizard_status)
+        wizard_nav = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        self.page_body.append(wizard_nav)
+        self.remote_job_wizard_back = Gtk.Button(label=self.tr("remote_job_wizard_back"))
+        self.remote_job_wizard_back.connect("clicked", lambda _button: self._set_remote_job_wizard_step(self._remote_job_wizard_step - 1))
+        wizard_nav.append(self.remote_job_wizard_back)
+        self.remote_job_wizard_next = Gtk.Button(label=self.tr("remote_job_wizard_next"))
+        self.remote_job_wizard_next.add_css_class("suggested-action")
+        self.remote_job_wizard_next.connect("clicked", lambda _button: self._set_remote_job_wizard_step(self._remote_job_wizard_step + 1))
+        wizard_nav.append(self.remote_job_wizard_next)
         create = Gtk.Button(label=self.tr("remote_job_save_definition"))
         create.connect("clicked", self._create_remote_job_from_form)
         create_row = Adw.ActionRow(title=self.tr("remote_job_save_definition"), subtitle=self.tr("remote_job_form_save_subtitle"))
         create_row.add_suffix(create)
         create_row.set_activatable_widget(create)
-        create_group.add(create_row)
+        self.remote_job_wizard_groups[2].add(create_row)
 
         advanced = Gtk.Expander(label=self.tr("remote_job_form_advanced_json"))
         self.page_body.append(advanced)
@@ -2402,6 +2435,7 @@ class FecloraGTK:
         result_row = Adw.ActionRow(title=self.tr('remote_job_result'))
         result_row.add_suffix(self.remote_job_result)
         action_group.add(result_row)
+        self._set_remote_job_wizard_step(0)
         self._remote_job_form_changed()
         self._remote_jobs = []
         self._remote_import_remote_rows = []
@@ -2523,6 +2557,48 @@ class FecloraGTK:
             job_id=self._remote_job_form_id,
         )
 
+    def _set_remote_job_wizard_step(self, step: int) -> None:
+        step = max(0, min(2, step))
+        self._remote_job_wizard_step = step
+        for index, group in enumerate(self.remote_job_wizard_groups):
+            group.set_visible(index == step)
+        self.remote_job_wizard_back.set_sensitive(step > 0)
+        self.remote_job_wizard_next.set_visible(step < 2)
+        self.remote_job_wizard_next.set_label(
+            self.tr("remote_job_wizard_review") if step == 1 else self.tr("remote_job_wizard_next")
+        )
+        self.remote_job_wizard_status.set_text(
+            self.tr("remote_job_wizard_step_counter").format(step=step + 1, total=3)
+        )
+        if step == 2:
+            self._refresh_remote_job_review()
+
+    def _refresh_remote_job_review(self) -> None:
+        try:
+            payload = self._remote_job_form_payload()
+            clients = payload["authorized_clients"]
+            bindings = payload.get("target_bindings") or {}
+            lines = [
+                f"Operation: {payload['operation']} · Target: {payload['target_type']}",
+                f"Image: {payload.get('image_id') or '—'} · Repository: {payload.get('repository_id') or '—'}",
+                f"Transport: {payload['transport']} · Start policy: {payload['start_policy']}",
+                f"Authorized Clients: {len(clients)}",
+            ]
+            for mac in clients:
+                binding = bindings.get(mac)
+                if binding:
+                    identity = " / ".join(str(binding.get(key)) for key in ("wwn", "serial", "partuuid") if binding.get(key))
+                    lines.append(f"• {mac} → {identity}")
+                else:
+                    lines.append(f"• {mac} → interactive local target selection")
+            if payload["operation"] in {"restore", "clone"}:
+                lines.append("DESTRUCTIVE: destination data may be overwritten after each Client confirms READY.")
+            if payload["start_policy"] == "automatic":
+                lines.append("AUTOMATIC: starts when every authorized Client is READY; no manual ARM.")
+            self.remote_job_review.set_text("\n".join(lines))
+        except Exception as error:
+            self.remote_job_review.set_text(self.tr("remote_job_form_required") + str(error))
+
     def _remote_job_form_changed(self, *_args: Any) -> None:
         if not hasattr(self, "remote_job_form"):
             return
@@ -2550,6 +2626,8 @@ class FecloraGTK:
             self.remote_job_result.set_text(self.tr("remote_job_form_valid") + " " + summary)
         except Exception as error:
             self.remote_job_result.set_text(self.tr("remote_job_form_required") + str(error))
+        if getattr(self, "_remote_job_wizard_step", 0) == 2:
+            self._refresh_remote_job_review()
 
     def _create_remote_job_from_form(self, _button: Gtk.Button) -> None:
         try:
