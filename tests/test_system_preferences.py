@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from feclora.system_preferences import (
-    KEYMAPS, KeyboardLayoutError, get_keyboard_layout, set_keyboard_layout,
+    KEYMAPS, XKB_LAYOUTS, KeyboardLayoutError, configure_wayland_keyboard,
+    get_keyboard_layout, set_keyboard_layout,
 )
 
 
@@ -69,6 +70,57 @@ class KeyboardLayoutTests(unittest.TestCase):
             with patch("feclora.system_preferences.VCONSOLE_CONFIG", config), \
                  patch("feclora.system_preferences.os.lstat", side_effect=trusted_lstat):
                 self.assertEqual(get_keyboard_layout()["layout"], "es")
+
+    def test_weston_configuration_is_written_to_ephemeral_runtime_and_restarts_kiosk(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runtime = Path(directory) / "feclora"
+            runtime.mkdir()
+            weston = runtime / "weston.ini"
+            session = runtime / "session.json"
+            results = [Mock(returncode=0, stdout="", stderr=""), Mock(returncode=0, stdout="", stderr="")]
+            original_lstat = os.lstat
+
+            def trusted_lstat(path):
+                if Path(path) == runtime:
+                    return type("TrustedDir", (), {"st_mode": stat.S_IFDIR | 0o755, "st_uid": 0})()
+                return original_lstat(path)
+
+            with patch("feclora.system_preferences.RUNTIME_DIRECTORY", runtime), patch("feclora.system_preferences.WESTON_CONFIG", weston), patch("feclora.system_preferences.SESSION_STATE", session), patch("feclora.system_preferences.os.lstat", side_effect=trusted_lstat), patch("feclora.system_preferences.os.fchown"), patch("feclora.system_preferences.subprocess.run", side_effect=results) as run:
+                applied = configure_wayland_keyboard({"layout": "pt_BR", "language": "pt_BR"})
+
+            self.assertTrue(applied["wayland_applied"])
+            self.assertTrue(applied["restart_requested"])
+            self.assertFalse(applied["persistent"])
+            self.assertEqual(applied["xkb_layout"], "br")
+            self.assertEqual(applied["xkb_variant"], "abnt2")
+            self.assertIn("keymap_layout=br", weston.read_text(encoding="utf-8"))
+            self.assertIn("keymap_variant=abnt2", weston.read_text(encoding="utf-8"))
+            self.assertEqual(__import__("json").loads(session.read_text(encoding="utf-8")), {"schema_version": 1, "layout": "pt_BR", "language": "pt_BR"})
+            self.assertEqual(run.call_args_list[0].args[0], ["/usr/bin/loadkeys", "br-abnt2"])
+            self.assertEqual(run.call_args_list[1].args[0], ["/usr/bin/systemctl", "restart", "--no-block", "feclora-gtk.service"])
+
+    def test_weston_configuration_rejects_untrusted_layout_and_language(self):
+        with patch("feclora.system_preferences.subprocess.run") as run:
+            with self.assertRaises(KeyboardLayoutError):
+                configure_wayland_keyboard({"layout": "ar;touch /tmp/pwned", "language": "en"})
+            with self.assertRaises(KeyboardLayoutError):
+                configure_wayland_keyboard({"layout": "us", "language": "../../etc/passwd"})
+        run.assert_not_called()
+
+    def test_keyboard_query_prefers_ephemeral_weston_session_selection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            session = Path(directory) / "session.json"
+            session.write_text('{"schema_version":1,"layout":"ca","language":"ca"}', encoding="utf-8")
+            original_lstat = os.lstat
+
+            def trusted_lstat(path):
+                info = original_lstat(path)
+                if Path(path) == session:
+                    return type("TrustedFile", (), {"st_mode": stat.S_IFREG | 0o644, "st_uid": 0, "st_size": info.st_size})()
+                return info
+
+            with patch("feclora.system_preferences.SESSION_STATE", session), patch("feclora.system_preferences.os.lstat", side_effect=trusted_lstat):
+                self.assertEqual(get_keyboard_layout()["layout"], "ca")
 
     def test_reports_command_failure(self):
         result = Mock(returncode=1, stdout="", stderr="missing keymap")
