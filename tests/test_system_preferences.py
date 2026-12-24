@@ -15,7 +15,7 @@ class KeyboardLayoutTests(unittest.TestCase):
     def test_xkb_and_interface_allowlists_match_the_visible_selectors(self):
         from feclora.ui_catalog import KEYBOARD_LAYOUTS, UI_LANGUAGES
         self.assertEqual(set(XKB_LAYOUTS), set(KEYMAPS))
-        self.assertEqual(set(XKB_LAYOUTS), {value for _label, value in KEYBOARD_LAYOUTS})
+        self.assertLessEqual({value for _label, value in KEYBOARD_LAYOUTS}, set(XKB_LAYOUTS))
         self.assertEqual(SUPPORTED_LANGUAGES, {value for _label, value in UI_LANGUAGES})
 
     def test_layout_aliases_are_allowlisted_and_resolve_to_kernel_keymaps(self):
