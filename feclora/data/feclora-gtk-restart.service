@@ -1,0 +1,7 @@
+[Unit]
+Description=Restart Feclora GTK/Weston kiosk after runtime keyboard configuration
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart feclora-gtk.service
+TimeoutStartSec=90
