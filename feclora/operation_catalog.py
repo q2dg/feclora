@@ -28,6 +28,7 @@ CAPTURE_OPERATIONS: tuple[CaptureOperation, ...] = (
     CaptureOperation("restore_partition", "cap_restore_partition", "restore"),
     CaptureOperation("restore_logical_volume", "cap_restore_lv", "restore"),
     CaptureOperation("clone_disk", "cap_clone_disk", "clone"),
+    CaptureOperation("clone_disk_batch", "cap_clone_disk_batch", "clone"),
     CaptureOperation("clone_partition", "cap_clone_partition", "clone"),
     CaptureOperation("restore_stratis_filesystem", "cap_restore_stratis", "restore"),
     CaptureOperation("build_recovery_iso", "cap_recovery_iso", "artifact"),
