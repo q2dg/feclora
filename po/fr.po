@@ -231,6 +231,10 @@ msgstr "DeploymentJob doit être un objet JSON."
 msgid "cap_description"
 msgstr "Opérations locales de capture, de restauration et de clonage. Les écritures destructrices nécessitent une confirmation exacte de la destination."
 
+#. English source: Workflow guidance
+msgid "cap_workflow_guidance"
+msgstr "Workflow guidance"
+
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
 msgstr "Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted."
