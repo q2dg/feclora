@@ -240,6 +240,8 @@ class DeploymentJob:
             if not isinstance(selector, dict) or set(selector) != {"wwn", "serial", "partuuid"}:
                 raise JobValidationError("each target binding must contain exactly wwn, serial and partuuid")
             wwn, serial, partuuid = selector["wwn"], selector["serial"], selector["partuuid"]
+            if target_type == "disk" and (wwn is None and serial is None):
+                raise JobValidationError("whole-disk target bindings require WWN and/or serial")
             if target_type == "disk" and partuuid is not None:
                 raise JobValidationError("whole-disk target bindings must not include partuuid")
             if target_type == "partition" and (partuuid is None or (wwn is None and serial is None)):
@@ -452,5 +454,9 @@ class DeploymentJob:
         if serial is not None:
             actual_serial = device.get("serial")
             if not isinstance(actual_serial, str) or actual_serial.strip() != serial:
+                return False
+        if partuuid is not None:
+            actual_partuuid = device.get("partuuid")
+            if not isinstance(actual_partuuid, str) or actual_partuuid.strip().lower() != partuuid.lower():
                 return False
         return True
