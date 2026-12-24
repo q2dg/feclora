@@ -3902,36 +3902,36 @@ msgstr "No operations in this category."
 
 #. English source: Operation cancelled; no changes were made.
 msgid "cap_operation_review_cancelled"
-msgstr "Operation cancelled; no changes were made."
+msgstr "Vorgang abgebrochen; es wurden keine Änderungen vorgenommen."
 
 #. English source: Operation
 msgid "cap_review_operation"
-msgstr "Operation"
+msgstr "Vorgang"
 
 #. English source: Source
 msgid "cap_review_source"
-msgstr "Source"
+msgstr "Quelle"
 
 #. English source: Image
 msgid "cap_review_image"
-msgstr "Image"
+msgstr "Abbild"
 
 #. English source: Destinations
 msgid "cap_review_destinations"
-msgstr "Destinations"
+msgstr "Ziele"
 
 #. English source: All destination contents will be overwritten.
 msgid "cap_review_overwrite"
-msgstr "All destination contents will be overwritten."
+msgstr "Der gesamte Inhalt der Ziele wird überschrieben."
 
 #. English source: Destination
 msgid "cap_review_destination"
-msgstr "Destination"
+msgstr "Ziel"
 
 #. English source: WARNING: destination data will be overwritten.
 msgid "cap_review_warning"
-msgstr "WARNING: destination data will be overwritten."
+msgstr "WARNUNG: Die Zieldaten werden überschrieben."
 
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
-msgstr "Confirmation phrase"
+msgstr "Bestätigungsphrase"
