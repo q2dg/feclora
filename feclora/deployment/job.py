@@ -237,9 +237,11 @@ class DeploymentJob:
             mac = raw_mac.lower()
             if mac not in normalized_clients or mac in seen_binding_macs:
                 raise JobValidationError("target_bindings may reference each selected Client only once")
-            if not isinstance(selector, dict) or set(selector) != {"wwn", "serial", "partuuid"}:
-                raise JobValidationError("each target binding must contain exactly wwn, serial and partuuid")
-            wwn, serial, partuuid = selector["wwn"], selector["serial"], selector["partuuid"]
+            if (not isinstance(selector, dict)
+                    or set(selector) not in ({"wwn", "serial"}, {"wwn", "serial", "partuuid"})):
+                raise JobValidationError("each target binding must contain wwn and serial, plus partuuid for partition targets")
+            wwn, serial = selector["wwn"], selector["serial"]
+            partuuid = selector.get("partuuid")
             if target_type == "disk" and (wwn is None and serial is None):
                 raise JobValidationError("whole-disk target bindings require WWN and/or serial")
             if target_type == "disk" and partuuid is not None:
