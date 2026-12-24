@@ -6,6 +6,7 @@ from feclora.operation_plan import (
     OperationPlanError,
     build_operation_plan,
     validate_clone_device_compatibility,
+    validate_restore_target_compatibility,
 )
 
 
@@ -80,6 +81,23 @@ class OperationPlanTests(unittest.TestCase):
         validate_clone_device_compatibility(source, [first, second])
         with self.assertRaisesRegex(OperationPlanError, "smaller"):
             validate_clone_device_compatibility(source, [first, {**second, "size_bytes": 900}])
+
+    def test_restore_preflight_rejects_unsafe_or_undersized_targets(self):
+        image = {"source_size_bytes": 1000, "image_type": "disk"}
+        target = {"path": "/dev/sdb", "major_minor": "8:16", "type": "disk", "size_bytes": 1200}
+        validate_restore_target_compatibility(image, target)
+        cases = (
+            ({**target, "major_minor": None}, "refresh inventory"),
+            ({**target, "read_only": True}, "read-only"),
+            ({**target, "mountpoints": ["/mnt/data"]}, "mounted"),
+            ({**target, "size_bytes": 999}, "smaller"),
+            ({**target, "size_bytes": None}, "capacity is unavailable"),
+        )
+        for invalid, message in cases:
+            with self.subTest(target=invalid), self.assertRaisesRegex(OperationPlanError, message):
+                validate_restore_target_compatibility(image, invalid)
+        with self.assertRaisesRegex(OperationPlanError, "unverified restore"):
+            validate_restore_target_compatibility({"image_type": "disk"}, target)
 
     def test_restore_requires_image_identifier(self):
         with self.assertRaisesRegex(OperationPlanError, "image identifier"):
