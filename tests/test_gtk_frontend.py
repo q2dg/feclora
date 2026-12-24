@@ -1327,7 +1327,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._update_capture_image_options()", self.source)
         self.assertIn('"restore_stratis_filesystem": "stratis_filesystem"', self.source)
         self.assertIn('"restore_proportional_disk": "disk"', self.source)
-        self.assertIn('operation_id = capture_operation_id(self.capture_kind.get_selected())', self.source)
+        self.assertIn('operation_id = self._selected_capture_operation_id()', self.source)
         self.assertIn('item.get("image_type") == expected_type', self.source)
         self.assertIn("self.capture_selectable_images[image_index]", self.source)
         self.assertNotIn('len(getattr(self, "capture_images", []))', self.source)
