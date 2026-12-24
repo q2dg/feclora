@@ -50,11 +50,17 @@ class KioskBootConfigurationTests(unittest.TestCase):
     def test_tty2_remains_independent_root_maintenance(self):
         terminal = self.read("feclora/data/feclora-root-terminal.service")
         kickstart = self.read("build/kickstarts/feclora-live.ks")
+        self.assertIn("User=root", terminal)
         self.assertIn("TTYPath=/dev/tty2", terminal)
         self.assertIn("Conflicts=getty@tty2.service kmsconvt@tty2.service", terminal)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
         self.assertIn("mask getty@tty1.service getty@tty2.service", kickstart)
+        self.assertIn("mask getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service", kickstart)
         self.assertIn("mask kmsconvt@tty1.service kmsconvt@tty2.service kmsconvt@tty3.service kmsconvt@tty4.service kmsconvt@tty5.service kmsconvt@tty6.service", kickstart)
+
+    def test_root_password_is_locked_in_the_live_image(self):
+        kickstart = self.read("build/kickstarts/feclora-live.ks")
+        self.assertIn("rootpw --lock", kickstart)
 
     def test_boot_smoke_expects_gtk_render_marker(self):
         smoke = self.read("tests/vm/run-boot-smoke.py")
