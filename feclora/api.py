@@ -2031,6 +2031,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     elif action == "capture_disk":
         from feclora.storage.disk_capture import capture_disk
         source = _device(params["source"], "source")
+        _assert_local_repository_device_separation(params, source, operation="capture_disk")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         compression = _text(params, "compression", pattern=r"(?:none|gzip|xz|zstd|lz4)")
         image_format = params.get("image_format", "raw")
@@ -2277,6 +2278,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         from feclora.storage.inventory import collect_inventory
         from feclora.storage.partition_image_capture import capture_partition_image
         source = _device(params["source"], "source")
+        _assert_local_repository_device_separation(params, source, operation="capture_partition")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         partition_id = _text(params, "partition_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         compression = _text(params, "compression", pattern=r"(?:none|gzip|xz|zstd|lz4)")
@@ -2652,6 +2654,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     elif action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}:
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         target = _device(params["target"], "target")
+        if action in {"restore_disk", "restore_partition"}:
+            _assert_local_repository_device_separation(params, target, operation=action)
         expected = f"ERASE {target}"
         if params["confirmation"] != expected:
             raise APIError(f"explicit confirmation required: {expected}")
