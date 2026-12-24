@@ -239,6 +239,19 @@ class GTKFrontendStructureTests(unittest.TestCase):
         language = ast.get_source_segment(self.source, self.methods["_language_changed"])
         self.assertIn("self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]", language)
         self.assertIn("apply_ok", accepted)
+    def test_operation_form_displays_contextual_workflow_guidance(self):
+        operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        self.assertIn("self.capture_workflow_hint = Gtk.Label", operations_page)
+        self.assertIn("self.capture_workflow_hint.set_wrap(True)", operations_page)
+        for key in (
+            "cap_guidance_capture_disk", "cap_guidance_capture_partition",
+            "cap_guidance_restore", "cap_guidance_clone", "cap_guidance_batch",
+            "cap_guidance_p2v", "cap_guidance_recovery", "cap_guidance_other",
+        ):
+            self.assertIn(key, mode)
+        self.assertIn("self.capture_workflow_hint.set_text(self.tr(guidance_key))", mode)
+
     def test_capture_passphrase_is_not_retained_in_frontend_state(self):
         self.assertNotIn("_capture_requests", self.source)
         accepted = ast.get_source_segment(self.source, self.methods["_capture_accepted"])
