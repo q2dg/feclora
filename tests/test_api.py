@@ -221,13 +221,13 @@ class APITests(unittest.TestCase):
         @contextmanager
         def repository_context(*args, **kwargs):
             yield Path("/tmp")
-        with patch("feclora.api._operation_repository_context", repository_context), \\
-             patch("feclora.api._image_manifest", return_value=manifest_path), \\
-             patch("pathlib.Path.read_text", return_value="{}"), \\
-             patch("feclora.api.ImageManifest.from_json", return_value=manifest), \\
-             patch("feclora.api._inspect_image_layout_from_repository") as inspect, \\
-             patch("feclora.api._security_material", return_value={"age_decryption_available": False}), \\
-             patch("feclora.api._client_runtime_config", return_value=None), \\
+        with patch("feclora.api._operation_repository_context", repository_context), \
+             patch("feclora.api._image_manifest", return_value=manifest_path), \
+             patch("pathlib.Path.read_text", return_value="{}"), \
+             patch("feclora.api.ImageManifest.from_json", return_value=manifest), \
+             patch("feclora.api._inspect_image_layout_from_repository") as inspect, \
+             patch("feclora.api._security_material", return_value={"age_decryption_available": False}), \
+             patch("feclora.api._client_runtime_config", return_value=None), \
              patch("feclora.storage.image_browser.browse_image", return_value={"path": "/"}) as browse:
             result = _browse_image({"image_id": "partition", "partition_index": 0, "path": "/"})
         inspect.assert_not_called()
