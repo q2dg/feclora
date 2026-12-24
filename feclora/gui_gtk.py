@@ -4194,11 +4194,16 @@ class FecloraGTK:
         result_group.add(result_row)
         scroller = Gtk.ScrolledWindow()
         scroller.set_vexpand(True)
+        self.image_entry_list = Gtk.ListBox()
+        self.image_entry_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.image_entry_list.set_activate_on_single_click(False)
+        self.image_entry_list.connect("row-activated", self._image_entry_activated)
+        scroller.set_child(self.image_entry_list)
+        result_group.add(scroller)
         self.image_listing = Gtk.Label(label="", xalign=0, yalign=0)
         self.image_listing.set_selectable(True)
         self.image_listing.set_wrap(True)
-        scroller.set_child(self.image_listing)
-        result_group.add(scroller)
+        result_group.add(self.image_listing)
 
         self.image_select.connect("notify::selected", self._image_selection_changed)
         self.image_partition.connect("notify::selected", self._image_partition_changed)
@@ -4468,15 +4473,61 @@ class FecloraGTK:
         self.image_listing.set_text("")
         self.image_result.set_text(self.tr("image_browse_error_prefix") + str(error))
 
+    def _image_entry_activated(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow) -> None:
+        # Row metadata comes from the validated browse response, not user-entered
+        # shell text. File paths are passed back through the existing safe API.
+        value = row.get_name()
+        if "|" not in value:
+            return
+        kind, path = value.split("|", 1)
+        if not path.startswith("/") or "\\x00" in path:
+            return
+        if kind == "directory":
+            self.image_browse_path.set_text(path)
+            self._browse_selected_image(None)
+        elif kind == "file":
+            self.image_download_path.set_text(path)
+            self.image_result.set_text(self.tr("image_file_selected"))
+
     def _show_image_directory(self, result: dict[str, Any]) -> None:
+        from pathlib import PurePosixPath
+
         self.image_session_id = result.get("session_id", "")
-        self.image_browse_path.set_text(result.get("path", "/"))
+        current_path = result.get("path", "/")
+        self.image_browse_path.set_text(current_path)
+        while child := self.image_entry_list.get_first_child():
+            self.image_entry_list.remove(child)
         entries = result.get("entries") or []
-        self.image_listing.set_text("\n".join(
-            f"{item.get('kind', '—'):9} {item.get('name', '—')} {item.get('size_bytes', '') if item.get('kind') == 'file' else ''}"
-            for item in entries
-        ) or self.tr("image_empty_directory"))
-        self.image_result.set_text(self.tr("image_partition_summary").format(partition=result.get("partition", "—"), filesystem=result.get("filesystem", "—"), path=result.get("path", "/")))
+        for item in entries:
+            if not isinstance(item, dict):
+                continue
+            kind, name = item.get("kind"), item.get("name")
+            if (
+                kind not in {"directory", "file"}
+                or not isinstance(name, str)
+                or name in {"", ".", ".."}
+                or "/" in name or "\\x00" in name
+            ):
+                continue
+            path = str(PurePosixPath(current_path) / name)
+            row = Gtk.ListBoxRow()
+            row.set_name(kind + "|" + path)
+            size = f" · {item.get('size_bytes')} bytes" if kind == "file" and isinstance(item.get("size_bytes"), int) else ""
+            label = Gtk.Label(
+                label=("📁 " if kind == "directory" else "📄 ") + name + size,
+                xalign=0,
+            )
+            label.set_margin_top(6)
+            label.set_margin_bottom(6)
+            label.set_margin_start(8)
+            label.set_margin_end(8)
+            row.set_child(label)
+            self.image_entry_list.append(row)
+        self.image_listing.set_text(
+            self.tr("image_empty_directory") if not entries
+            else self.tr("image_entry_activation_hint")
+        )
+        self.image_result.set_text(self.tr("image_partition_summary").format(partition=result.get("partition", "—"), filesystem=result.get("filesystem", "—"), path=current_path))
 
     def _download_selected_image_file(self, _button: Gtk.Button) -> None:
         path = self.image_download_path.get_text().strip()
