@@ -14,7 +14,15 @@ class KioskBootConfigurationTests(unittest.TestCase):
     def test_gtk_is_the_only_operator_interface_on_tty1(self):
         service = self.read("feclora/data/feclora-gtk.service")
         kickstart = self.read("build/kickstarts/feclora-live.ks")
-        self.assertIn("ExecStart=/usr/bin/weston --no-config -B drm --renderer=pixman --shell=kiosk-shell.so --idle-time=0 -- /usr/bin/python3 -m feclora.gui_gtk", service)
+        self.assertIn("ExecStart=/usr/bin/weston --config=/run/feclora/weston.ini -B drm --renderer=pixman --shell=kiosk-shell.so --idle-time=0 -- /usr/bin/python3 -m feclora.gui_gtk", service)
+        self.assertIn("After=systemd-tmpfiles-setup.service", service)
+        self.assertIn("feclora-runtime.conf", kickstart)
+        self.assertIn("weston-default.ini", kickstart)
+        runtime = self.read("feclora/data/feclora-runtime.conf")
+        default = self.read("feclora/data/weston-default.ini")
+        self.assertIn("d /run/feclora 0755 root root -", runtime)
+        self.assertIn("C /run/feclora/weston.ini", runtime)
+        self.assertIn("keymap_layout=us", default)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
 
     def test_official_fedora_graphical_packages_are_in_the_live_image(self):
