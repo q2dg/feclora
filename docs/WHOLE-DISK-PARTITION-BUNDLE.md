@@ -1,209 +1,249 @@
-# Whole-disk partition bundle and unified P2V workflow
+# Unified image architecture: disk, partition and virtual-machine workflows
 
-**Status:** design/implementation contract; not yet an implemented capture or restore capability.
+**Status:** greenfield architecture contract for Feclora's pre-production image subsystem.
 
-This proposal extends Feclora's existing manifest-backed image engine. It does
-not replace schema-v1 images, the current RAW/QCOW2 disk paths, partition
-capture, or the legacy P2V sidecar importer.
+Feclora has not entered production. The implementation may therefore replace
+its current image manifests, image-set layout, capture/restore APIs and
+separate P2V workflow. Do not add compatibility shims or migration paths for
+the current pre-release formats unless a concrete external consumer is
+identified.
 
-## Goals
+The objective is one coherent image model and one capture/restore pipeline,
+with format-specific readers and writers behind it.
 
-- Add a space-efficient whole-disk image made from per-partition artifacts plus
-  the metadata needed to reconstruct the disk layout.
-- Reuse the existing artifact, manifest, repository publication, integrity,
-  compression, encryption and restore infrastructure wherever its contracts
-  permit.
-- Let one captured disk image be restored to a physical disk or materialized
-  as a virtual disk.
-- Treat QCOW2 as an image storage/output format, not as a separate acquisition
-  task named P2V.
-- Preserve old schema-v1 RAW/QCOW2 images and legacy `.p2v.json` imports.
+## 1. Architectural principles
 
-## Non-goals
+Separate four concepts that must not be conflated:
 
-- Claiming that a QCOW2 conversion makes an operating system guest-ready.
-- Automatically modifying the source OS during capture.
-- Supporting every filesystem, RAID, multi-device Btrfs, LVM, Stratis or
-  encrypted-storage topology in the first implementation.
-- Replacing the existing direct physical-device-to-QCOW2 engine before the
-  new image path has equivalent safety and acceptance coverage.
+1. **Source scope:** whole disk, partition, logical volume or supported volume.
+2. **Image representation:** how the source is encoded and stored.
+3. **Target:** physical block device, partition or virtual-disk file.
+4. **Guest preparation:** optional OS-level adaptation for a virtual machine.
 
-## User-facing model
+RAW, QCOW2 and Partclone are representations/encoding strategies, not separate
+user workflows. P2V is not a capture format: it is materializing a disk image
+as a virtual disk, optionally followed by guest preparation.
 
-The intended operator model has three independent choices:
+Use one versioned manifest contract for all image sets. Format-specific
+payload metadata belongs in typed artifact records, not in unrelated sidecar
+formats.
 
-1. **Source scope:** whole disk or one supported existing partition.
-2. **Image representation:** whole-disk RAW, whole-disk QCOW2, or a
-   whole-disk partition bundle; partition images retain their existing
-   Partclone/raw implementation.
-3. **Restore target:** an existing physical disk, an existing partition, or a
-   virtual-disk file where the selected representation supports it.
+## 2. User-facing workflows
 
-The Create Image workflow should offer RAW, QCOW2 and Partclone bundle for a
-whole disk. Partclone is not a monolithic whole-disk format: the bundle is a
-Feclora image set whose partition payloads are captured independently.
-Partclone must never be offered for a partition/filesystem it cannot safely
-interpret. Unsupported or opaque partitions require an explicit raw-byte
-capture path or a clear refusal.
+### Create image
 
-P2V should no longer be a separate *capture* family. It becomes a virtual
-output/restore destination: an existing whole-disk image can be materialized
-as RAW or QCOW2. The current direct physical-to-QCOW2 primitive may remain as
-an optimized implementation behind the common image workflow until all
-capture paths share the same validated image-set contract.
+One workflow asks for source scope and then offers valid representations:
 
-## Proposed manifest evolution
+| Source | Available representations |
+|---|---|
+| Whole disk | RAW, QCOW2, Partclone bundle |
+| Supported filesystem partition | Partclone, RAW |
+| Opaque/unsupported partition | RAW only |
+| Supported Btrfs subvolume | Btrfs send stream, if retained as a distinct source scope |
 
-Keep schema-v1 readable and unchanged. Introduce a separately versioned
-whole-disk bundle contract (proposed schema identifier
-`feclora.disk-bundle.v1`) rather than silently changing the meaning of the
-existing `disk-image` artifact.
+The Partclone whole-disk representation is a Feclora bundle: one manifest,
+disk-layout metadata, and per-partition payloads. It is not a single Partclone
+stream containing a whole disk.
 
-The bundle manifest must describe:
+The UI must explain the fidelity distinction: RAW is sector-oriented; a
+Partclone payload captures filesystem-used blocks and does not preserve free
+space byte-for-byte. The bundle must explicitly account for sectors and
+regions not represented by partition payloads.
 
-- Source capacity in bytes, logical and physical sector sizes where known,
-  and source device identity as provenance only.
-- Partition table kind (GPT, DOS/MBR, or none), disk identifier/GUID, and
-  ordered partition entries.
-- For each partition: number, start LBA, sector count/byte length, type,
-  unique identifier (PARTUUID/GUID where applicable), name, flags/attributes,
-  filesystem identification and capture method.
-- Each payload artifact's safe relative/basename reference, exact byte length,
-  stored digest, encoding, compression, encryption and capture method.
-- Explicitly captured boot/reserved regions and a list of source ranges not
-  represented by payload artifacts.
-- A completeness declaration distinguishing captured data, intentionally
-  omitted ranges and unsupported/unreadable ranges.
+### Restore image
 
-The manifest is descriptive input to a strict restore planner, not an
-executable script and never an authorization to write a target. Reject unknown
-critical versions, duplicate partition numbers, overlapping/out-of-bounds
-ranges, path traversal, duplicate artifact references, inconsistent lengths,
-unsupported capture methods and malformed identifiers.
+One workflow inspects the manifest, detects the representation, checks the
+selected target and dispatches to the matching writer:
 
-Do not rely only on a textual `sfdisk --dump` as the complete fidelity
-contract. Preserve a normalized, validated partition layout and the required
-GPT/MBR/boot metadata. Binary metadata snapshots may be retained as evidence
-or recovery material, but restore must validate them before use rather than
-blindly writing untrusted metadata.
+- RAW to physical disk: direct block write.
+- QCOW2 to physical disk: convert/stream to RAW, then write.
+- Partclone bundle to physical disk: recreate layout, then restore each
+  partition using its declared writer.
+- Any supported whole-disk image to virtual-disk file: materialize as RAW or
+  QCOW2.
 
-## Capture policy
+The UI should filter only genuinely incompatible targets. QCOW2 is not
+inherently incompatible with a physical disk; it is converted before writing.
+Never silently hide a valid image merely because its stored representation
+differs from the target medium.
 
-1. Revalidate source identity, capacity, sector geometry and capture safety
-   immediately before reading.
-2. Obtain a machine-readable partition inventory and validate all ranges
-   against the source capacity.
-3. Capture disk-level metadata needed to recreate the selected partition
-   table and boot layout.
-4. For each partition, select a supported Partclone implementation only when
-   the filesystem and source state meet that tool's requirements.
-5. Use raw partition-byte capture for opaque/special partitions where exact
-   bytes are required (for example MSR, BIOS boot, closed LUKS containers or
-   unknown filesystems), subject to explicit policy and source safety.
-6. Do not silently substitute methods. Record the chosen method and reason;
-   fail closed if a partition cannot be captured safely.
-7. Recheck source identity and geometry after capture. Hash every stored
-   artifact and publish the manifest last through the existing atomic image
-   publication helper.
-8. Keep the source offline/unmounted or otherwise proven quiescent according
-   to the filesystem-specific capture contract. A live changing filesystem
-   must not be presented as a consistent point-in-time backup.
+## 3. One manifest and artifact model
 
-Partclone images omit free filesystem blocks and are not byte-for-byte copies
-of the original partition. A whole-disk bundle therefore cannot promise
-sector-identical restoration. Any source ranges outside partitions, gaps,
-boot areas, partition-table copies and reserved sectors must either be
-captured explicitly or identified as omitted. The UI must show this fidelity
-limitation.
+Define a new clean manifest schema, for example
+`feclora.image.v1`. Since there is no production data to preserve, this is the
+canonical first schema, not a migration from the current pre-release
+manifests.
 
-## Restore planner and writer
+The top-level manifest should include:
 
-Before any destructive operation:
+- Schema identifier and version.
+- Image UUID and creation metadata.
+- Source scope and source geometry/provenance.
+- Disk logical and physical sector sizes where known.
+- Partition table kind (GPT, DOS/MBR, or none), disk identifier/GUID and
+  normalized ordered partition layout.
+- Typed artifact records with safe relative paths, lengths, checksums,
+  encoding, compression, encryption and capture method.
+- Explicit captured boot/reserved regions and source ranges not represented
+  by payload artifacts.
+- Completeness/fidelity declaration and warnings.
+- Tool versions and capture options needed for reproducibility.
 
-- Verify the manifest and every artifact digest; authenticate/decrypt and
-  decompress into private staging using existing security helpers.
-- Confirm the destination is a whole disk, its stable identity, capacity and
-  logical-sector compatibility.
-- Reject a target too small for the recorded layout. Larger targets retain
-  unallocated trailing space by default.
-- Display the exact target identity and the bundle's completeness/fidelity
-  warnings, then require the existing explicit destructive confirmation.
-- Recreate the partition table and partition geometry from validated
-  metadata.
-- Restore each payload with its matching writer: Partclone for Partclone
-  streams, direct byte writer for raw partition artifacts.
-- Restore explicitly captured boot/reserved ranges and finalize primary and
-  backup GPT metadata in a defined order.
-- Run format-appropriate checks. Do not compare unused/free blocks as if a
-  Partclone restore were a sector clone.
-- Publish operation results and audit details through the existing job and
-  operation mechanisms.
+For each partition record:
 
-The first release should restore only to a whole-disk block device. It should
-not resize filesystems or partitions automatically. Proportional restore,
-filesystem growth and target-layout adaptation remain separate later work.
+- Partition number, start LBA, sector count and byte length.
+- Partition type, unique ID/PARTUUID, name, flags and attributes.
+- Filesystem identification and capture method.
+- Artifact references and whether the payload is Partclone or raw bytes.
 
-## P2V and virtual-disk materialization
+The manifest is data, never an executable script or authorization to write.
+Validate schema versions, identifiers, path traversal, duplicate references,
+overlapping/out-of-bounds ranges, lengths, checksums and supported methods
+before opening payloads or touching a target.
 
-Any supported whole-disk image should be eligible for virtual materialization:
+Prefer normalized metadata generated from a machine-readable partition
+inventory. Retain raw MBR/GPT metadata snapshots where needed, but validate
+them and define exact write ordering. A textual partition dump alone is not a
+complete fidelity contract.
 
-- RAW disk image: use directly as RAW virtual disk or convert to QCOW2.
-- QCOW2 disk image: validate it and use it as QCOW2, or convert to RAW.
-- Partition bundle: reconstruct a sparse RAW staging disk using the manifest's
-  layout and per-partition writers, then optionally convert that disk to
-  QCOW2 with `qemu-img`.
+## 4. Capture strategy
 
-The virtual output must be self-contained. Reject QCOW2 backing files and
-external data-file dependencies unless Feclora explicitly implements and
-verifies their inclusion.
+1. Resolve and record stable source identity, capacity and sector geometry.
+2. Obtain a machine-readable inventory and validate every partition/range.
+3. Capture partition-table, boot-code and required reserved-region metadata.
+4. Choose a capture method per partition:
+   - Partclone only for a supported filesystem in a safe, consistent state.
+   - Raw bytes for opaque/special partitions, unsupported filesystems and
+     structures that must be preserved exactly.
+5. Record every source range as captured, intentionally omitted or unreadable.
+   Do not silently omit gaps, boot areas, post-partition metadata or other
+   potentially significant sectors.
+6. Ensure source consistency: unmount/freeze or use an explicitly supported
+   snapshot mechanism. Do not claim point-in-time consistency for a changing
+   filesystem without such a mechanism.
+7. Recheck source identity and geometry after capture.
+8. Hash each artifact and publish the manifest last using atomic publication.
 
-**Format conversion is not guest preparation.** A resulting QCOW2 can still
-fail to boot because the guest expects different firmware, storage controllers,
-drivers, initramfs modules, bootloader configuration or physical hardware.
-The initial implementation must state that it performs no guest OS repair.
-A later optional guest-preparation phase may operate on a disposable working
-copy and report exactly which changes were made. It must never mutate the
-stored source image.
+Examples of partitions that may require raw capture include Windows MSR,
+BIOS boot partitions, closed LUKS containers and unknown filesystems. Swap may
+be recreated only if the manifest explicitly records that policy and no
+required data is lost. EFI/FAT may use Partclone when supported and safe.
 
-The existing direct physical-device-to-QCOW2 implementation and legacy
-`.p2v.json` importer remain supported during migration. Legacy sidecars are
-compatibility inputs, not the format for newly captured images.
+Partclone images are not sector-identical copies. If exact restoration of
+unpartitioned ranges, gaps, boot sectors or hidden data is required, capture
+those ranges explicitly as raw artifacts. The manifest must state the
+resulting fidelity; the UI must not describe a mixed bundle as a full
+sector-by-sector clone.
 
-## Compatibility and migration
+## 5. Restore planning and safety
 
-- Existing schema-v1 RAW and QCOW2 disk images remain readable/restorable.
-- Existing schema-v1 partition, LV, Stratis and Btrfs workflows are unchanged.
-- Existing repositories may contain both old and new image sets.
-- The image browser and repository inventory must identify the new bundle
-  explicitly and must not mistake it for a monolithic raw disk artifact.
-- Legacy P2V sidecar import/export remains available for old bundles.
-- Do not remove the P2V API operation until its callers have been migrated and
-  compatibility tests prove the replacement path.
+Before any destructive write:
 
-## Delivery sequence
+- Validate the complete manifest and all artifact digests.
+- Authenticate/decrypt and decompress artifacts into private staging using
+  Feclora's common security pipeline.
+- Confirm target type, stable identity, capacity and logical-sector
+  compatibility.
+- Reject undersized targets. Larger targets retain trailing unallocated space
+  by default.
+- Show the exact target identity, source layout and fidelity warnings.
+- Require explicit destructive confirmation using the existing safety
+  mechanism.
 
-1. Finalize schema, validation rules and representative fixtures.
-2. Implement bundle capture with mocked command runners and failure injection.
-3. Implement read-only inspection and compatibility/preflight reporting.
-4. Implement whole-disk restore planner/writer with destructive-target tests.
-5. Add virtual RAW/QCOW2 materialization from all supported whole-disk image
-   types, including bundle reconstruction.
-6. Integrate the format selector into the existing Create Image workflow.
-7. Replace the separate P2V capture choice with virtual output from the common
-   image workflow, retaining guest-preparation disclaimers.
-8. Update guides, feature matrix, translations and release acceptance.
-9. Run the exact repository build/test commands and record CI and disposable
-   VM/physical-media acceptance separately.
+Then:
 
-## Required acceptance matrix
+1. Recreate the validated MBR/GPT layout.
+2. Restore each partition with the matching Partclone or raw writer.
+3. Restore explicitly captured boot/reserved ranges in a defined order.
+4. Finalize and verify primary/backup GPT structures.
+5. Run filesystem-appropriate checks. Do not compare unused blocks as though
+   a Partclone restore were a sector clone.
+6. Record operation results and audit details.
 
-At minimum, test GPT and DOS/MBR; BIOS and UEFI boot layouts; 512-byte and
-4Kn logical sectors where supported; EFI/FAT, NTFS, ext4 and XFS; raw-only
-special/unknown partitions; encrypted containers; source changes during
-capture; interrupted publication; corrupted/missing artifacts; too-small
-and larger targets; restore to disposable physical block devices; and
-bundle-to-RAW/QCOW2 conversion followed by VM boot tests.
+Initial scope: restore whole-disk images to whole-disk block devices without
+automatic partition/filesystem resizing. Growth, proportional layout changes
+and selective partition restore can be later capabilities.
 
-A successful image conversion or QCOW2 structural check is not evidence that
-the guest OS boots. Guest boot acceptance must be recorded separately for
-firmware and virtual storage-controller combinations.
+## 6. P2V is virtual materialization, not a capture family
+
+Any supported whole-disk image can be materialized as a virtual disk:
+
+- RAW: use as RAW virtual disk or convert to QCOW2.
+- QCOW2: validate and use directly, or convert to RAW for a physical target.
+- Partclone bundle: reconstruct a sparse RAW staging disk from the manifest
+  and partition payloads, then optionally convert it to QCOW2 with
+  `qemu-img`.
+
+The virtual output must be self-contained. Reject backing files and external
+QCOW2 data-file dependencies unless Feclora explicitly packages and verifies
+them.
+
+Remove the separate P2V capture workflow and its legacy sidecar contract.
+Expose virtual output as a destination/action on a captured whole-disk image.
+
+### Guest preparation is a separate, optional phase
+
+QCOW2 conversion alone does not make an OS bootable in a VM. Firmware mode,
+bootloader, storage controller, VirtIO drivers, initramfs modules, network
+configuration and physical-hardware dependencies may all affect boot.
+
+The initial virtual-materialization feature must clearly report that it
+converts the disk but does not repair or adapt the guest OS. A later guest
+preparation feature may operate on a disposable working copy, report every
+change, and never mutate the stored source image. BIOS/UEFI and controller
+selection must be explicit and validated.
+
+## 7. Common infrastructure
+
+All representations should share:
+
+- One manifest parser/validator and image inventory model.
+- One artifact pipeline for hashing, compression, encryption and staging.
+- One atomic publication mechanism.
+- One job/progress/cancellation/error-reporting model.
+- One restore planner and destructive-target confirmation flow.
+- Format-specific capture and restore adapters with explicit capabilities.
+
+Avoid maintaining parallel RAW, QCOW2, Partclone and P2V orchestration
+implementations where a shared pipeline with adapters is sufficient.
+
+## 8. Implementation sequence
+
+1. **Inventory current code:** identify all image manifest, capture, restore,
+   repository, UI, API and P2V call sites. Decide which pre-release contracts
+   will be replaced or removed.
+2. **Define canonical schema:** implement typed models, strict validation and
+   fixtures for RAW, QCOW2 and Partclone bundles.
+3. **Build common artifact pipeline:** checksums, compression, encryption,
+   staging and atomic publication.
+4. **Implement capture adapters:** RAW, QCOW2 and per-partition Partclone/raw
+   bundle capture.
+5. **Implement inspection and restore planning:** read-only validation,
+   compatibility matrix, capacity checks and fidelity reporting.
+6. **Implement physical restore adapters:** RAW, QCOW2-to-RAW and
+   Partclone-bundle restore.
+7. **Implement virtual materialization:** each whole-disk representation to
+   RAW/QCOW2; reject external dependencies.
+8. **Unify GTK workflows:** one Create Image and one Restore Image experience;
+   expose virtual-disk output from the image, not a separate P2V capture path.
+9. **Remove superseded pre-release code:** old manifest formats, duplicate
+   orchestration and P2V sidecars/APIs, after all internal callers and tests
+   have moved to the canonical contract.
+10. **Guest-preparation follow-up:** design separately with disposable-copy
+    semantics and explicit platform support.
+
+## 9. Required tests and acceptance
+
+Automated tests must cover schema validation, path traversal, malformed and
+overlapping ranges, missing/corrupt artifacts, interrupted publication,
+source changes during capture, cancellation and all writer dispatch paths.
+
+The integration matrix must include GPT and DOS/MBR; BIOS and UEFI; 512-byte
+and 4Kn logical sectors where supported; EFI/FAT, NTFS, ext4 and XFS; raw-only
+special/unknown partitions; encrypted containers; too-small and larger
+targets; physical restore to disposable block devices; and bundle-to-RAW/QCOW2
+materialization.
+
+A QCOW2 structural check or successful format conversion is not evidence that
+the guest OS boots. Record VM boot acceptance separately for firmware and
+virtual storage-controller combinations.
