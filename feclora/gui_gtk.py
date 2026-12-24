@@ -5400,6 +5400,28 @@ class FecloraGTK:
                     result.append({**matches[0], "path": volume.get("path"), "lvm_name": volume.get("name"), "size_bytes": size})
         return result
 
+    def _confirm_destructive_capture(self, summary: str, submit: Any) -> None:
+        """Show an explicit impact review before submitting a destructive operation."""
+        dialog = Gtk.MessageDialog(
+            transient_for=self.window,
+            modal=True,
+            message_type=Gtk.MessageType.WARNING,
+            buttons=Gtk.ButtonsType.OK_CANCEL,
+            text=self.tr("cap_destructive_confirmation"),
+        )
+        dialog.format_secondary_text(summary)
+        dialog.connect("response", self._on_destructive_capture_review_response, submit)
+        dialog.present()
+
+    def _on_destructive_capture_review_response(
+        self, dialog: Gtk.MessageDialog, response: int, submit: Any
+    ) -> None:
+        dialog.destroy()
+        if response != Gtk.ResponseType.OK:
+            self.capture_result.set_text(self.tr("cap_operation_review_cancelled"))
+            return
+        submit()
+
     def _start_disk_capture(self, _button: Gtk.Button) -> None:
         import re
         index = self.capture_source.get_selected()
@@ -5487,11 +5509,28 @@ class FecloraGTK:
             if confirmation != expected:
                 self.capture_result.set_text(self.tr("cap_confirmation_prefix") + expected)
                 return
-            self.capture_start.set_sensitive(False)
-            self.capture_result.set_text(self.tr("cap_requesting_destructive"))
-            self._submit_capture_operation(
-                "clone_disk_batch",
-                {"source": source, "targets": targets, "confirmation": confirmation},
+            source_identity = source_device.get("major_minor")
+            target_details = [
+                f"{target} ({target_by_path[target].get('major_minor')}, {target_by_path[target].get('size_bytes')} bytes)"
+                for target in targets
+            ]
+            summary = (
+                f"Operation: batch disk clone\\nSource: {source} "
+                f"({source_identity}, {source_device.get('size_bytes')} bytes)\\n"
+                "Destinations (all contents will be overwritten):\\n"
+                + "\\n".join(target_details)
+                + "\\nConfirmation phrase: " + expected
+            )
+            self._confirm_destructive_capture(
+                summary,
+                lambda: (
+                    self.capture_start.set_sensitive(False),
+                    self.capture_result.set_text(self.tr("cap_requesting_destructive")),
+                    self._submit_capture_operation(
+                        "clone_disk_batch",
+                        {"source": source, "targets": targets, "confirmation": confirmation},
+                    ),
+                ),
             )
             return
         if operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "clone_disk", "clone_partition", "restore_stratis_filesystem", "restore_proportional_disk"}:
@@ -5556,9 +5595,40 @@ class FecloraGTK:
             if confirmation != expected:
                 self.capture_result.set_text(self.tr("cap_confirmation_prefix") + expected)
                 return
-            self.capture_start.set_sensitive(False)
-            self.capture_result.set_text(self.tr("cap_requesting_destructive"))
-            self._submit_capture_operation(action, params, passphrase=capture_passphrase)
+            source_device = (
+                self.capture_devices[index]
+                if operation_id in {"clone_disk", "clone_partition"}
+                else None
+            )
+            image_details = (
+                f"Image: {image.get('image_id')} ({image.get('image_type')}, "
+                f"{image.get('source_size_bytes')} bytes)"
+                if operation_id not in {"clone_disk", "clone_partition"}
+                else ""
+            )
+            source_details = (
+                f"Source: {source_device.get('path')} "
+                f"({source_device.get('major_minor')}, {source_device.get('size_bytes')} bytes)\\n"
+                if source_device else ""
+            )
+            target_device = self.capture_target_devices[target_index]
+            summary = (
+                f"Operation: {operation_id}\\n"
+                + source_details
+                + image_details + ("\\n" if image_details else "")
+                + f"Destination: {target} ({target_device.get('major_minor')}, "
+                f"{target_device.get('size_bytes')} bytes)\\n"
+                "WARNING: destination data will be overwritten.\\n"
+                + "Confirmation phrase: " + expected
+            )
+            self._confirm_destructive_capture(
+                summary,
+                lambda: (
+                    self.capture_start.set_sensitive(False),
+                    self.capture_result.set_text(self.tr("cap_requesting_destructive")),
+                    self._submit_capture_operation(action, params, passphrase=capture_passphrase),
+                ),
+            )
             return
         if operation_id == "finalize_recovery":
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
