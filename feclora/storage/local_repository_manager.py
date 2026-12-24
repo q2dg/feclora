@@ -13,9 +13,8 @@ import os
 import shutil
 import stat
 import subprocess
-from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Callable, Iterator
+from typing import Any, Callable
 
 from feclora.storage.inventory import collect_inventory
 
@@ -169,8 +168,7 @@ class LocalRepositoryManager:
             raise LocalRepositoryError("local repository filesystem identity changed during resolution")
         return str(repository)
 
-    @contextmanager
-    def acquire_usage_lock(self, identifier: str) -> Iterator[int]:
+    def acquire_usage_lock(self, identifier: str) -> int:
         repository = Path(self.resolve(identifier, write=False))
         lock_path = repository.parent / ".usage.lock"
         flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
@@ -180,6 +178,7 @@ class LocalRepositoryManager:
             if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
                 raise LocalRepositoryError("local repository usage lock is not a private root-owned regular file")
             fcntl.flock(fd, fcntl.LOCK_SH)
-            yield fd
-        finally:
+            return fd
+        except Exception:
             os.close(fd)
+            raise
