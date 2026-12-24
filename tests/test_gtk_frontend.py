@@ -68,7 +68,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_language_selection_is_session_only_and_not_persisted(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
-        self.assertIn('self.language = "en"', init)
+        self.assertIn('self.language = session_preferences.get("language", "en")', init)
+        self.assertIn('Path("/run/feclora/session.json")', self.source)
         self.assertNotIn("_load_language", self.source)
         self.assertNotIn("_save_language", self.source)
         self.assertNotIn("_language_path", self.source)
