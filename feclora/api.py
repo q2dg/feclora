@@ -282,6 +282,21 @@ def _clone_disk_progress(done: int, total: int, message: str) -> None:
     })
 
 
+def _clone_disk_batch_progress(
+    target_index: int, target_count: int, done: int, total: int, message: str,
+) -> None:
+    from feclora.storage.operation_log import record_progress
+
+    bytes_done = max(0, int(done))
+    bytes_total = max(0, int(total))
+    record_progress(bytes_done, bytes_total)
+    _emit({
+        "event": "progress", "target_index": target_index,
+        "target_count": target_count, "bytes_done": bytes_done,
+        "bytes_total": bytes_total, "message": str(message)[:256],
+    })
+
+
 def _client_runtime_config() -> Any | None:
     path = Path("/etc/feclora/deployment-client.json")
     if not path.exists():
@@ -1805,6 +1820,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
+        "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "capture_p2v": {"source", "image_id", "repository_id"},
@@ -2610,6 +2626,20 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 if identity_context:
                     identity_context.cleanup()
             result = {"image_id": image_id, "target": target, "verified": True}
+    elif action == "clone_disk_batch":
+        from feclora.storage.disk_clone_batch import batch_confirmation, clone_disks
+        source = _device(params["source"], "source")
+        raw_targets = params["targets"]
+        if not isinstance(raw_targets, list) or not 1 <= len(raw_targets) <= 32:
+            raise APIError("targets must be a list containing 1 to 32 destination disks")
+        targets = [_device(path, "target") for path in raw_targets]
+        expected = batch_confirmation(source, targets)
+        if params["confirmation"] != expected:
+            raise APIError(f"explicit batch confirmation required: {expected}")
+        result = clone_disks(
+            source, targets, confirmation=expected,
+            progress_callback=_clone_disk_batch_progress,
+        )
     elif action == "clone_disk":
         from feclora.storage.disk_clone import clone_disk
         source, target = _device(params["source"], "source"), _device(params["target"], "target")
