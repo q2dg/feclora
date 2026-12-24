@@ -2015,7 +2015,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_system_and_inventory_dynamic_labels_use_translation_catalog(self):
         status = self.source[self.source.index("    def _show_status"):self.source.index("    @staticmethod", self.source.index("    def _show_status"))]
-        inventory = self.source[self.source.index("    def _inventory_device_subtitle"):self.source.index("    def _select_placeholder")]
+        inventory = self.source[self.source.index("    def _inventory_device_subtitle"):self.source.index("\ndef main()")]
         for key in ("sys_no_services", "sys_server_detail", "sys_client_detail",
                     "sys_no_details", "sys_no_services_or_certs"):
             self.assertIn(key, status)
