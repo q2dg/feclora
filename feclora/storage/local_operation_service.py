@@ -165,8 +165,14 @@ class _ProgressForwarder:
 
 def _device_lock_fds(params: dict[str, Any]) -> list[int]:
     """Lock physical block-device identities, not just potentially aliased paths."""
-    devices = sorted({value for key, value in params.items()
-                      if key in {"source", "target"} and isinstance(value, str)})
+    device_paths = {
+        value for key, value in params.items()
+        if key in {"source", "target"} and isinstance(value, str)
+    }
+    targets = params.get("targets")
+    if isinstance(targets, list):
+        device_paths.update(value for value in targets if isinstance(value, str))
+    devices = sorted(device_paths)
     RUNTIME.mkdir(mode=0o755, parents=True, exist_ok=True)
     runtime_info = os.lstat(RUNTIME)
     if (not stat.S_ISDIR(runtime_info.st_mode) or stat.S_ISLNK(runtime_info.st_mode)
