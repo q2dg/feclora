@@ -160,14 +160,20 @@ class LocalRepositoryManager:
         repository = metadata / "images"
         for directory in (metadata, repository):
             try:
-                directory.mkdir(mode=0o700, exist_ok=True)
-                info = os.lstat(directory)
-            except OSError as exc:
+                try:
+                    info = os.lstat(directory)
+                except FileNotFoundError:
+                    if item["read_only"]:
+                        raise LocalRepositoryError("read-only local repository has no initialized Feclora image directory")
+                    directory.mkdir(mode=0o700)
+                    info = os.lstat(directory)
+            except (OSError, LocalRepositoryError) as exc:
                 raise LocalRepositoryError(f"cannot prepare local repository directory: {exc}") from exc
             if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
                     or info.st_uid != 0 or info.st_mode & 0o077):
                 raise LocalRepositoryError("local repository directories must be real, private, root-owned directories")
-            os.chmod(directory, 0o700)
+            if not item["read_only"]:
+                os.chmod(directory, 0o700)
         # Recheck the mount identity after creating the managed directory.
         current = self._entry(identifier)
         if current["uuid"] != item["uuid"] or current["major_minor"] != item["major_minor"]:
@@ -175,8 +181,18 @@ class LocalRepositoryManager:
         return str(repository)
 
     def acquire_usage_lock(self, identifier: str) -> int:
-        repository = Path(self.resolve(identifier, write=False))
-        lock_path = repository.parent / ".usage.lock"
+        self._entry(identifier)
+        lock_root = Path("/run/feclora-local-repository-locks")
+        try:
+            lock_root.mkdir(mode=0o700, exist_ok=True)
+            root_info = os.lstat(lock_root)
+            if (not stat.S_ISDIR(root_info.st_mode) or stat.S_ISLNK(root_info.st_mode)
+                    or root_info.st_uid != 0 or root_info.st_mode & 0o077):
+                raise LocalRepositoryError("local repository lock directory is unsafe")
+            os.chmod(lock_root, 0o700)
+        except (OSError, LocalRepositoryError) as exc:
+            raise LocalRepositoryError(f"cannot prepare local repository lock directory: {exc}") from exc
+        lock_path = lock_root / f"{identifier}.lock"
         flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
         fd = os.open(lock_path, flags, 0o600)
         try:
