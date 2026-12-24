@@ -235,7 +235,7 @@ def configure_wayland_keyboard(params: dict[str, Any], *, runner=None) -> dict[s
 
     try:
         restarted = run(
-            ["/usr/bin/systemctl", "restart", "--no-block", "feclora-gtk.service"],
+            ["/usr/bin/systemctl", "start", "--no-block", "feclora-gtk-restart.service"],
             stdin=subprocess.DEVNULL, capture_output=True,
             text=True, check=False, timeout=10,
         )
