@@ -514,6 +514,11 @@ class FecloraGTK:
             self.capture_source_label = capture_row(source_group, self.tr("cap_source"), self.capture_source)
             self.capture_target = Gtk.DropDown.new_from_strings([self.tr("cap_loading_devices")])
             self.capture_target_label = capture_row(source_group, self.tr("cap_target"), self.capture_target)
+            self.capture_batch_targets = Gtk.Entry()
+            self.capture_batch_targets.set_placeholder_text(self.tr("cap_batch_targets_hint"))
+            self.capture_batch_targets_row = capture_row(source_group, self.tr("cap_batch_targets"), self.capture_batch_targets)
+            self.capture_batch_targets_row.set_visible(False)
+            self.capture_batch_targets.connect("changed", self._update_capture_confirmation_hint)
             self.capture_image_select = Gtk.DropDown.new_from_strings([self.tr("cap_loading_images")])
             self.capture_image_select_label = capture_row(source_group, self.tr("cap_existing_image"), self.capture_image_select)
             self.capture_source.connect("notify::selected", self._update_capture_confirmation_hint)
@@ -4777,15 +4782,17 @@ class FecloraGTK:
         is_finalize = operation_id == "finalize_recovery"
         is_restore = operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"}
         is_proportional = operation_id == "restore_proportional_disk"
-        is_clone = operation_id in {"clone_disk", "clone_partition"}
+        is_clone = operation_id in {"clone_disk", "clone_partition", "clone_disk_batch"}
+        is_batch_clone = operation_id == "clone_disk_batch"
         is_recovery_iso = operation_id == "build_recovery_iso"
         is_bundle = operation_id == "build_deployment_bundle"
         is_image_build = is_recovery_iso or is_bundle
         source_visible = not (is_btrfs_capture or is_btrfs_receive or is_finalize or (is_restore and not is_proportional) or is_image_build)
         self.capture_source_label.set_visible(source_visible)
         self.capture_source.set_visible(source_visible)
-        self.capture_target_label.set_visible(is_restore or is_clone)
-        self.capture_target.set_visible(is_restore or is_clone)
+        self.capture_target_label.set_visible((is_restore or is_clone) and not is_batch_clone)
+        self.capture_target.set_visible((is_restore or is_clone) and not is_batch_clone)
+        self.capture_batch_targets_row.set_visible(is_batch_clone)
         self.capture_image_select_label.set_visible(is_restore)
         self.capture_image_select.set_visible(is_restore)
         self.capture_confirmation_label.set_visible(is_restore or is_clone or is_recovery_iso)
@@ -4807,7 +4814,7 @@ class FecloraGTK:
         self.capture_btrfs_receive_parent_row.set_visible(is_btrfs_receive)
         self.capture_retry_row.set_visible(is_recovery)
         self.capture_resume_row.set_visible(is_recovery)
-        if operation_id in {"capture_disk", "recover_disk", "clone_disk", "restore_proportional_disk", "capture_p2v"}:
+        if operation_id in {"capture_disk", "recover_disk", "clone_disk", "clone_disk_batch", "restore_proportional_disk", "capture_p2v"}:
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == "disk" and isinstance(d.get("path"), str)]
             label = self.tr("cap_disks") if operation_id == "capture_disk" else self.tr("cap_disks_for_ddrescue") if operation_id == "recover_disk" else self.tr("cap_proportional_source_disks") if operation_id == "restore_proportional_disk" else self.tr("cap_p2v_source_disks") if operation_id == "capture_p2v" else self.tr("cap_clone_source_disks")
         elif operation_id in {"capture_partition", "clone_partition"}:
@@ -4835,7 +4842,7 @@ class FecloraGTK:
         labels = [str(d.get("path")) + " · " + str(d.get("model") or d.get("lvm_name") or d.get("type")) for d in self.capture_devices]
         self.capture_source.set_model(Gtk.StringList.new(labels or [self.tr("cap_no_compatible_devices")]))
         self.capture_source.set_selected(0)
-        target_type = "disk" if operation_id in {"restore_disk", "clone_disk", "restore_proportional_disk"} else "part"
+        target_type = "disk" if operation_id in {"restore_disk", "clone_disk", "clone_disk_batch", "restore_proportional_disk"} else "part"
         self.capture_target_devices = (self._flatten_logical_volumes(self.capture_inventory) if operation_id == "restore_logical_volume" else [d for d in self.capture_inventory_devices if d.get("type") == "dm" and str(d.get("filesystem") or "").lower() == "xfs" and isinstance(d.get("path"), str)] if operation_id == "restore_stratis_filesystem" else [d for d in self.capture_inventory_devices if d.get("type") == target_type and isinstance(d.get("path"), str)])
         target_labels = [str(d.get("path")) + " · " + str(d.get("model") or d.get("type")) for d in self.capture_target_devices]
         self.capture_target.set_model(Gtk.StringList.new(target_labels or [self.tr("cap_no_compatible_targets")]))
@@ -4865,6 +4872,13 @@ class FecloraGTK:
             images = getattr(self, "capture_selectable_images", [])
             if index < len(images):
                 phrase = "BUILD " + str(images[index].get("image_id") or "")
+        elif operation_id == "clone_disk_batch":
+            source_index = self.capture_source.get_selected()
+            sources = getattr(self, "capture_devices", [])
+            source = str(sources[source_index].get("path") or "") if source_index < len(sources) else ""
+            targets = [item.strip() for item in self.capture_batch_targets.get_text().split(",") if item.strip()]
+            if source and targets:
+                phrase = "CLONE " + source + " TO " + ", ".join(targets)
         elif operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "clone_disk", "clone_partition", "restore_stratis_filesystem", "restore_proportional_disk"}:
             target_index = self.capture_target.get_selected()
             targets = getattr(self, "capture_target_devices", [])
@@ -4975,6 +4989,30 @@ class FecloraGTK:
             self.capture_start.set_sensitive(False)
             self.capture_result.set_text(self.tr("cap_requesting_generation"))
             self._submit_capture_operation(action, params)
+            return
+        if operation_id == "clone_disk_batch":
+            source_index = self.capture_source.get_selected()
+            sources = getattr(self, "capture_devices", [])
+            if source_index >= len(sources):
+                self.capture_result.set_text(self.tr("cap_distinct_devices_required"))
+                return
+            source = str(sources[source_index].get("path") or "")
+            targets = [item.strip() for item in self.capture_batch_targets.get_text().split(",") if item.strip()]
+            available_targets = {str(item.get("path")) for item in getattr(self, "capture_target_devices", [])}
+            if not targets or any(target not in available_targets for target in targets) or len(targets) != len(set(targets)) or source in targets or len(targets) > 32:
+                self.capture_result.set_text(self.tr("cap_distinct_devices_required"))
+                return
+            expected = "CLONE " + source + " TO " + ", ".join(targets)
+            confirmation = self.capture_confirmation.get_text()
+            if confirmation != expected:
+                self.capture_result.set_text(self.tr("cap_confirmation_prefix") + expected)
+                return
+            self.capture_start.set_sensitive(False)
+            self.capture_result.set_text(self.tr("cap_requesting_destructive"))
+            self._submit_capture_operation(
+                "clone_disk_batch",
+                {"source": source, "targets": targets, "confirmation": confirmation},
+            )
             return
         if operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "clone_disk", "clone_partition", "restore_stratis_filesystem", "restore_proportional_disk"}:
             target_index = self.capture_target.get_selected()
