@@ -48,6 +48,7 @@ _OPERATION_DEFAULT_PHASE = {
     "restore_logical_volume": "restoring",
     "restore_stratis_filesystem": "restoring",
     "clone_disk": "cloning",
+    "clone_disk_batch": "cloning",
     "clone_partition": "cloning",
     "extract_partition_image": "reading",
     "capture_p2v": "capturing",
