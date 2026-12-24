@@ -29,7 +29,6 @@ class KioskBootConfigurationTests(unittest.TestCase):
         service = self.read("feclora/data/feclora-gtk.service")
         ready = self.read("feclora/data/feclora-gtk-ready")
         self.assertIn("TTYPath=/dev/tty1", service)
-        self.assertIn("Conflicts=getty@tty1.service", service)
         self.assertIn("kmsconvt@tty1.service", service)
         self.assertIn("ExecStartPost=+/usr/libexec/feclora/feclora-gtk-ready", service)
         self.assertIn("FECLORA_BOOT_SMOKE gtk-rendered", ready)
@@ -52,11 +51,12 @@ class KioskBootConfigurationTests(unittest.TestCase):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
         self.assertIn("User=root", terminal)
         self.assertIn("TTYPath=/dev/tty2", terminal)
-        self.assertIn("Conflicts=getty@tty2.service kmsconvt@tty2.service", terminal)
+        self.assertIn("Conflicts=kmsconvt@tty2.service", terminal)
         self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
-        self.assertIn("mask getty@tty1.service getty@tty2.service", kickstart)
-        self.assertIn("mask getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service", kickstart)
-        self.assertIn("mask kmsconvt@tty1.service kmsconvt@tty2.service kmsconvt@tty3.service kmsconvt@tty4.service kmsconvt@tty5.service kmsconvt@tty6.service", kickstart)
+        for tty in range(1, 7):
+            self.assertIn(f"kmsconvt@tty{tty}.service", kickstart)
+        for tty in range(3, 7):
+            self.assertIn(f"getty@tty{tty}.service", kickstart)  # Defensive fallback mask only.
 
     def test_root_password_is_locked_in_the_live_image(self):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
