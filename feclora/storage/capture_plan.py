@@ -169,7 +169,7 @@ def plan_storage_capture(
             "required_device_paths": sorted(member_paths),
             "total_devices": filesystem.get("total_devices"),
             "included_in_source_bytes": complete,
-            "restore_note": "Btrfs filesystem profiles and all member devices must be restored as a coordinated set.",
+            "restore_note": "Validate the destination filesystem layout and all source dependencies before restore.",
         })
         if not complete:
             blockers.append("The selected source omits one or more devices belonging to this Btrfs filesystem.")
@@ -181,11 +181,11 @@ def plan_storage_capture(
             and inventory["btrfs_subvolumes"].get("status") == "available"
         ):
             warnings.append(
-                "Btrfs snapshot-assisted capture is not implemented; the filesystem must remain cleanly unmounted and quiescent throughout capture."
+                "The filesystem must remain cleanly unmounted and quiescent throughout capture."
             )
         mount_inventory = inventory.get("btrfs_subvolumes")
         if not isinstance(mount_inventory, dict) or mount_inventory.get("status") != "available":
-            blockers.append("Btrfs mount state could not be verified; refusing a layer-aware consistency claim.")
+            blockers.append("Btrfs mount state could not be verified; refusing a consistency claim.")
 
         profile_status = filesystem.get("allocation_profile_status")
         profiles = filesystem.get("allocation_profiles")
@@ -199,7 +199,7 @@ def plan_storage_capture(
                 not isinstance(profile, dict) or profile.get("known_profile") is not True
                 for profile in profiles
             ):
-                blockers.append("Btrfs uses an unknown allocation profile; refusing layer-aware capture.")
+                blockers.append("Btrfs uses an unknown allocation profile; refusing capture.")
             member_ids = {
                 item.get("devid") for item in member_records
                 if isinstance(item.get("devid"), int) and not isinstance(item.get("devid"), bool)
@@ -247,7 +247,7 @@ def plan_storage_capture(
                 })
 
     if graph.get("status") != "available":
-        warnings.append("Storage topology is incomplete; inspect unresolved relationships before relying on layer-aware restore.")
+        warnings.append("Storage topology is incomplete; inspect unresolved relationships before selecting a restore target.")
     if any(item.get("mountpoints") for item in descendants):
         blockers.append("The selected source or one of its descendants is mounted or in use; a consistent capture snapshot is not established.")
     if source.get("read_only"):
@@ -279,7 +279,7 @@ def plan_storage_capture(
         if isinstance(btrfs_uuid, str) and btrfs_uuid:
             storage_metadata["btrfs_uuid"] = btrfs_uuid
         else:
-            blockers.append("Btrfs filesystem UUID could not be resolved uniquely; refusing layer-aware capture.")
+            blockers.append("Btrfs filesystem UUID could not be resolved uniquely; refusing capture.")
         if len(btrfs_matches) != 1:
             blockers.append("Btrfs filesystem membership could not be resolved to exactly one complete device set.")
         else:
