@@ -1167,6 +1167,14 @@ msgstr "Impossible d’enregistrer le fichier : "
 msgid "image_empty_directory"
 msgstr "(répertoire vide)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Activez un dossier pour l’ouvrir, ou un fichier pour le sélectionner en vue du téléchargement."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Fichier sélectionné. Utilisez Télécharger pour l’enregistrer en toute sécurité."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Extraire la partition sous forme d’image"
