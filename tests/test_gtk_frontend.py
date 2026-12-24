@@ -165,6 +165,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.tr("keyboard_tty_only")', applied)
         self.assertIn('self.tr("wayland_restart_requested")', continued)
 
+    def test_weston_restart_restores_live_language_and_keyboard_from_run(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        self.assertIn('Path("/run/feclora/session.json")', self.source)
+        self.assertIn("_read_live_session_preferences()", init)
+        self.assertIn('self.language = session_preferences.get("language", "en")', init)
+        self.assertIn('self.keyboard_layout = session_preferences.get("layout", "us")', init)
+        self.assertIn("info.st_uid != 0", self.source)
+
     def test_initial_keyboard_query_does_not_overwrite_manual_selection(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
