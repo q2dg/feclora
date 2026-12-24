@@ -2278,8 +2278,7 @@ class FecloraGTK:
 
         # The visual builder is the normal path; JSON remains available for
         # advanced schemas and exact import/export round-tripping.
-        create_group = Adw.PreferencesGroup(title=self.tr('remote_job_definition'))
-        self.page_body.append(create_group)
+        self.remote_job_form = {}
         self.remote_job_form = {}
         self.remote_job_form_rows = {}
         self._remote_job_wizard_step = 0
