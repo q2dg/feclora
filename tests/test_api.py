@@ -89,6 +89,16 @@ class APITests(unittest.TestCase):
         self.assertFalse(emit.call_args.args[0]["ok"])
         self.assertIn("non-finite JSON number", emit.call_args.args[0]["error"])
 
+    def test_configure_wayland_keyboard_dispatches_only_allowlisted_session_parameters(self):
+        expected = {"requested": True, "restart_requested": True, "persistent": False}
+        with patch("feclora.system_preferences.configure_wayland_keyboard", return_value=expected) as configure:
+            result = dispatch({
+                "action": "configure_wayland_keyboard",
+                "params": {"layout": "es", "language": "es"},
+            })
+        self.assertEqual(result, expected)
+        configure.assert_called_once_with({"layout": "es", "language": "es"})
+
     def test_open_root_terminal_requests_only_the_fixed_local_systemd_unit(self):
         with patch("feclora.api.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="", stderr="")) as runner:
             result = dispatch({"action": "open_root_terminal", "params": {}})
