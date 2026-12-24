@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 import re
 import unittest
@@ -9,6 +10,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ShellValidationTests(unittest.TestCase):
+    def test_gtk_frontend_test_methods_are_unique(self):
+        source = (ROOT / "tests/test_gtk_frontend.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        for node in tree.body:
+            if not isinstance(node, ast.ClassDef):
+                continue
+            names = [
+                child.name for child in node.body
+                if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef))
+                and child.name.startswith("test_")
+            ]
+            self.assertEqual(
+                len(names), len(set(names)),
+                f"duplicate test methods in {node.name} are silently overwritten",
+            )
+
     def test_validate_checks_each_build_script_individually(self):
         source = (ROOT / "build/validate.sh").read_text(encoding="utf-8")
         self.assertIn(
