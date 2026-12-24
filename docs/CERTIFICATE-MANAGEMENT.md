@@ -26,6 +26,22 @@ Image manifests record artifact byte counts and SHA-256 digests. Those checks de
 3. Open the trust details in GTK and record the displayed CA SHA-256 fingerprint through a trusted administrative channel.
 4. Protect the CA private key on the Server. Back it up only using the organization's approved secret-management process.
 
+## Persistence on the Live appliance
+
+The default Feclora Live root is ephemeral. The automatically generated CA,
+Server private key, Server certificate and deployment configuration under
+`/etc/feclora` are session state: they are lost on reboot. A Client provisioned
+with that session's CA will not automatically trust a newly booted Live Server,
+which may generate a different CA and Server identity. Do not treat the
+first-run Live CA as a long-lived organizational trust anchor.
+
+For a Server identity that must remain stable across reboots, use an
+organizational CA and keep the required private key and configuration in an
+explicitly managed persistent environment. The current Live appliance does
+not provide a built-in encrypted backup/restore workflow for its generated CA
+private key. Never solve this by copying private keys into the Live ISO or
+ordinary boot assets.
+
 ## 3. Provision each Client
 
 Provide each Client only:
