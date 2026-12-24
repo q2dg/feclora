@@ -1167,6 +1167,14 @@ msgstr "Non foi possível guardar o ficheiro: "
 msgid "image_empty_directory"
 msgstr "(directorio vazio)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Activa un directorio para abrilo ou un ficheiro para seleccionalo e descargalo."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Ficheiro seleccionado. Preme Descargar para gardalo de forma segura."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Extrair partición como imagem"
