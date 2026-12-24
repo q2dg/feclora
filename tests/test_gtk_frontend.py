@@ -409,7 +409,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             and any(isinstance(target, ast.Name) and target.id == "OPERATIONS" for target in node.targets)
         )
         operations = ast.literal_eval(operations_node.value)
-        self.assertEqual(len(operations), 18)
+        self.assertEqual(len(operations), 19)
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         for _label, action in operations:
             with self.subTest(action=action):
@@ -419,7 +419,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_all_migrated_operations_are_exposed_by_api_dispatch(self):
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         dispatch = api_source[api_source.index('    if action in {"capture_disk"'):]
-        for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "capture_p2v", "execute_restore_profile"):
+        for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "capture_p2v", "execute_restore_profile"):
             self.assertIn('"' + action + '"', dispatch)
 
     def test_disk_capture_format_is_allowlisted_by_privileged_api(self):
@@ -719,6 +719,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('("Capturar disco virtual QCOW2 (P2V)", "capture_p2v")', catalog)
         self.assertIn('"capture_p2v"', self.source)
         self.assertIn('params = {"source": self.capture_devices[index]["path"], "image_id": image_id}', self.source)
+
+    def test_batch_disk_clone_uses_inventory_selected_targets_and_exact_confirmation(self):
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        hint = ast.get_source_segment(self.source, self.methods["_update_capture_confirmation_hint"])
+        start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
+        self.assertIn('"clone_disk_batch"', mode)
+        self.assertIn('self.capture_batch_targets_row.set_visible(is_batch_clone)', mode)
+        self.assertIn('phrase = "CLONE " + source + " TO " + ", ".join(targets)', hint)
+        self.assertIn('available_targets = {str(item.get("path"))', start)
+        self.assertIn('"targets": targets', start)
+        self.assertIn('"clone_disk_batch"', start)
 
     def test_restore_and_clone_operations_use_inventory_images_and_exact_confirmation(self):
         self.assertIn('"images"', self.source)
