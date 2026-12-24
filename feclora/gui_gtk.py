@@ -2363,6 +2363,7 @@ class FecloraGTK:
         result_row = Adw.ActionRow(title=self.tr('remote_job_result'))
         result_row.add_suffix(self.remote_job_result)
         action_group.add(result_row)
+        self._remote_job_form_changed()
         self._remote_jobs = []
         self._remote_import_remote_rows = []
         self._remote_import_s3_rows = []
