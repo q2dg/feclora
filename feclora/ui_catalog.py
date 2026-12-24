@@ -42,6 +42,7 @@ OPERATIONS = (
     ("Restaurar partición", "restore_partition"),
     ("Restaurar volumen lógico", "restore_logical_volume"),
     ("Clonar disco", "clone_disk"),
+    ("Clonar disco en varios destinos", "clone_disk_batch"),
     ("Clonar partición", "clone_partition"),
     ("Crear ISO de recuperación", "build_recovery_iso"),
     ("Crear paquete de despliegue", "build_deployment_bundle"),
