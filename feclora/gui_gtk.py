@@ -31,7 +31,7 @@ from gi.repository import Adw, Gtk, GLib
 
 from feclora.gtk_api import GtkAPIClient
 from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
-from feclora.operation_catalog import CAPTURE_OPERATIONS, capture_operation_id, capture_operation_index
+from feclora.operation_catalog import CAPTURE_OPERATIONS
 from feclora.operation_plan import OperationPlanError, build_operation_plan
 
 
@@ -568,6 +568,7 @@ class FecloraGTK:
             self.capture_kind.connect("notify::selected", self._capture_mode_changed)
             capture_row(summary_group, self.tr("cap_operation"), self.capture_kind)
             self.capture_family.set_selected(0)
+            self._capture_family_changed(self.capture_family, None)
             self.capture_workflow_hint = Gtk.Label(label="", xalign=0)
             self.capture_workflow_hint.set_wrap(True)
             self.capture_workflow_hint.set_selectable(True)
