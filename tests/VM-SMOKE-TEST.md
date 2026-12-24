@@ -32,8 +32,11 @@ the visible manual checks below.
 - [ ] The current GTK interface offers language and keyboard-layout selection.
 - [ ] Every implemented workflow is reachable using the keyboard: Tab,
       Shift+Tab, arrows, Enter and Space; focus remains visible.
-- [ ] Keyboard-layout selection changes the system keyboard layout without
-      requiring a mouse or restarting the interface.
+- [ ] The Apply keyboard action changes Linux virtual-console layouts only.
+- [ ] Continue writes the selected XKB layout for Weston, requests a controlled
+      GTK/Weston restart and returns to the main navigation rather than the
+      welcome screen. The selected language and layout survive that restart but
+      are reset by a fresh Live boot.
 - [ ] The GTK root-terminal action opens tty2; exiting the shell returns the
       display to tty1. The root shell has no password prompt, so restrict
       physical access to the appliance.
