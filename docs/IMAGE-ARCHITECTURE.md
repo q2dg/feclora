@@ -58,7 +58,7 @@ The manifest records:
 - Explicit captured boot/reserved regions and source ranges not represented by payload artifacts.
 - Completeness/fidelity declaration, warnings, tool versions and capture options.
 
-The manifest is descriptive data, never an executable script or authorization to write. Validate schema versions, identifiers, path traversal, duplicate references, overlapping/out-of-bounds ranges, lengths, checksums and supported methods before opening payloads or touching a target. Preserve normalized MBR/GPT metadata and validate binary snapshots; a textual partition dump alone is not a fidelity contract.
+The manifest is descriptive data, never an executable script or authorization to write. Validate schema versions, identifiers, path traversal, duplicate references, overlapping/out-of-bounds ranges, lengths, checksums and supported methods before opening payloads or touching a target. Preserve normalized MBR/GPT metadata and validate binary snapshots; a plain-text partition dump alone is not a fidelity contract.
 
 ## Capture strategy
 
