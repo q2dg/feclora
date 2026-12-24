@@ -46,7 +46,7 @@ def disk_manifest(**changes):
 
 class ImageManifestTests(unittest.TestCase):
     def test_partition_layout_is_normalized_validated_and_round_trips(self):
-        value = disk_manifest(partitions=[
+        value = disk_manifest(source_size_bytes=10000000, partitions=[
             {"number": 1, "start_lba": 2048, "size_lba": 4096, "type": "8300",
              "unique_id": "part-1", "name": "root", "flags": ["boot"], "filesystem": "ext4"},
             {"number": 2, "start_lba": 8192, "size_lba": 2048, "type": "8200"},
