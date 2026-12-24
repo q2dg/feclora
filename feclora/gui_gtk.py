@@ -5515,11 +5515,11 @@ class FecloraGTK:
                 for target in targets
             ]
             summary = (
-                f"Operation: batch disk clone\\nSource: {source} "
-                f"({source_identity}, {source_device.get('size_bytes')} bytes)\\n"
-                "Destinations (all contents will be overwritten):\\n"
-                + "\\n".join(target_details)
-                + "\\nConfirmation phrase: " + expected
+                f"Operation: batch disk clone\nSource: {source} "
+                f"({source_identity}, {source_device.get('size_bytes')} bytes)\n"
+                "Destinations (all contents will be overwritten):\n"
+                + "\n".join(target_details)
+                + "\nConfirmation phrase: " + expected
             )
             self._confirm_destructive_capture(
                 summary,
@@ -5608,17 +5608,17 @@ class FecloraGTK:
             )
             source_details = (
                 f"Source: {source_device.get('path')} "
-                f"({source_device.get('major_minor')}, {source_device.get('size_bytes')} bytes)\\n"
+                f"({source_device.get('major_minor')}, {source_device.get('size_bytes')} bytes)\n"
                 if source_device else ""
             )
             target_device = self.capture_target_devices[target_index]
             summary = (
-                f"Operation: {operation_id}\\n"
+                f"Operation: {operation_id}\n"
                 + source_details
-                + image_details + ("\\n" if image_details else "")
+                + image_details + ("\n" if image_details else "")
                 + f"Destination: {target} ({target_device.get('major_minor')}, "
-                f"{target_device.get('size_bytes')} bytes)\\n"
-                "WARNING: destination data will be overwritten.\\n"
+                f"{target_device.get('size_bytes')} bytes)\n"
+                "WARNING: destination data will be overwritten.\n"
                 + "Confirmation phrase: " + expected
             )
             self._confirm_destructive_capture(
