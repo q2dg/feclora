@@ -1167,6 +1167,14 @@ msgstr "Αδυναμία αποθήκευσης αρχείου: "
 msgid "image_empty_directory"
 msgstr "(κενός κατάλογος)"
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Ενεργοποιήστε έναν κατάλογο για να τον ανοίξετε ή ένα αρχείο για να το επιλέξετε για λήψη."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Το αρχείο επιλέχθηκε. Χρησιμοποιήστε τη Λήψη για ασφαλή αποθήκευση."
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Εξαγωγή διαμερίσματος ως εικόνας"
