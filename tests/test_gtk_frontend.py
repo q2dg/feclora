@@ -1889,5 +1889,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.credential_confirmation.set_text", completed)
 
 
+    def test_remote_jobs_page_uses_visual_builder_with_advanced_json_fallback(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
+        self.assertIn("self.remote_job_form = {}", page)
+        self.assertIn("self._create_remote_job_from_form", page)
+        self.assertIn('Gtk.Expander(label="Advanced JSON definition (import / export)")', page)
+        self.assertIn('self._remote_job_form_changed()', page)
+        self.assertIn('self.remote_job_form_rows["source_device"].set_visible(operation == "clone")', self.source)
+        self.assertIn('self.api.submit(\n            "create_deployment_job", {"job": job}', self.source)
+        form_payload = ast.get_source_segment(self.source, self.methods["_remote_job_form_payload"])
+        self.assertIn("build_job_definition", form_payload)
+        self.assertIn("confirm_destructive=", form_payload)
+
 if __name__ == "__main__":
     unittest.main()
