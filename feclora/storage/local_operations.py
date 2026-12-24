@@ -99,6 +99,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
+        "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "capture_p2v": {"source", "image_id", "repository_id"},
@@ -212,8 +213,18 @@ def validate_definition(value: Any) -> dict[str, Any]:
     if "repository_id" in params and (not isinstance(params["repository_id"], str)
             or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", params["repository_id"])):
         raise LocalOperationError("repository_id is invalid")
+    if action == "clone_disk_batch":
+        source = params.get("source")
+        targets = params.get("targets")
+        if (not isinstance(source, str) or not source.startswith("/dev/")
+                or not isinstance(targets, list) or not 1 <= len(targets) <= 32
+                or any(not isinstance(item, str) or not item.startswith("/dev/") for item in targets)
+                or len(targets) != len(set(targets)) or source in targets):
+            raise LocalOperationError("batch clone requires a source and 1 to 32 unique, distinct destination disks")
     if action == "clone_partition":
         expected_confirmation = f"ERASE {params.get('target')} FROM {params.get('source')}"
+    elif action == "clone_disk_batch":
+        expected_confirmation = f"CLONE {params.get('source')} TO {', '.join(params.get('targets', []))}"
     elif action.startswith("restore_") or action == "clone_disk":
         expected_confirmation = f"ERASE {params.get('target')}"
     else:
