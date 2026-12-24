@@ -237,7 +237,7 @@ msgstr "Orientación del flujo"
 
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
-msgstr "Lee el disco completo, incluida la tabla de particiones y las áreas de arranque. RAW permite compresión y cifrado age; QCOW2 es autocontenido y no se cifra con age."
+msgstr "Lee el disco completo en un único conjunto de imagen con manifiesto. Los sistemas de archivos compatibles usan Partclone; las particiones no compatibles y los huecos del disco se conservan en RAW. Admite compresión y cifrado age."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
@@ -326,6 +326,10 @@ msgstr "Formato y protección"
 #. English source: Feclora RAW
 msgid "cap_format_raw"
 msgstr "RAW de Feclora"
+
+#. English source: Partclone bundle format.
+msgid "cap_format_bundle"
+msgstr "Paquete Partclone (RAW como alternativa)"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
