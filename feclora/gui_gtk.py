@@ -2503,7 +2503,7 @@ class FecloraGTK:
         self.remote_job_form_rows["expected_clients"].set_visible(policy == "expected_clients")
         try:
             payload = self._remote_job_form_payload()
-            self.remote_job_json.get_buffer().set_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n")
+            self.remote_job_json.get_buffer().set_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
             self.remote_job_result.set_text(self.tr("remote_job_form_valid"))
         except Exception as error:
             self.remote_job_result.set_text(self.tr("remote_job_form_required") + str(error))
@@ -2515,7 +2515,7 @@ class FecloraGTK:
             self.remote_job_result.set_text(self.tr("remote_job_form_invalid") + str(error))
             return
         page_generation = self._remote_jobs_page_generation
-        self.remote_job_json.get_buffer().set_text(json.dumps(job, ensure_ascii=False, indent=2) + "\\n")
+        self.remote_job_json.get_buffer().set_text(json.dumps(job, ensure_ascii=False, indent=2) + "\n")
         self.remote_job_result.set_text(self.tr("remote_job_validating_saving"))
         self.api.submit(
             "create_deployment_job", {"job": job},
