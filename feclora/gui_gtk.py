@@ -40,7 +40,7 @@ class FecloraGTK:
     def __init__(self, application: Adw.Application) -> None:
         self.application = application
         # A Live session starts from defaults; never read preferences from persistent HOME.
-        self.language = "es"
+        self.language = "en"
         self._gettext = self._load_gettext(self.language)
         self.keyboard_layout = "us"
         self.keyboard_selection = "us"
