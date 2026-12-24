@@ -42,11 +42,7 @@ unlock, mount, snapshot, format or modify storage.
   bytes only when `cryptsetup` verifies a version-2 header and UUID. The
   captured bytes include the LUKS2 header/keyslots; passphrases and recovery
   keys are never captured. LUKS1 and unknown/unverified headers fail closed
-  for this layer-aware path.
-- **Opened LUKS mapping:** inventory and planning can describe an active
-  mapping, but a dedicated mapping-image capture workflow is not exposed.
-  Do not interpret mapping provenance as proof that such a capture is
-  available.
+  for this capture path.
 - **Btrfs:** supported single-device Btrfs partitions can be captured as
   filesystem/block-device images. The manifest records the filesystem UUID
   and verified device count; restore requires a single-device count and one
@@ -55,10 +51,7 @@ unlock, mount, snapshot, format or modify storage.
   flattened onto one target. Read-only inventory now records Data/Metadata/
   System allocation profiles (for example `single` or `DUP`) for filesystems
   that are already mounted; it does not mount sources or alter the filesystem.
-  Profile inventory is observational and is not yet a profile-conversion or
-  multi-device restore engine. There is no coordinated multi-device capture,
-  snapshot-assisted consistency workflow or separate subvolume image.
-  Subvolume UUIDs, when present, are provenance only.
+  Profile inventory is observational. Subvolume UUIDs, when present, are provenance only.
 - **Stratis XFS filesystem:** a dedicated local workflow captures the
   filesystem data from an existing active, unmounted Stratis XFS filesystem.
   Capture requires complete pool/filesystem names and UUIDs, matching logical
@@ -74,8 +67,7 @@ unlock, mount, snapshot, format or modify storage.
 
 A raw LUKS2 partition image can be restored through the ordinary partition
 restore path as bytes to an existing compatible partition. That operation
-does not provision encryption, unlock the result, or manage keys. A
-layer-aware Btrfs restore workflow remains unimplemented.
+does not provision encryption, unlock the result, or manage keys. 
 
 ## Schema fields and artifact roles
 
