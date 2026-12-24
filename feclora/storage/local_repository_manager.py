@@ -86,7 +86,7 @@ class LocalRepositoryManager:
             for item in items:
                 if not isinstance(item, dict):
                     continue
-                if item.get("type") == "part:
+                if item.get("type") == "part":
                     result.append(item)
                 visit(item.get("children"))
 
