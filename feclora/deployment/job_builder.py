@@ -65,6 +65,4 @@ def build_job_definition(
     if transport != "multicast":
         job.pop("multicast_group", None)
         job.pop("multicast_port", None)
-    if start_policy != "expected_clients":
-        job.pop("expected_clients", None)
     return job
