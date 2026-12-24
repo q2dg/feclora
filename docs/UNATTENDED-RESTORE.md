@@ -24,10 +24,13 @@ data transport as separate concepts: `boot_method` describes how the Live
 system started, while `transport` describes how image data is delivered.
 The shared schema-v1 answer path submits each Client to the same persistent
 authenticated DeploymentJob runtime, regardless of whether Live started from
-USB/ISO or PXE. It supports whole-disk image restore over unicast or multicast;
-for multicast, all authorized Clients must reach READY before the Server
-automatically starts the single UDPcast image transmission. PXE is only an
-optional way to boot Live and locate the same shared answer file.
+USB/ISO or PXE. It supports whole-disk and partition image restore over unicast or multicast.
+Disk targets bind WWN/serial; partition targets bind the parent disk WWN
+and/or serial plus the partition-table PARTUUID. A partition must already
+exist on the selected parent disk; unattended restore never creates or
+resizes partitions. For multicast, all authorized Clients must reach READY
+before the Server automatically starts the single UDPcast image transmission.
+PXE is only an optional way to boot Live and locate the same shared answer file.
 
 - ISO/Live: the operator selects the Server network interface and configures
   each Client's network before joining a deployment.
@@ -39,7 +42,7 @@ optional way to boot Live and locate the same shared answer file.
 For compatibility, the older schema-v2 unattended answer remains accepted
 by the Live answer downloader. New unattended jobs use the shared DeploymentJob
 schema, `start_policy: "automatic"`, explicit destructive confirmation, an
-authorized client list and a stable WWN/serial target binding for every client.
+authorized client list and a stable WWN/serial target binding for every disk client, or parent WWN/serial plus PARTUUID for every partition client.
 The same JSON is downloaded by all clients; each client selects its own entry
 from `target_bindings`. The boot method does not select the data transport or
 a separate answer-file format. The ISO/Client deployment form can
@@ -96,13 +99,17 @@ must be reachable from the Live environment over the configured network.
 The answer is one declarative schema-v1 DeploymentJob JSON document shared by
 the entire client group. It describes the restore operation, image ID, managed
 repository ID, authorized client MAC list, a per-client stable target identity
-(WWN and/or serial) in `target_bindings`, and explicit destructive-start flags. It must not contain shell commands, arbitrary
+(WWN and/or serial for disks; parent WWN/serial plus PARTUUID for partitions)
+in `target_bindings`, and explicit destructive-start flags. It must not contain shell commands, arbitrary
 executable arguments, device paths, passwords, private keys, bearer tokens or
 per-client identity material.
 
 The target is resolved against the current block-device inventory. Exactly
-one whole disk must match, and its stable identity is checked again immediately
-before the first write. Ambiguous or missing targets fail closed. Image
+one whole disk must match for disk restore; for partition restore exactly one
+parent disk and one existing child partition must match. PARTUUID is matched
+only among partitions of that parent. Parent and partition identity are
+checked again immediately before the first write. Ambiguous or missing targets
+fail closed. Image
 artifacts are checked against manifest size and SHA-256 metadata and the
 restore engine performs its configured post-write verification.
 
@@ -143,6 +150,9 @@ PXE Server does not connect to, proxy or receive data from these repositories.
       ISO discovers the stable current-answer URL through DHCP option 224.
 - [x] Whole-disk restore resolves WWN/serial, rechecks the target before writing
       and uses Feclora's verified disk restore engine.
+- [x] Partition restore resolves parent WWN/serial plus PARTUUID, rejects
+      ambiguous/missing partitions, rechecks both identities before writing
+      and uses the existing verified partition restore engine.
 - [x] Keep the ISO generic and discover the current answer URL from DHCP;
       no Caddy address is embedded in the ISO.
 - [ ] Validate option 224 delivery on physical clients in authoritative DHCP
