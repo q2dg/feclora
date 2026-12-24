@@ -66,6 +66,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
         changed = ast.get_source_segment(self.source, self.methods["_language_changed"])
         self.assertIn("self._gettext = self._load_gettext(self.language)", changed)
 
+    def test_language_selection_is_session_only_and_not_persisted(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        self.assertIn('self.language = "es"', init)
+        self.assertNotIn("_load_language", self.source)
+        self.assertNotIn("_save_language", self.source)
+        self.assertNotIn("_language_path", self.source)
+        continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
+        self.assertNotIn("write_text", continue_method)
+        self.assertNotIn("save_language", continue_method)
+
     def test_destructive_review_messages_are_translated_in_all_25_locales(self):
         from feclora.ui_catalog import LANGUAGES
 
@@ -79,7 +89,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             content = (ROOT / "po" / f"{language}.po").read_text(encoding="utf-8")
             for key in keys:
                 with self.subTest(language=language, key=key):
-                    needle = f'msgid "{key}"\nmsgstr "'
+                    needle = f'msgid "{key}"\\nmsgstr "'
                     self.assertEqual(content.count(needle), 1)
                     translation = content.split(needle, 1)[1].split('"', 1)[0]
                     self.assertTrue(translation.strip())
@@ -95,6 +105,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("Adw.Toast.new(message)", self.source)
         self.assertIn('app = Adw.Application(application_id="org.feclora.Appliance")', self.source)
         self.assertNotIn("Gtk.ApplicationWindow(application=application)", self.source)
+
     def test_navigation_uses_adaptive_libadwaita_split_view(self):
         self.assertIn("Adw.NavigationSplitView()", self.source)
         self.assertIn("Adw.NavigationPage.new(sidebar_scroller, \"Feclora\")", self.source)
