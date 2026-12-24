@@ -4315,6 +4315,8 @@ class FecloraGTK:
         self.image_partition.set_model(Gtk.StringList.new([self.tr("image_select_partition_first")]))
         self.image_partition.set_selected(0)
         self.image_listing.set_text("")
+        while child := self.image_entry_list.get_first_child():
+            self.image_entry_list.remove(child)
         self.image_result.set_text("")
 
     def _selected_image(self) -> dict[str, Any] | None:
@@ -4471,6 +4473,8 @@ class FecloraGTK:
             return
         self.image_session_id = ""
         self.image_listing.set_text("")
+        while child := self.image_entry_list.get_first_child():
+            self.image_entry_list.remove(child)
         self.image_result.set_text(self.tr("image_browse_error_prefix") + str(error))
 
     def _image_entry_activated(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow) -> None:
@@ -4622,6 +4626,8 @@ class FecloraGTK:
         self._image_browse_generation = getattr(self, "_image_browse_generation", 0) + 1
         self.image_session_id = ""
         self.image_listing.set_text("")
+        while child := self.image_entry_list.get_first_child():
+            self.image_entry_list.remove(child)
 
     def _extract_selected_partition(self, _button: Gtk.Button) -> None:
         try:
