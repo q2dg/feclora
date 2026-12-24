@@ -1821,7 +1821,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
         "clone_disk_batch": {"source", "targets", "confirmation"},
-        "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "capture_p2v": {"source", "image_id", "repository_id"},
