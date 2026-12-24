@@ -22,7 +22,7 @@ class LocalOperationWorkerTests(unittest.TestCase):
             forwarder = _ProgressForwarder(store, operation_id)
             payload = json.dumps({
                 "event": "progress", "bytes_done": 4096, "bytes_total": 8192,
-                "message": "copying",
+                "target_index": 2, "target_count": 3, "message": "copying",
             }) + "\n"
             forwarder.write(payload)
             forwarder.flush()
@@ -30,6 +30,8 @@ class LocalOperationWorkerTests(unittest.TestCase):
             self.assertEqual(report["state"], "running")
             self.assertEqual(report["events"][-1]["details"]["bytes_done"], 4096)
             self.assertEqual(report["events"][-1]["details"]["bytes_total"], 8192)
+            self.assertEqual(report["events"][-1]["details"]["target_index"], 2)
+            self.assertEqual(report["events"][-1]["details"]["target_count"], 3)
 
     def test_progress_standardizes_phase_and_diagnostic_category(self):
         with tempfile.TemporaryDirectory() as root:
