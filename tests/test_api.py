@@ -572,6 +572,7 @@ class APITests(unittest.TestCase):
         ), patch("feclora.api._client_runtime_config", return_value=None), patch(
             "feclora.api._capture_material", return_value=None
         ), patch("feclora.api._repository", return_value=Path("/repo")), patch(
+            "feclora.api._persistent_repository"), patch(
             "feclora.storage.disk_image_partition.extract_partition_image",
             return_value=(extracted, "source-part-abc123.manifest.json"),
         ) as extract:
@@ -603,6 +604,7 @@ class APITests(unittest.TestCase):
             "feclora.api._capture_material",
             return_value=Path("/etc/feclora/pki/age-recipients.txt"),
         ), patch("feclora.api._repository", return_value=Path("/repo")), patch(
+            "feclora.api._persistent_repository"), patch(
             "feclora.storage.disk_image_partition.extract_partition_image",
             return_value=(extracted, "source-part-abc123.manifest.json"),
         ) as extract:
@@ -2495,6 +2497,7 @@ class P2VS3ExportAPITests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             with patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=manager), \
                  patch("feclora.api._repository", return_value=Path(root)), \
+                 patch("feclora.api._persistent_repository"), \
                  patch("feclora.api.os.close"):
                 result = _export_p2v_from_s3({
                     "image_id": "vm-disk", "source_repository_id": "s3-archive",
@@ -2523,6 +2526,7 @@ class P2VS3ExportAPITests(unittest.TestCase):
             (Path(root) / "vm-disk.qcow2").write_bytes(b"existing")
             with patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=manager), \
                  patch("feclora.api._repository", return_value=Path(root)), \
+                 patch("feclora.api._persistent_repository"), \
                  patch("feclora.api.os.close"):
                 with self.assertRaisesRegex(APIError, "refuses to overwrite"):
                     _export_p2v_from_s3({
