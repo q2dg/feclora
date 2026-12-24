@@ -609,6 +609,10 @@ class FecloraGTK:
             self.capture_repository_label = capture_row(source_group, self.tr("cap_image_repository"), self.capture_repository)
 
             confirmation_group = capture_group(self.tr("cap_confirmation_generation"), self.tr("cap_confirmation_hint"))
+            self.capture_review_summary = Gtk.Label(label="", xalign=0)
+            self.capture_review_summary.set_wrap(True)
+            self.capture_review_summary.set_selectable(True)
+            capture_row(confirmation_group, self.tr("cap_review_operation"), self.capture_review_summary)
             self.capture_confirmation = Gtk.Entry()
             self.capture_confirmation_label = capture_row(confirmation_group, self.tr("cap_destructive_confirmation"), self.capture_confirmation)
             self.capture_confirmation.set_placeholder_text(self.tr("cap_erase_build_hint"))
@@ -5304,11 +5308,44 @@ class FecloraGTK:
         self.capture_wizard_status.set_text(
             self.tr("remote_job_wizard_step_counter").format(step=step + 1, total=steps)
         )
+        if step == steps - 1:
+            self._update_capture_review_summary()
         self.capture_wizard_back.set_visible(step > 0)
         self.capture_wizard_next.set_visible(step < steps - 1)
 
     def _advance_capture_wizard(self, _button: Gtk.Button) -> None:
         self._set_capture_wizard_step(self.capture_wizard_step + 1)
+
+    @staticmethod
+    def _selected_dropdown_text(dropdown: Gtk.DropDown) -> str:
+        item = dropdown.get_selected_item()
+        return item.get_string() if item is not None else ""
+
+    def _update_capture_review_summary(self) -> None:
+        operation_id = self._selected_capture_operation_id()
+        lines = [self.tr("cap_review_operation") + ": " + self._selected_dropdown_text(self.capture_kind)]
+        if self.capture_source.get_visible():
+            lines.append(self.tr("cap_review_source") + ": " + self._selected_dropdown_text(self.capture_source))
+        if self.capture_target.get_visible():
+            lines.append(self.tr("cap_review_destination") + ": " + self._selected_dropdown_text(self.capture_target))
+        if self.capture_batch_targets_row.get_visible():
+            lines.append(self.tr("cap_review_destinations") + ": " + self.capture_batch_targets.get_text().strip())
+        if self.capture_image_select.get_visible():
+            lines.append(self.tr("cap_review_image") + ": " + self._selected_dropdown_text(self.capture_image_select))
+        if self.capture_repository_label.get_visible():
+            lines.append(self.tr("cap_image_repository") + ": " + self._selected_dropdown_text(self.capture_repository))
+        image_id = self.capture_image_id.get_text().strip()
+        if image_id and self.capture_image_id_label.get_visible():
+            lines.append(self.tr("cap_image_id") + ": " + image_id)
+        if self.capture_format_label.get_visible():
+            lines.append(self.tr("cap_image_format") + ": " + self._selected_dropdown_text(self.capture_format))
+        if self.capture_compression_row.get_visible():
+            lines.append(self.tr("cap_compression") + ": " + self._selected_dropdown_text(self.capture_compression))
+        if self.capture_encrypt_row.get_visible():
+            lines.append(self.tr("cap_age_encryption") + ": " + self.tr("yes") if self.capture_encrypt.get_active() else self.tr("cap_age_encryption") + ": " + self.tr("no"))
+        if operation_id in {"clone_disk", "clone_disk_batch", "clone_partition", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"}:
+            lines.append(self.tr("cap_review_overwrite"))
+        self.capture_review_summary.set_text("\n".join(lines))
 
     def _capture_mode_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
         operation_id = self._selected_capture_operation_id()
