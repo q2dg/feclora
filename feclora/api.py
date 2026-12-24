@@ -3671,6 +3671,74 @@ def _deployment_service_command(action: str, params: dict[str, Any]) -> dict[str
     return result
 
 
+def _client_target_binding(params: dict[str, Any]) -> dict[str, str]:
+    if set(params) != {"target_type", "device_path"}:
+        raise APIError("client_target_binding requires target_type and device_path")
+    target_type, device_path = params["target_type"], params["device_path"]
+    if target_type not in {"disk", "partition"}:
+        raise APIError("target_type must be disk or partition")
+    if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
+            or len(device_path) > 256 or os.path.normpath(device_path) != device_path
+            or any(ord(char) < 32 for char in device_path)):
+        raise APIError("device_path must be a normalized local /dev path")
+    try:
+        from feclora.deployment.runtime_config import load_client_runtime_config
+        client = load_client_runtime_config("/etc/feclora/deployment-client.json")
+    except Exception as exc:
+        raise APIError(f"Client deployment identity is not configured: {exc}") from exc
+    inventory = collect_inventory()
+    flattened: list[tuple[dict[str, Any], dict[str, Any] | None]] = []
+    def visit(items: Any, parent: dict[str, Any] | None = None) -> None:
+        if not isinstance(items, list):
+            return
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            flattened.append((item, parent))
+            visit(item.get("children"), item if item.get("type") == "disk" else parent)
+    visit(inventory.get("devices"))
+    matches = [(item, parent) for item, parent in flattened if item.get("path") == device_path]
+    if len(matches) != 1:
+        raise APIError("selected target is not uniquely present in the current inventory")
+    item, parent = matches[0]
+    if target_type == "disk":
+        if item.get("type") != "disk":
+            raise APIError("whole-disk target selection must identify a disk")
+        identity = item
+        partuuid = ""
+    else:
+        if item.get("type") != "part" or parent is None:
+            raise APIError("partition target selection must identify an existing partition")
+        partuuid = item.get("partuuid")
+        if not isinstance(partuuid, str) or not partuuid.strip():
+            raise APIError("selected partition has no PARTUUID; it cannot be bound unattended")
+        duplicates = [
+            child for child in (parent.get("children") or [])
+            if isinstance(child, dict) and child.get("type") == "part"
+            and str(child.get("partuuid") or "").lower() == partuuid.lower()
+        ]
+        if len(duplicates) != 1:
+            raise APIError("selected PARTUUID is not unique under its parent disk")
+        identity = parent
+    wwn = identity.get("wwn")
+    serial = identity.get("serial")
+    wwn = wwn.strip() if isinstance(wwn, str) and wwn.strip() else ""
+    serial = serial.strip() if isinstance(serial, str) and serial.strip() else ""
+    if not wwn and not serial:
+        raise APIError("selected disk has neither WWN nor serial; unattended binding is unavailable")
+    mac = str(client.mac_address).lower()
+    return {
+        "client_mac": mac,
+        "target_type": target_type,
+        "device_path": device_path,
+        "binding": f"{mac}={wwn}|{serial}|{partuuid}",
+        "identity_summary": (
+            f"WWN {wwn or '—'} · Serial {serial or '—'}"
+            + (f" · PARTUUID {partuuid}" if partuuid else "")
+        ),
+    }
+
+
 def _deployment_jobs(*, inspection_errors: list[dict[str, str]] | None = None) -> list[dict[str, Any]]:
     from feclora.deployment.journal import DeploymentJournal, DeploymentJournalError
     if not os.path.lexists("/var/lib/feclora/deployments"):
@@ -4613,6 +4681,8 @@ def dispatch(request: Any) -> dict[str, Any]:
         if params:
             raise APIError("inventory does not accept parameters")
         return collect_inventory()
+    if action == "client_target_binding":
+        return _client_target_binding(params)
     if action == "restore_profiles":
         return _restore_profiles(params)
     if action == "create_restore_profile":
