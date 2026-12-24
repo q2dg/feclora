@@ -152,6 +152,7 @@ def capture_disk_bundle(
         ))
 
     partclone_paths = {}
+    partclone_executables = {}
     for fs in {value for value in filesystems.values() if value}:
         executable_name = {
             "btrfs": "partclone.btrfs", "ext2": "partclone.extfs",
@@ -166,8 +167,9 @@ def capture_disk_bundle(
             path = available.get(executable_name) or shutil.which(executable_name)
             if path:
                 partclone_paths[fs] = path
+                partclone_executables[executable_name] = path
     capture_executables = dict(available)
-    capture_executables.update(partclone_paths)
+    capture_executables.update(partclone_executables)
     capture_executables["dd"] = dd
     try:
         plan = plan_whole_disk_bundle(source_size, sector_size, partitions, filesystems, partclone_paths)
