@@ -1886,6 +1886,19 @@ class APITests(unittest.TestCase):
                     self.fail("invalid repository ID must not enter the operation")
         manager.assert_not_called()
 
+    def test_batch_disk_clone_dispatches_to_durable_local_worker(self):
+        params = {
+            "source": "/dev/sda",
+            "targets": ["/dev/sdb", "/dev/sdc"],
+            "confirmation": "CLONE /dev/sda TO /dev/sdb, /dev/sdc",
+        }
+        with patch("feclora.api._submit_local_operation", return_value={"operation_id": "queued"}) as submit:
+            result = dispatch({"action": "clone_disk_batch", "params": params})
+        self.assertEqual(result, {"operation_id": "queued"})
+        submit.assert_called_once_with({
+            "operation": "clone_disk_batch", "operation_params": params,
+        })
+
     def test_local_disk_clone_batch_validates_devices_and_returns_per_target_results(self):
         from feclora.api import _execute_operation
         targets = ["/dev/sdb", "/dev/sdc"]
