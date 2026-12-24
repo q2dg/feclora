@@ -20,17 +20,22 @@ class AnswerGenerationError(ValueError):
     """The shared deployment answer cannot be generated safely."""
 
 
-def _parse_binding(value: str) -> tuple[str, dict[str, str | None]]:
+def _parse_binding(value: str, target_type: str) -> tuple[str, dict[str, str | None]]:
     if "=" not in value:
-        raise AnswerGenerationError("each --client must use MAC=WWN|SERIAL")
+        raise AnswerGenerationError("each --client must use MAC=WWN|SERIAL|PARTUUID")
     mac, selectors = value.split("=", 1)
-    if "|" not in selectors:
-        raise AnswerGenerationError("each --client must use MAC=WWN|SERIAL")
-    wwn, serial = selectors.split("|", 1)
+    fields = selectors.split("|")
+    if len(fields) not in {2, 3}:
+        raise AnswerGenerationError("each --client must use MAC=WWN|SERIAL|PARTUUID")
+    wwn, serial = fields[0], fields[1]
+    partuuid = fields[2] if len(fields) == 3 else ""
+    if target_type == "partition" and not partuuid:
+        raise AnswerGenerationError("partition targets require PARTUUID and parent WWN and/or serial")
     if not wwn and not serial:
-        raise AnswerGenerationError("each Client requires a WWN, serial, or both")
-    return mac, {"wwn": wwn or None, "serial": serial or None}
-
+        raise AnswerGenerationError("each Client requires a parent-disk WWN or serial")
+    if target_type == "disk" and partuuid:
+        raise AnswerGenerationError("whole-disk bindings must not include PARTUUID")
+    return mac, {"wwn": wwn or None, "serial": serial or None, "partuuid": partuuid or None}
 
 def build_shared_answer(
     *,
@@ -42,13 +47,14 @@ def build_shared_answer(
     multicast_group: str | None = "239.10.10.10",
     multicast_port: int | None = 9000,
     boot_method: str = "iso",
+    target_type: str = "disk",
     job_id: str | None = None,
 ) -> str:
     """Validate fleet inputs and return the one canonical shared answer."""
     bindings: dict[str, dict[str, str | None]] = {}
     macs: list[str] = []
     for entry in clients:
-        mac, binding = _parse_binding(entry)
+        mac, binding = _parse_binding(entry, target_type)
         macs.append(mac)
         bindings[mac] = binding
     if transport == "multicast" and len(macs) < 2:
@@ -58,7 +64,7 @@ def build_shared_answer(
         "job_id": job_id or str(uuid4()),
         "operation": "restore",
         "image_id": image_id,
-        "target_type": "disk",
+        "target_type": target_type,
         "authorized_clients": macs,
         "network_interface": "auto" if boot_method == "pxe" else network_interface,
         "boot_method": boot_method,
@@ -116,13 +122,14 @@ def main() -> int:
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--repository-id", required=True)
     parser.add_argument("--client", action="append", required=True,
-                        help="one authorized Client binding: MAC=WWN|SERIAL (either selector may be empty)")
+                        help="one Client binding: MAC=WWN|SERIAL|PARTUUID (PARTUUID required for partition; leave it empty for disk)")
     parser.add_argument("--network-interface", default="enp2s0",
                         help="Server/Live interface for ISO or USB boot (default: enp2s0)")
     parser.add_argument("--transport", choices=("multicast", "unicast"), default="multicast")
     parser.add_argument("--multicast-group", default="239.10.10.10")
     parser.add_argument("--multicast-port", type=int, default=9000)
     parser.add_argument("--boot-method", choices=("iso", "pxe"), default="iso")
+    parser.add_argument("--target-type", choices=("disk", "partition"), default="disk")
     parser.add_argument("--output", required=True, help="new shared answer JSON path; never overwritten")
     args = parser.parse_args()
     try:
@@ -132,7 +139,7 @@ def main() -> int:
             transport=args.transport,
             multicast_group=args.multicast_group,
             multicast_port=args.multicast_port,
-            boot_method=args.boot_method,
+            boot_method=args.boot_method, target_type=args.target_type,
         )
         write_shared_answer(document, args.output)
     except (AnswerGenerationError, OSError) as exc:
