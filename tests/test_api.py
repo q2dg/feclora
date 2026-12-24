@@ -346,7 +346,7 @@ class APITests(unittest.TestCase):
         config = SimpleNamespace(mac_address="52:54:00:12:34:56")
         with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config), \
              patch("feclora.api.collect_inventory", return_value=inventory):
-            with self.assertRaisesRegex(Exception, "not unique"):
+            with self.assertRaisesRegex(APIError, "not unique"):
                 dispatch({"action": "client_target_binding", "params": {
                     "target_type": "partition", "device_path": "/dev/sda1",
                 }})
@@ -360,7 +360,7 @@ class APITests(unittest.TestCase):
         config = SimpleNamespace(mac_address="52:54:00:12:34:56")
         with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config), \
              patch("feclora.api.collect_inventory", return_value=inventory):
-            with self.assertRaisesRegex(Exception, "neither WWN nor serial"):
+            with self.assertRaisesRegex(APIError, "neither WWN nor serial"):
                 dispatch({"action": "client_target_binding", "params": {
                     "target_type": "partition", "device_path": "/dev/sda1",
                 }})
