@@ -18,6 +18,22 @@ repository. Remote storage services are provisioned, operated and backed up by
 their administrators; Feclora implements only the client-side connection,
 credentials, transfer, integrity and failure handling.
 
+## Persistence on the Live appliance
+
+Remote image data and the local connection configuration have different
+lifetimes. The Feclora Live root is ephemeral, so the filesystem/S3 repository
+registries under `/etc/feclora` and encrypted credential blobs under
+`/etc/credstore.encrypted/feclora` are session state and are lost on reboot.
+Re-create or provision those repository definitions and credentials in each
+new Live session. The encrypted credential files are host-bound; copying the
+blobs alone is not a credential backup or a supported migration procedure.
+
+The remote repository's image objects remain under the remote provider's
+retention and backup policy and are not deleted by rebooting Feclora Live.
+Keep repository definitions and credentials in the organization's approved
+secret/configuration management system if they must be provisioned again.
+Do not store access keys in the Live image or ordinary documentation.
+
 ## Supported filesystem repositories
 
 SSHFS, NFS and SMB/CIFS are implemented as mounted filesystem providers.
