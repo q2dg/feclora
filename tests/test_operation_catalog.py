@@ -50,7 +50,7 @@ class CaptureOperationCatalogTests(unittest.TestCase):
             source,
         )
         self.assertIn("self.capture_operation_ids = [item.operation_id for item in operations]", source)
-        self.assertIn("Gtk.DropDown.new_from_strings([self.tr(item.label_key) for item in operations]",
+        self.assertIn("Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS]",
             source,
         )
         for method_name in (
