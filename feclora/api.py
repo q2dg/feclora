@@ -700,7 +700,7 @@ def _export_p2v_from_s3(params: dict[str, Any]) -> dict[str, Any]:
             qcow2 = staging / f"{image_id}.qcow2"
             sidecar = staging / f"{image_id}.p2v.json"
             if destination_id is None:
-                destination = _repository(create=True)
+                destination = _operation_repository({}, write=True, create_local=True)
             else:
                 manager = _remote_repository_manager()
                 destination_lease = manager.acquire_usage_lock(destination_id)
