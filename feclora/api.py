@@ -2052,8 +2052,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         compression = _text(params, "compression", pattern=r"(?:none|gzip|xz|zstd|lz4)")
         image_format = params.get("image_format", "raw")
-        if not isinstance(image_format, str) or image_format not in {"raw", "qcow2"}:
-            raise APIError("whole-disk image_format must be raw or qcow2")
+        if not isinstance(image_format, str) or image_format not in {"raw", "qcow2", "bundle"}:
+            raise APIError("whole-disk image_format must be raw, qcow2 or bundle")
         encrypt = params["encrypt"]
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
@@ -2062,6 +2062,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             raise APIError("encrypt_passphrase must be boolean and requires encrypt=true")
         if image_format == "qcow2" and (compression != "none" or encrypt or symmetric):
             raise APIError("QCOW2 images cannot use separate compression or age encryption")
+        if image_format == "bundle" and (encrypt or symmetric):
+            raise APIError("Disk bundle capture does not yet support age encryption")
         security = _security_material()
         if encrypt and symmetric:
             if not shutil.which("age"):
@@ -2080,6 +2082,12 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             if image_format == "qcow2":
                 from feclora.storage.qcow2_disk_capture import capture_qcow2_disk
                 manifest = capture_qcow2_disk(source, image_id, repository)
+            elif image_format == "bundle":
+                from feclora.storage.disk_bundle_capture import capture_disk_bundle
+                manifest = capture_disk_bundle(
+                    source, image_id, repository, compression=compression,
+                    progress_callback=_progress,
+                )
             else:
                 manifest = capture_disk(
                     source, image_id, repository, compression=compression,
@@ -2089,7 +2097,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 )
         result = {
             "image_id": manifest.image_id, "image_type": manifest.image_type,
-            "image_format": next(item.format for item in manifest.artifacts if item.role == "disk-image"),
+            "image_format": ("bundle" if image_format == "bundle" else
+                             next(item.format for item in manifest.artifacts if item.role == "disk-image")),
         }
     elif action == "recover_disk":
         from feclora.storage.ddrescue_recovery import recover_block_device, DdrescueRecoveryError
