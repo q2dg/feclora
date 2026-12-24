@@ -16,12 +16,14 @@ for file in \
   build/export_gettext_catalogs.py build/compile_translations.py \
   build/verify-iso-text-boot.sh \
   build/kickstarts/feclora-live.ks \
-  feclora/gui_gtk.py \
+  feclora/gui_gtk.py feclora/system_preferences.py \
   feclora/gtk_api.py feclora/ui_api.py feclora/api.py \
   feclora/data/feclora-api feclora/data/feclora-gtk.service \
+  feclora/data/feclora-runtime.conf feclora/data/weston-default.ini \
   feclora/data/feclora-gtk-ready feclora/data/feclora-root-terminal.service \
   feclora/data/feclora-local-operation-recovery.service \
   tests/test_gtk_api.py tests/test_gtk_frontend.py tests/test_kiosk_boot.py \
+  tests/test_system_preferences.py tests/test_api.py \
   tests/test_ui_api.py tests/test_ui_catalog.py tests/test_gettext_catalogs.py tests/test_validation_shell.py \
   tests/test_remote_clone_tls.py tests/test_docs_validator.py \
   docs/FEDORA-45-COMPATIBILITY.md; do
