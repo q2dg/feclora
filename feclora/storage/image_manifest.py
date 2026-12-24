@@ -332,7 +332,7 @@ class ImageManifest:
             "logical_sector_size", "partition_table", "artifacts", "storage", "partitions",
         }
         unknown = set(value) - allowed
-        missing = allowed - set(value) - {"storage"}
+        missing = allowed - set(value) - {"storage", "partitions"}
         if unknown:
             raise ManifestValidationError(f"Unknown manifest fields: {', '.join(sorted(unknown))}")
         if missing:
