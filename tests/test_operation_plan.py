@@ -106,6 +106,10 @@ class OperationPlanTests(unittest.TestCase):
                 validate_restore_target_compatibility(image, invalid)
         with self.assertRaisesRegex(OperationPlanError, "unverified restore"):
             validate_restore_target_compatibility({"image_type": "disk"}, target)
+        with self.assertRaisesRegex(OperationPlanError, "image type"):
+            validate_restore_target_compatibility(
+                {"source_size_bytes": 1000, "image_type": "partition"}, target
+            )
 
     def test_restore_requires_image_identifier(self):
         with self.assertRaisesRegex(OperationPlanError, "image identifier"):
