@@ -19,7 +19,6 @@ def make_job():
         "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
         "image_id": "golden-image", "authorized_clients": [MAC],
         "network_interface": "enp1s0", "transport": "unicast",
-        "multicast_group": None, "multicast_port": None,
         "start_policy": "manual", "expected_clients": None, "start_deadline": None,
     })
 
@@ -421,29 +420,6 @@ class DeploymentJournalTests(unittest.TestCase):
             self.assertFalse(report["automatic_resume"])
             self.assertEqual(report["progress"][MAC]["completed_bytes"], 1048576)
 
-    def test_recovery_report_keeps_server_multicast_sender_progress_separate(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = os.path.join(directory, "job.jsonl")
-            journal = DeploymentJournal(path, JOB_ID)
-            coordinator = DeploymentCoordinator(make_job(), event_sink=journal)
-            coordinator.register_client(MAC)
-            coordinator.mark_ready(MAC)
-            coordinator.arm()
-            coordinator.mark_running(MAC)
-            journal({
-                "timestamp": "2026-11-08T12:00:02+00:00",
-                "job_id": JOB_ID, "event": "server_progress", "job_state": "running",
-                "progress": {
-                    "phase": "clone", "completed_bytes": 4096,
-                    "total_bytes": 8192, "bytes_per_second": 1024.0,
-                    "updated_at": "2026-11-08T12:00:02+00:00",
-                },
-            })
-            report = DeploymentJournal.inspect(path).recovery_report()
-            self.assertTrue(report["interrupted"])
-            self.assertEqual(report["server_progress"]["completed_bytes"], 4096)
-            self.assertEqual(report["progress"], {})
-
     def test_recovery_report_accepts_durable_remote_clone_progress(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "job.jsonl")
@@ -578,14 +554,12 @@ class DeploymentJournalTests(unittest.TestCase):
             self.assertEqual(recovered_states[second_mac], ClientState.SUCCEEDED)
             self.assertFalse(report["automatic_resume"])
 
-    def test_multicast_partial_results_are_durable_per_client(self):
+    def test_unicast_partial_results_are_durable_per_client(self):
         second_mac = "52:54:00:12:34:57"
         payload = make_job().to_dict()
         payload.update({
             "authorized_clients": [MAC, second_mac],
-            "transport": "multicast",
-            "multicast_group": "239.10.10.10",
-            "multicast_port": 9000,
+            "transport": "unicast",
         })
         job = DeploymentJob.from_dict(payload)
         with tempfile.TemporaryDirectory() as directory:
@@ -599,7 +573,7 @@ class DeploymentJournalTests(unittest.TestCase):
             coordinator.mark_running(MAC)
             coordinator.mark_running(second_mac)
             coordinator.report_result(
-                MAC, success=True, detail="multicast image verified",
+                MAC, success=True, detail="unicast image verified",
             )
             self.assertEqual(coordinator.state, JobState.RUNNING)
             coordinator.report_result(
