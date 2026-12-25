@@ -18,7 +18,8 @@ class ProfileConsumptionLedgerTests(unittest.TestCase):
             "profile_id": str(uuid.UUID("12f7b67b-44e0-4d0b-a0b2-58b3d02c04e7")),
             "name": "Lab restore",
             "image_manifest": "image.manifest.json",
-            "target": {"wwn": "wwn-1", "serial": "serial-1"},
+            "target": {"wwn": "wwn-1", "serial": "serial-1", "partuuid": None},
+            "target_type": "disk",
             "execution_mode": "interactive",
             "layout_policy": "preserve",
             "verify_after_restore": True,
@@ -34,6 +35,44 @@ class ProfileConsumptionLedgerTests(unittest.TestCase):
         inventory["devices"].append(
             {"type": "disk", "path": "/dev/sdb", "wwn": "wwn-1", "serial": "serial-1"}
         )
+        with self.assertRaisesRegex(RestoreProfileError, "exactly one"):
+            _matching_target(profile, inventory)
+
+    def test_partition_target_matches_parent_identity_and_partuuid_exactly_once(self):
+        from feclora.storage.restore_profile import RestoreProfile
+        import uuid
+        profile = RestoreProfile.from_dict({
+            "schema_version": 1,
+            "profile_id": str(uuid.UUID("12f7b67b-44e0-4d0b-a0b2-58b3d02c04e7")),
+            "name": "Partition restore",
+            "image_manifest": "partition.manifest.json",
+            "target": {"wwn": "wwn-1", "serial": "serial-1", "partuuid": "part-uuid-1"},
+            "target_type": "partition",
+            "execution_mode": "interactive",
+            "layout_policy": "preserve",
+            "verify_after_restore": True,
+            "on_success": "none",
+            "expires_at": None,
+            "single_use": False,
+        })
+        inventory = {"devices": [{
+            "type": "disk", "path": "/dev/sda", "wwn": "wwn-1", "serial": "serial-1",
+            "children": [
+                {"type": "part", "path": "/dev/sda1", "partuuid": "part-uuid-1"},
+                {"type": "part", "path": "/dev/sda2", "partuuid": "part-uuid-2"},
+            ],
+        }]}
+        target = _matching_target(profile, inventory)
+        self.assertEqual(target["path"], "/dev/sda1")
+        self.assertEqual(target["parent_path"], "/dev/sda")
+        profile.authorize(target)
+        inventory["devices"][0]["children"].append(
+            {"type": "part", "path": "/dev/sdb1", "partuuid": "part-uuid-1"}
+        )
+        inventory["devices"].append({
+            "type": "disk", "path": "/dev/sdb", "wwn": "wwn-1", "serial": "serial-1",
+            "children": [{"type": "part", "path": "/dev/sdb1", "partuuid": "part-uuid-1"}],
+        })
         with self.assertRaisesRegex(RestoreProfileError, "exactly one"):
             _matching_target(profile, inventory)
 
