@@ -92,7 +92,6 @@ class PXEAnswerClientTests(unittest.TestCase):
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
             "repository_id": "nas-images", "boot_method": "pxe",
             "confirm_destructive": True,
@@ -117,8 +116,7 @@ class PXEAnswerClientTests(unittest.TestCase):
             "schema_version": 1, "job_id": JOB, "operation": "restore",
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "enp1s0", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 5000,
+            "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "automatic", "expected_clients": None,
             "start_deadline": None, "repository_id": "nas-images",
             "confirm_destructive": True,
@@ -141,13 +139,12 @@ class PXEAnswerClientTests(unittest.TestCase):
             self.assertEqual(result["_server_address"], "192.0.2.10")
             self.assertEqual(result["target_bindings"], shared_job["target_bindings"])
 
-    def test_shared_multicast_answer_starts_authenticated_client_job(self):
+    def test_shared_unicast_answer_starts_authenticated_client_job(self):
         job = {
             "schema_version": 1, "job_id": JOB, "operation": "restore",
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "auto", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 5000,
+            "network_interface": "auto", "transport": "unicast",
             "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
             "repository_id": "nas-images", "boot_method": "pxe",
             "confirm_destructive": True,
@@ -178,14 +175,13 @@ class PXEAnswerClientTests(unittest.TestCase):
             )
 
 
-    def test_shared_multicast_deployment_job_uses_one_group_answer(self):
+    def test_shared_unicast_deployment_job_uses_one_shared_answer(self):
         from feclora.network.pxe_answer import parse_pxe_answer
         shared_job = {
             "schema_version": 1, "job_id": JOB, "operation": "restore",
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "auto", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 5000,
+            "network_interface": "auto", "transport": "unicast",
             "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
             "repository_id": "nas-images", "boot_method": "pxe",
             "confirm_destructive": True,
@@ -198,7 +194,7 @@ class PXEAnswerClientTests(unittest.TestCase):
         parsed = parse_pxe_answer(encoded)
         self.assertEqual(parsed["authorized_clients"], shared_job["authorized_clients"])
         self.assertEqual(parsed["target_bindings"], shared_job["target_bindings"])
-        self.assertEqual(parsed["transport"], "multicast")
+        self.assertEqual(parsed["transport"], "unicast")
         for mac in shared_job["authorized_clients"]:
             with tempfile.TemporaryDirectory() as root:
                 command = (
@@ -216,7 +212,7 @@ class PXEAnswerClientTests(unittest.TestCase):
     def test_main_dispatches_iso_shared_answer_to_persistent_client_runtime(self):
         answer = {
             "schema_version": 1, "start_policy": "automatic",
-            "job_id": JOB, "transport": "multicast",
+            "job_id": JOB, "transport": "unicast",
         }
         with patch("feclora.network.pxe_answer_client._clear_stale_age_passphrase_files"), \
              patch("feclora.network.pxe_answer_client.fetch_live_pxe_answer", return_value=answer), \
