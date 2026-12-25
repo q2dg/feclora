@@ -71,6 +71,25 @@ class DeploymentJobBuilderTests(unittest.TestCase):
         )
         self.assertEqual(first["job_id"], second["job_id"])
 
+    def test_multicast_restore_allocates_group_and_port_without_operator_input(self):
+        job_id = "7e4f2e7d-71d7-4e31-bb7f-7c7b1c33b29e"
+        payload = build_job_definition(
+            operation="restore", target_type="disk", transport="multicast",
+            authorized_clients=f"{CLIENT},52:54:00:12:34:57",
+            image_id="golden", job_id=job_id,
+        )
+        self.assertEqual(payload["transport"], "multicast")
+        self.assertTrue(payload["multicast_group"].startswith("239."))
+        self.assertEqual(payload["multicast_port"] % 2, 0)
+        self.assertEqual(payload["multicast_port"] >= 1024, True)
+        again = build_job_definition(
+            operation="restore", target_type="disk", transport="multicast",
+            authorized_clients=f"{CLIENT},52:54:00:12:34:57",
+            image_id="golden", job_id=job_id,
+        )
+        self.assertEqual(payload["multicast_group"], again["multicast_group"])
+        self.assertEqual(payload["multicast_port"], again["multicast_port"])
+
 
 if __name__ == "__main__":
     unittest.main()
