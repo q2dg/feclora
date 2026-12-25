@@ -763,10 +763,6 @@ msgstr "Ügyfélelőzmények"
 msgid "client_identity_details"
 msgstr "Hitelesített identitás és részletek"
 
-#. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
-msgid "client_igmp_required"
-msgstr "A multicast indítása előtt kifejezetten erősítse meg az IGMP-t és az izolált hálózatot."
-
 #. English source: Image encryption
 msgid "client_image_encryption"
 msgstr "Lemezkép titkosítása"
@@ -830,18 +826,6 @@ msgstr "Helyi IPv4-interfész"
 #. English source: Local destination
 msgid "client_local_target"
 msgstr "Helyi cél"
-
-#. English source: I confirm multicast on an isolated network with verified IGMP
-msgid "client_multicast_ack"
-msgstr "Megerősítem a multicast használatát ellenőrzött IGMP-vel rendelkező izolált hálózaton"
-
-#. English source: Only on an isolated network with verified IGMP
-msgid "client_multicast_hint"
-msgstr "Csak ellenőrzött IGMP-vel rendelkező izolált hálózaton"
-
-#. English source: Multicast requires explicit IGMP/isolated-network confirmation.
-msgid "client_multicast_start_requires_igmp"
-msgstr "A multicast használatához kifejezetten meg kell erősíteni az IGMP-t és az izolált hálózatot."
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
@@ -1542,10 +1526,6 @@ msgstr "Karbantartás"
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Maximális időtartam"
-
-#. English source: Multicast
-msgid "multicast"
-msgstr "Multicast"
 
 #. English source: Network
 msgid "network"
@@ -3643,10 +3623,6 @@ msgstr "Logical volume"
 msgid "remote_job_form_unicast"
 msgstr "Unicast"
 
-#. English source: Multicast
-msgid "remote_job_form_multicast"
-msgstr "Multicast"
-
 #. English source: Manual start
 msgid "remote_job_form_manual"
 msgstr "Manual start"
@@ -3707,14 +3683,6 @@ msgstr "Start policy"
 msgid "remote_job_form_expected_clients"
 msgstr "Minimum READY Clients"
 
-#. English source: Multicast group (239.0.0.0/8)
-msgid "remote_job_form_multicast_group"
-msgstr "Multicast group (239.0.0.0/8)"
-
-#. English source: UDPcast portbase (even)
-msgid "remote_job_form_multicast_port"
-msgstr "UDPcast portbase (even)"
-
 #. English source: Client post-action
 msgid "remote_job_form_post_action"
 msgstr "Client post-action"
@@ -3755,14 +3723,6 @@ msgstr "auto"
 msgid "remote_job_form_expected_placeholder"
 msgstr "number of clients"
 
-#. English source: 239.10.10.10
-msgid "remote_job_form_multicast_group_placeholder"
-msgstr "239.10.10.10"
-
-#. English source: 5000
-msgid "remote_job_form_multicast_port_placeholder"
-msgstr "5000"
-
 #. English source: Clone disk to multiple targets
 msgid "cap_clone_disk_batch"
 msgstr "Clone disk to multiple targets"
@@ -3774,7 +3734,6 @@ msgstr "Destination disks (comma-separated)"
 #. English source: /dev/sdb, /dev/sdc
 msgid "cap_batch_targets_hint"
 msgstr "/dev/sdb, /dev/sdc"
-
 
 #. English source: Generate an unattended target binding
 msgid "client_binding_helper_title"
