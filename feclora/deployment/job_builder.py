@@ -10,6 +10,18 @@ from uuid import uuid4
 from .job import DeploymentJob
 
 
+def multicast_network_settings(job_id: str) -> dict[str, Any]:
+    """Derive a deterministic, administratively-scoped UDPcast group/port pair."""
+    digest = hashlib.sha256(job_id.encode("ascii")).digest()
+    group_index = int.from_bytes(digest[:4], "big") % 131072
+    return {
+        "multicast_group": str(ipaddress.IPv4Address(
+            int(ipaddress.IPv4Address("239.192.0.0")) + group_index * 2
+        )),
+        "multicast_port": 1024 + (int.from_bytes(digest[4:8], "big") % 32256) * 2,
+    }
+
+
 def build_job_definition(
     *,
     operation: str,
@@ -49,14 +61,8 @@ def build_job_definition(
     if operation == "clone":
         payload["source_device"] = source_device.strip()
     if transport == "multicast":
-        # Derive a private administratively-scoped group/port pair from the
-        # job UUID. The operator never has to allocate multicast addresses.
-        digest = hashlib.sha256(payload["job_id"].encode("ascii")).digest()
-        group_index = int.from_bytes(digest[:4], "big") % 131072
-        payload["multicast_group"] = str(ipaddress.IPv4Address(
-            int(ipaddress.IPv4Address("239.192.0.0")) + group_index * 2
-        ))
-        payload["multicast_port"] = 1024 + (int.from_bytes(digest[4:8], "big") % 32256) * 2
+        # The operator never has to allocate multicast addresses.
+        payload.update(multicast_network_settings(payload["job_id"]))
     if repository_id.strip():
         payload["repository_id"] = repository_id.strip()
     if start_policy == "expected_clients":
