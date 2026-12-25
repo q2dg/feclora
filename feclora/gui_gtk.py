@@ -1607,41 +1607,6 @@ class FecloraGTK:
         scroller.set_child(self.repositories_grid)
         self.page_body.append(scroller)
 
-        p2v_group = add_group(
-            self.tr("repo_legacy_p2v"),
-            self.tr("repo_legacy_p2v_desc"),
-        )
-        self.p2v_import_repository = Gtk.DropDown.new_from_strings([self.tr("repo_local")])
-        add_row(p2v_group, self.tr("repo_import_source"), self.p2v_import_repository)
-        self.p2v_source_image_id = Gtk.Entry()
-        self.p2v_source_image_id.set_placeholder_text(self.tr("repo_legacy_qcow2_id"))
-        add_row(p2v_group, self.tr("repo_source_image"), self.p2v_source_image_id)
-        self.p2v_import_image_id = Gtk.Entry()
-        self.p2v_import_image_id.set_placeholder_text(self.tr("repo_new_image_id"))
-        add_row(p2v_group, self.tr("repo_new_image_id"), self.p2v_import_image_id)
-        add_action(p2v_group, self.tr("repo_import"), self.tr("repo_import_legacy"), self._import_legacy_p2v)
-        self.p2v_export_repository = Gtk.DropDown.new_from_strings([self.tr("repo_select_s3")])
-        add_row(p2v_group, self.tr("repo_export_source"), self.p2v_export_repository)
-        self.p2v_export_image_id = Gtk.Entry()
-        self.p2v_export_image_id.set_placeholder_text(self.tr("repo_legacy_qcow2_id"))
-        add_row(p2v_group, self.tr("repo_export_image"), self.p2v_export_image_id)
-        self.p2v_export_destination = Gtk.DropDown.new_from_strings([self.tr("repo_local")])
-        add_row(p2v_group, self.tr("repo_optional_local"), self.p2v_export_destination)
-        add_action(p2v_group, self.tr("repo_export"), self.tr("repo_export_legacy"), self._export_legacy_p2v)
-        self.p2v_result = Gtk.Label(label="", xalign=0)
-        self.p2v_result.set_wrap(True)
-        self.p2v_result.set_selectable(True)
-        add_row(p2v_group, self.tr("repo_p2v_result"), self.p2v_result)
-        pending_p2v_operation = getattr(self, "_latest_p2v_operation_id", None)
-        if pending_p2v_operation:
-            self.p2v_result.set_text(self.tr("repo_recovering_p2v") + pending_p2v_operation + "…")
-            GLib.idle_add(
-                lambda: self._poll_p2v_operation(
-                    pending_p2v_operation, self._repository_page_generation,
-                    self._repository_window_page_generation,
-                ) or GLib.SOURCE_REMOVE
-            )
-
         management_group = add_group(self.tr("repo_management"), self.tr("repo_management_desc"))
         self.repository_management = Gtk.DropDown.new_from_strings([self.tr("repo_select_refresh")])
         add_row(management_group, self.tr('remote_job_repository'), self.repository_management)
@@ -1779,13 +1744,6 @@ class FecloraGTK:
         self, response: dict[str, Any], *, refresh_generation: int | None = None
     ) -> None:
         self.remote_repository_rows = [("NFS/SSH", item) for item in response.get("repositories", []) if isinstance(item, dict)]
-        if hasattr(self, "p2v_import_repository"):
-            usable = [item for item in self.remote_repository_rows if item[1].get("mounted") and item[1].get("verified") and not item[1].get("read_only")]
-            self.p2v_import_repositories = usable
-            labels = [self.tr("repo_local")] + [str(item.get("id")) for _, item in usable]
-            self.p2v_import_repository.set_model(Gtk.StringList.new(labels))
-            self.p2v_export_destinations = usable
-            self.p2v_export_destination.set_model(Gtk.StringList.new([self.tr("repo_local")] + [str(item.get("id")) for _, item in usable]))
         if refresh_generation is None:
             self._render_repositories()
         else:
@@ -1795,155 +1753,10 @@ class FecloraGTK:
         self, response: dict[str, Any], *, refresh_generation: int | None = None
     ) -> None:
         self.s3_repository_rows = [("S3", item) for item in response.get("repositories", []) if isinstance(item, dict)]
-        if hasattr(self, "p2v_export_repository"):
-            usable = [item for _, item in self.s3_repository_rows]
-            self.p2v_export_repositories = usable
-            labels = [self.tr("repo_select_s3")] + [str(item.get("id")) for item in usable]
-            self.p2v_export_repository.set_model(Gtk.StringList.new(labels))
-            self.p2v_export_repository.set_selected(0)
         if refresh_generation is None:
             self._render_repositories()
         else:
             self._repository_refresh_part_loaded("s3", refresh_generation)
-
-    def _import_legacy_p2v(self, _button: Gtk.Button) -> None:
-        import re
-        source_image_id = self.p2v_source_image_id.get_text().strip()
-        image_id = self.p2v_import_image_id.get_text().strip()
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", source_image_id) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-            self.p2v_result.set_text(self.tr('p2v_image_ids_required'))
-            return
-        params = {"source_image_id": source_image_id, "image_id": image_id}
-        selected = self.p2v_import_repository.get_selected()
-        repositories = getattr(self, "p2v_import_repositories", [])
-        if selected:
-            if selected - 1 >= len(repositories):
-                self.p2v_result.set_text(self.tr('p2v_file_repository_required'))
-                return
-            params["repository_id"] = repositories[selected - 1][1]["id"]
-        self.p2v_result.set_text(self.tr('p2v_import_starting'))
-        self._submit_p2v_operation("import_p2v", params)
-
-    def _export_legacy_p2v(self, _button: Gtk.Button) -> None:
-        import re
-        image_id = self.p2v_export_image_id.get_text().strip()
-        source_index = self.p2v_export_repository.get_selected()
-        sources = getattr(self, "p2v_export_repositories", [])
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-            self.p2v_result.set_text(self.tr('p2v_legacy_image_id_required'))
-            return
-        if source_index == 0 or source_index - 1 >= len(sources):
-            self.p2v_result.set_text(self.tr('p2v_s3_source_required'))
-            return
-        params = {"image_id": image_id, "source_repository_id": sources[source_index - 1]["id"]}
-        destination_index = self.p2v_export_destination.get_selected()
-        destinations = getattr(self, "p2v_export_destinations", [])
-        if destination_index:
-            if destination_index - 1 >= len(destinations):
-                self.p2v_result.set_text(self.tr('p2v_destination_required'))
-                return
-            params["destination_repository_id"] = destinations[destination_index - 1][1]["id"]
-        self.p2v_result.set_text(self.tr('p2v_export_starting'))
-        self._submit_p2v_operation("export_p2v_s3", params)
-
-    def _submit_p2v_operation(self, action: str, params: dict[str, Any]) -> None:
-        self._p2v_action_generation = getattr(self, "_p2v_action_generation", 0) + 1
-        request_generation = self._p2v_action_generation
-        page_generation = self._repository_page_generation
-        window_generation = self._repository_window_page_generation
-        self.api.submit(
-            action, params,
-            on_success=lambda result: self._p2v_operation_accepted(result, page_generation, window_generation, request_generation),
-            on_error=lambda error: self._p2v_operation_failed(error, page_generation, window_generation, request_generation),
-        )
-
-    def _p2v_operation_accepted(
-        self, result: dict[str, Any], page_generation: int | None = None,
-        window_generation: int | None = None, request_generation: int | None = None,
-    ) -> None:
-        operation_id = result.get("operation_id")
-        self._p2v_operation_results = getattr(self, "_p2v_operation_results", {})
-        if isinstance(operation_id, str) and operation_id:
-            self._p2v_operation_results[operation_id] = result
-        if not isinstance(operation_id, str) or not operation_id:
-            self._p2v_operation_failed(RuntimeError(self.tr("operation_id_missing")), page_generation, window_generation, request_generation)
-            return
-        if request_generation == self._p2v_action_generation:
-            self._latest_p2v_operation_id = operation_id
-        if page_generation != self._repository_page_generation or window_generation != self._page_generation or request_generation != self._p2v_action_generation:
-            return
-        self.p2v_result.set_text(self.tr('p2v_operation_accepted') + operation_id + self.tr('p2v_checking_progress'))
-        GLib.timeout_add_seconds(
-            1, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
-        )
-
-    def _p2v_view_is_current(self, page_generation: int, window_generation: int, operation_id: str) -> bool:
-        return (
-            page_generation == self._repository_page_generation
-            and window_generation == self._page_generation
-            and operation_id == getattr(self, "_latest_p2v_operation_id", None)
-        )
-
-    def _poll_p2v_operation(self, operation_id: str, page_generation: int, window_generation: int) -> bool:
-        self.api.submit(
-            "local_operation_status", {"operation_id": operation_id},
-            on_success=lambda status: self._p2v_operation_status_loaded(status, operation_id, page_generation, window_generation),
-            on_error=lambda error: self._p2v_operation_status_failed(error, operation_id, page_generation, window_generation),
-        )
-        return GLib.SOURCE_REMOVE
-
-    def _p2v_operation_status_loaded(
-        self, status: dict[str, Any], operation_id: str,
-        page_generation: int, window_generation: int,
-    ) -> None:
-        if not self._p2v_view_is_current(page_generation, window_generation, operation_id):
-            return
-        if status.get("operation_id") not in (None, operation_id):
-            self._p2v_operation_errors = getattr(self, "_p2v_operation_errors", {})
-            self._p2v_operation_errors[operation_id] = self.tr("p2v_operation_mismatch")
-            self.p2v_result.set_text(self.tr('p2v_operation_mismatch') + operation_id + self.tr('p2v_retrying'))
-            GLib.timeout_add_seconds(
-                5, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
-            )
-            return
-        self._p2v_operation_results = getattr(self, "_p2v_operation_results", {})
-        self._p2v_operation_results.setdefault(operation_id, {})["status"] = status
-        state = status.get("state", "unknown")
-        events = status.get("events") or []
-        if state in {"completed", "failed", "cancelled", "interrupted"}:
-            details = events[-1].get("details", {}) if events else {}
-            detail = details.get("error") or details.get("reason") or details
-            self.p2v_result.set_text(self.tr("p2v_operation_terminal_prefix") + f"{state}: {detail}")
-            if state == "completed":
-                self._refresh_repositories(None)
-            return
-        self.p2v_result.set_text(self.tr("p2v_operation_status_prefix") + f"{operation_id}: {state}.")
-        GLib.timeout_add_seconds(
-            2, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
-        )
-
-    def _p2v_operation_status_failed(
-        self, error: Exception, operation_id: str,
-        page_generation: int, window_generation: int,
-    ) -> None:
-        self._p2v_operation_errors = getattr(self, "_p2v_operation_errors", {})
-        self._p2v_operation_errors[operation_id] = "status: " + str(error)
-        if not self._p2v_view_is_current(page_generation, window_generation, operation_id):
-            return
-        self.p2v_result.set_text(self.tr('p2v_progress_error') + operation_id + ': ' + str(error))
-        GLib.timeout_add_seconds(
-            5, lambda: self._poll_p2v_operation(operation_id, page_generation, window_generation)
-        )
-
-    def _p2v_operation_failed(
-        self, error: Exception, page_generation: int | None = None,
-        window_generation: int | None = None, request_generation: int | None = None,
-    ) -> None:
-        self._p2v_operation_errors = getattr(self, "_p2v_operation_errors", [])
-        self._p2v_operation_errors.append(str(error))
-        if page_generation != self._repository_page_generation or window_generation != self._page_generation or request_generation != self._p2v_action_generation:
-            return
-        self.p2v_result.set_text(self.tr('p2v_start_error') + str(error))
 
     def _populate_repository_credentials(self, response: dict[str, Any]) -> None:
         self.repository_credentials = [item for item in response.get("credentials", []) if isinstance(item, dict)]
