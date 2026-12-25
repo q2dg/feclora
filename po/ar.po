@@ -3910,3 +3910,7 @@ msgstr "لم يتغير تخطيط لوحة المفاتيح الرسومية ف
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "تم إعداد لوحة مفاتيح Wayland. جارٍ إعادة تشغيل الجلسة الرسومية…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
