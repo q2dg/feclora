@@ -2151,7 +2151,7 @@ class FecloraGTK:
             "operation": 0, "target_type": 0, "image_id": 0,
             "source_device": 0, "repository_id": 0,
             "authorized_clients": 1, "target_bindings": 1, "network_interface": 1,
-            "start_policy": 1, "expected_clients": 1, "multicast_group": 1,
+            "start_policy": 1, "expected_clients": 1,
             "post_action": 1,
         }
 
@@ -2449,16 +2449,11 @@ class FecloraGTK:
             lines = [
                 f"Operation: {payload['operation']} · Target: {payload['target_type']}",
                 f"Image: {payload.get('image_id') or '—'} · Repository: {payload.get('repository_id') or '—'}",
-                f"Transport: {payload['transport']} · Start policy: {payload['start_policy']}",
+                f"Transport: Unicast · Start policy: {payload['start_policy']}",
                 f"Network interface: {payload.get('network_interface') or '—'}",
                 f"Post-action: {payload.get('post_action') or 'none'}",
                 f"Authorized Clients: {len(clients)}",
             ]
-            if payload["transport"] == "multicast":
-                lines.append(
-                    f"Multicast endpoint: {payload.get('multicast_group') or '—'}:"
-                    f"{payload.get('multicast_port') or '—'}"
-                )
             if payload["operation"] == "clone":
                 lines.append(f"Server source device: {payload.get('source_device') or '—'}")
             for mac in clients:
@@ -2873,12 +2868,6 @@ class FecloraGTK:
         encryption_row.add_suffix(self.client_encrypt)
         encryption_row.set_activatable_widget(self.client_encrypt)
         transfer_group.add(encryption_row)
-        self.client_igmp = Gtk.CheckButton(label=self.tr("client_multicast_ack"))
-        self.client_igmp.set_sensitive(False)
-        igmp_row = Adw.ActionRow(title=self.tr("multicast"), subtitle=self.tr("client_multicast_hint"))
-        igmp_row.add_suffix(self.client_igmp)
-        igmp_row.set_activatable_widget(self.client_igmp)
-        transfer_group.add(igmp_row)
 
         execution_group = Adw.PreferencesGroup(title=self.tr("client_execution_tracking"))
         self.page_body.append(execution_group)
@@ -3167,10 +3156,6 @@ class FecloraGTK:
         self.client_encrypt.set_sensitive(encryption_allowed)
         if not encryption_allowed:
             self.client_encrypt.set_selected(0)
-        igmp_allowed = job.get("transport") == "multicast" and job.get("operation") in {"restore", "clone"}
-        self.client_igmp.set_sensitive(igmp_allowed)
-        if not igmp_allowed:
-            self.client_igmp.set_active(False)
         target_type = job.get("target_type")
         if target_type == "logical_volume":
             eligible = self._client_logical_volumes
@@ -3220,14 +3205,6 @@ class FecloraGTK:
             self.client_result.set_text(self.tr("client_select_target_interface"))
             return
         job = inspection["job"]
-        igmp_confirmed = (
-            job.get("transport") == "multicast"
-            and job.get("operation") in {"restore", "clone"}
-            and self.client_igmp.get_active()
-        )
-        if job.get("transport") == "multicast" and not igmp_confirmed:
-            self.client_result.set_text(self.tr("client_igmp_required"))
-            return
         target = str(targets[selected_target - 1]["path"])
         interface = interfaces[selected_interface - 1]
         phrase = (
@@ -3249,11 +3226,7 @@ class FecloraGTK:
             "compression": compression_values[compression_index],
             "image_encrypt": job.get("operation") == "save" and self.client_encrypt.get_selected() == 1,
             "network_interface": interface["interface"], "source_address": interface["address"],
-            "igmp_confirmed": igmp_confirmed,
         }
-        if job.get("transport") == "multicast" and not params["igmp_confirmed"]:
-            self.client_result.set_text(self.tr("client_multicast_start_requires_igmp"))
-            return
         page_generation = self._client_page_generation
         inspection_generation = self._client_inspection_generation
         job_id = str(job.get("job_id") or "")
