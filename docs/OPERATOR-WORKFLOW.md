@@ -31,7 +31,7 @@ The local Operations form now advances progressively through task selection,
 source/destination, operation-specific options and review/execution. The
 Remote Jobs builder retains its existing operation/client/review stages.
 
-The main task screen now exposes Live-to-Live clone and opens the existing remote clone operation preselected. The Remote Jobs builder still exposes its unicast/multicast dropdown and manual multicast group/port fields. Automatic transport selection is therefore not complete: the current job schema requires a valid multicast group and UDPcast port, and the repository does not yet provide a collision-safe allocator or a reliable pre-job network-capability decision. Do not claim automatic transport selection is implemented until those concrete dependencies are resolved.
+The main task screen exposes Live-to-Live clone and opens the remote clone operation preselected. Remote jobs use unicast exclusively; the operator does not select a transport or configure multicast groups/ports. A restore job targets one Client. To restore several Clients, create one independent unicast job per Client; remote clone retains its supported unicast fan-out.
 
 | Requested action | Existing backend and GTK entry point | Boundary to preserve |
 |---|---|---|
@@ -80,7 +80,7 @@ Ask only the dimensions relevant to the selected family:
 - Execution: interactive or unattended (restore only).
 - Boot: every remote destination must explicitly select an already-running Live environment or PXE. This is a required choice, not an optional checkbox.
 
-PXE is a boot method, not a data transport. Do not expose unicast/multicast as a low-level operator choice. Select unicast for one destination. For multiple destinations, choose a transport from operation constraints: current multi-client restore requires multicast, while physical clone supports unicast fan-out. Report unsupported network/topology combinations instead of offering a transport dropdown.
+PXE is a boot method, not a data transport. All remote jobs use unicast. A restore job targets one Client; create independent jobs for multiple destinations. Remote clone may use unicast fan-out where supported.
 
 ### Step 3 — Source and destination
 
@@ -116,7 +116,7 @@ Only show relevant options:
 - Image format and compression.
 - age recipient encryption / supported one-time passphrase mode.
 - Integrity verification.
-- Remote transport and repository details.
+- Repository details and network interface.
 - Unattended answer-file URL for restore operations.
 - Advanced options behind an expander.
 
@@ -134,7 +134,7 @@ Show a read-only summary including:
 - Device type, size and compatibility checks.
 - Repository, image ID, format and protection settings.
 - Remote node count and each node's eligibility.
-- Boot mode, transport and execution mode.
+- Boot mode and execution mode.
 - Exact destructive target confirmation.
 
 A failed preflight must block execution. A multi-target operation must report
