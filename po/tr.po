@@ -1519,10 +1519,6 @@ msgstr "Yerel durum sorgusu"
 msgid "local_url_repository_path"
 msgstr "Yerel yol / URL / depoya göreli yol"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Bakım"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Azami süre"
@@ -3558,14 +3554,6 @@ msgstr "Sistem özeti"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Kurtarma, disk görüntüleme ve ağ dağıtım sistemi"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Root terminalini aç"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "Terminal isteği gönderildi."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
