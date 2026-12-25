@@ -3910,3 +3910,7 @@ msgstr "Wayland のグラフィカルキーボード配列は変更されてい�
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Wayland キーボードを設定しました。グラフィカルセッションを再起動しています…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
