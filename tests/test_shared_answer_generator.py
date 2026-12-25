@@ -24,7 +24,7 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
             clients=[
                 "02:00:00:00:00:01=naa.parent-1|serial-1|part-uuid-1",
             ],
-            network_interface="enp2s0", transport="unicast",
+            network_interface="enp2s0",
             target_type="partition",
         ))
         self.assertEqual(answer["target_type"], "partition")
