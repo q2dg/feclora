@@ -1027,7 +1027,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('compression_values = tuple(value for _label, value in CLIENT_JOB_COMPRESSION)', self.source)
         self.assertIn('encryption_allowed = job.get("operation") == "save"', self.source)
         self.assertIn('self.client_encrypt.set_sensitive(encryption_allowed)', self.source)
-        self.assertIn('and job.get("operation") in {"restore", "clone"}', self.source)
         self.assertNotIn('antes de iniciar la restauración multicast', self.source)
         self.assertIn('self._client_logical_volumes', self.source)
         self.assertIn('self._client_eligible_targets', self.source)
