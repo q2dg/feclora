@@ -24,7 +24,7 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 - Restore verified images to compatible disks or existing partitions, with
   explicit destructive confirmation.
 - Clone local disks and partitions, or deploy images to multiple remote Clients
-  through independent authenticated TLS unicast streams. A single coordinated
+  through independent TLS unicast streams or one shared UDPcast multicast restore stream. A single coordinated
   restore job tracks each destination independently and bounds concurrent
   transfers. Real multi-host throughput and disposable-media acceptance remain
   operator validation.
