@@ -1719,7 +1719,6 @@ class CancelControlTests(unittest.TestCase):
         server._lock = threading.RLock()
         server._sessions = {MAC: first, "52:54:00:12:34:57": second}
         server._target_devices = {MAC: "/dev/vda"}
-        server._target_identities = {MAC: {"wwn": "disk-a"}}
 
         with patch("feclora.deployment.control.send_control_message"):
             server.cancel()
@@ -1736,7 +1735,6 @@ class CancelControlTests(unittest.TestCase):
         ))
         self.assertEqual(server._sessions, {})
         self.assertEqual(server._target_devices, {})
-        self.assertEqual(server._target_identities, {})
         first.close.assert_called_once_with()
         second.close.assert_called_once_with()
 
