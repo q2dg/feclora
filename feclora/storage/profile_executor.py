@@ -1,4 +1,4 @@
-"""Execute root-authorized, single-use unattended whole-disk restore profiles."""
+"""Execute root-authorized, single-use unattended disk or partition restore profiles."""
 from __future__ import annotations
 
 import argparse
@@ -466,11 +466,8 @@ def execute_unattended_restore_profile(
             "confirmation": f"ERASE {target_path}",
             "age_identity_file": age_identity_file,
             "progress_callback": progress_callback,
+            "pre_write_callback": consume_before_write,
         }
-        if profile.target_type == "partition":
-            restore_kwargs["pre_write_callback"] = consume_before_write
-        else:
-            restore_kwargs["pre_write_callback"] = consume_before_write
         restored = selected_restore(
             profile.image_manifest, repository_path, target_path, **restore_kwargs,
         )
@@ -481,7 +478,7 @@ def execute_unattended_restore_profile(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Execute one root-authorized, single-use Feclora whole-disk restore profile."
+        description="Execute one root-authorized, single-use Feclora disk or partition restore profile."
     )
     parser.add_argument(
         "--profile", default=os.environ.get("FECLORA_PROFILE"),

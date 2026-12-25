@@ -50,6 +50,14 @@ class CaptureOperationCatalogTests(unittest.TestCase):
         self.assertEqual(set(grouped), set(catalog_ids))
         for operation_id in catalog_ids:
             self.assertIn(family_for_operation(operation_id), family_ids)
+    def test_primary_families_match_the_operator_workflow_contract(self):
+        self.assertEqual(
+            [family.family_id for family in OPERATION_FAMILIES],
+            ["clone", "image", "restore", "advanced"],
+        )
+        self.assertEqual(family_for_operation("capture_disk"), "image")
+        self.assertEqual(family_for_operation("capture_p2v"), "advanced")
+
     def test_gtk_selector_and_operation_logic_use_semantic_catalog_ids(self):
         source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
         self.assertIn(

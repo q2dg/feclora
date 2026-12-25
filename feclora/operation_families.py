@@ -22,14 +22,12 @@ _RESTORE = frozenset({
     "restore_disk", "restore_partition", "restore_logical_volume",
     "restore_stratis_filesystem", "restore_proportional_disk",
 })
-_P2V = frozenset({"capture_p2v"})
-_KNOWN = _CLONE | _IMAGE | _RESTORE | _P2V
+_KNOWN = _CLONE | _IMAGE | _RESTORE
 
 OPERATION_FAMILIES: tuple[OperationFamily, ...] = (
     OperationFamily("clone", "workflow_family_clone", _CLONE),
     OperationFamily("image", "workflow_family_image", _IMAGE),
     OperationFamily("restore", "workflow_family_restore", _RESTORE),
-    OperationFamily("p2v", "workflow_family_p2v", _P2V),
     OperationFamily(
         "advanced", "workflow_family_advanced",
         frozenset(item.operation_id for item in CAPTURE_OPERATIONS) - _KNOWN,
