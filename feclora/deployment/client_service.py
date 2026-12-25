@@ -395,8 +395,8 @@ class ClientDeploymentService:
     @staticmethod
     def _find_unattended_disk(job: Any, mac_address: str) -> dict[str, Any]:
         """Resolve one disk or pre-existing partition using stable parent identity."""
-        if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
-            raise ClientJobServiceError("unattended deployment supports unicast or multicast disk/partition restore only")
+        if job.operation != "restore" or job.transport != "unicast" or job.target_type not in {"disk", "partition"}:
+            raise ClientJobServiceError("unattended deployment supports unicast disk/partition restore only")
         selector = next(((wwn, serial, partuuid) for mac, wwn, serial, partuuid in job.target_bindings if mac == mac_address.lower()), None)
         if selector is None:
             raise ClientJobServiceError("unattended job must bind this Client to a stable target identity")
