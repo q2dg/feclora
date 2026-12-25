@@ -78,7 +78,6 @@ def make_service(transport="unicast", clients=()):
         start_policy="manual", minimum_ready_clients=1, expected_clients=None, start_deadline=None,
         authorized_clients=tuple(item.mac_address for item in clients),
         network_interface="enp1s0",
-        multicast_group="239.10.10.10",
     )
     service.coordinator = FakeCoordinator(clients=clients, job=service.job)
     service.control = FakeControl(service.coordinator)
@@ -272,7 +271,6 @@ class DeploymentServiceCommandTests(unittest.TestCase):
             "operation": "restore", "image_id": "image-1",
             "authorized_clients": ["02:00:00:00:00:01"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         })
         with tempfile.TemporaryDirectory() as directory:
