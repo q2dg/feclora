@@ -60,6 +60,16 @@ class UICatalogTests(unittest.TestCase):
         self.assertEqual(page_ids, set(PAGE_MESSAGE_KEYS))
         self.assertTrue(all(key for key in PAGE_MESSAGE_KEYS.values()))
 
+    def test_live_navigation_exposes_only_operator_workflows(self):
+        self.assertEqual(
+            [page_id for page_id, _label in PAGES],
+            ["overview", "operations", "remote-jobs", "images"],
+        )
+        self.assertEqual(
+            set(PAGE_MESSAGE_KEYS),
+            {"overview", "operations", "remote-jobs", "images"},
+        )
+
     def test_all_target_locales_have_complete_runtime_fallbacks(self):
         required = set(MESSAGES["en"])
         for _label, code in LANGUAGES:
