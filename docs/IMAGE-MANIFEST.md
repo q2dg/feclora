@@ -8,7 +8,7 @@ It is not an executable restore plan and never authorizes a target write.
 
 | Manifest image type | Meaning | Capture status | Restore status |
 |---|---|---|---|
-| `disk` | Complete block-device image plus partition-table metadata | Implemented in local GTK workflow as compressed/encrypted RAW or QCOW2 | Implemented for an existing whole-disk target; QCOW2 is verified and converted to private RAW staging before writing |
+| `disk` | Complete block-device image plus partition-table metadata | Implemented in local GTK workflow as compressed/encrypted RAW, QCOW2 or Partclone/RAW bundle | Implemented for an existing whole-disk target; QCOW2 and Partclone/RAW bundles are verified and materialized into private RAW staging before writing |
 | `partition` | One existing partition, captured with Partclone when supported or raw bytes otherwise | Implemented in local GTK workflow; requires current storage inventory | Implemented for an existing partition target |
 | `logical_volume` | One active LVM logical volume in a healthy VG | Implemented in local GTK workflow for uniquely identified, non-hidden, non-snapshot LVs | Implemented into an existing active, unmounted linear or thin LV after topology, identity, capacity and sector-size preflight; no LVM objects are created or resized |
 | `stratis_filesystem` | Filesystem data from one existing Stratis XFS filesystem | Implemented in local GTK workflow; requires complete Stratis metadata and `partclone.xfs` | Implemented into a distinct, pre-created, active and unmounted Stratis XFS filesystem; no pool/filesystem provisioning or resize |
@@ -87,7 +87,7 @@ Artifact roles include:
 - `stratis-filesystem-image`: Partclone XFS stream; valid only for
   `stratis_filesystem` manifests and requires Stratis pool/filesystem metadata.
 
-For whole-disk images, the `disk-image` format may be `raw` or `qcow2`.
+For monolithic whole-disk images, the `disk-image` format may be `raw` or `qcow2`. A partition bundle instead contains one `partition-image` artifact for each manifest partition, plus zero or more exact-range `boot-area` artifacts. Those payloads must cover the entire source disk exactly once, with no gaps or overlaps; bundle manifests cannot mix these payloads with a monolithic `disk-image` artifact. Supported partitions use Partclone, while unsupported filesystems and partitions without a matching Partclone utility use RAW.
 QCOW2 artifacts must be uncompressed and unencrypted; the manifest's
 `source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
 Restore verifies the stored digest, rejects backing or external data-file
