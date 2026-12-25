@@ -3910,3 +3910,7 @@ msgstr "Wayland grafik klavye düzeni değiştirilmedi."
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Wayland klavyesi yapılandırıldı. Grafik oturumu yeniden başlatılıyor…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
