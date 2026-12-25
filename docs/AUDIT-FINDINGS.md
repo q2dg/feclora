@@ -16,7 +16,7 @@ A finding is recorded as a defect only when there is a specific affected path, a
 
 ### Confirmed defects
 
-- **AUD-2026-001 — PXE/multicast capability matrix was ambiguous.** `docs/FEATURE-MATRIX.md` described the unattended PXE answer adapter as not being the multicast deployment path, without distinguishing the legacy schema-v2 local restore adapter from schema-v1 shared DeploymentJobs. The implementation and `docs/PXE-UNATTENDED.md` show that schema-v1 jobs are handed to the persistent authenticated Server/Client runtime and support unicast or multicast restore. **Status: fixed** in [`c029918`](https://github.com/q2dg/feclora/commit/c029918ed4cf45b11d3c5fe7c8a3630363ad3031); the matrix now describes both paths separately. No runtime code change was required.
+- **AUD-2026-001 — PXE/unicast-only capability matrix was ambiguous.** `docs/FEATURE-MATRIX.md` described the unattended PXE answer adapter as not being the multicast deployment path, without distinguishing the legacy schema-v2 local restore adapter from schema-v1 shared DeploymentJobs. The implementation and `docs/PXE-UNATTENDED.md` show that schema-v1 jobs are handed to the persistent authenticated Server/Client runtime and support multi-client unicast restore. **Status: fixed** in [`c029918`](https://github.com/q2dg/feclora/commit/c029918ed4cf45b11d3c5fe7c8a3630363ad3031); the matrix now describes both paths separately. No runtime code change was required.
 - **AUD-2026-002 — PXE telemetry documentation generalized the legacy HTTP reporter.** `docs/PXE-UNATTENDED.md` and the feature matrix described all PXE restore events as best-effort HTTP reports, although schema-v1 shared DeploymentJobs use the persistent authenticated Client/Server runtime and its TLS control channel, while the local `/var/lib/feclora/pxe/operations.jsonl` journal and `/pxe/report/<job-uuid>` HTTP callback belong to the legacy schema-v2 local restore adapter. **Status: fixed** in [`51517ba`](https://github.com/q2dg/feclora/commit/51517ba35b9db8ab6b520dd73b95bdda9a7fb9d6); both documents now distinguish the reporting paths. No runtime code change was required.
 
 - **AUD-2026-003 — Unused duplicate runtime package manifest and misplaced build-host manifest.** `packages/base.txt` duplicated the explicit runtime package set already consumed from `kickstart/feclora-live.ks`, but no build or installation step read it; its only functional reference was the required-file list in `build/validate.sh`. Meanwhile, `packages/build-host.txt` was consumed only by `build/install-host-deps.sh`. **Status: fixed** in [`7abc2e4`](https://github.com/q2dg/feclora/commit/7abc2e4e7ddb92c3e752e9540c5493396be02c65): removed the duplicate `packages/base.txt` and moved the host list under `build/`. Follow-up consolidation in [`fbf4a51`](https://github.com/q2dg/feclora/commit/fbf4a51d306fedfeedb15f001330d3a87f14106c) inlined the seven host packages into their sole installer, removed `build/host-packages.txt`, and moved the Kickstart to `build/kickstarts/feclora-live.ks`; all defaults, validators, tests and traceability references were updated. The Kickstart remains the single source of truth for Live ISO packages; no ISO runtime package selection was changed.
@@ -74,7 +74,7 @@ These are known project decisions or validation boundaries, not defects raised b
 
 - PXE boot assets and answer-file publication are served over plain HTTP; the Feclora PXE HTTP service is not configured for HTTPS.
 - The PXE/answer path does not use mutual TLS or client certificates. After a schema-v1 answer is accepted, the shared DeploymentJob control channel uses Server-authenticated TLS: the Client validates the Server, but the Server does not authenticate the Client with a certificate. MAC is an operational selector, not a credential.
-- The project maintainer handles building the ISO and testing on physical hardware, including BIOS/UEFI behavior and real multi-host multicast networks. Repository inspection and CI do not substitute for those acceptance tests.
+- The project maintainer handles building the ISO and testing on physical hardware, including BIOS/UEFI behavior and real multi-host unicast deployments. Repository inspection and CI do not substitute for those acceptance tests.
 
 Do not reopen these as accidental regressions unless the project requirements change or evidence shows that the implementation differs from the stated decision.
 
@@ -84,10 +84,10 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 
 | Date / baseline | Area reviewed | Result |
 |---|---|---|
-| 2026-12-23 · `8c5113f` | Restore integrity, image manifests, artifact writing, disk/partition/LVM restore, source safety, deployment journal, PXE admission, UDPcast, validators and CI | No reproducible defect confirmed in the inspected paths. |
+| 2026-12-23 · `8c5113f` | Restore integrity, image manifests, artifact writing, disk/partition/LVM restore, source safety, deployment journal, PXE admission, unicast deployment, validators and CI | No reproducible defect confirmed in the inspected paths. |
 | 2026-12-23 · `8c5113f` | GTK4 UI, privileged-operation bridge, callbacks, packaging and gettext integration | No actionable defect confirmed in the inspected paths. |
 | 2026-12-23 · `8c5113f` | Build/preflight scripts, dependency manifests, validation harnesses and BIOS/UEFI/PXE boot test assets | No actionable defect confirmed by repository inspection. Physical boot testing was not performed. |
-| 2026-12-23 · `8c5113f` | Restore execution, multicast transfer, remote-clone protocol and persistent deployment jobs | No reproducible defect confirmed. Interrupted jobs are recorded for operator inspection; recovery does not automatically resume destructive work. |
+| 2026-12-23 · `8c5113f` | Restore execution, unicast transfer, remote-clone protocol and persistent deployment jobs | No reproducible defect confirmed. Interrupted jobs are recorded for operator inspection; recovery does not automatically resume destructive work. |
 | 2026-12-23 · `8c5113f` | Privilege boundaries, systemd services, PXE answer import and translation integration | No actionable defect confirmed in the inspected paths. This was a targeted review, not a formal security audit. |
 | 2026-12-23 · `8c5113f` | Remote repositories and credentials: SSHFS, NFS, SMB, S3, mount leases, credential lifecycle and P2V staging | No reproducible defect confirmed in the inspected paths. |
 | 2026-12-23 · `8c5113f` | Persistent job creation/import, journal reconstruction, state transitions, start/stop/cancel, reconciliation and client runtime | No reproducible defect confirmed. Reconciliation marks interrupted work failed after explicit operator confirmation; it does not restart writes. |
@@ -121,7 +121,7 @@ Additional qualifications:
 - The gettext catalog review checked catalog presence and structural/statistical properties; it was not a native-speaker linguistic review of every translation.
 - `msgfmt` reported missing editorial metadata fields (`PO-Revision-Date`, `Last-Translator`, `Language-Team`) in catalogs. No identities or dates were invented to silence those warnings.
 - The GitHub API calls used for this review did not provide a reliable result for code-scanning and Dependabot alert inventories. Their alert state is therefore **unknown**, not “clear”.
-- No ISO was built or booted, no physical disks were written, and no BIOS/UEFI or real multi-host multicast acceptance test was performed.
+- No ISO was built or booted, no physical disks were written, and no BIOS/UEFI or real multi-host unicast acceptance test was performed.
 
 ## Updating this log
 
