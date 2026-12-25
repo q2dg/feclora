@@ -9,6 +9,7 @@ from unittest import mock
 
 from feclora.deployment.client_service import (
     ClientDeploymentService, ClientJobServiceError, mark_client_job_interrupted,
+    _select_multicast_interface,
 )
 
 
@@ -435,6 +436,16 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                  mock.patch("feclora.deployment.client_service._ensure_directory"):
                 mark_client_job_interrupted(JOB_ID)
             self.assertEqual(list(root.iterdir()), [])
+
+
+    def test_multicast_receive_interface_is_selected_from_kernel_route(self):
+        route = SimpleNamespace(
+            returncode=0,
+            stdout="239.192.12.20 dev enp2s0 src 192.0.2.10 cache",
+        )
+        with mock.patch("feclora.deployment.client_service.subprocess.run", return_value=route) as run:
+            self.assertEqual(_select_multicast_interface("239.192.12.20"), "enp2s0")
+        self.assertEqual(run.call_args.args[0], ["ip", "-o", "route", "get", "239.192.12.20"])
 
 
 if __name__ == "__main__":
