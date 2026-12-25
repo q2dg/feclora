@@ -124,7 +124,7 @@ class DeploymentJobTests(unittest.TestCase):
 
     def test_logical_volume_is_supported_for_save_and_restore_but_not_clone(self):
         for operation in ("save", "restore"):
-            job = DeploymentJob.from_dict(valid_job(operation=operation, target_type="logical_volume"))
+            job = DeploymentJob.from_dict(valid_job(operation=operation, target_type="logical_volume", authorized_clients=["52:54:00:12:34:56"] if operation == "save" else None))
             self.assertEqual(job.target_type, "logical_volume")
             self.assertEqual(DeploymentJob.from_json(job.to_json()).target_type, "logical_volume")
         payload = valid_job(operation="clone", target_type="logical_volume")
