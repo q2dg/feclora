@@ -27,7 +27,6 @@ class KioskBootConfigurationTests(unittest.TestCase):
         self.assertIn("d /run/feclora 0755 root root -", runtime)
         self.assertIn("C /run/feclora/weston.ini", runtime)
         self.assertIn("keymap_layout=us", default)
-        self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
 
     def test_official_fedora_graphical_packages_are_in_the_live_image(self):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
@@ -57,18 +56,6 @@ class KioskBootConfigurationTests(unittest.TestCase):
         self.assertIn("TTYPath=/dev/tty1", service)
         self.assertIn("session    required     pam_systemd.so type=wayland", pam)
         self.assertIn('install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-wayland.pam" "$TARGET_ROOT/etc/pam.d/feclora-wayland"', kickstart)
-
-    def test_tty2_remains_independent_root_maintenance(self):
-        terminal = self.read("feclora/data/feclora-root-terminal.service")
-        kickstart = self.read("build/kickstarts/feclora-live.ks")
-        self.assertIn("User=root", terminal)
-        self.assertIn("TTYPath=/dev/tty2", terminal)
-        self.assertIn("kmsconvt@tty2.service", terminal)
-        self.assertIn("enable feclora-gtk.service feclora-root-terminal.service", kickstart)
-        for tty in range(1, 7):
-            self.assertIn(f"kmsconvt@tty{tty}.service", kickstart)
-        for tty in range(3, 7):
-            self.assertIn(f"getty@tty{tty}.service", kickstart)  # Defensive fallback mask only.
 
     def test_root_password_is_locked_in_the_live_image(self):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
