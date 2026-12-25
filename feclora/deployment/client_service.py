@@ -283,8 +283,7 @@ class ClientDeploymentService:
     def _set_status(self, phase: str, *, detail: str | None = None,
                     success: bool | None = None, target_description: str | None = None,
                     progress: dict[str, int | None] | None = None,
-                    network_interface: str | None = None,
-                    multicast_warnings: list[str] | None = None) -> None:
+                    network_interface: str | None = None) -> None:
         with self._status_lock:
             self._phase = phase
             self._status.update({
@@ -496,7 +495,7 @@ class ClientDeploymentService:
                     confirmation = f"ERASE {device_path}"
                 if job.operation != "save" and (image_encrypt or image_sign):
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
-                if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
+                if job.job_id != self.job_id or job.transport != "unicast":
                     raise DeploymentControlError("Server job does not match this Client service request or supported transport")
                 staging_detail = ""
                 selected = self._find_device(device_path, job.target_type)
