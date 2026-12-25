@@ -3,28 +3,15 @@
 PAGES = (
     ("overview", "Inicio"),
     ("operations", "Operaciones"),
-    ("restore-profiles", "Perfiles de restauración"),
-    ("inventory", "Inventario"),
-    ("images", "Imágenes"),
-    ("server", "Configuración del servidor"),
     ("remote-jobs", "Tareas remotas"),
-    ("deployments", "Historial de despliegues"),
-    ("repositories", "Repositorios"),
-    ("operation-log", "Registro de operaciones"),
-    ("network", "Red"),
-    ("client-jobs", "Tareas del cliente"),
-    ("system", "Sistema"),
-    ("recovery-jobs", "Recuperaciones ddrescue"),
+    ("images", "Imágenes y recuperación de archivos"),
 )
 
 PAGE_MESSAGE_KEYS = {
-    "overview": "overview", "operations": "operations",
-    "restore-profiles": "restore_profiles", "inventory": "inventory",
-    "images": "images", "server": "server", "remote-jobs": "remote_jobs",
-    "deployments": "deployments", "repositories": "repositories",
-    "operation-log": "operation_log", "network": "network",
-    "client-jobs": "client_jobs", "system": "system",
-    "recovery-jobs": "recovery_jobs",
+    "overview": "overview",
+    "operations": "operations",
+    "remote-jobs": "remote_jobs",
+    "images": "images",
 }
 OPERATIONS = (
     ("Capturar disco", "capture_disk"),

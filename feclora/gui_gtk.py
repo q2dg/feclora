@@ -411,43 +411,6 @@ class FecloraGTK:
             recover.connect("clicked", lambda _button: self._select_page(None, "images"))
             overview_row(quick_group, self.tr("quick_recover_files"), recover)
 
-            identity_group = Adw.PreferencesGroup(
-                title=self.tr("system_identity"),
-                description=self.tr("host_platform_detected"),
-            )
-            self.page_body.append(identity_group)
-            self.status_summary = Gtk.Label(label=self.tr("querying_system"), xalign=0)
-            self.status_summary.set_wrap(True)
-            self.status_summary.set_selectable(True)
-            overview_row(identity_group, self.tr("host_platform"), self.status_summary)
-
-            configuration_group = Adw.PreferencesGroup(
-                title=self.tr("feclora_configuration"),
-                description=self.tr("server_client_roles_availability"),
-            )
-            self.page_body.append(configuration_group)
-            self.overview_configuration = Gtk.Label(label=self.tr("querying_configuration"), xalign=0)
-            self.overview_configuration.set_wrap(True)
-            self.overview_configuration.set_selectable(True)
-            overview_row(configuration_group, self.tr("configured_roles"), self.overview_configuration)
-
-            services_group = Adw.PreferencesGroup(
-                title=self.tr("system_services"),
-                description=self.tr("status_reported_by_local_api"),
-            )
-            self.page_body.append(services_group)
-            self.overview_services = Gtk.Label(label=self.tr("querying_services"), xalign=0)
-            self.overview_services.set_wrap(True)
-            self.overview_services.set_selectable(True)
-            overview_row(services_group, self.tr("services"), self.overview_services)
-
-            actions_group = Adw.PreferencesGroup(title=self.tr("actions"))
-            self.page_body.append(actions_group)
-            refresh = Gtk.Button(label=self.tr("refresh_status"))
-            refresh_row = overview_row(actions_group, self.tr("local_status_query"), refresh)
-            refresh_row.set_activatable_widget(refresh)
-            refresh.connect("clicked", self._refresh_status)
-            self._refresh_status(None)
         elif page_id == "inventory":
             self.page_description.set_text(self.tr("inventory_description"))
 
@@ -521,11 +484,7 @@ class FecloraGTK:
             summary_group = capture_group(self.tr("cap_summary_group"))
             capture_row(summary_group, self.tr("cap_devices"), self.capture_summary)
             self.capture_family = Gtk.DropDown.new_from_strings([
-                self.tr("workflow_family_clone"),
-                self.tr("workflow_family_image"),
-                self.tr("workflow_family_restore"),
-                self.tr("workflow_family_p2v"),
-                self.tr("workflow_family_advanced"),
+                self.tr(family.label_key) for family in OPERATION_FAMILIES
             ])
             self.capture_family.connect("notify::selected", self._capture_family_changed)
             capture_row(summary_group, self.tr("workflow_family"), self.capture_family)

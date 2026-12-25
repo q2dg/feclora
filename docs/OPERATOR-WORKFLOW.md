@@ -19,14 +19,14 @@ claim that a workflow is available merely because it appears in this specificati
    and explicit destination confirmation.
 7. Keep tty2 as the only root maintenance terminal. Do not expose root terminals
    on tty3 or higher.
-8. Keep administrative pages (Server, Clients, repositories, network, history,
-   inventory and system) outside the operation wizard.
+8. Do not expose administrative pages in the Live graphical interface. Repository
+   definitions and node services are provisioned outside the throwaway operator UI.
 
 ## Existing integration baseline
 
-The requested workflows do not all enter through one screen yet. The current
-GTK integration is split deliberately across the local Operations form, the
-three-stage Remote Jobs builder, the Images browser and the Server/PXE panels.
+The requested workflows do not all enter through one screen yet. The current GTK integration is split across the local Operations form, the
+three-stage Remote Jobs builder and the Images browser. Administrative panels
+are not part of the operator interface.
 The local Operations form now advances progressively through task selection,
 source/destination, operation-specific options and review/execution. The
 Remote Jobs builder retains its existing operation/client/review stages.
@@ -69,7 +69,7 @@ Show four large task choices without a left sidebar:
 - Restore: write an existing image to one or more targets.
 - Recover files: browse an image and extract selected files.
 
-Keep Server, Client, repository, network, history and system administration in their existing secondary sections.
+Do not expose Server, Client administration, repository management, network administration, history, inventory or system settings in the Live operator interface. Remote clone configuration must remain part of the clone workflow.
 
 ### Step 2 — Operation scope
 
@@ -94,7 +94,7 @@ Create image:
 - Select source disk/partition.
 - Select local partition or configured remote repository.
 - Select supported format and compression.
-- Offer age encryption only for compatible image formats and backend paths.
+- Offer only age passphrase encryption, and only for formats/backend paths that implement it.
 
 Restore:
 - Select image and repository.
@@ -114,7 +114,7 @@ Recover files:
 Only show relevant options:
 
 - Image format and compression.
-- age recipient encryption / supported one-time passphrase mode.
+- age symmetric encryption using a one-time passphrase only.
 - Integrity verification.
 - Repository details and network interface.
 - Unattended answer-file URL for restore operations.
