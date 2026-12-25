@@ -3910,3 +3910,7 @@ msgstr "A Wayland grafikus billentyűzetkiosztása nem változott."
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "A Wayland-billentyűzet beállítva. A grafikus munkamenet újraindul…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
