@@ -24,7 +24,7 @@ import threading
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Any, Callable
+from typing import Any, Callable, Mapping
 
 from feclora.deployment.artifact_transfer import (
     ImageTransferError, TRANSFER_IDLE_TIMEOUT_SECONDS, receive_image_set, send_image_set,
