@@ -79,8 +79,6 @@ class DeploymentJob:
     authorized_clients: tuple[str, ...]
     network_interface: str
     transport: str
-    multicast_group: str | None
-    multicast_port: int | None
     start_policy: str
     expected_clients: int | None
     start_deadline: str | None
@@ -273,8 +271,6 @@ class DeploymentJob:
         transport = payload.get("transport")
         if transport != "unicast":
             raise JobValidationError("only unicast transport is supported")
-        group = None
-        port = None
         staging_required_bytes = None
         if payload.get("staging_required_bytes") is not None:
             raise JobValidationError("staging_required_bytes is not supported by unicast jobs")
@@ -322,8 +318,6 @@ class DeploymentJob:
             authorized_clients=tuple(normalized_clients),
             network_interface=interface,
             transport=transport,
-            multicast_group=str(group) if group is not None else None,
-            multicast_port=port,
             start_policy=policy,
             expected_clients=expected,
             start_deadline=deadline,
