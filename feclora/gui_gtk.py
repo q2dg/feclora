@@ -5405,7 +5405,7 @@ class FecloraGTK:
         self.capture_image_select.set_visible(is_restore)
         self.capture_confirmation_label.set_visible(is_restore or is_clone or is_recovery_iso)
         self.capture_confirmation.set_visible(is_restore or is_clone or is_recovery_iso)
-        image_id_visible = not (is_restore or is_clone or is_image_build or is_finalize)
+        image_id_visible = not (is_restore or is_clone or is_image_build)
         self.capture_image_id_label.set_visible(image_id_visible)
         self.capture_image_id.set_visible(image_id_visible)
         self.capture_repository_label.set_visible(not is_clone)
