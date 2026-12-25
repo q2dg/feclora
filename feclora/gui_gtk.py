@@ -245,12 +245,6 @@ class FecloraGTK:
 
         actions_group = Adw.PreferencesGroup(title=self.tr("actions"))
         root.append(actions_group)
-        apply_button = Gtk.Button(label=self.tr("apply_keyboard"))
-        apply_button.connect("clicked", self._apply_keyboard)
-        apply_row = Adw.ActionRow(title=self.tr("apply_selected_layout"))
-        apply_row.add_suffix(apply_button)
-        apply_row.set_activatable_widget(apply_button)
-        actions_group.add(apply_row)
         self.continue_button = Gtk.Button(label=self.tr("continue"))
         self.continue_button.add_css_class("suggested-action")
         self.continue_button.set_sensitive(self._keyboard_preferences_loaded or self._keyboard_selection_touched)
@@ -282,24 +276,6 @@ class FecloraGTK:
             self._gettext = self._load_gettext(self.language)
             self.window.set_direction(Gtk.TextDirection.RTL if self.language == "ar" else Gtk.TextDirection.LTR)
             self._show_welcome()
-
-    def _apply_keyboard(self, _button: Gtk.Button) -> None:
-        index = self.keyboard_dropdown.get_selected()
-        layout = KEYBOARD_LAYOUTS[index][1] if index < len(KEYBOARD_LAYOUTS) else "us"
-        self.status.set_text(self.tr("applying_keyboard"))
-        welcome_generation = self._welcome_generation
-        self.api.submit(
-            "set_keyboard_layout", {"layout": layout},
-            on_success=lambda _result: self._keyboard_layout_applied(layout, welcome_generation),
-            on_error=self._show_error,
-        )
-
-    def _keyboard_layout_applied(self, layout: str, welcome_generation: int | None = None) -> None:
-        self.keyboard_layout = layout
-        self.keyboard_selection = layout
-        if welcome_generation is None or welcome_generation != self._welcome_generation:
-            return
-        self.status.set_text(self.tr("apply_ok") + " " + self.tr("keyboard_tty_only"))
 
     def _open_root_terminal(self, _button: Gtk.Button) -> None:
         self.api.submit(
