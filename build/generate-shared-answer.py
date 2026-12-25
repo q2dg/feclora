@@ -43,7 +43,6 @@ def build_shared_answer(
     repository_id: str,
     clients: list[str],
     network_interface: str,
-    transport: str = "unicast",
     boot_method: str = "iso",
     target_type: str = "disk",
     job_id: str | None = None,
@@ -55,8 +54,6 @@ def build_shared_answer(
         mac, binding = _parse_binding(entry, target_type)
         macs.append(mac)
         bindings[mac] = binding
-    if transport != "unicast":
-        raise AnswerGenerationError("only unicast transport is supported")
     payload = {
         "schema_version": 1,
         "job_id": job_id or str(uuid4()),
