@@ -12,7 +12,6 @@ def build_job_definition(
     *,
     operation: str,
     target_type: str,
-    transport: str = "unicast",
     authorized_clients: str,
     image_id: str = "",
     source_device: str = "",
