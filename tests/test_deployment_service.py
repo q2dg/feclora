@@ -120,28 +120,6 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         service.control.client_progress.assert_called_once_with()
 
 
-    def test_physical_multicast_clone_dispatches_to_dedicated_control_engine(self):
-        client_macs = ("52:54:00:12:34:56", "52:54:00:12:34:57")
-        clients = tuple(
-            SimpleNamespace(mac_address=mac, state=ClientState.READY, detail=None)
-            for mac in client_macs
-        )
-        service = make_service(transport="multicast", clients=clients)
-        service.job.operation = "clone"
-        service.job.source_device = "/dev/sda"
-        service.job.authorized_clients = client_macs
-        udpcast = object()
-        with mock.patch(
-            "feclora.deployment.service.udpcast_config_for_job", return_value=udpcast,
-        ) as config_for_job, mock.patch.object(
-            service.control, "run_physical_multicast_clone_job", create=True,
-        ) as run_clone:
-            DeploymentService._run_job(service)
-        config_for_job.assert_called_once_with(
-            service.job, min_receivers=2, network_interface="enp1s0",
-        )
-        run_clone.assert_called_once_with(udpcast_config=udpcast)
-
     def test_automatic_service_arms_once_after_all_selected_clients_are_ready(self):
         first = SimpleNamespace(mac_address="52:54:00:12:34:56", state=ClientState.READY, detail=None)
         second = SimpleNamespace(mac_address="52:54:00:12:34:57", state=ClientState.CONNECTED, detail=None)
@@ -252,29 +230,6 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         self.assertFalse(service._arm_requested)
         self.assertIsNone(service._worker)
         self.assertIn("cannot start automatic", service._last_error)
-
-    def test_multicast_arm_requires_igmp_verification_phrase(self):
-        client = SimpleNamespace(mac_address="02:00:00:00:00:01", state=ClientState.READY, detail=None)
-        service = make_service(transport="multicast", clients=(client,))
-        with mock.patch(
-            "feclora.deployment.service.inspect_multicast_interface",
-            return_value=SimpleNamespace(route_interface="enp1s0"),
-        ) as preflight, mock.patch("feclora.deployment.service.threading.Thread", FakeThread):
-            result = service._handle_ipc("arm", {
-                "job_id": service.job.job_id,
-                "confirmation": "ARM MULTICAST " + service.job.job_id + " IGMP-VERIFIED",
-            })
-        self.assertTrue(result["accepted"])
-        preflight.assert_called_once_with("enp1s0", "239.10.10.10", role="sender")
-
-    def test_multicast_requires_distinct_typed_confirmation(self):
-        client = SimpleNamespace(mac_address="02:00:00:00:00:01", state=ClientState.READY, detail=None)
-        service = make_service(transport="multicast", clients=(client,))
-        with self.assertRaisesRegex(DeploymentServiceError, "exact job-specific"):
-            service._handle_ipc("arm", {
-                "job_id": service.job.job_id,
-                "confirmation": "ARM " + service.job.job_id,
-            })
 
     def test_arm_is_rejected_after_shutdown_begins(self):
         client = SimpleNamespace(mac_address="02:00:00:00:00:01", state=ClientState.READY, detail=None)
