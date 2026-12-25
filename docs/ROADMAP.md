@@ -21,6 +21,7 @@ feature inventory or a release-acceptance checklist:
   automated fault-injection tests. Remaining work is owner-run acceptance on
   disposable failing media, including an actual reboot/resume cycle on the
   shipped Live system; the engine itself is not an unimplemented feature.
+- **Image/P2V convergence:** canonical RAW, QCOW2 and Partclone/RAW disk images are available, but the separate GTK/API `capture_p2v` path still publishes a QCOW2 plus `.p2v.json` sidecar. Retire that duplicate path in favor of canonical `Capture disk → QCOW2`; keep sidecar import/export only if a concrete external consumer requires it. Materializing an existing whole-disk image as a virtual disk and optional guest adaptation are not implemented. QCOW2 currently cannot use age encryption or outer compression, which remains a gap against the requested age option for image creation.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
 - **Repository resilience:** expand automated failure-path coverage for
   SSHFS/NFS/SMB and S3, including stale mounts, provider outages, interrupted
