@@ -237,7 +237,7 @@ msgstr "Workflow guidance"
 
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
-msgstr "Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted."
+msgstr "Lê o disco inteiro, incluindo a tabela de partições e as áreas de inicialização. Escolha RAW para compressão e criptografia age opcionais; QCOW2 é independente e não é criptografado com age."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
@@ -3777,7 +3777,7 @@ msgstr "Could not generate target binding: "
 
 #. English source: 1 · Operation and image
 msgid "remote_job_wizard_step1"
-msgstr "1 · Operation and image"
+msgstr "1 · Operação e imagem"
 
 #. English source: 2 · Clients and destinations
 msgid "remote_job_wizard_step2"
@@ -3813,11 +3813,11 @@ msgstr "Clone a disk"
 
 #. English source: Create a disk image
 msgid "quick_create_image"
-msgstr "Create a disk image"
+msgstr "Criar uma imagem de disco"
 
 #. English source: Restore a disk image
 msgid "quick_restore"
-msgstr "Restore a disk image"
+msgstr "Restaurar uma imagem de disco"
 
 #. English source: Convert a physical disk to QCOW2 (P2V)
 msgid "quick_p2v"
