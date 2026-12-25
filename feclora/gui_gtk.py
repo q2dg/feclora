@@ -2148,7 +2148,7 @@ class FecloraGTK:
         for wizard_group in self.remote_job_wizard_groups:
             self.page_body.append(wizard_group)
         field_stage = {
-            "operation": 0, "target_type": 0, "image_id": 0,
+            "operation": 0, "target_type": 0, "transport": 0, "image_id": 0,
             "source_device": 0, "repository_id": 0,
             "authorized_clients": 1, "target_bindings": 1, "network_interface": 1,
             "start_policy": 1, "expected_clients": 1,
@@ -2180,6 +2180,7 @@ class FecloraGTK:
 
         add_form_dropdown("operation", self.tr("remote_job_history_column_operation"), [self.tr("remote_job_form_restore"), self.tr("remote_job_form_save"), self.tr("remote_job_form_clone")])
         add_form_dropdown("target_type", self.tr("remote_job_history_column_destination"), [self.tr("remote_job_form_disk"), self.tr("remote_job_form_partition"), self.tr("remote_job_form_logical_volume")])
+        add_form_dropdown("transport", self.tr("remote_job_history_column_transport"), [self.tr("remote_job_form_unicast"), self.tr("remote_job_form_multicast")])
         add_form_entry("image_id", self.tr("remote_job_history_column_image_source"), self.tr("remote_job_form_image_placeholder"))
         add_form_entry("source_device", self.tr("remote_job_form_clone_source"), self.tr("remote_job_form_clone_placeholder"))
         add_form_entry("repository_id", self.tr("remote_job_repository"), self.tr("remote_job_form_repository_placeholder"))
@@ -2385,6 +2386,7 @@ class FecloraGTK:
             options = {
                 "operation": ("restore", "save", "clone"),
                 "target_type": ("disk", "partition", "logical_volume"),
+                "transport": ("unicast", "multicast"),
                 "start_policy": ("manual", "expected_clients", "automatic"),
                 "post_action": ("none", "reboot", "poweroff"),
             }
@@ -2400,7 +2402,7 @@ class FecloraGTK:
             from uuid import uuid4
             self._remote_job_form_id = str(uuid4())
         values = {name: self._remote_job_form_value(name) for name in (
-            "operation", "target_type", "image_id", "source_device",
+            "operation", "target_type", "transport", "image_id", "source_device",
             "repository_id", "authorized_clients", "target_bindings", "network_interface", "start_policy",
             "expected_clients", "post_action",
         )}
@@ -2449,11 +2451,13 @@ class FecloraGTK:
             lines = [
                 f"Operation: {payload['operation']} · Target: {payload['target_type']}",
                 f"Image: {payload.get('image_id') or '—'} · Repository: {payload.get('repository_id') or '—'}",
-                f"Transport: Unicast · Start policy: {payload['start_policy']}",
+                f"Transport: {payload['transport'].title()} · Start policy: {payload['start_policy']}",
                 f"Network interface: {payload.get('network_interface') or '—'}",
                 f"Post-action: {payload.get('post_action') or 'none'}",
                 f"Authorized Clients: {len(clients)}",
             ]
+            if payload["transport"] == "multicast":
+                lines.append("MULTICAST: UDPcast sends one shared image stream; the Client selects its receive interface automatically.")
             if payload["operation"] == "clone":
                 lines.append(f"Server source device: {payload.get('source_device') or '—'}")
             for mac in clients:
@@ -2475,8 +2479,10 @@ class FecloraGTK:
         if not hasattr(self, "remote_job_form"):
             return
         operation = self._remote_job_form_value("operation")
-        transport = "unicast"
+        transport = self._remote_job_form_value("transport")
         policy = self._remote_job_form_value("start_policy")
+        self.remote_job_form_rows["transport"].set_visible(operation == "restore")
+        self.remote_job_form["transport"].set_sensitive(operation == "restore")
         self.remote_job_form_rows["image_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["source_device"].set_visible(operation == "clone")
         self.remote_job_form_rows["repository_id"].set_visible(operation != "clone")
