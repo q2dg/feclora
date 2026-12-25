@@ -70,7 +70,7 @@ before creating a job. The Server is the source; the Client is the receiver.
 This implements both partition-to-partition and disk-to-disk remote cloning.
 The source must already report RO=1; Feclora does not silently change its
 write-protection state. This is a Server-to-Client unicast workflow, not a
-peer-to-peer multicast session. See [remote cloning](REMOTE-DISK-CLONE.md).
+peer-to-peer transfer session. See [remote cloning](REMOTE-DISK-CLONE.md).
 
 ## Image creation on local or remote repositories
 
@@ -119,27 +119,7 @@ Use **Remote jobs / Deployments**, not repeated local restores on the Server.
   local destination. The Server arms the job after the required READY gate.
   Disk and partition targets are dispatched through the shared restore
   execution path when the job and image types match.
-- **Multicast:** supported disk and partition image restores use UDPcast for
-  the data plane. Every authorized Client selects and approves its own
-  existing local target and reports READY before transmission. The manifest
-  is delivered over the authenticated Server control channel; received
-  artifacts are staged and verified before the local restore dispatcher
-  writes them. Partition targets must already exist; Feclora does not create
-  or resize them.
-- **PXE:** PXE boots the same Feclora Live Client as ISO/USB. PXE is a boot
-  method, not the image transport. Clients use the same deployment job,
-  repository managers and restore engines.
-- **Unattended:** the shared schema-v1 DeploymentJob answer supports whole-disk
-  and existing-partition restore. Disk targets bind to WWN/serial; partition
-  targets bind to the parent disk's WWN/serial plus the existing partition's
-  PARTUUID. Automatic-start policy, explicit destructive authorization,
-  authorized Clients, expiry and replay protection are required. The older
-  schema-v2 compatibility path remains whole-disk only. Local restore profiles
-  are a separate mechanism and currently cover whole-disk restore only.
-
-The multicast payload is not encrypted by UDPcast itself. Age can protect
-supported image artifacts; otherwise use a trusted, isolated network.
-UDPcast does not provide per-datagram peer authentication. See
+- **Multi-client unicast:** each destination receives an independent authenticated TLS stream. The Server bounds concurrent transfers and tracks each Client result separately.
 [UDPcast multicast](UDPCAST-MULTICAST.md),
 [PXE unattended restore](PXE-UNATTENDED.md) and
 [unattended restore](UNATTENDED-RESTORE.md).
@@ -193,14 +173,14 @@ environment.
   destination; there is no rollback.
 - Verify the manifest, artifact digest, post-write result and
   boot/application behavior independently.
-- For multicast, use a trusted isolated network; UDPcast payloads do not
+- For unicast fan-out, size Server uplink and repository read capacity for
   provide confidentiality or peer authentication.
 
 ## Capability status
 
 This mapping describes Feclora's implemented subsystems and their intended
 operator paths; it does not claim that every Clonezilla scenario has identical
-semantics. In particular, interactive partition multicast, schema-v1
+semantics. In particular, interactive partition restore, schema-v1
 unattended disk/partition restore and the legacy schema-v2 whole-disk answer
 have different support boundaries. The
 [feature and compatibility matrix](FEATURE-MATRIX.md) and the dedicated
