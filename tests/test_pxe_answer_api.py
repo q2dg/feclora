@@ -87,7 +87,6 @@ class PXEAnswerAPITests(unittest.TestCase):
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
             "repository_id": "nas-images", "boot_method": "pxe",
             "confirm_destructive": True,
