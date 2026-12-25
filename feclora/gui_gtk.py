@@ -2062,6 +2062,172 @@ class FecloraGTK:
     def _repositories_failed(self, error: Exception) -> None:
         self.repositories_summary.set_text(self.tr('repositories_load_error') + str(error))
 
+    def _append_local_network_setup(self) -> None:
+        """Expose local Live network setup alongside remote deployment workflows."""
+        page_generation = self._page_generation
+        group = Adw.PreferencesGroup(
+            title=self.tr("network_ipv4_group"),
+            description=self.tr("network_ipv4_description"),
+        )
+        self.page_body.append(group)
+        self.local_network_profile = Adw.ComboRow(title=self.tr("network_active_profile"))
+        self.local_network_profile.set_model(Gtk.StringList.new([self.tr("network_select_profile")]))
+        group.add(self.local_network_profile)
+        self.local_network_interface = Adw.ComboRow(title=self.tr("network_associated_ipv4"))
+        self.local_network_interface.set_model(Gtk.StringList.new([self.tr("network_select_interface")]))
+        group.add(self.local_network_interface)
+        self.local_network_method = Adw.ComboRow(title=self.tr("network_method"))
+        self.local_network_method.set_model(Gtk.StringList.new([self.tr("network_dhcp_auto"), self.tr("network_manual_static")]))
+        group.add(self.local_network_method)
+        self.local_network_address = Adw.EntryRow(title=self.tr("network_address"))
+        group.add(self.local_network_address)
+        self.local_network_prefix = Adw.EntryRow(title=self.tr("network_prefix_cidr"))
+        group.add(self.local_network_prefix)
+        self.local_network_gateway = Adw.EntryRow(title=self.tr("network_gateway_optional"))
+        group.add(self.local_network_gateway)
+        self.local_network_dns = Adw.EntryRow(title=self.tr("network_dns_comma_separated"))
+        group.add(self.local_network_dns)
+        self.local_network_result = Gtk.Label(label="", xalign=0)
+        self.local_network_result.set_wrap(True)
+        result_row = Adw.ActionRow(title=self.tr("client_result"))
+        result_row.add_suffix(self.local_network_result)
+        group.add(result_row)
+        apply = Gtk.Button(label=self.tr("network_apply_rollback"))
+        apply.connect("clicked", self._apply_local_network_setup)
+        apply_row = Adw.ActionRow(title=self.tr("network_ipv4_group"))
+        apply_row.add_suffix(apply)
+        apply_row.set_activatable_widget(apply)
+        group.add(apply_row)
+        self.local_network_method.connect("notify::selected", self._local_network_method_changed)
+        self.local_network_profile.connect("notify::selected", self._local_network_profile_changed)
+        self.local_network_profiles = []
+        self.local_network_devices = []
+        self.local_network_device_records = []
+        self.local_network_profile.set_selected(0)
+        self.local_network_method.set_selected(0)
+        self._local_network_method_changed(self.local_network_method, None)
+        self.api.submit(
+            "network_connection_profiles",
+            on_success=lambda result: self._populate_local_network_profiles(result)
+            if page_generation == self._page_generation else None,
+            on_error=lambda error: self._local_network_failed(error, page_generation)
+            if page_generation == self._page_generation else None,
+        )
+        self.api.submit(
+            "network_devices",
+            on_success=lambda result: self._populate_local_network_devices(result)
+            if page_generation == self._page_generation else None,
+            on_error=lambda error: self._local_network_failed(error, page_generation)
+            if page_generation == self._page_generation else None,
+        )
+
+    def _populate_local_network_profiles(self, result: dict[str, Any]) -> None:
+        self.local_network_profiles = [
+            item for item in result.get("profiles", [])
+            if isinstance(item, dict) and item.get("uuid")
+        ]
+        labels = [self.tr("network_select_profile")] + [
+            f"{item.get('name') or item['uuid']} · {item.get('interface_name') or item.get('device') or self.tr('network_select_interface')}"
+            for item in self.local_network_profiles
+        ]
+        self.local_network_profile.set_model(Gtk.StringList.new(labels))
+        self.local_network_profile.set_selected(0)
+        self._update_local_network_devices()
+
+    def _populate_local_network_devices(self, result: dict[str, Any]) -> None:
+        self.local_network_devices = [
+            item for item in result.get("devices", [])
+            if isinstance(item, dict) and item.get("interface")
+        ]
+        self._update_local_network_devices()
+
+    def _local_network_profile_changed(self, _row: Adw.ComboRow, _pspec: Any) -> None:
+        self._update_local_network_devices()
+
+    def _update_local_network_devices(self) -> None:
+        index = self.local_network_profile.get_selected()
+        profile = self.local_network_profiles[index - 1] if 0 < index <= len(self.local_network_profiles) else None
+        bound = (profile.get("interface_name") or profile.get("device")) if profile else None
+        records = [item for item in self.local_network_devices if not bound or item.get("interface") == bound]
+        self.local_network_device_records = records
+        labels = [self.tr("network_select_interface")] + [
+            f"{item['interface']} · {item.get('operstate') or ('UP' if item.get('up') else 'DOWN')}"
+            for item in records
+        ]
+        self.local_network_interface.set_model(Gtk.StringList.new(labels))
+        self.local_network_interface.set_selected(0)
+
+    def _local_network_method_changed(self, _row: Adw.ComboRow, _pspec: Any) -> None:
+        manual = self.local_network_method.get_selected() == 1
+        for row in (self.local_network_address, self.local_network_prefix, self.local_network_gateway, self.local_network_dns):
+            row.set_visible(manual)
+
+    def _apply_local_network_setup(self, _button: Gtk.Button) -> None:
+        import ipaddress
+        profile_index = self.local_network_profile.get_selected()
+        device_index = self.local_network_interface.get_selected()
+        if profile_index == 0 or profile_index > len(self.local_network_profiles) or device_index == 0 or device_index > len(self.local_network_device_records):
+            self.local_network_result.set_text(self.tr("network_select_profile_active"))
+            return
+        profile = self.local_network_profiles[profile_index - 1]
+        device = self.local_network_device_records[device_index - 1]
+        bound = profile.get("interface_name") or profile.get("device")
+        if bound and bound != device.get("interface"):
+            self.local_network_result.set_text(self.tr("network_profile_active_match"))
+            return
+        method = "manual" if self.local_network_method.get_selected() == 1 else "auto"
+        params = {
+            "uuid": profile["uuid"], "interface": device["interface"], "method": method,
+            "address": None, "prefix_length": None, "gateway": None, "dns": [],
+            "rollback_timeout": 120,
+        }
+        if method == "manual":
+            try:
+                address = ipaddress.IPv4Address(self.local_network_address.get_text().strip())
+                prefix = int(self.local_network_prefix.get_text().strip())
+                if not 1 <= prefix <= 30:
+                    raise ValueError(self.tr("network_prefix_range_error"))
+                gateway_text = self.local_network_gateway.get_text().strip()
+                gateway = ipaddress.IPv4Address(gateway_text) if gateway_text else None
+                dns = [str(ipaddress.IPv4Address(value.strip())) for value in self.local_network_dns.get_text().split(",") if value.strip()]
+            except ValueError as exc:
+                self.local_network_result.set_text(self.tr("network_invalid_address_settings_prefix") + str(exc))
+                return
+            params.update(address=str(address), prefix_length=prefix, gateway=str(gateway) if gateway else None, dns=dns)
+        page_generation = self._page_generation
+        self.local_network_result.set_text(self.tr("network_apply_checkpoint"))
+        self.api.submit(
+            "apply_network_profile", params,
+            on_success=lambda result: self._local_network_applied(result, page_generation)
+            if page_generation == self._page_generation else None,
+            on_error=lambda error: self._local_network_failed(error, page_generation)
+            if page_generation == self._page_generation else None,
+        )
+
+    def _local_network_applied(self, result: dict[str, Any], page_generation: int) -> None:
+        if page_generation != self._page_generation:
+            return
+        self.local_network_result.set_text(str(result.get("message") or self.tr("network_applied_verified")))
+        self.api.submit(
+            "network_connection_profiles",
+            on_success=lambda response: self._populate_local_network_profiles(response)
+            if page_generation == self._page_generation else None,
+            on_error=lambda error: self._local_network_failed(error, page_generation)
+            if page_generation == self._page_generation else None,
+        )
+        self.api.submit(
+            "network_devices",
+            on_success=lambda response: self._populate_local_network_devices(response)
+            if page_generation == self._page_generation else None,
+            on_error=lambda error: self._local_network_failed(error, page_generation)
+            if page_generation == self._page_generation else None,
+        )
+
+    def _local_network_failed(self, error: Exception, page_generation: int) -> None:
+        if page_generation != self._page_generation:
+            return
+        self.local_network_result.set_text(self.tr("network_operation_failed_prefix") + str(error))
+
     def _show_remote_jobs_page(self) -> None:
         self._remote_jobs_page_generation = getattr(self, "_remote_jobs_page_generation", 0) + 1
         page_generation = self._remote_jobs_page_generation
@@ -2076,6 +2242,7 @@ class FecloraGTK:
                 item.get("event_count") or 0,
             )
         self._history_page(self.tr('remote_job_history_description'), (self.tr("repo_identifier"),) + tuple(self.tr(key) for key in ("remote_job_history_column_operation", "remote_job_history_column_image_source", "remote_job_history_column_destination", "remote_job_history_column_transport", "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events")), "deployment_jobs", "jobs", render)
+        self._append_local_network_setup()
         title = Gtk.Label(label=self.tr('remote_job_create_import_title'), xalign=0)
         title.add_css_class("heading")
         self.page_body.append(title)

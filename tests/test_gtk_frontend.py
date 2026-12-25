@@ -1338,6 +1338,18 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"network_interfaces"', page)
         self.assertIn('"inventory"', page)
 
+    def test_remote_jobs_exposes_local_live_network_setup(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
+        setup = ast.get_source_segment(self.source, self.methods["_append_local_network_setup"])
+        apply = ast.get_source_segment(self.source, self.methods["_apply_local_network_setup"])
+        self.assertIn("self._append_local_network_setup()", page)
+        for action in ('"network_connection_profiles"', '"network_devices"', '"apply_network_profile"'):
+            self.assertIn(action, setup + apply)
+        self.assertIn("self.local_network_devices", setup)
+        self.assertIn('profile.get("interface_name") or profile.get("device")', setup)
+        self.assertIn('"rollback_timeout": 120', apply)
+        self.assertIn("if not 1 <= prefix <= 30:", apply)
+        self.assertIn("self.local_network_result.set_text", apply)
 
     def test_local_operations_use_semantic_libadwaita_groups(self):
         start = self.source.index('elif page_id == "operations":')
