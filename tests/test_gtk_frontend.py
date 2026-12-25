@@ -1004,8 +1004,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
             '"reconcile_deployment_job"',
         ):
             self.assertIn(action, self.source)
-        self.assertIn('f"ARM PHYSICAL MULTICAST {job_id}', self.source)
-        self.assertIn('f"ARM MULTICAST {job_id}', self.source)
         self.assertIn('f"CANCEL {job_id}"', self.source)
         self.assertIn('f"RECONCILE {job_id}"', self.source)
         self.assertIn('job.get("interrupted") or job.get("job_state") != "created"', self.source)
@@ -1029,8 +1027,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('compression_values = tuple(value for _label, value in CLIENT_JOB_COMPRESSION)', self.source)
         self.assertIn('encryption_allowed = job.get("operation") == "save"', self.source)
         self.assertIn('self.client_encrypt.set_sensitive(encryption_allowed)', self.source)
-        self.assertIn('self.client_igmp.set_sensitive(igmp_allowed)', self.source)
-        self.assertIn('self.client_igmp.get_active()', self.source)
         self.assertIn('and job.get("operation") in {"restore", "clone"}', self.source)
         self.assertNotIn('antes de iniciar la restauración multicast', self.source)
         self.assertIn('self._client_logical_volumes', self.source)
@@ -1689,7 +1685,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for widget in (
             "self.client_server_host", "self.client_job_id", "self.client_interface",
             "self.client_target", "self.client_compression", "self.client_encrypt",
-            "self.client_igmp", "self.client_confirmation",
+            "self.client_confirmation",
         ):
             self.assertIn(f"row.add_suffix({widget})", page)
         for callback in (
