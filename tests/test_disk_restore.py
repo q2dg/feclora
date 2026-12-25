@@ -272,10 +272,9 @@ class DiskRestoreTests(unittest.TestCase):
             self.assertEqual(os.listdir(local_stage), [])
 
 
-    def test_restores_raw_partition_bundle_through_verified_disk_materialization(self):
-        import json
+    def _write_raw_partition_bundle_fixture(self):
         pieces = {
-            "table.sfdisk": b"label: dos\n",
+            "table.sfdisk": b"label: dos\\n",
             "before.raw": b"B" * 512,
             "partition.raw": b"P" * 1024,
             "after.raw": b"A" * 2560,
@@ -309,22 +308,51 @@ class DiskRestoreTests(unittest.TestCase):
         with open(self.manifest, "w", encoding="utf-8") as stream:
             json.dump(manifest, stream)
         expected = pieces["before.raw"] + pieces["partition.raw"] + pieces["after.raw"]
+        return expected
+
+    def test_restores_raw_partition_bundle_through_verified_disk_materialization(self):
+        expected = self._write_raw_partition_bundle_fixture()
         processes = []
+
         def factory(*args, **kwargs):
             proc = FakeProcess(expected)
             processes.append(proc)
             return proc
+
         result = restore_disk(
             self.manifest, self.temp.name, "/dev/fake",
             confirmation="ERASE /dev/fake", executables=self.executables,
             device_validator=lambda _path: True,
-            runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\n"),
+            runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\\n"),
             target_safety_check=lambda _path: None, effective_uid=lambda: 0,
             popen_factory=factory,
         )
         self.assertEqual(result.image_id, "bundle-image")
         self.assertEqual(processes[0].stdin.getvalue(), expected)
         self.assertEqual(len(processes), 2)
+
+    def test_bundle_payload_digest_failure_prevents_target_authorization_and_write(self):
+        self._write_raw_partition_bundle_fixture()
+        partition_path = os.path.join(self.temp.name, "partition.raw")
+        with open(partition_path, "ab") as stream:
+            stream.write(b"tamper")
+
+        authorization = []
+        started = []
+
+        with self.assertRaisesRegex(DiskRestoreError, "stored artifact size|SHA-256"):
+            restore_disk(
+                self.manifest, self.temp.name, "/dev/fake",
+                confirmation="ERASE /dev/fake", executables=self.executables,
+                device_validator=lambda _path: True,
+                runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\\n"),
+                target_safety_check=lambda _path: None, effective_uid=lambda: 0,
+                popen_factory=lambda *args, **kwargs: started.append(args),
+                pre_write_callback=lambda: authorization.append("authorized"),
+            )
+
+        self.assertEqual(authorization, [])
+        self.assertEqual(started, [])
 
 
 if __name__ == "__main__":
