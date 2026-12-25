@@ -80,7 +80,7 @@ automated tests and build instructions.
 
 ## Built on
 
-Fedora, Python, GTK4, PyGObject, Partclone, LVM2, cryptsetup, NetworkManager, UDPcast,
+Fedora, Python, GTK4, PyGObject, Partclone, LVM2, cryptsetup, NetworkManager ,
 dnsmasq, iPXE, Caddy, age, zstd, LZ4, Lorax and QEMU/KVM.
 
 ## License
