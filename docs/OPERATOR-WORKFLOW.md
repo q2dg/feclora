@@ -11,7 +11,7 @@ claim that a workflow is available merely because it appears in this specificati
 
 1. Keep the mandatory first screen: interface language and keyboard layout.
 2. Keep the existing GTK4/libadwaita application, navigation sidebar and API.
-3. Present five task families: Clone, Create image, Restore, P2V and Recover files.
+3. Present four primary task families: Clone, Create image, Restore and Recover files. P2V is a whole-disk QCOW2 representation within Create image, not a separate family.
 4. Use one progressive assistant with conditional fields, not one bespoke wizard
    per operation.
 5. Separate source, destination, transport, boot method and execution mode.
@@ -36,13 +36,13 @@ Remote Jobs builder retains its existing operation/client/review stages.
 | Local partition/disk clone; local disk to multiple disks | Implemented in Operations; batch targets run sequentially with independent results | No partition-to-multiple batch workflow is implied |
 | Remote disk/partition clone between Live nodes | Implemented through Remote Jobs and the Server/Client clone stream | Unicast one-to-one; both endpoints need the Live environment and local device approval |
 | Partition/disk image to local or remote repository | Implemented in Operations and repository selection | Filesystem repositories include local, SSHFS, NFS and SMB/CIFS; S3 support is provider/operation-specific |
-| Physical disk to QCOW2 (P2V) | Implemented in Operations | QCOW2 is self-contained and does not use the RAW path's separate age encryption or compression |
+| Physical disk to QCOW2 (P2V) | Canonical `Capture disk` with QCOW2 creates a manifest-backed image; a separate legacy `capture_p2v` action still writes `.p2v.json` sidecars | The legacy path is duplicated and pending retirement; neither QCOW2 path currently supports age encryption or outer compression |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
 | Remote disk/partition restore to one or multiple Live nodes | Implemented through Remote Jobs / DeploymentJob; ISO and PXE Live clients use the shared restore dispatcher | Per-client target selection/binding and readiness remain mandatory; unicast/multicast is separate from ISO/PXE boot |
 | Unattended remote disk/partition restore | Implemented for schema-v1 shared HTTP(S) answer documents | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding |
 | Unattended local restore | Local restore profiles support unattended whole-disk restore | This is a root-owned local profile, not an HTTP answer URL; local unattended partition restore is not exposed by that profile path |
-| Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and selected partitions | It does not browse a standalone partition-image artifact as a filesystem image |
-| Optional age encryption on image creation | Implemented for compatible RAW disk and partition image artifacts | Do not show age for QCOW2 P2V; private identities never belong in an answer file |
+| Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and standalone RAW/Partclone partition-image manifests | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
+| Optional age encryption on image creation | Implemented for compatible RAW and Partclone artifacts, including supported disk bundles and partition images | QCOW2 currently cannot be age-encrypted; this is a capability gap against the requested all-format age option. Private identities never belong in an answer file |
 
 This table describes existing implementation, not hardware acceptance. A GTK
 control is enabled only where the corresponding API/backend contract exists;
@@ -60,13 +60,14 @@ navigation. These choices do not survive a fresh boot.
 
 ### Step 1 — Task family
 
-Show five large task choices:
+Show four large task choices:
 
 - Clone: direct device-to-device copy; no image is created.
-- Create image: capture a disk or partition into a repository.
+- Create image: capture a disk or partition into a repository. P2V is selected here by choosing a whole disk and QCOW2.
 - Restore: write an existing image to one or more targets.
-- P2V: capture a physical disk into a QCOW2 virtual disk.
 - Recover files: browse an image and extract selected files.
+
+Keep Server, Client, repository, network, history and system administration in their existing secondary sections.
 
 ### Step 2 — Operation scope
 
@@ -99,11 +100,6 @@ Restore:
 - Select target node(s) and target disk/partition.
 - Select Live or PXE boot for remote nodes.
 - For multi-node jobs, show per-client eligibility and status.
-
-P2V:
-- Select physical source disk.
-- Select QCOW2 destination/repository and image identifier.
-- Explain that guest boot/driver compatibility must be validated in a VM.
 
 Recover files:
 - Select local or remote repository and image.
@@ -180,7 +176,7 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 - Validate the response schema, version, expiry and operation binding before
   presenting the job as eligible.
 - Bind the answer file to the intended image, target identity and operation.
-- Require authenticated publication/authorization and protect against replay.
+- The Feclora PXE answer endpoint is deliberately plain HTTP, without TLS or client authentication. Do not describe the answer download as authenticated. Treat the configured network as trusted; retain schema validation, job scoping, expiry/replay checks, explicit automatic-start policy and per-client stable target binding. The later deployment control/data path has its own documented behavior.
 - Do not embed private age identities or reusable secrets in the answer file.
 - Keep an auditable record of the answer-file identifier, digest and decision.
 - If the current backend cannot enforce a property, the UI must not claim it does.
@@ -206,18 +202,25 @@ first have an explicit backend/API schema.
 
 ## Implementation sequence
 
-1. Introduce the shared task-family and workflow metadata, with unit tests.
-2. Add the family landing page and route existing local operations through it
-   without removing the current operation controls.
-3. Add source/destination and topology steps for local cloning.
-4. Integrate remote node-to-node cloning using existing Server/Client contracts.
-5. Unify image capture options, repository selection and age capability checks.
-6. Unify restore preflight, Live/PXE boot selection and multi-node review.
-7. Extend answer-file validation and backend support for every unattended mode.
-8. Extend image browsing/extraction to partition images where backend support
-   is missing.
-9. Add end-to-end acceptance tests for destructive safety, PXE, multicast,
-   remote repositories, age encryption and partial multi-target failures.
+1. Consolidate the existing selector into the four task families above; place
+   QCOW2/P2V under Create image and keep advanced/admin operations out of the
+   primary task list.
+2. Keep local disk/partition cloning and sequential disk-to-many cloning on
+   the existing engines; make topology and target count explicit in the flow.
+3. Route remote disk/partition cloning through the existing Server/Client
+   contracts, with local source/target approval and clear unicast limits.
+4. Keep Create image source scope, repository, format, compression and age
+   options together. Retire the duplicate P2V sidecar capture only after its
+   remaining import/export consumers are accounted for.
+5. Close the QCOW2 age-encryption gap if the selected artifact pipeline can
+   support it without creating a second encryption mechanism.
+6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended
+   choices explicit; remote schema-v1 answers support disk and existing-partition
+   targets, while local unattended profiles currently cover whole disks only.
+7. Keep file recovery in the Images workflow; whole-disk and standalone
+   partition-image browsing are already implemented. Add no duplicate browser.
+8. Add automated coverage for changed UI/API contracts; real ISO, firmware,
+   hardware and multi-host network acceptance remains owner-run.
 
 ## Acceptance criteria
 
