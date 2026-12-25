@@ -117,10 +117,43 @@ whole-disk clone.
    transfers. Record aggregate Server/repository throughput and per-Client
    throughput.
 
-No multicast groups, UDPcast ports or IGMP configuration are part of the
-deployment workflow.
+The multicast restore path is covered separately below; group and UDPcast port allocation are automatic and do not require operator entry.
 
-## 3. Remote repository provider acceptance
+## 3. Multi-client multicast restore
+
+**Operator acceptance; use disposable targets only.**
+
+1. Prepare one Server and a representative fleet of Live Clients on the same
+   multicast-capable L2/VLAN. For the intended deployment, repeat with up to
+   50 Clients.
+2. Create one restore DeploymentJob, select **Multicast**, and authorize each
+   Client with its own stable target binding. Do not enter a multicast group
+   or port; the form derives them from the job UUID.
+3. Boot the Clients through Live/PXE. Each Client validates the Server's
+   certificate on the control channel, checks its local target, and selects
+   its multicast receive interface from the kernel route to the allocated
+   group. No client certificate or IGMP confirmation is requested.
+4. Satisfy the configured READY barrier and arm the job. The Server sends the
+   manifest over the Server-authenticated control channel, then sends each
+   artifact once through UDPcast. Confirm that receiver loss does not prevent
+   the remaining receivers from completing.
+5. On every Client, verify artifact size/SHA-256, restore result, destination
+   read-back and final job status. Record aggregate sender throughput,
+   per-Client throughput, packet loss/retransmission behavior and elapsed
+   time at the target fleet size.
+6. Repeat with one Client unavailable before the READY barrier and with one
+   receiver disconnected during transfer. Confirm the configured start policy
+   is honored and peer outcomes remain independently reported.
+
+UDPcast does not authenticate receivers and does not encrypt the data plane.
+The Server-authenticated TLS control channel supplies the expected manifest;
+each Client checks received artifact bytes against its manifest hashes before
+writing. Use age-encrypted image artifacts when multicast confidentiality is
+required. Do not treat multicast group membership as authorization to write a
+local disk: every Client must still pass its own target authorization and
+restore preflight.
+
+## 4. Remote repository provider acceptance
 
 The hardware-independent repository-manager test suite also covers concurrent
 registry mutation: simultaneous additions for different IDs must preserve both
