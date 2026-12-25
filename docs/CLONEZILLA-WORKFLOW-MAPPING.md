@@ -19,8 +19,9 @@ authorization.
 
 1. Boot the Feclora Live ISO/USB or PXE Live environment.
 2. The first GTK screen is **Welcome**. Select the interface language and
-   keyboard layout. Apply the layout, then Continue. The language is saved
-   persistently; the keyboard layout is applied through the system API.
+   keyboard layout. **Apply keyboard** changes Linux virtual consoles; **Continue**
+   configures the Weston/Wayland layout and restarts the graphical session.
+   Both selections are stored only under `/run` and reset on the next boot.
 3. GTK runs on tty1. The independent root maintenance shell is available only
    on tty2 through the explicit maintenance action. tty3–tty6 have no getty
    or kmsconvt login service.
@@ -41,7 +42,7 @@ Clonezilla image directories are not directly interchangeable.
 | Disk → disk | Operations → Clone disk | Direct block copy; no intermediate image. Destination is overwritten. |
 | Disk → multiple local disks | Operations → Clone disk to multiple targets | Select each destination explicitly. Targets are processed sequentially and independently; a failed target does not undo earlier successful clones. |
 | Partition → image on another local partition | Repositories → select a mounted local repository; Operations → Capture partition | Local repositories are discovered from already-mounted, supported filesystem partitions and bound to filesystem UUID and major:minor identity. The repository must not reside on the source device. |
-| Disk → image on another local partition | Repositories → select a mounted local repository; Operations → Capture disk | Same repository rules. RAW preserves the disk byte stream and partition-table metadata. QCOW2 is available for P2V and has different encryption/compression constraints. |
+| Disk → image on another local partition | Repositories → select a mounted local repository; Operations → Capture disk | Same repository rules. RAW preserves the disk byte stream and partition-table metadata. QCOW2 is a normal manifest-backed whole-disk image representation; it is not a separate P2V-only format and currently does not support age encryption or outer compression. |
 | Restore partition image from local storage | Operations → Restore partition | The target partition must already exist and be large enough. This does not create or resize a partition table. |
 
 Local repository discovery is intentionally conservative: it does not mount
@@ -84,9 +85,9 @@ image-set workflows.
    before using it.
 3. Open **Operations**, choose Capture partition or Capture disk, select the
    source, repository, image ID and compression.
-4. For supported RAW artifacts, optionally enable **age encryption** and
-   select the configured recipient set, or choose the supported symmetric
-   passphrase mode.
+4. For compatible RAW/Partclone artifacts, optionally enable **age encryption**
+   with the configured recipient set. The one-time passphrase option is limited
+   to whole-disk RAW capture. QCOW2 currently cannot be age-encrypted or externally compressed.
 5. Start capture. The worker publishes the manifest after the artifacts have
    been written and their SHA-256 metadata recorded.
 
@@ -128,13 +129,13 @@ Use **Remote jobs / Deployments**, not repeated local restores on the Server.
 - **PXE:** PXE boots the same Feclora Live Client as ISO/USB. PXE is a boot
   method, not the image transport. Clients use the same deployment job,
   repository managers and restore engines.
-- **Unattended:** the shared schema-v1 DeploymentJob answer supports a
-  narrower set of operations than interactive deployment. Its unattended
-  whole-disk path requires explicit automatic-start policy, destructive
-  authorization, an authorized Client list, stable per-Client WWN/serial
-  target bindings, expiry and replay protection. Do not infer unattended
-  partition restore support from the interactive partition dispatcher or
-  from multicast partition restore.
+- **Unattended:** the shared schema-v1 DeploymentJob answer supports whole-disk
+  and existing-partition restore. Disk targets bind to WWN/serial; partition
+  targets bind to the parent disk's WWN/serial plus the existing partition's
+  PARTUUID. Automatic-start policy, explicit destructive authorization,
+  authorized Clients, expiry and replay protection are required. The older
+  schema-v2 compatibility path remains whole-disk only. Local restore profiles
+  are a separate mechanism and currently cover whole-disk restore only.
 
 The multicast payload is not encrypted by UDPcast itself. Age can protect
 supported image artifacts; otherwise use a trusted, isolated network.
@@ -145,18 +146,24 @@ UDPcast does not provide per-datagram peer authentication. See
 
 ## P2V: physical disk to QCOW2
 
-Use **Operations → Capture virtual QCOW2 disk (P2V)**. Select the physical
-source disk, a destination repository and image identifier. Feclora uses
-qemu-img to create a self-contained QCOW2 disk artifact with manifest
-metadata. This is a disk-level conversion, not a guest-aware migration: it
-does not install virtio drivers, repair initramfs, rewrite bootloader
-configuration or guarantee BIOS/UEFI compatibility. Keep the physical
-source unchanged and validate the resulting VM in an isolated QEMU/KVM
-environment before production use.
+The canonical image path is **Operations → Create image → Capture disk** with
+**QCOW2** selected. It creates a self-contained, manifest-backed whole-disk
+image using the ordinary repository and publication pipeline. QCOW2 capture is
+not guest-aware: it does not install VirtIO drivers, repair initramfs, rewrite
+bootloader configuration or guarantee BIOS/UEFI compatibility. Keep the
+physical source unchanged and validate the resulting VM in an isolated
+QEMU/KVM environment before production use.
 
-QCOW2 can be restored through the ordinary disk-image restore workflow after
-container and manifest validation. External backing files/data-file
-dependencies and separate age encryption/compression are rejected.
+A separate legacy **Capture virtual QCOW2 disk (P2V)** operation is still
+present in the current GTK/API implementation. It writes a `.qcow2` file and
+`.p2v.json` sidecar, not a canonical image manifest, and does not support age
+encryption. Such legacy bundles must be imported before using the ordinary
+manifest-backed restore workflow. This duplicate path is pending retirement
+under the [unified image architecture](IMAGE-ARCHITECTURE.html).
+
+Neither path currently performs guest adaptation. QCOW2 backing files,
+external data-file dependencies, outer compression and age encryption are
+rejected by the canonical QCOW2 image path.
 
 ## Recover individual files from an image
 
@@ -193,8 +200,9 @@ environment.
 
 This mapping describes Feclora's implemented subsystems and their intended
 operator paths; it does not claim that every Clonezilla scenario has identical
-semantics. In particular, interactive partition multicast and unattended
-whole-disk deployment have different support boundaries. The
+semantics. In particular, interactive partition multicast, schema-v1
+unattended disk/partition restore and the legacy schema-v2 whole-disk answer
+have different support boundaries. The
 [feature and compatibility matrix](FEATURE-MATRIX.md) and the dedicated
 workflow documents are authoritative for implementation and acceptance
 status. Automated tests do not replace physical-media, real-network,
