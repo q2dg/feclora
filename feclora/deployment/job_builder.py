@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from typing import Any
+import hashlib
+import ipaddress
 from uuid import uuid4
 
 from .job import DeploymentJob
@@ -13,6 +15,7 @@ def build_job_definition(
     operation: str,
     target_type: str,
     authorized_clients: str,
+    transport: str = "unicast",
     image_id: str = "",
     source_device: str = "",
     repository_id: str = "",
@@ -38,13 +41,22 @@ def build_job_definition(
         "target_type": target_type,
         "authorized_clients": clients,
         "network_interface": network_interface.strip() or "auto",
-        "transport": "unicast",
+        "transport": transport,
         "start_policy": start_policy,
         "post_action": post_action,
         "confirm_destructive": bool(confirm_destructive),
     }
     if operation == "clone":
         payload["source_device"] = source_device.strip()
+    if transport == "multicast":
+        # Derive a private administratively-scoped group/port pair from the
+        # job UUID. The operator never has to allocate multicast addresses.
+        digest = hashlib.sha256(payload["job_id"].encode("ascii")).digest()
+        group_index = int.from_bytes(digest[:4], "big") % 131072
+        payload["multicast_group"] = str(ipaddress.IPv4Address(
+            int(ipaddress.IPv4Address("239.192.0.0")) + group_index * 2
+        ))
+        payload["multicast_port"] = 1024 + (int.from_bytes(digest[4:8], "big") % 32256) * 2
     if repository_id.strip():
         payload["repository_id"] = repository_id.strip()
     if start_policy == "expected_clients":
