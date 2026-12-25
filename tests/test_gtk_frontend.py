@@ -1346,7 +1346,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for action in ('"network_connection_profiles"', '"network_devices"', '"apply_network_profile"'):
             self.assertIn(action, setup + apply)
         self.assertIn("self.local_network_devices", setup)
-        self.assertIn('profile.get("interface_name") or profile.get("device")', setup)
+        update_devices = ast.get_source_segment(self.source, self.methods["_update_local_network_devices"])
+        self.assertIn('profile.get("interface_name") or profile.get("device")', update_devices)
         self.assertIn('"rollback_timeout": 120', apply)
         self.assertIn("if not 1 <= prefix <= 30:", apply)
         self.assertIn("self.local_network_result.set_text", apply)
