@@ -1519,10 +1519,6 @@ msgstr "Запрос локального состояния"
 msgid "local_url_repository_path"
 msgstr "Локальный путь / URL / относительный путь в репозитории"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Обслуживание"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Максимальная продолжительность"
@@ -3558,14 +3554,6 @@ msgstr "Сводка системы"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Система восстановления, создания образов дисков и сетевого развертывания"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Открыть терминал root"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "Запрос терминала отправлен."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
