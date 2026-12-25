@@ -18,14 +18,11 @@ from pathlib import Path
 from typing import Any
 
 from feclora.deployment.client_runtime import execute_client_image_job
-from feclora.deployment.multicast_runtime import execute_multicast_restore
 from feclora.deployment.control import (
     DeploymentControlError, LocalTargetApproval, join_deployment, send_control_message,
 )
 from feclora.deployment.runtime_config import load_client_runtime_config
 from feclora.network.remote_clone_protocol import create_tls_context
-from feclora.network.firewall import PXEFirewall
-from feclora.network.multicast_preflight import inspect_multicast_interface
 from feclora.storage.inventory import collect_inventory
 from feclora.storage.source_safety import SourceSafetyError, check_capture_source_safe
 
@@ -34,29 +31,6 @@ CLIENT_JOB_DIRECTORY = Path("/var/lib/feclora/client-jobs")
 RUNTIME_DIRECTORY = Path("/run/feclora")
 JOB_ID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
 TERMINAL_PHASES = {"completed", "failed", "cancelled", "interrupted"}
-
-
-def _select_unattended_multicast_interface(group: str) -> str:
-    """Resolve the local egress interface for the shared multicast group."""
-    try:
-        result = subprocess.run(
-            ["ip", "-o", "route", "get", group],
-            stdin=subprocess.DEVNULL, capture_output=True, text=True,
-            check=False, timeout=5,
-        )
-    except (OSError, subprocess.SubprocessError) as exc:
-        raise ClientJobServiceError(f"cannot resolve multicast route: {exc}") from exc
-    if result.returncode != 0:
-        raise ClientJobServiceError("no route is available for the unattended multicast group")
-    tokens = result.stdout.split()
-    try:
-        index = tokens.index("dev")
-        interface = tokens[index + 1]
-    except (ValueError, IndexError) as exc:
-        raise ClientJobServiceError("multicast route does not identify a local interface") from exc
-    if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,15}", interface):
-        raise ClientJobServiceError("multicast route returned an invalid interface name")
-    return interface
 
 
 def execute_client_post_action(action: str, *, runner=subprocess.run) -> str | None:
@@ -239,7 +213,7 @@ def mark_client_job_interrupted(job_id: str) -> None:
         status = {
             "schema_version": 1, "job_id": job_id, "phase": "interrupted",
             "target_description": None, "progress": None, "network_interface": None,
-            "multicast_warnings": [], "success": False,
+            "success": False,
             "detail": "Client service exited before its initial status was written. No automatic reconnect or storage resume was attempted.",
             "updated_at": datetime.now(timezone.utc).isoformat(),
         }
@@ -279,7 +253,7 @@ class ClientDeploymentService:
         self._status: dict[str, Any] = {
             "schema_version": 1, "job_id": job_id, "phase": "created",
             "target_description": None, "progress": None,
-            "network_interface": None, "multicast_warnings": [],
+            "network_interface": None,
             "success": None, "detail": "", "updated_at": datetime.now(timezone.utc).isoformat(),
         }
 
@@ -327,8 +301,6 @@ class ClientDeploymentService:
                 self._status["progress"] = progress
             if network_interface is not None:
                 self._status["network_interface"] = network_interface
-            if multicast_warnings is not None:
-                self._status["multicast_warnings"] = list(multicast_warnings)
             _write_private_json(self.status_path, self._status)
 
     @staticmethod
@@ -447,7 +419,7 @@ class ClientDeploymentService:
             from feclora.deployment.service import recover_stale_runtime_artifacts
             recover_stale_runtime_artifacts(lock_held=True)
             request = _read_private_json(self.request_path)
-            expected = {"schema_version", "job_id", "host", "device_path", "confirmation", "compression", "network_interface", "igmp_confirmed"}
+            expected = {"schema_version", "job_id", "host", "device_path", "confirmation", "compression", "network_interface"}
             optional = {"source_address", "image_encrypt", "image_sign", "unattended", "port"}
             schema_version = request.get("schema_version")
             if (not expected.issubset(request) or set(request) - expected - optional
@@ -463,21 +435,18 @@ class ClientDeploymentService:
             compression = request["compression"]
             network_interface = request["network_interface"]
             source_address = request.get("source_address")
-            igmp_confirmed = request["igmp_confirmed"]
             image_encrypt = request.get("image_encrypt", False)
             image_sign = request.get("image_sign", False)
             control_port = request.get("port", 9443 if unattended else None)
             if not isinstance(image_encrypt, bool) or not isinstance(image_sign, bool):
                 raise ClientJobServiceError("per-image encryption/signing choices must be boolean")
-            if not isinstance(igmp_confirmed, bool):
-                raise ClientJobServiceError("IGMP network acknowledgement must be boolean")
             if (not isinstance(host, str) or not host or len(host) > 253
                     or any(ord(char) < 33 for char in host)):
                 raise ClientJobServiceError("Server host is invalid")
             if unattended:
                 if (device_path is not None or confirmation is not None
                         or network_interface is not None or source_address is not None
-                        or igmp_confirmed is not False or image_encrypt or image_sign
+                        or image_encrypt or image_sign
                         or compression != "none"):
                     raise ClientJobServiceError("unattended shared-answer request contains interactive, multicast or save-only options")
                 if isinstance(control_port, bool) or not isinstance(control_port, int) or not 1024 <= control_port <= 65535:
@@ -515,68 +484,21 @@ class ClientDeploymentService:
             self.request_path.unlink()
 
             def prepare_local_target(job):
-                nonlocal device_path, confirmation, network_interface, igmp_confirmed
+                nonlocal device_path, confirmation
                 if unattended:
-                    if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
-                        raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
+                    if job.operation != "restore" or job.transport != "unicast" or job.target_type not in {"disk", "partition"}:
+                        raise DeploymentControlError("unattended deployment supports unicast disk/partition restore only")
                     try:
                         resolved = self._find_unattended_disk(job, config.mac_address)
                     except ClientJobServiceError as exc:
                         raise DeploymentControlError(str(exc)) from exc
                     device_path = resolved["path"]
-                    if job.transport == "multicast":
-                        try:
-                            network_interface = _select_unattended_multicast_interface(job.multicast_group)
-                        except ClientJobServiceError as exc:
-                            raise DeploymentControlError(str(exc)) from exc
-                        igmp_confirmed = True
-                        confirmation = f"ERASE {device_path} FROM {config.server_identity}"
-                    else:
-                        confirmation = f"ERASE {device_path}"
+                    confirmation = f"ERASE {device_path}"
                 if job.operation != "save" and (image_encrypt or image_sign):
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
                 if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
                     raise DeploymentControlError("Server job does not match this Client service request or supported transport")
                 staging_detail = ""
-                if job.transport == "multicast":
-                    if job.operation not in {"restore", "clone"} or not network_interface or igmp_confirmed is not True:
-                        raise DeploymentControlError("multicast Client jobs require restore or physical clone, a receive interface and explicit IGMP acknowledgement")
-                    try:
-                        preflight = inspect_multicast_interface(
-                            network_interface, job.multicast_group, role="receiver",
-                        )
-                    except Exception as exc:
-                        raise DeploymentControlError(f"multicast receive interface preflight failed: {exc}") from exc
-                    self._set_status(
-                        "connecting", network_interface=network_interface,
-                        multicast_warnings=list(preflight.warnings),
-                    )
-                    if job.operation == "restore":
-                        required_bytes = job.staging_required_bytes
-                        if (isinstance(required_bytes, bool) or not isinstance(required_bytes, int)
-                                or required_bytes < 0):
-                            raise DeploymentControlError(
-                                "Server did not provide a validated multicast staging requirement"
-                            )
-                        try:
-                            free_bytes = shutil.disk_usage(config.repository).free
-                        except OSError as exc:
-                            raise DeploymentControlError(
-                                f"cannot inspect Client staging repository capacity: {exc}"
-                            ) from exc
-                        reserve_bytes = 64 * 1024 * 1024
-                        if free_bytes < required_bytes + reserve_bytes:
-                            raise DeploymentControlError(
-                                "insufficient Client staging capacity before READY: "
-                                f"{free_bytes} bytes free, {required_bytes} bytes required "
-                                f"plus {reserve_bytes} bytes safety reserve"
-                            )
-                        staging_detail = (
-                            f" Multicast staging preflight passed: {required_bytes} bytes required, "
-                            f"{free_bytes} bytes free, {reserve_bytes} bytes reserved."
-                        )
-                elif igmp_confirmed is not False:
-                    raise DeploymentControlError("unicast Client job must not specify an IGMP acknowledgement")
                 selected = self._find_device(device_path, job.target_type)
                 if not job.authorizes_target(config.mac_address, selected):
                     raise DeploymentControlError(
@@ -593,27 +515,12 @@ class ClientDeploymentService:
                 except SourceSafetyError as exc:
                     raise DeploymentControlError(f"selected local target is unsafe or in use: {exc}") from exc
                 required = (
-                    f"ERASE {device_path} FROM {config.server_identity}"
-                    if unattended and job.transport == "multicast"
-                    else f"ERASE {device_path}"
+                    f"ERASE {device_path}"
                     if job.operation in {"restore", "clone"}
                     else f"READ {device_path}"
                 )
                 if confirmation != required:
                     raise DeploymentControlError("local typed target confirmation does not match the selected device and Server")
-                physical_identity = None
-                if job.operation == "clone" and job.transport == "multicast":
-                    if job.target_type != "disk":
-                        raise DeploymentControlError("physical multicast currently supports whole-disk targets only")
-                    try:
-                        from feclora.network.physical_multicast import build_physical_device_record
-                        physical_identity = build_physical_device_record(
-                            selected, sysfs_root="/sys",
-                        )
-                    except Exception as exc:
-                        raise DeploymentControlError(
-                            f"cannot establish a complete physical destination identity before READY: {exc}"
-                        ) from exc
                 description = " ".join(
                     str(value).replace("/dev/", "device ").replace("\n", " ")
                     for value in (
@@ -627,9 +534,8 @@ class ClientDeploymentService:
                         "Waiting for the Server operator to arm the job." + staging_detail
                     ),
                     target_description=description,
-                    network_interface=network_interface if job.transport == "multicast" else None,
                 )
-                return LocalTargetApproval(device_path, description, confirmation, physical_identity)
+                return LocalTargetApproval(device_path, description)
 
             def execute_job(job, tls_socket, approval):
                 self._set_status("running", detail="Server armed the job. Client storage operation is in progress.")
@@ -703,81 +609,6 @@ class ClientDeploymentService:
                     # the framed artifact payload in that same byte stream.
                     report_progress("transfer", current, total, report_remote=False)
 
-                if job.transport == "multicast" and job.operation == "clone":
-                    from feclora.network.physical_multicast import (
-                        assert_device_identity_unchanged, build_physical_device_record,
-                        block_device_stream_callbacks, open_approved_block_device,
-                    )
-                    from feclora.network.udpcast import receive_physical_multicast_stream
-                    from feclora.deployment.multicast_runtime import udpcast_config_for_job
-
-                    descriptor = None
-                    ready_sent = False
-                    try:
-                        if not isinstance(approval.physical_identity, dict) or not isinstance(approval.physical_stream, dict):
-                            raise DeploymentControlError("physical clone approval or stream metadata is missing")
-                        current_device = self._find_device(approval.device_path, "disk")
-                        current_identity = build_physical_device_record(current_device)
-                        assert_device_identity_unchanged(
-                            approval.physical_identity, current_identity,
-                            role="Client destination",
-                        )
-                        check_capture_source_safe(approval.device_path)
-                        descriptor = open_approved_block_device(
-                            approval.physical_identity, current_identity,
-                            role="Client destination",
-                        )
-                        write, flush, readback = block_device_stream_callbacks(descriptor)
-                        udpcast = udpcast_config_for_job(
-                            job, min_receivers=len(job.authorized_clients),
-                            network_interface=network_interface,
-                        )
-                        def acknowledge_receiver_ready():
-                            nonlocal ready_sent
-                            send_control_message(tls_socket, {
-                                "type": "physical_ready", "job_id": job.job_id,
-                                "ready": True, "detail": "UDPcast receiver started and destination opened exclusively.",
-                            })
-                            ready_sent = True
-                        result = receive_physical_multicast_stream(
-                            write, flush, readback,
-                            expected_bytes=approval.physical_stream["expected_bytes"],
-                            expected_sha256=approval.physical_stream["sha256"],
-                            config=udpcast, firewall=PXEFirewall(),
-                            ready_callback=acknowledge_receiver_ready,
-                            progress_callback=lambda phase, done, total: report_progress(
-                                "clone", done if phase == "write" else total + done,
-                                total * 2, report_remote=True,
-                            ),
-                        )
-                        return True, (
-                            f"Physical multicast clone verified: {result['bytes_verified']} bytes; "
-                            f"SHA-256 {result['readback_sha256']}."
-                        )
-                    except Exception as exc:
-                        if not ready_sent:
-                            try:
-                                send_control_message(tls_socket, {
-                                    "type": "physical_ready", "job_id": job.job_id,
-                                    "ready": False, "detail": str(exc)[:256],
-                                })
-                            except Exception:
-                                pass
-                        raise DeploymentControlError(f"physical multicast receive failed: {exc}") from exc
-                    finally:
-                        if descriptor is not None:
-                            os.close(descriptor)
-                if job.transport == "multicast":
-                    return execute_multicast_restore(
-                        job, tls_socket, approval,
-                        
-                        repository=config.repository,
-                        firewall=PXEFirewall(),
-                        network_interface=network_interface,
-                        age_identity_file=config.age_identity_file,
-                        progress_callback=progress,
-                        pre_write_callback=recheck_unattended_target if unattended else None,
-                    )
                 return execute_client_image_job(
                     job, tls_socket, approval,
                     
