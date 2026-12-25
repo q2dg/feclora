@@ -804,10 +804,12 @@ class DeploymentControlServer:
                     mac = futures[future]
                     try:
                         future.result()
+                    except (DeploymentControlError, ImageTransferError, OSError):
+                        # send_restore_image has already recorded these failures.
+                        # Keep processing the remaining independent unicast streams.
+                        pass
                     except Exception as exc:
-                        # Keep failures local to this Client. The normal transfer
-                        # path records its own errors; this boundary also protects
-                        # peers from unexpected per-session exceptions.
+                        # Isolate unexpected per-session failures to this Client.
                         self._record_transfer_failure(
                             mac, f"unicast restore transfer failed: {exc}",
                         )
