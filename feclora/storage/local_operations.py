@@ -103,18 +103,13 @@ def validate_definition(value: Any) -> dict[str, Any]:
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "capture_p2v": {"source", "image_id", "repository_id"},
-        "import_p2v": {"source_image_id", "image_id", "repository_id"},
-        "export_p2v_s3": {"image_id", "source_repository_id", "destination_repository_id"},
         "build_recovery_iso": {"base_iso_path", "image_id", "target_wwn", "target_serial", "confirm_build", "repository_id"},
         "build_deployment_bundle": {"base_iso_path", "image_id", "deployment_job", "bundle_name", "repository_id"},
     }
     if not isinstance(action, str) or action not in fields or not isinstance(params, dict):
         raise LocalOperationError("unsupported local storage operation")
     allowed = fields[action]
-    if action == "export_p2v_s3":
-        accepted = (allowed, allowed - {"destination_repository_id"})
-    else:
-        accepted = (allowed, allowed - {"repository_id"})
+    accepted = (allowed, allowed - {"repository_id"})
     if action in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}:
         accepted = accepted + tuple(item - {"parent_path"} for item in accepted)
     if action == "capture_btrfs_subvolume":
@@ -130,9 +125,6 @@ def validate_definition(value: Any) -> dict[str, Any]:
             raise LocalOperationError("retry_passes must be an integer between 0 and 10")
         if not isinstance(params.get("resume"), bool):
             raise LocalOperationError("resume must be boolean")
-    if action == "import_p2v":
-        if params.get("source_image_id") == params.get("image_id"):
-            raise LocalOperationError("P2V import must publish under a new image identifier")
     if action == "build_deployment_bundle":
         from feclora.deployment.job import DeploymentJob, JobValidationError
         try:
@@ -202,11 +194,11 @@ def validate_definition(value: Any) -> dict[str, Any]:
                 raise LocalOperationError(f"{key} must be a kernel major:minor device identity")
         if params.get("source") == params.get("target") or params.get("source_major_minor") == params.get("target_major_minor"):
             raise LocalOperationError("proportional restore source and target must be different physical disks")
-    for key in ("image_id", "partition_id", "source_image_id", "job_id"):
+    for key in ("image_id", "partition_id", "job_id"):
         if key in params and (not isinstance(params[key], str)
                 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", params[key])):
             raise LocalOperationError(f"{key} is invalid")
-    for key in ("source_repository_id", "destination_repository_id"):
+    for key in ():
         if key in params and (not isinstance(params[key], str)
                 or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", params[key])):
             raise LocalOperationError(f"{key} is invalid")
