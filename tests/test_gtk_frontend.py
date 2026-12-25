@@ -1465,6 +1465,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
+    def test_overview_exposes_direct_live_to_live_clone(self):
+        overview = self.source[self.source.index('        if page_id == "overview":'):self.source.index('        elif page_id == "inventory":')]
+        self.assertIn("_open_remote_clone_workflow", overview)
+        self.assertIn('self._select_page(None, "remote-jobs")', self.source)
+        self.assertIn('operation.set_selected(2)', self.source)
+        self.assertIn('"remote_job_form_clone"', overview)
+
     def test_overview_uses_semantic_libadwaita_status_groups(self):
         start = self.source.index('        if page_id == "overview":')
         end = self.source.index('        elif page_id == "inventory":', start)
