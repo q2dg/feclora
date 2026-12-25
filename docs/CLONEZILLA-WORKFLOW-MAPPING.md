@@ -120,8 +120,8 @@ Use **Remote jobs / Deployments**, not repeated local restores on the Server.
   Disk and partition targets are dispatched through the shared restore
   execution path when the job and image types match.
 - **Multi-client unicast:** each destination receives an independent authenticated TLS stream. The Server bounds concurrent transfers and tracks each Client result separately.
-[PXE unattended restore](PXE-UNATTENDED.md) and
-[unattended restore](UNATTENDED-RESTORE.md).
+See [PXE unattended restore](PXE-UNATTENDED.md) and
+[unattended restore](UNATTENDED-RESTORE.md) for network boot and answer-file details.
 
 ## P2V: physical disk to QCOW2
 
