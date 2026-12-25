@@ -26,6 +26,7 @@ from feclora.deployment.coordinator import ClientState, DeploymentCoordinator, J
 from feclora.deployment.job import DeploymentJob
 from feclora.deployment.journal import DeploymentJournal
 from feclora.deployment.local_control import LocalControlServer
+from feclora.deployment.multicast_runtime import udpcast_config_for_job
 from feclora.deployment.runtime_config import load_server_runtime_config
 from feclora.network.firewall import PXEFirewall
 from feclora.network.remote_clone_protocol import create_tls_context
@@ -530,6 +531,15 @@ class DeploymentService:
             if self.job.operation == "clone":
                 self.control.run_remote_clone_job(
                     operation_log_path="/var/lib/feclora/operations.jsonl",
+                )
+            elif self.job.operation == "restore" and self.job.transport == "multicast":
+                udpcast = udpcast_config_for_job(
+                    self.job, min_receivers=self.job.minimum_ready_clients,
+                    network_interface=self.server_interface,
+                )
+                self.control.run_multicast_restore_job(
+                    self.repository_path, self.manifest_path,
+                    udpcast_config=udpcast,
                 )
             elif self.job.operation == "restore":
                 self.control.run_unicast_restore_job(
