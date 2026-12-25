@@ -1648,8 +1648,6 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
             incoming = dict(validated_answer)
             stored_compare = dict(stored) if isinstance(stored, dict) else {}
             incoming_compare = dict(incoming)
-            stored_compare.pop("staging_required_bytes", None)
-            incoming_compare.pop("staging_required_bytes", None)
             if stored_compare != incoming_compare:
                 raise APIError("published shared answer does not match the existing Server DeploymentJob")
             if report.get("job_state") != "created" or report.get("interrupted"):
