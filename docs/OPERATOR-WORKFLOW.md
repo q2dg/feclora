@@ -93,7 +93,7 @@ Show this stage whenever an operation crosses Live nodes or uses a remote servic
 - Apply NetworkManager changes with its timed rollback checkpoint. If activation or verification fails, roll back and keep the operation blocked. Do not persist these settings beyond the disposable Live session unless a workflow explicitly requires otherwise.
 - Display a per-node network status (configured, address acquired, reachable, failed) and the exact interface/address used. Do not expose unrelated host/network administration controls.
 
-This stage reuses the existing NetworkManager profile discovery and guarded IPv4 apply/rollback backend. The existing network administration page is not the operator workflow; the shared assistant must call the backend through a narrowly scoped operation contract.
+This stage reuses the guarded NetworkManager IPv4 apply/rollback backend, but the current discovery/UI path is not yet sufficient for first-time setup: it lists active profiles and interfaces that already have a usable IPv4 address. Before this stage can be enabled, discovery must also expose eligible interfaces and compatible profiles that have no current IPv4 lease/address, without weakening device/profile binding checks. The existing network administration page is not the operator workflow; the shared assistant must call the backend through a narrowly scoped operation contract.
 
 ### Step 3 — Source and destination
 
@@ -235,7 +235,8 @@ first have an explicit backend/API schema.
    targets, while local unattended profiles currently cover whole disks only.
 7. Keep file recovery in the Images workflow; whole-disk and standalone
    partition-image browsing are already implemented. Add no duplicate browser.
-8. Extract the existing NetworkManager profile discovery and guarded IPv4
+8. Extend NetworkManager discovery to handle eligible interfaces/profiles without
+   an existing IPv4 address, then extract profile selection and guarded IPv4
    apply/rollback into a shared operation preflight used by remote clone,
    remote image capture, single/multi-node restore and PXE workflows. Keep peer
    configuration local to each Live node; never imply that the coordinator can
