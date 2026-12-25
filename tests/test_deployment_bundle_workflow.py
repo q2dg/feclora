@@ -25,9 +25,7 @@ def _job(image_id="fleet-image"):
         "target_type": "disk",
         "authorized_clients": ["02:00:00:00:00:01", "02:00:00:00:00:02"],
         "network_interface": "enp2s0",
-        "transport": "multicast",
-        "multicast_group": "239.10.10.10",
-        "multicast_port": 9000,
+        "transport": "unicast",
         "start_policy": "automatic",
         "repository_id": "primary",
         "target_bindings": {
