@@ -10,7 +10,7 @@ claim that a workflow is available merely because it appears in this specificati
 ## UX principles
 
 1. Keep the mandatory first screen: interface language and keyboard layout.
-2. Keep the existing GTK4/libadwaita application, navigation sidebar and API.
+2. Keep the existing GTK4/libadwaita application and API, but do not use a persistent left navigation sidebar in the Live environment.
 3. Present four primary task families: Clone, Create image, Restore and Recover files. P2V is a whole-disk QCOW2 representation within Create image, not a separate family.
 4. Use one progressive assistant with conditional fields, not one bespoke wizard
    per operation.
@@ -34,7 +34,7 @@ Remote Jobs builder retains its existing operation/client/review stages.
 | Requested action | Existing backend and GTK entry point | Boundary to preserve |
 |---|---|---|
 | Local partition/disk clone; local disk to multiple disks | Implemented in Operations; batch targets run sequentially with independent results | No partition-to-multiple batch workflow is implied |
-| Remote disk/partition clone between Live nodes | Implemented through Remote Jobs and the Server/Client clone stream | Unicast one-to-one; both endpoints need the Live environment and local device approval |
+| Remote disk/partition clone between Live nodes | Implemented through Remote Jobs and the Server/Client clone stream; the main task screen now exposes a direct Live-to-Live entry with clone preselected | Both endpoints need the Live environment and local device approval; transport choice remains an internal execution detail |
 | Partition/disk image to local or remote repository | Implemented in Operations and repository selection | Filesystem repositories include local, SSHFS, NFS and SMB/CIFS; S3 support is provider/operation-specific |
 | Physical disk to QCOW2 (P2V) | Canonical `Capture disk` with QCOW2 creates a manifest-backed image; a separate legacy `capture_p2v` action still writes `.p2v.json` sidecars | The legacy path is duplicated and pending retirement; neither QCOW2 path currently supports age encryption or outer compression |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
@@ -52,17 +52,17 @@ missing combinations must remain unavailable until implemented and tested.
 
 ### Step 0 — Language and keyboard
 
-This remains the first screen on every fresh Live boot. The separate Apply
-keyboard action changes Linux virtual consoles only. Continue saves the selected
-language and layout in `/run`, writes the Weston XKB configuration, and requests
-a controlled GTK/Weston restart; the restarted application then opens the main
-navigation. These choices do not survive a fresh boot.
+This remains the first screen on every fresh Live boot. There is one **Continue**
+action: it saves the selected language and keyboard layout in `/run`, writes the
+Weston XKB configuration, and requests a controlled GTK/Weston restart. The
+restarted application then opens the main task screen. There is no separate
+Apply keyboard button. These choices do not survive a fresh boot.
 
 ### Step 1 — Task family
 
-Show four large task choices:
+Show four large task choices without a left sidebar:
 
-- Clone: direct device-to-device copy; no image is created.
+- Clone: direct device-to-device copy; no image is created. Provide local clone choices and an explicit **Live-to-Live clone** entry that opens the existing Remote Jobs builder with `operation=clone` preselected.
 - Create image: capture a disk or partition into a repository. P2V is selected here by choosing a whole disk and QCOW2.
 - Restore: write an existing image to one or more targets.
 - Recover files: browse an image and extract selected files.
@@ -76,10 +76,9 @@ Ask only the dimensions relevant to the selected family:
 - Object: partition or whole disk.
 - Topology: local, node-to-node, one target or multiple targets.
 - Execution: interactive or unattended (restore only).
-- Boot: already running Live environment or PXE (remote restore only).
+- Boot: every remote destination must explicitly select an already-running Live environment or PXE. This is a required choice, not an optional checkbox.
 
-PXE is a boot method, not a data transport. Multicast/unicast is a transport
-choice and must be presented separately.
+PXE is a boot method, not a data transport. Do not expose unicast/multicast as a low-level operator choice. Select unicast for one destination. For multiple destinations, choose a transport from operation constraints: current multi-client restore requires multicast, while physical clone supports unicast fan-out. Report unsupported network/topology combinations instead of offering a transport dropdown.
 
 ### Step 3 — Source and destination
 
