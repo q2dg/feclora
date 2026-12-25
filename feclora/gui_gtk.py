@@ -249,13 +249,6 @@ class FecloraGTK:
         continue_row.add_suffix(self.continue_button)
         continue_row.set_activatable_widget(self.continue_button)
         actions_group.add(continue_row)
-        terminal_button = Gtk.Button(label=self.tr("terminal"))
-        terminal_button.connect("clicked", self._open_root_terminal)
-        terminal_row = Adw.ActionRow(title=self.tr("maintenance"))
-        terminal_row.add_suffix(terminal_button)
-        terminal_row.set_activatable_widget(terminal_button)
-        actions_group.add(terminal_row)
-
         clamp = Adw.Clamp()
         clamp.set_maximum_size(680)
         clamp.set_child(root)
@@ -273,14 +266,6 @@ class FecloraGTK:
             self.window.set_direction(Gtk.TextDirection.RTL if self.language == "ar" else Gtk.TextDirection.LTR)
             self._show_welcome()
 
-    def _open_root_terminal(self, _button: Gtk.Button) -> None:
-        self.api.submit(
-            "open_root_terminal",
-            on_success=lambda _result: self.toast_overlay.add_toast(
-                Adw.Toast.new(self.tr("terminal_request_sent"))
-            ),
-            on_error=self._show_error,
-        )
 
     def _continue(self, _button: Gtk.Button) -> None:
         self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1
