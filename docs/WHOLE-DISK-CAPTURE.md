@@ -44,10 +44,7 @@ whole-disk restore path write it to the selected target and perform read-back
 verification. The target is not touched if artifact verification, decryption,
 decompression or bundle materialization fails.
 
-The whole disk is captured with generic `dd if=DEVICE bs=4M status=none`.
-This deliberately does not use Partclone: Partclone is filesystem-aware and
-is used for individual supported partitions, while a raw disk stream preserves
-partition tables, boot sectors, gaps and all remaining sectors. Compression
+The monolithic RAW whole-disk format is captured with generic `dd if=DEVICE bs=4M status=none`. This deliberately does not use Partclone. The Partclone bundle path captures supported partitions separately and uses exact-range RAW reads for the partition table's surrounding disk regions, gaps and unsupported filesystems. Compression
 may be none, gzip, xz, zstd or lz4. zstd and lz4 use the installed system
 executables; the selected compression level is recorded in the manifest.
 
