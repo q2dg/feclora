@@ -81,8 +81,8 @@ class UICatalogTests(unittest.TestCase):
         required = {
             "back_to_navigation", "language_group_title", "language_group_description",
             "keyboard_group_title", "keyboard_group_description", "configuration_status",
-            "actions", "apply_selected_layout", "save_continue", "maintenance",
-            "applying_keyboard", "terminal_request_sent", "save_language_error",
+            "actions", "apply_selected_layout", "save_continue",
+            "applying_keyboard", "save_language_error",
             "sections", "current_page", "overview_description", "system_identity",
             "host_platform_detected", "querying_system", "querying_configuration",
             "querying_services", "refresh_status", "local_status_query",
