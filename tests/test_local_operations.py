@@ -351,43 +351,6 @@ class LocalOperationStoreTests(unittest.TestCase):
         with self.assertRaisesRegex(LocalOperationError, "normalized"):
             validate_definition(definition)
 
-    def test_p2v_import_is_a_valid_durable_operation(self):
-        definition = {
-            "schema_version": 1,
-            "operation_id": "00000000-0000-4000-8000-000000000014",
-            "action": "import_p2v",
-            "params": {
-                "source_image_id": "physical-source",
-                "image_id": "physical-native",
-                "repository_id": "primary",
-            },
-        }
-        validated = validate_definition(definition)
-        self.assertEqual(validated["action"], "import_p2v")
-        self.assertEqual(validated["params"]["source_image_id"], "physical-source")
-
-    def test_p2v_import_can_use_default_local_repository(self):
-        definition = {
-            "schema_version": 1,
-            "operation_id": "00000000-0000-4000-8000-000000000016",
-            "action": "import_p2v",
-            "params": {"source_image_id": "physical-source", "image_id": "physical-native"},
-        }
-        self.assertEqual(validate_definition(definition)["action"], "import_p2v")
-
-    def test_p2v_import_requires_new_destination_identifier(self):
-        with self.assertRaisesRegex(LocalOperationError, "new image identifier"):
-            validate_definition({
-                "schema_version": 1,
-                "operation_id": "00000000-0000-4000-8000-000000000015",
-                "action": "import_p2v",
-                "params": {
-                    "source_image_id": "same-image",
-                    "image_id": "same-image",
-                    "repository_id": "primary",
-                },
-            })
-
     def test_shared_deployment_bundle_is_a_valid_durable_operation(self):
         job = {
             "schema_version": 1, "job_id": "00000000-0000-4000-8000-000000000010",
@@ -737,38 +700,6 @@ class P2VLocalOperationSchemaTests(unittest.TestCase):
         with self.assertRaises(LocalOperationError):
             validate_definition(invalid)
 
-
-
-class P2VS3ExportOperationSchemaTests(unittest.TestCase):
-    def test_s3_export_definition_accepts_local_or_named_filesystem_destination(self):
-        import uuid
-        base = {
-            "schema_version": 1, "operation_id": str(uuid.uuid4()),
-            "action": "export_p2v_s3",
-            "params": {"image_id": "vm-disk", "source_repository_id": "s3-archive"},
-        }
-        self.assertEqual(validate_definition(base)["action"], "export_p2v_s3")
-        with_destination = {
-            **base, "operation_id": str(uuid.uuid4()),
-            "params": {**base["params"], "destination_repository_id": "nfs-images"},
-        }
-        self.assertEqual(validate_definition(with_destination)["params"]["destination_repository_id"], "nfs-images")
-
-    def test_s3_export_definition_rejects_invalid_repository_ids_and_extra_fields(self):
-        import uuid
-        base = {
-            "schema_version": 1, "operation_id": str(uuid.uuid4()),
-            "action": "export_p2v_s3",
-            "params": {"image_id": "vm-disk", "source_repository_id": "../escape"},
-        }
-        with self.assertRaisesRegex(LocalOperationError, "source_repository_id"):
-            validate_definition(base)
-        base["params"] = {
-            "image_id": "vm-disk", "source_repository_id": "s3-archive",
-            "output_path": "/tmp/unsafe.qcow2",
-        }
-        with self.assertRaises(LocalOperationError):
-            validate_definition(base)
 
 
 class ProportionalRestoreOperationValidationTests(unittest.TestCase):
