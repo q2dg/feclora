@@ -4157,15 +4157,17 @@ def _restore_profiles(params: dict[str, Any]) -> dict[str, Any]:
             profile = load_restore_profile(path)
         except Exception as exc:
             raise APIError(f"restore profile {path.name} is invalid: {exc}") from exc
-        matches = [
-            device for device in inventory.get("devices", [])
-            if isinstance(device, dict) and device.get("type") == "disk" and profile.target.matches(device)
-        ]
+        from feclora.storage.profile_executor import _matching_target
+        try:
+            matched_target = _matching_target(profile, inventory)
+        except Exception:
+            matched_target = None
         profiles.append({
             "profile_id": profile.profile_id, "name": profile.name,
             "image_manifest": profile.image_manifest, "execution_mode": profile.execution_mode,
             "layout_policy": profile.layout_policy, "target": profile.target.to_dict(),
-            "target_path": matches[0].get("path") if len(matches) == 1 else None,
+            "target_type": profile.target_type,
+            "target_path": matched_target.get("path") if matched_target else None,
             "expires_at": profile.expires_at, "single_use": profile.single_use,
             "consumed": profile.profile_id in consumed_ids,
         })
