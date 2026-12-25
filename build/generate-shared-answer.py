@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate one canonical schema-v1 unattended answer for one Client."""
+"""Generate one canonical schema-v1 unattended answer for a Client cohort."""
 from __future__ import annotations
 
 import argparse
@@ -113,7 +113,7 @@ def main() -> int:
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--repository-id", required=True)
     parser.add_argument("--client", action="append", required=True,
-                        help="one Client binding: MAC=WWN|SERIAL|PARTUUID (PARTUUID required for partition; leave it empty for disk)")
+                        help="repeat for each Client: MAC=WWN|SERIAL|PARTUUID (PARTUUID required for partition; leave it empty for disk)")
     parser.add_argument("--network-interface", default="enp2s0",
                         help="Server/Live interface for ISO or USB boot (default: enp2s0)")
     parser.add_argument("--boot-method", choices=("iso", "pxe"), default="iso")
