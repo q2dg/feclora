@@ -198,10 +198,6 @@ def validate_definition(value: Any) -> dict[str, Any]:
         if key in params and (not isinstance(params[key], str)
                 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", params[key])):
             raise LocalOperationError(f"{key} is invalid")
-    for key in ():
-        if key in params and (not isinstance(params[key], str)
-                or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", params[key])):
-            raise LocalOperationError(f"{key} is invalid")
     if "repository_id" in params and (not isinstance(params["repository_id"], str)
             or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", params["repository_id"])):
         raise LocalOperationError("repository_id is invalid")
