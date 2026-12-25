@@ -2963,8 +2963,6 @@ class FecloraGTK:
         self.client_compression.set_sensitive(False)
         self.client_encrypt.set_sensitive(False)
         self.client_encrypt.set_selected(0)
-        self.client_igmp.set_sensitive(False)
-        self.client_igmp.set_active(False)
         self.client_job_details.set_text(self.tr("client_no_authenticated_inspection"))
         self.client_confirmation.set_text("")
         self.client_confirmation.set_placeholder_text(self.tr("client_inspect_first"))
