@@ -31,7 +31,7 @@ The local Operations form now advances progressively through task selection,
 source/destination, operation-specific options and review/execution. The
 Remote Jobs builder retains its existing operation/client/review stages.
 
-The main task screen exposes Live-to-Live clone and opens the remote clone operation preselected. Remote jobs use unicast exclusively; the operator does not select a transport or configure multicast groups/ports. A restore job targets one Client. To restore several Clients, create one independent unicast job per Client; remote clone retains its supported unicast fan-out.
+The main task screen exposes Live-to-Live clone and opens the remote clone operation preselected. Remote jobs use unicast exclusively; the operator does not select a transport or configure multicast groups/ports. A restore job can target multiple Clients in one coordinated job. The Server opens one independent TLS unicast stream per READY Client, with bounded transfer concurrency and independent per-Client outcomes.
 
 | Requested action | Existing backend and GTK entry point | Boundary to preserve |
 |---|---|---|
@@ -40,7 +40,7 @@ The main task screen exposes Live-to-Live clone and opens the remote clone opera
 | Partition/disk image to local or remote repository | Implemented in Operations and repository selection | Filesystem repositories include local, SSHFS, NFS and SMB/CIFS; S3 support is provider/operation-specific |
 | Physical disk to QCOW2 (P2V) | Canonical `Capture disk` with QCOW2 creates a manifest-backed image; a separate legacy `capture_p2v` action still writes `.p2v.json` sidecars | The legacy path is duplicated and pending retirement; neither QCOW2 path currently supports age encryption or outer compression |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
-| Remote disk/partition restore to one or multiple Live nodes | Implemented through Remote Jobs / DeploymentJob; ISO and PXE Live clients use the shared restore dispatcher | Per-client target selection/binding and readiness remain mandatory; unicast/multicast is separate from ISO/PXE boot |
+| Remote disk/partition restore to one or multiple Live nodes | Implemented through one coordinated unicast job with independent per-client TLS streams | Per-client target selection/binding and readiness remain mandatory; transfer concurrency is bounded; unicast is independent of ISO/PXE boot |
 | Unattended remote disk/partition restore | Implemented for schema-v1 shared HTTP(S) answer documents | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding |
 | Unattended local restore | Local restore profiles support unattended whole-disk restore | This is a root-owned local profile, not an HTTP answer URL; local unattended partition restore is not exposed by that profile path |
 | Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and standalone RAW/Partclone partition-image manifests | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
@@ -80,7 +80,7 @@ Ask only the dimensions relevant to the selected family:
 - Execution: interactive or unattended (restore only).
 - Boot: every remote destination must explicitly select an already-running Live environment or PXE. This is a required choice, not an optional checkbox.
 
-PXE is a boot method, not a data transport. All remote jobs use unicast. A restore job targets one Client; create independent jobs for multiple destinations. Remote clone may use unicast fan-out where supported.
+PXE is a boot method, not a data transport. All remote jobs use unicast. A restore job may target multiple Clients in one coordinated unicast job. Each Client receives an independent TLS stream; transfer concurrency is bounded by the Server. Remote clone also uses independent unicast fan-out.
 
 ### Step 3 — Source and destination
 
@@ -166,8 +166,8 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 | Local partition image to local partition | Restore | Partition, local |
 | Remote partition image to one node | Restore | Partition, Live or PXE |
 | Remote disk image to one node | Restore | Disk, Live or PXE |
-| Remote partition image to multiple nodes | Restore | Partition, Live or PXE |
-| Remote disk image to multiple nodes | Restore | Disk, Live or PXE |
+| Remote partition image to multiple nodes | Restore | Partition, Live or PXE, independent unicast streams |
+| Remote disk image to multiple nodes | Restore | Disk, Live or PXE, independent unicast streams |
 | Unattended versions of the restore workflows | Restore | Answer file via HTTP(S) |
 | Extract files from local/remote image | Recover files | Image browser and extraction |
 
