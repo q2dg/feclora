@@ -107,6 +107,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('app = Adw.Application(application_id="org.feclora.Appliance")', self.source)
         self.assertNotIn("Gtk.ApplicationWindow(application=application)", self.source)
 
+    def test_only_operator_workflow_pages_are_routable(self):
+        select_page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertIn("if page_id not in self.navigation_page_ids:", select_page)
+        self.assertLess(
+            select_page.index("if page_id not in self.navigation_page_ids:"),
+            select_page.index("self._clear_page()"),
+        )
+
     def test_navigation_uses_compact_header_selector_without_sidebar(self):
         show = ast.get_source_segment(self.source, self.methods["_show_navigation"])
         present = ast.get_source_segment(self.source, self.methods["_present_content"])
