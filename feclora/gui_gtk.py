@@ -366,6 +366,11 @@ class FecloraGTK:
             child = following
 
     def _select_page(self, _row: Gtk.Widget | None, page_id: str) -> None:
+        # Only the four operator workflows are routable in the disposable Live UI.
+        # Keep legacy/admin implementations unreachable even if a stale callback
+        # or internal caller still supplies an old page identifier.
+        if page_id not in self.navigation_page_ids:
+            return
         self._page_generation = getattr(self, "_page_generation", 0) + 1
         if hasattr(self, "navigation_dropdown"):
             self._navigation_selection_sync = True
