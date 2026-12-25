@@ -16,14 +16,14 @@ private key or Server private key in PXE/TFTP/HTTP boot assets.
 Control messages are length-prefixed JSON with a 16 KiB maximum frame, strict
 message types, duplicate-key rejection and exact field-set validation.
 
-For multicast restore, each selected Client completes the same
+For multi-Client restore, every selected Client completes the same
 Server-authenticated TLS HELLO/JOB/READY exchange and independently approves
-its local disk and receive interface. Server refuses to arm unless every
-selected Client is READY. UDPcast then sends the artifacts to all Clients.
-UDPcast itself does not encrypt or authenticate datagrams; use a trusted,
-isolated multicast segment. The manifest schema, artifact byte counts and
-SHA-256 digests are checked before disk writes. Enable age encryption when
-artifact confidentiality is required.
+its local target. The Server arms the coordinated job only when the configured
+readiness policy is satisfied. It then sends the image through one independent
+TLS unicast stream per Client, with bounded transfer concurrency. Each Client
+validates the manifest and artifact digests before writing and verifies its
+destination by read-back. A failed transfer is recorded for that Client and
+does not cancel peer transfers.
 
 ## Remote disk clone
 
