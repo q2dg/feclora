@@ -504,7 +504,7 @@ class DiskRestoreTests(unittest.TestCase):
                 return FakeProcess()
             self.fail("dd must not start when Partclone output is a symlink")
 
-        with self.assertRaisesRegex(DiskRestoreError, "does not match partition geometry"):
+        with self.assertRaisesRegex(DiskRestoreError, "safely accessible"):
             restore_disk(
                 self.manifest, self.temp.name, "/dev/fake",
                 confirmation="ERASE /dev/fake",
