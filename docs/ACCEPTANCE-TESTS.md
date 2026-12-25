@@ -98,39 +98,27 @@ partition at least as large as the source, with matching logical sector size.
 Do not infer two-host acceptance from the unit tests or a successful
 whole-disk clone.
 
-## 2. Multi-client restore: unicast and multicast
+## 2. Multi-client unicast restore
 
-**Purpose:** verify the persistent Server/Client restore workflow with more
-than one physical receiver.
+**Operator acceptance; use disposable targets only.**
 
-Prerequisites: a verified image with its manifest authenticated through the configured trust mechanism in the selected repository, at least
-two disposable Client machines, enrolled identities, and a dedicated test
-network. Multicast additionally requires a network whose IGMP snooping and
-querier behavior has been independently configured and checked.
+1. Prepare one Server and at least two Live Clients on the same reachable network.
+2. Create one restore DeploymentJob authorizing both Client MAC addresses and
+   bind each MAC to its own stable disk or partition identity.
+3. Boot both Clients through the required Live/PXE path, inspect the offered
+   job and approve each local target independently.
+4. Confirm that the Server arms only after the configured readiness condition
+   is satisfied. It must create one independent authenticated TLS transfer
+   per READY Client, bounded by the Server's transfer concurrency limit.
+5. Verify the manifest and artifact digests, destination read-back and final
+   result independently on every Client.
+6. Repeat with one Client unavailable and with one receiver failing. A failure
+   must remain scoped to that Client and must not corrupt or cancel peer
+   transfers. Record aggregate Server/repository throughput and per-Client
+   throughput.
 
-1. Verify the image manifest and every referenced artifact in GTK before
-   creating the deployment. The manifest and all artifacts must match their recorded SHA-256 digests. An
-   independently trusted key; an encrypted artifact must decrypt/authenticate
-   with the configured age identity. Do not treat SHA-256 alone as publisher
-   authentication.
-2. Record each Client's target disk identity, capacity, sector size and
-   existing partition layout. Confirm all targets are disposable.
-3. For unicast, create a restore job for one selected Client and complete the
-   READY, ARM, restore and read-back verification sequence. Repeat separately
-   for the next Client.
-4. For multicast, create one restore job authorizing at least two Clients.
-   Confirm each Client has selected and locally authorized its own target.
-5. Check the Server reports every intended Client READY before ARM. A missing
-   or unexpected Client must prevent the operation from starting.
-6. Enter the multicast-specific confirmation only after the test network's
-   IGMP behavior has been verified. Do not infer multicast readiness merely
-   from successful unicast traffic.
-7. Monitor per-Client progress and terminal state. Confirm every Client
-   reports successful verification; one successful receiver does not prove
-   the others completed.
-8. Reboot each receiver and inspect the resulting disk layout and bootability
-   appropriate to the test image.
-9. Save the Server journal and each Client's operation log.
+No multicast groups, UDPcast ports or IGMP configuration are part of the
+deployment workflow.
 
 ## 3. Remote repository provider acceptance
 
@@ -294,7 +282,7 @@ For each run, record:
 - Feclora commit SHA and workflow status.
 - Test date, operator and test case number.
 - Host model, firmware mode, disk model/serial/capacity/sector size.
-- Network topology, link speed and multicast/IGMP configuration where used.
+- Network topology, link speed and measured unicast throughput under concurrent receivers.
 - Repository provider, server version, filesystem/API version and mount mode.
 - Job/session ID, image ID, byte counts, verification result and elapsed time.
 - Failure injection point, observed terminal state and recovery action.
