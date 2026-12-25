@@ -331,6 +331,75 @@ class DiskRestoreTests(unittest.TestCase):
         self.assertEqual(processes[0].stdin.getvalue(), expected)
         self.assertEqual(len(processes), 2)
 
+    def test_restores_partclone_bundle_with_mocked_restore_raw_file_output(self):
+        pieces = {
+            "table.sfdisk": b"label: dos\\n",
+            "before.raw": b"B" * 512,
+            "partition.partclone": b"mock-partclone-image",
+            "after.raw": b"A" * 2560,
+        }
+        for filename, payload in pieces.items():
+            with open(os.path.join(self.temp.name, filename), "wb") as stream:
+                stream.write(payload)
+        manifest = {
+            "schema_version": 1, "image_id": "partclone-bundle", "image_type": "disk",
+            "source_size_bytes": 4096, "logical_sector_size": 512,
+            "partition_table": "mbr",
+            "partitions": [{
+                "number": 1, "start_lba": 1, "size_lba": 2, "type": "83",
+                "filesystem": "ext4",
+            }],
+            "artifacts": [
+                {"filename": "table.sfdisk", "role": "partition-table", "format": "raw",
+                 "compression": "none", "size_bytes": len(pieces["table.sfdisk"]),
+                 "sha256": hashlib.sha256(pieces["table.sfdisk"]).hexdigest()},
+                {"filename": "before.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 512,
+                 "sha256": hashlib.sha256(pieces["before.raw"]).hexdigest(),
+                 "source_offset_bytes": 0, "source_length_bytes": 512},
+                {"filename": "partition.partclone", "role": "partition-image", "format": "partclone",
+                 "filesystem": "ext4", "partition_id": "p1", "compression": "none",
+                 "size_bytes": len(pieces["partition.partclone"]),
+                 "sha256": hashlib.sha256(pieces["partition.partclone"]).hexdigest()},
+                {"filename": "after.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 2560,
+                 "sha256": hashlib.sha256(pieces["after.raw"]).hexdigest(),
+                 "source_offset_bytes": 1536, "source_length_bytes": 2560},
+            ],
+        }
+        with open(self.manifest, "w", encoding="utf-8") as stream:
+            json.dump(manifest, stream)
+
+        restored_partition = b"P" * 1024
+        expected = pieces["before.raw"] + restored_partition + pieces["after.raw"]
+        commands = []
+
+        def factory(command, **kwargs):
+            commands.append(command)
+            if command[0] == "/usr/bin/partclone.ext4":
+                output_path = command[command.index("-o") + 1]
+                with open(output_path, "xb") as output:
+                    output.write(restored_partition)
+                return FakeProcess()
+            return FakeProcess(expected)
+
+        result = restore_disk(
+            self.manifest, self.temp.name, "/dev/fake",
+            confirmation="ERASE /dev/fake",
+            executables={**self.executables, "partclone.ext4": "/usr/bin/partclone.ext4"},
+            device_validator=lambda _path: True,
+            runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\\n"),
+            target_safety_check=lambda _path: None, effective_uid=lambda: 0,
+            popen_factory=factory,
+        )
+
+        self.assertEqual(result.image_id, "partclone-bundle")
+        self.assertEqual(commands[0][0], "/usr/bin/partclone.ext4")
+        self.assertIn("--restore_raw_file", commands[0])
+        self.assertEqual(commands[0][commands[0].index("-o") + 1].endswith("p1.raw"), True)
+        self.assertEqual(commands[1][0], "/usr/bin/dd")
+        self.assertEqual(commands[2][0], "/usr/bin/dd")
+
     def test_bundle_payload_digest_failure_prevents_target_authorization_and_write(self):
         self._write_raw_partition_bundle_fixture()
         partition_path = os.path.join(self.temp.name, "partition.raw")
