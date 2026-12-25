@@ -865,8 +865,14 @@ def _inspect_image_layout_from_repository(params: dict[str, Any], repository: Pa
     if manifest.image_type != "disk":
         raise APIError("layout inspection requires a whole-disk image")
     disk_artifacts = [item for item in manifest.artifacts if item.role == "disk-image"]
-    if len(disk_artifacts) != 1 or disk_artifacts[0].format not in {"raw", "qcow2"}:
+    bundle_artifacts = [item for item in manifest.artifacts if item.role == "partition-image"]
+    is_bundle = not disk_artifacts and bool(manifest.partitions) and bool(bundle_artifacts)
+    if disk_artifacts and (
+        len(disk_artifacts) != 1 or disk_artifacts[0].format not in {"raw", "qcow2"}
+    ):
         raise APIError("whole-disk image must contain exactly one raw or QCOW2 disk-image artifact")
+    if not disk_artifacts and not is_bundle:
+        raise APIError("whole-disk image must contain a RAW, QCOW2 or complete partition-bundle payload")
     table_artifacts = [item for item in manifest.artifacts if item.role == "partition-table"]
     if len(table_artifacts) != 1 or table_artifacts[0].format != "raw":
         raise APIError("whole-disk image must contain exactly one raw partition-table artifact")
@@ -892,6 +898,13 @@ def _inspect_image_layout_from_repository(params: dict[str, Any], repository: Pa
     except (DiskRestoreError, OSError, UnicodeError, PartitionRangeError) as exc:
         raise APIError(f"partition-table verification or parsing failed: {exc}") from exc
     raw_parts = table["partitiontable"]["partitions"]
+    if is_bundle:
+        if len(ranges) != len(manifest.partitions) or len(raw_parts) != len(manifest.partitions):
+            raise APIError("bundle partition layout differs from its verified partition-table metadata")
+        for parsed_range, declared in zip(ranges, manifest.partitions):
+            if (parsed_range.start_sector != declared.start_lba
+                    or parsed_range.sector_count != declared.size_lba):
+                raise APIError("bundle partition geometry differs from its verified partition-table metadata")
     partitions = []
     for item, part in zip(ranges, raw_parts):
         # Device nodes are unique in the parsed table; UUIDs/labels can be duplicated or ambiguous.
@@ -906,7 +919,7 @@ def _inspect_image_layout_from_repository(params: dict[str, Any], repository: Pa
         "image_id": image_id, "source_size_bytes": manifest.source_size_bytes,
         "logical_sector_size": manifest.logical_sector_size,
         "partitions": partitions,
-        "message": "Manifest and partition-table metadata verified. The full disk data artifact is verified again during extraction.",
+        "message": ("Manifest, partition table and partition bundle layout verified." if is_bundle else "Manifest and partition-table metadata verified. The full disk data artifact is verified again during extraction."),
     }
 
 
@@ -946,9 +959,10 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
             verified_layout = _inspect_image_layout_from_repository({"image_id": image_id}, repository)
             if partition_index > len(verified_layout["partitions"]):
                 raise APIError("selected partition index is not present in the verified partition table")
-            partition_selector = verified_layout["partitions"][partition_index - 1]["selector"]
+            bundle_mode = not any(item.role == "disk-image" for item in manifest.artifacts)
+            partition_selector = None if bundle_mode else verified_layout["partitions"][partition_index - 1]["selector"]
             expected_partition_count = len(verified_layout["partitions"])
-            artifact_role = "disk-image"
+            artifact_role = "partition-image" if bundle_mode else "disk-image"
         else:
             if partition_index != 0:
                 raise APIError("standalone partition browsing requires partition_index zero")
