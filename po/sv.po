@@ -1519,10 +1519,6 @@ msgstr "Lokal statusförfrågan"
 msgid "local_url_repository_path"
 msgstr "Lokal sökväg / URL / relativ arkivsökväg"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Underhåll"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Maximal varaktighet"
@@ -3558,14 +3554,6 @@ msgstr "Systemöversikt"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Appliance för räddning, diskavbildning och nätverksdistribution"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Öppna root-terminal"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "Begäran om root-terminal har skickats."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
