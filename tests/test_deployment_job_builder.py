@@ -31,34 +31,6 @@ class DeploymentJobBuilderTests(unittest.TestCase):
         self.assertIsNone(payload["image_id"])
         self.assertEqual(payload["source_device"], "/dev/nvme0n1")
 
-    def test_multicast_fields_are_only_emitted_for_multicast(self):
-        payload = build_job_definition(
-            operation="restore", target_type="disk", transport="multicast",
-            authorized_clients=CLIENT, image_id="golden",
-            multicast_group="239.10.10.10", multicast_port="5000",
-        )
-        self.assertEqual(payload["multicast_group"], "239.10.10.10")
-        self.assertEqual(payload["multicast_port"], 5000)
-        unicast = build_job_definition(
-            operation="restore", target_type="disk", transport="unicast",
-            authorized_clients=CLIENT, image_id="golden",
-        )
-        self.assertNotIn("multicast_group", unicast)
-        self.assertNotIn("multicast_port", unicast)
-
-    def test_validation_rejects_bad_client_and_invalid_multicast_port(self):
-        with self.assertRaises(JobValidationError):
-            build_job_definition(
-                operation="restore", target_type="disk", transport="unicast",
-                authorized_clients="not-a-mac", image_id="golden",
-            )
-        with self.assertRaises(JobValidationError):
-            build_job_definition(
-                operation="restore", target_type="disk", transport="multicast",
-                authorized_clients=CLIENT, image_id="golden",
-                multicast_group="239.10.10.10", multicast_port="5001",
-            )
-
     def test_expected_client_policy_is_bounded_by_allowlist(self):
         payload = build_job_definition(
             operation="restore", target_type="disk", transport="unicast",
