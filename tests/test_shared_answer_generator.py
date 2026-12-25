@@ -46,6 +46,7 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
                 clients=CLIENTS, network_interface="enp2s0",
             )
             GENERATOR.write_shared_answer(document, str(output))
+            self.assertEqual(len(json.loads(document)["authorized_clients"]), 2)
             self.assertEqual(output.stat().st_mode & 0o777, 0o600)
             with self.assertRaisesRegex(GENERATOR.AnswerGenerationError, "already exists"):
                 GENERATOR.write_shared_answer("replacement", str(output))
