@@ -262,18 +262,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.keyboard_dropdown.set_selected(", welcome)
         self.assertIn("set_activatable_widget", welcome)
 
-    def test_welcome_callbacks_do_not_mutate_stale_widgets(self):
+    def test_welcome_applies_keyboard_only_when_continuing(self):
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
-        apply = ast.get_source_segment(self.source, self.methods["_apply_keyboard"])
-        applied = ast.get_source_segment(self.source, self.methods["_keyboard_layout_applied"])
-        terminal = ast.get_source_segment(self.source, self.methods["_open_root_terminal"])
         continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
-        self.assertIn('self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1', welcome)
-        self.assertIn('self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1', continue_method)
-        self.assertIn("welcome_generation = self._welcome_generation", apply)
-        self.assertIn("_keyboard_layout_applied(layout, welcome_generation)", apply)
-        self.assertIn("welcome_generation != self._welcome_generation", applied)
-        self.assertIn("self.keyboard_layout = layout", applied)
+        terminal = ast.get_source_segment(self.source, self.methods["_open_root_terminal"])
+        self.assertNotIn("_apply_keyboard", self.methods)
+        self.assertNotIn("apply_keyboard", welcome)
+        self.assertNotIn("apply_selected_layout", welcome)
+        self.assertIn('"configure_wayland_keyboard"', continue_method)
+        self.assertIn('"layout": layout', continue_method)
+        self.assertIn('"language": self.language', continue_method)
         self.assertIn("self.toast_overlay.add_toast(", terminal)
         self.assertNotIn("self.status.set_text", terminal)
 
@@ -291,16 +289,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.continue_button.set_sensitive(True)", failed)
         self.assertIn("welcome_generation != self._welcome_generation", failed)
 
-    def test_keyboard_layout_selection_is_preserved_after_apply(self):
-        apply = ast.get_source_segment(self.source, self.methods["_apply_keyboard"])
-        accepted = ast.get_source_segment(self.source, self.methods["_keyboard_layout_applied"])
-        self.assertIn('"set_keyboard_layout"', apply)
-        self.assertIn("_keyboard_layout_applied(layout, welcome_generation)", apply)
+    def test_keyboard_layout_selection_is_preserved_when_language_changes(self):
+        language = ast.get_source_segment(self.source, self.methods["_language_changed"])
+        continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
+        accepted = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
+        self.assertIn("self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]", language)
+        self.assertIn('"layout": layout', continue_method)
         self.assertIn("self.keyboard_layout = layout", accepted)
         self.assertIn("self.keyboard_selection = layout", accepted)
-        language = ast.get_source_segment(self.source, self.methods["_language_changed"])
-        self.assertIn("self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]", language)
-        self.assertIn("apply_ok", accepted)
     def test_local_operation_form_uses_progressive_task_steps(self):
         operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
         set_step = ast.get_source_segment(self.source, self.methods["_set_capture_wizard_step"])
