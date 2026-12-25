@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from feclora.storage.disk_restore import restore_disk
+from feclora.storage.partition_restore import restore_partition
 from feclora.storage.image_manifest import ImageManifest, ManifestValidationError
 from feclora.storage.operation_log import operation_record
 from feclora.storage.privilege import privileged_argv
@@ -145,13 +146,43 @@ def _require_persistent_ledger(
 
 
 def _matching_target(profile: RestoreProfile, inventory: dict[str, Any]) -> dict[str, Any]:
-    matches = [
-        device for device in inventory.get("devices", [])
-        if device.get("type") == "disk" and profile.target.matches(device)
-    ]
+    devices = inventory.get("devices", [])
+    matches: list[dict[str, Any]] = []
+    if profile.target_type == "disk":
+        matches = [
+            device for device in devices
+            if isinstance(device, dict) and device.get("type") == "disk"
+            and profile.target.matches(device)
+        ]
+    else:
+        for parent in devices:
+            if not isinstance(parent, dict) or parent.get("type") != "disk":
+                continue
+            if (profile.target.wwn is not None and
+                    (not isinstance(parent.get("wwn"), str) or parent["wwn"].lower() != profile.target.wwn.lower())):
+                continue
+            if (profile.target.serial is not None and
+                    parent.get("serial") != profile.target.serial):
+                continue
+            children = parent.get("children")
+            if not isinstance(children, list):
+                continue
+            for partition in children:
+                if (isinstance(partition, dict) and partition.get("type") == "part"
+                        and profile.target.matches({
+                            "wwn": parent.get("wwn"), "serial": parent.get("serial"),
+                            "partuuid": partition.get("partuuid"), "type": "part",
+                        })):
+                    matches.append({
+                        **partition,
+                        "parent_wwn": parent.get("wwn"),
+                        "parent_serial": parent.get("serial"),
+                        "parent_path": parent.get("path"),
+                    })
     if len(matches) != 1:
+        unit = "partitions" if profile.target_type == "partition" else "disks"
         raise RestoreProfileError(
-            f"stable target selector matched {len(matches)} disks; exactly one is required"
+            f"stable target selector matched {len(matches)} {unit}; exactly one is required"
         )
     target = matches[0]
     path = target.get("path")
@@ -376,7 +407,7 @@ def execute_unattended_restore_profile(
     age_identity_file: str | os.PathLike[str] | None = None,
     operation_log_path: str | os.PathLike[str],
     inventory: dict[str, Any] | None = None,
-    restore_function: Any = restore_disk,
+    restore_function: Any | None = None,
     command_runner: Any = subprocess.run,
     progress_callback: Any | None = None,
     expected_target_path: str | None = None,
@@ -404,11 +435,15 @@ def execute_unattended_restore_profile(
         manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ManifestValidationError) as exc:
         raise RestoreProfileError(f"cannot load profile image manifest: {exc}") from exc
-    if manifest.image_type != "disk":
-        raise RestoreProfileError("unattended profile executor currently supports whole-disk images only")
+    expected_image_type = "partition" if profile.target_type == "partition" else "disk"
+    if manifest.image_type != expected_image_type:
+        raise RestoreProfileError(f"{profile.target_type} restore profile requires a matching {expected_image_type} image")
     if age_identity_file is None and any(item.encryption == "age" for item in manifest.artifacts):
         raise RestoreProfileError("this image requires an age identity supplied outside the profile")
     target_path = target["path"]
+    selected_restore = restore_function or (
+        restore_partition if profile.target_type == "partition" else restore_disk
+    )
 
     def consume_before_write() -> None:
         # Re-read stable hardware identity and expiry after the potentially
@@ -425,14 +460,17 @@ def execute_unattended_restore_profile(
         image_id=profile.profile_id,
         log_path=operation_log_path,
     ):
-        restored = restore_function(
-            profile.image_manifest,
-            repository_path,
-            target_path,
-            confirmation=f"ERASE {target_path}",
-            age_identity_file=age_identity_file,
-            pre_write_callback=consume_before_write,
-            progress_callback=progress_callback,
+        restore_kwargs = {
+            "confirmation": f"ERASE {target_path}",
+            "age_identity_file": age_identity_file,
+            "progress_callback": progress_callback,
+        }
+        if profile.target_type == "partition":
+            restore_kwargs["pre_write_callback"] = consume_before_write
+        else:
+            restore_kwargs["pre_write_callback"] = consume_before_write
+        restored = selected_restore(
+            profile.image_manifest, repository_path, target_path, **restore_kwargs,
         )
     if profile.on_success in {"reboot", "poweroff"}:
         command_runner(privileged_argv(["systemctl", profile.on_success]), check=True, timeout=30)
