@@ -2,7 +2,7 @@
 
 This lab creates an isolated libvirt network with no libvirt DHCP service. Feclora Server must be the only DHCP/PXE authority on this test segment. Do not attach this network to a production bridge or a physical LAN.
 
-The harness creates one Feclora Server VM and two PXE clients (legacy BIOS and UEFI). The Server VM starts from the Live ISO; both PXE clients are deliberately powered off after creation so they cannot attempt PXE before the Server is configured. PXE boot, authenticated unicast save/restore, and multi-client multicast restore acceptance remain operator-driven and must be recorded separately. The Server/Client control and data paths plus this multi-VM runbook are implemented, but the VM orchestrator does not drive them unattended.
+The harness creates one Feclora Server VM and two PXE clients (legacy BIOS and UEFI). The Server VM starts from the Live ISO; both PXE clients are deliberately powered off after creation so they cannot attempt PXE before the Server is configured. PXE boot, authenticated unicast save/restore, and multi-client unicast restore acceptance remain operator-driven and must be recorded separately. The Server/Client control and data paths plus this multi-VM runbook are implemented, but the VM orchestrator does not drive them unattended.
 
 ## Host requirements
 
@@ -40,22 +40,25 @@ In the Server guest:
 
 Do not mark the TLS/artifact-transfer, disposable-disk restore or read-back items complete until those operations have actually run and the results have been recorded. VM PXE boot success alone does not prove a deployment or restore succeeded.
 
-## Multi-client multicast restore acceptance
+## Multi-client unicast restore acceptance
 
-The same isolated lab has one Server and two independently bootable Clients (BIOS and UEFI), which is the minimum useful multi-receiver test. This is an operator acceptance procedure; creating the VMs does not execute it.
+This acceptance is operator-driven and uses disposable targets only.
 
-1. Boot the Server ISO and both Client ISOs on the isolated libvirt network. Give the Server a static address and start Feclora PXE. Confirm both clients can reach the control listener over the isolated network.
-2. Provision the Server CA certificate and configured Server identity on both Clients. Deployment jobs select each Client by its reported MAC address.
-3. Ensure the switch/bridge path forwards IPv4 multicast on this isolated segment. Configure IGMP snooping with a working querier. The current profile uses TTL 1 and cannot route between VLANs.
-   On a Linux test host, inspect the libvirt bridge with `ip -d link show dev virbr-feclora` and `bridge mdb show dev virbr-feclora`. If multicast snooping is enabled but no querier is present, record the current value and enable a temporary querier for the lab: `cat /sys/class/net/virbr-feclora/bridge/multicast_querier`, then `sudo ip link set dev virbr-feclora type bridge mcast_querier 1`. Restore the recorded value after the test with the same command and the original value. The bridge name can differ; use the actual bridge created by the script.
-4. Place one whole-disk image set in the Server repository. Use disposable qcow2 target disks on both Clients; never attach host block devices.
-5. In Server mode choose **Multicast**, **Restore**, select both selected Clients, select the image, and use a group in 239.0.0.0/8 with an even UDPcast port base such as 9000. Confirm the displayed network preflight using the exact job-specific phrase.
-6. On each Client select **Client**, enter the same job UUID, select its own local multicast receive interface, select its disposable target disk and type the exact confirmation phrase for that disk and Server identity. The Server must show both MACs READY before it will arm.
-7. Arm once on Server. Each Client receives the manifest over Server-authenticated TLS, receives every artifact over UDPcast into private staging, verifies size and SHA-256, restores its selected disk and performs destination read-back verification.
-8. Record the Server per-client result, job journal, both destination read-back results and the interface/firewall state. Confirm UDPcast's temporary UDP rules are removed on both Clients and Server.
-9. Repeat negative tests: leave one Client unready (arming must be refused); use a untrusted Server certificate (no disk write); interrupt one receiver (the job must fail rather than report success); and verify no automatic restart after powering a VM off mid-transfer.
-
-The multicast receiver count is deliberately set to the full selected Client count. The sender must not start unless every selected Client is connected and READY. The current sender is bounded by its configured wait and bitrate limits. If the multicast path or IGMP behavior is unreliable, do not weaken the receiver threshold to hide packet loss; use unicast instead.
+1. Boot the Server Live ISO and configure the repository and authenticated
+   deployment service.
+2. Boot both Client VMs through PXE or Live ISO and confirm that each can
+   authenticate to the Server.
+3. Create one restore job with both Client MACs and distinct stable target
+   bindings. Each Client independently approves its local target.
+4. Wait for the Server readiness barrier, then arm the job once.
+5. Confirm that the Server opens one independent TLS unicast payload stream
+   per READY Client. The Server bounds concurrent transfers; no multicast
+   group, UDPcast receiver or IGMP state is configured.
+6. Verify each Client's manifest/artifact checks, destination read-back and
+   terminal result. Repeat with one receiver unavailable or deliberately
+   failing and confirm the other Client's result remains independent.
+7. Record Server/repository throughput, per-Client throughput, the job journal
+   and final target identities.
 
 
 ## LUKS2 encrypted-partition restore acceptance
@@ -89,7 +92,7 @@ confirms an incorrect key is rejected, opens the restored container using
 the original key, and compares the decrypted payload byte-for-byte. Temporary
 mappings, loop devices, key and files are removed by the exit trap. This
 validates unicast Client-to-storage integration and framed artifact transfer,
-not live network behavior or multicast transport.
+not live network behavior or concurrent unicast transport.
 
 This is an opt-in destructive test. It refuses to run without root and its
 restore target is constrained to the exact loop partition created by the
