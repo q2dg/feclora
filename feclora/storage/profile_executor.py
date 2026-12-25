@@ -414,7 +414,7 @@ def execute_unattended_restore_profile(
     progress_callback: Any | None = None,
     expected_target_path: str | None = None,
 ) -> ImageManifest:
-    """Run one root-authorized profile; destructive preflight remains in restore_disk."""
+    """Run one root-authorized profile through the matching disk or partition restore engine."""
     profile = load_restore_profile(profile_path)
     if profile.execution_mode != "unattended":
         raise RestoreProfileError("profile execution mode is not unattended")
