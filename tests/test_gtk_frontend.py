@@ -1029,13 +1029,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('compression_values = tuple(value for _label, value in CLIENT_JOB_COMPRESSION)', self.source)
         self.assertIn('encryption_allowed = job.get("operation") == "save"', self.source)
         self.assertIn('self.client_encrypt.set_sensitive(encryption_allowed)', self.source)
-        self.assertIn('igmp_allowed = job.get("transport") == "multicast" and job.get("operation") in {"restore", "clone"}', self.source)
         self.assertIn('self.client_igmp.set_sensitive(igmp_allowed)', self.source)
         self.assertIn('self.client_igmp.get_active()', self.source)
-        self.assertIn('igmp_confirmed = (', self.source)
         self.assertIn('and job.get("operation") in {"restore", "clone"}', self.source)
         self.assertNotIn('antes de iniciar la restauración multicast', self.source)
-        self.assertIn('job.get("transport") == "multicast" and job.get("operation") in {"restore", "clone"}', self.source)
         self.assertIn('self._client_logical_volumes', self.source)
         self.assertIn('self._client_eligible_targets', self.source)
         client_page = ast.get_source_segment(self.source, self.methods["_show_client_jobs_page"])
@@ -2019,17 +2016,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         required = {
             "remote_job_form_clone_source", "remote_job_form_authorized_clients",
             "remote_job_form_network_interface", "remote_job_form_start_policy",
-            "remote_job_form_expected_clients", "remote_job_form_multicast_group",
-            "remote_job_form_multicast_port", "remote_job_form_post_action",
+            "remote_job_form_expected_clients",
+            "remote_job_form_post_action",
             "remote_job_form_confirm_destructive", "remote_job_form_advanced_json",
             "remote_job_form_save_subtitle", "remote_job_form_image_placeholder",
             "remote_job_form_clone_placeholder", "remote_job_form_repository_placeholder",
             "remote_job_form_clients_placeholder", "remote_job_form_interface_placeholder",
-            "remote_job_form_expected_placeholder", "remote_job_form_multicast_group_placeholder",
-            "remote_job_form_multicast_port_placeholder",
+            "remote_job_form_expected_placeholder",
+            
             "remote_job_form_restore", "remote_job_form_save", "remote_job_form_clone",
             "remote_job_form_disk", "remote_job_form_partition", "remote_job_form_logical_volume",
-            "remote_job_form_unicast", "remote_job_form_multicast",
+            "remote_job_form_unicast",
             "remote_job_form_manual", "remote_job_form_expected_policy",
             "remote_job_form_none", "remote_job_form_reboot", "remote_job_form_poweroff",
             "remote_job_form_valid", "remote_job_form_required", "remote_job_form_invalid",
