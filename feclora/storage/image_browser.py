@@ -306,11 +306,15 @@ _PARTCLONE_BROWSERS = {
 }
 
 
-def _prepare_partition_image(manifest, repository, temporary, age_identity_file):
-    artifacts = [item for item in manifest.artifacts if item.role == "partition-image"]
-    if len(artifacts) != 1:
-        raise ImageBrowserError("partition browsing requires exactly one partition-image artifact")
-    artifact = artifacts[0]
+def _prepare_partition_image(
+    manifest, repository, temporary, age_identity_file, *, artifact=None, expected_size_bytes=None,
+):
+    if artifact is None:
+        artifacts = [item for item in manifest.artifacts if item.role == "partition-image"]
+        if len(artifacts) != 1:
+            raise ImageBrowserError("partition browsing requires exactly one partition-image artifact")
+        artifact = artifacts[0]
+    source_size_bytes = expected_size_bytes if expected_size_bytes is not None else manifest.source_size_bytes
     source = repository / artifact.filename
     try:
         info = os.lstat(source)
@@ -328,11 +332,11 @@ def _prepare_partition_image(manifest, repository, temporary, age_identity_file)
                 _verify_stored_artifact(stream, artifact)
         except Exception as exc:
             raise ImageBrowserError(f"RAW partition integrity verification failed: {exc}") from exc
-        if info.st_size != manifest.source_size_bytes:
-            raise ImageBrowserError("RAW partition size does not match manifest source capacity")
+        if info.st_size != source_size_bytes:
+            raise ImageBrowserError("RAW partition size does not match manifest partition geometry")
         return source, "raw"
 
-    if shutil.disk_usage(temporary).free < manifest.source_size_bytes:
+    if shutil.disk_usage(temporary).free < source_size_bytes:
         raise ImageBrowserError("insufficient temporary storage to prepare partition filesystem")
     staged = temporary / ("partition.raw" if artifact.format == "raw" else "partition.partclone")
     partial = temporary / f"{staged.name}.{uuid.uuid4().hex}.partial"
@@ -347,7 +351,7 @@ def _prepare_partition_image(manifest, repository, temporary, age_identity_file)
                         if not chunk:
                             break
                         total += len(chunk)
-                        limit = manifest.source_size_bytes if artifact.format == "raw" else manifest.source_size_bytes + 64 * 1024 * 1024
+                        limit = source_size_bytes if artifact.format == "raw" else source_size_bytes + 64 * 1024 * 1024
                         if total > limit:
                             raise ImageBrowserError("decoded partition artifact exceeds its safe size limit")
                         output.write(chunk)
@@ -361,8 +365,8 @@ def _prepare_partition_image(manifest, repository, temporary, age_identity_file)
         if total <= 0:
             raise ImageBrowserError("decoded partition artifact is empty")
         if artifact.format == "raw":
-            if total != manifest.source_size_bytes:
-                raise ImageBrowserError("decoded RAW partition size does not match manifest")
+            if total != source_size_bytes:
+                raise ImageBrowserError("decoded RAW partition size does not match manifest geometry")
             os.chmod(partial, 0o600)
             os.replace(partial, staged)
             return staged, "raw"
@@ -379,12 +383,12 @@ def _prepare_partition_image(manifest, repository, temporary, age_identity_file)
             raw_path.unlink()
         fd = os.open(raw_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600)
         with os.fdopen(fd, "wb") as output:
-            output.truncate(manifest.source_size_bytes)
+            output.truncate(source_size_bytes)
             output.flush()
             os.fsync(output.fileno())
         try:
             result = subprocess.run(
-                [executable, "-r", "-F", "-f", "1", "-s", str(partial), "-o", str(raw_path)],
+                [executable, "-r", "--restore_raw_file", "-F", "-f", "1", "-s", str(partial), "-o", str(raw_path)],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                 stderr=subprocess.PIPE, check=False, timeout=6 * 60 * 60,
             )
@@ -393,7 +397,7 @@ def _prepare_partition_image(manifest, repository, temporary, age_identity_file)
         if result.returncode != 0:
             detail = (result.stderr or b"").decode("utf-8", errors="replace").strip()
             raise ImageBrowserError("Partclone filesystem reconstruction failed" + (f": {detail[:512]}" if detail else ""))
-        if os.stat(raw_path, follow_symlinks=False).st_size != manifest.source_size_bytes:
+        if os.stat(raw_path, follow_symlinks=False).st_size != source_size_bytes:
             raise ImageBrowserError("reconstructed Partclone filesystem has an unexpected size")
         partial.unlink(missing_ok=True)
         return raw_path, "raw"
@@ -433,8 +437,29 @@ def browse_image(
     if manifest.image_type == "partition" and partition_index != 0:
         raise ImageBrowserError("standalone partition images use partition index zero")
     path = _guest_path(guest_path)
-    role = "disk-image" if manifest.image_type == "disk" else "partition-image"
-    artifacts = [item for item in manifest.artifacts if item.role == role]
+    bundle_partition = None
+    bundle_size = None
+    if manifest.image_type == "disk":
+        disk_artifacts = [item for item in manifest.artifacts if item.role == "disk-image"]
+        if not disk_artifacts:
+            if partition_index < 1 or partition_index > len(manifest.partitions):
+                raise ImageBrowserError("selected bundle partition does not exist")
+            bundle_partition = manifest.partitions[partition_index - 1]
+            bundle_size = bundle_partition.size_lba * manifest.logical_sector_size
+            partition_id = f"p{bundle_partition.number}"
+            artifacts = [
+                item for item in manifest.artifacts
+                if item.role == "partition-image" and item.partition_id == partition_id
+            ]
+            if len(artifacts) != 1:
+                raise ImageBrowserError("selected bundle partition has no unique payload")
+            role = "partition-image"
+        else:
+            role = "disk-image"
+            artifacts = disk_artifacts
+    else:
+        role = "partition-image"
+        artifacts = [item for item in manifest.artifacts if item.role == role]
     if len(artifacts) != 1:
         raise ImageBrowserError("browsing requires exactly one matching image artifact")
     session_id, session_directory, created_session = _session_directory(
@@ -444,9 +469,14 @@ def browse_image(
     guestfs = None
     download_path = None
     try:
-        if manifest.image_type == "disk":
+        if manifest.image_type == "disk" and bundle_partition is None:
             image_path, image_format = _prepare_image(
                 manifest, repo, session_directory, age_identity_file,
+            )
+        elif manifest.image_type == "disk":
+            image_path, image_format = _prepare_partition_image(
+                manifest, repo, session_directory, age_identity_file,
+                artifact=artifacts[0], expected_size_bytes=bundle_size,
             )
         else:
             image_path, image_format = _prepare_partition_image(
@@ -461,7 +491,7 @@ def browse_image(
         guestfs = guestfs_module.GuestFS(python_return_dict=True)
         guestfs.add_drive_opts(str(image_path), readonly=1, format=image_format)
         guestfs.launch()
-        if manifest.image_type == "disk":
+        if manifest.image_type == "disk" and bundle_partition is None:
             partitions = guestfs.list_partitions()
             if expected_partition_count is not None and len(partitions) != expected_partition_count:
                 raise ImageBrowserError("guest partition enumeration does not match the verified partition table")
@@ -474,6 +504,9 @@ def browse_image(
             else:
                 device = partitions[partition_index - 1]
         else:
+            if bundle_partition is not None and expected_partition_count is not None:
+                if len(manifest.partitions) != expected_partition_count:
+                    raise ImageBrowserError("bundle partition count differs from the verified partition table")
             devices = list(guestfs.list_filesystems())
             if len(devices) != 1:
                 raise ImageBrowserError("standalone partition image must expose exactly one filesystem")
