@@ -43,9 +43,7 @@ def build_shared_answer(
     repository_id: str,
     clients: list[str],
     network_interface: str,
-    transport: str = "multicast",
-    multicast_group: str | None = "239.10.10.10",
-    multicast_port: int | None = 9000,
+    transport: str = "unicast",
     boot_method: str = "iso",
     target_type: str = "disk",
     job_id: str | None = None,
@@ -57,8 +55,8 @@ def build_shared_answer(
         mac, binding = _parse_binding(entry, target_type)
         macs.append(mac)
         bindings[mac] = binding
-    if transport == "multicast" and len(macs) < 2:
-        raise AnswerGenerationError("multicast requires at least two authorized Clients")
+    if transport != "unicast":
+        raise AnswerGenerationError("only unicast transport is supported")
     payload = {
         "schema_version": 1,
         "job_id": job_id or str(uuid4()),
@@ -68,9 +66,7 @@ def build_shared_answer(
         "authorized_clients": macs,
         "network_interface": "auto" if boot_method == "pxe" else network_interface,
         "boot_method": boot_method,
-        "transport": transport,
-        "multicast_group": multicast_group if transport == "multicast" else None,
-        "multicast_port": multicast_port if transport == "multicast" else None,
+        "transport": "unicast",
         "start_policy": "automatic",
         "repository_id": repository_id,
         "target_bindings": bindings,
@@ -125,9 +121,6 @@ def main() -> int:
                         help="one Client binding: MAC=WWN|SERIAL|PARTUUID (PARTUUID required for partition; leave it empty for disk)")
     parser.add_argument("--network-interface", default="enp2s0",
                         help="Server/Live interface for ISO or USB boot (default: enp2s0)")
-    parser.add_argument("--transport", choices=("multicast", "unicast"), default="multicast")
-    parser.add_argument("--multicast-group", default="239.10.10.10")
-    parser.add_argument("--multicast-port", type=int, default=9000)
     parser.add_argument("--boot-method", choices=("iso", "pxe"), default="iso")
     parser.add_argument("--target-type", choices=("disk", "partition"), default="disk")
     parser.add_argument("--output", required=True, help="new shared answer JSON path; never overwritten")
@@ -136,9 +129,6 @@ def main() -> int:
         document = build_shared_answer(
             image_id=args.image_id, repository_id=args.repository_id,
             clients=args.client, network_interface=args.network_interface,
-            transport=args.transport,
-            multicast_group=args.multicast_group,
-            multicast_port=args.multicast_port,
             boot_method=args.boot_method, target_type=args.target_type,
         )
         write_shared_answer(document, args.output)
