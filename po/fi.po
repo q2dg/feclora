@@ -1519,10 +1519,6 @@ msgstr "Paikallisen tilan kysely"
 msgid "local_url_repository_path"
 msgstr "Paikallinen polku / URL / suhteellinen varastopolku"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Ylläpito"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Enimmäiskesto"
@@ -3558,14 +3554,6 @@ msgstr "Järjestelmän yhteenveto"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Levyjen pelastus-, levykuvaus- ja verkkokäyttöönottojärjestelmä"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Avaa root-pääte"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "Pääkäyttäjän päätelaitteen pyyntö lähetetty."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
