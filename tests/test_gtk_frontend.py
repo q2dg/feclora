@@ -892,19 +892,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('confirmation != expected', self.source)
         self.assertIn('image.get("image_type") != expected_type', self.source)
 
-    def test_legacy_p2v_import_and_s3_export_are_available_in_gtk(self):
-        self.assertIn('self.tr("repo_legacy_p2v")', self.source)
-        self.assertIn('def _import_legacy_p2v', self.source)
-        self.assertIn('def _export_legacy_p2v', self.source)
-        self.assertIn('self._submit_p2v_operation("import_p2v"', self.source)
-        self.assertIn('self._submit_p2v_operation("export_p2v_s3"', self.source)
-        self.assertIn('"source_image_id": source_image_id', self.source)
-        self.assertIn('"source_repository_id": sources[source_index - 1]["id"]', self.source)
-        self.assertIn('params["destination_repository_id"]', self.source)
-        self.assertIn('self.p2v_import_repository', self.source)
-        self.assertIn('self.p2v_export_repository', self.source)
-        self.assertIn('self.p2v_result.set_text', self.source)
-
     def test_pxe_answer_s3_repository_selector_includes_configured_s3_without_mount_flags(self):
         start = self.source.index("    def _pxe_answer_s3_repositories")
         end = self.source.index("    def _render_pxe_answer_repositories", start)
@@ -1413,7 +1400,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index("    def _refresh_repositories", start)
         page = self.source[start:end]
         for key in (
-            "repo_status", "repo_legacy_p2v", "repo_management",
+            "repo_status", "repo_management",
             "repo_remote_types", "repo_s3_repositories", "repo_systemd_credentials",
         ):
             self.assertIn(f'self.tr("{key}")', page)
@@ -1437,7 +1424,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_repository_catalog_covers_english_spanish_and_catalan(self):
         from feclora.ui_catalog import MESSAGES
         required = {"repo_description", "repo_status", "repo_querying", "repo_inventory",
-                    "repo_legacy_p2v", "repo_management", "repo_remote_types",
+                    "repo_management", "repo_remote_types",
                     "repo_s3_repositories", "repo_systemd_credentials", "repo_remove_phrase",
                     "repo_save_sshfs", "repo_save_s3", "repo_remove_credential",
                     "repo_s3_required_fields", "remote_job_scp_sshfs_required",
