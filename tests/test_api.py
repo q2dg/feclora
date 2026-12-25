@@ -1495,6 +1495,7 @@ class APITests(unittest.TestCase):
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
                     "confirmation": "ERASE /dev/sda", "compression": "gzip",
                     "network_interface": "enp1s0", "source_address": "192.0.2.20",
+                    "image_encrypt": True,
                 }})
 
     def test_start_client_save_persists_age_encryption_choice(self):
@@ -1530,6 +1531,7 @@ class APITests(unittest.TestCase):
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
                     "confirmation": "READ /dev/sda", "compression": "gzip",
                     "network_interface": "enp1s0", "source_address": "192.0.2.20",
+                    "image_encrypt": True,
                 }})
             request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
         self.assertEqual(result["phase"], "connecting")
