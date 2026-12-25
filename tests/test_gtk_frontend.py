@@ -812,7 +812,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.tr("oplog_do_not_repeat")', render)
 
     def test_network_page_uses_active_profiles_and_validated_ipv4_checkpoint(self):
-        for action in ('"network_connection_profiles"', '"network_devices"', '"apply_network_profile"):
+        for action in ('"network_connection_profiles"', '"network_devices"', '"apply_network_profile"'):
             self.assertIn(action, self.source)
         self.assertIn('ipaddress.IPv4Address(self.network_address.get_text().strip())', self.source)
         self.assertIn('"rollback_timeout": 120', self.source)
