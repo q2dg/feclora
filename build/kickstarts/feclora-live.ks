@@ -100,6 +100,7 @@ nfs-utils
 cifs-utils
 age
 partclone
+udpcast
 ddrescue
 zstd
 lz4
