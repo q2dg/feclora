@@ -18,7 +18,7 @@ Schema version 1 stores:
 
 - A UUID and human-readable name.
 - A manifest filename confined to the configured image repository.
-- A target selector bound to a disk WWN, serial number, or both. Device paths such as /dev/sdX are deliberately not accepted as stable identity.
+- A target selector bound either to a whole-disk WWN/serial or to the parent disk WWN/serial plus the partition PARTUUID. Device paths such as /dev/sdX are deliberately not accepted as stable identity.
 - Execution mode: interactive, confirm, or unattended.
 - Layout policy: preserve or proportional.
 - Mandatory post-write verification.
@@ -58,9 +58,9 @@ workflow exposes this operation. No LV/VG/PV creation, resizing, activation or
 LVM metadata restoration is performed. Deployment-job LV restore remains
 pending.
 
-The profile model and unattended whole-disk executor are implemented in `feclora/storage/restore_profile.py` and `feclora/storage/profile_executor.py`. They strictly validate schema fields, reject duplicate JSON keys and path traversal, match WWN/serial identities, enforce root-owned local authorization and atomically consume single-use authorization immediately before the first write. GTK now creates, lists and explicitly executes single-use profiles through the durable local-operation worker. Profile files, the replay ledger and the operation audit are stored on the selected mounted persistent filesystem repository; root-overlay, root-filesystem and S3 storage are rejected. The boot-time systemd service remains disabled by default. Proportional layout execution remains unsupported for profiles.
+The profile model and unattended disk/partition executor are implemented in `feclora/storage/restore_profile.py` and `feclora/storage/profile_executor.py`. They strictly validate schema fields, reject duplicate JSON keys and path traversal, match whole disks by WWN/serial or partitions by parent WWN/serial plus PARTUUID, enforce root-owned local authorization and atomically consume single-use authorization immediately before the first write. Partition profiles require an existing destination partition; they do not create or resize partitions. Both paths use the normal verified disk or partition restore engine. GTK now creates, lists and explicitly executes single-use profiles through the durable local-operation worker. Profile files, the replay ledger and the operation audit are stored on the selected mounted persistent filesystem repository; root-overlay, root-filesystem and S3 storage are rejected. The boot-time systemd service remains disabled by default. Proportional layout execution remains unsupported for profiles.
 
-## Running an unattended disk restore
+## Running an unattended disk or partition restore
 
 The Live image installs the `feclora-restore-profile` command. For standalone CLI use, store the profile, image repository and audit files on explicitly selected storage available during the Live session. The Live home directory and logs are ephemeral by design. The CLI's local consumption ledger protects that standalone profile invocation. The separate PXE answer-file workflow does not use a consumption ledger.
 Artifact SHA-256 digests provide integrity checks; authenticity relies on the protected local repository and authenticated transport. Unattended profile authorization relies on root ownership and restrictive filesystem permissions.
@@ -76,8 +76,10 @@ timestamps with values collected from the actual target):
   "image_manifest": "golden-image.manifest.json",
   "target": {
     "wwn": "0x5000c50012345678",
-    "serial": "SN-001"
+    "serial": "SN-001",
+    "partuuid": null
   },
+  "target_type": "disk",
   "execution_mode": "unattended",
   "layout_policy": "preserve",
   "verify_after_restore": true,
@@ -97,8 +99,7 @@ mkdir -p /mnt/restore-media/{profiles,trust,images,audit}
 Create the profile as root in a root-owned directory that is not writable by group or other users. The profile is stored with mode 0600.
 
 For images encrypted with the optional age integration, additionally pass `--age-identity` with a protected
-identity file supplied outside the profile. Use a Linux filesystem with POSIX ownership, permissions, locking and hard-link support (for example ext4, XFS or Btrfs); FAT/exFAT volumes may not provide the required semantics. The standalone CLI currently verifies that its consumption ledger and operation journal reside on a dedicated persistent mounted filesystem (not the Live overlay, tmpfs or root filesystem). This CLI constraint does not define the PXE architecture: PXE jobs use the Server's session-scoped journal and never require a persistent Client Live filesystem. It rechecks the WWN and serial immediately
-before writing, after artifact and target preflight. It atomically consumes
+identity file supplied outside the profile. Use a Linux filesystem with POSIX ownership, permissions, locking and hard-link support (for example ext4, XFS or Btrfs); FAT/exFAT volumes may not provide the required semantics. The standalone CLI currently verifies that its consumption ledger and operation journal reside on a dedicated persistent mounted filesystem (not the Live overlay, tmpfs or root filesystem). This CLI constraint does not define the PXE architecture: PXE jobs use the Server's session-scoped journal and never require a persistent Client Live filesystem. For disk profiles it rechecks the WWN and serial; for partition profiles it rechecks the parent WWN/serial and PARTUUID immediately before writing, after artifact and target preflight. It atomically consumes
 the profile ID in the durable ledger at that same pre-write boundary. A consumed profile cannot be replayed from the same persistent
 ledger, including after a reboot, interrupted or failed write. If the ledger
 volume is unavailable, unmounted, corrupt or not writable, execution stops
