@@ -1519,10 +1519,6 @@ msgstr "Helyi állapotlekérdezés"
 msgid "local_url_repository_path"
 msgstr "Helyi útvonal / URL / relatív tárolóútvonal"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Karbantartás"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Maximális időtartam"
@@ -3558,14 +3554,6 @@ msgstr "Rendszerösszegzés"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Lemezmentő, lemezkép-készítő és hálózati telepítő rendszer"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Root terminál megnyitása"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "A terminálkérelem elküldve."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
