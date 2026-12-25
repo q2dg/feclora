@@ -3760,7 +3760,7 @@ class FecloraGTK:
             try:
                 address = ipaddress.IPv4Address(self.network_address.get_text().strip())
                 prefix = int(self.network_prefix.get_text().strip())
-                if not 1 <= prefix <= 32:
+                if not 1 <= prefix <= 30:
                     raise ValueError(self.tr("network_prefix_range_error"))
                 gateway_text = self.network_gateway.get_text().strip()
                 gateway = ipaddress.IPv4Address(gateway_text) if gateway_text else None
@@ -3803,7 +3803,7 @@ class FecloraGTK:
             if page == self._network_page_generation and window == self._page_generation else None,
         )
         self.api.submit(
-            "network_interfaces",
+            "network_devices",
             on_success=lambda response: self._populate_network_interfaces(response)
             if current_generation == self._network_page_generation and current_window_generation == self._page_generation else None,
             on_error=lambda error, page=current_generation, window=current_window_generation: self._network_failed(error, page, window)
