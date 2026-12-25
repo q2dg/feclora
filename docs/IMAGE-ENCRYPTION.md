@@ -12,6 +12,10 @@ Artifact encryption is optional and uses the upstream `age` tools. Feclora does 
 - Private age identities must remain in protected local storage; they are never embedded in an image, manifest, job record or browser request.
 - A missing age executable or recipient inventory blocks only an operation that explicitly selects age encryption. Ordinary unencrypted capture and restore remain available.
 
+## Current format limits
+
+Age is applied to supported image artifacts, not to every container format. The current QCOW2 image path requires an uncompressed, unencrypted QCOW2 container; the legacy standalone `capture_p2v` sidecar workflow also does not support age. This is a known capability gap against the goal of offering age protection for every image-creation format. Do not imply that a QCOW2 image is encrypted merely because the repository or transport is protected.
+
 ## SHA-256 integrity checks
 
 For each artifact, the manifest records its stored byte count and SHA-256 digest. Feclora verifies these values during local image verification, TLS image-set transfer, multicast staging and restore preflight. Compressed and age-encrypted artifacts are also decoded/authenticated as applicable before a destructive restore is allowed to proceed.
