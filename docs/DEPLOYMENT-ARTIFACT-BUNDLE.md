@@ -22,8 +22,8 @@ The output is a versioned bundle with integrity metadata. The ISO, image and alr
 
 1. Build or select a Feclora Live ISO from pinned Fedora/Kickstart/application inputs. Record source revision, Fedora release, architecture, build-tool versions and ISO SHA-256.
 2. Select an existing compatible Feclora disk or partition image. Whole-disk capture supports RAW (with optional compression/encryption) or QCOW2; partition images use the existing partition capture format. The answer target type must match the manifest image type. QCOW2 conversion preserves disk sectors but does not repair guest boot dependencies or prove VM bootability.
-3. Independently generate the single shared schema-v1 answer with `build/generate-shared-answer.py` (or prepare it in the Remote Jobs editor). Supply the image/repository IDs, one `MAC=WWN|SERIAL|PARTUUID` binding per Client (leave PARTUUID empty for whole disks; require it for partitions), boot method and transport settings. The generator validates the `DeploymentJob`, requires at least two Clients for multicast, writes mode 0600 and never overwrites an existing answer.
-4. Select the intended consumer workflow: local deployment, client/server unicast, client/server multicast, or PXE boot. These are consumers of the same answer contract; PXE changes only the Live boot/answer-delivery path. For unattended multicast, all Clients consume the exact same JSON and select their own target binding locally by MAC.
+3. Independently generate the single shared schema-v1 answer with `build/generate-shared-answer.py` (or prepare it in the Remote Jobs editor). Supply the image/repository IDs, one `MAC=WWN|SERIAL|PARTUUID` binding per Client (leave PARTUUID empty for whole disks; require it for partitions), and boot method. Transport is always authenticated unicast. The generator validates the `DeploymentJob`, writes mode 0600 and never overwrites an existing answer.
+4. Select the intended consumer workflow: local deployment, client/server unicast, or PXE boot. These are consumers of the same answer contract; PXE changes only the Live boot/answer-delivery path. All Clients consume the exact same JSON and select their own target binding locally by MAC.
 5. When a bundle is required, pass the already-generated answer file, ISO and image to `build/create-deployment-bundle.py` or the GTK bundle operation. The coordinator revalidates schema, cross-references, sizes and SHA-256 values; it does not generate, rewrite or split the answer.
 6. Stage the bundle in a private temporary directory and publish atomically only after all checks succeed. Never overwrite an existing bundle. Emit a manifest/checksum file identifying the ISO, image artifacts and one shared answer.
 
@@ -31,7 +31,7 @@ The output is a versioned bundle with integrity metadata. The ISO, image and alr
 
 The same Live ISO supports USB/ISO boot and optional PXE boot. PXE only supplies the Live boot path and, where configured, the shared answer locator. It is not a repository proxy. Clients access the configured repository directly through the existing repository manager.
 
-For unattended multicast, every Client downloads and processes the exact same answer JSON. Each Client selects its own target binding locally by MAC, validates the destination, and joins the same authenticated DeploymentJob. The Server starts one multicast transmission only after all authorized Clients are READY. Unicast remains a supported transport. Do not generate per-client answer files or add PXE-specific CA, TLS or credential infrastructure.
+For unattended multi-client restore, every Client downloads and processes the exact same answer JSON. Each Client selects its own target binding locally by MAC, validates the destination, and joins the same authenticated DeploymentJob. The Server starts one independent TLS unicast stream per Client after the readiness policy is met, with bounded concurrency. Do not generate per-client answer files or add PXE-specific CA, TLS or credential infrastructure.
 
 The bundle generator must make answer delivery explicit: either include the shared answer as a removable-media file with a documented import/discovery path, or publish it through the existing Caddy/DHCP answer mechanism. Do not claim that simply placing a JSON file beside an ISO makes firmware or Live discover it automatically.
 
@@ -43,19 +43,19 @@ Already present in source:
 - `build/generate-shared-answer.py` generates and validates one canonical schema-v1 unattended job from explicit Client MAC-to-WWN/serial bindings and transport/boot settings. It is independent of the ISO build and can be used for USB/ISO or PXE boot.
 - Feclora disk/partition image capture, manifest validation and repository publication.
 - Legacy P2V sidecar import/export is not part of the deployment workflow; QCOW2 images use the canonical manifest-backed image pipeline.
-- Shared schema-v1 unattended answer and ISO/USB/PXE Client runtime, including one-job multicast coordination.
+- Shared schema-v1 unattended answer and ISO/USB/PXE Client runtime, including one-job multi-client unicast coordination.
 - A separate recovery-ISO builder and Live boot service that embed an existing image and a target-bound, single-machine recovery answer under `/FECLORA/RECOVERY`, discover the mounted payload at boot and dispatch the guarded restore engine after revalidating target identity. This recovery answer is not the shared schema-v1 `DeploymentJob` used for unattended fleet restore and must not be substituted for it. The coordinated bundle workflow must generate the one shared answer unchanged for every Client, with per-MAC target bindings inside that same document.
 
 Implemented bundle engine and durable GTK operation:
-- `feclora/storage/deployment_bundle.py` assembles an already-built generic Live ISO, an existing Feclora whole-disk image set and one schema-v1 automatic `DeploymentJob` answer. It validates the El Torito boot catalog, manifest, every artifact size/SHA-256, image/job identity, repository reference, destructive confirmation, multicast receiver count and complete MAC-to-target bindings.
+- `feclora/storage/deployment_bundle.py` assembles an already-built generic Live ISO, an existing Feclora whole-disk image set and one schema-v1 automatic `DeploymentJob` answer. It validates the El Torito boot catalog, manifest, every artifact size/SHA-256, image/job identity, repository reference, destructive confirmation, complete MAC-to-target bindings.
 - The builder canonicalizes the shared answer once, copies it byte-identically for every Client, emits a versioned `bundle-manifest.json` with file digests and optional source revision, stages privately, and publishes the completed directory with atomic no-replace rename. Existing output is never overwritten.
 - A GTK imaging operation now accepts the base ISO path, selected mounted filesystem repository, disk image, bundle directory name and the exact shared schema-v1 DeploymentJob JSON. It persists the work through the existing durable local-operation worker. The shared answer can be generated in the existing Remote Jobs editor and copied into this operation with the “Use generated shared answer” control, or pasted manually; the repository/image/job references are checked again by the worker.
 - Automated unit tests cover bundle assembly, cross-reference failures, corrupt artifacts, missing bindings, existing outputs and worker/API validation; execution/CI status must be checked separately.
 
 Intentional tool boundary:
-- The shared-answer generator remains an independent tool. The bundle coordinator and GTK bundle operation consume a previously generated or manually prepared answer. Do not merge these tools into a single wizard or command; keeping generation separate allows the same answer to be consumed by local deployment, unicast, multicast and PXE workflows.
+- The shared-answer generator remains an independent tool. The bundle coordinator and GTK bundle operation consume a previously generated or manually prepared answer. Do not merge these tools into a single wizard or command; keeping generation separate allows the same answer to be consumed by local deployment, unicast and PXE workflows.
 - A supported answer-file import/discovery mechanism for a bundle carried on USB/removable media, or a fully orchestrated publication through the existing answer endpoint.
-- End-to-end integration/fault-injection coverage for interrupted staging, concurrent publication, stale repository/image references and actual multicast deployment.
+- End-to-end integration/fault-injection coverage for interrupted staging, concurrent publication, stale repository/image references and multi-client unicast deployment.
 - The imported native image is now eligible for this builder after its manifest and artifacts pass normal validation. VM boot repair and hypervisor acceptance remain separate.
 
 ## Acceptance criteria
@@ -67,4 +67,4 @@ Intentional tool boundary:
 - Every authorized Client has exactly one stable WWN/serial target binding; no device path is embedded in the answer.
 - Image type and manifest are compatible with the selected restore engine. Legacy standalone P2V QCOW2 bundles are not accepted; use manifest-backed Feclora QCOW2 images.
 - The answer can be delivered through the existing trusted mechanism without new PXE authentication infrastructure.
-- Unit/fault-injection tests cover all validation and publication failure paths. ISO creation, firmware boot, repository-provider behavior and real multi-host multicast remain separate maintainer-run acceptance tests.
+- Unit/fault-injection tests cover all validation and publication failure paths. ISO creation, firmware boot, repository-provider behavior and real multi-host unicast remain separate maintainer-run acceptance tests.
