@@ -1519,10 +1519,6 @@ msgstr "로컬 상태 조회"
 msgid "local_url_repository_path"
 msgstr "로컬 경로 / URL / 저장소 상대 경로"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "유지 관리"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "최대 기간"
@@ -3558,14 +3554,6 @@ msgstr "시스템 요약"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "디스크 복구, 디스크 이미지 및 네트워크 배포 어플라이언스"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "root 터미널 열기"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "터미널 요청을 보냈습니다."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
