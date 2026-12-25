@@ -107,10 +107,10 @@ class DeploymentJobTests(unittest.TestCase):
         payload = valid_job(
             operation="save", target_type="logical_volume",
         )
-        job = DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume"))
+        job = DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume", authorized_clients=["52:54:00:12:34:56"]))
         self.assertEqual(job.transport, "unicast")
         with self.assertRaisesRegex(JobValidationError, "only unicast"):
-            DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume", transport="multicast"))
+            DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume", transport="multicast", authorized_clients=["52:54:00:12:34:56"]))
 
     def test_remote_clone_accepts_partition_target_only(self):
         payload = valid_job(
@@ -247,7 +247,7 @@ class DeploymentJobTests(unittest.TestCase):
                     DeploymentJob.from_dict(valid_job(target_bindings=bindings))
 
     def test_repository_id_is_allowed_for_capture_and_restore_but_not_clone(self):
-        capture = DeploymentJob.from_dict(valid_job(operation="save", repository_id="s3-archive"))
+        capture = DeploymentJob.from_dict(valid_job(operation="save", repository_id="s3-archive", authorized_clients=["52:54:00:12:34:56"]))
         self.assertEqual(capture.repository_id, "s3-archive")
         restore = DeploymentJob.from_dict(valid_job(repository_id="nas-images"))
         self.assertEqual(restore.repository_id, "nas-images")
@@ -338,7 +338,7 @@ class DeploymentJobTests(unittest.TestCase):
 
     def test_post_action_rejects_save_and_unknown_values(self):
         with self.assertRaisesRegex(JobValidationError, "only for restore and clone"):
-            DeploymentJob.from_dict(valid_job(operation="save", post_action="reboot"))
+            DeploymentJob.from_dict(valid_job(operation="save", post_action="reboot", authorized_clients=["52:54:00:12:34:56"]))
         with self.assertRaisesRegex(JobValidationError, "post_action"):
             DeploymentJob.from_dict(valid_job(post_action="shell"))
 
