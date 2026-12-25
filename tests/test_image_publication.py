@@ -46,6 +46,37 @@ class ImagePublicationTests(unittest.TestCase):
             with open(os.path.join(repository, "manifest.json"), "rb") as stream:
                 self.assertEqual(stream.read(), b"manifest")
 
+    def test_fsyncs_each_published_name_before_linking_the_manifest(self):
+        with tempfile.TemporaryDirectory() as repository:
+            stage = os.path.join(repository, ".stage")
+            os.mkdir(stage)
+            for name, payload in (("payload.img", b"image"), ("manifest.json", b"manifest")):
+                with open(os.path.join(stage, name), "wb") as stream:
+                    stream.write(payload)
+
+            events = []
+            real_link = os.link
+            real_fsync = os.fsync
+
+            def observe_link(src, dst, *args, **kwargs):
+                name = os.path.basename(os.fspath(dst))
+                events.append(("link", name))
+                return real_link(src, dst, *args, **kwargs)
+
+            def observe_fsync(fd):
+                events.append(("fsync", fd))
+                return real_fsync(fd)
+
+            with patch("feclora.storage.image_publication.os.link", side_effect=observe_link), patch(
+                "feclora.storage.image_publication.os.fsync", side_effect=observe_fsync,
+            ):
+                publish_image_set(repository, stage, ["payload.img", "manifest.json"])
+
+            payload_link = events.index(("link", "payload.img"))
+            manifest_link = events.index(("link", "manifest.json"))
+            self.assertTrue(any(event[0] == "fsync" for event in events[payload_link + 1:manifest_link]))
+            self.assertTrue(any(event[0] == "fsync" for event in events[manifest_link + 1:]))
+
     def test_collision_rolls_back_only_links_created_by_this_attempt(self):
         with tempfile.TemporaryDirectory() as repository:
             stage = os.path.join(repository, ".stage")
