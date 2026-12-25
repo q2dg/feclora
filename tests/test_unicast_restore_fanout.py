@@ -4,7 +4,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from feclora.deployment.control import DeploymentControlServer
+from feclora.deployment.control import DeploymentControlError, DeploymentControlServer
 from feclora.deployment.coordinator import ClientState
 
 
