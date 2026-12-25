@@ -465,14 +465,20 @@ class ClientDeploymentService:
                         or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,15}", network_interface)
                         or (source_address is not None and not isinstance(source_address, str))):
                     raise ClientJobServiceError("selected Client interface/source address is invalid")
-                if source_address is not None:
-                    from feclora.network.interface_discovery import discover_interface_addresses
-                    try:
-                        current_addresses = discover_interface_addresses(network_interface)
-                    except Exception as exc:
-                        raise ClientJobServiceError(f"selected Client interface is unavailable: {exc}") from exc
-                    if source_address not in {item.address for item in current_addresses}:
-                        raise ClientJobServiceError("selected Client source address is no longer assigned to its interface")
+                from feclora.network.interface_discovery import discover_interface_addresses
+                try:
+                    current_addresses = discover_interface_addresses(network_interface)
+                except Exception as exc:
+                    raise ClientJobServiceError(f"selected Client interface is unavailable: {exc}") from exc
+                available_addresses = {item.address for item in current_addresses}
+                if source_address is None:
+                    if len(available_addresses) != 1:
+                        raise ClientJobServiceError(
+                            "selected Client interface must have exactly one address unless a source address is specified"
+                        )
+                    source_address = next(iter(available_addresses))
+                elif source_address not in available_addresses:
+                    raise ClientJobServiceError("selected Client source address is no longer assigned to its interface")
             config_path = os.environ.get("FECLORA_CLIENT_CONFIG", "/etc/feclora/deployment-client.json")
             config = load_client_runtime_config(config_path)
             context = create_tls_context("client", ca_file=config.ca_file)
