@@ -127,6 +127,12 @@ class PartitionRestoreTests(unittest.TestCase):
         with open(self.manifest, "w", encoding="utf-8") as stream:
             json.dump(manifest, stream)
 
+    def test_pre_write_callback_runs_after_preflight_before_writer(self):
+        def authorize():
+            self.assertEqual(self.calls, [])
+        self.restore(pre_write_callback=authorize)
+        self.assertTrue(self.calls)
+
     def test_btrfs_restore_rejects_multi_device_image_before_writer(self):
         self.write_btrfs_manifest(device_count=2)
         with self.assertRaisesRegex(PartitionRestoreError, "single-device"):
