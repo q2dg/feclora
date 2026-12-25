@@ -22,8 +22,6 @@ def make_job(**changes):
         ],
         "network_interface": "enp1s0",
         "transport": "unicast",
-        "multicast_group": None,
-        "multicast_port": None,
         "start_policy": "manual",
         "expected_clients": None,
         "start_deadline": None,
@@ -103,8 +101,7 @@ class DeploymentCoordinatorTests(unittest.TestCase):
     def test_automatic_policy_arms_only_after_every_authorized_client_is_ready(self):
         coordinator = DeploymentCoordinator(make_job(
             boot_method="iso", confirm_destructive=True,
-            network_interface="enp1s0", transport="multicast",
-            multicast_group="239.10.10.10", multicast_port=5000,
+            network_interface="enp1s0", transport="unicast",
             repository_id="nas-images", start_policy="automatic",
             target_bindings={
                 "52:54:00:12:34:56": {"wwn": "wwn-1", "serial": None},
@@ -123,12 +120,11 @@ class DeploymentCoordinatorTests(unittest.TestCase):
         self.assertEqual(coordinator.state, JobState.ARMED)
 
 
-    def test_automatic_multicast_does_not_start_if_an_authorized_client_disconnects(self):
+    def test_automatic_unicast_does_not_start_if_an_authorized_client_disconnects(self):
         first, second = "52:54:00:12:34:56", "52:54:00:12:34:57"
         coordinator = DeploymentCoordinator(make_job(
             boot_method="iso", confirm_destructive=True,
-            network_interface="enp1s0", transport="multicast",
-            multicast_group="239.10.10.10", multicast_port=5000,
+            network_interface="enp1s0", transport="unicast",
             repository_id="nas-images", start_policy="automatic",
             target_bindings={
                 first: {"wwn": "wwn-1", "serial": None},
