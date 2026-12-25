@@ -178,22 +178,18 @@ class FecloraGTK:
         header = Adw.HeaderBar()
         self.window_title = Adw.WindowTitle.new(title, subtitle)
         header.set_title_widget(self.window_title)
-        self.back_button = Gtk.Button.new_from_icon_name("go-previous-symbolic")
-        self.back_button.set_tooltip_text(self.tr("back_to_navigation"))
-        self.back_button.connect("clicked", self._show_navigation_sidebar)
-        header.pack_start(self.back_button)
-        self.back_button.set_visible(False)
+        if hasattr(self, "navigation_dropdown"):
+            header.pack_start(self.navigation_dropdown)
         toolbar.add_top_bar(header)
         toolbar.set_content(content)
         self.toast_overlay.set_child(toolbar)
 
-    def _show_navigation_sidebar(self, _button: Gtk.Button) -> None:
-        if hasattr(self, "navigation_split"):
-            self.navigation_split.set_show_content(False)
-
-    def _navigation_split_collapsed(self, split: Adw.NavigationSplitView, _param: Any) -> None:
-        if hasattr(self, "back_button"):
-            self.back_button.set_visible(split.get_collapsed())
+    def _navigation_dropdown_changed(self, dropdown: Gtk.DropDown, _param: Any) -> None:
+        if getattr(self, "_navigation_selection_sync", False):
+            return
+        selected = dropdown.get_selected()
+        if selected < len(self.navigation_page_ids):
+            self._select_page(None, self.navigation_page_ids[selected])
 
     def _show_welcome(self) -> None:
         self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1
@@ -316,21 +312,12 @@ class FecloraGTK:
         self.status.set_text(f"{self.tr('apply_error')} {error}")
 
     def _show_navigation(self) -> None:
-        sidebar = self._box(Gtk.Orientation.VERTICAL, 8)
-        sidebar.add_css_class("navigation-sidebar")
-        sidebar.set_size_request(280, -1)
-        sidebar.set_margin_top(24)
-        sidebar.set_margin_start(12)
-        sidebar.set_margin_end(12)
-        brand = Gtk.Label(label="FECLORA")
-        brand.add_css_class("title-2")
-        sidebar.append(brand)
-
         content = self._box(Gtk.Orientation.VERTICAL, 16)
         content.set_hexpand(True)
-        content.set_margin_top(32)
-        content.set_margin_start(32)
-        content.set_margin_end(32)
+        content.set_margin_top(24)
+        content.set_margin_start(24)
+        content.set_margin_end(24)
+        content.set_margin_bottom(24)
         self.page_title = Gtk.Label(label=self.tr("overview"), xalign=0)
         self.page_title.add_css_class("title-1")
         content.append(self.page_title)
@@ -345,34 +332,14 @@ class FecloraGTK:
         page_scroller.set_child(self.page_body)
         content.append(page_scroller)
 
-        navigation_group = Adw.PreferencesGroup(title=self.tr("sections"))
-        sidebar.append(navigation_group)
-        self.navigation_rows: dict[str, Adw.ActionRow] = {}
-        self.navigation_icons: dict[str, Gtk.Image] = {}
-        for page_id, _label in PAGES:
-            row = Adw.ActionRow(title=self.tr(PAGE_MESSAGE_KEYS[page_id]))
-            icon = Gtk.Image.new_from_icon_name("go-next-symbolic")
-            row.add_prefix(icon)
-            row.set_activatable(True)
-            row.add_css_class("navigation-row")
-            row.connect("activated", self._select_page, page_id)
-            navigation_group.add(row)
-            self.navigation_rows[page_id] = row
-            self.navigation_icons[page_id] = icon
-
-        sidebar_scroller = Gtk.ScrolledWindow()
-        sidebar_scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        sidebar_scroller.set_child(sidebar)
-        self.navigation_split = Adw.NavigationSplitView()
-        self.navigation_split.set_sidebar(Adw.NavigationPage.new(sidebar_scroller, "Feclora"))
-        self.navigation_split.set_content(Adw.NavigationPage.new(content, self.tr("overview")))
-        self.navigation_split.set_min_sidebar_width(220)
-        self.navigation_split.set_max_sidebar_width(320)
-        self.navigation_split.set_sidebar_width_fraction(0.25)
-        self.navigation_split.set_vexpand(True)
-        self.navigation_split.connect("notify::collapsed", self._navigation_split_collapsed)
-        self._present_content(self.navigation_split, "Feclora", self.tr("overview"))
-        self._navigation_split_collapsed(self.navigation_split, None)
+        self.navigation_page_ids = [page_id for page_id, _label in PAGES]
+        self._navigation_selection_sync = False
+        self.navigation_dropdown = Gtk.DropDown.new_from_strings([
+            self.tr(PAGE_MESSAGE_KEYS[page_id]) for page_id in self.navigation_page_ids
+        ])
+        self.navigation_dropdown.set_selected(self.navigation_page_ids.index("overview"))
+        self.navigation_dropdown.connect("notify::selected", self._navigation_dropdown_changed)
+        self._present_content(content, "Feclora", self.tr("overview"))
         self._select_page(None, "overview")
 
     def _open_operation_workflow(self, _button: Gtk.Button, operation_id: str) -> None:
@@ -400,22 +367,17 @@ class FecloraGTK:
 
     def _select_page(self, _row: Gtk.Widget | None, page_id: str) -> None:
         self._page_generation = getattr(self, "_page_generation", 0) + 1
-        for navigation_id, row in self.navigation_rows.items():
-            selected = navigation_id == page_id
-            row.set_subtitle(self.tr("current_page") if selected else "")
-            icon = self.navigation_icons[navigation_id]
-            icon.set_from_icon_name("emblem-ok-symbolic" if selected else "go-next-symbolic")
+        if hasattr(self, "navigation_dropdown"):
+            self._navigation_selection_sync = True
+            try:
+                self.navigation_dropdown.set_selected(self.navigation_page_ids.index(page_id))
+            finally:
+                self._navigation_selection_sync = False
         self._clear_page()
         page_title = self.tr(PAGE_MESSAGE_KEYS[page_id])
         self.page_title.set_text(page_title)
         if hasattr(self, "window_title"):
             self.window_title.set_title(page_title)
-        if hasattr(self, "navigation_split") and self.navigation_split.get_collapsed():
-            self.navigation_split.set_show_content(True)
-        if hasattr(self, "navigation_split"):
-            content_page = self.navigation_split.get_content()
-            if content_page is not None:
-                content_page.set_title(page_title)
         if page_id == "overview":
             self.page_description.set_text(self.tr("overview_description"))
 
