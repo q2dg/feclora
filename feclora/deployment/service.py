@@ -26,10 +26,8 @@ from feclora.deployment.coordinator import ClientState, DeploymentCoordinator, J
 from feclora.deployment.job import DeploymentJob
 from feclora.deployment.journal import DeploymentJournal
 from feclora.deployment.local_control import LocalControlServer
-from feclora.deployment.multicast_runtime import udpcast_config_for_job
 from feclora.deployment.runtime_config import load_server_runtime_config
 from feclora.network.firewall import PXEFirewall
-from feclora.network.multicast_preflight import inspect_multicast_interface
 from feclora.network.remote_clone_protocol import create_tls_context
 from feclora.network.pxe_service import PXEServiceManager
 
@@ -267,19 +265,6 @@ class DeploymentService:
                 raise DeploymentServiceError(f"cannot validate the job's Server interface: {exc}") from exc
             if self.config.bind_address not in {item.address for item in interface_addresses}:
                 raise DeploymentServiceError("configured Server bind address is not assigned to the job interface")
-        if self.job.transport == "multicast" and (
-            self.job.operation not in {"restore", "clone"} or len(self.job.authorized_clients) < 2
-        ):
-            raise DeploymentServiceError(
-                "persistent multicast service requires a multi-Client restore or physical clone job"
-            )
-        if self.job.transport == "multicast":
-            try:
-                inspect_multicast_interface(
-                    self.server_interface, self.job.multicast_group, role="sender",
-                )
-            except Exception as exc:
-                raise DeploymentServiceError(f"multicast Server interface preflight failed: {exc}") from exc
         self.repository_path = self.config.repository
         self._s3_repository_id = None
         self._s3_manager = None
@@ -446,19 +431,6 @@ class DeploymentService:
             "last_error": self._last_error,
             "automatic_resume": False,
         }
-        if self.job.transport == "multicast":
-            try:
-                preflight = inspect_multicast_interface(
-                    self.server_interface, self.job.multicast_group, role="sender",
-                )
-                result["multicast_preflight"] = {
-                    "interface": preflight.interface,
-                    "ipv4_address": preflight.ipv4_address,
-                    "route_interface": preflight.route_interface,
-                    "warnings": list(preflight.warnings),
-                }
-            except Exception as exc:
-                result["multicast_preflight"] = {"error": str(exc)}
         return result
 
     def _handle_ipc(self, action: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -475,30 +447,9 @@ class DeploymentService:
             if self.job.operation == "clone":
                 if not self.job.source_device:
                     raise DeploymentServiceError("clone source device is unavailable")
-                if self.job.transport == "multicast":
-                    required = (
-                        f"ARM PHYSICAL MULTICAST {self.job.job_id} "
-                        f"FROM {self.job.source_device} IGMP-VERIFIED"
-                    )
-                else:
-                    required = f"ARM {self.job.job_id} AND READ {self.job.source_device}"
-            else:
-                required = (
-                    "ARM MULTICAST " + self.job.job_id + " IGMP-VERIFIED"
-                    if self.job.transport == "multicast"
-                    else "ARM " + self.job.job_id
-                )
+                required = f"ARM {self.job.job_id} AND READ {self.job.source_device}"
             if confirmation != required:
                 raise DeploymentServiceError("arm confirmation does not match the exact job-specific phrase")
-            if self.job.transport == "multicast":
-                try:
-                    preflight = inspect_multicast_interface(
-                        self.server_interface, self.job.multicast_group, role="sender",
-                    )
-                except Exception as exc:
-                    raise DeploymentServiceError(f"multicast Server interface preflight failed: {exc}") from exc
-                if preflight.route_interface != self.server_interface:
-                    raise DeploymentServiceError("multicast route does not use the selected deployment interface")
             with self._worker_lock:
                 if self._stop_event.is_set():
                     raise DeploymentServiceError("service shutdown has begun; refusing to arm a new storage operation")
@@ -574,14 +525,7 @@ class DeploymentService:
     def _run_job(self) -> None:
         self._last_error = None
         try:
-            if self.job.operation == "clone" and self.job.transport == "multicast":
-                udpcast = udpcast_config_for_job(
-                    self.job, min_receivers=len(self.job.authorized_clients), network_interface=self.server_interface,
-                )
-                self.control.run_physical_multicast_clone_job(
-                    udpcast_config=udpcast,
-                )
-            elif self.job.operation == "clone":
+            if self.job.operation == "clone":
                 self.control.run_remote_clone_job(
                     operation_log_path="/var/lib/feclora/operations.jsonl",
                 )
