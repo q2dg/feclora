@@ -213,7 +213,8 @@ def capture_disk_bundle(
             stage, table_name, __import__("io").BytesIO(table_text.encode("utf-8")),
             role="partition-table", image_format="raw",
         )
-        table_artifact = protect(table_artifact)
+        # Keep the small partition-table metadata plaintext so layout preview
+        # can verify the bundle without requiring a decryption identity.
         artifacts.append(table_artifact)
         names.append(table_artifact.filename)
 
