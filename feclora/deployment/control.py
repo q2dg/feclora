@@ -772,6 +772,73 @@ class DeploymentControlServer:
             pass
         return self.collect_results(timeout=result_timeout)
 
+    def run_unicast_restore_job(
+        self,
+        repository: str,
+        manifest_path: str,
+        *,
+        result_timeout: float = 86400,
+        max_concurrent_transfers: int = 4,
+    ) -> dict[str, str]:
+        """Restore one image to multiple READY Clients using independent unicast streams.
+
+        The concurrency limit bounds simultaneous repository reads and network
+        senders. Every Client has its own TLS session and terminal result; a
+        failed transfer does not cancel the other Clients.
+        """
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        job = self.coordinator.job
+        if job.transport != "unicast" or job.operation != "restore":
+            raise DeploymentControlError("unicast restore runtime requires a unicast restore job")
+        if not manifest_path:
+            raise DeploymentControlError("restore job requires an image manifest path")
+        if (isinstance(max_concurrent_transfers, bool)
+                or not isinstance(max_concurrent_transfers, int)
+                or not 1 <= max_concurrent_transfers <= 32):
+            raise DeploymentControlError("max_concurrent_transfers must be between 1 and 32")
+        clients = [
+            item for item in self.coordinator.clients()
+            if item.state is ClientState.READY
+        ]
+        if len(clients) < job.minimum_ready_clients:
+            raise DeploymentControlError(
+                f"unicast restore requires at least {job.minimum_ready_clients} READY Client(s)"
+            )
+        if any(not job.authorizes_client(item.mac_address) for item in clients):
+            raise DeploymentControlError("unicast restore includes a Client outside the job allowlist")
+
+        started = self.arm_and_start()
+        if not started:
+            return self.collect_results(timeout=result_timeout)
+        with self._lock:
+            unavailable = [
+                mac for mac in started
+                if self._sessions.get(mac) is None
+            ]
+        for mac in unavailable:
+            self._record_transfer_failure(mac, "unicast restore control session is unavailable")
+
+        active = [mac for mac in started if mac not in unavailable]
+        if active:
+            workers = min(max_concurrent_transfers, len(active))
+            with ThreadPoolExecutor(
+                max_workers=workers, thread_name_prefix="feclora-unicast-restore",
+            ) as pool:
+                futures = {
+                    pool.submit(self.send_restore_image, mac, repository, manifest_path): mac
+                    for mac in active
+                }
+                for future in as_completed(futures):
+                    mac = futures[future]
+                    try:
+                        future.result()
+                    except (DeploymentControlError, ImageTransferError, OSError):
+                        # send_restore_image records the per-Client terminal failure.
+                        # Keep processing the remaining independent unicast streams.
+                        pass
+        return self.collect_results(timeout=result_timeout)
+
     def run_remote_clone_job(
         self,
         *,
