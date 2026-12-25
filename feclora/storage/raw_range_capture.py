@@ -14,7 +14,6 @@ from .capture import _is_block_device
 from .image_manifest import ImageArtifact
 from .privilege import PrivilegeError, privileged_argv
 from .process_control import stop_process
-from .process_diagnostics import process_diagnostic_category
 from .source_safety import SourceSafetyError, check_capture_source_safe
 
 
@@ -90,6 +89,9 @@ def capture_raw_disk_range(
         raise RawRangeCaptureError("artifact repository must be a real directory")
 
     process = None
+    published_path = os.path.join(repo, filename)
+    published_identity = None
+    succeeded = False
     stderr = tempfile.TemporaryFile(mode="w+b")
     try:
         try:
@@ -127,6 +129,13 @@ def capture_raw_disk_range(
             raise RawRangeCaptureError(f"could not store raw range: {exc}") from exc
         finally:
             process.stdout.close()
+        try:
+            published = os.lstat(published_path)
+        except OSError as exc:
+            raise RawRangeCaptureError("dd output artifact was not published") from exc
+        if not stat.S_ISREG(published.st_mode):
+            raise RawRangeCaptureError("dd output artifact is not a regular file")
+        published_identity = (published.st_dev, published.st_ino)
         return_code = process.wait()
         if return_code != 0:
             stderr.seek(0, os.SEEK_END)
@@ -140,6 +149,7 @@ def capture_raw_disk_range(
             raise RawRangeCaptureError(
                 f"raw range size mismatch: expected {source_length_bytes}, read {counted.bytes_read}"
             )
+        succeeded = True
         return artifact
     except RawRangeCaptureError:
         raise
@@ -148,3 +158,10 @@ def capture_raw_disk_range(
     finally:
         stop_process(process)
         stderr.close()
+        if not succeeded and published_identity is not None:
+            try:
+                current = os.lstat(published_path)
+                if (current.st_dev, current.st_ino) == published_identity:
+                    os.unlink(published_path)
+            except OSError:
+                pass
