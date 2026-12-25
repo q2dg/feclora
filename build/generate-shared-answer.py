@@ -14,6 +14,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from feclora.deployment.job import DeploymentJob, JobValidationError
+from feclora.deployment.job_builder import multicast_network_settings
 
 
 class AnswerGenerationError(ValueError):
@@ -45,6 +46,7 @@ def build_shared_answer(
     network_interface: str,
     boot_method: str = "iso",
     target_type: str = "disk",
+    transport: str = "unicast",
     job_id: str | None = None,
 ) -> str:
     """Validate a Client cohort and return its canonical unattended answer."""
@@ -63,12 +65,14 @@ def build_shared_answer(
         "authorized_clients": macs,
         "network_interface": "auto" if boot_method == "pxe" else network_interface,
         "boot_method": boot_method,
-        "transport": "unicast",
+        "transport": transport,
         "start_policy": "automatic",
         "repository_id": repository_id,
         "target_bindings": bindings,
         "confirm_destructive": True,
     }
+    if transport == "multicast":
+        payload.update(multicast_network_settings(payload["job_id"]))
     try:
         job = DeploymentJob.from_dict(payload)
     except JobValidationError as exc:
@@ -115,6 +119,7 @@ def main() -> int:
                         help="Server/Live interface for ISO or USB boot (default: enp2s0)")
     parser.add_argument("--boot-method", choices=("iso", "pxe"), default="iso")
     parser.add_argument("--target-type", choices=("disk", "partition"), default="disk")
+    parser.add_argument("--transport", choices=("unicast", "multicast"), default="unicast")
     parser.add_argument("--output", required=True, help="new shared answer JSON path; never overwritten")
     args = parser.parse_args()
     try:
@@ -122,6 +127,7 @@ def main() -> int:
             image_id=args.image_id, repository_id=args.repository_id,
             clients=args.client, network_interface=args.network_interface,
             boot_method=args.boot_method, target_type=args.target_type,
+            transport=args.transport,
         )
         write_shared_answer(document, args.output)
     except (AnswerGenerationError, OSError) as exc:
