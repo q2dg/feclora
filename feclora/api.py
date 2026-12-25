@@ -3148,7 +3148,7 @@ def _read_client_job_status(job_id: str) -> dict[str, Any]:
 
 def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     required = {"host", "job_id", "device_path", "confirmation", "compression"}
-    optional = {"network_interface", "source_address", "igmp_confirmed", "image_encrypt"}
+    optional = {"network_interface", "source_address", "image_encrypt"}
     if not required.issubset(params) or set(params) - required - optional:
         raise APIError("start_client_job requires host, job_id, device_path, confirmation and compression, with optional network and per-image security choices")
     image_encrypt = params.get("image_encrypt", False)
@@ -3170,30 +3170,8 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
         config = load_client_runtime_config("/etc/feclora/deployment-client.json")
         if not config.age_recipients_file or not os.path.isfile(config.age_recipients_file) or not shutil.which("age"):
             raise APIError("age encryption was selected but this Client has no usable age recipient inventory or age executable")
-    igmp_confirmed = params.get("igmp_confirmed", False)
-    multicast_preflight = None
-    if job["transport"] == "unicast" and (network_interface is None or source_address is None):
+    if network_interface is None or source_address is None:
         raise APIError("unicast Client jobs require a selected interface and source IPv4 address")
-    if job["transport"] == "multicast":
-        if igmp_confirmed is not True:
-            raise APIError("explicitly confirm IGMP snooping and an active querier on the deployment VLAN")
-        if job["operation"] not in {"restore", "clone"}:
-            raise APIError("multicast Client execution supports image restore or whole-disk physical clone only")
-        if job["operation"] == "clone" and job.get("target_type") != "disk":
-            raise APIError("multicast physical clone requires a whole-disk target")
-        if not isinstance(network_interface, str) or network_interface not in {
-            name for _index, name in socket.if_nameindex()
-        }:
-            raise APIError("select a local multicast receive interface")
-        from feclora.network.multicast_preflight import inspect_multicast_interface
-        try:
-            multicast_preflight = inspect_multicast_interface(
-                network_interface, job["multicast_group"], role="receiver",
-            )
-        except Exception as exc:
-            raise APIError(f"multicast receive interface preflight failed: {exc}") from exc
-    elif igmp_confirmed is not False:
-        raise APIError("IGMP acknowledgement is only valid for multicast Client jobs")
     device_path = params["device_path"]
     confirmation = params["confirmation"]
     compression = params["compression"]
@@ -3278,7 +3256,7 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
         "schema_version": 1, "job_id": params["job_id"], "host": inspection["host"],
         "device_path": device_path, "confirmation": confirmation,
         "compression": compression, "network_interface": network_interface,
-        "source_address": source_address, "igmp_confirmed": igmp_confirmed,
+        "source_address": source_address,
         "image_encrypt": image_encrypt,
     })
     unit = "feclora-client@" + params["job_id"] + ".service"
@@ -3306,13 +3284,7 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     while time.monotonic() < deadline:
         try:
             status = _client_job_status({"job_id": params["job_id"]})
-            if multicast_preflight is not None:
-                status["multicast_preflight"] = {
-                    "interface": multicast_preflight.interface,
-                    "ipv4_address": multicast_preflight.ipv4_address,
-                    "warnings": list(multicast_preflight.warnings),
-                }
-            return status
+        return status
         except APIError as exc:
             last_error = exc
             time.sleep(0.1)
@@ -3690,8 +3662,6 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         pass
     elif job.network_interface not in {name for _, name in socket.if_nameindex()}:
         raise APIError("selected network interface does not exist")
-    if job.transport == "multicast" and job.operation not in {"restore", "clone"}:
-        raise APIError("multicast transport supports restore or whole-disk physical clone only")
     if job.operation == "save":
         if job.repository_id is None:
             existing_ids = {item["image_id"] for item in _images()}
@@ -3725,20 +3695,6 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
             check_capture_source_safe(source)
         except (SourceSafetyError, OSError) as exc:
             raise APIError(f"clone source {job.target_type} is unsafe or in use: {exc}") from exc
-        if job.transport == "multicast":
-            try:
-                from feclora.network.physical_multicast import build_physical_device_record
-                source_identity = build_physical_device_record(matches[0])
-                job = replace(
-                    job,
-                    source_identity_json=json.dumps(
-                        source_identity, sort_keys=True, separators=(",", ":"), allow_nan=False,
-                    ),
-                )
-            except Exception as exc:
-                raise APIError(
-                    f"physical multicast source lacks a complete stable kernel identity: {exc}"
-                ) from exc
     else:
         remote_image = None
         manifest = None
@@ -3760,8 +3716,6 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
                     expected_type = "disk" if job.target_type == "disk" else "partition"
                     if remote_image["image_type"] != expected_type:
                         raise APIError(f"selected image is not a {expected_type} image")
-                    if job.transport == "multicast":
-                        job = replace(job, staging_required_bytes=remote_image["artifact_bytes"])
                 except APIError:
                     raise
                 except Exception as exc:
@@ -3785,11 +3739,6 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
                 expected_type = "disk" if job.target_type == "disk" else "partition"
                 if manifest.image_type != expected_type:
                     raise APIError(f"selected image is not a {expected_type} image")
-                if job.transport == "multicast":
-                    job = replace(
-                        job,
-                        staging_required_bytes=sum(item.size_bytes for item in manifest.artifacts),
-                    )
             except APIError:
                 raise
             except Exception as exc:
