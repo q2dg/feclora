@@ -3969,9 +3969,23 @@ class FecloraGTK:
 
     def _populate_profile_inventory(self, inventory: dict[str, Any]) -> None:
         self.profile_inventory_devices = self._flatten_devices(inventory.get("devices"))
-        disks = [item for item in self.profile_inventory_devices if item.get("type") == "disk" and (item.get("wwn") or item.get("serial"))]
-        self.profile_target_devices = disks
-        labels = [f"{item.get('path')} · {item.get('model') or self.tr('profile_disk')} · {item.get('wwn') or item.get('serial')}" for item in disks]
+        targets = []
+        labels = []
+        for disk in inventory.get("devices", []):
+            if not isinstance(disk, dict) or disk.get("type") != "disk":
+                continue
+            if disk.get("wwn") or disk.get("serial"):
+                targets.append(disk)
+                labels.append(f"{disk.get('path')} · {disk.get('model') or self.tr('profile_disk')} · {disk.get('wwn') or disk.get('serial')}")
+            for partition in disk.get("children", []):
+                if (isinstance(partition, dict) and partition.get("type") == "part"
+                        and partition.get("partuuid") and (disk.get("wwn") or disk.get("serial"))):
+                    targets.append({
+                        **partition, "parent_wwn": disk.get("wwn"),
+                        "parent_serial": disk.get("serial"),
+                    })
+                    labels.append(f"{partition.get('path')} · PARTUUID {partition.get('partuuid')} · {disk.get('path')}")
+        self.profile_target_devices = targets
         self.profile_target.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_stable_disks")]))
         self.profile_target.set_selected(0)
 
@@ -4018,7 +4032,7 @@ class FecloraGTK:
         )
 
     def _populate_profile_images(self, result: dict[str, Any]) -> None:
-        self.profile_images = [item for item in result.get("images", []) if isinstance(item, dict) and item.get("image_type") == "disk" and item.get("image_format") == "raw" and item.get("image_id")]
+        self.profile_images = [item for item in result.get("images", []) if isinstance(item, dict) and item.get("image_type") in {"disk", "partition"} and item.get("image_format") == "raw" and item.get("image_id")]
         labels = [str(item["image_id"]) + " · " + str(item.get("source_size_bytes", 0)) + " bytes" for item in self.profile_images]
         self.profile_image.set_model(Gtk.StringList.new(labels or [self.tr("profile_no_raw_images")]))
         self.profile_image.set_selected(0)
@@ -4054,7 +4068,9 @@ class FecloraGTK:
             return
         params = {
             "name": name, "image_id": self.profile_images[image_index]["image_id"],
-            "target_wwn": target.get("wwn"), "target_serial": target.get("serial"),
+            "target_wwn": target.get("parent_wwn", target.get("wwn")),
+            "target_serial": target.get("parent_serial", target.get("serial")),
+            "target_partuuid": target.get("partuuid") if target.get("type") == "part" else None,
             "expires_at": expiry.isoformat(), "repository_id": repository["id"],
         }
         self.profile_result.set_text(self.tr("profile_saving"))
