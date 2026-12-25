@@ -543,7 +543,6 @@ def _start_shared_deployment_job(
             "confirmation": None,
             "compression": "none",
             "network_interface": None,
-            "igmp_confirmed": False,
             "image_encrypt": False,
             "image_sign": False,
             "unattended": True,
