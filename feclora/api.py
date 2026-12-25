@@ -642,6 +642,40 @@ def _filesystem_images(
                 artifact.encryption == "age" for artifact in manifest.artifacts
             ), "artifact_count": len(manifest.artifacts),
         })
+    for name in names:
+        if not name.endswith(".p2v.json"):
+            continue
+        metadata_path = path / name
+        try:
+            info = os.lstat(metadata_path)
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid():
+                continue
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+            image_id = name[:-len(".p2v.json")]
+            qcow2_path = path / f"{image_id}.qcow2"
+            qcow2_info = os.lstat(qcow2_path)
+            if (metadata.get("schema_version") != 1 or metadata.get("image_id") != image_id
+                    or metadata.get("format") != "qcow2" or metadata.get("verified") is not True
+                    or not stat.S_ISREG(qcow2_info.st_mode) or qcow2_info.st_uid != os.geteuid()
+                    or qcow2_info.st_size != metadata.get("file_size_bytes")):
+                continue
+            digest = hashlib.sha256()
+            with qcow2_path.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(chunk)
+            if digest.hexdigest() != metadata.get("qcow2_sha256"):
+                continue
+            items.append({
+                "image_id": image_id, "image_type": "virtual_disk", "format": "qcow2",
+                "source_size_bytes": metadata.get("virtual_size_bytes"),
+                "logical_sector_size": metadata.get("logical_sector_size"),
+                "importable": (not isinstance(metadata.get("logical_sector_size"), bool)
+                               and metadata.get("logical_sector_size") in {512, 4096}),
+                "artifact_bytes": metadata.get("file_size_bytes"), "artifact_count": 1,
+                "encrypted": False, "verified": True,
+            })
+        except (OSError, UnicodeError, ValueError, TypeError):
+            continue
     return items
 
 
