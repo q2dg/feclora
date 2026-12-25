@@ -4228,7 +4228,9 @@ def _create_restore_profile(params: dict[str, Any]) -> dict[str, Any]:
                         or (serial is not None and parent.get("serial") != serial)):
                     continue
                 for partition in parent.get("children", []):
-                    if isinstance(partition, dict) and partition.get("type") == "part" and partition.get("partuuid", "").lower() == partuuid.lower():
+                    if (isinstance(partition, dict) and partition.get("type") == "part"
+                            and isinstance(partition.get("partuuid"), str)
+                            and partition["partuuid"].lower() == partuuid.lower()):
                         matches.append((parent, partition))
         if len(matches) != 1:
             raise APIError(f"stable target selector must match exactly one detected {target_type}")
