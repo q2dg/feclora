@@ -1519,10 +1519,6 @@ msgstr "Dotaz na místní stav"
 msgid "local_url_repository_path"
 msgstr "Místní cesta / URL / relativní cesta v úložišti"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Údržba"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Maximální doba"
@@ -3558,14 +3554,6 @@ msgstr "Souhrn systému"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Záchranné zařízení pro obrazy disků a síťové nasazení"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Otevřít terminál root"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "Požadavek na terminál byl odeslán."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
