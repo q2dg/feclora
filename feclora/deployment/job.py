@@ -254,6 +254,9 @@ class DeploymentJob:
         if bindings and (operation != "restore" or target_type not in {"disk", "partition"}):
             raise JobValidationError("stable target bindings require disk or partition restore jobs")
 
+        if operation == "save" and len(normalized_clients) != 1:
+            raise JobValidationError("unicast save jobs require exactly one authorized Client")
+
         interface = payload.get("network_interface")
         if boot_method == "pxe":
             if operation != "restore":
