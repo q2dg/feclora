@@ -30,5 +30,5 @@ The coordinator is thread-safe and keeps the active state in memory. When
 configured with the deployment journal as its event sink, transitions are
 persisted for operator review and restart reconciliation; live sessions and
 active I/O are not resumed after a process restart. The coordinator itself
-does not open sockets, start PXE/DHCP/TFTP, send multicast, mount repositories
+does not open sockets, start PXE/DHCP/TFTP, send network payloads, mount repositories
 or invoke storage utilities. It does not trigger disk writes.
