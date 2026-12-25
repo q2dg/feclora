@@ -120,7 +120,6 @@ Use **Remote jobs / Deployments**, not repeated local restores on the Server.
   Disk and partition targets are dispatched through the shared restore
   execution path when the job and image types match.
 - **Multi-client unicast:** each destination receives an independent authenticated TLS stream. The Server bounds concurrent transfers and tracks each Client result separately.
-[UDPcast multicast](UDPCAST-MULTICAST.md),
 [PXE unattended restore](PXE-UNATTENDED.md) and
 [unattended restore](UNATTENDED-RESTORE.md).
 
@@ -134,12 +133,9 @@ bootloader configuration or guarantee BIOS/UEFI compatibility. Keep the
 physical source unchanged and validate the resulting VM in an isolated
 QEMU/KVM environment before production use.
 
-A separate legacy **Capture virtual QCOW2 disk (P2V)** operation is still
-present in the current GTK/API implementation. It writes a `.qcow2` file and
-`.p2v.json` sidecar, not a canonical image manifest, and does not support age
-encryption. Such legacy bundles must be imported before using the ordinary
-manifest-backed restore workflow. This duplicate path is pending retirement
-under the [unified image architecture](IMAGE-ARCHITECTURE.html).
+The retired standalone P2V import/export workflow is not part of the current
+application. Whole-disk QCOW2 images use the canonical manifest-backed image
+pipeline described in the [unified image architecture](IMAGE-ARCHITECTURE.html).
 
 Neither path currently performs guest adaptation. QCOW2 backing files,
 external data-file dependencies, outer compression and age encryption are
