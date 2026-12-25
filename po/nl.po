@@ -3910,3 +3910,7 @@ msgstr "De grafische Wayland-toetsenbordindeling is niet gewijzigd."
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Wayland-toetsenbord ingesteld. De grafische sessie wordt opnieuw gestart…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
