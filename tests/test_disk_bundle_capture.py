@@ -21,7 +21,7 @@ class DiskBundleCaptureTests(unittest.TestCase):
                     "fstype": None, "parttype": "83", "partuuid": None, "label": None,
                 }],
             }]}
-            table = "label: dos\\nunit: sectors\\n/dev/fake1 : start=1, size=2, type=83\\n"
+            table = "label: dos\nunit: sectors\n/dev/fake1 : start=1, size=2, type=83\n"
 
             def runner(command, **kwargs):
                 if "SIZE,LOG-SEC,PTTYPE" in command:
