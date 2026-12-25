@@ -9,14 +9,10 @@ read-back verification.
 """
 from __future__ import annotations
 
-import base64
-import hashlib
-import os
 import ipaddress
 import json
 import math
 import posixpath
-import re
 import socket
 import ssl
 import struct
