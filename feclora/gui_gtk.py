@@ -2148,11 +2148,11 @@ class FecloraGTK:
         for wizard_group in self.remote_job_wizard_groups:
             self.page_body.append(wizard_group)
         field_stage = {
-            "operation": 0, "target_type": 0, "transport": 0, "image_id": 0,
+            "operation": 0, "target_type": 0, "image_id": 0,
             "source_device": 0, "repository_id": 0,
             "authorized_clients": 1, "target_bindings": 1, "network_interface": 1,
             "start_policy": 1, "expected_clients": 1, "multicast_group": 1,
-            "multicast_port": 1, "post_action": 1,
+            "post_action": 1,
         }
 
         def add_form_dropdown(name: str, label: str, options: list[str]) -> None:
@@ -2180,7 +2180,6 @@ class FecloraGTK:
 
         add_form_dropdown("operation", self.tr("remote_job_history_column_operation"), [self.tr("remote_job_form_restore"), self.tr("remote_job_form_save"), self.tr("remote_job_form_clone")])
         add_form_dropdown("target_type", self.tr("remote_job_history_column_destination"), [self.tr("remote_job_form_disk"), self.tr("remote_job_form_partition"), self.tr("remote_job_form_logical_volume")])
-        add_form_dropdown("transport", self.tr("remote_job_history_column_transport"), [self.tr("remote_job_form_unicast"), self.tr("remote_job_form_multicast")])
         add_form_entry("image_id", self.tr("remote_job_history_column_image_source"), self.tr("remote_job_form_image_placeholder"))
         add_form_entry("source_device", self.tr("remote_job_form_clone_source"), self.tr("remote_job_form_clone_placeholder"))
         add_form_entry("repository_id", self.tr("remote_job_repository"), self.tr("remote_job_form_repository_placeholder"))
@@ -2189,8 +2188,6 @@ class FecloraGTK:
         add_form_entry("network_interface", self.tr("remote_job_form_network_interface"), self.tr("remote_job_form_interface_placeholder"))
         add_form_dropdown("start_policy", self.tr("remote_job_form_start_policy"), [self.tr("remote_job_form_manual"), self.tr("remote_job_form_expected_policy"), self.tr("remote_job_form_automatic")])
         add_form_entry("expected_clients", self.tr("remote_job_form_expected_clients"), self.tr("remote_job_form_expected_placeholder"))
-        add_form_entry("multicast_group", self.tr("remote_job_form_multicast_group"), self.tr("remote_job_form_multicast_group_placeholder"))
-        add_form_entry("multicast_port", self.tr("remote_job_form_multicast_port"), self.tr("remote_job_form_multicast_port_placeholder"))
         add_form_dropdown("post_action", self.tr("remote_job_form_post_action"), [self.tr("remote_job_form_none"), self.tr("remote_job_form_reboot"), self.tr("remote_job_form_poweroff")])
         self.remote_job_review = Gtk.Label(label="", xalign=0)
         self.remote_job_review.set_wrap(True)
@@ -2388,7 +2385,6 @@ class FecloraGTK:
             options = {
                 "operation": ("restore", "save", "clone"),
                 "target_type": ("disk", "partition", "logical_volume"),
-                "transport": ("unicast", "multicast"),
                 "start_policy": ("manual", "expected_clients", "automatic"),
                 "post_action": ("none", "reboot", "poweroff"),
             }
@@ -2404,9 +2400,9 @@ class FecloraGTK:
             from uuid import uuid4
             self._remote_job_form_id = str(uuid4())
         values = {name: self._remote_job_form_value(name) for name in (
-            "operation", "target_type", "transport", "image_id", "source_device",
+            "operation", "target_type", "image_id", "source_device",
             "repository_id", "authorized_clients", "target_bindings", "network_interface", "start_policy",
-            "expected_clients", "multicast_group", "multicast_port", "post_action",
+            "expected_clients", "post_action",
         )}
         return build_job_definition(
             **values,
@@ -2484,13 +2480,11 @@ class FecloraGTK:
         if not hasattr(self, "remote_job_form"):
             return
         operation = self._remote_job_form_value("operation")
-        transport = self._remote_job_form_value("transport")
+        transport = "unicast"
         policy = self._remote_job_form_value("start_policy")
         self.remote_job_form_rows["image_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["source_device"].set_visible(operation == "clone")
         self.remote_job_form_rows["repository_id"].set_visible(operation != "clone")
-        self.remote_job_form_rows["multicast_group"].set_visible(transport == "multicast")
-        self.remote_job_form_rows["multicast_port"].set_visible(transport == "multicast")
         self.remote_job_form_rows["expected_clients"].set_visible(policy == "expected_clients")
         self.remote_job_form_rows["target_bindings"].set_visible(
             operation == "restore" and (policy == "automatic" or self._remote_job_form_value("target_type") == "partition")
