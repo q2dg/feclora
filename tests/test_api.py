@@ -133,8 +133,7 @@ class APITests(unittest.TestCase):
             "schema_version": 1, "job_id": "00000000-0000-4000-8000-000000000020",
             "operation": "restore", "image_id": "fleet-image", "target_type": "disk",
             "authorized_clients": ["02:00:00:00:00:01", "02:00:00:00:00:02"],
-            "network_interface": "enp2s0", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 9000,
+            "network_interface": "enp2s0", "transport": "unicast",
             "start_policy": "automatic", "repository_id": "primary",
             "target_bindings": {
                 "02:00:00:00:00:01": {"wwn": "naa.00000001", "serial": "disk-1"},
@@ -1077,7 +1076,6 @@ class APITests(unittest.TestCase):
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         with self.assertRaisesRegex(APIError, "job_id must be a UUID"):
@@ -1102,7 +1100,6 @@ class APITests(unittest.TestCase):
             "schema_version": 1, "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"], "network_interface": "enp1s0",
-            "transport": "unicast", "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         with tempfile.TemporaryDirectory() as directory:
@@ -1133,7 +1130,6 @@ class APITests(unittest.TestCase):
             "image_id": "lab-capture", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         with tempfile.TemporaryDirectory() as directory:
@@ -1290,7 +1286,6 @@ class APITests(unittest.TestCase):
             "image_id": "capture-1", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         with tempfile.TemporaryDirectory() as directory:
@@ -1322,7 +1317,6 @@ class APITests(unittest.TestCase):
             "image_id": "capture-1", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         with self.assertRaisesRegex(APIError, "exactly one Client"):
@@ -1364,7 +1358,6 @@ class APITests(unittest.TestCase):
             "image_id": "golden-image", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         })
         config = SimpleNamespace(
@@ -1421,7 +1414,6 @@ class APITests(unittest.TestCase):
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/vg0/data",
                     "confirmation": "ERASE /dev/vg0/data", "compression": "gzip",
                     "network_interface": "enp1s0", "source_address": "192.0.2.20",
-                    "igmp_confirmed": False,
                 }})
             request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
         self.assertEqual(result["phase"], "connecting")
@@ -1452,14 +1444,12 @@ class APITests(unittest.TestCase):
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
                     "confirmation": "ERASE /dev/sda", "compression": "gzip",
                     "network_interface": "enp1s0", "source_address": "192.0.2.20",
-                    "igmp_confirmed": False,
                 }})
             request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
         self.assertEqual(result["phase"], "connecting")
         self.assertEqual(request["device_path"], "/dev/sda")
         self.assertEqual(request["network_interface"], "enp1s0")
         self.assertEqual(request["source_address"], "192.0.2.20")
-        self.assertFalse(request["igmp_confirmed"])
         self.assertEqual(runner.call_args.args[0], [
             "/usr/bin/systemctl", "start", "feclora-client@" + job_id + ".service",
         ])
@@ -1489,7 +1479,6 @@ class APITests(unittest.TestCase):
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
                     "confirmation": "ERASE /dev/sda", "compression": "gzip",
                     "network_interface": "enp1s0", "source_address": "192.0.2.20",
-                    "igmp_confirmed": False,
                 }})
             request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
         self.assertEqual(result["phase"], "connecting")
@@ -1506,7 +1495,6 @@ class APITests(unittest.TestCase):
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
                     "confirmation": "ERASE /dev/sda", "compression": "gzip",
                     "network_interface": "enp1s0", "source_address": "192.0.2.20",
-                    "igmp_confirmed": False, "image_encrypt": True,
                 }})
 
     def test_start_client_save_persists_age_encryption_choice(self):
@@ -1542,7 +1530,6 @@ class APITests(unittest.TestCase):
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
                     "confirmation": "READ /dev/sda", "compression": "gzip",
                     "network_interface": "enp1s0", "source_address": "192.0.2.20",
-                    "igmp_confirmed": False, "image_encrypt": True,
                 }})
             request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
         self.assertEqual(result["phase"], "connecting")
@@ -2131,21 +2118,16 @@ class APITests(unittest.TestCase):
                         dispatch({"action": "create_deployment_job", "params": {"job": payload}})
                 assert_unambiguous.assert_called_once_with("s3-archive")
 
-    def _valid_deployment_payload(self, *, operation="restore", transport="unicast"):
+    def _valid_deployment_payload(self, *, operation="restore"):
         return {
             "schema_version": 1,
             "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
             "operation": operation,
             "image_id": "optional-crypto-image",
             "target_type": "disk",
-            "authorized_clients": (
-                ["52:54:00:12:34:56", "52:54:00:12:34:57"]
-                if transport == "multicast" else ["52:54:00:12:34:56"]
-            ),
+            "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "lo",
-            "transport": transport,
-            "multicast_group": "239.10.10.10" if transport == "multicast" else None,
-            "multicast_port": 5000 if transport == "multicast" else None,
+            "transport": "unicast",
             "start_policy": "manual",
             "expected_clients": None,
             "start_deadline": None,
