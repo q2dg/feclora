@@ -1436,29 +1436,21 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('operation.set_selected(2)', self.source)
         self.assertIn('"remote_job_form_clone"', overview)
 
-    def test_overview_uses_semantic_libadwaita_status_groups(self):
+    def test_overview_contains_only_operator_workflows(self):
         start = self.source.index('        if page_id == "overview":')
         end = self.source.index('        elif page_id == "inventory":', start)
         page = self.source[start:end]
-        for title in (
-            'self.tr("system_identity")',
-            'title=self.tr("feclora_configuration")',
-            'title=self.tr("system_services")',
-            'title=self.tr("actions")',
+        self.assertIn('self.tr("quick_workflows")', page)
+        self.assertIn('self.tr("quick_clone")', page)
+        self.assertIn('self.tr("quick_create_image")', page)
+        self.assertIn('self.tr("quick_restore")', page)
+        self.assertIn('self.tr("quick_recover_files")', page)
+        self.assertIn('self._open_remote_clone_workflow', page)
+        for obsolete in (
+            "system_identity", "feclora_configuration", "system_services",
+            "overview_configuration", "overview_services", "status_summary",
         ):
-            self.assertIn(title, page)
-            self.assertIn("Adw.PreferencesGroup(", page)
-        for widget in ("self.status_summary", "self.overview_configuration", "self.overview_services"):
-            self.assertIn(widget, page)
-        self.assertIn("refresh_row.set_activatable_widget(refresh)", page)
-        self.assertIn('"status"', self.source)
-        status_start = self.source.index("    def _show_status")
-        status_end = self.source.index("    @staticmethod", status_start)
-        status_callback = self.source[status_start:status_end]
-        self.assertIn("self.overview_configuration.set_text(", status_callback)
-        self.assertIn("self.overview_services.set_text(", status_callback)
-        self.assertIn("server_configured", status_callback)
-        self.assertIn("client_configured", status_callback)
+            self.assertNotIn(obsolete, page)
 
     def test_images_page_uses_semantic_libadwaita_groups(self):
         start = self.source.index("    def _show_images_page")
