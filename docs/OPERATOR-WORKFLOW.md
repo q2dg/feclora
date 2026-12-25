@@ -31,6 +31,8 @@ The local Operations form now advances progressively through task selection,
 source/destination, operation-specific options and review/execution. The
 Remote Jobs builder retains its existing operation/client/review stages.
 
+The main task screen now exposes Live-to-Live clone and opens the existing remote clone operation preselected. The Remote Jobs builder still exposes its unicast/multicast dropdown and manual multicast group/port fields. Automatic transport selection is therefore not complete: the current job schema requires a valid multicast group and UDPcast port, and the repository does not yet provide a collision-safe allocator or a reliable pre-job network-capability decision. Do not claim automatic transport selection is implemented until those concrete dependencies are resolved.
+
 | Requested action | Existing backend and GTK entry point | Boundary to preserve |
 |---|---|---|
 | Local partition/disk clone; local disk to multiple disks | Implemented in Operations; batch targets run sequentially with independent results | No partition-to-multiple batch workflow is implied |
