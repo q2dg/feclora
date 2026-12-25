@@ -400,6 +400,30 @@ class DiskRestoreTests(unittest.TestCase):
         self.assertEqual(commands[1][0], "/usr/bin/dd")
         self.assertEqual(commands[2][0], "/usr/bin/dd")
 
+    def test_bundle_decompression_failure_prevents_target_authorization_and_write(self):
+        self._write_raw_partition_bundle_fixture()
+        with open(self.manifest, encoding="utf-8") as stream:
+            manifest = json.load(stream)
+        partition = next(item for item in manifest["artifacts"] if item["role"] == "partition-image")
+        partition["compression"] = "gzip"
+        with open(self.manifest, "w", encoding="utf-8") as stream:
+            json.dump(manifest, stream)
+
+        authorization = []
+        started = []
+        with self.assertRaises(DiskRestoreError):
+            restore_disk(
+                self.manifest, self.temp.name, "/dev/fake",
+                confirmation="ERASE /dev/fake", executables=self.executables,
+                device_validator=lambda _path: True,
+                runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\\n"),
+                target_safety_check=lambda _path: None, effective_uid=lambda: 0,
+                popen_factory=lambda *args, **kwargs: started.append(args),
+                pre_write_callback=lambda: authorization.append("authorized"),
+            )
+        self.assertEqual(authorization, [])
+        self.assertEqual(started, [])
+
     def test_bundle_payload_digest_failure_prevents_target_authorization_and_write(self):
         self._write_raw_partition_bundle_fixture()
         partition_path = os.path.join(self.temp.name, "partition.raw")
