@@ -3910,3 +3910,7 @@ msgstr "Wayland 图形界面的键盘布局未更改。"
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Wayland 键盘已配置。正在重新启动图形会话…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
