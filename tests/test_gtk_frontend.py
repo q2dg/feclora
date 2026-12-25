@@ -832,8 +832,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for action in ('"restore_profiles"', '"create_restore_profile"', '"execute_restore_profile"'):
             self.assertIn(action, self.source)
         self.assertIn('item.get("wwn") or item.get("serial")', self.source)
-        self.assertIn('"target_wwn": target.get("wwn")', self.source)
-        self.assertIn('"target_serial": target.get("serial")', self.source)
+        self.assertIn('"target_wwn": target.get("parent_wwn", target.get("wwn"))', self.source)
+        self.assertIn('"target_serial": target.get("parent_serial", target.get("serial"))', self.source)
+        self.assertIn('"target_partuuid": target.get("partuuid") if target.get("type") == "part" else None', self.source)
         self.assertIn('profile.get("consumed")', self.source)
         self.assertIn('self.profile_confirmation.get_text() != expected', self.source)
         self.assertIn('"cancel_local_operation"', self.source)
