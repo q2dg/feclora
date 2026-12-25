@@ -1511,10 +1511,6 @@ msgstr ""
 msgid "local_url_repository_path"
 msgstr ""
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr ""
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr ""
@@ -3549,14 +3545,6 @@ msgstr ""
 
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
-msgstr ""
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr ""
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
 msgstr ""
 
 #. English source: TLS renewal
