@@ -356,8 +356,7 @@ class LocalOperationStoreTests(unittest.TestCase):
             "schema_version": 1, "job_id": "00000000-0000-4000-8000-000000000010",
             "operation": "restore", "image_id": "fleet-image", "target_type": "disk",
             "authorized_clients": ["02:00:00:00:00:01", "02:00:00:00:00:02"],
-            "network_interface": "enp2s0", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 9000,
+            "network_interface": "enp2s0", "transport": "unicast",
             "start_policy": "automatic", "repository_id": "primary",
             "target_bindings": {
                 "02:00:00:00:00:01": {"wwn": "naa.00000001", "serial": "disk-1"},
@@ -383,8 +382,7 @@ class LocalOperationStoreTests(unittest.TestCase):
             "schema_version": 1, "job_id": "00000000-0000-4000-8000-000000000012",
             "operation": "restore", "image_id": "fleet-image", "target_type": "disk",
             "authorized_clients": ["02:00:00:00:00:01", "02:00:00:00:00:02"],
-            "network_interface": "enp2s0", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 9000,
+            "network_interface": "enp2s0", "transport": "unicast",
             "start_policy": "automatic", "repository_id": "other",
             "target_bindings": {
                 "02:00:00:00:00:01": {"wwn": "naa.00000001", "serial": "disk-1"},
