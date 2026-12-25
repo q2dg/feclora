@@ -77,11 +77,6 @@ def build_shared_answer(
     except JobValidationError as exc:
         raise AnswerGenerationError(str(exc)) from exc
     answer = job.to_dict()
-    # The shared PXE answer schema keeps explicit nulls for legacy consumers,
-    # even though ordinary visual-job exports omit inactive multicast fields.
-    if transport != "multicast":
-        answer["multicast_group"] = None
-        answer["multicast_port"] = None
     return json.dumps(answer, sort_keys=True, separators=(",", ":")) + "\n"
 
 
