@@ -98,6 +98,49 @@ class ImageBrowserTests(unittest.TestCase):
             )
         return result, fake
 
+    def test_browses_selected_partition_from_whole_disk_bundle(self):
+        manifest = {
+            "schema_version": 1, "image_id": "image", "image_type": "disk",
+            "source_size_bytes": 4096, "logical_sector_size": 512,
+            "partition_table": "gpt",
+            "partitions": [{
+                "number": 1, "start_lba": 1, "size_lba": 2,
+                "type": "83", "filesystem": "ext4",
+            }],
+            "artifacts": [
+                {"filename": "table.sfdisk", "role": "partition-table", "format": "raw",
+                 "compression": "none", "size_bytes": 1, "sha256": "b" * 64},
+                {"filename": "p1.raw", "role": "partition-image", "format": "raw",
+                 "compression": "none", "size_bytes": 1024, "sha256": "c" * 64,
+                 "partition_id": "p1", "filesystem": "ext4"},
+                {"filename": "range0.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 512, "sha256": "d" * 64,
+                 "source_offset_bytes": 0, "source_length_bytes": 512},
+                {"filename": "range1.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 2560, "sha256": "e" * 64,
+                 "source_offset_bytes": 1536, "source_length_bytes": 2560},
+            ],
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        fake = FakeGuestFS()
+        module = types.ModuleType("guestfs")
+        module.GuestFS = lambda **kwargs: fake
+        with patch.dict(sys.modules, {"guestfs": module}), patch(
+            "feclora.storage.image_browser._prepare_partition_image",
+            return_value=(self.image_path, "raw"),
+        ) as prepare, patch(
+            "feclora.storage.image_browser._CACHE_PARENT", self.repository / "cache",
+        ):
+            result = image_browser.browse_image(
+                self.manifest_path, self.repository, 1, "/",
+                expected_partition_count=1,
+            )
+        self.assertEqual(result["filesystem"], "ext4")
+        self.assertEqual(result["partition"], "/dev/sda1")
+        self.assertEqual(prepare.call_args.kwargs["artifact"].partition_id, "p1")
+        self.assertEqual(prepare.call_args.kwargs["expected_size_bytes"], 1024)
+        self.assertEqual(fake.mounted, ("/dev/sda1", "/"))
+
     def test_lists_directory_read_only_in_guestfs_appliance(self):
         result, guest = self._browse()
         self.assertEqual(result["filesystem"], "ext4")
