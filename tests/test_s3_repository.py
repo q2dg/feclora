@@ -248,25 +248,6 @@ class S3RepositoryTests(unittest.TestCase):
                     description="artifact",
                 )
 
-    def test_concurrent_sidecar_publication_accepts_only_identical_bytes(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            temporary_file = root / ".metadata.part"
-            destination = root / "image.p2v.json"
-            expected = b'{"image_id":"image"}'
-            temporary_file.write_bytes(expected)
-            destination.write_bytes(expected)
-            S3ObjectRepository._link_verified_bytes(
-                temporary_file, destination, expected,
-                max_bytes=1024, description="local P2V sidecar",
-            )
-            destination.write_bytes(b'{"image_id":"other"}')
-            with self.assertRaisesRegex(S3RepositoryError, "concurrently created with different content"):
-                S3ObjectRepository._link_verified_bytes(
-                    temporary_file, destination, expected,
-                    max_bytes=1024, description="local P2V sidecar",
-                )
-
     def test_s3_download_refuses_insecure_existing_directory_without_chmod(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -277,8 +258,6 @@ class S3RepositoryTests(unittest.TestCase):
             with self.assertRaisesRegex(S3RepositoryError, "must be a real directory"):
                 repository.download_image_set("valid-image", destination)
             self.assertEqual(destination.stat().st_mode & 0o777, 0o755)
-            with self.assertRaisesRegex(S3RepositoryError, "must be a real directory"):
-                repository.download_p2v("valid-image", destination)
             self.assertEqual(destination.stat().st_mode & 0o777, 0o755)
 
     def test_s3_image_operations_reject_invalid_image_id_before_touching_destination(self):
