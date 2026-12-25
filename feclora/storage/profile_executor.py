@@ -175,6 +175,8 @@ def _matching_target(profile: RestoreProfile, inventory: dict[str, Any]) -> dict
                         })):
                     matches.append({
                         **partition,
+                        "wwn": parent.get("wwn"),
+                        "serial": parent.get("serial"),
                         "parent_wwn": parent.get("wwn"),
                         "parent_serial": parent.get("serial"),
                         "parent_path": parent.get("path"),
