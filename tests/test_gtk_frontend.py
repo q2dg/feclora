@@ -831,7 +831,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_restore_profiles_are_bound_to_stable_disk_identity_and_single_use_confirmation(self):
         for action in ('"restore_profiles"', '"create_restore_profile"', '"execute_restore_profile"'):
             self.assertIn(action, self.source)
-        self.assertIn('item.get("wwn") or item.get("serial")', self.source)
+        self.assertIn('disk.get("wwn") or disk.get("serial")', self.source)
         self.assertIn('"target_wwn": target.get("parent_wwn", target.get("wwn"))', self.source)
         self.assertIn('"target_serial": target.get("parent_serial", target.get("serial"))', self.source)
         self.assertIn('"target_partuuid": target.get("partuuid") if target.get("type") == "part" else None', self.source)
