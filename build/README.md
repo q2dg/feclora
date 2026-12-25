@@ -111,7 +111,7 @@ python3 build/generate-shared-answer.py \
   --output /secure/path/shared-deployment-job.json
 ```
 
-Transport is fixed to authenticated unicast. Each selected Client receives an
+Save and clone use unicast. Restore supports unicast or optional UDPcast multicast; each selected Client receives the shared job manifest.
 independent TLS stream; the Server bounds concurrent transfers and records
 results per Client. For PXE boot, set `--boot-method pxe`; the job uses
 `network_interface=auto`. The generator writes mode 0600 and refuses to
@@ -188,7 +188,7 @@ still maintainer-run tasks.
   user password is created or requested. No Live-session persistence is
   required.
 - PXE boot, remote deployment, unicast network throughput and concurrent receiver behavior
-  require validation on the actual network. TLS unicast payloads are authenticated and encrypted in transit.
+  require validation on the actual network. TLS unicast payloads are encrypted in transit; UDPcast multicast payloads are not encrypted and require age encryption when confidentiality is needed.
 
 ## Troubleshooting
 
