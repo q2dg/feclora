@@ -100,6 +100,29 @@ class NetworkConnectionProfileTests(unittest.TestCase):
         self.assertEqual(result[0]["name"], "Malformed method")
         self.assertEqual(result[0]["ipv4_method"], "unknown")
 
+
+    def test_exposes_explicit_interface_name_binding_for_inactive_profiles(self):
+        from feclora.network.connection_profiles import parse_connection_profiles
+        payload = json.dumps([{
+            "NAME": "Bootstrap LAN", "UUID": "12345678-1234-1234-1234-123456789abc",
+            "TYPE": "ethernet", "DEVICE": "", "ACTIVE": False,
+            "connection.interface-name": "enp1s0",
+            "connection.autoconnect": "no", "ipv4.method": "auto",
+        }])
+        profile = parse_connection_profiles(payload)[0]
+        self.assertIsNone(profile["device"])
+        self.assertFalse(profile["active"])
+        self.assertEqual(profile["interface_name"], "enp1s0")
+
+    def test_profile_inventory_requests_explicit_interface_binding(self):
+        from feclora.network.connection_profiles import list_connection_profiles
+        seen = []
+        def runner(argv, **kwargs):
+            seen.append(argv)
+            return subprocess.CompletedProcess(argv, 0, "[]", "")
+        list_connection_profiles(executable="/usr/bin/nmcli", runner=runner)
+        self.assertIn("connection.interface-name", seen[0])
+
     def test_rejects_invalid_nmcli_json(self):
         from feclora.network.connection_profiles import NetworkProfileError, parse_connection_profiles
         with self.assertRaises(NetworkProfileError):
