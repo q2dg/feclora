@@ -13,8 +13,6 @@ def valid_job(**changes):
         "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
         "network_interface": "enp1s0",
         "transport": "unicast",
-        "multicast_group": None,
-        "multicast_port": None,
         "start_policy": "manual",
         "expected_clients": None,
         "start_deadline": None,
@@ -89,51 +87,6 @@ class DeploymentJobTests(unittest.TestCase):
         with self.assertRaisesRegex(JobValidationError, "PXE boot jobs must use automatic start_policy"):
             DeploymentJob.from_dict(manual)
 
-
-    def test_pxe_boot_job_accepts_automatic_multicast_image_restore(self):
-        payload = valid_job(
-            transport="multicast",
-            network_interface="auto",
-            multicast_group="239.10.10.10",
-            multicast_port=5000,
-            staging_required_bytes=4096,
-            repository_id="nas-images",
-            boot_method="pxe",
-            confirm_destructive=True,
-            start_policy="automatic",
-            target_bindings={
-                "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
-                "52:54:00:12:34:57": {"wwn": "wwn-client-2", "serial": None},
-            },
-        )
-        job = DeploymentJob.from_dict(payload)
-        self.assertEqual(job.boot_method, "pxe")
-        self.assertEqual(job.transport, "multicast")
-        self.assertEqual(job.minimum_ready_clients, 2)
-        self.assertEqual(DeploymentJob.from_json(job.to_json()), job)
-
-
-    def test_iso_live_can_run_the_same_automatic_unattended_multicast_job(self):
-        payload = valid_job(
-            transport="multicast",
-            network_interface="enp1s0",
-            multicast_group="239.10.10.10",
-            multicast_port=5000,
-            staging_required_bytes=4096,
-            repository_id="nas-images",
-            confirm_destructive=True,
-            start_policy="automatic",
-            target_bindings={
-                "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
-                "52:54:00:12:34:57": {"wwn": "wwn-client-2", "serial": None},
-            },
-        )
-        job = DeploymentJob.from_dict(payload)
-        self.assertEqual(job.boot_method, "iso")
-        self.assertEqual(job.start_policy, "automatic")
-        self.assertEqual(job.transport, "multicast")
-        self.assertEqual(len(job.target_bindings), 2)
-        self.assertEqual(DeploymentJob.from_json(job.to_json()), job)
 
     def test_json_round_trip_is_canonical(self):
         job = DeploymentJob.from_dict(valid_job())
@@ -370,39 +323,17 @@ class DeploymentJobTests(unittest.TestCase):
                 transport="multicast", multicast_group=[], multicast_port=5000
             ))
 
+    def test_rejects_multicast_transport(self):
+        with self.assertRaisesRegex(JobValidationError, "only unicast"):
+            DeploymentJob.from_dict(valid_job(transport="multicast"))
+
+    def test_rejects_multicast_fields(self):
+        with self.assertRaisesRegex(JobValidationError, "Unknown job fields"):
+            DeploymentJob.from_dict(valid_job(multicast_group="239.10.10.10"))
+
     def test_rejects_invalid_interface_name(self):
         with self.assertRaisesRegex(JobValidationError, "interface"):
             DeploymentJob.from_dict(valid_job(network_interface="../../tmp/x"))
-
-    def test_multicast_requires_multicast_group_and_valid_port(self):
-        payload = valid_job(
-            transport="multicast",
-            multicast_group="239.10.10.10",
-            multicast_port=5000,
-        )
-        self.assertEqual(DeploymentJob.from_dict(payload).multicast_group, "239.10.10.10")
-        with self.assertRaisesRegex(JobValidationError, "administratively scoped"):
-            DeploymentJob.from_dict(valid_job(
-                transport="multicast", multicast_group="192.0.2.1", multicast_port=5000
-            ))
-        with self.assertRaisesRegex(JobValidationError, "multicast_port"):
-            DeploymentJob.from_dict(valid_job(
-                transport="multicast", multicast_group="239.10.10.10", multicast_port=80
-            ))
-
-    def test_multicast_portbase_must_be_even_and_within_udpcast_range(self):
-        for port in (1023, 9001, 65535):
-            with self.subTest(port=port):
-                with self.assertRaisesRegex(JobValidationError, "even UDPcast"):
-                    DeploymentJob.from_dict(valid_job(
-                        transport="multicast",
-                        multicast_group="239.10.10.10",
-                        multicast_port=port,
-                    ))
-
-    def test_unicast_rejects_multicast_parameters(self):
-        with self.assertRaisesRegex(JobValidationError, "only valid for multicast"):
-            DeploymentJob.from_dict(valid_job(multicast_group="239.10.10.10"))
 
     def test_start_policies_are_mutually_exclusive(self):
         self.assertEqual(
