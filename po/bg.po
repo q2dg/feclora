@@ -3910,3 +3910,7 @@ msgstr "Графичната клавиатурна подредба на Waylan
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Клавиатурата на Wayland е конфигурирана. Графичната сесия се рестартира…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
