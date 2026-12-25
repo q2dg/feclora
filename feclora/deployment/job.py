@@ -198,14 +198,8 @@ class DeploymentJob:
             raise JobValidationError("logical_volume target_type is valid only for save or restore jobs")
         if operation == "save" and target_type not in {"disk", "logical_volume"}:
             raise JobValidationError("network save currently supports whole disks or logical volumes only")
-        if operation == "save" and payload.get("transport") != "unicast":
-            raise JobValidationError("save jobs require unicast transport")
         if operation == "clone" and target_type not in {"disk", "partition"}:
             raise JobValidationError("remote clone supports whole disks or partitions only")
-        if operation == "clone" and payload.get("transport") not in {"unicast", "multicast"}:
-            raise JobValidationError("clone jobs require unicast or multicast transport")
-        if operation == "clone" and payload.get("transport") == "multicast" and target_type != "disk":
-            raise JobValidationError("physical multicast clone currently supports whole disks only")
 
         clients = payload.get("authorized_clients")
         if not isinstance(clients, list) or not clients:
