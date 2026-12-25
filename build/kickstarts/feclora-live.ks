@@ -58,7 +58,6 @@ openssh-clients
 dnsmasq
 ipxe-bootimgs-x86
 caddy
-udpcast
 
 # Native Wayland kiosk runtime from Fedora's official repositories.
 weston
