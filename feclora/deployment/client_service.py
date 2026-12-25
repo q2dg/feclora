@@ -447,7 +447,7 @@ class ClientDeploymentService:
                         or network_interface is not None or source_address is not None
                         or image_encrypt or image_sign
                         or compression != "none"):
-                    raise ClientJobServiceError("unattended shared-answer request contains interactive, multicast or save-only options")
+                    raise ClientJobServiceError("unattended shared-answer request contains interactive or save-only options")
                 if isinstance(control_port, bool) or not isinstance(control_port, int) or not 1024 <= control_port <= 65535:
                     raise ClientJobServiceError("unattended Client control port is invalid")
             else:
