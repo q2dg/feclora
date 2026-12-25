@@ -1,4 +1,4 @@
-"""Authenticated UDPcast restore runtime for multiple Clients.
+"""Job-scoped UDPcast restore runtime for multiple Clients.
 
 The Server-authenticated TLS control channel distributes the manifest and coordinates the job. UDPcast
 carries artifact bytes to private
