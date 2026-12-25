@@ -383,6 +383,14 @@ class FecloraGTK:
         except (KeyError, AttributeError):
             self.toast_overlay.add_toast(Adw.Toast.new(self.tr("workflow_unavailable")))
 
+    def _open_remote_clone_workflow(self, _button: Gtk.Button) -> None:
+        """Open the existing Live-to-Live deployment workflow as a clone."""
+        self._select_page(None, "remote-jobs")
+        operation = getattr(self, "remote_job_form", {}).get("operation")
+        if isinstance(operation, Gtk.DropDown):
+            operation.set_selected(2)
+            self._remote_job_form_changed()
+
     def _clear_page(self) -> None:
         child = self.page_body.get_first_child()
         while child is not None:
@@ -426,12 +434,16 @@ class FecloraGTK:
                 ("quick_clone", "clone_disk"),
                 ("quick_create_image", "capture_disk"),
                 ("quick_restore", "restore_disk"),
-                ("quick_p2v", "capture_p2v"),
             ):
                 launch = Gtk.Button(label=self.tr("quick_start"))
                 launch.add_css_class("suggested-action")
                 launch.connect("clicked", self._open_operation_workflow, operation_id)
                 overview_row(quick_group, self.tr(label_key), launch)
+
+            remote_clone = Gtk.Button(label=self.tr("quick_start"))
+            remote_clone.add_css_class("suggested-action")
+            remote_clone.connect("clicked", self._open_remote_clone_workflow)
+            overview_row(quick_group, self.tr("remote_job_form_clone") + " · Live a Live", remote_clone)
 
             recover = Gtk.Button(label=self.tr("quick_open"))
             recover.connect("clicked", lambda _button: self._select_page(None, "images"))
