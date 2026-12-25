@@ -1519,10 +1519,6 @@ msgstr "ローカル状態の照会"
 msgid "local_url_repository_path"
 msgstr "ローカルパス / URL / リポジトリ相対パス"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "メンテナンス"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "最大期間"
@@ -3558,14 +3554,6 @@ msgstr "システム概要"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "レスキュー、ディスクイメージ、ネットワーク展開アプライアンス"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "root ターミナルを開く"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "ターミナル要求を送信しました。"
 
 #. English source: TLS renewal
 msgid "tls_renewal"
