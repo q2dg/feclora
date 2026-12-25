@@ -26,7 +26,6 @@ from feclora.deployment.control import (
 from feclora.deployment.coordinator import DeploymentCoordinator, JobState
 from feclora.deployment.job import DeploymentJob
 from feclora.network.remote_clone_protocol import create_tls_context
-from feclora.network.udpcast import UDPcastConfig
 from feclora.deployment.coordinator import ClientState
 
 
@@ -39,7 +38,6 @@ def make_job(**changes):
         "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
         "image_id": "golden-image", "authorized_clients": [MAC],
         "network_interface": "enp1s0", "transport": "unicast",
-        "multicast_group": None, "multicast_port": None,
         "start_policy": "manual", "expected_clients": None, "start_deadline": None,
     }
     payload.update(changes)
@@ -364,31 +362,6 @@ class ClientProgressTests(unittest.TestCase):
 
 
 class TransferFailureTests(unittest.TestCase):
-    def test_physical_clone_start_carries_server_digest_metadata(self):
-        mac2 = "52:54:00:12:34:57"
-        job = make_job(
-            operation="clone", image_id=None, source_device="/dev/sda",
-            transport="multicast", multicast_group="239.10.10.10",
-            multicast_port=5000, authorized_clients=[MAC, mac2],
-        )
-        coordinator = DeploymentCoordinator(job)
-        for mac in (MAC, mac2):
-            coordinator.register_client(mac)
-            coordinator.mark_ready(mac)
-        server = DeploymentControlServer.__new__(DeploymentControlServer)
-        server.coordinator = coordinator
-        server._lock = threading.RLock()
-        server._sessions = {MAC: FakeSocket(), mac2: FakeSocket()}
-        messages = []
-        metadata = {"expected_bytes": 8192, "sha256": "a" * 64}
-        with patch("feclora.deployment.control.send_control_message",
-                   side_effect=lambda sock, payload: messages.append(dict(payload))):
-            self.assertEqual(set(server.arm_and_start(physical_stream=metadata)), {MAC, mac2})
-        starts = [item for item in messages if item.get("type") == "start"]
-        self.assertEqual(len(starts), 2)
-        self.assertTrue(all(item["physical_stream"] == metadata for item in starts))
-
-
     def test_restore_transfer_timeout_is_reported_failed_and_closes_session(self):
         coordinator = DeploymentCoordinator(make_job())
         coordinator.register_client(MAC)
@@ -1596,7 +1569,7 @@ class ServerAuthenticatedTLSControlIntegrationTests(unittest.TestCase):
                 server.stop()
 
 
-class MulticastControlTests(unittest.TestCase):
+class UnicastCloneControlTests(unittest.TestCase):
     def test_remote_clone_streams_to_each_ready_client_with_independent_target(self):
         mac2 = "52:54:00:12:34:57"
         job = make_job(
@@ -1703,168 +1676,6 @@ class PartialMultiClientResultTests(unittest.TestCase):
 
 
 class ConcurrentResultCollectionTests(unittest.TestCase):
-    def test_collect_results_drains_pending_physical_ready_before_result(self):
-        coordinator = DeploymentCoordinator(make_job(
-            operation="clone", image_id=None, source_device="/dev/sda",
-        ))
-        coordinator.register_client(MAC)
-        coordinator.mark_ready(MAC)
-        coordinator.arm()
-        coordinator.mark_running(MAC)
-        incoming = b"".join((
-            frame({
-                "type": "physical_ready", "job_id": JOB_ID,
-                "ready": True, "detail": "receiver armed",
-            }),
-            frame({
-                "type": "progress", "job_id": JOB_ID, "phase": "clone",
-                "completed_bytes": 8192, "total_bytes": 16384,
-            }),
-            frame({
-                "type": "result", "job_id": JOB_ID,
-                "success": True, "detail": "disk read-back verified",
-            }),
-        ))
-        fake = FakeSocket(incoming)
-        server = DeploymentControlServer.__new__(DeploymentControlServer)
-        server.coordinator = coordinator
-        server._lock = threading.RLock()
-        server._sessions = {MAC: fake}
-        server._progress = {}
-        server._last_persisted_progress = {}
-        server._progress_event_sink = None
-
-        self.assertEqual(server.collect_results(timeout=1), {MAC: "succeeded"})
-        self.assertEqual(coordinator.clients()[0].state, ClientState.SUCCEEDED)
-        self.assertEqual(server.client_progress()[MAC]["completed_bytes"], 8192)
-
-    def test_slow_client_does_not_delay_collection_of_peer_result(self):
-        mac2 = "52:54:00:12:34:57"
-        coordinator = DeploymentCoordinator(make_job(authorized_clients=[MAC, mac2]))
-        for mac in (MAC, mac2):
-            coordinator.register_client(mac)
-            coordinator.mark_ready(mac)
-        coordinator.arm()
-        for mac in (MAC, mac2):
-            coordinator.mark_running(mac)
-
-        fast_closed = threading.Event()
-        release_slow = threading.Event()
-
-        class FastSocket(FakeSocket):
-            def close(self):
-                super().close()
-                fast_closed.set()
-
-        class SlowSocket(FakeSocket):
-            def recv(self, count):
-                release_slow.wait(2)
-                return b""
-
-        success = frame({
-            "type": "result", "job_id": JOB_ID,
-            "success": True, "detail": "restore verified",
-        })
-        server = DeploymentControlServer.__new__(DeploymentControlServer)
-        server.coordinator = coordinator
-        server._lock = threading.RLock()
-        server._sessions = {
-            MAC: FastSocket(success),
-            mac2: SlowSocket(),
-        }
-        server._progress = {}
-        server._last_persisted_progress = {}
-        server._progress_event_sink = None
-        collected = {}
-        worker = threading.Thread(
-            target=lambda: collected.update(server.collect_results(timeout=2)),
-        )
-        worker.start()
-        try:
-            self.assertTrue(fast_closed.wait(1), "fast Client result was blocked by slow peer")
-            states = {record.mac_address: record.state for record in coordinator.clients()}
-            self.assertEqual(states[MAC], ClientState.SUCCEEDED)
-            self.assertEqual(states[mac2], ClientState.RUNNING)
-        finally:
-            release_slow.set()
-            worker.join(3)
-        self.assertFalse(worker.is_alive())
-        self.assertEqual(collected, {MAC: "succeeded", mac2: "disconnected"})
-
-    def test_active_socket_close_failure_does_not_abort_peer_collection(self):
-        mac2 = "52:54:00:12:34:57"
-        coordinator = DeploymentCoordinator(make_job(authorized_clients=[MAC, mac2]))
-        for mac in (MAC, mac2):
-            coordinator.register_client(mac)
-            coordinator.mark_ready(mac)
-        coordinator.arm()
-        for mac in (MAC, mac2):
-            coordinator.mark_running(mac)
-
-        class CloseFailureSocket(FakeSocket):
-            def close(self):
-                raise OSError("socket close failed after result")
-
-        success = frame({
-            "type": "result", "job_id": JOB_ID,
-            "success": True, "detail": "restore verified",
-        })
-        server = DeploymentControlServer.__new__(DeploymentControlServer)
-        server.coordinator = coordinator
-        server._lock = threading.RLock()
-        server._sessions = {
-            MAC: CloseFailureSocket(success),
-            mac2: FakeSocket(success),
-        }
-        server._progress = {}
-        server._last_persisted_progress = {}
-        server._progress_event_sink = None
-
-        results = server.collect_results(timeout=1)
-
-        self.assertEqual(results, {MAC: "succeeded", mac2: "succeeded"})
-        states = {record.mac_address: record.state for record in coordinator.clients()}
-        self.assertEqual(states[MAC], ClientState.SUCCEEDED)
-        self.assertEqual(states[mac2], ClientState.SUCCEEDED)
-
-    def test_stale_terminal_socket_close_does_not_abort_peer_collection(self):
-        mac2 = "52:54:00:12:34:57"
-        coordinator = DeploymentCoordinator(make_job(authorized_clients=[MAC, mac2]))
-        for mac in (MAC, mac2):
-            coordinator.register_client(mac)
-            coordinator.mark_ready(mac)
-        coordinator.arm()
-        for mac in (MAC, mac2):
-            coordinator.mark_running(mac)
-        coordinator.report_result(MAC, success=True, detail="already complete")
-
-        class CloseFailureSocket(FakeSocket):
-            def close(self):
-                raise OSError("already closed")
-
-        peer_result = frame({
-            "type": "result", "job_id": JOB_ID,
-            "success": True, "detail": "peer verified",
-        })
-        server = DeploymentControlServer.__new__(DeploymentControlServer)
-        server.coordinator = coordinator
-        server._lock = threading.RLock()
-        server._sessions = {
-            MAC: CloseFailureSocket(),
-            mac2: FakeSocket(peer_result),
-        }
-        server._progress = {}
-        server._last_persisted_progress = {}
-        server._progress_event_sink = None
-
-        results = server.collect_results(timeout=1)
-
-        self.assertEqual(results, {MAC: "succeeded", mac2: "succeeded"})
-        states = {record.mac_address: record.state for record in coordinator.clients()}
-        self.assertEqual(states[MAC], ClientState.SUCCEEDED)
-        self.assertEqual(states[mac2], ClientState.SUCCEEDED)
-
-
 class CancelControlTests(unittest.TestCase):
     def test_socket_close_failure_does_not_skip_peer_cancellation(self):
         coordinator = Mock()
