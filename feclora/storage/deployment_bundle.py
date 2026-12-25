@@ -184,8 +184,6 @@ def build_deployment_bundle(
             or job.repository_id is None or not job.confirm_destructive
             or len(job.target_bindings) != len(job.authorized_clients)):
         raise DeploymentBundleError("answer must be an automatic, destructive-confirmed disk/partition restore matching this image with a repository and one target binding per Client")
-    if job.transport == "multicast" and len(job.authorized_clients) < 2:
-        raise DeploymentBundleError("multicast bundle requires at least two authorized Clients")
     canonical_answer = (job.to_json() + "\n").encode("utf-8")
 
     if source_revision is not None and (
