@@ -463,10 +463,6 @@ class DeploymentControlServer:
                 or "//" in target_device or any(ord(c) < 32 for c in target_device)
             ):
                 raise DeploymentControlError("Client clone target device path is invalid")
-            if (self.coordinator.job.operation == "clone"
-                    and self.coordinator.job.transport == "multicast"
-                    and target_identity.get("path") != target_device):
-                raise DeploymentControlError("Client physical destination identity path differs from its approved target")
             self.coordinator.mark_ready(mac)
             with self._lock:
                 if self._stop_event.is_set():
@@ -1141,8 +1137,6 @@ def join_deployment(
             job = DeploymentJob.from_dict(offer["job"])
         except (JobValidationError, TypeError) as exc:
             raise DeploymentControlError(f"server supplied an invalid deployment job: {exc}") from exc
-        if job.transport == "multicast" and job.operation not in {"restore", "clone"}:
-            raise DeploymentControlError("multicast Client jobs support restore or physical clone only")
         if job.job_id != job_id or not job.authorizes_client(mac_address):
             raise DeploymentControlError("job does not authorize this Client MAC")
         approval = prepare_local_target(job)
