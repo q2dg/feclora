@@ -109,8 +109,8 @@ class DeploymentJobTests(unittest.TestCase):
         )
         job = DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume", authorized_clients=["52:54:00:12:34:56"]))
         self.assertEqual(job.transport, "unicast")
-        with self.assertRaisesRegex(JobValidationError, "only unicast"):
-            DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume", transport="multicast", authorized_clients=["52:54:00:12:34:56"]))
+        with self.assertRaisesRegex(JobValidationError, "restore jobs only"):
+            DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume", transport="multicast", multicast_group="239.192.12.20", multicast_port=12000, authorized_clients=["52:54:00:12:34:56"]))
 
     def test_remote_clone_accepts_partition_target_only(self):
         payload = valid_job(
@@ -167,7 +167,7 @@ class DeploymentJobTests(unittest.TestCase):
         self.assertEqual(partition_clone.target_type, "partition")
 
     def test_rejects_removed_multicast_metadata_fields(self):
-        for field in ("source_identity", "staging_required_bytes", "multicast_group"):
+        for field in ("source_identity", "staging_required_bytes"):
             with self.subTest(field=field):
                 with self.assertRaisesRegex(JobValidationError, "Unknown job fields"):
                     DeploymentJob.from_dict(valid_job(**{field: {}}))
@@ -295,15 +295,15 @@ class DeploymentJobTests(unittest.TestCase):
             DeploymentJob.from_dict(valid_job(schema_version=True))
         with self.assertRaisesRegex(JobValidationError, "operation"):
             DeploymentJob.from_dict(valid_job(operation=[]))
-        with self.assertRaisesRegex(JobValidationError, "only unicast"):
-            DeploymentJob.from_dict(valid_job(transport="multicast"))
+        with self.assertRaisesRegex(JobValidationError, "transport must"):
+            DeploymentJob.from_dict(valid_job(transport="broadcast"))
 
-    def test_rejects_multicast_transport(self):
-        with self.assertRaisesRegex(JobValidationError, "only unicast"):
+    def test_rejects_multicast_without_group_and_port(self):
+        with self.assertRaisesRegex(JobValidationError, "multicast_group"):
             DeploymentJob.from_dict(valid_job(transport="multicast"))
 
     def test_rejects_multicast_fields(self):
-        with self.assertRaisesRegex(JobValidationError, "Unknown job fields"):
+        with self.assertRaisesRegex(JobValidationError, "only valid for multicast transport"):
             DeploymentJob.from_dict(valid_job(multicast_group="239.10.10.10"))
 
     def test_rejects_invalid_interface_name(self):
