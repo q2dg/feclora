@@ -1,9 +1,9 @@
-"""Safe UDPcast data planes for authenticated deployment jobs.
+"""Safe UDPcast data planes for job-scoped deployment jobs.
 
 Manifest-backed image restore writes artifacts only into private Client staging
 files. Physical clone uses separate stdin/stdout pipe adapters and caller-owned
-approved block descriptors; it never creates an image artifact. Neither UDPcast
-rendezvous nor a reported Client MAC authenticates a Client. Callers establish
+approved block descriptors; it never creates an image artifact. Neither UDPcast rendezvous nor a reported Client MAC authenticates a Client.
+Callers establish
 the Server-authenticated TLS control plane and enforce job-scoped readiness and
 local target approval before starting either multicast data plane.
 """
@@ -377,7 +377,7 @@ def send_multicast_artifact(
         for client in coordinator.clients()
     )
     if ready_count < config.min_receivers:
-        raise UDPcastError("Not enough authenticated, ready/running clients for the configured receiver threshold")
+        raise UDPcastError("Not enough job-listed, ready/running Clients for the configured receiver threshold")
     manifest = _load_manifest(manifest_path)
     if manifest.image_id != job.image_id:
         raise UDPcastError("Image manifest does not match the deployment job image_id")
