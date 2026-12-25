@@ -3349,7 +3349,7 @@ msgstr "SCP · SSHFS"
 
 #. English source: This screen has not been migrated yet. Its operations remain available in the production interface.
 msgid "screen_not_migrated"
-msgstr "Esta pantalla aún no se ha migrado. Sus eragiketak siguen disponibles en la interfaz de producción."
+msgstr "Pantaila hau ez da oraindik migratu. Haren eragiketak ekoizpen-interfazean erabilgarri daude."
 
 #. English source: Secret delivery
 msgid "secret_delivery"
