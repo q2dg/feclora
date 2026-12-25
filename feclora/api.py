@@ -866,7 +866,7 @@ def _inspect_image_layout_from_repository(params: dict[str, Any], repository: Pa
         raise APIError("layout inspection requires a whole-disk image")
     disk_artifacts = [item for item in manifest.artifacts if item.role == "disk-image"]
     bundle_artifacts = [item for item in manifest.artifacts if item.role == "partition-image"]
-    is_bundle = not disk_artifacts and bool(manifest.partitions) and bool(bundle_artifacts)
+    is_bundle = not disk_artifacts and bool(getattr(manifest, "partitions", ())) and bool(bundle_artifacts)
     if disk_artifacts and (
         len(disk_artifacts) != 1 or disk_artifacts[0].format not in {"raw", "qcow2"}
     ):
