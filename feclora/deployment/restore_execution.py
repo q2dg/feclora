@@ -1,4 +1,4 @@
-"""Shared destructive restore execution engine for ISO, multicast and PXE clients.
+"""Shared destructive restore execution engine for ISO, unicast and PXE clients.
 
 Boot and transport adapters perform their own admission, target selection and
 transfer. Once a verified manifest and locally resolved target are available,
