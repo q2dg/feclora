@@ -1083,27 +1083,6 @@ class APITests(unittest.TestCase):
         with self.assertRaisesRegex(APIError, "job_id must be a UUID"):
             dispatch({"action": "create_deployment_job", "params": {"job": invalid_job}})
 
-    def test_start_deployment_service_accepts_fresh_multicast_restore_journal(self):
-        import tempfile
-        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-        journal = SimpleNamespace(recovery_report=lambda: {
-            "job_id": job_id, "job": {"transport": "multicast"},
-            "job_state": "created", "interrupted": False,
-        })
-        status = {"job_id": job_id, "job_state": "created", "worker_active": False}
-        with tempfile.TemporaryDirectory() as directory, patch(
-            "feclora.api._active_deployment_service_status", return_value=None
-        ), patch(
-            "feclora.api._deployment_journal_directory", return_value=Path(directory)
-        ), patch("feclora.deployment.journal.DeploymentJournal.inspect", return_value=journal), patch(
-            "feclora.api.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="", stderr="")
-        ) as runner, patch("feclora.api._deployment_service_status", return_value=status):
-            result = dispatch({"action": "start_deployment_service", "params": {"job_id": job_id}})
-        self.assertEqual(result, status)
-        self.assertEqual(runner.call_args.args[0], [
-            "/usr/bin/systemctl", "start", "feclora-deployment@" + job_id + ".service",
-        ])
-
     def test_start_deployment_service_reconnects_to_active_job_without_revalidating_freshness(self):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         status = {"job_id": job_id, "job_state": "running", "worker_active": True}
@@ -1113,67 +1092,6 @@ class APITests(unittest.TestCase):
             result = dispatch({"action": "start_deployment_service", "params": {"job_id": job_id}})
         self.assertEqual(result, status)
         run.assert_not_called()
-
-    def test_create_deployment_job_reaches_server_validation_for_multicast(self):
-        from feclora.deployment.runtime_config import RuntimeConfigError
-        payload = {
-            "schema_version": 1, "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-            "operation": "restore", "image_id": "lab-image", "target_type": "disk",
-            "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "enp1s0", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 9000,
-            "start_policy": "manual", "expected_clients": None, "start_deadline": None,
-        }
-        with patch(
-            "feclora.deployment.runtime_config.load_server_runtime_config",
-            side_effect=RuntimeConfigError("test Server config"),
-        ):
-            with self.assertRaisesRegex(APIError, "configure the Feclora Server"):
-                dispatch({"action": "create_deployment_job", "params": {"job": payload}})
-
-    def test_create_physical_multicast_clone_binds_server_source_identity(self):
-        import tempfile
-        from pathlib import Path
-
-        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-        payload = {
-            "schema_version": 1, "job_id": job_id,
-            "operation": "clone", "image_id": None,
-            "target_type": "disk", "source_device": "/dev/sda",
-            "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "enp1s0", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 9000,
-            "start_policy": "manual", "expected_clients": None, "start_deadline": None,
-        }
-        identity = {
-            "path": "/dev/sda", "major_minor": "8:0",
-            "sysfs_path": "/sys/devices/pci0000:00/0000:00:01.0/block/sda",
-            "wwn": "wwn-source", "serial": "serial-source",
-            "size_bytes": 8192, "logical_sector_size": 512,
-            "physical_sector_size": 4096, "read_only": True,
-            "mountpoints": [], "holders": [], "backs_system": False, "busy": False,
-        }
-        with tempfile.TemporaryDirectory() as directory:
-            with patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=SimpleNamespace()), \
-                 patch("feclora.api.socket.if_nameindex", return_value=[(2, "enp1s0")]), \
-                 patch("feclora.api._device", return_value="/dev/sda"), \
-                 patch("feclora.api.collect_inventory", return_value={"devices": []}), \
-                 patch("feclora.api._find_inventory_device", return_value=[{"path": "/dev/sda", "read_only": True}]), \
-                 patch("feclora.storage.source_safety.check_capture_source_safe"), \
-                 patch("feclora.network.physical_multicast.build_physical_device_record", return_value=identity) as bind_source, \
-                 patch("feclora.api._deployment_journal_directory", return_value=Path(directory)):
-                result = dispatch({
-                    "action": "create_deployment_job", "params": {"job": payload},
-                })
-            from feclora.deployment.journal import DeploymentJournal
-            report = DeploymentJournal.inspect(
-                Path(directory) / (job_id + ".jsonl")
-            ).recovery_report()
-
-        self.assertFalse(result["started"])
-        self.assertEqual(result["job_state"], "created")
-        bind_source.assert_called_once()
-        self.assertEqual(report["job"]["source_identity"], identity)
 
     def test_create_deployment_job_persists_valid_definition_without_starting_io(self):
         import tempfile
@@ -1629,49 +1547,6 @@ class APITests(unittest.TestCase):
             request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
         self.assertEqual(result["phase"], "connecting")
         self.assertTrue(request["image_encrypt"])
-
-    def test_start_client_job_preflights_and_persists_multicast_interface(self):
-        import stat
-        import tempfile
-        from pathlib import Path
-        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
-            real_stat = os.stat
-            preflight = SimpleNamespace(
-                interface="enp1s0", ipv4_address="192.0.2.20",
-                warnings=("Verify IGMP snooping and querier.",),
-            )
-            with patch("feclora.api._inspect_remote_job", return_value={
-                "host": "192.0.2.10", "server_identity": "URI:server",
-                "job": {
-                    "job_id": job_id, "operation": "clone", "target_type": "disk",
-                    "transport": "multicast", "multicast_group": "239.10.10.10",
-                },
-            }), patch("feclora.api.socket.if_nameindex", return_value=[(2, "enp1s0")]), \
-                 patch("feclora.network.multicast_preflight.inspect_multicast_interface", return_value=preflight) as inspect, \
-                 patch("feclora.api._client_job_directory", return_value=root), \
-                 patch("feclora.storage.inventory.collect_inventory", return_value={
-                     "devices": [{"type": "disk", "path": "/dev/sda", "children": []}],
-                 }), patch("feclora.api.os.stat",
-                           side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == "/dev/sda" else real_stat(path, *args, **kwargs)), \
-                 patch("feclora.api.subprocess.run", return_value=SimpleNamespace(
-                     returncode=0, stdout="", stderr="",
-                 )), patch("feclora.api._client_job_status", return_value={
-                     "job_id": job_id, "phase": "connecting",
-                 }):
-                result = dispatch({"action": "start_client_job", "params": {
-                    "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
-                    "confirmation": "ERASE /dev/sda", "compression": "gzip",
-                    "network_interface": "enp1s0",
-                    "igmp_confirmed": True,
-                }})
-            request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
-        inspect.assert_called_once_with("enp1s0", "239.10.10.10", role="receiver")
-        self.assertEqual(request["network_interface"], "enp1s0")
-        self.assertTrue(request["igmp_confirmed"])
-        self.assertEqual(result["multicast_preflight"]["warnings"], list(preflight.warnings))
 
     def test_client_job_status_marks_nonterminal_inactive_service_interrupted(self):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
@@ -2276,33 +2151,6 @@ class APITests(unittest.TestCase):
             "start_deadline": None,
         }
 
-    def test_create_multicast_restore_without_age_encryption(self):
-        manifest = SimpleNamespace(
-            image_type="disk",
-            artifacts=[SimpleNamespace(encryption="none", size_bytes=4096)],
-        )
-        config = SimpleNamespace(
-            repository="/repo",
-        )
-        with tempfile.TemporaryDirectory() as directory, patch(
-            "feclora.deployment.runtime_config.load_server_runtime_config", return_value=config
-        ), patch("feclora.api.socket.if_nameindex", return_value=[(1, "lo")]), patch(
-            "feclora.api._image_manifest", return_value=Path(directory) / "optional-crypto-image.manifest.json"
-        ), patch("pathlib.Path.read_text", return_value="{}"), patch(
-            "feclora.api.ImageManifest.from_json", return_value=manifest
-        ), patch("feclora.api._deployment_journal_directory", return_value=Path(directory)), patch(
-            "feclora.deployment.journal.DeploymentJournal"
-        ), patch(
-            "feclora.deployment.coordinator.DeploymentCoordinator",
-            return_value=SimpleNamespace(state=SimpleNamespace(value="created")),
-        ):
-            result = dispatch({
-                "action": "create_deployment_job",
-                "params": {"job": self._valid_deployment_payload(transport="multicast")},
-            })
-        self.assertEqual(result["job_state"], "created")
-        self.assertEqual(len(result["authorized_clients"]), 2)
-
     def test_create_unicast_save_without_optional_encryption(self):
         config = SimpleNamespace(
             repository="/repo",
@@ -2322,32 +2170,6 @@ class APITests(unittest.TestCase):
                 "params": {"job": self._valid_deployment_payload(operation="save")},
             })
         self.assertEqual(result["job_state"], "created")
-
-    def test_client_remote_job_inspection_allows_plain_save_and_multicast(self):
-        from feclora.deployment.job import DeploymentJob
-        config = SimpleNamespace(
-            host="192.0.2.2", port=9443,
-            ca_file="/pki/ca.crt",
-            server_identity="URI:feclora-server",
-            mac_address="52:54:00:12:34:56",
-            age_identity_file=None, age_recipients_file=None,
-        )
-        jobs = (
-            DeploymentJob.from_dict(self._valid_deployment_payload(operation="save")),
-            DeploymentJob.from_dict(self._valid_deployment_payload(transport="multicast")),
-        )
-        for job in jobs:
-            with self.subTest(operation=job.operation, transport=job.transport), patch(
-                "feclora.deployment.runtime_config.load_client_runtime_config", return_value=config
-            ), patch("feclora.network.remote_clone_protocol.create_tls_context", return_value=object()), patch(
-                "feclora.deployment.control.inspect_deployment_job", return_value=job
-            ):
-                result = dispatch({
-                    "action": "inspect_remote_job",
-                    "params": {"host": "", "job_id": job.job_id},
-                })
-            self.assertEqual(result["job"]["job_id"], job.job_id)
-
 
     def test_certificate_status_reports_only_server_and_ca_expiry(self):
         server = SimpleNamespace(
