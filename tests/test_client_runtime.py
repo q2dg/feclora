@@ -20,7 +20,6 @@ def make_job(operation, target_type="disk"):
         "schema_version": 1, "job_id": JOB_ID, "operation": operation,
         "image_id": "golden-image", "target_type": target_type, "authorized_clients": ["52:54:00:12:34:56"],
         "network_interface": "enp1s0", "transport": "unicast",
-        "multicast_group": None, "multicast_port": None,
         "start_policy": "manual", "expected_clients": None, "start_deadline": None,
     })
 
@@ -211,7 +210,6 @@ class ClientImageRuntimeTests(unittest.TestCase):
             "image_id": None, "source_device": "/dev/sda", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         })
         with patch("feclora.deployment.client_runtime.os.lstat", return_value=self.block_device), \
@@ -238,7 +236,6 @@ class ClientImageRuntimeTests(unittest.TestCase):
             "image_id": None, "source_device": "/dev/sda1", "target_type": "partition",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         })
         approval = LocalTargetApproval("/dev/vda1", "Partition 1", "ERASE /dev/vda1")
