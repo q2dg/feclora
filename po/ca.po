@@ -1519,10 +1519,6 @@ msgstr "Consulta de l'estat local"
 msgid "local_url_repository_path"
 msgstr "Ruta local / URL / ruta relativa al repositori"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Manteniment"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Durada màxima"
@@ -3558,14 +3554,6 @@ msgstr "Resum del sistema"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Sistema de rescat, imatges de disc i desplegament en xarxa"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Obre el terminal root"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "S'ha enviat la sol·licitud de terminal root."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
