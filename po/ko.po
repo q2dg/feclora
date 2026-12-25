@@ -763,10 +763,6 @@ msgstr "클라이언트 기록"
 msgid "client_identity_details"
 msgstr "인증된 ID 및 세부 정보"
 
-#. English source: Explicitly confirm IGMP and the isolated network before starting multicast.
-msgid "client_igmp_required"
-msgstr "멀티캐스트를 시작하기 전에 IGMP와 격리된 네트워크를 명시적으로 확인하세요."
-
 #. English source: Image encryption
 msgid "client_image_encryption"
 msgstr "이미지 암호화"
@@ -830,18 +826,6 @@ msgstr "로컬 IPv4 인터페이스"
 #. English source: Local destination
 msgid "client_local_target"
 msgstr "로컬 대상"
-
-#. English source: I confirm multicast on an isolated network with verified IGMP
-msgid "client_multicast_ack"
-msgstr "IGMP가 검증된 격리 네트워크에서 멀티캐스트를 사용함을 확인합니다"
-
-#. English source: Only on an isolated network with verified IGMP
-msgid "client_multicast_hint"
-msgstr "IGMP가 검증된 격리 네트워크에서만 사용"
-
-#. English source: Multicast requires explicit IGMP/isolated-network confirmation.
-msgid "client_multicast_start_requires_igmp"
-msgstr "멀티캐스트에는 IGMP 및 격리 네트워크에 대한 명시적 확인이 필요합니다."
 
 #. English source: No authenticated inspection.
 msgid "client_no_authenticated_inspection"
@@ -1542,10 +1526,6 @@ msgstr "유지 관리"
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "최대 기간"
-
-#. English source: Multicast
-msgid "multicast"
-msgstr "멀티캐스트"
 
 #. English source: Network
 msgid "network"
@@ -3643,10 +3623,6 @@ msgstr "Logical volume"
 msgid "remote_job_form_unicast"
 msgstr "Unicast"
 
-#. English source: Multicast
-msgid "remote_job_form_multicast"
-msgstr "Multicast"
-
 #. English source: Manual start
 msgid "remote_job_form_manual"
 msgstr "Manual start"
@@ -3707,14 +3683,6 @@ msgstr "Start policy"
 msgid "remote_job_form_expected_clients"
 msgstr "Minimum READY Clients"
 
-#. English source: Multicast group (239.0.0.0/8)
-msgid "remote_job_form_multicast_group"
-msgstr "Multicast group (239.0.0.0/8)"
-
-#. English source: UDPcast portbase (even)
-msgid "remote_job_form_multicast_port"
-msgstr "UDPcast portbase (even)"
-
 #. English source: Client post-action
 msgid "remote_job_form_post_action"
 msgstr "Client post-action"
@@ -3755,14 +3723,6 @@ msgstr "auto"
 msgid "remote_job_form_expected_placeholder"
 msgstr "number of clients"
 
-#. English source: 239.10.10.10
-msgid "remote_job_form_multicast_group_placeholder"
-msgstr "239.10.10.10"
-
-#. English source: 5000
-msgid "remote_job_form_multicast_port_placeholder"
-msgstr "5000"
-
 #. English source: Clone disk to multiple targets
 msgid "cap_clone_disk_batch"
 msgstr "Clone disk to multiple targets"
@@ -3774,7 +3734,6 @@ msgstr "Destination disks (comma-separated)"
 #. English source: /dev/sdb, /dev/sdc
 msgid "cap_batch_targets_hint"
 msgstr "/dev/sdb, /dev/sdc"
-
 
 #. English source: Generate an unattended target binding
 msgid "client_binding_helper_title"
