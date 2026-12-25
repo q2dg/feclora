@@ -3910,3 +3910,7 @@ msgstr "Układ klawiatury graficznej Wayland nie został zmieniony."
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Skonfigurowano klawiaturę Wayland. Ponowne uruchamianie sesji graficznej…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
