@@ -253,5 +253,55 @@ class MulticastRuntimeTests(unittest.TestCase):
                     )
 
 
+    def test_multicast_receive_failure_never_reaches_restore_dispatch(self):
+        from feclora.network.udpcast import UDPcastError
+
+        job = multicast_job()
+        approval = LocalTargetApproval(
+            "/dev/feclora-test", "Disposable test disk",
+            "ERASE /dev/feclora-test",
+        )
+        artifact = ImageArtifact(
+            "golden-image.raw", "disk-image", "raw", "none", 3,
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            encryption="age",
+        )
+        manifest = SimpleNamespace(
+            image_id="golden-image", image_type="disk", artifacts=(artifact,),
+        )
+        offer = {
+            "type": "transfer_offer",
+            "job_id": job.job_id,
+            "image_id": job.image_id,
+            "manifest_b64": base64.b64encode(b"{}").decode("ascii"),
+        }
+        real_lstat = os.lstat
+
+        def fake_lstat(path, *args, **kwargs):
+            if path == approval.device_path:
+                return SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
+            return real_lstat(path, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as repository:
+            with (
+                patch("feclora.deployment.multicast_runtime.os.stat", side_effect=fake_lstat),
+                patch("feclora.deployment.multicast_runtime.receive_control_message", return_value=offer),
+                patch("feclora.deployment.multicast_runtime.ImageManifest.from_json", return_value=manifest),
+                patch(
+                    "feclora.deployment.multicast_runtime.receive_multicast_artifact_to_staging",
+                    side_effect=UDPcastError("multicast receiver did not complete"),
+                ),
+                patch("feclora.deployment.multicast_runtime.execute_restore") as restore,
+            ):
+                with self.assertRaisesRegex(MulticastDeploymentError, "multicast receiver did not complete"):
+                    execute_multicast_restore(
+                        job, Mock(), approval,
+                        repository=repository,
+                        firewall=Mock(),
+                        network_interface="enp1s0",
+                    )
+            restore.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
