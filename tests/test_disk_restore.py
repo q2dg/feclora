@@ -516,6 +516,57 @@ class DiskRestoreTests(unittest.TestCase):
             )
         self.assertEqual(len(symlink_commands), 1)
 
+    def test_partclone_bundle_decompression_failure_prevents_execution_and_target_write(self):
+        pieces = {
+            "table.sfdisk": b"label: dos\\n",
+            "before.raw": b"B" * 512,
+            "partition.partclone": b"not-a-gzip-stream",
+            "after.raw": b"A" * 2560,
+        }
+        for filename, payload in pieces.items():
+            with open(os.path.join(self.temp.name, filename), "wb") as stream:
+                stream.write(payload)
+        manifest = {
+            "schema_version": 1, "image_id": "partclone-bundle", "image_type": "disk",
+            "source_size_bytes": 4096, "logical_sector_size": 512, "partition_table": "mbr",
+            "partitions": [{"number": 1, "start_lba": 1, "size_lba": 2, "type": "83", "filesystem": "ext4"}],
+            "artifacts": [
+                {"filename": "table.sfdisk", "role": "partition-table", "format": "raw",
+                 "compression": "none", "size_bytes": len(pieces["table.sfdisk"]),
+                 "sha256": hashlib.sha256(pieces["table.sfdisk"]).hexdigest()},
+                {"filename": "before.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 512,
+                 "sha256": hashlib.sha256(pieces["before.raw"]).hexdigest(),
+                 "source_offset_bytes": 0, "source_length_bytes": 512},
+                {"filename": "partition.partclone", "role": "partition-image", "format": "partclone",
+                 "filesystem": "ext4", "partition_id": "p1", "compression": "gzip",
+                 "size_bytes": len(pieces["partition.partclone"]),
+                 "sha256": hashlib.sha256(pieces["partition.partclone"]).hexdigest()},
+                {"filename": "after.raw", "role": "boot-area", "format": "raw",
+                 "compression": "none", "size_bytes": 2560,
+                 "sha256": hashlib.sha256(pieces["after.raw"]).hexdigest(),
+                 "source_offset_bytes": 1536, "source_length_bytes": 2560},
+            ],
+        }
+        with open(self.manifest, "w", encoding="utf-8") as stream:
+            json.dump(manifest, stream)
+
+        started = []
+        authorization = []
+        with self.assertRaisesRegex(DiskRestoreError, "Partclone artifact p1 decompression failed"):
+            restore_disk(
+                self.manifest, self.temp.name, "/dev/fake",
+                confirmation="ERASE /dev/fake",
+                executables={**self.executables, "partclone.ext4": "/usr/bin/partclone.ext4"},
+                device_validator=lambda _path: True,
+                runner=lambda _command, **_kwargs: SimpleNamespace(stdout="4096 disk 512 0\\n"),
+                target_safety_check=lambda _path: None, effective_uid=lambda: 0,
+                popen_factory=lambda *args, **kwargs: started.append(args),
+                pre_write_callback=lambda: authorization.append("authorized"),
+            )
+        self.assertEqual(started, [])
+        self.assertEqual(authorization, [])
+
     def test_bundle_decompression_failure_prevents_target_authorization_and_write(self):
         self._write_raw_partition_bundle_fixture()
         with open(self.manifest, encoding="utf-8") as stream:
