@@ -2302,7 +2302,17 @@ class FecloraGTK:
         add_form_entry("repository_id", self.tr("remote_job_repository"), self.tr("remote_job_form_repository_placeholder"))
         add_form_entry("authorized_clients", self.tr("remote_job_form_authorized_clients"), self.tr("remote_job_form_clients_placeholder"))
         add_form_entry("target_bindings", self.tr("remote_job_form_target_bindings"), self.tr("remote_job_form_target_bindings_placeholder"))
-        add_form_entry("network_interface", self.tr("remote_job_form_network_interface"), self.tr("remote_job_form_interface_placeholder"))
+        self.remote_network_devices = []
+        self.remote_network_ipv4 = []
+        self.remote_network_interface_records = []
+        network_interface_widget = Gtk.DropDown.new_from_strings([self.tr("network_select_interface")])
+        network_interface_row = Adw.ActionRow(title=self.tr("remote_job_form_network_interface"))
+        network_interface_row.add_suffix(network_interface_widget)
+        network_interface_row.set_activatable_widget(network_interface_widget)
+        self.remote_job_wizard_groups[field_stage["network_interface"]].add(network_interface_row)
+        self.remote_job_form["network_interface"] = network_interface_widget
+        self.remote_job_form_rows["network_interface"] = network_interface_row
+        network_interface_widget.connect("notify::selected", self._remote_job_form_changed)
         add_form_dropdown("start_policy", self.tr("remote_job_form_start_policy"), [self.tr("remote_job_form_manual"), self.tr("remote_job_form_expected_policy"), self.tr("remote_job_form_automatic")])
         add_form_entry("expected_clients", self.tr("remote_job_form_expected_clients"), self.tr("remote_job_form_expected_placeholder"))
         add_form_dropdown("post_action", self.tr("remote_job_form_post_action"), [self.tr("remote_job_form_none"), self.tr("remote_job_form_reboot"), self.tr("remote_job_form_poweroff")])
@@ -2408,6 +2418,18 @@ class FecloraGTK:
         action_group.add(result_row)
         self._set_remote_job_wizard_step(0)
         self._remote_job_form_changed()
+        self.api.submit(
+            "network_devices",
+            on_success=lambda result, generation=page_generation: self._populate_remote_network_devices(result, generation),
+            on_error=lambda error, generation=page_generation: self.remote_job_result.set_text(str(error))
+            if generation == self._remote_jobs_page_generation else None,
+        )
+        self.api.submit(
+            "network_interfaces",
+            on_success=lambda result, generation=page_generation: self._populate_remote_network_ipv4(result, generation),
+            on_error=lambda error, generation=page_generation: self.remote_job_result.set_text(str(error))
+            if generation == self._remote_jobs_page_generation else None,
+        )
         self._remote_jobs = []
         self._remote_import_remote_rows = []
         self._remote_import_s3_rows = []
@@ -2496,8 +2518,49 @@ class FecloraGTK:
         ))
         self.remote_import_repository.set_selected(0)
 
+    def _refresh_remote_network_interface_options(self) -> None:
+        ipv4_by_interface: dict[str, str] = {}
+        for item in self.remote_network_ipv4:
+            name = item.get("interface")
+            address = item.get("address")
+            if isinstance(name, str) and isinstance(address, str):
+                ipv4_by_interface.setdefault(name, address)
+        self.remote_network_interface_records = [
+            {**item, "ipv4": ipv4_by_interface.get(item.get("interface"))}
+            for item in self.remote_network_devices
+            if item.get("up") and ipv4_by_interface.get(item.get("interface"))
+        ]
+        labels = [self.tr("network_select_interface")] + [
+            item["interface"] + " · " + item["ipv4"] + (" · multicast" if item.get("multicast") else "")
+            for item in self.remote_network_interface_records
+        ]
+        self.remote_job_form["network_interface"].set_model(Gtk.StringList.new(labels))
+        self.remote_job_form["network_interface"].set_selected(0)
+
+    def _populate_remote_network_devices(self, result: dict[str, Any], page_generation: int) -> None:
+        if page_generation != self._remote_jobs_page_generation:
+            return
+        self.remote_network_devices = [
+            item for item in result.get("devices", [])
+            if isinstance(item, dict) and isinstance(item.get("interface"), str)
+        ]
+        self._refresh_remote_network_interface_options()
+
+    def _populate_remote_network_ipv4(self, result: dict[str, Any], page_generation: int) -> None:
+        if page_generation != self._remote_jobs_page_generation:
+            return
+        self.remote_network_ipv4 = [
+            item for item in result.get("interfaces", []) if isinstance(item, dict)
+        ]
+        self._refresh_remote_network_interface_options()
+
     def _remote_job_form_value(self, name: str) -> str:
         widget = self.remote_job_form[name]
+        if name == "network_interface":
+            selected = widget.get_selected()
+            if 0 < selected <= len(self.remote_network_interface_records):
+                return self.remote_network_interface_records[selected - 1]["interface"]
+            return ""
         if isinstance(widget, Gtk.DropDown):
             options = {
                 "operation": ("restore", "save", "clone"),
@@ -2524,6 +2587,15 @@ class FecloraGTK:
         )}
         if values["operation"] != "restore":
             values["transport"] = "unicast"
+        else:
+            selected = self.remote_job_form["network_interface"].get_selected()
+            if not 0 < selected <= len(self.remote_network_interface_records):
+                raise ValueError(self.tr("remote_job_form_interface_placeholder"))
+            interface = self.remote_network_interface_records[selected - 1]
+            if not interface.get("up") or not interface.get("ipv4"):
+                raise ValueError(self.tr("remote_job_form_interface_placeholder"))
+            if values["transport"] == "multicast" and not interface.get("multicast"):
+                raise ValueError(self.tr("remote_job_form_interface_placeholder"))
         return build_job_definition(
             **values,
             # Review can preview a destructive job before explicit confirmation.
@@ -2601,6 +2673,7 @@ class FecloraGTK:
         policy = self._remote_job_form_value("start_policy")
         self.remote_job_form_rows["transport"].set_visible(operation == "restore")
         self.remote_job_form["transport"].set_sensitive(operation == "restore")
+        self.remote_job_form_rows["network_interface"].set_visible(operation == "restore")
         self.remote_job_form_rows["image_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["source_device"].set_visible(operation == "clone")
         self.remote_job_form_rows["repository_id"].set_visible(operation != "clone")
