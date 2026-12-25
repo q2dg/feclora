@@ -135,10 +135,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_navigation_dropdown_updates_pages_without_recursive_selection(self):
         changed = ast.get_source_segment(self.source, self.methods["_navigation_dropdown_changed"])
         select = ast.get_source_segment(self.source, self.methods["_select_page"])
-        self.assertIn("self._navigation_selection_sync", changed)
+        self.assertIn('getattr(self, "_navigation_selection_sync", False)', changed)
         self.assertIn("self._select_page(None, self.navigation_page_ids[selected])", changed)
         self.assertIn("self._navigation_selection_sync = True", select)
-
+        self.assertIn("self.navigation_dropdown.set_selected(self.navigation_page_ids.index(page_id))", select)
+        self.assertIn("finally:\n                self._navigation_selection_sync = False", select)
     def test_continue_waits_for_saved_keyboard_layout_or_manual_choice(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
@@ -658,23 +659,19 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("if not pending", loaded)
         self.assertIn("self._render_repositories()", loaded)
 
-    def test_repository_and_p2v_actions_are_page_and_request_scoped(self):
+    def test_repository_actions_are_page_and_request_scoped(self):
         page = ast.get_source_segment(self.source, self.methods["_show_repositories_page"])
         refresh = ast.get_source_segment(self.source, self.methods["_refresh_repositories"])
         submit = ast.get_source_segment(self.source, self.methods["_submit_repository_action"])
         done = ast.get_source_segment(self.source, self.methods["_repository_action_done"])
         failed = ast.get_source_segment(self.source, self.methods["_repository_action_failed"])
-        p2v_submit = ast.get_source_segment(self.source, self.methods["_submit_p2v_operation"])
-        p2v_done = ast.get_source_segment(self.source, self.methods["_p2v_operation_accepted"])
         self.assertIn("self._repository_window_page_generation = self._page_generation", page)
         self.assertIn("window_generation == self._page_generation", refresh)
         self.assertIn("request_generation = self._repository_action_generation", submit)
         self.assertIn("self._repository_action_results.append(response)", done)
         self.assertIn("request_generation != self._repository_action_generation", failed)
-        self.assertIn("request_generation = self._p2v_action_generation", p2v_submit)
-        self.assertIn("self._p2v_operation_results[operation_id] = result", p2v_done)
-        self.assertIn("window_generation != self._page_generation", p2v_done)
-
+        self.assertNotIn("_submit_p2v_operation", self.methods)
+        self.assertNotIn("_p2v_operation_accepted", self.methods)
     def test_image_verification_download_and_extraction_callbacks_keep_identity(self):
         verify = ast.get_source_segment(self.source, self.methods["_verify_selected_image"])
         verified = ast.get_source_segment(self.source, self.methods["_show_image_verification"])
@@ -700,23 +697,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("_poll_image_extraction(pending_operation_id, page_generation, window_generation)", page)
         self.assertIn("not self._image_view_is_current(page_generation, window_generation)", status)
 
-    def test_p2v_operations_are_polled_to_terminal_state_and_resumed(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_repositories_page"])
-        accepted = ast.get_source_segment(self.source, self.methods["_p2v_operation_accepted"])
-        poll = ast.get_source_segment(self.source, self.methods["_poll_p2v_operation"])
-        loaded = ast.get_source_segment(self.source, self.methods["_p2v_operation_status_loaded"])
-        failed = ast.get_source_segment(self.source, self.methods["_p2v_operation_status_failed"])
-        self.assertIn("_latest_p2v_operation_id", page)
-        self.assertIn("_poll_p2v_operation(", page)
-        self.assertIn("self._latest_p2v_operation_id = operation_id", accepted)
-        self.assertLess(accepted.index("self._latest_p2v_operation_id = operation_id"), accepted.index("if page_generation != self._repository_page_generation"))
-        self.assertIn('"local_operation_status", {"operation_id": operation_id}', poll)
-        self.assertIn('self._p2v_operation_results.setdefault(operation_id, {})["status"] = status', loaded)
-        self.assertIn('{"completed", "failed", "cancelled", "interrupted"}', loaded)
-        self.assertIn('if state == "completed":\n                self._refresh_repositories(None)', loaded)
-        self.assertIn("self._p2v_view_is_current(page_generation, window_generation, operation_id)", loaded)
-        self.assertIn("self._p2v_operation_errors[operation_id] = \"status: \" + str(error)", failed)
-
+    def test_legacy_p2v_repository_operation_polling_has_been_removed(self):
+        for method in (
+            "_submit_p2v_operation", "_p2v_operation_accepted",
+            "_poll_p2v_operation", "_p2v_operation_status_loaded",
+            "_p2v_operation_status_failed",
+        ):
+            self.assertNotIn(method, self.methods)
+        self.assertNotIn("_latest_p2v_operation_id", self.source)
     def test_image_browse_failure_invalidates_session_without_failing_catalog(self):
         browse = ast.get_source_segment(self.source, self.methods["_browse_selected_image"])
         failed = ast.get_source_segment(self.source, self.methods["_image_browse_failed"])
@@ -1748,17 +1736,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._capture_view_is_current(page_generation, operation_id)", status)
         self.assertIn("self._poll_capture_status(active_operation_id, operations_page_generation)", page)
 
-    def test_p2v_and_image_status_reject_mismatched_operation_ids_and_retry(self):
-        p2v = ast.get_source_segment(self.source, self.methods["_p2v_operation_status_loaded"])
+    def test_image_extraction_status_rejects_mismatched_operation_ids_and_retries(self):
         image = ast.get_source_segment(self.source, self.methods["_show_image_extraction_status"])
-        for callback, poller in ((p2v, "_poll_p2v_operation"), (image, "_poll_image_extraction")):
-            self.assertIn('status.get("operation_id") not in (None, operation_id)', callback)
-            self.assertIn("self.tr('p2v_retrying')" if poller == "_poll_p2v_operation" else 'self.tr("image_status_mismatch")', callback)
-            self.assertIn(poller, callback)
-        self.assertEqual(p2v.count('status.get("operation_id") not in (None, operation_id)'), 1)
-        self.assertLess(p2v.index('status.get("operation_id") not in'), p2v.index('["status"] = status'))
+        self.assertIn('status.get("operation_id") not in (None, operation_id)', image)
+        self.assertIn('self.tr("image_status_mismatch")', image)
+        self.assertIn("_poll_image_extraction", image)
         self.assertLess(image.index('status.get("operation_id") not in'), image.index('["status"] = status'))
-
     def test_local_operation_status_polling_is_bound_to_operation_id(self):
         status = ast.get_source_segment(self.source, self.methods["_show_capture_status"])
         failed = ast.get_source_segment(self.source, self.methods["_capture_status_failed"])
