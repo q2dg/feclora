@@ -107,25 +107,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('app = Adw.Application(application_id="org.feclora.Appliance")', self.source)
         self.assertNotIn("Gtk.ApplicationWindow(application=application)", self.source)
 
-    def test_navigation_uses_adaptive_libadwaita_split_view(self):
-        self.assertIn("Adw.NavigationSplitView()", self.source)
-        self.assertIn("Adw.NavigationPage.new(sidebar_scroller, \"Feclora\")", self.source)
-        self.assertIn("Adw.NavigationPage.new(content, self.tr(\"overview\"))", self.source)
-        self.assertIn("self.navigation_split.set_min_sidebar_width(220)", self.source)
-        self.assertIn("self.navigation_split.set_sidebar_width_fraction(0.25)", self.source)
-        self.assertIn('self.navigation_split.connect("notify::collapsed"', self.source)
-        self.assertIn("self.navigation_split.set_show_content(True)", self.source)
-        self.assertIn("self.navigation_split.set_show_content(False)", self.source)
-        self.assertIn("self.window_title.set_title(page_title)", self.source)
-
-    def test_navigation_sidebar_uses_activatable_libadwaita_rows(self):
-        method = ast.get_source_segment(self.source, self.methods["_show_navigation"])
-        self.assertIn('Adw.PreferencesGroup(title=self.tr("sections"))', method)
-        self.assertIn("Adw.ActionRow(title=self.tr(PAGE_MESSAGE_KEYS[page_id]))", method)
-        self.assertIn('row.connect("activated", self._select_page, page_id)', method)
-        self.assertIn("row.set_activatable(True)", method)
-        self.assertIn("self.navigation_rows[page_id] = row", method)
-        self.assertNotIn("Gtk.Button(label=self.tr(PAGE_MESSAGE_KEYS[page_id]))", method)
+    def test_navigation_uses_compact_header_selector_without_sidebar(self):
+        show = ast.get_source_segment(self.source, self.methods["_show_navigation"])
+        present = ast.get_source_segment(self.source, self.methods["_present_content"])
+        select = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertNotIn("Adw.NavigationSplitView", self.source)
+        self.assertNotIn("navigation-sidebar", self.source)
+        self.assertIn("Gtk.DropDown.new_from_strings(", show)
+        self.assertIn("self.navigation_dropdown.connect(\"notify::selected\", self._navigation_dropdown_changed)", show)
+        self.assertIn("header.pack_start(self.navigation_dropdown)", present)
+        self.assertIn("self.navigation_dropdown.set_selected(self.navigation_page_ids.index(page_id))", select)
+        self.assertIn("self.window_title.set_title(page_title)", select)
 
     def test_every_catalog_navigation_page_has_a_gtk_route(self):
         catalog = ast.parse(Path("feclora/ui_catalog.py").read_text(encoding="utf-8"))
@@ -140,14 +132,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(page_id=page_id):
                 self.assertIn(f'page_id == "{page_id}"', select)
 
-    def test_navigation_marks_the_current_page_in_sidebar(self):
-        show = ast.get_source_segment(self.source, self.methods["_show_navigation"])
+    def test_navigation_dropdown_updates_pages_without_recursive_selection(self):
+        changed = ast.get_source_segment(self.source, self.methods["_navigation_dropdown_changed"])
         select = ast.get_source_segment(self.source, self.methods["_select_page"])
-        self.assertIn("self.navigation_icons: dict[str, Gtk.Image] = {}", show)
-        self.assertIn("self.navigation_icons[page_id] = icon", show)
-        self.assertIn('row.set_subtitle(self.tr("current_page") if selected else "")', select)
-        self.assertIn('icon.set_from_icon_name("emblem-ok-symbolic" if selected else "go-next-symbolic")', select)
-        self.assertIn("for navigation_id, row in self.navigation_rows.items()", select)
+        self.assertIn("self._navigation_selection_sync", changed)
+        self.assertIn("self._select_page(None, self.navigation_page_ids[selected])", changed)
+        self.assertIn("self._navigation_selection_sync = True", select)
 
     def test_continue_waits_for_saved_keyboard_layout_or_manual_choice(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
@@ -160,11 +150,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._keyboard_preferences_loaded = True", accepted)
         self.assertIn("self.continue_button.set_sensitive(True)", accepted)
 
-    def test_keyboard_feedback_discloses_that_wayland_is_unchanged(self):
-        applied = ast.get_source_segment(self.source, self.methods["_keyboard_layout_applied"])
+    def test_keyboard_feedback_is_shown_after_continue(self):
         continued = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
-        self.assertIn('self.tr("keyboard_tty_only")', applied)
         self.assertIn('self.tr("wayland_restart_requested")', continued)
+        self.assertNotIn("_keyboard_layout_applied", self.methods)
 
     def test_weston_restart_restores_live_language_and_keyboard_from_run(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
