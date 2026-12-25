@@ -4,7 +4,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from feclora.deployment.control import DeploymentControlError, DeploymentControlServer
+from feclora.deployment.control import DeploymentControlServer
 from feclora.deployment.coordinator import ClientState
 
 
@@ -62,6 +62,7 @@ class UnicastRestoreFanoutTests(unittest.TestCase):
         with (
             patch.object(server, "arm_and_start", return_value=MACS),
             patch.object(server, "send_restore_image", side_effect=send),
+            patch.object(server, "_record_transfer_failure") as record_failure,
             patch.object(server, "collect_results", return_value=expected_results) as collect,
         ):
             result = server.run_unicast_restore_job(
@@ -72,6 +73,7 @@ class UnicastRestoreFanoutTests(unittest.TestCase):
         self.assertEqual(set(attempted), set(MACS))
         self.assertEqual(maximum_active, 2)
         self.assertEqual(result, expected_results)
+        record_failure.assert_called_once_with(MACS[1], "unicast restore transfer failed: one receiver failed")
         collect.assert_called_once_with(timeout=86400)
 
     def test_restore_rejects_invalid_concurrency_before_arming(self):
