@@ -267,9 +267,6 @@ class DeploymentService:
                 raise DeploymentServiceError(f"cannot validate the job's Server interface: {exc}") from exc
             if self.config.bind_address not in {item.address for item in interface_addresses}:
                 raise DeploymentServiceError("configured Server bind address is not assigned to the job interface")
-        if (self.job.transport == "unicast" and len(self.job.authorized_clients) != 1
-                and self.job.operation != "clone"):
-            raise DeploymentServiceError("persistent unicast save/restore service requires exactly one selected Client")
         if self.job.transport == "multicast" and (
             self.job.operation not in {"restore", "clone"} or len(self.job.authorized_clients) < 2
         ):
@@ -588,13 +585,9 @@ class DeploymentService:
                 self.control.run_remote_clone_job(
                     operation_log_path="/var/lib/feclora/operations.jsonl",
                 )
-            elif self.job.transport == "multicast":
-                udpcast = udpcast_config_for_job(
-                    self.job, min_receivers=self.job.minimum_ready_clients, network_interface=self.server_interface,
-                )
-                self.control.run_multicast_restore_job(
+            elif self.job.operation == "restore":
+                self.control.run_unicast_restore_job(
                     self.repository_path, self.manifest_path,
-                    udpcast_config=udpcast,
                 )
             else:
                 self.control.run_one_client_job(
