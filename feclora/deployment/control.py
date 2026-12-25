@@ -1164,4 +1164,15 @@ def join_deployment(
             raise DeploymentControlError("server did not arm this deployment job")
         if start.get("operation") != job.operation or start.get("image_id") != job.image_id:
             raise DeploymentControlError("server start command does not match the active job")
-        return job, success, detail[:512]
+        try:
+            success, detail = execute_job(job, tls_socket, approval)
+        except Exception as exc:
+            success, detail = False, str(exc)
+        if not isinstance(success, bool) or not isinstance(detail, str):
+            raise DeploymentControlError("Client execution callback returned an invalid result")
+        detail = detail[:512]
+        send_control_message(tls_socket, {
+            "type": "result", "job_id": job.job_id,
+            "success": success, "detail": detail,
+        })
+        return job, success, detail
