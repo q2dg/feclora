@@ -91,15 +91,14 @@ supported merely because it accepts basic S3 uploads.
 
 ### Distributed deployment jobs
 
-The persistent GTK deployment service can use an S3 repository for both
-unicast restore sources and unicast Client capture destinations.
+The persistent GTK deployment service can use an S3 repository for unicast or multicast restore sources and unicast Client capture destinations.
 For restore, the Server acquires a repository usage lease, downloads the
 committed image into a private temporary directory, verifies every artifact,
 and only then makes it available to the deployment transfer engine. Unicast
-restore delivers payloads over the Server-authenticated TLS control/data
-channel. Every Client receives image payloads through its own authenticated TLS unicast
-session. A single coordinated job can serve multiple Clients; the Server
-bounds concurrent transfers and records each Client result independently.
+restore delivers each Client's payload over TLS. Multicast restore sends each
+artifact once through UDPcast after distributing the expected manifest over the
+Server-authenticated TLS control channel. A single coordinated job can serve
+multiple Clients and records each Client result independently.
 
 ### Live endpoint acceptance
 
