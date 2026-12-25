@@ -51,7 +51,7 @@ their upstream documentation or project home pages.
 | dnsmasq | DHCP/ProxyDHCP and PXE network boot services | [thekelleys.org.uk/dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html) |
 | iPXE | Network bootloader and PXE handoff | [ipxe.org](https://ipxe.org/) |
 | Caddy | HTTP delivery of Live boot assets and PXE answer files | [caddyserver.com](https://caddyserver.com/) |
-| UDPcast | Multicast artifact and disk-data transport | [udpcast.linux.lu](https://www.udpcast.linux.lu/) |
+| TLS unicast | Authenticated per-client image and physical-clone streams; bounded multi-client fan-out | Feclora deployment control and artifact-transfer modules |
 | firewalld | Temporary interface-scoped network rules | [firewalld.org](https://firewalld.org/) |
 | NetworkManager | Network profiles, DHCP/static configuration and link state | [networkmanager.dev](https://networkmanager.dev/) |
 | systemd / systemd-creds | Service lifecycle, durable workers and protected credentials | [systemd.io](https://systemd.io/) |
