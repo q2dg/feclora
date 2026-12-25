@@ -3910,3 +3910,7 @@ msgstr "Det grafiska Wayland-tangentbordet är oförändrat."
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Wayland-tangentbordet har konfigurerats. Den grafiska sessionen startas om…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
