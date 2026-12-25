@@ -3910,3 +3910,7 @@ msgstr "Rozložení grafické klávesnice Wayland se nezměnilo."
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Klávesnice Wayland je nastavena. Grafická relace se restartuje…"
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr "Multicast"
