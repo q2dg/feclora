@@ -13,7 +13,7 @@ CLIENT = "52:54:00:12:34:56"
 class DeploymentJobBuilderTests(unittest.TestCase):
     def test_builds_canonical_unicast_restore(self):
         payload = build_job_definition(
-            operation="restore", target_type="disk", transport="unicast",
+            operation="restore", target_type="disk",
             authorized_clients=CLIENT, image_id="fedora-golden",
             repository_id="nas-images", network_interface="enp1s0",
         )
@@ -25,7 +25,7 @@ class DeploymentJobBuilderTests(unittest.TestCase):
 
     def test_clone_uses_source_instead_of_image(self):
         payload = build_job_definition(
-            operation="clone", target_type="disk", transport="unicast",
+            operation="clone", target_type="disk",
             authorized_clients=CLIENT, source_device="/dev/nvme0n1",
         )
         self.assertIsNone(payload["image_id"])
@@ -33,7 +33,7 @@ class DeploymentJobBuilderTests(unittest.TestCase):
 
     def test_expected_client_policy_is_bounded_by_allowlist(self):
         payload = build_job_definition(
-            operation="restore", target_type="disk", transport="unicast",
+            operation="restore", target_type="disk",
             authorized_clients=f"{CLIENT},52:54:00:12:34:57",
             image_id="golden", start_policy="expected_clients",
             expected_clients="2",
@@ -41,18 +41,17 @@ class DeploymentJobBuilderTests(unittest.TestCase):
         self.assertEqual(payload["expected_clients"], 2)
         with self.assertRaises(JobValidationError):
             build_job_definition(
-                operation="restore", target_type="disk", transport="unicast",
+                operation="restore", target_type="disk",
                 authorized_clients=CLIENT, image_id="golden",
                 start_policy="expected_clients", expected_clients="2",
             )
 
     def test_visual_builder_creates_unattended_partition_target_map(self):
         payload = build_job_definition(
-            operation="restore", target_type="partition", transport="multicast",
+            operation="restore", target_type="partition",
             authorized_clients=CLIENT, image_id="partition-image",
             repository_id="nas-images", network_interface="enp1s0",
             start_policy="automatic", confirm_destructive=True,
-            multicast_group="239.10.10.10", multicast_port="5000",
             target_bindings=f"{CLIENT}=parent-wwn||partition-guid",
         )
         self.assertEqual(payload["target_type"], "partition")
@@ -63,11 +62,11 @@ class DeploymentJobBuilderTests(unittest.TestCase):
     def test_job_id_can_be_kept_stable_across_form_preview_updates(self):
         job_id = "7e4f2e7d-71d7-4e31-bb7f-7c7b1c33b29e"
         first = build_job_definition(
-            operation="restore", target_type="disk", transport="unicast",
+            operation="restore", target_type="disk",
             authorized_clients=CLIENT, image_id="golden", job_id=job_id,
         )
         second = build_job_definition(
-            operation="restore", target_type="disk", transport="unicast",
+            operation="restore", target_type="disk",
             authorized_clients=CLIENT, image_id="golden-2", job_id=job_id,
         )
         self.assertEqual(first["job_id"], second["job_id"])
