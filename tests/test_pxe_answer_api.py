@@ -43,8 +43,7 @@ class PXEAnswerAPITests(unittest.TestCase):
             "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
-            "network_interface": "auto", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 9000,
+            "network_interface": "auto", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         with patch("feclora.api._read_pxe_answer_source",
@@ -53,7 +52,7 @@ class PXEAnswerAPITests(unittest.TestCase):
                 "source": "url", "url": "https://jobs.example.test/restore.json",
             })
         self.assertEqual(result["job"]["job_id"], self.JOB_ID)
-        self.assertEqual(result["job"]["transport"], "multicast")
+        self.assertEqual(result["job"]["transport"], "unicast")
         self.assertIn("Review", result["message"])
         self.assertEqual(reader.call_args.args[0]["source"], "url")
         self.assertIn("job_id", reader.call_args.args[0])
@@ -64,7 +63,6 @@ class PXEAnswerAPITests(unittest.TestCase):
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "eno1", "transport": "unicast",
-            "multicast_group": None, "multicast_port": None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         raw = json.dumps(job).encode("utf-8")
@@ -111,8 +109,7 @@ class PXEAnswerAPITests(unittest.TestCase):
             "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "enp1s0", "transport": "multicast",
-            "multicast_group": "239.10.10.10", "multicast_port": 9000,
+            "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "automatic", "expected_clients": None,
             "start_deadline": None, "repository_id": "nas-images",
             "confirm_destructive": True,
