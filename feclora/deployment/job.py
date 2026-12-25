@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
+import ipaddress
 import math
 import os
 import re
@@ -54,6 +55,8 @@ _ALLOWED_FIELDS = {
     "authorized_clients",
     "network_interface",
     "transport",
+    "multicast_group",
+    "multicast_port",
     "start_policy",
     "expected_clients",
     "start_deadline",
@@ -76,6 +79,8 @@ class DeploymentJob:
     authorized_clients: tuple[str, ...]
     network_interface: str
     transport: str
+    multicast_group: str | None
+    multicast_port: int | None
     start_policy: str
     expected_clients: int | None
     start_deadline: str | None
@@ -242,8 +247,26 @@ class DeploymentJob:
             raise JobValidationError("network_interface must be a valid Linux interface name")
 
         transport = payload.get("transport")
-        if transport != "unicast":
-            raise JobValidationError("only unicast transport is supported")
+        if transport not in {"unicast", "multicast"}:
+            raise JobValidationError("transport must be 'unicast' or 'multicast'")
+        multicast_group = payload.get("multicast_group")
+        multicast_port = payload.get("multicast_port")
+        if transport == "multicast":
+            if operation != "restore":
+                raise JobValidationError("multicast transport is supported for remote restore jobs only")
+            if not isinstance(multicast_group, str):
+                raise JobValidationError("multicast_group must be an IPv4 address in 239.0.0.0/8")
+            try:
+                group_address = ipaddress.ip_address(multicast_group)
+            except ValueError as exc:
+                raise JobValidationError("multicast_group must be an IPv4 address in 239.0.0.0/8") from exc
+            if group_address.version != 4 or group_address not in ipaddress.ip_network("239.0.0.0/8"):
+                raise JobValidationError("multicast_group must be in administratively scoped 239.0.0.0/8")
+            if (isinstance(multicast_port, bool) or not isinstance(multicast_port, int)
+                    or not 1024 <= multicast_port <= 65534 or multicast_port % 2):
+                raise JobValidationError("multicast_port must be an even UDPcast portbase between 1024 and 65534")
+        elif multicast_group is not None or multicast_port is not None:
+            raise JobValidationError("multicast_group/port are only valid for multicast transport")
 
         policy = payload.get("start_policy")
         if not isinstance(policy, str) or policy not in {"manual", "expected_clients", "deadline", "automatic"}:
@@ -288,6 +311,8 @@ class DeploymentJob:
             authorized_clients=tuple(normalized_clients),
             network_interface=interface,
             transport=transport,
+            multicast_group=multicast_group,
+            multicast_port=multicast_port,
             start_policy=policy,
             expected_clients=expected,
             start_deadline=deadline,
@@ -326,6 +351,10 @@ class DeploymentJob:
             "expected_clients": self.expected_clients,
             "start_deadline": self.start_deadline,
         }
+        if self.multicast_group is not None:
+            document["multicast_group"] = self.multicast_group
+        if self.multicast_port is not None:
+            document["multicast_port"] = self.multicast_port
         if self.source_device is not None:
             document["source_device"] = self.source_device
         if self.repository_id is not None:
