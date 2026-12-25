@@ -1519,10 +1519,6 @@ msgstr "Lokale Statusabfrage"
 msgid "local_url_repository_path"
 msgstr "Lokaler Pfad / URL / relativer Repository-Pfad"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Wartung"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Maximale Dauer"
@@ -3558,14 +3554,6 @@ msgstr "Systemübersicht"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Rettungs-, Datenträgerabbild- und Netzwerkbereitstellungsgerät"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Root-Terminal öffnen"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "Root-Terminalanfrage gesendet."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
