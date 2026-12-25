@@ -13,6 +13,7 @@ import base64
 import ipaddress
 import json
 import math
+import os
 import posixpath
 import socket
 import ssl
