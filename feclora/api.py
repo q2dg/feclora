@@ -642,162 +642,7 @@ def _filesystem_images(
                 artifact.encryption == "age" for artifact in manifest.artifacts
             ), "artifact_count": len(manifest.artifacts),
         })
-    for name in names:
-        if not name.endswith(".p2v.json"):
-            continue
-        metadata_path = path / name
-        try:
-            info = os.lstat(metadata_path)
-            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid():
-                continue
-            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-            image_id = name[:-len(".p2v.json")]
-            qcow2_path = path / f"{image_id}.qcow2"
-            qcow2_info = os.lstat(qcow2_path)
-            if (metadata.get("schema_version") != 1 or metadata.get("image_id") != image_id
-                    or metadata.get("format") != "qcow2" or metadata.get("verified") is not True
-                    or not stat.S_ISREG(qcow2_info.st_mode) or qcow2_info.st_uid != os.geteuid()
-                    or qcow2_info.st_size != metadata.get("file_size_bytes")):
-                continue
-            digest = hashlib.sha256()
-            with qcow2_path.open("rb") as stream:
-                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                    digest.update(chunk)
-            if digest.hexdigest() != metadata.get("qcow2_sha256"):
-                continue
-            items.append({
-                "image_id": image_id, "image_type": "virtual_disk", "format": "qcow2",
-                "source_size_bytes": metadata.get("virtual_size_bytes"),
-                "logical_sector_size": metadata.get("logical_sector_size"),
-                "importable": (not isinstance(metadata.get("logical_sector_size"), bool)
-                               and metadata.get("logical_sector_size") in {512, 4096}),
-                "artifact_bytes": metadata.get("file_size_bytes"), "artifact_count": 1,
-                "encrypted": False, "verified": True,
-            })
-        except (OSError, UnicodeError, ValueError, TypeError):
-            continue
     return items
-
-
-def _export_p2v_from_s3(params: dict[str, Any]) -> dict[str, Any]:
-    """Export one committed S3 QCOW2 to a filesystem repository, sidecar last."""
-    image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
-    source_id = _text(params, "source_repository_id", pattern=r"[a-z0-9][a-z0-9-]{0,47}")
-    destination_id = params.get("destination_repository_id")
-    if destination_id is not None and (
-        not isinstance(destination_id, str)
-        or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", destination_id)
-    ):
-        raise APIError("destination_repository_id is invalid")
-    from feclora.storage.s3_repository_manager import S3RepositoryManager
-    s3_manager = S3RepositoryManager()
-    if not any(item["id"] == source_id for item in s3_manager.list()):
-        raise APIError("source_repository_id must identify a configured S3 object repository")
-    _assert_unambiguous_repository_id(source_id)
-    source_lease = destination_lease = None
-    try:
-        source_lease = s3_manager.acquire_usage_lock(source_id)
-        source = s3_manager.repository(source_id, progress=_progress)
-        with tempfile.TemporaryDirectory(prefix="feclora-p2v-export-") as temporary:
-            staging = Path(temporary)
-            os.chmod(staging, 0o700)
-            source.download_p2v(image_id, staging)
-            qcow2 = staging / f"{image_id}.qcow2"
-            sidecar = staging / f"{image_id}.p2v.json"
-            if destination_id is None:
-                destination = _operation_repository({}, write=True, create_local=True)
-            else:
-                manager = _remote_repository_manager()
-                destination_lease = manager.acquire_usage_lock(destination_id)
-                destination = Path(manager.resolve(destination_id, write=True))
-            directory_info = os.lstat(destination)
-            if (not stat.S_ISDIR(directory_info.st_mode) or stat.S_ISLNK(directory_info.st_mode)
-                    or (destination_id is None and directory_info.st_uid != os.geteuid())):
-                raise APIError("P2V export destination must be a real, safely resolved directory")
-            target_qcow2 = destination / f"{image_id}.qcow2"
-            target_sidecar = destination / f"{image_id}.p2v.json"
-            if os.path.lexists(target_qcow2) or os.path.lexists(target_sidecar):
-                raise APIError("P2V export refuses to overwrite an existing destination object")
-            metadata = json.loads(sidecar.read_text(encoding="utf-8"))
-            if (metadata.get("schema_version") != 1 or metadata.get("image_id") != image_id
-                    or metadata.get("format") != "qcow2" or metadata.get("verified") is not True):
-                raise APIError("verified S3 P2V metadata failed local export validation")
-
-            def stage_in_destination(source_path: Path) -> tuple[Path, int, str]:
-                fd, temporary_name = tempfile.mkstemp(prefix=".feclora-p2v-export-", dir=destination)
-                temporary_path = Path(temporary_name)
-                digest = hashlib.sha256()
-                total = 0
-                try:
-                    os.fchmod(fd, 0o600)
-                    with source_path.open("rb") as source_stream, os.fdopen(fd, "wb") as output:
-                        fd = -1
-                        for chunk in iter(lambda: source_stream.read(1024 * 1024), b""):
-                            output.write(chunk)
-                            digest.update(chunk)
-                            total += len(chunk)
-                        output.flush()
-                        os.fsync(output.fileno())
-                    return temporary_path, total, digest.hexdigest()
-                except Exception:
-                    if fd >= 0:
-                        os.close(fd)
-                    temporary_path.unlink(missing_ok=True)
-                    raise
-
-            staged_qcow2, copied_size, copied_digest = stage_in_destination(qcow2)
-            staged_sidecar = None
-            published_qcow2 = False
-            published_sidecar = False
-            try:
-                if (copied_size != metadata.get("file_size_bytes")
-                        or copied_digest != metadata.get("qcow2_sha256")):
-                    raise APIError("staged P2V QCOW2 failed size or SHA-256 verification")
-                staged_sidecar, sidecar_size, sidecar_digest = stage_in_destination(sidecar)
-                original_sidecar_digest = hashlib.sha256(sidecar.read_bytes()).hexdigest()
-                if sidecar_size != sidecar.stat().st_size or sidecar_digest != original_sidecar_digest:
-                    raise APIError("staged P2V metadata sidecar failed integrity verification")
-                os.link(staged_qcow2, target_qcow2, follow_symlinks=False)
-                published_qcow2 = True
-                # Metadata is the commit marker and is always published last.
-                os.link(staged_sidecar, target_sidecar, follow_symlinks=False)
-                published_sidecar = True
-                directory_fd = os.open(destination, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
-                                       | getattr(os, "O_NOFOLLOW", 0))
-                try:
-                    os.fsync(directory_fd)
-                finally:
-                    os.close(directory_fd)
-            except Exception:
-                if published_sidecar:
-                    try:
-                        os.unlink(target_sidecar)
-                    except OSError:
-                        pass
-                if published_qcow2:
-                    try:
-                        os.unlink(target_qcow2)
-                    except OSError:
-                        pass
-                raise
-            finally:
-                staged_qcow2.unlink(missing_ok=True)
-                if staged_sidecar is not None:
-                    staged_sidecar.unlink(missing_ok=True)
-            return {
-                "image_id": image_id, "source_repository_id": source_id,
-                "destination_repository_id": destination_id, "output_path": str(target_qcow2),
-                "format": "qcow2", "verified": True, "metadata_committed": True,
-            }
-    except APIError:
-        raise
-    except Exception as exc:
-        raise APIError(f"P2V S3 export failed safely: {exc}") from exc
-    finally:
-        if destination_lease is not None:
-            os.close(destination_lease)
-        if source_lease is not None:
-            os.close(source_lease)
 
 
 def _images(repository_id: str | None = None) -> list[dict[str, Any]]:
@@ -1949,18 +1794,13 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
         "capture_p2v": {"source", "image_id", "repository_id"},
-        "import_p2v": {"source_image_id", "image_id", "repository_id"},
-        "export_p2v_s3": {"image_id", "source_repository_id", "destination_repository_id"},
         "build_recovery_iso": {"base_iso_path", "image_id", "target_wwn", "target_serial", "confirm_build", "repository_id"},
         "build_deployment_bundle": {"base_iso_path", "image_id", "deployment_job", "bundle_name", "repository_id"},
     }
     if action not in allowed:
         raise APIError("operation parameters do not match the selected operation")
     allowed_params = allowed[action]
-    if action == "export_p2v_s3":
-        accepted_params = (allowed_params, allowed_params - {"destination_repository_id"})
-    else:
-        accepted_params = (allowed_params, allowed_params - {"repository_id"})
+    accepted_params = (allowed_params, allowed_params - {"repository_id"})
     if action in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}:
         accepted_params = accepted_params + tuple(item - {"parent_path"} for item in accepted_params)
     if action == "capture_btrfs_subvolume":
@@ -2391,27 +2231,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 age_recipients_file=recipients_file if encrypt else None,
             )
         result = {"image_id": manifest.image_id, "image_type": manifest.image_type}
-    elif action == "export_p2v_s3":
-        result = _export_p2v_from_s3(params)
-    elif action == "import_p2v":
-        from feclora.storage.p2v_import import import_p2v_qcow2
-        source_image_id = _text(params, "source_image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
-        image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
-        repository_id = params.get("repository_id")
-        if repository_id is not None:
-            repository_id = _text(params, "repository_id", pattern=r"[a-z0-9][a-z0-9-]{0,47}")
-            from feclora.storage.s3_repository_manager import S3RepositoryManager
-            if any(item["id"] == repository_id for item in S3RepositoryManager().list()):
-                raise APIError("P2V import requires a filesystem repository; S3 is not supported")
-        with _operation_repository_context(
-            {"repository_id": repository_id}, write=True, image_id=source_image_id,
-        ) as repository:
-            manifest = import_p2v_qcow2(repository, source_image_id, image_id)
-        result = {
-            "image_id": manifest.image_id, "image_type": manifest.image_type,
-            "artifact_count": len(manifest.artifacts), "verified": True,
-            "repository_path": str(repository),
-        }
     elif action == "capture_p2v":
         from feclora.storage.p2v import convert_block_device_to_qcow2
         source = _device(params["source"], "source")
@@ -4737,7 +4556,7 @@ def dispatch(request: Any) -> dict[str, Any]:
         return _local_operations(params)
     if action in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem",
                   "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery",
-                  "capture_p2v", "import_p2v", "export_p2v_s3", "restore_disk", "restore_partition",
+                  "capture_p2v", "restore_disk", "restore_partition",
                   "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "extract_partition_image",
                   "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "execute_restore_profile"}:
         return _submit_local_operation({"operation": action, "operation_params": params})
