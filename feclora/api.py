@@ -3282,7 +3282,7 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     while time.monotonic() < deadline:
         try:
             status = _client_job_status({"job_id": params["job_id"]})
-        return status
+            return status
         except APIError as exc:
             last_error = exc
             time.sleep(0.1)
