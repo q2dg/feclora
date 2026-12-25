@@ -438,14 +438,46 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             self.assertEqual(list(root.iterdir()), [])
 
 
-    def test_multicast_receive_interface_is_selected_from_kernel_route(self):
+    def test_multicast_receive_interface_is_selected_and_preflighted(self):
         route = SimpleNamespace(
             returncode=0,
             stdout="239.192.12.20 dev enp2s0 src 192.0.2.10 cache",
         )
-        with mock.patch("feclora.deployment.client_service.subprocess.run", return_value=route) as run:
+        link = SimpleNamespace(interface="enp2s0", up=True, multicast=True)
+        with (
+            mock.patch("feclora.deployment.client_service.subprocess.run", return_value=route) as run,
+            mock.patch("feclora.network.interface_discovery.discover_interface_links", return_value=[link]),
+            mock.patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=[SimpleNamespace(address="192.0.2.10")]) as addresses,
+        ):
             self.assertEqual(_select_multicast_interface("239.192.12.20"), "enp2s0")
         self.assertEqual(run.call_args.args[0], ["ip", "-o", "route", "get", "239.192.12.20"])
+        addresses.assert_called_once_with("enp2s0")
+
+    def test_multicast_receive_interface_rejects_link_without_multicast(self):
+        route = SimpleNamespace(
+            returncode=0,
+            stdout="239.192.12.20 dev enp2s0 src 192.0.2.10 cache",
+        )
+        link = SimpleNamespace(interface="enp2s0", up=True, multicast=False)
+        with (
+            mock.patch("feclora.deployment.client_service.subprocess.run", return_value=route),
+            mock.patch("feclora.network.interface_discovery.discover_interface_links", return_value=[link]),
+            self.assertRaisesRegex(ClientJobServiceError, "without multicast support"),
+        ):
+            _select_multicast_interface("239.192.12.20")
+
+    def test_multicast_receive_interface_rejects_link_that_is_down(self):
+        route = SimpleNamespace(
+            returncode=0,
+            stdout="239.192.12.20 dev enp2s0 src 192.0.2.10 cache",
+        )
+        link = SimpleNamespace(interface="enp2s0", up=False, multicast=True)
+        with (
+            mock.patch("feclora.deployment.client_service.subprocess.run", return_value=route),
+            mock.patch("feclora.network.interface_discovery.discover_interface_links", return_value=[link]),
+            self.assertRaisesRegex(ClientJobServiceError, "not UP"),
+        ):
+            _select_multicast_interface("239.192.12.20")
 
 
 if __name__ == "__main__":

@@ -77,6 +77,19 @@ def _select_multicast_interface(group: str) -> str:
         raise ClientJobServiceError("multicast route does not identify a local interface") from exc
     if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,15}", interface):
         raise ClientJobServiceError("multicast route returned an invalid interface name")
+    from feclora.network.interface_discovery import (
+        InterfaceDiscoveryError, discover_interface_addresses, discover_interface_links,
+    )
+    try:
+        links = discover_interface_links()
+        selected = next((item for item in links if item.interface == interface), None)
+        if selected is None or not selected.up:
+            raise ClientJobServiceError("multicast route selected an interface that is not UP")
+        if not selected.multicast:
+            raise ClientJobServiceError("multicast route selected an interface without multicast support")
+        discover_interface_addresses(interface)
+    except InterfaceDiscoveryError as exc:
+        raise ClientJobServiceError(f"multicast receive interface is not ready: {exc}") from exc
     return interface
 
 
