@@ -812,11 +812,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.tr("oplog_do_not_repeat")', render)
 
     def test_network_page_uses_active_profiles_and_validated_ipv4_checkpoint(self):
-        for action in ('"network_connection_profiles"', '"network_interfaces"', '"apply_network_profile"'):
+        for action in ('"network_connection_profiles"', '"network_devices"', '"apply_network_profile"):
             self.assertIn(action, self.source)
         self.assertIn('ipaddress.IPv4Address(self.network_address.get_text().strip())', self.source)
         self.assertIn('"rollback_timeout": 120', self.source)
-        self.assertIn('interface.get("interface") != profile.get("device")', self.source)
+        self.assertIn('interface.get("interface") != bound_interface', self.source)
+        self.assertIn('profile.get("interface_name") or profile.get("device")', self.source)
+        self.assertIn('result.get("devices", [])', self.source)
+        self.assertIn('item.get("uuid")', self.source)
         profiles = ast.get_source_segment(self.source, self.methods["_populate_network_profiles"])
         interfaces = ast.get_source_segment(self.source, self.methods["_update_network_interface_options"])
         apply = ast.get_source_segment(self.source, self.methods["_apply_network_profile"])
@@ -1441,9 +1444,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         end = self.source.index('        elif page_id == "inventory":', start)
         page = self.source[start:end]
         self.assertIn('self.tr("quick_workflows")', page)
-        self.assertIn('self.tr("quick_clone")', page)
-        self.assertIn('self.tr("quick_create_image")', page)
-        self.assertIn('self.tr("quick_restore")', page)
+        self.assertIn('for label_key, operation_id in (', page)
+        self.assertIn('("quick_clone", "clone_disk")', page)
+        self.assertIn('("quick_create_image", "capture_disk")', page)
+        self.assertIn('("quick_restore", "restore_disk")', page)
         self.assertIn('self.tr("quick_recover_files")', page)
         self.assertIn('self._open_remote_clone_workflow', page)
         for obsolete in (

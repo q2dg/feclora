@@ -3689,7 +3689,7 @@ class FecloraGTK:
             if page == self._network_page_generation and window == self._page_generation else None,
         )
         self.api.submit(
-            "network_interfaces",
+            "network_devices",
             on_success=lambda result: self._populate_network_interfaces(result)
             if page_generation == self._network_page_generation else None,
             on_error=lambda error, page=page_generation, window=window_generation: self._network_failed(error, page, window)
@@ -3698,17 +3698,18 @@ class FecloraGTK:
 
     def _populate_network_profiles(self, result: dict[str, Any]) -> None:
         self.network_profiles = [item for item in result.get("profiles", []) if isinstance(item, dict)]
-        active = [item for item in self.network_profiles if item.get("uuid") and item.get("active") and item.get("device")]
+        profiles = [item for item in self.network_profiles if item.get("uuid")]
         labels = [self.tr("network_select_profile")] + [
-            f"{item.get('name') or item.get('id')} · {item.get('device')}" for item in active
+            f"{item.get('name') or item.get('uuid')} · {item.get('interface_name') or item.get('device') or self.tr('network_select_interface')}"
+            for item in profiles
         ]
-        self.network_active_profiles = active
+        self.network_active_profiles = profiles
         self.network_profile.set_model(Gtk.StringList.new(labels))
         self.network_profile.set_selected(0)
         self._update_network_interface_options()
 
     def _populate_network_interfaces(self, result: dict[str, Any]) -> None:
-        self.network_interfaces = [item for item in result.get("interfaces", []) if isinstance(item, dict)]
+        self.network_interfaces = [item for item in result.get("devices", []) if isinstance(item, dict) and item.get("interface")]
         self._update_network_interface_options()
 
     def _network_profile_changed(self, _row: Adw.ComboRow, _pspec: Any) -> None:
@@ -3717,10 +3718,14 @@ class FecloraGTK:
     def _update_network_interface_options(self) -> None:
         index = self.network_profile.get_selected()
         profile = self.network_active_profiles[index - 1] if 0 < index <= len(getattr(self, "network_active_profiles", [])) else None
-        interface_name = profile.get("device") if profile else None
-        candidates = [item for item in getattr(self, "network_interfaces", []) if item.get("binding") and item.get("interface") == interface_name]
+        interface_name = (profile.get("interface_name") or profile.get("device")) if profile else None
+        candidates = [
+            item for item in getattr(self, "network_interfaces", [])
+            if item.get("interface") and (not interface_name or item.get("interface") == interface_name)
+        ]
         labels = [self.tr("network_select_interface")] + [
-            f"{item.get('interface')} · {item.get('address')}/{item.get('prefix_length')}" for item in candidates
+            f"{item.get('interface')} · {item.get('operstate') or ('UP' if item.get('up') else 'DOWN')}"
+            for item in candidates
         ]
         self.network_interface_records = candidates
         self.network_interface.set_model(Gtk.StringList.new(labels))
@@ -3741,7 +3746,8 @@ class FecloraGTK:
             return
         profile = self.network_active_profiles[profile_index - 1]
         interface = self.network_interface_records[interface_index - 1]
-        if not profile.get("active") or not profile.get("device") or interface.get("interface") != profile.get("device"):
+        bound_interface = profile.get("interface_name") or profile.get("device")
+        if bound_interface and interface.get("interface") != bound_interface:
             self.network_result.set_text(self.tr("network_profile_active_match"))
             return
         method = "manual" if self.network_method.get_selected() == 1 else "auto"
