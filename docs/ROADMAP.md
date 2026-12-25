@@ -28,9 +28,9 @@ feature inventory or a release-acceptance checklist:
   publication, cleanup and service restart.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
-  contract. Interactive Live PXE, unattended answer-file restore and multicast
+  contract. Interactive Live PXE and unattended multi-client unicast answer-file restore
   remain separate workflows.
-  Client-authenticated TLS and UDPcast payload encryption are explicitly out of
+  Client-authenticated TLS remains explicitly out of
   scope by owner decision; do not treat their absence as an outstanding task.
 - **Cross-component failure tests:** keep exact-commit CI green for the
   regression suite; perform live service-restart and real two-host
