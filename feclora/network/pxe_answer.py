@@ -34,7 +34,7 @@ def validate_pxe_answer(value: object) -> dict[str, object]:
     """Validate the version-1 unattended whole-disk restore answer."""
     if not isinstance(value, dict):
         raise PXEAnswerError("PXE answer document must be a JSON object")
-    # Canonical schema: the same DeploymentJob JSON used by ISO/multicast.
+    # Canonical schema: the same DeploymentJob JSON used by ISO and Live clients.
     # The old schema-v2 answer remains accepted during the compatibility window.
     if value.get("schema_version") == 1:
         from feclora.deployment.job import DeploymentJob, JobValidationError
@@ -43,12 +43,12 @@ def validate_pxe_answer(value: object) -> dict[str, object]:
         except JobValidationError as exc:
             raise PXEAnswerError(f"invalid shared DeploymentJob: {exc}") from exc
         if (job.operation != "restore"
-                or job.transport not in {"unicast", "multicast"}
+                or job.transport != "unicast"
                 or job.start_policy != "automatic"
                 or job.confirm_destructive is not True):
             raise PXEAnswerError(
                 "shared answer requires an explicitly confirmed automatic image restore "
-                "DeploymentJob using unicast or multicast transport"
+                "DeploymentJob using unicast transport"
             )
         return job.to_dict()
     required = {
