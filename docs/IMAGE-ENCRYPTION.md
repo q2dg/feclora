@@ -18,12 +18,12 @@ Age is applied to supported image artifacts, not to every container format. The 
 
 ## SHA-256 integrity checks
 
-For each artifact, the manifest records its stored byte count and SHA-256 digest. Feclora verifies these values during local image verification, TLS image-set transfer, multicast staging and restore preflight. Compressed and age-encrypted artifacts are also decoded/authenticated as applicable before a destructive restore is allowed to proceed.
+For each artifact, the manifest records its stored byte count and SHA-256 digest. Feclora verifies these values during local image verification, TLS unicast image-set transfer and restore preflight. Compressed and age-encrypted artifacts are also decoded/authenticated as applicable before a destructive restore is allowed to proceed.
 
 A digest stored in the same manifest as the artifact is an integrity check, not an independent authenticity proof. The trust boundary therefore comes from the authenticated transport or the operator-controlled local repository:
 
 - Unicast deployment uses the Server-authenticated TLS control session.
-- Multicast distributes the manifest over that TLS control session; UDPcast carries the artifact bytes and does not provide datagram confidentiality or peer authentication.
+- Remote deployment uses the Server-authenticated TLS control session and unicast image transfer.
 - Local image repositories and unattended restore profiles rely on root-owned directories and protected file permissions.
 
 An attacker able to replace both a manifest and its artifacts in a trusted repository or transport endpoint can replace the image coherently. SHA-256 alone does not prevent that. Protect repository write access and the transport trust anchors accordingly.
