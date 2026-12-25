@@ -50,13 +50,34 @@ def publish_image_set(
                 or (stage_parent.st_dev, stage_parent.st_ino) != (opened_repo.st_dev, opened_repo.st_ino)):
             raise ImagePublicationError("repository or staging directory changed during publication setup")
 
+        # Persist staged directory entries and file contents before making
+        # any repository name visible. This matters when a crash occurs between
+        # publishing payloads and the final manifest marker.
+        os.fsync(stage_fd)
         for name in names:
             source = os.stat(name, dir_fd=stage_fd, follow_symlinks=False)
             if not stat.S_ISREG(source.st_mode):
                 raise ImagePublicationError(f"staged image component is not a regular file: {name}")
+            source_fd = os.open(
+                name, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0), dir_fd=stage_fd,
+            )
+            try:
+                opened_source = os.fstat(source_fd)
+                if (not stat.S_ISREG(opened_source.st_mode)
+                        or (opened_source.st_dev, opened_source.st_ino)
+                        != (source.st_dev, source.st_ino)):
+                    raise ImagePublicationError(
+                        f"staged image component changed during publication: {name}"
+                    )
+                os.fsync(source_fd)
+            finally:
+                os.close(source_fd)
             os.link(name, name, src_dir_fd=stage_fd, dst_dir_fd=repo_fd, follow_symlinks=False)
             linked.append((name, source.st_dev, source.st_ino))
-        os.fsync(repo_fd)
+            # Durably order each name before the next one is linked. Callers
+            # supply the manifest last, so a durable manifest can never point
+            # at payload directory entries that were not yet made durable.
+            os.fsync(repo_fd)
         committed = True
     except FileExistsError:
         raise
