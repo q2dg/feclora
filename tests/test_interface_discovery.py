@@ -153,7 +153,8 @@ class NetworkConnectionProfileTests(unittest.TestCase):
             seen.append(argv)
             return subprocess.CompletedProcess(argv, 0, "[]", "")
         list_connection_profiles(executable="/usr/bin/nmcli", runner=runner)
-        self.assertEqual(seen[0][0:4], ["/usr/bin/nmcli", "--mode", "json", "--fields"])\n        self.assertIn("connection.interface-name", seen[0][4])
+        self.assertEqual(seen[0][0:4], ["/usr/bin/nmcli", "--mode", "json", "--fields"])
+        self.assertIn("connection.interface-name", seen[0][4])
 
     def test_rejects_invalid_nmcli_json(self):
         from feclora.network.connection_profiles import NetworkProfileError, parse_connection_profiles
