@@ -1519,10 +1519,6 @@ msgstr "本地状态查询"
 msgid "local_url_repository_path"
 msgstr "本地路径 / URL / 仓库相对路径"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "维护"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "最长持续时间"
@@ -3558,14 +3554,6 @@ msgstr "系统摘要"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "磁盘救援、磁盘映像与网络部署设备"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "打开 root 终端"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "已发送 root 终端请求。"
 
 #. English source: TLS renewal
 msgid "tls_renewal"
