@@ -2,7 +2,7 @@
 
 This lab creates an isolated libvirt network with no libvirt DHCP service. Feclora Server must be the only DHCP/PXE authority on this test segment. Do not attach this network to a production bridge or a physical LAN.
 
-The harness creates one Feclora Server VM and two PXE clients (legacy BIOS and UEFI). The Server VM starts from the Live ISO; both PXE clients are deliberately powered off after creation so they cannot attempt PXE before the Server is configured. PXE boot, authenticated unicast save/restore, and multi-client unicast restore acceptance remain operator-driven and must be recorded separately. The Server/Client control and data paths plus this multi-VM runbook are implemented, but the VM orchestrator does not drive them unattended.
+The harness creates one Feclora Server VM and two PXE clients (legacy BIOS and UEFI). The Server VM starts from the Live ISO; both PXE clients are deliberately powered off after creation so they cannot attempt PXE before the Server is configured. PXE boot, unicast save/restore, and multi-client unicast/multicast restore acceptance remain operator-driven and must be recorded separately. The Server/Client control and data paths plus this multi-VM runbook are implemented, but the VM orchestrator does not drive them unattended.
 
 ## Host requirements
 
@@ -40,7 +40,7 @@ In the Server guest:
 
 Do not mark the TLS/artifact-transfer, disposable-disk restore or read-back items complete until those operations have actually run and the results have been recorded. VM PXE boot success alone does not prove a deployment or restore succeeded.
 
-## Multi-client unicast restore acceptance
+## Multi-client unicast and multicast restore acceptance
 
 This acceptance is operator-driven and uses disposable targets only.
 
@@ -52,8 +52,8 @@ This acceptance is operator-driven and uses disposable targets only.
    bindings. Each Client independently approves its local target.
 4. Wait for the Server readiness barrier, then arm the job once.
 5. Confirm that the Server opens one independent TLS unicast payload stream
-   per READY Client. The Server bounds concurrent transfers; no multicast
-   group, UDPcast receiver or IGMP state is configured.
+   per READY Client. The Server bounds concurrent transfers. For multicast,
+   verify the auto-allocated group/port and UDPcast receiver path instead.
 6. Verify each Client's manifest/artifact checks, destination read-back and
    terminal result. Repeat with one receiver unavailable or deliberately
    failing and confirm the other Client's result remains independent.
