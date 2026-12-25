@@ -24,11 +24,11 @@ data transport as separate concepts: `boot_method` describes how the Live
 system started, while `transport` describes how image data is delivered.
 The shared schema-v1 answer path submits each Client to the same persistent
 authenticated DeploymentJob runtime, regardless of whether Live started from
-USB/ISO or PXE. It supports whole-disk and partition image restore over unicast only. Each restore job targets one Client; multi-node restores use independent jobs.
+USB/ISO or PXE. It supports whole-disk and partition image restore over unicast or multicast. One restore job can target multiple Clients; the selected transport is part of the shared DeploymentJob.
 Disk targets bind WWN/serial; partition targets bind the parent disk WWN
 and/or serial plus the partition-table PARTUUID. A partition must already
 exist on the selected parent disk; unattended restore never creates or
-resizes partitions. Each Client receives an independent unicast stream.
+resizes partitions. With unicast, each Client receives an independent TLS payload stream. With multicast, all Clients receive the same UDPcast artifact stream.
 PXE is only an optional way to boot Live and locate the same shared answer file.
 
 - ISO/Live: the operator selects the Server network interface and configures
@@ -51,7 +51,7 @@ Remote documents are downloaded with a 64 KiB bound and validated on the
 Server before their fields are populated in the form; the operator must review
 the resulting job before creating it.
 
-After the data has been staged and verified, the TLS unicast Client runtime,
+After the data has been staged and verified, the unicast or UDPcast multicast Client runtime,
 the interactive Client runtime and the PXE Live adapter all call the same
 manifest-backed restore dispatcher at
 feclora/deployment/restore_execution.py. Boot admission, target selection
