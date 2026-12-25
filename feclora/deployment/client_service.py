@@ -511,8 +511,10 @@ class ClientDeploymentService:
             # ExecStopPost can then reconcile failures that occur during startup.
             self.request_path.unlink()
 
+            multicast_receive_interface: str | None = None
+
             def prepare_local_target(job):
-                nonlocal device_path, confirmation
+                nonlocal device_path, confirmation, multicast_receive_interface
                 if unattended:
                     if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
                         raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
@@ -526,6 +528,13 @@ class ClientDeploymentService:
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
                 if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
                     raise DeploymentControlError("Server job does not match this Client service request or supported transport")
+                if job.transport == "multicast":
+                    if job.operation != "restore" or job.multicast_group is None:
+                        raise DeploymentControlError("multicast transport is supported for restore jobs only")
+                    try:
+                        multicast_receive_interface = _select_multicast_interface(job.multicast_group)
+                    except ClientJobServiceError as exc:
+                        raise DeploymentControlError(str(exc)) from exc
                 staging_detail = ""
                 selected = self._find_device(device_path, job.target_type)
                 if not job.authorizes_target(config.mac_address, selected):
@@ -640,12 +649,13 @@ class ClientDeploymentService:
                 if job.transport == "multicast":
                     if job.operation != "restore" or job.multicast_group is None:
                         raise DeploymentControlError("multicast transport is supported for restore jobs only")
-                    receive_interface = _select_multicast_interface(job.multicast_group)
+                    if multicast_receive_interface is None:
+                        raise DeploymentControlError("multicast receive interface was not resolved before READY")
                     return execute_multicast_restore(
                         job, tls_socket, approval,
                         repository=config.repository,
                         firewall=PXEFirewall(),
-                        network_interface=receive_interface,
+                        network_interface=multicast_receive_interface,
                         age_identity_file=config.age_identity_file,
                         progress_callback=progress,
                         pre_write_callback=recheck_unattended_target if unattended else None,
