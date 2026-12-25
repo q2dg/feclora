@@ -54,6 +54,7 @@ class RestoreTargetSelector:
 
     wwn: str | None = None
     serial: str | None = None
+    partuuid: str | None = None
 
     def __post_init__(self) -> None:
         if self.wwn is None and self.serial is None:
@@ -62,6 +63,8 @@ class RestoreTargetSelector:
             _text(self.wwn, "target.wwn")
         if self.serial is not None:
             _text(self.serial, "target.serial")
+        if self.partuuid is not None:
+            _text(self.partuuid, "target.partuuid")
 
     def matches(self, device: dict[str, Any]) -> bool:
         if not isinstance(device, dict):
@@ -74,10 +77,14 @@ class RestoreTargetSelector:
             actual = device.get("serial")
             if not isinstance(actual, str) or actual.strip() != self.serial:
                 return False
+        if self.partuuid is not None:
+            actual = device.get("partuuid")
+            if not isinstance(actual, str) or actual.strip().lower() != self.partuuid.lower():
+                return False
         return True
 
     def to_dict(self) -> dict[str, str | None]:
-        return {"wwn": self.wwn, "serial": self.serial}
+        return {"wwn": self.wwn, "serial": self.serial, "partuuid": self.partuuid}
 
 
 @dataclass(frozen=True)
@@ -86,6 +93,7 @@ class RestoreProfile:
     name: str
     image_manifest: str
     target: RestoreTargetSelector
+    target_type: str = "disk"
     execution_mode: str = "interactive"
     layout_policy: str = "preserve"
     verify_after_restore: bool = True
@@ -109,6 +117,10 @@ class RestoreProfile:
         if (self.image_manifest in {".", ".."} or "/" in self.image_manifest
                 or "\\" in self.image_manifest or not self.image_manifest.endswith(".json")):
             raise RestoreProfileError("image_manifest must be a JSON filename inside the configured repository")
+        if self.target_type not in {"disk", "partition"}:
+            raise RestoreProfileError("target_type must be disk or partition")
+        if (self.target_type == "partition") != (self.target.partuuid is not None):
+            raise RestoreProfileError("partition profiles require PARTUUID; disk profiles must not specify one")
         if self.execution_mode not in {"interactive", "confirm", "unattended"}:
             raise RestoreProfileError("execution_mode must be interactive, confirm or unattended")
         if self.layout_policy not in {"preserve", "proportional"}:
@@ -138,6 +150,7 @@ class RestoreProfile:
             "name": self.name,
             "image_manifest": self.image_manifest,
             "target": self.target.to_dict(),
+            "target_type": self.target_type,
             "execution_mode": self.execution_mode,
             "layout_policy": self.layout_policy,
             "verify_after_restore": self.verify_after_restore,
@@ -153,14 +166,14 @@ class RestoreProfile:
     def from_dict(cls, value: Any) -> "RestoreProfile":
         required = {
             "schema_version", "profile_id", "name", "image_manifest", "target",
-            "execution_mode", "layout_policy", "verify_after_restore", "on_success",
+            "target_type", "execution_mode", "layout_policy", "verify_after_restore", "on_success",
             "expires_at", "single_use",
         }
         if not isinstance(value, dict) or set(value) != required:
             raise RestoreProfileError("restore profile has missing or unknown fields")
         target = value["target"]
-        if not isinstance(target, dict) or set(target) != {"wwn", "serial"}:
-            raise RestoreProfileError("target selector must contain exactly wwn and serial")
+        if not isinstance(target, dict) or set(target) != {"wwn", "serial", "partuuid"}:
+            raise RestoreProfileError("target selector must contain exactly wwn, serial and partuuid")
         try:
             selector = RestoreTargetSelector(**target)
             fields = {key: item for key, item in value.items() if key != "target"}
@@ -184,8 +197,9 @@ class RestoreProfile:
         already_consumed: bool = False,
     ) -> None:
         """Check target binding and unattended authorization immediately pre-write."""
-        if not self.target.matches(device):
-            raise RestoreProfileError("detected target WWN/serial does not match this restore profile")
+        expected_type = "part" if self.target_type == "partition" else "disk"
+        if device.get("type") != expected_type or not self.target.matches(device):
+            raise RestoreProfileError("detected target identity does not match this restore profile")
         if self.execution_mode == "unattended":
             if not self.authorization_verified:
                 raise RestoreProfileError("unattended profile is not authorized by root-owned local policy")
