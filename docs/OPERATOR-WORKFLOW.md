@@ -166,8 +166,8 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 | Local partition image to local partition | Restore | Partition, local |
 | Remote partition image to one node | Restore | Partition, Live or PXE |
 | Remote disk image to one node | Restore | Disk, Live or PXE |
-| Remote partition image to multiple nodes | Restore | Partition, Live or PXE, independent unicast streams |
-| Remote disk image to multiple nodes | Restore | Disk, Live or PXE, independent unicast streams |
+| Remote partition image to multiple nodes | Restore | Partition, Live or PXE, unicast streams or shared multicast |
+| Remote disk image to multiple nodes | Restore | Disk, Live or PXE, unicast streams or shared multicast |
 | Unattended versions of the restore workflows | Restore | Answer file via HTTP(S) |
 | Extract files from local/remote image | Recover files | Image browser and extraction |
 
