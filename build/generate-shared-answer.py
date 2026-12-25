@@ -48,7 +48,7 @@ def build_shared_answer(
     target_type: str = "disk",
     job_id: str | None = None,
 ) -> str:
-    """Validate one Client target and return its canonical unattended answer."""
+    """Validate a Client cohort and return its canonical unattended answer."""
     bindings: dict[str, dict[str, str | None]] = {}
     macs: list[str] = []
     for entry in clients:
@@ -57,8 +57,6 @@ def build_shared_answer(
         bindings[mac] = binding
     if transport != "unicast":
         raise AnswerGenerationError("only unicast transport is supported")
-    if len(macs) != 1:
-        raise AnswerGenerationError("unicast restore answer files must authorize exactly one Client; create one job per destination")
     payload = {
         "schema_version": 1,
         "job_id": job_id or str(uuid4()),
