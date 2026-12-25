@@ -100,25 +100,22 @@ coordinator. Supply one `--client` argument per machine; the binding syntax is
 `MAC=WWN|SERIAL|PARTUUID`. For disk targets, leave PARTUUID empty; for partition targets, provide the partition-table PARTUUID and the parent disk WWN and/or serial. The generated
 file is a single fleet-wide answer, not a set of per-client files.
 
-```bash
+ ```bash
 python3 build/generate-shared-answer.py \
   --image-id fleet-image \
   --repository-id primary \
   --client '02:00:00:00:00:01=naa.0001|disk-1' \
   --client '02:00:00:00:00:02=|disk-2' \
   --network-interface enp2s0 \
-  --transport multicast \
-  --multicast-group 239.10.10.10 \
-  --multicast-port 9000 \
   --boot-method iso \
   --output /secure/path/shared-deployment-job.json
 ```
 
-For unicast, set `--transport unicast`; multicast settings are omitted from
-the canonical job. For PXE boot, set `--boot-method pxe`; the job uses
-`network_interface=auto`. The generator validates the complete job contract,
-requires at least two authorized Clients for multicast, writes mode 0600, and
-refuses to overwrite an existing answer. The answer contains no credentials.
+Transport is fixed to authenticated unicast. Each selected Client receives an
+independent TLS stream; the Server bounds concurrent transfers and records
+results per Client. For PXE boot, set `--boot-method pxe`; the job uses
+`network_interface=auto`. The generator writes mode 0600 and refuses to
+overwrite an existing answer. The answer contains no credentials.
 
 ## Coordinated deployment bundle
 
@@ -165,7 +162,7 @@ restore.
 
 This is a build-host workflow, not a Live ISO builder. The GTK interface's
 bundle operation remains available for assembling already-built inputs. ISO
-boot, target hardware, repository-provider and real multicast acceptance are
+boot, target hardware, repository-provider and real multi-client unicast acceptance are
 still maintainer-run tasks.
 
 ## Important limitations
@@ -190,9 +187,8 @@ still maintainer-run tasks.
   temporary session configuration are regenerated on every fresh boot; no
   user password is created or requested. No Live-session persistence is
   required.
-- PXE boot, remote deployment, multicast networking and switch IGMP behavior
-  require validation on the actual network. UDPcast multicast traffic is not
-  encrypted or authenticated by UDPcast itself.
+- PXE boot, remote deployment, unicast network throughput and concurrent receiver behavior
+  require validation on the actual network. TLS unicast payloads are authenticated and encrypted in transit.
 
 ## Troubleshooting
 
