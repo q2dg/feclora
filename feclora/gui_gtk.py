@@ -2406,6 +2406,8 @@ class FecloraGTK:
             "repository_id", "authorized_clients", "target_bindings", "network_interface", "start_policy",
             "expected_clients", "post_action",
         )}
+        if values["operation"] != "restore":
+            values["transport"] = "unicast"
         return build_job_definition(
             **values,
             # Review can preview a destructive job before explicit confirmation.
