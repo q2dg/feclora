@@ -3,9 +3,9 @@
 Clients validate the Server certificate. The Server associates each session
 with the MAC address reported by the Client and checks it against the active job.
 This module coordinates readiness and job arming, unicast image/clone transfers,
-multicast image restore, and direct physical multicast clone orchestration. The
-Server opens physical sources read-only; Client runtimes own destination writes
-and read-back verification.
+unicast image restore and remote clone orchestration. The Server opens
+physical sources read-only; Client runtimes own destination writes and
+read-back verification.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ import ssl
 import struct
 import threading
 import time
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Callable, Mapping
 
@@ -34,13 +34,11 @@ from feclora.deployment.coordinator import (
 )
 from feclora.deployment.job import DeploymentJob, JobValidationError
 from feclora.storage.image_manifest import ImageManifest, ManifestValidationError
-from feclora.network.udpcast import UDPcastConfig, UDPcastError, send_multicast_artifact, verify_artifact_file
-from feclora.network.firewall import PXEFirewallError
 from feclora.network.tls import accept_tls, connect_tls
 from feclora.network.remote_clone import build_remote_clone_header, send_remote_disk
 
 MAX_CONTROL_FRAME = 16 * 1024
-_CONTROL_TYPES = {"hello", "inspect", "job", "ready", "start", "result", "cancel", "error", "transfer_offer", "transfer_ready", "progress", "physical_ready"}
+_CONTROL_TYPES = {"hello", "inspect", "job", "ready", "start", "result", "cancel", "error", "transfer_offer", "transfer_ready", "progress"}
 
 
 class DeploymentControlError(RuntimeError):
@@ -126,7 +124,6 @@ class LocalTargetApproval:
     description: str
     confirmation: str
     physical_identity: Mapping[str, Any] | None = None
-    physical_stream: Mapping[str, Any] | None = None
 
 
 class DeploymentControlServer:
@@ -451,8 +448,6 @@ class DeploymentControlServer:
             expected_fields = {"type", "job_id", "target_description", "locally_authorized"}
             if self.coordinator.job.operation == "clone":
                 expected_fields.add("target_device")
-                if self.coordinator.job.transport == "multicast":
-                    expected_fields.add("target_identity")
             if set(ready) != expected_fields:
                 raise DeploymentControlError("client readiness contains missing or unknown fields")
             description = ready["target_description"]
@@ -462,15 +457,6 @@ class DeploymentControlServer:
                     or not isinstance(description, str) or not description
                     or len(description) > 256 or "/dev/" in description or any(ord(c) < 32 for c in description)):
                 raise DeploymentControlError("client has not supplied valid local target authorization")
-            target_identity = ready.get("target_identity")
-            if self.coordinator.job.operation == "clone" and self.coordinator.job.transport == "multicast" and (
-                not isinstance(target_identity, dict) or set(target_identity) != {
-                    "path", "major_minor", "sysfs_path", "wwn", "serial", "size_bytes",
-                    "logical_sector_size", "physical_sector_size", "read_only", "mountpoints",
-                    "holders", "backs_system", "busy",
-                }
-            ):
-                raise DeploymentControlError("Client physical destination identity is incomplete")
             if self.coordinator.job.operation == "clone" and (
                 not isinstance(target_device, str) or not target_device.startswith("/dev/")
                 or len(target_device) > 256 or posixpath.normpath(target_device) != target_device
@@ -489,9 +475,7 @@ class DeploymentControlServer:
                 self._sessions[mac] = tls_socket
                 if target_device is not None:
                     self._target_devices[mac] = target_device
-                if target_identity is not None:
-                    self._target_identities[mac] = dict(target_identity)
-            return ReadyClient(mac, description, target_device, target_identity)
+            return ReadyClient(mac, description, target_device)
         except Exception as exc:
             if registered_mac is not None:
                 try:
@@ -514,7 +498,7 @@ class DeploymentControlServer:
                     pass
             raise
 
-    def arm_and_start(self, *, physical_stream: Mapping[str, Any] | None = None) -> tuple[str, ...]:
+    def arm_and_start(self) -> tuple[str, ...]:
         """Arm only through the coordinator, then notify every READY Client."""
         self.coordinator.arm()
         started: list[str] = []
@@ -528,8 +512,6 @@ class DeploymentControlServer:
                     "operation": self.coordinator.job.operation,
                     "image_id": self.coordinator.job.image_id,
                 }
-                if physical_stream is not None:
-                    start_message["physical_stream"] = dict(physical_stream)
                 send_control_message(tls_socket, start_message)
                 started.append(mac)
             except (OSError, DeploymentControlError, CoordinatorError) as exc:
@@ -968,252 +950,6 @@ class DeploymentControlServer:
                         current.pop("monotonic", None)
         return self.collect_results(timeout=result_timeout)
 
-    def run_physical_multicast_clone_job(
-        self,
-        *,
-        udpcast_config: UDPcastConfig,
-        result_timeout: float = 86400,
-    ) -> dict[str, str]:
-        """Clone one read-only Server disk directly to all approved Client disks."""
-        from feclora.network.physical_multicast import (
-            PhysicalMulticastError, build_physical_device_record,
-            open_approved_block_device, validate_physical_multicast_cohort,
-        )
-        from feclora.network.udpcast import send_physical_multicast_stream
-        from feclora.storage.inventory import collect_inventory
-        from feclora.storage.source_safety import check_capture_source_safe
-
-        job = self.coordinator.job
-        if job.operation != "clone" or job.transport != "multicast" or job.target_type != "disk":
-            raise DeploymentControlError("physical multicast requires a whole-disk multicast clone job")
-        if (udpcast_config.interface != job.network_interface
-                or udpcast_config.data_group != job.multicast_group
-                or udpcast_config.portbase != job.multicast_port
-                or udpcast_config.min_receivers != len(job.authorized_clients)):
-            raise DeploymentControlError("physical UDPcast configuration does not match the selected Client cohort")
-
-        def find_source() -> dict[str, Any]:
-            inventory = collect_inventory()
-            matches: list[dict[str, Any]] = []
-            def visit(items: list[dict[str, Any]]) -> None:
-                for item in items:
-                    if not isinstance(item, dict):
-                        continue
-                    if item.get("path") == job.source_device and item.get("type") == "disk":
-                        matches.append(item)
-                    visit(item.get("children", []))
-            visit(inventory.get("devices", []))
-            if len(matches) != 1:
-                raise DeploymentControlError("Server source must resolve to exactly one whole disk")
-            return matches[0]
-
-        source_fd = None
-        try:
-            if not job.source_identity_json:
-                raise PhysicalMulticastError("Server source identity was not bound when the job was created")
-            source_approved = json.loads(job.source_identity_json)
-            source_current = build_physical_device_record(find_source())
-            with self._lock:
-                approved_destinations = {
-                    mac: dict(self._target_identities[mac])
-                    for mac in job.authorized_clients if mac in self._target_identities
-                }
-                sessions = {mac: self._sessions.get(mac) for mac in job.authorized_clients}
-            states = {item.mac_address: item.state.value for item in self.coordinator.clients()}
-            validate_physical_multicast_cohort(
-                source_approved, source_current, job.authorized_clients, states,
-                approved_destinations, dict(approved_destinations),
-            )
-            if any(sessions.get(mac) is None for mac in job.authorized_clients):
-                raise PhysicalMulticastError("a selected Client has no live control session")
-            check_capture_source_safe(job.source_device)
-            source_fd = open_approved_block_device(
-                source_approved, source_current, role="Server source",
-            )
-            expected_bytes = source_approved["size_bytes"]
-            digest = hashlib.sha256()
-            offset = 0
-            while offset < expected_bytes:
-                chunk = os.pread(source_fd, min(1024 * 1024, expected_bytes - offset), offset)
-                if not chunk:
-                    raise PhysicalMulticastError("Server source ended during pre-transfer SHA-256 scan")
-                digest.update(chunk)
-                offset += len(chunk)
-            stream_metadata = {"expected_bytes": expected_bytes, "sha256": digest.hexdigest()}
-            started = self.arm_and_start(physical_stream=stream_metadata)
-            if set(started) != set(job.authorized_clients):
-                raise DeploymentControlError("not every selected Client accepted physical multicast START")
-            # Every Client must revalidate and exclusively open its disk before
-            # the first multicast byte is emitted.
-            for mac in sorted(job.authorized_clients):
-                response = receive_control_message(sessions[mac], expected_type="physical_ready")
-                if (set(response) != {"type", "job_id", "ready", "detail"}
-                        or response.get("job_id") != job.job_id
-                        or not isinstance(response.get("ready"), bool)
-                        or not isinstance(response.get("detail"), str)):
-                    raise DeploymentControlError(f"Client {mac} returned an invalid physical-ready acknowledgement")
-                if response["ready"] is not True:
-                    raise DeploymentControlError(
-                        f"Client {mac} could not prepare its destination; no data was sent: {response['detail'][:256]}"
-                    )
-            def report_server_progress(completed: int, total: int) -> None:
-                now = time.monotonic()
-                with self._lock:
-                    previous = getattr(self, "_server_progress", None)
-                    rate = 0.0
-                    if previous is not None and now > previous.get("monotonic", now):
-                        rate = max(0.0, (completed - previous["completed_bytes"]) / (now - previous["monotonic"]))
-                    updated_at = datetime.now(timezone.utc).isoformat()
-                    snapshot = {
-                        "phase": "clone", "completed_bytes": completed,
-                        "total_bytes": total, "bytes_per_second": round(rate, 1),
-                        "updated_at": updated_at,
-                    }
-                    previous_saved = getattr(self, "_last_persisted_server_progress", None)
-                    should_persist = (
-                        self._progress_event_sink is not None
-                        and (
-                            previous_saved is None
-                            or completed - previous_saved["completed_bytes"] >= 1024 * 1024
-                            or now - previous_saved["monotonic"] >= 5.0
-                            or (completed == total and previous_saved["completed_bytes"] != completed)
-                        )
-                    )
-                    if should_persist:
-                        try:
-                            self._progress_event_sink({
-                                "timestamp": updated_at, "job_id": job.job_id,
-                                "event": "server_progress",
-                                "job_state": self.coordinator.state.value,
-                                "progress": snapshot,
-                            })
-                        except Exception as exc:
-                            raise DeploymentControlError(
-                                f"could not persist physical multicast sender progress: {exc}"
-                            ) from exc
-                        self._last_persisted_server_progress = {**snapshot, "monotonic": now}
-                    self._server_progress = {**snapshot, "monotonic": now}
-
-            with os.fdopen(os.dup(source_fd), "rb", buffering=0) as source_stream:
-                sent = send_physical_multicast_stream(
-                    source_stream, expected_bytes=expected_bytes,
-                    config=udpcast_config, firewall=self.firewall,
-                    progress_callback=report_server_progress,
-                )
-            if sent.get("sha256") != stream_metadata["sha256"]:
-                raise DeploymentControlError("Server source changed between hash scan and multicast send")
-            return self.collect_results(timeout=result_timeout)
-        except (PhysicalMulticastError, OSError, UDPcastError, DeploymentControlError) as exc:
-            # Once START has been issued, let failed/timeout receivers report
-            # their terminal state so the durable journal does not leave peers
-            # permanently RUNNING after a no-data or interrupted multicast.
-            if self.coordinator.state in {JobState.ARMED, JobState.RUNNING}:
-                try:
-                    self.collect_results(timeout=udpcast_config.max_wait_seconds + 60)
-                except Exception:
-                    pass
-            raise DeploymentControlError(f"physical multicast clone failed: {exc}") from exc
-        finally:
-            if source_fd is not None:
-                os.close(source_fd)
-
-    def run_multicast_restore_job(
-        self,
-        repository: str,
-        manifest_path: str,
-        *,
-        udpcast_config: UDPcastConfig,
-        result_timeout: float = 86400,
-    ) -> dict[str, str]:
-        """Restore one image to READY Clients over UDPcast."""
-        job = self.coordinator.job
-        if job.transport != "multicast" or job.operation != "restore":
-            raise DeploymentControlError("multicast runtime supports restore jobs only")
-        expected_interface = (
-            self.interface
-            if job.boot_method == "pxe" and job.network_interface == "auto"
-            else job.network_interface
-        )
-        if (not expected_interface or udpcast_config.interface != expected_interface
-                or udpcast_config.data_group != job.multicast_group
-                or udpcast_config.portbase != job.multicast_port):
-            raise DeploymentControlError("UDPcast configuration does not match the job's resolved Server interface and multicast settings")
-        clients = [
-            item for item in self.coordinator.clients()
-            if item.state is ClientState.READY
-        ]
-        if len(clients) < job.minimum_ready_clients:
-            raise DeploymentControlError(
-                f"multicast restore requires at least {job.minimum_ready_clients} READY Client(s)"
-            )
-        if any(not job.authorizes_client(item.mac_address) for item in clients):
-            raise DeploymentControlError("multicast restore includes a Client outside the job allowlist")
-        if udpcast_config.min_receivers != job.minimum_ready_clients:
-            raise DeploymentControlError("UDPcast receiver threshold must match the deployment start policy")
-        try:
-            with open(manifest_path, "rb") as stream:
-                manifest_bytes = stream.read(8 * 1024 + 1)
-            if len(manifest_bytes) > 8 * 1024:
-                raise DeploymentControlError("manifest exceeds the multicast control-plane size limit")
-            manifest = ImageManifest.from_json(manifest_bytes.decode("utf-8"))
-            if manifest.image_id != job.image_id:
-                raise DeploymentControlError("manifest image identifier does not match the multicast job")
-            if manifest.image_type != job.target_type:
-                raise DeploymentControlError("manifest image type does not match the multicast job target type")
-            if not manifest.artifacts:
-                raise DeploymentControlError("multicast image manifest contains no artifacts")
-            for artifact in manifest.artifacts:
-                verify_artifact_file(os.path.join(repository, artifact.filename), artifact)
-        except (OSError, UnicodeError, ManifestValidationError, UDPcastError) as exc:
-            raise DeploymentControlError(f"cannot verify multicast image manifest: {exc}") from exc
-        started = self.arm_and_start()
-        # A failed START is isolated to that Client. Peers that accepted START
-        # continue with the identical manifest and multicast payload.
-        offer = {
-            "type": "transfer_offer",
-            "job_id": job.job_id,
-            "image_id": job.image_id,
-            "manifest_b64": base64.b64encode(manifest_bytes).decode("ascii"),
-        }
-        with self._lock:
-            sessions = tuple(
-                (mac, self._sessions.get(mac))
-                for mac in sorted(started)
-            )
-        active_sessions: list[tuple[str, Any]] = []
-        for mac, tls_socket in sessions:
-            try:
-                if tls_socket is None:
-                    raise DeploymentControlError("control session is unavailable")
-                send_control_message(tls_socket, offer)
-                active_sessions.append((mac, tls_socket))
-            except (OSError, DeploymentControlError) as exc:
-                self._record_transfer_failure(
-                    mac, f"multicast restore offer failed: {exc}",
-                )
-        if not active_sessions:
-            raise DeploymentControlError(
-                "no Client accepted the multicast restore offer; no data was sent"
-            )
-
-        # UDPcast must not require every receiver: a single broken receiver
-        # must not hold up the other Clients that joined the same multicast.
-        resilient_config = replace(udpcast_config, min_receivers=1)
-        try:
-            for artifact in manifest.artifacts:
-                source_path = os.path.join(repository, artifact.filename)
-                send_multicast_artifact(
-                    self.coordinator, source_path, manifest_path,
-                    resilient_config, firewall=self.firewall,
-                )
-        except (OSError, DeploymentControlError, UDPcastError, PXEFirewallError) as exc:
-            # These are sender/repository-wide failures, not receiver-local
-            # failures, so every active receiver necessarily shares the error.
-            for mac, _tls_socket in active_sessions:
-                self._record_transfer_failure(mac, f"multicast restore failed: {exc}")
-            raise DeploymentControlError(f"multicast restore transfer failed: {exc}") from exc
-        return self.collect_results(timeout=result_timeout)
-
     def collect_results(self, *, timeout: float = 86400) -> dict[str, str]:
         """Collect each Client result independently, without serial socket waits."""
         from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -1365,8 +1101,6 @@ def inspect_deployment_job(
             raise DeploymentControlError(f"server supplied an invalid deployment job: {exc}") from exc
         if job.job_id != job_id or not job.authorizes_client(mac_address):
             raise DeploymentControlError("job does not authorize this Client MAC")
-        if job.transport == "multicast" and job.operation not in {"restore", "clone"}:
-            raise DeploymentControlError("multicast Client jobs support restore or physical clone only")
         return job
 
 
@@ -1437,12 +1171,6 @@ def join_deployment(
         }
         if job.operation == "clone":
             ready_message["target_device"] = device_path
-            if job.transport == "multicast":
-                if not isinstance(approval.physical_identity, Mapping):
-                    raise DeploymentControlError("physical multicast requires an independently inventoried local destination identity")
-                if approval.physical_identity.get("path") != device_path:
-                    raise DeploymentControlError("physical destination identity does not match the approved target path")
-                ready_message["target_identity"] = dict(approval.physical_identity)
         send_control_message(tls_socket, ready_message)
         start = receive_control_message(tls_socket)
         if start.get("type") == "cancel":
@@ -1450,36 +1178,10 @@ def join_deployment(
                 raise DeploymentControlError("server cancellation is not bound to this job")
             raise DeploymentControlError("server cancelled the deployment before start")
         expected_start_fields = {"type", "job_id", "operation", "image_id"}
-        if job.operation == "clone" and job.transport == "multicast":
-            expected_start_fields.add("physical_stream")
         if set(start) != expected_start_fields:
             raise DeploymentControlError("server start command contains missing or unknown fields")
         if start.get("type") != "start" or start.get("job_id") != job.job_id:
             raise DeploymentControlError("server did not arm this deployment job")
         if start.get("operation") != job.operation or start.get("image_id") != job.image_id:
             raise DeploymentControlError("server start command does not match the active job")
-        if job.operation == "clone" and job.transport == "multicast":
-            physical_stream = start.get("physical_stream")
-            if (not isinstance(physical_stream, dict)
-                    or set(physical_stream) != {"expected_bytes", "sha256"}
-                    or isinstance(physical_stream.get("expected_bytes"), bool)
-                    or not isinstance(physical_stream.get("expected_bytes"), int)
-                    or physical_stream["expected_bytes"] <= 0
-                    or not isinstance(physical_stream.get("sha256"), str)
-                    or not re.fullmatch(r"[0-9a-f]{64}", physical_stream["sha256"])):
-                raise DeploymentControlError("Server physical stream metadata is invalid")
-            approval = LocalTargetApproval(
-                approval.device_path, approval.description, approval.confirmation,
-                approval.physical_identity, physical_stream,
-            )
-        try:
-            success, detail = execute_job(job, tls_socket, approval)
-        except Exception as exc:
-            success, detail = False, str(exc)
-        if not isinstance(success, bool) or not isinstance(detail, str):
-            success, detail = False, "client execution callback returned an invalid result"
-        send_control_message(tls_socket, {
-            "type": "result", "job_id": job.job_id,
-            "success": success, "detail": detail[:512],
-        })
         return job, success, detail[:512]
