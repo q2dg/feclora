@@ -416,6 +416,7 @@ def restore_partition(
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
     age_identity_file: str | os.PathLike[str] | None = None,
+    pre_write_callback: Callable[[], None] | None = None,
 ) -> ImageManifest:
     """Restore one partition image; confirmation must be ERASE /dev/partition."""
     if not isinstance(target_path, str) or not target_path.startswith("/dev/"):
@@ -512,6 +513,8 @@ def restore_partition(
                 safety(target_path)
             except SourceSafetyError as exc:
                 raise PartitionRestoreError(f"restore target became unsafe: {exc}") from exc
+            if pre_write_callback is not None:
+                pre_write_callback()
             partclone_status_path = None
             if artifact.format == "partclone":
                 argv = [executable, "-r", "-F", "-f", "1", "-s", staged_path, "-o", target_path]
