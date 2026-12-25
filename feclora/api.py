@@ -4173,18 +4173,19 @@ def _restore_profiles(params: dict[str, Any]) -> dict[str, Any]:
 
 
 def _create_restore_profile(params: dict[str, Any]) -> dict[str, Any]:
-    required = {"name", "image_id", "target_wwn", "target_serial", "expires_at", "repository_id"}
+    required = {"name", "image_id", "target_wwn", "target_serial", "target_partuuid", "expires_at", "repository_id"}
     if set(params) != required:
-        raise APIError("create_restore_profile requires name, image_id, target identity, expiry and repository_id")
+        raise APIError("create_restore_profile requires name, image, stable target identity, expiry and repository_id")
     name = _text(params, "name", maximum=80)
     image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
-    wwn, serial = params.get("target_wwn"), params.get("target_serial")
-    if wwn is not None and (not isinstance(wwn, str) or not wwn or len(wwn) > 256):
-        raise APIError("target_wwn must be a non-empty string or null")
-    if serial is not None and (not isinstance(serial, str) or not serial or len(serial) > 256):
-        raise APIError("target_serial must be a non-empty string or null")
+    wwn, serial, partuuid = params.get("target_wwn"), params.get("target_serial"), params.get("target_partuuid")
+    for value, field in ((wwn, "target_wwn"), (serial, "target_serial"), (partuuid, "target_partuuid")):
+        if value is not None and (not isinstance(value, str) or not value or len(value) > 256):
+            raise APIError(f"{field} must be a non-empty string or null")
     if wwn is None and serial is None:
-        raise APIError("restore profile requires a WWN and/or serial-number binding")
+        raise APIError("restore profile requires a parent-disk WWN and/or serial-number binding")
+    if partuuid is not None and not partuuid.strip():
+        raise APIError("target_partuuid must be a non-empty PARTUUID")
     expires_at = _text(params, "expires_at", maximum=64)
     from datetime import datetime, timezone
     try:
@@ -4197,54 +4198,71 @@ def _create_restore_profile(params: dict[str, Any]) -> dict[str, Any]:
         RestoreProfile, RestoreTargetSelector, RestoreProfileError, save_unattended_restore_profile,
     )
     import uuid
+    target_type = "partition" if partuuid is not None else "disk"
     try:
         repository = _profile_repository({"repository_id": params["repository_id"]}, write=True)
-        selector = RestoreTargetSelector(wwn=wwn, serial=serial)
-        profile = RestoreProfile(
-            profile_id=str(uuid.uuid4()), name=name,
-            image_manifest=f"{image_id}.manifest.json", target=selector,
-            execution_mode="unattended", layout_policy="preserve",
-            verify_after_restore=True, on_success="none",
-            expires_at=expires_at, single_use=True,
-        )
+        selector = RestoreTargetSelector(wwn=wwn, serial=serial, partuuid=partuuid)
         manifest_path = _image_manifest(image_id, repository)
         manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
-        if manifest.image_id != image_id or manifest.image_type != "disk":
-            raise APIError("restore profiles currently require a matching whole-disk image")
-        disk_artifacts = [item for item in manifest.artifacts if item.role == "disk-image"]
-        if len(disk_artifacts) != 1 or disk_artifacts[0].format != "raw":
-            raise APIError("restore profiles require exactly one RAW whole-disk artifact")
+        if manifest.image_id != image_id or manifest.image_type != target_type:
+            raise APIError(f"restore profile requires a matching {target_type} image")
+        expected_role = "partition-image" if target_type == "partition" else "disk-image"
+        artifacts = [item for item in manifest.artifacts if item.role == expected_role]
+        if len(artifacts) != 1 or artifacts[0].format != "raw":
+            raise APIError(f"restore profiles require exactly one RAW {target_type} artifact")
         if any(item.encryption == "age" for item in manifest.artifacts):
             if not _security_material().get("age_decryption_available"):
                 raise APIError("age-encrypted image requires a separately provisioned Server or Client age identity")
         inventory = collect_inventory()
-        matches = [
-            device for device in inventory.get("devices", [])
-            if isinstance(device, dict) and device.get("type") == "disk" and selector.matches(device)
-        ]
+        matches = []
+        if target_type == "disk":
+            matches = [
+                device for device in inventory.get("devices", [])
+                if isinstance(device, dict) and device.get("type") == "disk" and selector.matches(device)
+            ]
+        else:
+            for parent in inventory.get("devices", []):
+                if not isinstance(parent, dict) or parent.get("type") != "disk":
+                    continue
+                if ((wwn is not None and str(parent.get("wwn", "")).lower() != wwn.lower())
+                        or (serial is not None and parent.get("serial") != serial)):
+                    continue
+                for partition in parent.get("children", []):
+                    if isinstance(partition, dict) and partition.get("type") == "part" and partition.get("partuuid", "").lower() == partuuid.lower():
+                        matches.append((parent, partition))
         if len(matches) != 1:
-            raise APIError("stable target selector must match exactly one detected whole disk")
-        target = matches[0]
-        if target.get("read_only"):
-            raise APIError("restore profile target disk is read-only")
+            raise APIError(f"stable target selector must match exactly one detected {target_type}")
+        if target_type == "disk":
+            target = matches[0]
+            target_path = target.get("path")
+            pending = [target]
+            while pending:
+                item = pending.pop()
+                if item.get("mountpoints"):
+                    raise APIError("restore profile target disk or one of its partitions is mounted or in use")
+                pending.extend(child for child in item.get("children", []) if isinstance(child, dict))
+        else:
+            parent, target = matches[0]
+            target_path = target.get("path")
+            if target.get("read_only") or target.get("mountpoints"):
+                raise APIError("restore profile target partition is read-only, mounted or in use")
         from feclora.storage.source_safety import check_capture_source_safe
         try:
-            check_capture_source_safe(target.get("path"))
+            check_capture_source_safe(target_path)
         except Exception as exc:
             raise APIError(f"restore profile target must be offline and unused: {exc}") from exc
         target_size = target.get("size_bytes")
         if isinstance(target_size, bool) or not isinstance(target_size, int) or target_size < manifest.source_size_bytes:
-            raise APIError("restore profile target capacity is unknown or smaller than the source image; proportional restore is a separate workflow")
+            raise APIError("restore profile target capacity is unknown or smaller than the source image")
         if target.get("logical_sector_size") != manifest.logical_sector_size:
             raise APIError("restore profile target logical sector size differs from the image")
-        pending = [target]
-        while pending:
-            item = pending.pop()
-            if item.get("mountpoints"):
-                raise APIError("restore profile target disk or one of its partitions is mounted or in use")
-            children = item.get("children")
-            if isinstance(children, list):
-                pending.extend(child for child in children if isinstance(child, dict))
+        profile = RestoreProfile(
+            profile_id=str(uuid.uuid4()), name=name,
+            image_manifest=f"{image_id}.manifest.json", target=selector,
+            target_type=target_type, execution_mode="unattended", layout_policy="preserve",
+            verify_after_restore=True, on_success="none",
+            expires_at=expires_at, single_use=True,
+        )
         path = _restore_profile_directory(repository, create=True) / f"{profile.profile_id}.json"
         saved = save_unattended_restore_profile(profile, path)
     except APIError:
@@ -4252,14 +4270,12 @@ def _create_restore_profile(params: dict[str, Any]) -> dict[str, Any]:
     except (RestoreProfileError, ManifestValidationError, OSError, ValueError) as exc:
         raise APIError(f"could not create restore profile: {exc}") from exc
     return {
-        "profile_id": profile.profile_id, "name": profile.name,
+        "profile_id": profile.profile_id, "name": name,
         "path": str(saved), "image_id": image_id, "repository_id": params["repository_id"],
-        "target": selector.to_dict(), "execution_mode": "unattended",
+        "target": selector.to_dict(), "target_type": target_type, "execution_mode": "unattended",
         "single_use": True, "layout_policy": "preserve",
         "message": "Profile saved on persistent storage. It is not armed or executed automatically.",
     }
-
-
 
 
 def _execute_restore_profile_operation(params: dict[str, Any]) -> dict[str, Any]:
