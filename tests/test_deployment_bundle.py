@@ -60,8 +60,7 @@ class DeploymentBundleTests(unittest.TestCase):
             "schema_version": 1, "job_id": str(uuid.uuid4()),
             "operation": "restore", "image_id": image_id, "target_type": "disk",
             "authorized_clients": clients, "network_interface": "enp2s0",
-            "transport": "multicast", "multicast_group": "239.10.10.10",
-            "multicast_port": 9000, "start_policy": "automatic",
+            "transport": "unicast", "start_policy": "automatic",
             "repository_id": "primary", "target_bindings": bindings,
             "confirm_destructive": True,
         }))
@@ -125,11 +124,11 @@ class DeploymentBundleTests(unittest.TestCase):
             self.build()
         self.assertEqual(marker.read_text(), "preserve")
 
-    def test_rejects_single_client_multicast(self):
+    def test_accepts_single_client_unicast_answer(self):
         self.write_answer(clients=["02:00:00:00:00:01"])
-        with self.assertRaisesRegex(DeploymentBundleError, "at least two"):
-            self.build()
-        self.assertFalse(self.output.exists())
+        result = self.build()
+        self.assertTrue(result["published"])
+        self.assertEqual(result["client_count"], 1)
 
     def test_rejects_non_bootable_iso_report(self):
         def runner(argv, **kwargs):
