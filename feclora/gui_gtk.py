@@ -4055,6 +4055,10 @@ class FecloraGTK:
             self.profile_result.set_text(self.tr("profile_select_source_target"))
             return
         target = self.profile_target_devices[target_index]
+        selected_image = self.profile_images[image_index]
+        if (selected_image.get("image_type") == "partition") != (target.get("type") == "part"):
+            self.profile_result.set_text(self.tr("profile_select_source_target"))
+            return
         name, expiry_text = self.profile_name.get_text().strip(), self.profile_expiry.get_text().strip()
         if not name or not expiry_text:
             self.profile_result.set_text(self.tr("profile_enter_name_expiry"))
@@ -4067,7 +4071,7 @@ class FecloraGTK:
             self.profile_result.set_text(self.tr("profile_expiry_invalid_prefix") + str(exc))
             return
         params = {
-            "name": name, "image_id": self.profile_images[image_index]["image_id"],
+            "name": name, "image_id": selected_image["image_id"],
             "target_wwn": target.get("parent_wwn", target.get("wwn")),
             "target_serial": target.get("parent_serial", target.get("serial")),
             "target_partuuid": target.get("partuuid") if target.get("type") == "part" else None,
