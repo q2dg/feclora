@@ -391,9 +391,11 @@ def _restore_disk_bundle(
                         chunk = decoded_table.read(1024 * 1024)
                         if not chunk:
                             break
+                        table_size += len(chunk)
+                        if table_size > 1024 * 1024:
+                            raise DiskRestoreError("partition-table metadata exceeds its 1 MiB safety limit")
                         table_output.write(chunk)
                         table_digest.update(chunk)
-                        table_size += len(chunk)
                     if hasattr(decoded_table, "finish"):
                         decoded_table.finish()
                     table_output.flush()
@@ -478,12 +480,20 @@ def _restore_disk_bundle(
                             )
                         partclone_image = os.path.join(temporary, f"{partition_id}.partclone")
                         with open(partclone_image, "xb") as image_file:
+                            decoded_size = 0
                             try:
                                 while True:
                                     chunk = decoded.read(1024 * 1024)
                                     if not chunk:
                                         break
+                                    decoded_size += len(chunk)
+                                    if decoded_size > length + 64 * 1024 * 1024:
+                                        raise DiskRestoreError(
+                                            f"Partclone artifact {partition_id} exceeds its safe decoded-size limit"
+                                        )
                                     image_file.write(chunk)
+                                if decoded_size <= 0:
+                                    raise DiskRestoreError(f"Partclone artifact {partition_id} is empty")
                                 if hasattr(decoded, "finish"):
                                     decoded.finish()
                                 image_file.flush()
@@ -540,6 +550,8 @@ def _restore_disk_bundle(
                                 copied += len(chunk)
                         if copied != length:
                             raise DiskRestoreError(f"short read while assembling partition {partition_id}")
+                        os.unlink(output_path)
+                        os.unlink(partclone_image)
                     else:
                         raise DiskRestoreError(f"unsupported partition artifact format: {artifact.format}")
             os.fsync(raw_fd)
