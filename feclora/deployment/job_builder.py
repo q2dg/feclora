@@ -47,4 +47,28 @@ def build_job_definition(
         payload["source_device"] = source_device.strip()
     if repository_id.strip():
         payload["repository_id"] = repository_id.strip()
+    if start_policy == "expected_clients":
+        try:
+            payload["expected_clients"] = int(expected_clients)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("expected client count must be an integer") from exc
+    if target_bindings.strip():
+        bindings: dict[str, dict[str, str | None]] = {}
+        for entry in target_bindings.split(","):
+            if "=" not in entry:
+                raise ValueError("target bindings must use MAC=WWN|SERIAL|PARTUUID")
+            mac, identity = entry.split("=", 1)
+            parts = identity.split("|")
+            if len(parts) != 3:
+                raise ValueError("target bindings must provide WWN|SERIAL|PARTUUID")
+            mac = mac.strip().lower()
+            if not mac or mac in bindings:
+                raise ValueError("target bindings contain an empty or duplicate MAC")
+            bindings[mac] = {
+                "wwn": parts[0].strip() or None,
+                "serial": parts[1].strip() or None,
+                "partuuid": parts[2].strip() or None,
+            }
+        payload["target_bindings"] = bindings
+    return DeploymentJob.from_dict(payload).to_dict()
 
