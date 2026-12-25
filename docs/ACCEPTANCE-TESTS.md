@@ -119,7 +119,7 @@ whole-disk clone.
 
 The multicast restore path is covered separately below; group and UDPcast port allocation are automatic and do not require operator entry.
 
-## 3. Multi-client multicast restore
+## 2a. Multi-client multicast restore
 
 **Operator acceptance; use disposable targets only.**
 
@@ -153,7 +153,7 @@ required. Do not treat multicast group membership as authorization to write a
 local disk: every Client must still pass its own target authorization and
 restore preflight.
 
-## 4. Remote repository provider acceptance
+## 3. Remote repository provider acceptance
 
 The hardware-independent repository-manager test suite also covers concurrent
 registry mutation: simultaneous additions for different IDs must preserve both
