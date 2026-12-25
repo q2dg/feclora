@@ -26,8 +26,8 @@ unpublished credentials.
 - [ ] Validate SSHFS, NFS, SMB/CIFS and S3 against real endpoints, including
       permissions, invalid credentials, disconnects, interrupted transfers
       and recovery.
-- [ ] Validate multi-Client unicast and multicast deployment. Record Client
-      count, network topology, IGMP/switch configuration, per-Client outcomes
+- [ ] Validate multi-Client unicast deployment. Record Client count, network
+      topology, per-Client throughput and independent terminal outcomes
       and failures.
 - [ ] Capture a disposable/offline physical source in RAW and QCOW2 formats.
       Verify manifests, artifact digests, logical sector size and partition
