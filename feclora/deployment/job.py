@@ -108,7 +108,7 @@ class DeploymentJob:
             raise JobValidationError("Job document must be a JSON object")
         unknown = set(payload) - _ALLOWED_FIELDS
         missing = _ALLOWED_FIELDS - set(payload) - {
-            "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive"
+            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive"
         }
         if unknown:
             raise JobValidationError(f"Unknown job fields: {', '.join(sorted(unknown))}")
