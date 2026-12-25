@@ -389,8 +389,8 @@ class ClientDeploymentService:
     @staticmethod
     def _find_unattended_disk(job: Any, mac_address: str) -> dict[str, Any]:
         """Resolve one disk or pre-existing partition using stable parent identity."""
-        if job.operation != "restore" or job.transport != "unicast" or job.target_type not in {"disk", "partition"}:
-            raise ClientJobServiceError("unattended deployment supports unicast disk/partition restore only")
+        if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
+            raise ClientJobServiceError("unattended deployment supports unicast or multicast disk/partition restore only")
         selector = next(((wwn, serial, partuuid) for mac, wwn, serial, partuuid in job.target_bindings if mac == mac_address.lower()), None)
         if selector is None:
             raise ClientJobServiceError("unattended job must bind this Client to a stable target identity")
@@ -514,8 +514,8 @@ class ClientDeploymentService:
             def prepare_local_target(job):
                 nonlocal device_path, confirmation
                 if unattended:
-                    if job.operation != "restore" or job.transport != "unicast" or job.target_type not in {"disk", "partition"}:
-                        raise DeploymentControlError("unattended deployment supports unicast disk/partition restore only")
+                    if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
+                        raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
                     try:
                         resolved = self._find_unattended_disk(job, config.mac_address)
                     except ClientJobServiceError as exc:
@@ -524,7 +524,7 @@ class ClientDeploymentService:
                     confirmation = f"ERASE {device_path}"
                 if job.operation != "save" and (image_encrypt or image_sign):
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
-                if job.job_id != self.job_id or job.transport != "unicast":
+                if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
                     raise DeploymentControlError("Server job does not match this Client service request or supported transport")
                 staging_detail = ""
                 selected = self._find_device(device_path, job.target_type)
