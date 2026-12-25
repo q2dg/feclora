@@ -533,7 +533,7 @@ class ClientDeploymentService:
                     ),
                     target_description=description,
                 )
-                return LocalTargetApproval(device_path, description)
+                return LocalTargetApproval(device_path, description, confirmation)
 
             def execute_job(job, tls_socket, approval):
                 self._set_status("running", detail="Server armed the job. Client storage operation is in progress.")
