@@ -426,6 +426,14 @@ class APITests(unittest.TestCase):
             self.assertEqual(dispatch({"action": "network_interfaces"}), {"interfaces": expected})
 
 
+    def test_network_devices_action_returns_links_without_requiring_ipv4(self):
+        expected = [{
+            "interface": "enp1s0", "flags": ["BROADCAST", "MULTICAST", "UP"],
+            "up": True, "operstate": "UP", "mtu": 1500, "multicast": True,
+        }]
+        with patch("feclora.api._network_devices", return_value=expected):
+            self.assertEqual(dispatch({"action": "network_devices"}), {"devices": expected})
+
     def test_server_certificate_renewal_requires_exact_confirmation(self):
         with self.assertRaisesRegex(APIError, "RENEW SERVER CERTIFICATE"):
             _renew_server_certificate({"confirmation": "renew it"})
