@@ -533,21 +533,31 @@ def _restore_disk_bundle(
                             stop_process(process)
                             stderr_file.close()
                         try:
-                            output_info = os.lstat(output_path)
-                        except OSError as exc:
-                            raise DiskRestoreError(f"Partclone did not create {partition_id} output") from exc
-                        if not stat.S_ISREG(output_info.st_mode) or output_info.st_size != length:
-                            raise DiskRestoreError(
-                                f"Partclone output for {partition_id} does not match partition geometry"
+                            output_fd = os.open(
+                                output_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
                             )
-                        with open(output_path, "rb") as restored:
-                            copied = 0
-                            while True:
-                                chunk = restored.read(1024 * 1024)
-                                if not chunk:
-                                    break
-                                write_at(offset + copied, chunk)
-                                copied += len(chunk)
+                        except OSError as exc:
+                            raise DiskRestoreError(
+                                f"Partclone did not create a safely accessible {partition_id} output"
+                            ) from exc
+                        try:
+                            output_info = os.fstat(output_fd)
+                            if not stat.S_ISREG(output_info.st_mode) or output_info.st_size != length:
+                                raise DiskRestoreError(
+                                    f"Partclone output for {partition_id} does not match partition geometry"
+                                )
+                            with os.fdopen(output_fd, "rb") as restored:
+                                output_fd = -1
+                                copied = 0
+                                while True:
+                                    chunk = restored.read(1024 * 1024)
+                                    if not chunk:
+                                        break
+                                    write_at(offset + copied, chunk)
+                                    copied += len(chunk)
+                        finally:
+                            if output_fd >= 0:
+                                os.close(output_fd)
                         if copied != length:
                             raise DiskRestoreError(f"short read while assembling partition {partition_id}")
                         os.unlink(output_path)
