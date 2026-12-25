@@ -2600,10 +2600,6 @@ class FecloraGTK:
     @staticmethod
     def _gtk_deployment_arm_phrase(job: dict[str, Any]) -> str:
         job_id = str(job.get("job_id") or "")
-        if job.get("operation") == "clone" and job.get("transport") == "multicast":
-            return f"ARM PHYSICAL MULTICAST {job_id} FROM {job.get('source_device')} IGMP-VERIFIED"
-        if job.get("transport") == "multicast":
-            return f"ARM MULTICAST {job_id} IGMP-VERIFIED"
         if job.get("operation") == "clone":
             return f"ARM {job_id} AND READ {job.get('source_device')}"
         return f"ARM {job_id}"
