@@ -77,6 +77,32 @@ class ImagePublicationTests(unittest.TestCase):
             self.assertTrue(any(event[0] == "fsync" for event in events[payload_link + 1:manifest_link]))
             self.assertTrue(any(event[0] == "fsync" for event in events[manifest_link + 1:]))
 
+    def test_fsync_failure_rolls_back_visible_payload_without_manifest(self):
+        with tempfile.TemporaryDirectory() as repository:
+            stage = os.path.join(repository, ".stage")
+            os.mkdir(stage)
+            for name in ("payload.img", "manifest.json"):
+                with open(os.path.join(stage, name), "wb") as stream:
+                    stream.write(name.encode())
+
+            real_fsync = os.fsync
+            calls = 0
+
+            def fail_repository_fsync(fd):
+                nonlocal calls
+                calls += 1
+                # stage directory, payload file, then repository after payload link
+                if calls == 3:
+                    raise OSError("simulated directory fsync failure")
+                return real_fsync(fd)
+
+            with patch("feclora.storage.image_publication.os.fsync", side_effect=fail_repository_fsync):
+                with self.assertRaises(ImagePublicationError):
+                    publish_image_set(repository, stage, ["payload.img", "manifest.json"])
+
+            self.assertFalse(os.path.lexists(os.path.join(repository, "payload.img")))
+            self.assertFalse(os.path.lexists(os.path.join(repository, "manifest.json")))
+
     def test_collision_rolls_back_only_links_created_by_this_attempt(self):
         with tempfile.TemporaryDirectory() as repository:
             stage = os.path.join(repository, ".stage")
