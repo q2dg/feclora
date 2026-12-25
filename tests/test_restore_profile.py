@@ -88,7 +88,7 @@ class RestoreProfileTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(RestoreProfileError, "already been consumed"):
                 profile.authorize(
-                    {"wwn": value["target"]["wwn"], "serial": value["target"]["serial"]},
+                    {"type": "disk", "wwn": value["target"]["wwn"], "serial": value["target"]["serial"]},
                     now=datetime(2029, 1, 1, tzinfo=timezone.utc), already_consumed=True,
                 )
 
