@@ -23,12 +23,11 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
   manifest-backed images.
 - Restore verified images to compatible disks or existing partitions, with
   explicit destructive confirmation.
-- Clone local disks and partitions, or deploy images to remote Clients using
-  unicast or UDPcast multicast restore. Whole-disk physical multicast cloning is
-  integrated through the persistent Server/API and Client service path; the GTK
-  Client workflow requires per-Client destination approval and explicit IGMP
-  acknowledgement. Real multi-host UDPcast/IGMP and disposable-media acceptance
-  remain pending.
+- Clone local disks and partitions, or deploy images to multiple remote Clients
+  through independent authenticated TLS unicast streams. A single coordinated
+  restore job tracks each destination independently and bounds concurrent
+  transfers. Real multi-host throughput and disposable-media acceptance remain
+  operator validation.
 - Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
 - Boot the same Live environment through PXE; unattended schema-v1 restore
   supports whole disks and existing partitions through the same shared
