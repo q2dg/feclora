@@ -1,7 +1,7 @@
 #version=F45
 # Feclora Fedora 45 Live appliance Kickstart for x86_64.
 # Use Fedora's core package group, not the full Server product environment.
-# GTK4/Weston owns tty1; the independent root maintenance terminal owns tty2.
+# GTK4/Weston owns tty1; no operator shell is exposed on another VT.
 
 url --url=https://download.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/
 
@@ -210,7 +210,6 @@ install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-gtk-
 install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-wayland.pam" "$TARGET_ROOT/etc/pam.d/feclora-wayland"
 install -m 0755 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-gtk-ready" "$TARGET_ROOT/usr/libexec/feclora/feclora-gtk-ready"
 chroot "$TARGET_ROOT" /usr/sbin/restorecon -F /etc/systemd/system/feclora-gtk.service /etc/systemd/system/feclora-gtk-restart.service /usr/libexec/feclora/feclora-gtk-ready
-install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-root-terminal.service" "$TARGET_ROOT/etc/systemd/system/feclora-root-terminal.service"
 install -d -m 0700 "$TARGET_ROOT/home/feclora/profiles" "$TARGET_ROOT/home/feclora/logs"
 install -d -m 0700 "$TARGET_ROOT/var/lib/feclora" "$TARGET_ROOT/var/lib/feclora/pxe" "$TARGET_ROOT/var/lib/feclora/client-jobs"
 chown root:root "$TARGET_ROOT/var/lib/feclora/pxe"
@@ -218,7 +217,7 @@ chmod 0700 "$TARGET_ROOT/var/lib/feclora/pxe"
 chown root:root "$TARGET_ROOT/var/lib/feclora/client-jobs"
 chmod 0700 "$TARGET_ROOT/var/lib/feclora/client-jobs"
 systemctl --root="$TARGET_ROOT" enable feclora-local-operation-recovery.service feclora-pxe-answer.service feclora-recovery-boot.service
-systemctl --root="$TARGET_ROOT" enable feclora-gtk.service feclora-root-terminal.service
+systemctl --root="$TARGET_ROOT" enable feclora-gtk.service
 systemctl --root="$TARGET_ROOT" mask getty@tty1.service getty@tty2.service
 systemctl --root="$TARGET_ROOT" mask kmsconvt@tty1.service kmsconvt@tty2.service kmsconvt@tty3.service kmsconvt@tty4.service kmsconvt@tty5.service kmsconvt@tty6.service
 systemctl --root="$TARGET_ROOT" set-default multi-user.target
