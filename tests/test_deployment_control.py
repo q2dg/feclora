@@ -1675,7 +1675,6 @@ class PartialMultiClientResultTests(unittest.TestCase):
         self.assertTrue(all(sock.closed for sock in sockets.values()))
 
 
-class ConcurrentResultCollectionTests(unittest.TestCase):
 class CancelControlTests(unittest.TestCase):
     def test_socket_close_failure_does_not_skip_peer_cancellation(self):
         coordinator = Mock()
@@ -1692,7 +1691,6 @@ class CancelControlTests(unittest.TestCase):
         server._lock = threading.RLock()
         server._sessions = {MAC: first, "52:54:00:12:34:57": second}
         server._target_devices = {}
-        server._target_identities = {}
 
         with patch("feclora.deployment.control.send_control_message") as send:
             server.cancel()
