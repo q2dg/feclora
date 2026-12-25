@@ -1519,10 +1519,6 @@ msgstr "Ερώτημα τοπικής κατάστασης"
 msgid "local_url_repository_path"
 msgstr "Τοπική διαδρομή / URL / σχετική διαδρομή αποθετηρίου"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "Συντήρηση"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "Μέγιστη διάρκεια"
@@ -3558,14 +3554,6 @@ msgstr "Σύνοψη συστήματος"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "Συσκευή διάσωσης, απεικόνισης δίσκων και ανάπτυξης μέσω δικτύου"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "Άνοιγμα τερματικού root"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "Το αίτημα τερματικού στάλθηκε."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
