@@ -25,9 +25,6 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             "image_id": "golden-image", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"] if transport == "unicast" else ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": transport,
-            "multicast_group": "239.10.10.10" if transport == "multicast" else None,
-            "multicast_port": 9000 if transport == "multicast" else None,
-            "staging_required_bytes": 1024 if transport == "multicast" else None,
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
         if target_bindings:
