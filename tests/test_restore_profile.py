@@ -49,7 +49,7 @@ class RestoreProfileTests(unittest.TestCase):
             RestoreProfile.from_dict(value)
 
     def test_rejects_target_without_stable_identifier(self):
-        value = profile_data(target={"wwn": None, "serial": None})
+        value = profile_data(target={"wwn": None, "serial": None, "partuuid": None})
         with self.assertRaisesRegex(RestoreProfileError, "requires a WWN"):
             RestoreProfile.from_dict(value)
 
@@ -83,7 +83,7 @@ class RestoreProfileTests(unittest.TestCase):
                  patch("feclora.storage.restore_profile.os.fstat", return_value=regular):
                 profile = load_restore_profile(path)
             profile.authorize(
-                {"wwn": value["target"]["wwn"], "serial": value["target"]["serial"]},
+                {"type": "disk", "wwn": value["target"]["wwn"], "serial": value["target"]["serial"]},
                 now=datetime(2029, 1, 1, tzinfo=timezone.utc),
             )
             with self.assertRaisesRegex(RestoreProfileError, "already been consumed"):
@@ -139,7 +139,7 @@ class RestoreProfileTests(unittest.TestCase):
                 profile = load_restore_profile(path)
             with self.assertRaisesRegex(RestoreProfileError, "expired"):
                 profile.authorize(
-                    {"wwn": profile.target.wwn, "serial": profile.target.serial},
+                    {"type": "disk", "wwn": profile.target.wwn, "serial": profile.target.serial},
                     now=datetime(2029, 1, 1, tzinfo=timezone.utc),
                 )
 
