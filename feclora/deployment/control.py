@@ -9,6 +9,7 @@ read-back verification.
 """
 from __future__ import annotations
 
+import base64
 import ipaddress
 import json
 import math
@@ -18,7 +19,7 @@ import ssl
 import struct
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import Any, Callable, Mapping
 
@@ -30,6 +31,8 @@ from feclora.deployment.coordinator import (
 )
 from feclora.deployment.job import DeploymentJob, JobValidationError
 from feclora.storage.image_manifest import ImageManifest, ManifestValidationError
+from feclora.network.udpcast import UDPcastConfig, UDPcastError, send_multicast_artifact, verify_artifact_file
+from feclora.network.firewall import PXEFirewallError
 from feclora.network.tls import accept_tls, connect_tls
 from feclora.network.remote_clone import build_remote_clone_header, send_remote_disk
 
@@ -939,6 +942,103 @@ class DeploymentControlServer:
                     current = self._progress.get(mac)
                     if current is not None:
                         current.pop("monotonic", None)
+        return self.collect_results(timeout=result_timeout)
+
+    def run_multicast_restore_job(
+        self,
+        repository: str,
+        manifest_path: str,
+        *,
+        udpcast_config: UDPcastConfig,
+        result_timeout: float = 86400,
+    ) -> dict[str, str]:
+        """Restore one image to READY Clients over UDPcast."""
+        job = self.coordinator.job
+        if job.transport != "multicast" or job.operation != "restore":
+            raise DeploymentControlError("multicast runtime supports restore jobs only")
+        expected_interface = (
+            self.interface
+            if job.boot_method == "pxe" and job.network_interface == "auto"
+            else job.network_interface
+        )
+        if (not expected_interface or udpcast_config.interface != expected_interface
+                or udpcast_config.data_group != job.multicast_group
+                or udpcast_config.portbase != job.multicast_port):
+            raise DeploymentControlError("UDPcast configuration does not match the job's resolved Server interface and multicast settings")
+        clients = [
+            item for item in self.coordinator.clients()
+            if item.state is ClientState.READY
+        ]
+        if len(clients) < job.minimum_ready_clients:
+            raise DeploymentControlError(
+                f"multicast restore requires at least {job.minimum_ready_clients} READY Client(s)"
+            )
+        if any(not job.authorizes_client(item.mac_address) for item in clients):
+            raise DeploymentControlError("multicast restore includes a Client outside the job allowlist")
+        if udpcast_config.min_receivers != job.minimum_ready_clients:
+            raise DeploymentControlError("UDPcast receiver threshold must match the deployment start policy")
+        try:
+            with open(manifest_path, "rb") as stream:
+                manifest_bytes = stream.read(8 * 1024 + 1)
+            if len(manifest_bytes) > 8 * 1024:
+                raise DeploymentControlError("manifest exceeds the multicast control-plane size limit")
+            manifest = ImageManifest.from_json(manifest_bytes.decode("utf-8"))
+            if manifest.image_id != job.image_id:
+                raise DeploymentControlError("manifest image identifier does not match the multicast job")
+            if manifest.image_type != job.target_type:
+                raise DeploymentControlError("manifest image type does not match the multicast job target type")
+            if not manifest.artifacts:
+                raise DeploymentControlError("multicast image manifest contains no artifacts")
+            for artifact in manifest.artifacts:
+                verify_artifact_file(os.path.join(repository, artifact.filename), artifact)
+        except (OSError, UnicodeError, ManifestValidationError, UDPcastError) as exc:
+            raise DeploymentControlError(f"cannot verify multicast image manifest: {exc}") from exc
+        started = self.arm_and_start()
+        # A failed START is isolated to that Client. Peers that accepted START
+        # continue with the identical manifest and multicast payload.
+        offer = {
+            "type": "transfer_offer",
+            "job_id": job.job_id,
+            "image_id": job.image_id,
+            "manifest_b64": base64.b64encode(manifest_bytes).decode("ascii"),
+        }
+        with self._lock:
+            sessions = tuple(
+                (mac, self._sessions.get(mac))
+                for mac in sorted(started)
+            )
+        active_sessions: list[tuple[str, Any]] = []
+        for mac, tls_socket in sessions:
+            try:
+                if tls_socket is None:
+                    raise DeploymentControlError("control session is unavailable")
+                send_control_message(tls_socket, offer)
+                active_sessions.append((mac, tls_socket))
+            except (OSError, DeploymentControlError) as exc:
+                self._record_transfer_failure(
+                    mac, f"multicast restore offer failed: {exc}",
+                )
+        if not active_sessions:
+            raise DeploymentControlError(
+                "no Client accepted the multicast restore offer; no data was sent"
+            )
+
+        # UDPcast must not require every receiver: a single broken receiver
+        # must not hold up the other Clients that joined the same multicast.
+        resilient_config = replace(udpcast_config, min_receivers=1)
+        try:
+            for artifact in manifest.artifacts:
+                source_path = os.path.join(repository, artifact.filename)
+                send_multicast_artifact(
+                    self.coordinator, source_path, manifest_path,
+                    resilient_config, firewall=self.firewall,
+                )
+        except (OSError, DeploymentControlError, UDPcastError, PXEFirewallError) as exc:
+            # These are sender/repository-wide failures, not receiver-local
+            # failures, so every active receiver necessarily shares the error.
+            for mac, _tls_socket in active_sessions:
+                self._record_transfer_failure(mac, f"multicast restore failed: {exc}")
+            raise DeploymentControlError(f"multicast restore transfer failed: {exc}") from exc
         return self.collect_results(timeout=result_timeout)
 
     def collect_results(self, *, timeout: float = 86400) -> dict[str, str]:
