@@ -10,7 +10,7 @@ from feclora.deployment.control import LocalTargetApproval
 from feclora.deployment.job import DeploymentJob
 from feclora.deployment.multicast_runtime import (
     MulticastDeploymentError, execute_multicast_restore,
-    rendezvous_group_for, udpcast_config_for_job,
+    rendezvous_group_for, udpcast_config_for_job, _interface_max_bitrate,
 )
 from feclora.storage.image_manifest import ImageArtifact
 
@@ -45,6 +45,17 @@ class MulticastRuntimeTests(unittest.TestCase):
             with self.subTest(address=address):
                 with self.assertRaises(MulticastDeploymentError):
                     rendezvous_group_for(address)
+
+    def test_multicast_rate_uses_eighty_percent_of_link_speed(self):
+        with tempfile.TemporaryDirectory() as root:
+            speed_file = os.path.join(root, "enp1s0", "speed")
+            os.makedirs(os.path.dirname(speed_file))
+            with open(speed_file, "w", encoding="ascii") as stream:
+                stream.write("1000")
+            self.assertEqual(_interface_max_bitrate("enp1s0", sysfs_root=root), "800m")
+            with open(speed_file, "w", encoding="ascii") as stream:
+                stream.write("-1")
+            self.assertEqual(_interface_max_bitrate("enp1s0", sysfs_root=root), "100m")
 
     def test_udpcast_config_matches_multi_client_job(self):
         config = udpcast_config_for_job(multicast_job(), min_receivers=2)
