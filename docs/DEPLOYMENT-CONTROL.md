@@ -19,8 +19,7 @@ message types, duplicate-key rejection and exact field-set validation.
 For multi-Client restore, every selected Client completes the same
 Server-authenticated TLS HELLO/JOB/READY exchange and independently approves
 its local target. The Server arms the coordinated job only when the configured
-readiness policy is satisfied. It then sends the image through one independent
-TLS unicast stream per Client, with bounded transfer concurrency. Each Client
+readiness policy is satisfied. It then sends image data using the job's selected restore transport: unicast uses one independent TLS payload stream per Client with bounded concurrency; multicast sends each verified artifact once using UDPcast. Each Client
 validates the manifest and artifact digests before writing and verifies its
 destination by read-back. A failed transfer is recorded for that Client and
 does not cancel peer transfers.
