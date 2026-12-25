@@ -165,13 +165,11 @@ class DeploymentJobTests(unittest.TestCase):
         ))
         self.assertEqual(partition_clone.target_type, "partition")
 
-    def test_unicast_clone_rejects_multicast_source_identity_metadata(self):
-        identity = {"path": "/dev/sda"}
-        with self.assertRaisesRegex(JobValidationError, "not supported by unicast clone jobs"):
-            DeploymentJob.from_dict(valid_job(
-                operation="clone", image_id=None, source_device="/dev/sda",
-                source_identity=identity,
-            ))
+    def test_rejects_removed_multicast_metadata_fields(self):
+        for field in ("source_identity", "staging_required_bytes", "multicast_group"):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(JobValidationError, "Unknown job fields"):
+                    DeploymentJob.from_dict(valid_job(**{field: {}}))
 
     def test_restore_job_can_reference_a_simple_remote_repository_id(self):
         job = DeploymentJob.from_dict(valid_job(repository_id="nas-images"))
