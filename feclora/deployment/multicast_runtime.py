@@ -59,7 +59,7 @@ def _interface_max_bitrate(interface: str, *, sysfs_root: str = "/sys/class/net"
         return "100m"
     if not 10 <= speed_mbps <= 100000:
         return "100m"
-    return f"{max(10, int(speed_mbps * 0.8))}m"
+    return f"{max(1, int(speed_mbps * 0.8))}m"
 
 
 def udpcast_config_for_job(
