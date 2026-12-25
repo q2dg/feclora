@@ -36,7 +36,15 @@ Unattended execution is independent of the boot method. The same schema-v1 Deplo
 - target_bindings maps every client MAC to a stable disk WWN and/or serial number. The client checks that binding before restore and revalidates the disk identity immediately before writing.
 - repository_id references a repository already configured on the Live client; credentials are never embedded in the JSON.
 
-The Live answer downloader submits schema-v1 jobs to the persistent authenticated Client runtime rather than restoring directly. For multicast, each Live Client independently resolves its local interface route to the shared multicast group, validates its own MAC-to-WWN/serial disk binding or parent-WWN/serial plus PARTUUID partition binding, stages and verifies the same image artifacts, then invokes the shared manifest-backed restore dispatcher at `feclora/deployment/restore_execution.py`. The Server starts the single multicast transmission automatically only after every authorized Client is READY. Once the cohort is armed, a Client that fails START or loses its control session while receiving the offer is marked failed independently; it does not cancel peers that accepted the offer. The same manifest and artifact stream are sent once to the remaining receivers, and UDPcast requires at least one receiver rather than the original cohort size. A sender/repository-wide error still fails the active receivers because they share the same unavailable source stream. Terminal results and progress are collected concurrently per Client, so a stalled or disconnected control session does not delay recording the other Clients' outcomes. PXE is only an optional Live boot transport; answer discovery also works from ISO/USB through DHCP option 224. The Server sends image data directly to multicast receivers.
+The Live answer downloader submits schema-v1 jobs to the persistent authenticated
+Client runtime rather than restoring directly. Each Client resolves its own
+local disk WWN/serial binding or parent-disk WWN/serial plus partition PARTUUID,
+then independently receives the image over an authenticated TLS unicast
+session. One shared DeploymentJob coordinates the cohort; the Server bounds
+concurrent transfers and records progress and terminal outcomes per Client.
+A Client failure does not cancel the other transfers. PXE is only an optional
+Live boot transport; answer discovery also works from ISO/USB through DHCP
+option 224. The Server sends each Client its own unicast image stream.
 
 The GTK PXE panel can generate this JSON, let the operator review and save it, or import a JSON document from local upload, HTTP(S), a configured remote repository, or SCP. The ISO/Client deployment panel can import the same schema-v1 document from a local file, HTTP(S), a mounted and verified repository, S3, or SCP through saved SSH credentials. Both import paths validate the document with `DeploymentJob.from_dict()` before the operator reviews and creates or publishes the job. The legacy schema-v2 PXE answer remains readable for compatibility and retains its original local unicast restore path. New schema-v1 PXE jobs use the shared authenticated deployment control plane and support whole-disk or partition unicast restore. Disk bindings use WWN/serial; partition bindings use the parent disk WWN/serial plus PARTUUID. All clients fetch the same published JSON; `target_bindings` is a shared MAC-to-stable-target map, not a set of per-client answer files.
 
@@ -197,7 +205,7 @@ image-set download path. The PXE Server never accesses these repositories.
       `target_bindings` map. No per-Client answer files are generated.
 - [x] Route schema-v1 PXE clients through the authenticated persistent Client
       runtime and create/start the matching Server job from the published
-      answer. Automatic multicast waits for every authorized Client to reach
+      answer. Automatic unicast restore waits for every authorized Client to reach
       READY before the Server sends the image once.
 - [x] Advertise the stable current-answer URL as DHCP option 224 in
       authoritative DHCP mode and the PXE-specific proxy response; discover it
