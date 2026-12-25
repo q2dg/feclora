@@ -1420,7 +1420,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"retry_passes": 3', self.source)
         self.assertNotIn('"retry_passes": self.capture_retry.get_selected()', self.source)
         self.assertIn("self.capture_image_id_label.set_title(", self.source)
-        self.assertIn("image_id_visible = not (is_restore or is_clone or is_image_build or is_finalize)", self.source)
+        self.assertIn("image_id_visible = not (is_restore or is_clone or is_image_build)", self.source)
         self.assertIn("self.capture_image_id.set_visible(image_id_visible)", self.source)
 
     def test_repository_controls_use_semantic_libadwaita_groups(self):
