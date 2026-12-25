@@ -3910,3 +3910,7 @@ msgstr "La distribución del teclado gráfico Wayland no ha cambiado."
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Distribución Wayland configurada. Reiniciando la sesión gráfica…"
+
+#. English source: Multidifusión
+msgid "remote_job_form_multicast"
+msgstr "Multidifusión"
