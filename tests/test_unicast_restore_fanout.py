@@ -50,7 +50,7 @@ class UnicastRestoreFanoutTests(unittest.TestCase):
             try:
                 time.sleep(0.02)
                 if mac == MACS[1]:
-                    raise DeploymentControlError("one receiver failed")
+                    raise RuntimeError("one receiver failed")
             finally:
                 with lock:
                     active -= 1
