@@ -368,6 +368,30 @@ class DeploymentJobTests(unittest.TestCase):
         with self.assertRaisesRegex(JobValidationError, "schema_version"):
             DeploymentJob.from_dict(valid_job(schema_version=2))
 
+    def test_multicast_restore_accepts_scoped_group_and_even_udpcast_port(self):
+        job = DeploymentJob.from_dict(valid_job(
+            transport="multicast", multicast_group="239.192.12.20",
+            multicast_port=12000,
+        ))
+        self.assertEqual(job.transport, "multicast")
+        self.assertEqual(job.multicast_group, "239.192.12.20")
+        self.assertEqual(job.multicast_port, 12000)
+        self.assertEqual(DeploymentJob.from_json(job.to_json()).to_dict(), job.to_dict())
+
+    def test_multicast_is_restore_only_and_requires_valid_network_parameters(self):
+        with self.assertRaisesRegex(JobValidationError, "restore jobs only"):
+            DeploymentJob.from_dict(valid_job(
+                operation="clone", image_id=None, source_device="/dev/sda",
+                transport="multicast", multicast_group="239.192.12.20",
+                multicast_port=12000,
+            ))
+        for group, port in (("224.0.0.1", 12000), ("239.192.12.20", 12001), ("239.192.12.20", 70000)):
+            with self.subTest(group=group, port=port), self.assertRaises(JobValidationError):
+                DeploymentJob.from_dict(valid_job(
+                    transport="multicast", multicast_group=group,
+                    multicast_port=port,
+                ))
+
 
 if __name__ == "__main__":
     unittest.main()
