@@ -38,6 +38,17 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
         self.assertEqual(answer["network_interface"], "auto")
         self.assertEqual(answer["boot_method"], "pxe")
 
+    def test_generates_multicast_answer_without_operator_group_or_port(self):
+        answer = json.loads(GENERATOR.build_shared_answer(
+            image_id="fleet-image", repository_id="primary",
+            clients=CLIENTS, network_interface="enp2s0",
+            transport="multicast",
+        ))
+        self.assertEqual(answer["transport"], "multicast")
+        self.assertTrue(answer["multicast_group"].startswith("239."))
+        self.assertEqual(answer["multicast_port"] % 2, 0)
+        self.assertGreaterEqual(answer["multicast_port"], 1024)
+
     def test_output_is_private_and_never_overwritten(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "answer.json"
