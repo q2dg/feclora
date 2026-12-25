@@ -24,7 +24,7 @@ import threading
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Any, Callable, Mapping
+from typing import Any, Callable
 
 from feclora.deployment.artifact_transfer import (
     ImageTransferError, TRANSFER_IDLE_TIMEOUT_SECONDS, receive_image_set, send_image_set,
@@ -115,7 +115,6 @@ class ReadyClient:
     mac_address: str
     target_description: str
     target_device: str | None = None
-    physical_identity: Mapping[str, Any] | None = None
 
 @dataclass(frozen=True)
 class LocalTargetApproval:
