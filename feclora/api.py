@@ -3677,10 +3677,8 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         job = DeploymentJob.from_dict(params["job"])
     except JobValidationError as exc:
         raise APIError(str(exc)) from exc
-    if job.transport == "unicast" and len(job.authorized_clients) != 1 and job.operation != "clone":
-        raise APIError("persistent unicast save/restore supports exactly one Client per job; clone supports multi-Client fan-out")
-    if job.transport == "multicast" and len(job.authorized_clients) < 2:
-        raise APIError("multicast jobs require at least two authorized Clients")
+    if job.operation == "save" and len(job.authorized_clients) != 1:
+        raise APIError("unicast save jobs require exactly one Client; restore and clone support multi-Client fan-out")
     config_path = "/etc/feclora/deployment-server.json"
     try:
         config = load_server_runtime_config(config_path)
