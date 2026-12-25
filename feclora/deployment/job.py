@@ -55,8 +55,6 @@ _ALLOWED_FIELDS = {
     "authorized_clients",
     "network_interface",
     "transport",
-    "multicast_group",
-    "multicast_port",
     "start_policy",
     "expected_clients",
     "start_deadline",
@@ -112,7 +110,7 @@ class DeploymentJob:
             raise JobValidationError("Job document must be a JSON object")
         unknown = set(payload) - _ALLOWED_FIELDS
         missing = _ALLOWED_FIELDS - set(payload) - {
-            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type", "staging_required_bytes", "source_device", "repository_id", "target_bindings", "post_action", "source_identity", "boot_method", "confirm_destructive"
+            "expected_clients", "start_deadline", "target_type", "staging_required_bytes", "source_device", "repository_id", "target_bindings", "post_action", "source_identity", "boot_method", "confirm_destructive"
         }
         if unknown:
             raise JobValidationError(f"Unknown job fields: {', '.join(sorted(unknown))}")
@@ -173,10 +171,10 @@ class DeploymentJob:
                 "logical_sector_size", "physical_sector_size", "read_only",
                 "mountpoints", "holders", "backs_system", "busy",
             }
-            if (operation != "clone" or payload.get("transport") != "multicast"
+            if (operation != "clone" or payload.get("transport") != "unicast"
                     or not isinstance(source_identity, dict)
                     or set(source_identity) != required_identity_fields):
-                raise JobValidationError("source_identity is valid only as a complete physical multicast clone source binding")
+                raise JobValidationError("source_identity is not supported by unicast clone jobs")
             try:
                 source_identity_json = json.dumps(
                     source_identity, sort_keys=True, separators=(",", ":"), allow_nan=False,
@@ -185,10 +183,8 @@ class DeploymentJob:
                 raise JobValidationError("source_identity must be a finite JSON object") from exc
             if len(source_identity_json) > 8192:
                 raise JobValidationError("source_identity exceeds the job metadata limit")
-        if operation == "clone" and payload.get("transport") == "multicast" and source_identity_json is None:
-            # The Server API injects this binding after inspecting its own disk inventory.
-            # Client-side parsing must accept the not-yet-bound request before that step.
-            pass
+        if source_identity_json is not None:
+            raise JobValidationError("source_identity is not supported by unicast clone jobs")
         post_action = payload.get("post_action", "none")
         if not isinstance(post_action, str) or post_action not in {"none", "reboot", "poweroff"}:
             raise JobValidationError("post_action must be none, reboot, or poweroff")
@@ -266,8 +262,8 @@ class DeploymentJob:
 
         interface = payload.get("network_interface")
         if boot_method == "pxe":
-            if operation != "restore" or payload.get("transport") not in {"unicast", "multicast"}:
-                raise JobValidationError("PXE boot currently requires an image restore over unicast or multicast transport")
+            if operation != "restore":
+                raise JobValidationError("PXE boot currently requires an image restore")
             if interface != "auto":
                 raise JobValidationError("PXE boot jobs must use network_interface=auto; the Live client already has DHCP networking")
             if repository_id is None:
@@ -278,35 +274,13 @@ class DeploymentJob:
             raise JobValidationError("network_interface must be a valid Linux interface name")
 
         transport = payload.get("transport")
-        if not isinstance(transport, str) or transport not in {"unicast", "multicast"}:
-            raise JobValidationError("transport must be 'unicast' or 'multicast'")
-
-        group = payload.get("multicast_group")
-        port = payload.get("multicast_port")
-        if transport == "multicast":
-            if not isinstance(group, str):
-                raise JobValidationError("multicast_group must be an IPv4 multicast address")
-            try:
-                address = ipaddress.ip_address(group)
-            except ValueError as exc:
-                raise JobValidationError("multicast_group must be an IPv4 multicast address") from exc
-            if address.version != 4 or address not in ipaddress.ip_network("239.0.0.0/8"):
-                raise JobValidationError("multicast_group must be in administratively scoped 239.0.0.0/8")
-            if (isinstance(port, bool) or not isinstance(port, int)
-                    or not 1024 <= port <= 65534 or port % 2):
-                raise JobValidationError("multicast_port must be an even UDPcast portbase between 1024 and 65534")
-        elif group is not None or port is not None:
-            raise JobValidationError("multicast_group/port are only valid for multicast transport")
-
-        staging_required_bytes = payload.get("staging_required_bytes")
-        if staging_required_bytes is not None and (
-            isinstance(staging_required_bytes, bool)
-            or not isinstance(staging_required_bytes, int)
-            or not 0 <= staging_required_bytes <= (1 << 63) - 1
-        ):
-            raise JobValidationError("staging_required_bytes must be a non-negative 63-bit integer")
-        if (transport != "multicast" or operation != "restore") and staging_required_bytes is not None:
-            raise JobValidationError("staging_required_bytes is only valid for multicast restore jobs")
+        if transport != "unicast":
+            raise JobValidationError("only unicast transport is supported")
+        group = None
+        port = None
+        staging_required_bytes = None
+        if payload.get("staging_required_bytes") is not None:
+            raise JobValidationError("staging_required_bytes is not supported by unicast jobs")
 
         policy = payload.get("start_policy")
         if not isinstance(policy, str) or policy not in {"manual", "expected_clients", "deadline", "automatic"}:
@@ -343,8 +317,6 @@ class DeploymentJob:
             deadline = parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
         elif expected is not None or deadline is not None:
             raise JobValidationError("expected_clients/deadline conflict with manual start policy")
-        if operation == "clone" and transport == "multicast" and policy != "manual":
-            raise JobValidationError("physical multicast clone requires manual start with every selected Client READY")
 
         return cls(
             job_id=job_id,
@@ -395,10 +367,6 @@ class DeploymentJob:
             "expected_clients": self.expected_clients,
             "start_deadline": self.start_deadline,
         }
-        if self.multicast_group is not None:
-            document["multicast_group"] = self.multicast_group
-        if self.multicast_port is not None:
-            document["multicast_port"] = self.multicast_port
         # Keep pre-capacity schema-v1 journals byte-for-byte reconstructible.
         if self.staging_required_bytes is not None:
             document["staging_required_bytes"] = self.staging_required_bytes
