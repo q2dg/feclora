@@ -18,6 +18,67 @@ _INTERFACE_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,15}$")
 
 
 @dataclass(frozen=True)
+class InterfaceLink:
+    interface: str
+    flags: tuple[str, ...]
+    operstate: str
+    mtu: int | None
+    multicast: bool
+
+    @property
+    def up(self) -> bool:
+        return "UP" in self.flags
+
+
+def parse_interface_links(payload: str) -> list[InterfaceLink]:
+    """Parse non-loopback links, including interfaces with no IPv4 address."""
+    try:
+        rows = json.loads(payload)
+    except json.JSONDecodeError as exc:
+        raise InterfaceDiscoveryError(f"ip returned invalid link JSON: {exc}") from exc
+    if not isinstance(rows, list):
+        raise InterfaceDiscoveryError("ip link JSON must be an array")
+    found = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        name = row.get("ifname")
+        if not isinstance(name, str) or not _INTERFACE_RE.fullmatch(name):
+            continue
+        flags_value = row.get("flags", [])
+        if not isinstance(flags_value, list):
+            continue
+        flags = tuple(str(flag) for flag in flags_value)
+        if "LOOPBACK" in flags or row.get("link_type") == "loopback":
+            continue
+        mtu_value = row.get("mtu")
+        mtu = mtu_value if isinstance(mtu_value, int) and not isinstance(mtu_value, bool) and mtu_value > 0 else None
+        found.append(InterfaceLink(
+            interface=name, flags=flags,
+            operstate=str(row.get("operstate") or "UNKNOWN").upper(),
+            mtu=mtu, multicast="MULTICAST" in flags,
+        ))
+    return found
+
+
+def discover_interface_links(
+    *, executable: str | None = None,
+    runner: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+) -> list[InterfaceLink]:
+    ip = executable or shutil.which("ip")
+    if not ip:
+        raise InterfaceDiscoveryError("iproute is required for interface discovery")
+    try:
+        completed = runner(
+            [ip, "-j", "link", "show"],
+            check=True, capture_output=True, text=True, timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise InterfaceDiscoveryError(f"cannot inspect network links: {exc}") from exc
+    return parse_interface_links(completed.stdout)
+
+
+@dataclass(frozen=True)
 class InterfaceAddress:
     interface: str
     address: str

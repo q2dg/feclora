@@ -1128,6 +1128,24 @@ def _network_connection_profiles() -> list[dict[str, Any]]:
         raise APIError(str(exc)) from exc
 
 
+def _network_devices() -> list[dict[str, Any]]:
+    from feclora.network.interface_discovery import (
+        InterfaceDiscoveryError, discover_interface_links,
+    )
+    try:
+        links = discover_interface_links()
+    except InterfaceDiscoveryError as exc:
+        raise APIError(str(exc)) from exc
+    return [{
+        "interface": item.interface,
+        "flags": list(item.flags),
+        "up": item.up,
+        "operstate": item.operstate,
+        "mtu": item.mtu,
+        "multicast": item.multicast,
+    } for item in links]
+
+
 def _network_interfaces() -> list[dict[str, Any]]:
     from feclora.network.interface_discovery import (
         detect_existing_dhcp_server, parse_interface_addresses,
@@ -4419,6 +4437,10 @@ def dispatch(request: Any) -> dict[str, Any]:
         if params:
             raise APIError("network_interfaces does not accept parameters")
         return {"interfaces": _network_interfaces()}
+    if action == "network_devices":
+        if params:
+            raise APIError("network_devices does not accept parameters")
+        return {"devices": _network_devices()}
     if action == "bootstrap_server":
         return _bootstrap_server(params)
     if action == "renew_server_certificate":

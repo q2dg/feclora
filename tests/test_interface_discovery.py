@@ -22,6 +22,38 @@ PAYLOAD = json.dumps([{
 
 
 class InterfaceDiscoveryTests(unittest.TestCase):
+    def test_link_discovery_includes_interfaces_without_ipv4(self):
+        from feclora.network.interface_discovery import parse_interface_links
+        payload = json.dumps([
+            {"ifname": "lo", "link_type": "loopback", "flags": ["LOOPBACK", "UP"]},
+            {"ifname": "enp1s0", "link_type": "ether", "flags": ["BROADCAST", "MULTICAST", "UP"],
+             "operstate": "UP", "mtu": 1500},
+            {"ifname": "enp2s0", "link_type": "ether", "flags": ["BROADCAST", "MULTICAST"],
+             "operstate": "DOWN", "mtu": 1500},
+        ])
+        links = parse_interface_links(payload)
+        self.assertEqual([item.interface for item in links], ["enp1s0", "enp2s0"])
+        self.assertTrue(links[0].up)
+        self.assertTrue(links[0].multicast)
+        self.assertFalse(links[1].up)
+
+    def test_link_discovery_rejects_malformed_json(self):
+        from feclora.network.interface_discovery import parse_interface_links
+        with self.assertRaises(InterfaceDiscoveryError):
+            parse_interface_links("{")
+
+    def test_discovery_uses_ip_json_link_inventory(self):
+        from feclora.network.interface_discovery import discover_interface_links
+        seen = []
+        def runner(argv, **kwargs):
+            seen.append(argv)
+            return subprocess.CompletedProcess(argv, 0, json.dumps([
+                {"ifname": "enp1s0", "flags": ["BROADCAST", "MULTICAST", "UP"]}
+            ]), "")
+        result = discover_interface_links(executable="/usr/sbin/ip", runner=runner)
+        self.assertEqual(result[0].interface, "enp1s0")
+        self.assertEqual(seen[0][1:], ["-j", "link", "show"])
+
     def test_parses_only_usable_up_interface_addresses(self):
         values = parse_interface_addresses(PAYLOAD, "enp1s0")
         self.assertEqual(len(values), 1)
