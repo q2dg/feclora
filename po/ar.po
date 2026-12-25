@@ -1519,10 +1519,6 @@ msgstr "استعلام الحالة المحلية"
 msgid "local_url_repository_path"
 msgstr "مسار محلي / عنوان URL / مسار نسبي داخل المستودع"
 
-#. English source: Maintenance
-msgid "maintenance"
-msgstr "الصيانة"
-
 #. English source: Maximum duration
 msgid "max_duration"
 msgstr "المدة القصوى"
@@ -3558,14 +3554,6 @@ msgstr "ملخص النظام"
 #. English source: Rescue, disk imaging and network deployment appliance
 msgid "tagline"
 msgstr "نظام الإنقاذ وتصوير الأقراص والنشر عبر الشبكة"
-
-#. English source: Open root terminal
-msgid "terminal"
-msgstr "فتح طرفية root"
-
-#. English source: Root terminal request sent.
-msgid "terminal_request_sent"
-msgstr "تم إرسال طلب الطرفية."
 
 #. English source: TLS renewal
 msgid "tls_renewal"
