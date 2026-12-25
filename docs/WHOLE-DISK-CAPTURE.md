@@ -60,6 +60,8 @@ fails, names created by this transaction are removed. Existing files are
 never replaced.
 
 This implementation is read-only with respect to the source device. It checks
-mounted/busy/root-backed sources and revalidates before reading. The GTK Operations wizard shows byte-based progress and supports cancellation; a cancelled capture removes its staging data and does not publish a manifest. Power-loss recovery for a crash
-between individual hard-link operations remains pending. The manifest-last convention lets readers
-ignore incomplete image sets without a manifest.
+mounted/busy/root-backed sources and revalidates before reading. The GTK Operations wizard shows byte-based progress and supports cancellation; a cancelled capture removes its staging data and does not publish a manifest. Publication fsyncs each staged file and repository directory entry in order,
+with the manifest linked and fsynced only after every payload. After a power
+loss, readers therefore ignore any incomplete set that lacks its manifest;
+crash-left orphan payload files may require manual cleanup and are never
+replaced automatically.
