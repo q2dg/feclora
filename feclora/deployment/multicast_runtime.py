@@ -50,6 +50,18 @@ def rendezvous_group_for(data_group: str) -> str:
     return str(ipaddress.ip_address(candidate))
 
 
+def _interface_max_bitrate(interface: str, *, sysfs_root: str = "/sys/class/net") -> str:
+    """Use 80% of the negotiated link rate, falling back conservatively if unknown."""
+    try:
+        with open(os.path.join(sysfs_root, interface, "speed"), "r", encoding="ascii") as stream:
+            speed_mbps = int(stream.read(32).strip())
+    except (OSError, ValueError):
+        return "100m"
+    if not 10 <= speed_mbps <= 100000:
+        return "100m"
+    return f"{max(10, int(speed_mbps * 0.8))}m"
+
+
 def udpcast_config_for_job(
     job: DeploymentJob, *, min_receivers: int, network_interface: str | None = None,
 ) -> UDPcastConfig:
@@ -62,7 +74,7 @@ def udpcast_config_for_job(
             rendezvous_group=rendezvous_group_for(job.multicast_group),
             portbase=job.multicast_port,
             ttl=1,
-            max_bitrate="100m",
+            max_bitrate=_interface_max_bitrate(network_interface or job.network_interface),
             min_receivers=min_receivers,
             max_wait_seconds=120,
         )
