@@ -444,10 +444,12 @@ class DeploymentService:
         if not isinstance(confirmation, str) or len(confirmation) > 512:
             raise DeploymentServiceError("operator confirmation is invalid")
         if action == "arm":
-            if self.job.operation == "clone":
+            if self.job.operation in {"save", "clone"}:
                 if not self.job.source_device:
-                    raise DeploymentServiceError("clone source device is unavailable")
+                    raise DeploymentServiceError("source device is unavailable")
                 required = f"ARM {self.job.job_id} AND READ {self.job.source_device}"
+            else:
+                required = f"ARM {self.job.job_id}"
             if confirmation != required:
                 raise DeploymentServiceError("arm confirmation does not match the exact job-specific phrase")
             with self._worker_lock:
