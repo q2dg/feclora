@@ -17,11 +17,13 @@ from pathlib import Path
 from typing import Any
 
 from feclora.deployment.client_runtime import execute_client_image_job
+from feclora.deployment.multicast_runtime import execute_multicast_restore
 from feclora.deployment.control import (
     DeploymentControlError, LocalTargetApproval, join_deployment, send_control_message,
 )
 from feclora.deployment.runtime_config import load_client_runtime_config
 from feclora.network.remote_clone_protocol import create_tls_context
+from feclora.network.firewall import PXEFirewall
 from feclora.storage.inventory import collect_inventory
 from feclora.storage.source_safety import SourceSafetyError, check_capture_source_safe
 
@@ -54,6 +56,28 @@ def execute_client_post_action(action: str, *, runner=subprocess.run) -> str | N
         detail = (result.stderr or result.stdout or "").strip()
         return f"systemctl {action} failed" + (f": {detail[:256]}" if detail else "")
     return None
+
+
+def _select_multicast_interface(group: str) -> str:
+    """Let the kernel routing table select the Client's multicast egress interface."""
+    try:
+        result = subprocess.run(
+            ["ip", "-o", "route", "get", group],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True,
+            check=False, timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ClientJobServiceError(f"cannot resolve multicast route: {exc}") from exc
+    if result.returncode != 0:
+        raise ClientJobServiceError("no route is available for the multicast group")
+    tokens = result.stdout.split()
+    try:
+        interface = tokens[tokens.index("dev") + 1]
+    except (ValueError, IndexError) as exc:
+        raise ClientJobServiceError("multicast route does not identify a local interface") from exc
+    if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,15}", interface):
+        raise ClientJobServiceError("multicast route returned an invalid interface name")
+    return interface
 
 
 class ClientJobServiceError(RuntimeError):
@@ -612,6 +636,20 @@ class ClientDeploymentService:
                     # transfer telemetry local; sending JSON here would corrupt
                     # the framed artifact payload in that same byte stream.
                     report_progress("transfer", current, total, report_remote=False)
+
+                if job.transport == "multicast":
+                    if job.operation != "restore" or job.multicast_group is None:
+                        raise DeploymentControlError("multicast transport is supported for restore jobs only")
+                    receive_interface = _select_multicast_interface(job.multicast_group)
+                    return execute_multicast_restore(
+                        job, tls_socket, approval,
+                        repository=config.repository,
+                        firewall=PXEFirewall(),
+                        network_interface=receive_interface,
+                        age_identity_file=config.age_identity_file,
+                        progress_callback=progress,
+                        pre_write_callback=recheck_unattended_target if unattended else None,
+                    )
 
                 return execute_client_image_job(
                     job, tls_socket, approval,
