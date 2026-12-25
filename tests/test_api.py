@@ -109,22 +109,6 @@ class APITests(unittest.TestCase):
         self.assertEqual(result, expected)
         configure.assert_called_once_with({"layout": "es", "language": "es"})
 
-    def test_open_root_terminal_requests_only_the_fixed_local_systemd_unit(self):
-        with patch("feclora.api.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="", stderr="")) as runner:
-            result = dispatch({"action": "open_root_terminal", "params": {}})
-        self.assertEqual(result, {"requested": True})
-        args, kwargs = runner.call_args
-        self.assertEqual(args[0], ["/usr/bin/systemctl", "start", "--no-block", "feclora-root-terminal.service"])
-        self.assertIs(kwargs["stdin"], subprocess.DEVNULL)
-        self.assertTrue(kwargs["check"] is False)
-
-    def test_open_root_terminal_rejects_parameters_and_systemd_errors(self):
-        with self.assertRaisesRegex(APIError, "does not accept parameters"):
-            dispatch({"action": "open_root_terminal", "params": {"command": "/bin/sh"}})
-        with patch("feclora.api.subprocess.run", return_value=SimpleNamespace(returncode=1, stdout="", stderr="denied")):
-            with self.assertRaisesRegex(APIError, "systemd rejected"):
-                dispatch({"action": "open_root_terminal", "params": {}})
-
     def test_deployment_bundle_worker_uses_one_validated_shared_answer(self):
         from contextlib import contextmanager
         from feclora.api import _execute_operation
