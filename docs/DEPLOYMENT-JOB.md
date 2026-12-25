@@ -42,16 +42,15 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
 - `job_id`: canonical UUID identifying one deployment attempt.
 - `operation`: `save`, `restore` or `clone`. Clone is a direct physical
   Server-to-Client block stream. It supports unicast disk/partition fan-out
-  and multicast whole-disk fan-out without an image artifact.
+  without an intermediate image artifact.
 - `image_id`: simple repository identifier for save/restore; clone jobs must
   set it to null.
 - `target_type`: `disk`, `partition` or `logical_volume`. Logical-volume
   targets are supported for save and restore. Save supports whole disks and
-  logical volumes; clone supports whole disks or partitions over unicast,
-  and whole disks only over multicast. A Client (interactive or persistent GTK mode) selects its own local destination device
+  logical volumes; clone supports whole disks or partitions over unicast. A
+  Client (interactive or persistent GTK mode) selects its own local destination device
   locally; the job never carries a Client device path.
-  Raw LUKS2 container images use the same `partition` target type: unicast
-  and multicast Clients dispatch them to the partition restore engine, which
+  Raw LUKS2 container images use the same `partition` target type: unicast Clients dispatch them to the partition restore engine, which
   validates encrypted-container provenance and the included header UUID,
   writes raw ciphertext/header/keyslot bytes, verifies read-back and the
   resulting LUKS2 JSON metadata, and leaves the mapping closed. The Client
@@ -88,16 +87,12 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   `auto` is reserved for PXE-booted Live clients that already have DHCP networking.
 - `transport`: fixed to `unicast`. No multicast configuration is accepted.
 - `start_policy`: `manual`, `expected_clients`, `deadline` or `automatic`; the
-  threshold/deadline policies require exactly one matching parameter. Physical
-  multicast clone always uses `manual`: every selected Client must be READY,
-  then independently revalidate and open its destination and start its UDPcast
-  receiver before the Server sends data. `automatic` is used for unattended disk or partition restore answer files
+  threshold/deadline policies require exactly one matching parameter.
+  `automatic` is used for unattended disk or partition restore answer files
   with explicit destructive confirmation, a managed repository and a stable
   target binding for every authorized Client.
   Every authorized Client must reach READY before the Server automatically
   starts the job; no operator ARM action is expected.
-- `staging_required_bytes`: optional non-negative capacity requirement used
-  only for multicast restore jobs.
 - `post_action`: optional `none`, `reboot` or `poweroff` (default `none`);
   only valid for restore and clone. The Client requests the selected fixed
   `systemctl` action only after its own successful write/read-back verification
@@ -105,10 +100,6 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   Client never reboots or powers off.
 - `source_device`: normalized Server-local /dev path, required only for
   direct clone jobs. It identifies the source, never a Client destination.
-- `source_identity`: Server-generated binding for physical multicast clone
-  jobs. It records major/minor, sysfs path, WWN/serial, capacity, sector
-  geometry and use state at job creation; the runtime rejects any source
-  identity drift before opening the source read-only.
 - `repository_id`: optional managed repository identifier for restore jobs;
   it is not a filesystem path.
 
@@ -164,7 +155,7 @@ before accepting the job. The selected mount must remain available for the
 lifetime of the restore.
 
 The GTK Remote Jobs editor is organized as a three-stage wizard: (1) operation,
-target type, transport and image/source; (2) authorized Clients, stable per-Client
+target type and image/source; (2) authorized Clients, stable per-Client
 target bindings and start/network policy; (3) a review of the resolved job,
 per-Client target identity or interactive local selection, destructive-write
 warning and explicit confirmation. Moving between stages only changes the
@@ -176,6 +167,6 @@ not invent remote inventory: operators generate stable bindings on each Live
 Client using its local inventory helper and paste them into stage 2.
 
 GTK's remote restore workflow exposes mounted, verified repositories.
-Unicast and UDPcast multicast restore use the same selected repository. Save
+All restore jobs use the same selected repository and authenticated unicast transport. Save
 and direct clone jobs do not accept `repository_id`; Client captures continue
 to use the Server's configured repository.
