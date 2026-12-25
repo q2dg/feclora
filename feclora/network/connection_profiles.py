@@ -50,7 +50,8 @@ def parse_connection_profiles(payload: str) -> list[dict[str, Any]]:
             dns = []
         profiles.append({
             "uuid": uuid, "name": name, "type": kind,
-            "device": row.get("DEVICE") if isinstance(row.get("DEVICE"), str) else None,
+            "device": row.get("DEVICE") if isinstance(row.get("DEVICE"), str) and row.get("DEVICE") else None,
+            "interface_name": row.get("connection.interface-name") if isinstance(row.get("connection.interface-name"), str) and row.get("connection.interface-name") else None,
             "active": str(row.get("ACTIVE", "no")).lower() in {"yes", "true", "1"},
             "autoconnect": str(row.get("connection.autoconnect", "yes")).lower() in {"yes", "true", "1"},
             "ipv4_method": method,
@@ -68,7 +69,7 @@ def list_connection_profiles(
     nmcli = executable or shutil.which("nmcli")
     if not nmcli:
         raise NetworkProfileError("NetworkManager (nmcli) is required")
-    fields = "NAME,UUID,TYPE,DEVICE,ACTIVE,connection.autoconnect,ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns"
+    fields = "NAME,UUID,TYPE,DEVICE,ACTIVE,connection.interface-name,connection.autoconnect,ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns"
     # JSON output avoids delimiter ambiguity in connection names and addresses.
     try:
         result = runner(
