@@ -122,7 +122,6 @@ class LocalTargetApproval:
     device_path: str
     description: str
     confirmation: str
-    physical_identity: Mapping[str, Any] | None = None
 
 
 class DeploymentControlServer:
@@ -152,7 +151,6 @@ class DeploymentControlServer:
         self._firewall_state_callback: Callable[[dict[str, Any] | None], None] | None = None
         self._sessions: dict[str, Any] = {}
         self._target_devices: dict[str, str] = {}
-        self._target_identities: dict[str, dict[str, Any]] = {}
         self._progress: dict[str, dict[str, Any]] = {}
         self._progress_event_sink = progress_event_sink
         self._last_persisted_progress: dict[str, dict[str, Any]] = {}
@@ -1035,7 +1033,6 @@ class DeploymentControlServer:
             sessions = tuple(self._sessions.items())
             self._sessions.clear()
             self._target_devices.clear()
-            self._target_identities.clear()
         for mac, tls_socket in sessions:
             try:
                 send_control_message(tls_socket, {
