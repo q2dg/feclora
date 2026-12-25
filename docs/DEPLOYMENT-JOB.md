@@ -29,9 +29,7 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
     }
   },
   "network_interface": "enp1s0",
-  "transport": "multicast",
-  "multicast_group": "239.10.10.10",
-  "multicast_port": 5000,
+  "transport": "unicast",
   "start_policy": "manual",
   "expected_clients": null,
   "start_deadline": null
@@ -88,9 +86,7 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   each Client rather than inferred from the Server's own disks.
 - `network_interface`: explicit Linux interface name for ISO/USB workflows;
   `auto` is reserved for PXE-booted Live clients that already have DHCP networking.
-- `transport`: `unicast` or `multicast`. Multicast requires an
-  administratively scoped IPv4 group and an even UDPcast port base.
-- `multicast_group` and `multicast_port`: required only for multicast.
+- `transport`: fixed to `unicast`. No multicast configuration is accepted.
 - `start_policy`: `manual`, `expected_clients`, `deadline` or `automatic`; the
   threshold/deadline policies require exactly one matching parameter. Physical
   multicast clone always uses `manual`: every selected Client must be READY,
