@@ -52,7 +52,7 @@ Server before their fields are populated in the form; the operator must review
 the resulting job before creating it.
 
 After the data has been staged and verified, the TLS unicast Client runtime,
-the multicast receiver and the PXE Live adapter all call the same
+the interactive Client runtime and the PXE Live adapter all call the same
 manifest-backed restore dispatcher at
 feclora/deployment/restore_execution.py. Boot admission, target selection
 and transfer remain mode-specific; the disk/partition/logical-volume restore
@@ -112,12 +112,13 @@ fail closed. Image
 artifacts are checked against manifest size and SHA-256 metadata and the
 restore engine performs its configured post-write verification.
 
-For unattended multicast, the Server publishes **one answer document for the
-entire client group**. Every Client downloads that same JSON. Its MAC address
-selects one entry in the shared `target_bindings` map; it does not receive a
-customized answer. All selected Clients independently validate their own
-destination and report READY over the existing authenticated control channel.
-The Server starts one UDPcast image transmission only after every authorized
+For unattended multi-client restore, the Server publishes **one answer document for the
+whole Client cohort**. Every Client consumes the same JSON, resolves its own
+stable target binding by MAC, and joins the same authenticated DeploymentJob.
+After the readiness policy is met, the Server sends an independent TLS unicast
+stream to each Client. Concurrency is bounded, and one receiver failure does
+not cancel transfers to its peers. Each Client reports its own terminal result.
+
 Client is READY. Each Client stages and verifies the artifacts before its local
 restore dispatcher writes to the bound disk.
 
@@ -159,7 +160,7 @@ PXE Server does not connect to, proxy or receive data from these repositories.
 - [x] Resolve answer repository IDs through the normal SSHFS, NFS, SMB/CIFS
       and S3 repository managers, without adding a second credential system.
 - [x] Use one schema-v1 DeploymentJob contract for interactive and unattended jobs, independent of ISO/USB or PXE boot.
-- [x] Route unattended shared-answer unicast/multicast and interactive authenticated
+- [x] Route unattended shared-answer unicast and interactive authenticated
       restores through the shared manifest-backed restore dispatcher.
 - [x] Preserve legacy schema-v2 PXE answer compatibility during migration.
 - [ ] Run physical ISO/PXE acceptance with DHCP, repository credentials,
