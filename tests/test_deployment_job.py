@@ -95,7 +95,7 @@ class DeploymentJobTests(unittest.TestCase):
         self.assertEqual(json.loads(job.to_json())["schema_version"], 1)
 
     def test_partition_target_type_is_preserved_and_validated(self):
-        job = DeploymentJob.from_dict(valid_job(target_type="partition", transport="multicast", multicast_group="239.10.10.10", multicast_port=5000))
+        job = DeploymentJob.from_dict(valid_job(target_type="partition"))
         self.assertEqual(job.target_type, "partition")
         self.assertEqual(DeploymentJob.from_json(job.to_json()).target_type, "partition")
         with self.assertRaisesRegex(JobValidationError, "target_type"):
@@ -106,11 +106,11 @@ class DeploymentJobTests(unittest.TestCase):
     def test_logical_volume_save_requires_unicast(self):
         payload = valid_job(
             operation="save", target_type="logical_volume",
-            transport="multicast", multicast_group="239.10.10.10",
-            multicast_port=5000,
         )
-        with self.assertRaisesRegex(JobValidationError, "save jobs require unicast"):
-            DeploymentJob.from_dict(payload)
+        job = DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume"))
+        self.assertEqual(job.transport, "unicast")
+        with self.assertRaisesRegex(JobValidationError, "only unicast"):
+            DeploymentJob.from_dict(valid_job(operation="save", target_type="logical_volume", transport="multicast"))
 
     def test_remote_clone_accepts_partition_target_only(self):
         payload = valid_job(
@@ -155,44 +155,22 @@ class DeploymentJobTests(unittest.TestCase):
             ))
         physical = DeploymentJob.from_dict(valid_job(
             operation="clone", image_id=None, source_device="/dev/sda",
-            target_type="disk", transport="multicast",
-            multicast_group="239.10.10.10", multicast_port=5000,
+            target_type="disk", transport="unicast",
         ))
-        self.assertEqual(physical.transport, "multicast")
+        self.assertEqual(physical.transport, "unicast")
         self.assertEqual(DeploymentJob.from_json(physical.to_json()), physical)
-        with self.assertRaisesRegex(JobValidationError, "whole disks only"):
-            DeploymentJob.from_dict(valid_job(
-                operation="clone", image_id=None, source_device="/dev/sda",
-                target_type="partition", transport="multicast",
-                multicast_group="239.10.10.10", multicast_port=5000,
-            ))
-
-    def test_physical_clone_source_identity_is_round_tripped_and_scoped(self):
-        identity = {
-            "path": "/dev/sda", "major_minor": "8:0", "sysfs_path": "/sys/devices/pci/sda",
-            "wwn": "wwn-1", "serial": "serial-1", "size_bytes": 8192,
-            "logical_sector_size": 512, "physical_sector_size": 4096,
-            "read_only": True, "mountpoints": [], "holders": [],
-            "backs_system": False, "busy": False,
-        }
-        job = DeploymentJob.from_dict(valid_job(
+        partition_clone = DeploymentJob.from_dict(valid_job(
             operation="clone", image_id=None, source_device="/dev/sda",
-            transport="multicast", multicast_group="239.10.10.10",
-            multicast_port=5000, source_identity=identity,
+            target_type="partition", transport="unicast",
         ))
-        self.assertEqual(DeploymentJob.from_json(job.to_json()), job)
-        self.assertEqual(job.to_dict()["source_identity"], identity)
-        with self.assertRaisesRegex(JobValidationError, "physical multicast clone"):
-            DeploymentJob.from_dict(valid_job(
-                source_identity=identity,
-            ))
+        self.assertEqual(partition_clone.target_type, "partition")
 
-        with self.assertRaisesRegex(JobValidationError, "requires manual start"):
+    def test_unicast_clone_rejects_multicast_source_identity_metadata(self):
+        identity = {"path": "/dev/sda"}
+        with self.assertRaisesRegex(JobValidationError, "not supported by unicast clone jobs"):
             DeploymentJob.from_dict(valid_job(
                 operation="clone", image_id=None, source_device="/dev/sda",
-                transport="multicast", multicast_group="239.10.10.10",
-                multicast_port=5000, start_policy="expected_clients",
-                expected_clients=1,
+                source_identity=identity,
             ))
 
     def test_restore_job_can_reference_a_simple_remote_repository_id(self):
@@ -318,10 +296,8 @@ class DeploymentJobTests(unittest.TestCase):
             DeploymentJob.from_dict(valid_job(schema_version=True))
         with self.assertRaisesRegex(JobValidationError, "operation"):
             DeploymentJob.from_dict(valid_job(operation=[]))
-        with self.assertRaisesRegex(JobValidationError, "multicast_group"):
-            DeploymentJob.from_dict(valid_job(
-                transport="multicast", multicast_group=[], multicast_port=5000
-            ))
+        with self.assertRaisesRegex(JobValidationError, "only unicast"):
+            DeploymentJob.from_dict(valid_job(transport="multicast"))
 
     def test_rejects_multicast_transport(self):
         with self.assertRaisesRegex(JobValidationError, "only unicast"):
