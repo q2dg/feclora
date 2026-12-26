@@ -59,11 +59,6 @@ msgstr "Adja meg egy ISO-fájl abszolút elérési útját."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Nem sikerült kézbesíteni az age jelmondatot; megszakítást kértünk: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "Egyszer használatos age-jelmondat (csak RAW lemezhez)"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Az age-jelmondat átadva a műveletnek."
 
