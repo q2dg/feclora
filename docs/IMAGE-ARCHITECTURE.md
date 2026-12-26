@@ -9,7 +9,7 @@ Feclora has not entered production. Current pre-release image formats, manifests
 Separate four concepts:
 
 1. **Source scope:** whole disk, partition, logical volume or supported volume.
-2. **Image representation:** RAW, QCOW2, Partclone bundle or a supported filesystem-native stream.
+2. **Image representation:** QCOW2 or Partclone + manifest for disks; Partclone + manifest for partitions. RAW is an internal fallback for unsupported partitions and exact disk ranges, not a selectable representation.
 3. **Target:** physical block device, partition or virtual-disk file.
 4. **Virtualization adaptation:** an optional, integrated stage when materializing a whole-disk image for a virtual machine.
 
@@ -23,14 +23,14 @@ One workflow selects source scope and offers compatible representations:
 
 | Source | Representations |
 |---|---|
-| Whole disk | RAW, QCOW2, Partclone bundle |
-| Supported filesystem partition | Partclone, RAW |
-| Opaque/unsupported partition | RAW only |
+| Whole disk | QCOW2, Partclone + manifest |
+| Supported filesystem partition | Partclone + manifest |
+| Opaque/unsupported partition | Partclone + manifest with internal RAW fallback |
 | Supported Btrfs subvolume | Btrfs send stream, if retained as a distinct source scope |
 
 A whole-disk Partclone image is a Feclora bundle: one manifest, disk-layout metadata and per-partition payloads. It is not one monolithic Partclone stream.
 
-The UI must explain fidelity: RAW is sector-oriented; Partclone captures filesystem-used blocks and does not preserve free space byte-for-byte.
+The UI must explain fidelity: Partclone captures filesystem-used blocks and does not preserve free space byte-for-byte. Internal RAW fallback is not a user-selectable format.
 
 ### Restore image
 
@@ -73,7 +73,7 @@ The manifest is descriptive data, never an executable script or authorization to
 7. Recheck source identity and geometry after capture.
 8. Hash every artifact and publish the manifest last through atomic publication.
 
-Examples that may require raw capture include Windows MSR, BIOS boot partitions, closed LUKS containers and unknown filesystems. Swap may be recreated only under an explicit recorded policy. EFI/FAT may use Partclone when supported and safe.
+Examples that may require internal RAW fallback include Windows MSR, BIOS boot partitions, closed LUKS containers and unknown filesystems. Swap may be recreated only under an explicit recorded policy. EFI/FAT may use Partclone when supported and safe.
 
 Partclone images are not sector-identical copies. If exact restoration of gaps, boot areas, hidden data or unpartitioned ranges is required, capture those ranges explicitly as raw artifacts. State the actual fidelity in the manifest and UI.
 
