@@ -1907,7 +1907,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         if symmetric and not isinstance(passphrase, str):
             raise APIError("the one-shot capture passphrase was not delivered to the worker")
         if not symmetric and passphrase is not None:
-            raise APIError("unexpected passphrase for recipient-based encryption")
+            raise APIError("unexpected passphrase when symmetric encryption is disabled")
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
         ) as repository:
@@ -2875,10 +2875,7 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
         "client_source_address": source_address,
         "server_identity": config.server_identity,
         "image_security": {
-            "age_encryption_available": bool(
-                config.age_recipients_file and os.path.isfile(config.age_recipients_file)
-                and shutil.which("age")
-            ),
+            "age_encryption_available": bool(shutil.which("age")),
         },
         "job": job.to_dict(),
     }
@@ -2985,11 +2982,8 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     job = inspection["job"]
     if job["operation"] != "save" and image_encrypt:
         raise APIError("per-image encryption choice is valid only for Client save jobs")
-    if image_encrypt:
-        from feclora.deployment.runtime_config import load_client_runtime_config
-        config = load_client_runtime_config("/etc/feclora/deployment-client.json")
-        if not config.age_recipients_file or not os.path.isfile(config.age_recipients_file) or not shutil.which("age"):
-            raise APIError("age encryption was selected but this Client has no usable age recipient inventory or age executable")
+    if image_encrypt and not shutil.which("age"):
+        raise APIError("age executable is required for symmetric Client image encryption; the passphrase is supplied through the protected job channel")
     if network_interface is None or source_address is None:
         raise APIError("unicast Client jobs require a selected interface and source IPv4 address")
     device_path = params["device_path"]
