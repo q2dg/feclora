@@ -220,7 +220,7 @@ def _prepare_image(
         else:
             try:
                 with _verified_artifact_stream(
-                    str(repository), artifact, None, shutil.which("age"), age_passphrase,
+                    str(repository), artifact, shutil.which("age"), age_passphrase,
                 ):
                     pass
             except Exception as exc:
@@ -271,7 +271,7 @@ def _prepare_image(
             staged.unlink(missing_ok=True)
             cached_digest.unlink(missing_ok=True)
         partial = temporary / f"disk.raw.{uuid.uuid4().hex}.partial"
-        with _verified_artifact_stream(str(repository), artifact, None, shutil.which("age"), age_passphrase) as stored:
+        with _verified_artifact_stream(str(repository), artifact, shutil.which("age"), age_passphrase) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes)
             decoded = _decoded_stream(stored, artifact.compression)
             try:
