@@ -780,43 +780,21 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
                 age_passphrase = consume(passphrase_operation_id, timeout=1.0, poll_interval=0.05)
             except Exception as exc:
                 raise APIError(f"cannot obtain the one-time image passphrase: {exc}") from exc
-        identity_paths: list[Path] = []
-        pki = Path("/etc/feclora/pki")
-        security = _security_material()
-        if security["age_decryption_available"]:
-            identity_paths.append(pki / "server.age")
-        client_config = _client_runtime_config()
-        if client_config and client_config.age_identity_file:
-            identity_paths.append(Path(client_config.age_identity_file))
-        if encrypted and not identity_paths and age_passphrase is None:
-            raise APIError("age-encrypted image requires a configured age identity or an explicitly supplied one-time passphrase")
-        identity_context = tempfile.TemporaryDirectory(prefix="feclora-image-browser-identities-") if encrypted and age_passphrase is None and len(identity_paths) > 1 else None
+        if encrypted and age_passphrase is None:
+            raise APIError("age-encrypted images require their one-time symmetric passphrase")
+        from feclora.storage.image_browser import ImageBrowserError, browse_image
         try:
-            if identity_context:
-                identity_file = Path(identity_context.name) / "identities.txt"
-                identity_file.write_text(
-                    "\n".join(item.read_text(encoding="ascii").strip() for item in identity_paths) + "\n",
-                    encoding="ascii",
-                )
-                os.chmod(identity_file, 0o600)
-            else:
-                identity_file = identity_paths[0] if encrypted and age_passphrase is None else None
-            from feclora.storage.image_browser import ImageBrowserError, browse_image
-            try:
-                return browse_image(
-                    manifest_path, repository, partition_index, guest_path,
-                    download=download,
-                    expected_partition_count=expected_partition_count,
-                    expected_partition_selector=partition_selector,
-                    age_identity_file=identity_file,
-                    age_passphrase=age_passphrase,
-                    session_id=session_id,
-                )
-            except ImageBrowserError as exc:
-                raise APIError(str(exc)) from exc
-        finally:
-            if identity_context:
-                identity_context.cleanup()
+            return browse_image(
+                manifest_path, repository, partition_index, guest_path,
+                download=download,
+                expected_partition_count=expected_partition_count,
+                expected_partition_selector=partition_selector,
+                age_identity_file=None,
+                age_passphrase=age_passphrase,
+                session_id=session_id,
+            )
+        except ImageBrowserError as exc:
+            raise APIError(str(exc)) from exc
 
 
 def _verify_image(params: dict[str, Any]) -> dict[str, Any]:
@@ -839,14 +817,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
         raise APIError("selected image manifest identifier does not match its repository name")
 
     encrypted = any(item.encryption == "age" for item in manifest.artifacts)
-    security = _security_material()
-    pki = Path("/etc/feclora/pki")
-    client_config = _client_runtime_config()
     identities: list[Path] = []
-    if security["age_decryption_available"]:
-        identities.append(pki / "server.age")
-    if client_config and client_config.age_identity_file:
-        identities.append(Path(client_config.age_identity_file))
     passphrase_operation_id = params.get("passphrase_operation_id")
     if passphrase_operation_id is not None and (
         not isinstance(passphrase_operation_id, str)
@@ -864,8 +835,8 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
             age_passphrase = consume(passphrase_operation_id, timeout=1.0, poll_interval=0.05)
         except Exception as exc:
             raise APIError(f"cannot obtain the one-time image passphrase: {exc}") from exc
-    if encrypted and not identities and age_passphrase is None:
-        raise APIError("image contains age-encrypted artifacts but no local age identity or one-time passphrase is available")
+    if encrypted and age_passphrase is None:
+        raise APIError("verification of age-encrypted images requires their one-time symmetric passphrase")
 
     from feclora.storage.disk_restore import (
         _decoded_stream, _verified_artifact_stream,
@@ -885,7 +856,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
                 )
                 os.chmod(identity_file, 0o600)
             else:
-                identity_file = identities[0] if artifact.encryption == "age" and age_passphrase is None else None
+                identity_file = None
             decoded_bytes = 0
             if artifact.format == "qcow2":
                 qemu_img = shutil.which("qemu-img")
@@ -1927,12 +1898,11 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         if image_format == "qcow2" and compression != "none":
             raise APIError("QCOW2 images do not support separate compression")
         security = _security_material()
-        if encrypt and symmetric:
-            if not shutil.which("age"):
-                raise APIError("age executable is required for passphrase encryption")
-        elif encrypt and not security["age_encryption_available"]:
-            raise APIError("initialize Feclora age recipient keys before enabling recipient encryption")
-        recipients_file = _capture_material()
+        if encrypt and not symmetric:
+            raise APIError("age encryption is symmetric and requires the one-time passphrase option")
+        if encrypt and not shutil.which("age"):
+            raise APIError("age executable is required for passphrase encryption")
+        recipients_file = None
         passphrase = params.get("age_passphrase")
         if symmetric and not isinstance(passphrase, str):
             raise APIError("the one-shot capture passphrase was not delivered to the worker")
@@ -2093,9 +2063,9 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
         security = _security_material()
-        if encrypt and not security["age_encryption_available"]:
-            raise APIError("initialize Feclora security keys before enabling age encryption")
-        recipients_file = _capture_material() if encrypt else None
+        if encrypt:
+            raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
+        recipients_file = None
         _require_btrfs_stream_filesystem_repository(params)
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2187,9 +2157,9 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         elif passphrase is not None:
             raise APIError("unexpected passphrase when passphrase encryption is disabled")
         security = _security_material()
-        if encrypt and not symmetric and not security["age_encryption_available"]:
-            raise APIError("initialize Feclora security keys before enabling recipient encryption")
-        recipients_file = _capture_material()
+        if encrypt and not symmetric:
+            raise APIError("age encryption is symmetric and requires the one-time passphrase option")
+        recipients_file = None
         inventory = collect_inventory()
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2212,9 +2182,9 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
         security = _security_material()
-        if encrypt and not security["age_encryption_available"]:
-            raise APIError("initialize Feclora security keys before enabling age encryption")
-        recipients_file = _capture_material()
+        if encrypt:
+            raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
+        recipients_file = None
         inventory = collect_inventory()
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2235,9 +2205,9 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
         security = _security_material()
-        if encrypt and not security["age_encryption_available"]:
-            raise APIError("initialize Feclora security keys before enabling age encryption")
-        recipients_file = _capture_material()
+        if encrypt:
+            raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
+        recipients_file = None
         inventory = collect_inventory()
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
