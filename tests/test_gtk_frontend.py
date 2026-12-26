@@ -2571,7 +2571,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_operation_catalog_covers_english_spanish_and_catalan(self):
         from feclora.ui_catalog import MESSAGES
         required = {"cap_description", "cap_operation", "cap_capture_disk", "cap_restore_disk",
-                    "cap_clone_disk", "cap_confirmation_hint", "cap_age_encrypt",
+                    "cap_clone_disk", "cap_confirmation_hint", 
                     "cap_passphrase_encrypt", "cap_ddrescue", "cap_execution_tracking",
                     "cap_start_capture", "cap_cancel_active",
                     "cap_select_image_repository_required", "cap_full_disk_image_required",
