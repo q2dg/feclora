@@ -1,6 +1,9 @@
 import hashlib
+import io
 import json
 import tempfile
+from contextlib import contextmanager
+from dataclasses import replace
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -61,6 +64,41 @@ class QCOW2DiskRestoreTests(unittest.TestCase):
             )
         self.assertEqual(result.image_id, "qcow2-image")
         self.assertEqual(next(item for item in result.artifacts if item.role == "disk-image").format, "qcow2")
+        restore.assert_called_once()
+
+    def test_age_encrypted_qcow2_is_decrypted_before_validation_and_restore(self):
+        original = next(item for item in self.manifest.artifacts if item.role == "disk-image")
+        encrypted_path = self.repository / "disk.qcow2.age"
+        (self.repository / original.filename).rename(encrypted_path)
+        encrypted = replace(
+            original, filename=encrypted_path.name, size_bytes=encrypted_path.stat().st_size,
+            sha256=hashlib.sha256(encrypted_path.read_bytes()).hexdigest(), encryption="age",
+        )
+        self.manifest = ImageManifest.from_dict({
+            **self.manifest.to_dict(),
+            "artifacts": [encrypted.to_dict(), *[
+                item.to_dict() for item in self.manifest.artifacts if item.role != "disk-image"
+            ]],
+        })
+
+        @contextmanager
+        def decrypted_stream(_repository, artifact, identity, age, passphrase):
+            self.assertEqual(artifact.encryption, "age")
+            self.assertEqual(identity, "/keys/client.age")
+            self.assertIsNone(passphrase)
+            yield io.BytesIO(self.payload)
+
+        with patch("feclora.storage.disk_restore._verified_artifact_stream", side_effect=decrypted_stream), \\
+             patch("feclora.storage.disk_restore.restore_disk", return_value=self.manifest) as restore:
+            result = _restore_qcow2_disk(
+                self.manifest, str(self.repository), "/dev/fake",
+                confirmation="ERASE /dev/fake", initial_device_number=None,
+                executables={"qemu-img": "/usr/bin/qemu-img", "age": "/usr/bin/age"},
+                device_validator=None, runner=self.runner, popen_factory=None,
+                target_safety_check=None, effective_uid=None, progress_callback=None,
+                age_identity_file="/keys/client.age", age_passphrase=None, pre_write_callback=None,
+            )
+        self.assertEqual(result.image_id, "qcow2-image")
         restore.assert_called_once()
 
     def test_backing_file_is_rejected_before_qcow2_check_or_conversion(self):
