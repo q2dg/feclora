@@ -5366,6 +5366,8 @@ class FecloraGTK:
             lines.append(self.tr("cap_image_format") + ": " + self._selected_dropdown_text(self.capture_format))
         if self.capture_compression_row.get_visible():
             lines.append(self.tr("cap_compression") + ": " + self._selected_dropdown_text(self.capture_compression))
+        if self.capture_passphrase_toggle_row.get_visible():
+            lines.append(self.tr("cap_passphrase") + ": " + ("✓" if self.capture_passphrase_toggle.get_active() else "—"))
         if operation_id in {"clone_disk", "clone_disk_batch", "clone_partition", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"}:
             lines.append(self.tr("cap_review_overwrite"))
         self.capture_review_summary.set_text("\n".join(lines))
