@@ -30,6 +30,6 @@ A published image set must never mix encrypted and unencrypted payload artifacts
 
 ## Implementation status
 
-This document defines the intended operator-facing contract. The current implementation is not yet consistent end to end: QCOW2 capture, inspection and restore still reject age encryption; partition capture does not yet expose the same passphrase flow as whole-disk capture; and some image-set metadata handling does not follow the all-payload-artifacts rule. These are implementation gaps, not reasons to make encryption mandatory or to hide the option for a particular output format.
+This document defines the intended operator-facing contract. The current implementation is not yet consistent end to end: QCOW2 capture, inspection and restore still reject age encryption; partition capture now exposes the optional passphrase flow, but partition restore/inspection consumers and some image-set metadata handling still need end-to-end alignment. These are implementation gaps, not reasons to make encryption mandatory or to hide the option for a particular output format.
 
 Track completion in [the operator workflow](OPERATOR-WORKFLOW.md) and [the audit findings](AUDIT-FINDINGS.md).
