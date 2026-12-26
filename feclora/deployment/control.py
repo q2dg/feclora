@@ -335,6 +335,7 @@ class DeploymentControlServer:
 
     def stop(self) -> None:
         """Stop accepting peers and close pending and established control sessions."""
+        self.clear_operation_passphrase()
         self._stop_event.set()
         if self._listener is not None:
             try:
@@ -544,6 +545,20 @@ class DeploymentControlServer:
             self.coordinator.arm()
         except Exception:
             self.clear_operation_passphrase()
+            with self._lock:
+                failed_sessions = tuple(self._sessions.items())
+                self._sessions.clear()
+            for failed_mac, failed_socket in failed_sessions:
+                try:
+                    self.coordinator.disconnect_client(
+                        failed_mac, "age passphrase delivery failed; job was not armed",
+                    )
+                except CoordinatorError:
+                    pass
+                try:
+                    failed_socket.close()
+                except OSError:
+                    pass
             raise
         finally:
             phrase_bytes = None
@@ -1470,7 +1485,11 @@ def join_deployment(
             send_control_message(tls_socket, {
                 "type": "age_passphrase_received", "job_id": job.job_id,
             })
-            start = receive_control_message(tls_socket)
+            try:
+                start = receive_control_message(tls_socket)
+            except Exception:
+                operation_passphrase[:] = b"\x00" * len(operation_passphrase)
+                raise
         if start.get("type") == "cancel":
             if set(start) != {"type", "job_id"} or start.get("job_id") != job.job_id:
                 raise DeploymentControlError("server cancellation is not bound to this job")
