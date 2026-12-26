@@ -206,7 +206,7 @@ def _prepare_image(
         from .disk_restore import _verified_artifact_stream
         qcow2_path = source
         if artifact.encryption == "age":
-            qcow2_path = temporary / "disk.qcow2"
+            qcow2_path = temporary / f".disk.qcow2.{uuid.uuid4().hex}"
             try:
                 with _verified_artifact_stream(
                     str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase,
