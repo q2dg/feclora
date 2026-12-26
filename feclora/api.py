@@ -1959,7 +1959,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             shutil.rmtree(temporary_directory, ignore_errors=True)
         result["output_path"] = str(output_path)
     elif action == "capture_disk":
-        from feclora.storage.disk_capture import capture_disk
         source = _device(params["source"], "source")
         _assert_local_repository_device_separation(params, source, operation="capture_disk")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
