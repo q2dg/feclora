@@ -560,15 +560,12 @@ class FecloraGTK:
             self.capture_format_label = capture_row(format_group, self.tr("cap_image_format"), self.capture_format)
             self.capture_compression = Gtk.DropDown.new_from_strings(["Zstandard", "LZ4", "Gzip", "XZ", self.tr("cap_no_compression")])
             self.capture_compression_row = capture_row(format_group, self.tr("cap_compression"), self.capture_compression)
-            self.capture_encrypt = Gtk.CheckButton(label=self.tr("cap_age_encrypt"))
-            self.capture_encrypt_row = capture_row(format_group, self.tr("cap_age_encryption"), self.capture_encrypt)
             self.capture_passphrase_toggle = Gtk.CheckButton(label=self.tr("cap_passphrase_encrypt"))
             self.capture_passphrase_toggle_row = capture_row(format_group, self.tr("cap_passphrase_encryption"), self.capture_passphrase_toggle)
             self.capture_passphrase = Gtk.PasswordEntry()
             self.capture_passphrase_row = capture_row(format_group, self.tr("cap_passphrase"), self.capture_passphrase)
             self.capture_passphrase.set_show_peek_icon(True)
             self.capture_passphrase.set_placeholder_text(self.tr("cap_age_passphrase_hint"))
-            self.capture_encrypt.connect("toggled", self._capture_encryption_changed)
             self.capture_passphrase_toggle.connect("toggled", self._capture_encryption_changed)
             self.capture_format.connect("notify::selected", self._capture_mode_changed)
             self.capture_passphrase_row.set_visible(False)
@@ -5369,8 +5366,6 @@ class FecloraGTK:
             lines.append(self.tr("cap_image_format") + ": " + self._selected_dropdown_text(self.capture_format))
         if self.capture_compression_row.get_visible():
             lines.append(self.tr("cap_compression") + ": " + self._selected_dropdown_text(self.capture_compression))
-        if self.capture_encrypt_row.get_visible():
-            lines.append(self.tr("cap_age_encrypt") + ": " + ("✓" if self.capture_encrypt.get_active() else "—"))
         if operation_id in {"clone_disk", "clone_disk_batch", "clone_partition", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"}:
             lines.append(self.tr("cap_review_overwrite"))
         self.capture_review_summary.set_text("\n".join(lines))
@@ -5481,7 +5476,6 @@ class FecloraGTK:
         self._capture_passphrase_decrypt_mode = decrypt_passphrase_mode
         self.capture_passphrase_toggle.set_label(self.tr("cap_passphrase"))
         self.capture_passphrase_toggle_row.set_title(self.tr("cap_passphrase"))
-        self.capture_encrypt_row.set_visible(False)
         self.capture_passphrase_toggle_row.set_visible(passphrase_encryption_visible)
         self.capture_passphrase_row.set_visible(passphrase_encryption_visible and self.capture_passphrase_toggle.get_active())
         # The one-shot phrase is scoped to one disk/partition operation.
@@ -5528,12 +5522,7 @@ class FecloraGTK:
         )
 
     def _capture_encryption_changed(self, widget: Gtk.CheckButton) -> None:
-        if widget is self.capture_encrypt:
-            widget.set_active(False)
-            self.capture_passphrase.set_text("")
-        elif widget.get_active():
-            self.capture_encrypt.set_active(False)
-        else:
+        if not widget.get_active():
             self.capture_passphrase.set_text("")
         self._capture_mode_changed(self.capture_kind, None)
 
@@ -5853,7 +5842,7 @@ class FecloraGTK:
             if parent_path and not parent_path.startswith("/") :
                 self.capture_result.set_text(self.tr("cap_incremental_parent_absolute"))
                 return
-            params = {"source_path": source_path, "image_id": image_id, "compression": ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()], "encrypt": self.capture_encrypt.get_active()}
+            params = {"source_path": source_path, "image_id": image_id, "compression": ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()], "encrypt": False}
             if parent_path:
                 params["parent_path"] = parent_path
             repository_index = self.capture_repository.get_selected()
@@ -5880,7 +5869,7 @@ class FecloraGTK:
                 "source": self.capture_devices[index]["path"], "image_id": image_id,
                 "image_format": "qcow2" if qcow2 else "bundle",
                 "compression": "none" if qcow2 else compression,
-                "encrypt": self.capture_encrypt.get_active() or passphrase_encryption,
+                "encrypt": passphrase_encryption,
             }
             action = "capture_disk"
         elif operation_id == "capture_partition":
