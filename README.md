@@ -35,10 +35,11 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
   DeploymentJob, using WWN/serial or parent-disk identity plus PARTUUID.
 - Capture Btrfs subvolume streams with full or incremental `btrfs send`,
   optional gzip/xz/zstd/lz4 compression.
-- Target contract: every image artifact is age-symmetrically encrypted with the
-  operation's secret phrase. Recipient keys, identity files, plaintext-image
-  mode and legacy encrypted-image compatibility are not supported. The current
-  implementation is not yet compliant across all capture/restore paths; see
+- Optional image encryption uses age symmetric passphrases only. Recipient
+  inventories, identity files and compatibility with older recipient-encrypted
+  images are intentionally unsupported. Disk, partition, LVM, Stratis and
+  Btrfs image paths use the operation-scoped passphrase handoff; proportional
+  and unattended restore profiles reject encrypted images. See
   [image-encryption status](docs/IMAGE-ENCRYPTION.md). Artifact integrity
   metadata uses SHA-256.
 
