@@ -357,7 +357,7 @@ def execute(operation_id: str) -> int:
         if definition is not None and (
             (definition["action"] in {"capture_disk", "capture_partition"}
              and definition["params"].get("encrypt_passphrase"))
-            or (definition["action"] in {"restore_disk", "restore_partition"}
+            or (definition["action"] in {"restore_disk", "restore_partition", "extract_partition_image"}
                 and definition["params"].get("decrypt_passphrase"))
         ):
             try:
