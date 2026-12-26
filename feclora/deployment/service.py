@@ -320,7 +320,7 @@ class DeploymentService:
             firewall=self.firewall,
             interface=self.server_interface,
             progress_event_sink=self.journal,
-            require_operation_passphrase=True,
+            require_operation_passphrase=self.job.operation == "save",
         )
         self.ipc = LocalControlServer(str(IPC_SOCKET), self._handle_ipc, allowed_uid=0)
         self._worker: threading.Thread | None = None
@@ -438,11 +438,13 @@ class DeploymentService:
     def _handle_ipc(self, action: str, params: dict[str, Any]) -> dict[str, Any]:
         if action == "status":
             return self._status()
+        passphrase_required = (
+            action == "arm"
+            and self.control.operation_passphrase_required()
+        )
         expected_params = (
             {"job_id", "confirmation", "passphrase"}
-            if action == "arm" and getattr(self.control, "require_operation_passphrase", False)
-                and self.job.operation in {"save", "restore"}
-            else {"job_id", "confirmation"}
+            if passphrase_required else {"job_id", "confirmation"}
         )
         if set(params) != expected_params:
             raise DeploymentServiceError("deployment command has missing or unknown parameters")
@@ -479,8 +481,7 @@ class DeploymentService:
                     raise DeploymentServiceError(
                         "manual start requires every selected Client to be connected and READY"
                     )
-                if (getattr(self.control, "require_operation_passphrase", False)
-                        and self.job.operation in {"save", "restore"}):
+                if passphrase_required:
                     passphrase = params.get("passphrase")
                     if (not isinstance(passphrase, str) or not passphrase
                             or len(passphrase.encode("utf-8")) > 1024
@@ -525,8 +526,7 @@ class DeploymentService:
         """Arm unattended jobs once every selected Client has reached READY."""
         if self.job.start_policy != "automatic":
             return False
-        if (getattr(self.control, "require_operation_passphrase", False)
-                and self.job.operation in {"save", "restore"}
+        if (self.control.operation_passphrase_required()
                 and getattr(self.control, "_operation_passphrase", None) is None):
             # The operator must enter the phrase at the coordinator before
             # any unattended image job can be armed. Never spin up workers
@@ -629,6 +629,25 @@ class DeploymentService:
                     raise DeploymentServiceError(
                         f"selected image repository cannot be leased and verified for this restore: {exc}"
                     ) from exc
+            if self.job.operation == "restore":
+                from feclora.storage.image_manifest import ImageManifest
+                manifest_path = Path(self.manifest_path)
+                try:
+                    manifest_info = os.lstat(manifest_path)
+                    if (not stat.S_ISREG(manifest_info.st_mode)
+                            or stat.S_ISLNK(manifest_info.st_mode)
+                            or manifest_info.st_size > 1024 * 1024):
+                        raise DeploymentServiceError("restore image manifest is not a safe bounded regular file")
+                    manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
+                    if manifest.image_id != self.job.image_id:
+                        raise DeploymentServiceError("restore manifest belongs to a different image")
+                except DeploymentServiceError:
+                    raise
+                except Exception as exc:
+                    raise DeploymentServiceError(f"restore image manifest cannot be inspected: {exc}") from exc
+                self.control.require_operation_passphrase = any(
+                    artifact.encryption == "age" for artifact in manifest.artifacts
+                )
             recover_stale_runtime_artifacts(lock_held=True)
             if (self._pxe_state is not None
                     and self._pxe_state["interface"] == self.server_interface):
