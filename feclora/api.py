@@ -1708,18 +1708,18 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     allowed = {
         "capture_disk": {"source", "image_id", "compression", "encrypt", "repository_id", "image_format", "encrypt_passphrase", "age_passphrase"},
         "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase", "age_passphrase"},
-        "capture_logical_volume": {"source", "image_id", "compression", "encrypt", "repository_id"},
+        "capture_logical_volume": {"source", "image_id", "compression", "encrypt", "encrypt_passphrase", "age_passphrase", "repository_id"},
         "recover_disk": {"source", "image_id", "retry_passes", "resume", "repository_id"},
         "finalize_recovery": {"job_id", "repository_id"},
-        "capture_stratis_filesystem": {"source", "image_id", "compression", "encrypt", "repository_id"},
-        "capture_btrfs_subvolume": {"source_path", "image_id", "parent_path", "repository_id", "compression", "encrypt"},
-        "receive_btrfs_subvolume": {"image_id", "target_directory", "parent_path", "repository_id"},
+        "capture_stratis_filesystem": {"source", "image_id", "compression", "encrypt", "encrypt_passphrase", "age_passphrase", "repository_id"},
+        "capture_btrfs_subvolume": {"source_path", "image_id", "parent_path", "repository_id", "compression", "encrypt", "age_passphrase"},
+        "receive_btrfs_subvolume": {"image_id", "target_directory", "parent_path", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_disk": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_proportional_disk": {"image_id", "source", "target", "source_major_minor", "target_major_minor", "confirmation", "repository_id"},
         "execute_restore_profile": {"profile_id", "target", "confirmation", "repository_id"},
         "restore_partition": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
-        "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
-        "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
+        "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
+        "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "clone_disk": {"source", "target", "confirmation"},
         "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
@@ -1745,9 +1745,14 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         accepted_params = accepted_params + tuple(
             item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params
         )
-    if action in {"restore_disk", "restore_partition", "extract_partition_image"}:
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image", "receive_btrfs_subvolume"}:
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(item - {"age_passphrase", "decrypt_passphrase"} for item in accepted_params)
+    if action in {"capture_logical_volume", "capture_stratis_filesystem"}:
+        accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
+        accepted_params = accepted_params + tuple(item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params)
+    if action == "capture_btrfs_subvolume":
+        accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
     if set(params) not in accepted_params:
         raise APIError("operation parameters do not match the selected operation")
     started = time.monotonic()
