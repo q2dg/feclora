@@ -5878,14 +5878,14 @@ class FecloraGTK:
                 "source": self.capture_devices[index]["path"], "image_id": image_id,
                 "partition_id": image_id,
                 "compression": compression,
-                "encrypt": self.capture_encrypt.get_active() or passphrase_encryption,
+                "encrypt": passphrase_encryption,
             }
             action = "capture_partition"
         elif operation_id == "capture_logical_volume":
-            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": self.capture_encrypt.get_active()}
+            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": False}
             action = "capture_logical_volume"
         else:
-            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": self.capture_encrypt.get_active()}
+            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": False}
             action = "capture_stratis_filesystem"
         repository_index = self.capture_repository.get_selected()
         if repository_index < len(getattr(self, "capture_repositories", [])):
