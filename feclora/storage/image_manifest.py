@@ -225,10 +225,8 @@ class ImageArtifact:
 
         if image_format == "partclone" and role not in {"partition-image", "logical-volume-image", "stratis-filesystem-image"}:
             raise ManifestValidationError("Partclone format is only valid for partition or logical-volume image artifacts")
-        if image_format == "qcow2" and (
-            role not in {"disk-image", "partition-image"} or compression != "none"
-        ):
-            raise ManifestValidationError("QCOW2 is only valid for an uncompressed disk or partition image artifact")
+        if image_format == "qcow2" and (role != "disk-image" or compression != "none"):
+            raise ManifestValidationError("QCOW2 is only valid for an uncompressed whole-disk artifact")
         if role not in {"partition-image", "logical-volume-image", "stratis-filesystem-image"} and filesystem is not None:
             raise ManifestValidationError("filesystem is only valid for partition or logical-volume image artifacts")
         source_offset = value.get("source_offset_bytes")
