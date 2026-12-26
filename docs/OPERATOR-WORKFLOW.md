@@ -38,12 +38,12 @@ The main task screen exposes Live-to-Live clone and opens the remote clone opera
 | Local partition/disk clone; local disk to multiple disks | Implemented in Operations; batch targets run sequentially with independent results | No partition-to-multiple batch workflow is implied |
 | Remote disk/partition clone between Live nodes | Implemented through Remote Jobs and the Server/Client clone stream; the main task screen now exposes a direct Live-to-Live entry with clone preselected | Both endpoints need the Live environment and local device approval; transport choice remains an internal execution detail |
 | Partition/disk image to local or remote repository | Implemented in Operations and repository selection | Filesystem repositories include local, SSHFS, NFS and SMB/CIFS; S3 support is provider/operation-specific |
-| RAW, QCOW2 or Partclone + manifest capture | `Create image → Disk/Partition → output format` uses the common capture flow; QCOW2 captures only the selected source device | QCOW2 does not use separate compression; optional age encryption is available for disk and partition payloads |
+| Disk capture: QCOW2 or Partclone + manifest; partition capture: Partclone + manifest | `Create image → Disk/Partition` uses the common capture flow. QCOW2 is available only for a complete disk; Partclone + manifest is the only partition option and uses internal RAW fallback for unsupported filesystems | QCOW2 does not use separate compression; optional age encryption is available for disk and partition payloads |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
 | Remote disk/partition restore to one or multiple Live nodes | Implemented through one coordinated job using unicast or multicast | Per-client target selection/binding and readiness remain mandatory; multicast is UDPcast restore-only; transport is independent of ISO/PXE boot |
 | Unattended remote disk/partition restore | Backend supports schema-v1 shared HTTP(S) answer documents and coordinated disk/partition restore | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding. The active GTK Remote Jobs page does not start PXE services or publish/revoke the answer; the guided GUI flow is incomplete |
 | Unattended local restore | Backend profile model/executor support single-use disk and partition restore; profile management is not exposed in current GTK navigation | Partition profiles bind parent disk WWN/serial plus PARTUUID and require an existing destination partition; proportional-layout restore is not supported by the profile executor |
-| Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and standalone RAW/QCOW2/Partclone partition-image manifests | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
+| Recover selected files from an image | Images page uses the read-only browser for QCOW2 and Partclone + manifest whole-disk images, plus legacy RAW/QCOW2 and current Partclone partition-image manifests | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
 | Optional image encryption | The operator explicitly enables age encryption per capture; when disabled, artifacts remain unencrypted and no phrase is requested | Disk and partition QCOW2 capture/restore now use the same optional age envelope contract when a configured identity is available. Passphrase-based restore and browsing/inspection remain subject to consumer integration. See IMAGE-ENCRYPTION.md |
 
 This table describes existing implementation, not hardware acceptance. A GTK
@@ -65,7 +65,7 @@ Apply keyboard button. These choices do not survive a fresh boot.
 Show four large task choices without a left sidebar:
 
 - Clone: direct device-to-device copy; no image is created. Provide local clone choices and an explicit **Live-to-Live clone** entry that opens the existing Remote Jobs builder with `operation=clone` preselected.
-- Create image: capture a disk or partition into a repository, selecting RAW, QCOW2 or Partclone + manifest as the output representation.
+- Create image: capture a disk as QCOW2 or Partclone + manifest, or a partition as Partclone + manifest. Unsupported partition filesystems use internal RAW fallback; RAW is not selectable.
 - Restore: write an existing image to one or more targets.
 - Recover files: browse an image and extract selected files.
 
