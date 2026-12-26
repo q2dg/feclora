@@ -16,7 +16,7 @@ from .capture import CaptureCancelled, CaptureError, capture_partition
 from .disk_bundle_plan import DiskBundlePlanError, plan_whole_disk_bundle
 from .image_manifest import ImageManifest, ManifestValidationError, PartitionLayoutEntry
 from .image_publication import ImagePublicationError, publish_image_set
-from .image_security import (ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase,
+from .image_security import (ImageSecurityError, encrypt_artifact_with_passphrase,
                              preflight_image_security)
 from .privilege import PrivilegeError, privileged_argv
 from .raw_range_capture import RawRangeCaptureError, capture_raw_disk_range
