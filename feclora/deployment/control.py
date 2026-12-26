@@ -139,6 +139,7 @@ class DeploymentControlServer:
         firewall: Any = None,
         interface: str | None = None,
         progress_event_sink: Callable[[dict[str, Any]], None] | None = None,
+        require_operation_passphrase: bool = False,
     ) -> None:
         if not isinstance(local_identity, str) or not local_identity or len(local_identity) > 256:
             raise DeploymentControlError("Server certificate identity is required")
@@ -166,6 +167,7 @@ class DeploymentControlServer:
         self._listener_thread = None
         self.listener_errors: list[str] = []
         self._operation_passphrase: bytearray | None = None
+        self.require_operation_passphrase = bool(require_operation_passphrase)
 
     def set_operation_passphrase(self, passphrase: str) -> None:
         """Keep one job-scoped symmetric age phrase in volatile coordinator memory."""
@@ -524,7 +526,7 @@ class DeploymentControlServer:
             sessions = tuple(self._sessions.items())
             phrase = getattr(self, "_operation_passphrase", None)
             phrase_bytes = bytes(phrase) if phrase is not None else None
-            enforce_phrase = hasattr(self, "_operation_passphrase")
+            enforce_phrase = getattr(self, "require_operation_passphrase", False)
         if enforce_phrase and self.coordinator.job.operation in {"save", "restore"} and phrase_bytes is None:
             raise DeploymentControlError("an operation-scoped age passphrase is required before starting image jobs")
         try:
