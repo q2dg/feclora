@@ -2407,7 +2407,6 @@ class FecloraGTK:
         confirmation_row.set_activatable_widget(self.remote_job_confirmation)
         action_group.add(confirmation_row)
         self.remote_job_passphrase = Gtk.PasswordEntry()
-        self.remote_job_passphrase.set_placeholder_text(self.tr("pxe_age_phrase_required"))
         passphrase_row = Adw.ActionRow(title=self.tr("one_time_age_passphrase"))
         passphrase_row.add_suffix(self.remote_job_passphrase)
         passphrase_row.set_activatable_widget(self.remote_job_passphrase)
@@ -2841,6 +2840,7 @@ class FecloraGTK:
                 passphrase = self.remote_job_passphrase.get_text()
                 if passphrase:
                     params["passphrase"] = passphrase
+                self.remote_job_passphrase.set_text("")
             self._submit_remote_job_action("arm_deployment_job", params)
         elif action == "cancel":
             expected = f"CANCEL {job_id}"
