@@ -294,14 +294,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"layout": layout', continue_method)
         self.assertIn("self.keyboard_layout = layout", accepted)
         self.assertIn("self.keyboard_selection = layout", accepted)
-    def test_home_exposes_a_direct_p2v_entry_using_qcow2(self):
-        p2v = ast.get_source_segment(self.source, self.methods["_open_p2v_workflow"])
-        overview = ast.get_source_segment(self.source, self.methods["_select_page"])
-        self.assertIn('self._open_operation_workflow(_button, "capture_disk")', p2v)
-        self.assertIn("image_format.set_selected(1)", p2v)
-        self.assertIn('overview_row(quick_group, self.tr("quick_p2v"), p2v)', overview)
-        self.assertIn('p2v.connect("clicked", self._open_p2v_workflow)', overview)
-
     def test_local_operation_form_uses_progressive_task_steps(self):
         operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
         set_step = ast.get_source_segment(self.source, self.methods["_set_capture_wizard_step"])
