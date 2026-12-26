@@ -320,6 +320,7 @@ class DeploymentService:
             firewall=self.firewall,
             interface=self.server_interface,
             progress_event_sink=self.journal,
+            require_operation_passphrase=True,
         )
         self.ipc = LocalControlServer(str(IPC_SOCKET), self._handle_ipc, allowed_uid=0)
         self._worker: threading.Thread | None = None
@@ -439,7 +440,8 @@ class DeploymentService:
             return self._status()
         expected_params = (
             {"job_id", "confirmation", "passphrase"}
-            if action == "arm" and self.job.operation in {"save", "restore"}
+            if action == "arm" and getattr(self.control, "require_operation_passphrase", False)
+                and self.job.operation in {"save", "restore"}
             else {"job_id", "confirmation"}
         )
         if set(params) != expected_params:
@@ -477,7 +479,8 @@ class DeploymentService:
                     raise DeploymentServiceError(
                         "manual start requires every selected Client to be connected and READY"
                     )
-                if self.job.operation in {"save", "restore"}:
+                if (getattr(self.control, "require_operation_passphrase", False)
+                        and self.job.operation in {"save", "restore"}):
                     passphrase = params.get("passphrase")
                     if (not isinstance(passphrase, str) or not passphrase
                             or len(passphrase.encode("utf-8")) > 1024
@@ -496,7 +499,9 @@ class DeploymentService:
                 except Exception as exc:
                     self._worker = None
                     self._arm_requested = False
-                    self.control.clear_operation_passphrase()
+                    clear_passphrase = getattr(self.control, "clear_operation_passphrase", None)
+                    if callable(clear_passphrase):
+                        clear_passphrase()
                     raise DeploymentServiceError(
                         f"cannot start deployment worker: {exc}"
                     ) from exc
@@ -520,7 +525,8 @@ class DeploymentService:
         """Arm unattended jobs once every selected Client has reached READY."""
         if self.job.start_policy != "automatic":
             return False
-        if (self.job.operation in {"save", "restore"}
+        if (getattr(self.control, "require_operation_passphrase", False)
+                and self.job.operation in {"save", "restore"}
                 and getattr(self.control, "_operation_passphrase", None) is None):
             # The operator must enter the phrase at the coordinator before
             # any unattended image job can be armed. Never spin up workers
@@ -584,7 +590,9 @@ class DeploymentService:
             # Do not retry or reconstruct a live session. The journal remains
             # authoritative; interrupted states require operator inspection.
         finally:
-            self.control.clear_operation_passphrase()
+            clear_passphrase = getattr(self.control, "clear_operation_passphrase", None)
+            if callable(clear_passphrase):
+                clear_passphrase()
             with self._worker_lock:
                 if self.coordinator.state is JobState.CREATED:
                     self._arm_requested = False
