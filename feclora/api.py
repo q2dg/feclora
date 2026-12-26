@@ -2363,6 +2363,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                         manifest_path, repository, target, confirmation=expected,
                         inventory_provider=collect_inventory,
                         progress_callback=_progress,
+                        age_passphrase=age_passphrase if decrypt_passphrase else None,
                     )
             finally:
                 pass
