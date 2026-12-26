@@ -94,7 +94,7 @@ class PartitionImageCaptureTests(unittest.TestCase):
         payload = b"partclone partition stream"
         with tempfile.TemporaryDirectory() as directory:
             def runner(command, **kwargs):
-                return SimpleNamespace(stdout="4096 512 part ext4\\n")
+                return SimpleNamespace(stdout="4096 512 part ext4\n")
             manifest = capture_partition_image(
                 "/dev/fake1", "partition-partclone", "fake1", directory,
                 executables={"lsblk": "lsblk", "partclone.ext4": "partclone.ext4"},
