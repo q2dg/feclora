@@ -1,31 +1,35 @@
 # Image encryption
 
-## Mandatory contract
+## Optional, operator-selected protection
 
-Every Feclora image artifact is encrypted with **age symmetric passphrase mode**. There is no optional encryption toggle, no recipient-based mode, no public/private age identity, no recipient inventory and no key-distribution workflow.
+Image encryption with `age` is optional. The operator decides whether to enable it for each capture operation.
 
-The operator supplies the secret phrase for the operation. The same contract applies to every source and representation: whole disks, partitions, LVM logical volumes, Stratis filesystems, Btrfs streams, RAW, Partclone bundles, QCOW2/P2V output and any additional image format introduced later. Container-native encryption does not replace this artifact encryption.
+- When encryption is disabled, Feclora stores the generated image artifacts without an `age` envelope. No passphrase, recipient key or encryption setup is required.
+- When encryption is enabled, Feclora encrypts the image payload artifacts with `age` before publishing the image set. The operation must fail rather than publish a partially encrypted image set.
+- The choice is independent of the selected source (whole disk or partition) and output representation (RAW, QCOW2, or Partclone + manifest). A format must not silently disable encryption or reject it merely because it is QCOW2.
+- Compression, where supported, is applied before encryption. QCOW2's internal format is not a substitute for optional artifact encryption.
+- The manifest remains readable catalog metadata. It must accurately identify which artifacts are encrypted and record the stored artifact size and SHA-256 digest.
 
-Compression, when selected, is applied before age encryption. QCOW2 remains a valid virtual-disk container, but Feclora stores it inside the same age-encrypted artifact envelope as every other format; it is not an exception.
+The GUI must present encryption as an explicit opt-in. It must not require a phrase when encryption is off. When the operator selects passphrase-based encryption, collect the phrase in a password field and use it only for that operation. If another supported age protection method is offered, it must also be an explicit operator choice; do not silently select one.
 
 ## Secret handling
 
-- Never put the phrase in argv, environment variables, logs, manifests, repository metadata, durable operation definitions, deployment answer JSON, profile files or shell command text.
-- The GUI collects the phrase as a password field and transfers it through the operation-scoped volatile handoff. The worker consumes it once and removes the handoff on success, failure or cancellation.
-- Restore, verification, browsing and extraction must request the phrase through the same protected, operation-scoped mechanism before decrypting an artifact.
-- For coordinated remote jobs, the operator enters the phrase once at the coordinator. The coordinator holds it only in volatile memory for that job and sends it to each admitted Client over that Client's authenticated TLS control session. Each Client acknowledges receipt before the coordinator may start destructive restore work. A Client that does not receive the phrase is not eligible to start. The phrase is never placed in the DeploymentJob, answer JSON, PXE HTTP response, or deployment journal, and is never sent over the deliberately HTTP-only PXE transport.
-- Clear coordinator and Client references when the job ends or fails, and clear each Client's copy as soon as the age process has consumed it. Do not retain it in job state or operation history.
+- Never put a passphrase in argv, environment variables, logs, manifests, repository metadata, durable operation definitions, deployment answer JSON, profile files or shell command text.
+- Transfer a passphrase only through the operation-scoped volatile handoff. The worker consumes it once and removes the handoff on success, failure or cancellation.
+- Restore, verification, browsing and extraction must request the passphrase only when the selected artifact is encrypted. Unencrypted artifacts must remain usable without any encryption setup.
+- For coordinated remote jobs, transmit a passphrase only when the operator enabled encryption and only over the admitted Client's authenticated TLS control session. Never put it in a DeploymentJob, answer JSON, PXE HTTP response or deployment journal, and never send it over the HTTP-only PXE transport.
+- Clear coordinator and Client references when the job ends or fails, and clear each Client's copy as soon as the age process has consumed it.
 
-Age is invoked through its passphrase terminal prompt. The phrase must not be sent through stdin, a pipe, command arguments or environment variables. Plaintext staging remains private, is removed on all failure paths, and is only exposed to the selected restore/inspection operation after age authentication succeeds.
+Age must receive a passphrase through its controlling terminal prompt. Do not send it through stdin, a pipe, command arguments or environment variables. Plaintext staging must remain private, be removed on all failure paths, and be exposed to the selected restore or inspection operation only after age authentication succeeds.
 
 ## Image integrity and manifest
 
-The manifest records the encrypted artifact's stored byte length and SHA-256 digest. Verification checks the ciphertext bytes before age decryption, then validates the decoded/decompressed payload and expected image size/format where supported. Age authentication and the manifest digest are complementary checks.
+The manifest records each artifact's stored byte length and SHA-256 digest. Verification checks the stored bytes before decryption, then validates the decoded/decompressed payload and expected image size/format where supported. The manifest's encryption marker describes the envelope of each artifact; it must not contain secrets.
 
-The manifest must not contain the phrase or any recipient/identity metadata. The encryption marker identifies the age-encrypted artifact envelope; it does not select a recipient set.
+A published image set must never mix encrypted and unencrypted payload artifacts when encryption was selected. If encryption fails for any artifact, discard the staged image set and do not publish its manifest.
 
-## No legacy compatibility
+## Implementation status
 
-Feclora is pre-release and has no image-encryption compatibility requirement. Recipient-encrypted artifacts, identity-file decryption, optional plaintext image artifacts, and old mixed encryption contracts are **unsupported**. Do not add fallback detection, migration, import compatibility or dual-mode APIs for them. An artifact that cannot be decrypted with the operation's symmetric phrase must fail closed.
+This document defines the intended operator-facing contract. The current implementation is not yet consistent end to end: QCOW2 capture, inspection and restore still reject age encryption; partition capture does not yet expose the same passphrase flow as whole-disk capture; and some image-set metadata handling does not follow the all-payload-artifacts rule. These are implementation gaps, not reasons to make encryption mandatory or to hide the option for a particular output format.
 
-The implementation is not yet compliant end to end. Recipient/identity code remains in capture, restore, verification, browsing, deployment and bootstrap paths; several image types do not yet accept the phrase, and the local/remote operation handoffs are incomplete. These are implementation defects to remove, not compatibility behavior to preserve. Track the work in [the operator workflow](OPERATOR-WORKFLOW.md) and [the audit findings](AUDIT-FINDINGS.md).
+Track completion in [the operator workflow](OPERATOR-WORKFLOW.md) and [the audit findings](AUDIT-FINDINGS.md).
