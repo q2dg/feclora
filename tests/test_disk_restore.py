@@ -121,13 +121,13 @@ class DiskRestoreTests(unittest.TestCase):
                 target_safety_check=lambda _path: None, effective_uid=lambda: 0,
                 popen_factory=lambda *a, **k: self.fail("dd must not start"),
             )
-    def test_age_encrypted_restore_requires_identity_before_dd(self):
+    def test_age_encrypted_restore_requires_symmetric_passphrase_before_dd(self):
         with open(self.manifest, encoding="utf-8") as stream:
             manifest = json.load(stream)
         manifest["artifacts"][0]["encryption"] = "age"
         with open(self.manifest, "w", encoding="utf-8") as stream:
             json.dump(manifest, stream)
-        with self.assertRaisesRegex(DiskRestoreError, "identity file or symmetric passphrase is required"):
+        with self.assertRaisesRegex(DiskRestoreError, "symmetric passphrase"):
             self.restore()
         self.assertEqual(self.started, [])
 
