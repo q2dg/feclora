@@ -247,16 +247,13 @@ class DiskRestoreTests(unittest.TestCase):
             artifact_path = os.path.join(repository, "disk.raw.age")
             with open(artifact_path, "wb") as stream:
                 stream.write(encrypted)
-            identity = os.path.join(repository, "identity.txt")
-            with open(identity, "w", encoding="ascii") as stream:
-                stream.write("AGE-SECRET-KEY-1TEST\n")
             artifact = SimpleNamespace(
                 filename="disk.raw.age", size_bytes=len(encrypted),
                 sha256=hashlib.sha256(encrypted).hexdigest(), encryption="age",
             )
             observed = {}
 
-            def fake_decrypt(_stream, _identity, directory, **_kwargs):
+            def fake_decrypt(_stream, _passphrase, directory, **_kwargs):
                 observed["directory"] = directory
                 path = os.path.join(directory, "decrypted")
                 with open(path, "wb") as output:
@@ -264,9 +261,9 @@ class DiskRestoreTests(unittest.TestCase):
                 return path
 
             with patch("feclora.storage.disk_restore.tempfile.gettempdir", return_value=local_stage), patch(
-                "feclora.storage.disk_restore.decrypt_artifact_stream_to_temp", side_effect=fake_decrypt
+                "feclora.storage.disk_restore.decrypt_artifact_stream_with_passphrase_to_temp", side_effect=fake_decrypt
             ):
-                with _verified_artifact_stream(repository, artifact, identity, "age") as plaintext:
+                with _verified_artifact_stream(repository, artifact, "age", "symmetric secret") as plaintext:
                     self.assertEqual(plaintext.read(), b"decrypted compressed bytes")
             self.assertEqual(observed["directory"], local_stage)
             self.assertEqual(os.listdir(local_stage), [])
