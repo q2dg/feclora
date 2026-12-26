@@ -151,6 +151,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
                 make_job("save", "logical_volume"), tls, approval,
                 server_identity="URI:feclora-server", repository="/repo",
                 age_passphrase="remote capture phrase",
+                encrypt_image=True,
                 compression="zstd", compression_level=3,
             )
         self.assertTrue(result[0])
@@ -166,7 +167,26 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertEqual(send.call_args.kwargs["expected_image_id"], "golden-image")
         self.assertIn(b"transfer_ready", bytes(tls.outgoing))
 
-    def test_save_rejects_missing_symmetric_passphrase(self):
+    def test_save_without_encryption_does_not_require_a_passphrase(self):
+        tls = FakeTLS()
+        approval = LocalTargetApproval(
+            "/dev/vda", "Virtual disk 1",
+            "READ /dev/vda",
+        )
+        with patch("feclora.deployment.client_runtime.os.lstat", return_value=self.block_device), \
+             patch("feclora.deployment.client_runtime.capture_disk") as capture, \
+             patch("feclora.deployment.client_runtime.send_image_set") as send:
+            result = execute_client_image_job(
+                make_job("save"), tls, approval,
+                server_identity="URI:feclora-server", repository="/repo",
+            )
+        self.assertTrue(result[0])
+        self.assertIn("without age encryption", result[1])
+        capture.assert_called_once()
+        self.assertIsNone(capture.call_args.kwargs["age_passphrase"])
+        send.assert_called_once()
+
+    def test_save_rejects_missing_passphrase_only_when_encryption_is_enabled(self):
         tls = FakeTLS()
         approval = LocalTargetApproval(
             "/dev/vda", "Virtual disk 1",
@@ -174,10 +194,11 @@ class ClientImageRuntimeTests(unittest.TestCase):
         )
         with patch("feclora.deployment.client_runtime.os.lstat", return_value=self.block_device), \
              patch("feclora.deployment.client_runtime.capture_disk") as capture:
-            with self.assertRaisesRegex(ClientImageRuntimeError, "coordinator's age symmetric passphrase"):
+            with self.assertRaisesRegex(ClientImageRuntimeError, "passphrase is required when image encryption is enabled"):
                 execute_client_image_job(
                     make_job("save"), tls, approval,
                     server_identity="URI:feclora-server", repository="/repo",
+                    encrypt_image=True,
                 )
         capture.assert_not_called()
 
