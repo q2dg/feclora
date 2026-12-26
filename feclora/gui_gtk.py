@@ -5743,7 +5743,7 @@ class FecloraGTK:
                     selected_repository = self.capture_repositories[repository_index]
                     if selected_repository.get("id"):
                         params["repository_id"] = selected_repository["id"]
-                if operation_id in {"restore_disk", "restore_partition"} and self.capture_passphrase_toggle.get_active():
+                if operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "receive_btrfs_subvolume"} and self.capture_passphrase_toggle.get_active():
                     capture_passphrase = self.capture_passphrase.get_text()
                     if not capture_passphrase:
                         self.capture_result.set_text(self.tr("cap_encryption_phrase_required"))
@@ -5884,22 +5884,24 @@ class FecloraGTK:
             }
             action = "capture_partition"
         elif operation_id == "capture_logical_volume":
-            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": False}
+            passphrase_encryption = self.capture_passphrase_toggle.get_active()
+            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": passphrase_encryption}
             action = "capture_logical_volume"
         else:
-            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": False}
+            passphrase_encryption = self.capture_passphrase_toggle.get_active()
+            params = {"source": self.capture_devices[index]["path"], "image_id": image_id, "compression": compression, "encrypt": passphrase_encryption}
             action = "capture_stratis_filesystem"
         repository_index = self.capture_repository.get_selected()
         if repository_index < len(getattr(self, "capture_repositories", [])):
             selected_repository = self.capture_repositories[repository_index]
             if selected_repository.get("id"):
                 params["repository_id"] = selected_repository["id"]
-        if operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"} and self.capture_passphrase_toggle.get_active():
+        if operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"} and self.capture_passphrase_toggle.get_active():
             capture_passphrase = self.capture_passphrase.get_text()
             if not capture_passphrase:
                 self.capture_result.set_text(self.tr("cap_encryption_phrase_required"))
                 return
-            params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition"} else "decrypt_passphrase"] = True
+            params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem"} else "decrypt_passphrase"] = True
         self.capture_start.set_sensitive(False)
         self.capture_result.set_text(self.tr("cap_requesting_capture"))
         self._submit_capture_operation(action, params, passphrase=capture_passphrase)
