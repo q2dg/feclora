@@ -11,14 +11,6 @@ msgstr "Handlinger"
 msgid "affected_records"
 msgstr "Berørte oppføringer"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Servereksport, klientinventar og overlevering av engangspassord"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age-kryptering og mottakere"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age-passordfrase"
@@ -66,14 +58,6 @@ msgstr "Oppgi en absolutt bane til en ISO-fil."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Kunne ikke levere age-passordfrasen; avbrytelse ble forespurt: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Krypter med age-mottakere"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Mottakerkryptering"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS-server"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Nedlastinger må forbli i hjemmekatalogen."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "Eksporter age-mottakere"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Spør etter gjeldende status på nytt"
 msgid "querying"
 msgstr "Spør"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "Spør etter age-forespørsel…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Spør etter konfigurasjon…"
@@ -3343,10 +3319,6 @@ msgstr "Serveradministrasjon, TLS, PXE, publisering/tilbakekalling av svar og ad
 msgid "server_admin_error"
 msgstr "Serveradministrasjonsfeil:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Angi banen til klientens mottakerinventar."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Angi den beskyttede eksportkatalogen."
@@ -3886,3 +3858,11 @@ msgstr "Wayland-tastaturet er konfigurert. Den grafiske økten startes på nytt�
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Send en symmetrisk engangspassordfrase til en autentisert PXE-gjenopprettingsklient."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Kontrollerer om det finnes en ventende forespørsel om symmetrisk passordfrase…"
