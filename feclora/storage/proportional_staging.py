@@ -48,7 +48,6 @@ def stage_verified_raw_disk_image(
     *,
     staging_root: str | os.PathLike[str] | None = None,
     executables: dict[str, str | None] | None = None,
-    age_identity_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
 ) -> Iterator[StagedRawDiskImage]:
     """Decode a verified whole-disk artifact into a private local staging file.
@@ -103,7 +102,7 @@ def stage_verified_raw_disk_image(
         staged_path = os.path.join(stage_dir, "disk.raw")
         available = executables or {}
         with _verified_artifact_stream(
-            repo, artifact, age_identity_file, available.get("age"), age_passphrase
+            repo, artifact, None, available.get("age"), age_passphrase
         ) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes, available)
             decoded = _decoded_stream(stored, artifact.compression, available)
