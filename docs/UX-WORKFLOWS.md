@@ -1,0 +1,159 @@
+---
+layout: default
+title: Operator UX workflows
+---
+
+# Operator UX workflows
+
+This document defines the GTK operator experience for the requested cloning, imaging, restore, unattended deployment and file-recovery tasks. It is a UX integration plan for the existing backend, not a claim that every workflow is already implemented or hardware-accepted.
+
+## Design decision
+
+Keep the existing GTK4/libadwaita application on tty1 and its privileged API boundary. Do not introduce another GUI toolkit or a second execution engine. Use one task-oriented wizard with conditional steps and shared device, repository, remote-node and review components.
+
+The first screen is always **Interface language and keyboard layout**. Only after both choices are applied may the operator enter the home screen. Preserve the current ephemeral session preference and controlled Weston restart behavior.
+
+Prefer progressive disclosure over a single very long form. A single-page form makes conditional fields, dangerous destinations and multi-node selections difficult to understand. Use a short stepper with Back/Continue, a persistent operation summary, and a final review. Hide irrelevant steps rather than presenting empty forms.
+
+## Primary navigation
+
+Home exposes four primary tasks:
+
+1. **Clone** — local or remote, partition or disk, one or multiple destinations.
+2. **Create image** — partition image, disk image, or physical-to-virtual QCOW2.
+3. **Restore image** — local or remote repository, one or multiple targets, interactive or unattended.
+4. **Recover files** — browse an image read-only and extract selected files/directories.
+
+Secondary navigation retains Inventory, Repositories, Remote Jobs, Deployments, PXE Server, Operation History and System.
+
+## Shared wizard model
+
+The wizard derives its steps from the selected operation. The common sequence is:
+
+1. Task — selected on the home screen.
+2. Scope and topology — local/remote, source/destination, one/many nodes.
+3. Source — disk, partition, image, or remote node.
+4. Destination — disk, partition, repository, virtual image, or remote node(s).
+5. Options — format, compression, age protection, transport, unattended answer.
+6. Review — capacity/geometry, identity, conflicts, destructive impact and confirmation.
+7. Execution — progress, verification and per-target results.
+
+Do not force all seven steps on every operation. For example, local partition clone needs only source, destination, review and execution; file recovery does not have a destructive target step.
+
+### Device selector
+
+Never identify a device only by /dev path. Each row should show device model/vendor, capacity, path, transport, WWN/serial where available, partition table, filesystem, mount/busy state and stable partition identity (PARTUUID). Distinguish source and target visually and display a source-to-target diagram.
+
+Exclude the selected source from destination choices. Revalidate stable identity, capacity, sector size, mount state and topology immediately before execution. If identity cannot be established reliably, explain why the operation is unavailable rather than guessing.
+
+### Repository selector
+
+Show repository name, provider (local, SSH, NFS, SMB, S3), mount/identity state and last known inventory status. Do not label a remote repository healthy merely because a mountpoint exists: current repository inspection intentionally does not prove network reachability, free space or write health. Offer an explicit bounded connection/write test where supported, and report its result separately.
+
+### Age protection
+
+The current security contract in IMAGE-ENCRYPTION.md requires age symmetric passphrase encryption for every image artifact and explicitly disallows plaintext mode and recipient/identity mode. The UI should therefore expose an **Age passphrase** field in image creation and the corresponding passphrase request in restore, verification, browsing and extraction. Do not implement an optional plaintext checkbox unless the project security contract is deliberately changed first.
+
+Compression is applied before age encryption. Never store the passphrase in answer JSON, manifests, operation definitions, logs, command-line arguments or environment variables. Use the existing operation-scoped volatile handoff; clear the phrase after use on success, failure and cancellation. The UI must not imply that the current implementation is end-to-end compliant until the encryption audit and tests pass for each artifact family.
+
+## Operation flows
+
+### Clone
+
+| User task | Flow |
+|---|---|
+| Local partition → partition | Clone → This computer → Partition → select source partition → select destination partition → review exact byte range and destination overwrite → execute and verify |
+| Local disk → disk | Clone → This computer → Disk → select source disk → select destination disk → review partition-table and full-disk overwrite → execute and verify |
+| Local disk → multiple disks | Clone → This computer → Disk → select source → select multiple targets → show per-target compatibility and capacity → confirm each target set → execute with independent outcomes |
+| Remote Live node → remote Live node, partition | Clone → Between Live computers → Partition → select source Server/Client and source partition → admit READY receiver(s) → each receiver selects and approves its own destination partition → review identities → execute authenticated stream and read-back verification |
+| Remote Live node → remote Live node, disk | Same as above with disk geometry and GPT relocation rules; remote clone fan-out can target multiple READY Clients where enabled |
+
+For local multi-disk cloning, show a target table with independent status (pending/running/verified/failed/cancelled). A failure on one target must not conceal the outcome of others. For remote clones, make it explicit that the receiver chooses and confirms its own destination; the source operator must not infer a remote /dev path.
+
+### Create image
+
+| User task | Flow |
+|---|---|
+| Partition image → local partition/repository | Create image → Partition → choose source partition → choose a different local filesystem repository/partition → image ID and compression → age passphrase → review source/repository separation and free-space test → create |
+| Partition image → remote repository | Create image → Partition → choose source → SSH/NFS/SMB/S3 repository → select destination directory → compression → age passphrase → bounded repository test → create |
+| Disk image → remote repository | Create image → Disk → select source disk → remote repository → RAW/QCOW2 as supported → compression where supported → age passphrase → review virtual capacity and repository separation → create |
+| Physical → virtual (P2V) | Create image → Physical to virtual → select physical source disk → remote/local repository → QCOW2 output → age passphrase envelope → review virtual capacity, source consistency and output path → create and validate with qemu-img |
+
+P2V must be presented as a disk-image workflow with a clear QCOW2 label, not as a generic partition capture. The resulting QCOW2 is still an age-protected Feclora artifact under the documented security contract.
+
+### Restore image
+
+| User task | Flow |
+|---|---|
+| Local image → local partition | Restore → Local repository → select partition image → select existing target partition → compatibility and destructive review → restore and verify |
+| Remote image → one Live node | Restore → Remote repository → choose disk/partition image → target mode: this Live node or remote Client → choose USB/ISO Live or PXE for remote target → bind stable target identity → interactive or unattended → review → restore |
+| Remote image → multiple Live nodes | Restore → Remote repository → choose image type → select/admit READY Clients → per-Client target bindings → choose unicast or supported multicast restore → choose USB/ISO Live or PXE → interactive or unattended → per-target review → coordinated restore and per-client verification |
+
+For remote restore, ISO/USB Live and PXE are boot methods, not different restore engines. The same shared DeploymentJob should describe the operation. Show READY/ARM state, selected Client identity and each Client's target binding before the destructive dispatch. Never put age secrets into the HTTP answer file.
+
+### Unattended restore
+
+Every restore flow that supports unattended execution should offer an execution-mode choice near the end of configuration:
+
+- **Interactive** — operator confirms the destination on the Live Client.
+- **Unattended** — fetch a schema-validated answer/DeploymentJob from a configured HTTP(S) URL.
+
+The URL field must be explicit and testable, for example `https://deploy.example/answers/lab-a.json` or an isolated-network HTTP endpoint. Validate reachability, content type, schema version, expiry/activation window, image/repository reference, target binding and expected device identity before dispatch. HTTP is acceptable only where the operator deliberately trusts the isolated deployment network; prefer HTTPS with server authentication otherwise.
+
+Answer files must not contain passphrases, SSH private keys, age identities, or other secrets. Use WWN/serial or disk identity plus PARTUUID as appropriate; reject ambiguous bindings. For a multi-node deployment, the shared answer defines each Client's target binding and policy, while the coordinator still gates dispatch on READY/ARM and explicit authorization. A Client without the operation-scoped age phrase must not begin destructive work.
+
+The current feature matrix notes that shared schema-v1 DeploymentJobs support multi-client disk/partition restore and ISO/USB or PXE boot, but the active GTK Remote Jobs page cannot yet start PXE services or publish/revoke the HTTP answer. The guided publication and revocation flow is a required integration task.
+
+### Recover files
+
+Recover files → choose local/remote repository → choose disk image → enter age passphrase → verify manifest digest and age authentication → inspect partition table → choose a partition → mount/expose read-only → browse folders → select files/directories → choose a different local destination → copy and verify extracted files.
+
+The browser must never mount an image read-write. Prevent extraction into the image repository or the source device. Preserve permissions/timestamps where safe, report unsupported metadata, and show a clear result for partial extraction. File recovery is not the same operation as restoring a partition image.
+
+## Review and destructive safety
+
+The final review must name source and destination with model, capacity, stable identity and exact path. It must state whether a full disk, partition, or file range will be overwritten. For multi-target jobs, list every target and its independent compatibility result.
+
+Require a typed confirmation bound to the exact target identity for destructive local operations. For remote operations, require explicit operator authorization plus a separate receiver-side target approval, or a previously validated unattended binding. Revalidate identity and geometry immediately before writes. Do not let a generic confirmation string survive a change of destination.
+
+## Main screen inventory
+
+1. Language + keyboard.
+2. Home task cards.
+3. Clone topology/scope.
+4. Source device selector.
+5. Local or remote destination selector.
+6. Multi-target/Client admission list.
+7. Image format/compression/age.
+8. Unattended answer URL and validation.
+9. Final destructive review.
+10. Execution dashboard with per-device progress.
+11. Image browser and selected-file extraction.
+
+The final implementation should keep one shared stepper and reusable selectors rather than adding a separate bespoke wizard for every item in the request.
+
+## TTY access
+
+The Kickstart currently masks getty on tty1 and tty2, then masks tty3–tty6. This does not match the stated product contract of a root maintenance terminal on tty2. Keep tty1 reserved for Weston/GTK; explicitly provide the intended root maintenance path on tty2 only; keep tty3–tty6 (and any additional local VTs) without login shells. Do not enable a general root autologin as a side effect of unmasking getty: decide and test the tty2 authentication policy explicitly. Add build-time checks that tty3+ cannot start getty/kmscon and that tty2 behaves as documented.
+
+## Implementation order
+
+1. Resolve the tty2 maintenance-terminal contract and add static boot configuration tests.
+2. Refactor the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper; keep the existing API actions and operation IDs.
+3. Integrate and test the age passphrase handoff end-to-end for each image type before presenting encryption as available.
+4. Complete guided remote repository checks and the GTK PXE answer publication/revocation flow.
+5. Complete P2V wizard validation and selected-file extraction UX.
+6. Add unattended URL validation and bind answer schema to the shared DeploymentJob.
+7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware.
+
+## Acceptance criteria
+
+- Language and keyboard screen is always first on ISO and PXE boot.
+- No task asks the operator for irrelevant parameters.
+- Every destructive operation displays exact source/target identities and an explicit overwrite warning.
+- Multi-target operations expose independent status and verification for every target.
+- Every published image follows the project's age encryption contract; no passphrase is persisted or sent via HTTP.
+- Unattended answers are schema-validated, identity-bound, time-bounded and secret-free.
+- File extraction is read-only at source and writes only to a distinct destination.
+- tty1 is GTK, tty2 is the documented root maintenance terminal, and no tty3+ login shell is available.
+- Automated tests pass on the exact commit; real hardware/network acceptance is recorded separately.
