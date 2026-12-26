@@ -1864,6 +1864,13 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         accepted_params = accepted_params + tuple(
             item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params
         )
+        accepted_params = accepted_params + tuple(item - {"image_format"} for item in accepted_params)
+        accepted_params = accepted_params + tuple(
+            item - {"image_format", "age_passphrase"} for item in accepted_params
+        )
+        accepted_params = accepted_params + tuple(
+            item - {"image_format", "age_passphrase", "encrypt_passphrase"} for item in accepted_params
+        )
     if set(params) not in accepted_params:
         raise APIError("operation parameters do not match the selected operation")
     started = time.monotonic()

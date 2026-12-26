@@ -6,7 +6,7 @@ import os
 import tempfile
 import unittest
 from types import SimpleNamespace
-from feclora.storage.partition_restore import PartitionRestoreCancelled, PartitionRestoreError, restore_partition, _decompress_to_temp
+from feclora.storage.partition_restore import PartitionRestoreCancelled, PartitionRestoreError, restore_partition, _decompress_to_temp, _qcow2_to_raw_temp
 from unittest.mock import patch
 
 
@@ -36,6 +36,44 @@ class FakeProcess:
 
 
 class PartitionRestoreTests(unittest.TestCase):
+    def test_qcow2_partition_is_checked_and_converted_to_exact_raw_capacity(self):
+        qcow_payload = b"qcow2 container bytes"
+        commands = []
+        def runner(args, **kwargs):
+            commands.append(args)
+            if args[1] == "info":
+                return SimpleNamespace(stdout=json.dumps({
+                    "format": "qcow2", "virtual-size": len(self.payload),
+                }))
+            if args[1] == "convert":
+                with open(args[-1], "wb") as output:
+                    output.write(self.payload)
+            return SimpleNamespace(stdout="")
+        raw_path, size = _qcow2_to_raw_temp(
+            io.BytesIO(qcow_payload), len(self.payload), self.temp.name,
+            {"qemu-img": "/usr/bin/qemu-img"}, runner,
+        )
+        self.addCleanup(lambda: os.path.exists(raw_path) and os.unlink(raw_path))
+        self.assertEqual(size, len(self.payload))
+        with open(raw_path, "rb") as source:
+            self.assertEqual(source.read(), self.payload)
+        self.assertEqual([command[1] for command in commands], ["check", "info", "convert"])
+
+    def test_qcow2_partition_rejects_external_backing_files(self):
+        def runner(args, **kwargs):
+            if args[1] == "info":
+                return SimpleNamespace(stdout=json.dumps({
+                    "format": "qcow2", "virtual-size": len(self.payload),
+                    "backing-filename": "outside.qcow2",
+                }))
+            return SimpleNamespace(stdout="")
+        with self.assertRaisesRegex(PartitionRestoreError, "self-contained"):
+            _qcow2_to_raw_temp(
+                io.BytesIO(b"qcow2"), len(self.payload), self.temp.name,
+                {"qemu-img": "/usr/bin/qemu-img"}, runner,
+            )
+
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

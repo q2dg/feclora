@@ -277,6 +277,18 @@ class ImageManifestTests(unittest.TestCase):
                         ),
                     ]))
 
+    def test_qcow2_partition_artifact_is_valid(self):
+        value = artifact(
+            filename="partition.qcow2", role="partition-image", format="qcow2",
+            compression="none", partition_id="sda1",
+        )
+        manifest = ImageManifest.from_dict({
+            "schema_version": 1, "image_id": "partition-qcow2", "image_type": "partition",
+            "source_size_bytes": 4096, "logical_sector_size": 512, "partition_table": "none",
+            "artifacts": [value],
+        })
+        self.assertEqual(manifest.artifacts[0].format, "qcow2")
+
     def test_qcow2_is_rejected_for_non_disk_manifests(self):
         with self.assertRaisesRegex(ManifestValidationError, "only valid in whole-disk"):
             ImageManifest.from_dict({
