@@ -208,7 +208,7 @@ def _prepare_image(
             qcow2_path = temporary / f".disk.qcow2.{uuid.uuid4().hex}"
             try:
                 with _verified_artifact_stream(
-                    str(repository), artifact, None, shutil.which("age"), age_passphrase,
+                    str(repository), artifact, shutil.which("age"), age_passphrase,
                 ) as stream, qcow2_path.open("xb") as output:
                     shutil.copyfileobj(stream, output, 1024 * 1024)
                     output.flush()
