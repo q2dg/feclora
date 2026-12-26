@@ -3670,12 +3670,11 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
+
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
 
-#. English source: Recover individual files
-msgid "quick_recover_files"
 msgstr "Recover individual files"
 
 #. English source: Start
@@ -3705,12 +3704,11 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
+
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"
 
-#. English source: Other / advanced
-msgid "workflow_family_advanced"
 msgstr "Other / advanced"
 
 #. English source: No operations in this category.
