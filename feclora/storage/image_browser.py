@@ -200,17 +200,34 @@ def _prepare_image(
     if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid():
         raise ImageBrowserError("disk image artifact must be a root-owned regular file")
     if artifact.format == "qcow2":
-        if artifact.compression != "none" or artifact.encryption != "none":
-            raise ImageBrowserError("QCOW2 artifact must not use separate compression or encryption")
-        from .disk_restore import _open_artifact, _verify_stored_artifact
-        try:
-            with _open_artifact(str(repository), artifact) as stream:
-                _verify_stored_artifact(stream, artifact)
-        except Exception as exc:
-            raise ImageBrowserError(f"QCOW2 image integrity verification failed: {exc}") from exc
-        _qcow2_header_is_self_contained(source)
-        _qcow2_info(source, manifest.source_size_bytes)
-        return source, "qcow2"
+        if artifact.compression != "none":
+            raise ImageBrowserError("QCOW2 artifact must not use separate compression")
+        from .disk_restore import _verified_artifact_stream
+        qcow2_path = source
+        if artifact.encryption == "age":
+            qcow2_path = temporary / "disk.qcow2"
+            try:
+                with _verified_artifact_stream(
+                    str(repository), artifact, age_identity_file, shutil.which("age"),
+                ) as stream, qcow2_path.open("xb") as output:
+                    shutil.copyfileobj(stream, output, 1024 * 1024)
+                    output.flush()
+                    os.fsync(output.fileno())
+                os.chmod(qcow2_path, 0o600)
+            except Exception as exc:
+                qcow2_path.unlink(missing_ok=True)
+                raise ImageBrowserError(f"QCOW2 image integrity verification or decryption failed: {exc}") from exc
+        else:
+            try:
+                with _verified_artifact_stream(
+                    str(repository), artifact, age_identity_file, shutil.which("age"),
+                ):
+                    pass
+            except Exception as exc:
+                raise ImageBrowserError(f"QCOW2 image integrity verification failed: {exc}") from exc
+        _qcow2_header_is_self_contained(qcow2_path)
+        _qcow2_info(qcow2_path, manifest.source_size_bytes)
+        return qcow2_path, "qcow2"
 
     if artifact.compression == "none" and artifact.encryption == "none":
         from .disk_restore import _open_artifact, _verify_stored_artifact
