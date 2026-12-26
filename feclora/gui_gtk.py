@@ -5451,13 +5451,16 @@ class FecloraGTK:
             and not qcow2_selected
         )
         recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"}
-        passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition"}
+        passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"}
+        decrypt_passphrase_mode = operation_id in {"restore_disk", "restore_partition"}
+        self.capture_passphrase_toggle.set_label(
+            self.tr("cap_passphrase_decrypt") if decrypt_passphrase_mode else self.tr("cap_passphrase_encrypt")
+        )
         self.capture_encrypt_row.set_visible(recipient_encryption_visible)
         self.capture_passphrase_toggle_row.set_visible(passphrase_encryption_visible)
         self.capture_passphrase_row.set_visible(passphrase_encryption_visible and self.capture_passphrase_toggle.get_active())
-        # A passphrase is scoped to the current disk/partition capture. Clear it
-        # when leaving capture mode.
-        if operation_id not in {"capture_disk", "capture_partition"}:
+        # The one-shot phrase is scoped to one disk/partition operation.
+        if not passphrase_encryption_visible:
             self.capture_passphrase.set_text("")
         self.capture_image_id_label.set_title(self.tr("cap_stream_id_title") if operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"} else self.tr("cap_recovery_job_id_title") if operation_id == "finalize_recovery" else self.tr("cap_recovery_id_title") if operation_id == "recover_disk" else self.tr("cap_image_id_title"))
         start_label = self.tr("cap_receive_btrfs") if operation_id == "receive_btrfs_subvolume" else self.tr("cap_start_ddrescue_recovery") if operation_id == "recover_disk" else self.tr("cap_finalize_ddrescue_recovery") if operation_id == "finalize_recovery" else self.tr("cap_proportional_restore") if is_proportional else self.tr("cap_start_restore") if is_restore else self.tr("cap_start_clone") if is_clone else self.tr("cap_build_recovery_iso") if is_recovery_iso else self.tr("cap_build_deployment_bundle") if is_bundle else self.tr("cap_start_capture_label").format(label=label.lower())
@@ -5870,12 +5873,12 @@ class FecloraGTK:
             selected_repository = self.capture_repositories[repository_index]
             if selected_repository.get("id"):
                 params["repository_id"] = selected_repository["id"]
-        if operation_id in {"capture_disk", "capture_partition"} and self.capture_passphrase_toggle.get_active():
+        if operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"} and self.capture_passphrase_toggle.get_active():
             capture_passphrase = self.capture_passphrase.get_text()
             if not capture_passphrase:
                 self.capture_result.set_text(self.tr("cap_encryption_phrase_required"))
                 return
-            params["encrypt_passphrase"] = True
+            params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition"} else "decrypt_passphrase"] = True
         self.capture_start.set_sensitive(False)
         self.capture_result.set_text(self.tr("cap_requesting_capture"))
         self._submit_capture_operation(action, params, passphrase=capture_passphrase)
