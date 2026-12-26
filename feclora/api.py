@@ -385,11 +385,6 @@ def _client_runtime_config() -> Any | None:
     return load_client_runtime_config(str(path))
 
 
-def _capture_material() -> None:
-    """Recipient-based age encryption is intentionally unsupported."""
-    return None
-
-
 def _security_material() -> dict[str, bool]:
     """Report symmetric age CLI availability; no age identities are managed."""
     available = bool(shutil.which("age"))
@@ -1897,12 +1892,10 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             raise APIError("encrypt_passphrase must be boolean and requires encrypt=true")
         if image_format == "qcow2" and compression != "none":
             raise APIError("QCOW2 images do not support separate compression")
-        security = _security_material()
         if encrypt and not symmetric:
             raise APIError("age encryption is symmetric and requires the one-time passphrase option")
         if encrypt and not shutil.which("age"):
             raise APIError("age executable is required for passphrase encryption")
-        recipients_file = None
         passphrase = params.get("age_passphrase")
         if symmetric and not isinstance(passphrase, str):
             raise APIError("the one-shot capture passphrase was not delivered to the worker")
@@ -1915,7 +1908,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 from feclora.storage.qcow2_disk_capture import capture_qcow2_disk
                 manifest = capture_qcow2_disk(
                     source, image_id, repository,
-                    age_recipients_file=recipients_file if encrypt and not symmetric else None,
                     age_passphrase=passphrase if symmetric else None,
                 )
             elif image_format == "bundle":
@@ -1923,7 +1915,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 manifest = capture_disk_bundle(
                     source, image_id, repository, compression=compression,
                     progress_callback=_progress,
-                    age_recipients_file=recipients_file if encrypt and not symmetric else None,
                     age_passphrase=passphrase if symmetric else None,
                 )
 
@@ -2062,10 +2053,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         encrypt = params.get("encrypt", False)
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
-        security = _security_material()
         if encrypt:
             raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
-        recipients_file = None
         _require_btrfs_stream_filesystem_repository(params)
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2073,7 +2062,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             try:
                 manifest = capture_btrfs_subvolume(
                     source_path, image_id, repository, parent_path=parent_path,
-                    compression=compression, age_recipients_file=recipients_file,
+                    compression=compression,
                     executables={
                         "btrfs": shutil.which("btrfs"), "age": shutil.which("age"),
                         "zstd": shutil.which("zstd"), "lz4": shutil.which("lz4"),
@@ -2137,10 +2126,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 raise APIError("the one-shot capture passphrase was not delivered to the worker")
         elif passphrase is not None:
             raise APIError("unexpected passphrase when passphrase encryption is disabled")
-        security = _security_material()
         if encrypt and not symmetric:
             raise APIError("age encryption is symmetric and requires the one-time passphrase option")
-        recipients_file = None
         inventory = collect_inventory()
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2149,7 +2136,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 source, image_id, partition_id, repository,
                 compression=compression, image_format="bundle",
                 progress_callback=_progress, inventory=inventory,
-                age_recipients_file=recipients_file if encrypt and not symmetric else None,
                 age_passphrase=passphrase if symmetric else None,
             )
         result = {"image_id": manifest.image_id, "image_type": manifest.image_type}
@@ -2162,10 +2148,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         encrypt = params["encrypt"]
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
-        security = _security_material()
         if encrypt:
             raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
-        recipients_file = None
         inventory = collect_inventory()
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2173,7 +2157,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             manifest = capture_stratis_filesystem_image(
                 source, image_id, repository, inventory,
                 compression=compression, progress_callback=_progress,
-                age_recipients_file=recipients_file if encrypt else None,
             )
         result = {"image_id": manifest.image_id, "image_type": manifest.image_type}
     elif action == "capture_logical_volume":
@@ -2185,10 +2168,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         encrypt = params["encrypt"]
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
-        security = _security_material()
         if encrypt:
             raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
-        recipients_file = None
         inventory = collect_inventory()
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2196,7 +2177,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             manifest = capture_logical_volume_image(
                 source, image_id, repository,
                 inventory, compression=compression, progress_callback=_progress,
-                age_recipients_file=recipients_file if encrypt else None,
             )
         result = {"image_id": manifest.image_id, "image_type": manifest.image_type}
     elif action == "extract_partition_image":
@@ -2230,7 +2210,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 extracted, extracted_manifest = extract_partition_image(
                     manifest_path, repository, selector,
                     age_identity_file=None,
-                    age_recipients_file=None,
                     age_passphrase=age_passphrase if decrypt_passphrase else None,
                     progress_callback=_progress,
                 )
