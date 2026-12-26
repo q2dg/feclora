@@ -107,14 +107,21 @@ def execute_client_image_job(
             raise ClientImageRuntimeError(f"restore failed: {exc}") from exc
 
     if job.operation == "save":
-        if age_passphrase is None:
-            raise ClientImageRuntimeError("image capture requires the coordinator's age symmetric passphrase")
-        if isinstance(age_passphrase, bytearray):
-            age_passphrase = bytes(age_passphrase).decode("utf-8")
-        if (not isinstance(age_passphrase, str) or not age_passphrase
-                or len(age_passphrase.encode("utf-8")) > 1024
-                or any(char in age_passphrase for char in "\r\n\x00")):
-            raise ClientImageRuntimeError("coordinator age passphrase is invalid")
+        if not isinstance(encrypt_image, bool):
+            raise ClientImageRuntimeError("encrypt_image must be a boolean")
+        if encrypt_image:
+            if isinstance(age_passphrase, bytearray):
+                age_passphrase = bytes(age_passphrase).decode("utf-8")
+            if (not isinstance(age_passphrase, str) or not age_passphrase
+                    or len(age_passphrase.encode("utf-8")) > 1024
+                    or any(char in age_passphrase for char in "\r\n\x00")):
+                raise ClientImageRuntimeError(
+                    "a valid coordinator age passphrase is required when image encryption is enabled"
+                )
+        elif age_passphrase is not None:
+            raise ClientImageRuntimeError(
+                "an age passphrase was supplied while image encryption is disabled"
+            )
         required = f"READ {local_device_path}"
         if confirmation != required:
             raise ClientImageRuntimeError(f"explicit local capture confirmation required: {required}")
@@ -152,7 +159,7 @@ def execute_client_image_job(
                 expected_image_id=job.image_id,
                 progress_callback=transfer_progress_callback,
             )
-            return True, f"image {job.image_id} captured with mandatory age passphrase encryption and transferred"
+            return True, (f"image {job.image_id} captured and encrypted with age, then transferred" if encrypt_image else f"image {job.image_id} captured without age encryption and transferred")
         except (ImageTransferError, DiskCaptureError, LogicalVolumeImageCaptureError, PartitionImageCaptureError, OSError) as exc:
             raise ClientImageRuntimeError(f"capture/transfer failed: {exc}") from exc
 
