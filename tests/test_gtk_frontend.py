@@ -349,7 +349,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertLess(assignments[0].lineno, submit_calls[0].lineno)
         self.assertIn('capture_passphrase = ""', method)
         capture_mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
-        self.assertIn('if operation_id != "capture_disk" or self.capture_format.get_selected() == 1:', capture_mode)
+        self.assertIn('if operation_id not in {"capture_disk", "capture_partition"}:', capture_mode)
         self.assertIn('self.capture_passphrase.set_text("")', capture_mode)
 
 
