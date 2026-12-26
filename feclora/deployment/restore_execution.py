@@ -28,7 +28,6 @@ def execute_restore(
     *,
     target_type: str = "disk",
     confirmation: str,
-    age_identity_file: str | PathLike[str] | None = None,
     age_passphrase: str | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
     pre_write_callback: Callable[[], None] | None = None,
@@ -41,8 +40,6 @@ def execute_restore(
         raise RestoreExecutionError("restore target must be an absolute /dev path")
     if confirmation != f"ERASE {target_path}":
         raise RestoreExecutionError(f"explicit local restore confirmation required: ERASE {target_path}")
-    if age_identity_file is not None and age_passphrase is not None:
-        raise RestoreExecutionError("choose either an age identity file or an age passphrase, not both")
 
     restore_function = {
         "disk": restore_disk,
@@ -51,7 +48,6 @@ def execute_restore(
     }[target_type]
     kwargs: dict[str, Any] = {
         "confirmation": confirmation,
-        "age_identity_file": age_identity_file,
         "progress_callback": progress_callback,
         "executables": executables,
     }
