@@ -11,14 +11,6 @@ msgstr "İşlemler"
 msgid "affected_records"
 msgstr "Etkilenen kayıtlar"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Sunucu dışa aktarımı, istemci envanteri ve tek kullanımlık parola teslimi"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age şifrelemesi ve alıcılar"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age parolası"
@@ -66,14 +58,6 @@ msgstr "Bir ISO dosyasının mutlak yolunu girin."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "age parola ifadesi teslim edilemedi; iptal istendi: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "age alıcılarıyla şifrele"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Alıcı şifrelemesi"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS sunucusu"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "İndirmeler ana dizinin içinde kalmalıdır."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "age alıcılarını dışa aktar"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Geçerli durumu yeniden sorgula"
 msgid "querying"
 msgstr "Sorgulanıyor"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "age isteği sorgulanıyor…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Yapılandırma sorgulanıyor…"
@@ -3343,10 +3319,6 @@ msgstr "Sunucu yönetimi, TLS, PXE, yanıt yayımlama/iptal etme ve age alıcı 
 msgid "server_admin_error"
 msgstr "Sunucu yönetimi hatası:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "İstemci alıcı envanter yolunu girin."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Korumalı dışa aktarma dizinini girin."
@@ -3886,3 +3858,11 @@ msgstr "Wayland klavyesi yapılandırıldı. Grafik oturumu yeniden başlatılı
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Kimliği doğrulanmış bir PXE kurtarma istemcisine tek kullanımlık simetrik parola iletin."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Bekleyen simetrik parola isteği kontrol ediliyor…"
