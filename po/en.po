@@ -75,7 +75,7 @@ msgstr "Encrypt with age recipients"
 msgid "cap_age_encryption"
 msgstr "Recipient encryption"
 
-#. English source: One-time age passphrase (RAW disk only)
+#. English source: One-time age passphrase for this capture
 msgid "cap_age_passphrase_hint"
 msgstr "One-time age passphrase for this capture"
 

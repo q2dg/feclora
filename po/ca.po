@@ -75,7 +75,7 @@ msgstr "Xifra amb destinataris age"
 msgid "cap_age_encryption"
 msgstr "Xifratge amb destinataris"
 
-#. English source: One-time age passphrase (RAW disk only)
+#. English source: One-time age passphrase for this capture
 msgid "cap_age_passphrase_hint"
 msgstr "Frase age d'un sol ús per a aquesta captura"
 
