@@ -5051,6 +5051,10 @@ class FecloraGTK:
             self.image_result.set_text(self.tr("image_extract_remote_unverified"))
             return
         params = {"image_id": image["image_id"], "selector": selector}
+        passphrase = self.image_passphrase.get_text() if hasattr(self, "image_passphrase") else ""
+        if passphrase:
+            params["decrypt_passphrase"] = True
+            self.image_passphrase.set_text("")
         if repository_id:
             params["repository_id"] = repository_id
         self.image_result.set_text(self.tr("image_request_extract"))
@@ -5061,11 +5065,11 @@ class FecloraGTK:
         catalog_generation = self._image_catalog_generation
         self.api.submit(
             "extract_partition_image", params,
-            on_success=lambda result: self._image_extraction_accepted(result, page_generation, window_generation, catalog_generation, request_generation),
+            on_success=lambda result: self._image_extraction_accepted(result, page_generation, window_generation, catalog_generation, request_generation, passphrase),
             on_error=lambda error: self._image_page_failed(error, page_generation, window_generation),
         )
 
-    def _image_extraction_accepted(self, result: dict[str, Any], page_generation: int | None = None, window_generation: int | None = None, catalog_generation: int | None = None, request_generation: int | None = None) -> None:
+    def _image_extraction_accepted(self, result: dict[str, Any], page_generation: int | None = None, window_generation: int | None = None, catalog_generation: int | None = None, request_generation: int | None = None, passphrase: str = "") -> None:
         operation_id = result.get("operation_id")
         if not isinstance(operation_id, str) or not operation_id:
             self._image_extraction_errors = getattr(self, "_image_extraction_errors", [])
@@ -5082,6 +5086,17 @@ class FecloraGTK:
         self.image_operation_id = operation_id
         self.image_cancel.set_sensitive(True)
         self.image_result.set_text(self.tr("image_extraction_accepted") + operation_id)
+        if passphrase:
+            self.api.submit(
+                "provide_capture_passphrase",
+                {"operation_id": operation_id, "passphrase": passphrase},
+                on_success=lambda _response: None,
+                on_error=lambda error: self.api.submit(
+                    "cancel_local_operation", {"operation_id": operation_id},
+                    on_success=lambda _result: self._image_page_failed(error, page_generation, window_generation),
+                    on_error=lambda _cancel_error: self._image_page_failed(error, page_generation, window_generation),
+                ),
+            )
         GLib.timeout_add_seconds(1, lambda: self._poll_image_extraction(operation_id, page_generation, window_generation))
 
     def _poll_image_extraction(self, operation_id: str | None = None, page_generation: int | None = None, window_generation: int | None = None) -> bool:
