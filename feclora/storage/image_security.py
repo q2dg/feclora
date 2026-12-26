@@ -42,6 +42,13 @@ def _digest_file(path: str) -> tuple[int, str]:
 
 
 
+def preflight_image_security(*, age_executable: str | None = None) -> None:
+    """Require the upstream age executable before starting an encrypted capture."""
+    executable = age_executable or shutil.which("age")
+    if not executable or not os.path.isfile(executable) or not os.access(executable, os.X_OK):
+        raise ImageSecurityError("age executable is required for symmetric image encryption")
+
+
 def encrypt_artifact_with_passphrase(
     artifact_path: str | os.PathLike[str],
     artifact: ImageArtifact,
