@@ -684,6 +684,50 @@ class QCOW2LocalOperationSchemaTests(unittest.TestCase):
                     validate_definition(invalid)
 
 
+class PartitionCapturePassphraseSchemaTests(unittest.TestCase):
+    def test_partition_capture_accepts_optional_passphrase_encryption(self):
+        import uuid
+        definition = {
+            "schema_version": 1, "operation_id": str(uuid.uuid4()),
+            "action": "capture_partition",
+            "params": {
+                "source": "/dev/sda1", "image_id": "root-partition",
+                "partition_id": "root", "compression": "zstd",
+                "encrypt": True, "encrypt_passphrase": True,
+            },
+        }
+        validated = validate_definition(definition)
+        self.assertTrue(validated["params"]["encrypt_passphrase"])
+
+    def test_partition_capture_allows_recipient_or_no_encryption_without_passphrase_field(self):
+        import uuid
+        for encrypt in (False, True):
+            definition = {
+                "schema_version": 1, "operation_id": str(uuid.uuid4()),
+                "action": "capture_partition",
+                "params": {
+                    "source": "/dev/sda1", "image_id": "root-partition",
+                    "partition_id": "root", "compression": "zstd",
+                    "encrypt": encrypt,
+                },
+            }
+            self.assertEqual(validate_definition(definition)["params"]["encrypt"], encrypt)
+
+    def test_partition_capture_rejects_passphrase_toggle_without_encryption(self):
+        import uuid
+        definition = {
+            "schema_version": 1, "operation_id": str(uuid.uuid4()),
+            "action": "capture_partition",
+            "params": {
+                "source": "/dev/sda1", "image_id": "root-partition",
+                "partition_id": "root", "compression": "zstd",
+                "encrypt": False, "encrypt_passphrase": True,
+            },
+        }
+        with self.assertRaisesRegex(LocalOperationError, "requires encrypt=true"):
+            validate_definition(definition)
+
+
 class LegacyP2VOperationRemovalTests(unittest.TestCase):
     def test_legacy_capture_p2v_is_not_a_supported_local_operation(self):
         import uuid
