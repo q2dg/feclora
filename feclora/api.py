@@ -4570,6 +4570,8 @@ def dispatch(request: Any) -> dict[str, Any]:
         ], "inspection_errors": inspection_errors}
     if action == "provide_capture_passphrase":
         return _provide_capture_passphrase(params)
+    if action == "provide_image_passphrase":
+        return _provide_image_passphrase(params)
     if action == "submit_local_operation":
         return _submit_local_operation(params)
     if action == "local_operation_status":
