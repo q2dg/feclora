@@ -36,6 +36,7 @@ def execute_client_image_job(
     *,
     server_identity: str,
     repository: str | os.PathLike[str],
+    age_passphrase: str | bytearray | None = None,
     age_identity_file: str | os.PathLike[str] | None = None,
     age_recipients_file: str | os.PathLike[str] | None = None,
     encrypt_image: bool = False,
@@ -94,6 +95,7 @@ def execute_client_image_job(
                 manifest_path, repository, local_device_path,
                 target_type=job.target_type,
                 confirmation=f"ERASE {local_device_path}",
+                age_passphrase=(bytes(age_passphrase).decode("utf-8") if isinstance(age_passphrase, bytearray) else age_passphrase),
                 age_identity_file=age_identity_file,
                 progress_callback=progress_callback,
                 pre_write_callback=pre_write_callback,
@@ -104,10 +106,14 @@ def execute_client_image_job(
             raise ClientImageRuntimeError(f"restore failed: {exc}") from exc
 
     if job.operation == "save":
-        if not isinstance(encrypt_image, bool):
-            raise ClientImageRuntimeError("per-image encryption choice must be boolean")
-        if encrypt_image and (not age_recipients_file or not shutil.which("age")):
-            raise ClientImageRuntimeError("age encryption was selected but no usable recipient inventory or age executable is available")
+        if age_passphrase is None:
+            raise ClientImageRuntimeError("image capture requires the coordinator's age symmetric passphrase")
+        if isinstance(age_passphrase, bytearray):
+            age_passphrase = bytes(age_passphrase).decode("utf-8")
+        if (not isinstance(age_passphrase, str) or not age_passphrase
+                or len(age_passphrase.encode("utf-8")) > 1024
+                or any(char in age_passphrase for char in "\\r\\n\\x00")):
+            raise ClientImageRuntimeError("coordinator age passphrase is invalid")
         required = f"READ {local_device_path}"
         if confirmation != required:
             raise ClientImageRuntimeError(f"explicit local capture confirmation required: {required}")
@@ -116,14 +122,14 @@ def execute_client_image_job(
                 capture_logical_volume_image(
                     local_device_path, job.image_id, repository, collect_inventory(),
                     compression=compression, compression_level=compression_level,
-                    age_recipients_file=age_recipients_file if encrypt_image else None,
+                    age_passphrase=age_passphrase,
                     progress_callback=progress_callback, executables=executables,
                 )
             else:
                 capture_disk(
                     local_device_path, job.image_id, repository,
                     compression=compression, compression_level=compression_level,
-                    age_recipients_file=age_recipients_file if encrypt_image else None,
+                    age_passphrase=age_passphrase,
                     progress_callback=progress_callback,
                     executables=executables,
                 )
@@ -137,13 +143,7 @@ def execute_client_image_job(
                 expected_image_id=job.image_id,
                 progress_callback=transfer_progress_callback,
             )
-            protections = [
-                label for enabled, label in (
-                    (encrypt_image, "age-encrypted"),
-                ) if enabled
-            ]
-            protection_detail = " (" + ", ".join(protections) + ")" if protections else " (unencrypted)"
-            return True, f"image {job.image_id} captured{protection_detail} and transferred"
+            return True, f"image {job.image_id} captured with mandatory age passphrase encryption and transferred"
         except (ImageTransferError, DiskCaptureError, LogicalVolumeImageCaptureError, OSError) as exc:
             raise ClientImageRuntimeError(f"capture/transfer failed: {exc}") from exc
 
