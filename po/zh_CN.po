@@ -1849,67 +1849,6 @@ msgstr "概览"
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr "系统状态、角色配置和本地服务。"
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr "。正在检查进度…"
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr "请选择有效的目标仓库。"
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr "正在请求从 S3 导出 P2V…"
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr "请选择有效的文件仓库。"
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr "请输入源 QCOW2 映像和新映像的有效 ID。"
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr "正在请求导入 P2V…"
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr "请输入有效的旧版 QCOW2 映像 ID。"
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr "P2V 操作已接受："
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr "返回的状态与操作不匹配："
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr "P2V 操作 "
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr "P2V 操作 "
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr "无法查询 P2V 进度；保留操作 ID "
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr "；正在重试。"
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr "请选择可写的 S3 源仓库。"
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr "无法启动 P2V 操作："
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr "路径或 URL"
@@ -2473,11 +2412,6 @@ msgstr "刷新历史记录"
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr "刷新清单"
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr "刷新接收方"
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr "刷新状态"
@@ -2833,11 +2767,6 @@ msgstr "导出"
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr "要导出的 QCOW2 映像"
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr "从 S3 导出旧版 P2V 包"
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr "用于导出的源 S3 仓库"
@@ -2865,11 +2794,6 @@ msgstr "导入"
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr "导入凭据"
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr "导入旧版 P2V 包"
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr "用于导入的源仓库"
@@ -2893,15 +2817,6 @@ msgstr "受保护的 known_hosts"
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr "选择 known_hosts…"
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr "旧版 P2V 兼容性"
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr "从文件仓库导入旧版 QCOW2 包；从 S3 导出旧版包。"
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr "旧版 QCOW2 标识符"
@@ -2945,11 +2860,6 @@ msgstr "新的 Feclora 映像标识符"
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr "目标位置（可选；留空 = 本地仓库）"
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr "P2V 结果"
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr "权限"
@@ -2993,11 +2903,6 @@ msgstr "只读"
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr "以只读方式挂载"
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr "正在恢复 P2V 跟踪 "
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr "刷新仓库"
@@ -3313,11 +3218,6 @@ msgstr "服务器管理、TLS、PXE、应答发布/撤销以及 age 接收方管
 #. English source: Server administration error:
 msgid "server_admin_error"
 msgstr "服务器管理错误："
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr "请输入受保护的导出目录。"
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr "服务器和客户端角色的可用性。"
@@ -3341,11 +3241,6 @@ msgstr "服务器接口"
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr "正在加载接口…"
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr "服务器接收方"
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr "选择活动接口/地址…"
@@ -3757,11 +3652,6 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
-
-#. English source: Convert a physical disk to QCOW2 (P2V)
-msgid "quick_p2v"
-msgstr "Convert a physical disk to QCOW2 (P2V)"
-
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
@@ -3793,11 +3683,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-
-#. English source: P2V conversion
-msgid "workflow_family_p2v"
-msgstr "P2V conversion"
-
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"
