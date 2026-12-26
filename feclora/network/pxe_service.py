@@ -151,16 +151,13 @@ class PXEServiceManager:
             value = json.loads(self._state_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             raise PXEServiceError("persisted PXE runtime state is unreadable") from exc
-        base = {"schema_version", "interface", "dnsmasq_unit", "caddy_unit", "firewall"}
-        if not isinstance(value, dict) or isinstance(value.get("schema_version"), bool):
+        expected = {"schema_version", "interface", "dnsmasq_unit", "caddy_unit", "admission_unit", "firewall"}
+        if (not isinstance(value, dict) or isinstance(value.get("schema_version"), bool)
+                or value.get("schema_version") != 2 or set(value) != expected):
             raise PXEServiceError("persisted PXE runtime state has an unsupported schema")
-        if value["schema_version"] == 1 and set(value) == base:
-            pass  # Backward-compatible cleanup of a service started by an older version.
-        elif value["schema_version"] == 2 and set(value) == base | {"admission_unit"}:
-            if not isinstance(value["admission_unit"], str) or not re.fullmatch(r"feclora-pxe-admission-[0-9a-f]{12}", value["admission_unit"]):
-                raise PXEServiceError("persisted PXE admission unit name is invalid")
-        else:
-            raise PXEServiceError("persisted PXE runtime state has an unsupported schema")
+        if (not isinstance(value["admission_unit"], str)
+                or not re.fullmatch(r"feclora-pxe-admission-[0-9a-f]{12}", value["admission_unit"])):
+            raise PXEServiceError("persisted PXE admission unit name is invalid")
         if not isinstance(value["interface"], str) or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,15}", value["interface"]):
             raise PXEServiceError("persisted PXE interface is invalid")
         for key in ("dnsmasq_unit", "caddy_unit"):
@@ -243,7 +240,7 @@ class PXEServiceManager:
             return {"active": False, "configured": False, "interface": None, "services": {}}
         services = {}
         units = [saved["dnsmasq_unit"] + ".service", saved["caddy_unit"] + ".service"]
-        if saved.get("admission_unit"):
+        if True:
             units.insert(1, saved["admission_unit"] + ".service")
         for unit in units:
             try:
@@ -268,8 +265,8 @@ class PXEServiceManager:
             self._active_interface = saved["interface"]
             self._dnsmasq_unit = saved["dnsmasq_unit"]
             self._caddy_unit = saved["caddy_unit"]
-            self._admission_unit = saved.get("admission_unit", "")
-            self._started_units.update({self._dnsmasq_unit + ".service", self._caddy_unit + ".service"} | ({self._admission_unit + ".service"} if self._admission_unit else set()))
+            self._admission_unit = saved["admission_unit"]
+            self._started_units.update({self._dnsmasq_unit + ".service", self._caddy_unit + ".service", self._admission_unit + ".service"})
             firewall_recovery_error = None
             try:
                 self.firewall.adopt(self._active_interface, saved["firewall"])
@@ -280,7 +277,7 @@ class PXEServiceManager:
         else:
             firewall_recovery_error = None
         errors = []
-        for unit in (self._caddy_unit + ".service", (self._admission_unit + ".service") if self._admission_unit else "", self._dnsmasq_unit + ".service"):
+        for unit in (self._caddy_unit + ".service", self._admission_unit + ".service", self._dnsmasq_unit + ".service"):
             if not unit or unit not in self._started_units:
                 continue
             try:
