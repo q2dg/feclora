@@ -347,7 +347,7 @@ class PartitionRestoreTests(unittest.TestCase):
         manifest["artifacts"][0]["encryption"] = "age"
         with open(self.manifest, "w", encoding="utf-8") as stream:
             json.dump(manifest, stream)
-        with self.assertRaisesRegex(PartitionRestoreError, "identity file is required"):
+        with self.assertRaisesRegex(PartitionRestoreError, "symmetric passphrase"):
             self.restore()
         self.assertEqual(self.calls, [])
 
