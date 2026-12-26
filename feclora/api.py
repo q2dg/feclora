@@ -395,8 +395,8 @@ def _security_material() -> dict[str, bool]:
     available = bool(shutil.which("age"))
     return {
         "age_executable_available": available,
-        "age_encryption_available": False,
-        "age_decryption_available": False,
+        "age_encryption_available": available,
+        "age_decryption_available": available,
     }
 
 
@@ -3974,8 +3974,7 @@ def _create_restore_profile(params: dict[str, Any]) -> dict[str, Any]:
         if len(artifacts) != 1 or artifacts[0].format != "raw":
             raise APIError(f"restore profiles require exactly one RAW {target_type} artifact")
         if any(item.encryption == "age" for item in manifest.artifacts):
-            if not _security_material().get("age_decryption_available"):
-                raise APIError("age-encrypted image requires a separately provisioned Server or Client age identity")
+            raise APIError("unattended restore profiles do not support symmetric age passphrases; use an interactive disk restore")
         inventory = collect_inventory()
         matches = []
         if target_type == "disk":
