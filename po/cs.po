@@ -11,14 +11,6 @@ msgstr "Akce"
 msgid "affected_records"
 msgstr "Dotčené záznamy"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Export serveru, inventář klientů a předání jednorázového hesla"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "Šifrování age a příjemci"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "Heslo age"
@@ -66,14 +58,6 @@ msgstr "Zadejte absolutní cestu k souboru ISO."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Nepodařilo se doručit přístupovou frázi age; bylo požádáno o zrušení: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Šifrovat pomocí příjemců age"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Šifrování pro příjemce"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "Server DNS"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Stažené soubory musí zůstat v domovském adresáři."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "Exportovat příjemce age"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Znovu zjistit aktuální stav"
 msgid "querying"
 msgstr "Dotazování"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "Zjišťování požadavku age…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Zjišťování konfigurace…"
@@ -3343,10 +3319,6 @@ msgstr "Správa serveru, TLS, PXE, publikování/odvolávání odpovědí a spr�
 msgid "server_admin_error"
 msgstr "Chyba správy serveru:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Zadejte cestu k inventáři příjemců klienta."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Zadejte chráněný exportní adresář."
@@ -3886,3 +3858,11 @@ msgstr "Klávesnice Wayland je nastavena. Grafická relace se restartuje…"
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Předat jednorázovou symetrickou přístupovou frázi ověřenému klientovi obnovy PXE."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Kontrola čekající žádosti o symetrickou přístupovou frázi…"
