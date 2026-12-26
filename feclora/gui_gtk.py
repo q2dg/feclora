@@ -5458,12 +5458,8 @@ class FecloraGTK:
             self.capture_passphrase_toggle.set_active(False)
             self.capture_passphrase.set_text("")
         self._capture_passphrase_decrypt_mode = decrypt_passphrase_mode
-        self.capture_passphrase_toggle.set_label(
-            self.tr("cap_passphrase_decrypt") if decrypt_passphrase_mode else self.tr("cap_passphrase_encrypt")
-        )
-        self.capture_passphrase_toggle_row.set_title(
-            self.tr("cap_passphrase_decryption") if decrypt_passphrase_mode else self.tr("cap_passphrase_encryption")
-        )
+        self.capture_passphrase_toggle.set_label(self.tr("cap_passphrase"))
+        self.capture_passphrase_toggle_row.set_title(self.tr("cap_passphrase"))
         self.capture_encrypt_row.set_visible(recipient_encryption_visible)
         self.capture_passphrase_toggle_row.set_visible(passphrase_encryption_visible)
         self.capture_passphrase_row.set_visible(passphrase_encryption_visible and self.capture_passphrase_toggle.get_active())
