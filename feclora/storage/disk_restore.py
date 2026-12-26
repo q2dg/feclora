@@ -258,7 +258,7 @@ def _restore_qcow2_disk(
         os.chmod(raw_path, 0o600)
         raw_artifact = dict(artifact.to_dict())
         raw_artifact.update({
-            "filename": "disk.raw", "format": "raw", "compression": "none",
+            "filename": "disk.raw", "format": "raw", "compression": "none", "encryption": "none",
             "size_bytes": raw_info.st_size,
         })
         raw_digest = hashlib.sha256()
