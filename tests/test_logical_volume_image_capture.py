@@ -79,6 +79,31 @@ class LogicalVolumeImageCaptureTests(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(repository, "root-image.img")))
             self.assertTrue(os.path.isfile(os.path.join(repository, "root-image.manifest.json")))
 
+    def test_symmetric_age_passphrase_encrypts_lvm_artifact(self):
+        import hashlib
+        from dataclasses import replace
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as repository:
+            def capture(_source, _filesystem, stage, filename, *_args, **_kwargs):
+                Path(stage, filename).write_bytes(b"plain")
+                return ImageArtifact(filename, "logical-volume-image", "raw", "none", 5, "a" * 64)
+            def encrypt(path, artifact, passphrase, **_kwargs):
+                self.assertEqual(passphrase, "lvm symmetric secret")
+                encrypted = Path(path + ".age")
+                encrypted.write_bytes(b"cipher")
+                Path(path).unlink()
+                return replace(artifact, filename=encrypted.name, size_bytes=6, sha256=hashlib.sha256(b"cipher").hexdigest(), encryption="age")
+            with patch("feclora.storage.logical_volume_image_capture.plan_storage_capture", return_value=make_plan()), patch(
+                "feclora.storage.logical_volume_image_capture.capture_logical_volume", side_effect=capture
+            ), patch("feclora.storage.logical_volume_image_capture.preflight_image_security"), patch(
+                "feclora.storage.logical_volume_image_capture.encrypt_artifact_with_passphrase", side_effect=encrypt
+            ):
+                manifest = capture_logical_volume_image(
+                    "/dev/vg/root", "encrypted-lv", repository, make_inventory(),
+                    age_passphrase="lvm symmetric secret",
+                )
+            self.assertEqual(manifest.artifacts[0].encryption, "age")
+            self.assertTrue(Path(repository, "encrypted-lv.img.age").is_file())
     def test_rejects_blocked_storage_plan_before_capture(self):
         with tempfile.TemporaryDirectory() as repository:
             with patch(
