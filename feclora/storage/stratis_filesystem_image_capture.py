@@ -99,7 +99,7 @@ def capture_stratis_filesystem_image(
     available = executables or {}
     try:
         if age_passphrase is not None:
-            preflight_image_security(age_executable=available.get("age"))
+            preflight_image_security(age_executable=available.get("age"), age_passphrase=age_passphrase)
         pool, filesystem_info = _stratis_source(inventory, source_path)
     except (ImageSecurityError, StratisFilesystemCaptureError) as exc:
         raise StratisFilesystemCaptureError(f"Stratis capture preflight failed: {exc}") from exc
