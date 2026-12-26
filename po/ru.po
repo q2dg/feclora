@@ -59,11 +59,6 @@ msgstr "Укажите абсолютный путь к файлу ISO."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Не удалось передать парольную фразу age; запрошена отмена: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "Одноразовая парольная фраза age (только для RAW-диска)"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Парольная фраза age передана операции."
 
