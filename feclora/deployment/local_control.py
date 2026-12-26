@@ -60,8 +60,12 @@ def _receive(connection: socket.socket) -> dict[str, Any]:
         raise LocalControlError("unsupported IPC action or invalid parameters")
     if request["action"] == "status" and request["params"]:
         raise LocalControlError("status does not accept parameters")
-    if request["action"] in {"arm", "cancel"} and set(request["params"]) != {"job_id", "confirmation"}:
-        raise LocalControlError("arm and cancel require exactly job_id and confirmation")
+    if request["action"] == "arm" and set(request["params"]) not in (
+        {"job_id", "confirmation"}, {"job_id", "confirmation", "passphrase"},
+    ):
+        raise LocalControlError("arm requires job_id, confirmation and an optional volatile passphrase")
+    if request["action"] == "cancel" and set(request["params"]) != {"job_id", "confirmation"}:
+        raise LocalControlError("cancel requires exactly job_id and confirmation")
     return request
 
 
