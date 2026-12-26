@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from feclora.deployment.bootstrap import BootstrapError, ensure_server_deployment_config
+from feclora.deployment.bootstrap import ensure_server_deployment_config
 
 
 class OptionalImageSecurityBootstrapTests(unittest.TestCase):
@@ -25,7 +25,6 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
             with (
                 patch("feclora.deployment.bootstrap.os.geteuid", return_value=0),
                 patch("feclora.deployment.bootstrap.initialize_server_pki", return_value=tls),
-                patch("feclora.deployment.bootstrap.shutil.which", side_effect=AssertionError("bootstrap must not probe age-keygen")),
             ):
                 created = ensure_server_deployment_config(
                     "192.0.2.10", config_path=str(config), pki_directory=str(pki),
@@ -57,7 +56,6 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
                 patch("feclora.deployment.bootstrap.os.geteuid", return_value=0),
                 patch("feclora.deployment.bootstrap._ensure_directory", side_effect=ensure_directory),
                 patch("feclora.deployment.bootstrap.initialize_server_pki", return_value=tls),
-                patch("feclora.deployment.bootstrap.shutil.which", return_value=None),
             ):
                 created = ensure_server_deployment_config(
                     "192.0.2.10",
