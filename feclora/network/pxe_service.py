@@ -239,9 +239,11 @@ class PXEServiceManager:
         if saved is None:
             return {"active": False, "configured": False, "interface": None, "services": {}}
         services = {}
-        units = [saved["dnsmasq_unit"] + ".service", saved["caddy_unit"] + ".service"]
-        if True:
-            units.insert(1, saved["admission_unit"] + ".service")
+        units = [
+            saved["dnsmasq_unit"] + ".service",
+            saved["admission_unit"] + ".service",
+            saved["caddy_unit"] + ".service",
+        ]
         for unit in units:
             try:
                 result = self.runner([self.systemctl, "is-active", unit], check=False,
