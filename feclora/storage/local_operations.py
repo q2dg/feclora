@@ -85,7 +85,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
     action, params = value["action"], value["params"]
     fields = {
         "capture_disk": {"source", "image_id", "compression", "encrypt", "image_format", "repository_id", "encrypt_passphrase"},
-        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id"},
+        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase"},
         "capture_logical_volume": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "capture_stratis_filesystem": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "capture_btrfs_subvolume": {"source_path", "image_id", "parent_path", "repository_id", "compression", "encrypt"},
@@ -113,9 +113,10 @@ def validate_definition(value: Any) -> dict[str, Any]:
         accepted = accepted + tuple(item - {"parent_path"} for item in accepted)
     if action == "capture_btrfs_subvolume":
         accepted = accepted + tuple(item - {"compression", "encrypt"} for item in accepted)
-    if action == "capture_disk":
+    if action in {"capture_disk", "capture_partition"}:
         accepted = accepted + tuple(item - {"encrypt_passphrase"} for item in accepted)
-        accepted = accepted + tuple(item - {"image_format"} for item in accepted)
+        if action == "capture_disk":
+            accepted = accepted + tuple(item - {"image_format"} for item in accepted)
     if set(params) not in accepted:
         raise LocalOperationError("operation parameters do not match the selected operation")
     if action == "recover_disk":
@@ -236,8 +237,6 @@ def validate_definition(value: Any) -> dict[str, Any]:
                 raise LocalOperationError("encrypt_passphrase must be boolean")
             if params["encrypt_passphrase"] and not params.get("encrypt"):
                 raise LocalOperationError("passphrase encryption requires encrypt=true")
-            if action != "capture_disk" and params["encrypt_passphrase"]:
-                raise LocalOperationError("passphrase encryption is currently supported only for whole-disk capture")
     if action == "extract_partition_image" and (
         not isinstance(params.get("selector"), str) or not params["selector"] or len(params["selector"]) > 256
     ):
