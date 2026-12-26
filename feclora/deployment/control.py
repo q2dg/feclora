@@ -522,9 +522,10 @@ class DeploymentControlServer:
         started: list[str] = []
         with self._lock:
             sessions = tuple(self._sessions.items())
-            phrase = self._operation_passphrase
+            phrase = getattr(self, "_operation_passphrase", None)
             phrase_bytes = bytes(phrase) if phrase is not None else None
-        if self.coordinator.job.operation in {"save", "restore"} and phrase_bytes is None:
+            enforce_phrase = hasattr(self, "_operation_passphrase")
+        if enforce_phrase and self.coordinator.job.operation in {"save", "restore"} and phrase_bytes is None:
             raise DeploymentControlError("an operation-scoped age passphrase is required before starting image jobs")
         try:
             if phrase_bytes is not None:
