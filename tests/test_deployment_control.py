@@ -840,6 +840,38 @@ class ClientJoinTests(unittest.TestCase):
         self.assertNotIn("/dev/", ready["target_description"])
         self.assertTrue(result["success"])
 
+    def test_save_client_announces_symmetric_encryption_choice_in_tls_hello(self):
+        job = make_job(operation="save")
+        fake = FakeSocket(frame({
+            "type": "job", "job": job.to_dict(),
+            "server_identity": "URI:feclora-server",
+        }) + frame({
+            "type": "start", "job_id": JOB_ID,
+            "operation": "save", "image_id": "golden-image",
+        }))
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.minimum_version = ssl.TLSVersion.TLSv1_3
+        context.maximum_version = ssl.TLSVersion.TLSv1_3
+        context.verify_mode = ssl.CERT_REQUIRED
+        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+            join_deployment(
+                "192.0.2.10", 9443, context,
+                expected_server_identity="URI:feclora-server",
+                mac_address=MAC, job_id=JOB_ID,
+                prepare_local_target=lambda offered: LocalTargetApproval(
+                    "/dev/vda", "Source disk", "READ /dev/vda",
+                ),
+                execute_job=lambda offered, tls, approval: (True, "save verified"),
+                image_encrypt=True,
+            )
+        outgoing = FakeSocket(bytes(fake.outgoing))
+        hello = receive_control_message(outgoing, expected_type="hello")
+        self.assertTrue(hello["image_encrypt"])
+        ready = receive_control_message(outgoing, expected_type="ready")
+        self.assertTrue(ready["locally_authorized"])
+        result = receive_control_message(outgoing, expected_type="result")
+        self.assertTrue(result["success"])
+
     def test_client_keeps_selected_device_path_local(self):
         job = make_job()
         fake = FakeSocket(frame({
