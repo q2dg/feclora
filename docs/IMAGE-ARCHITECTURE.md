@@ -2,7 +2,7 @@
 
 **Status:** greenfield architecture for Feclora before production.
 
-Feclora has not entered production. Current pre-release image formats, manifests, APIs and the separate P2V workflow may be replaced. Do not add compatibility shims or migration paths unless a concrete external consumer is identified.
+Feclora has not entered production. Current pre-release image formats, manifests, APIs and a separate QCOW2-specific workflow may be replaced. Do not add compatibility shims or migration paths unless a concrete external consumer is identified.
 
 ## Core model
 
@@ -13,7 +13,7 @@ Separate four concepts:
 3. **Target:** physical block device, partition or virtual-disk file.
 4. **Virtualization adaptation:** an optional, integrated stage when materializing a whole-disk image for a virtual machine.
 
-RAW, QCOW2 and Partclone are representations, not separate user workflows. P2V is the materialization of a whole-disk image as a virtual disk, with optional guest adaptation as part of that same operation. It is not a separate capture format or independent guest-preparation product.
+RAW, QCOW2 and Partclone are representations, not separate user workflows. Virtual-disk materialization is an operation on an existing whole-disk image, with optional guest adaptation as part of that same operation. It is not a separate capture format or independent guest-preparation product.
 
 ## User workflows
 
@@ -124,7 +124,7 @@ Conversion, filesystem checks or static inspection alone must never be reported 
 
 Expose adaptation policy as part of the virtual-disk materialization operation (for example, no adaptation versus supported automatic adaptation, with explicit confirmation for risky changes). Do not expose guest preparation as an unrelated standalone utility or require it for ordinary image capture and physical restore.
 
-Remove the separate P2V capture workflow and its legacy sidecar contract. Expose virtual output as an action on an existing whole-disk image, whether the source image was captured from a physical disk or another supported source.
+Keep QCOW2 capture within the standard whole-disk image workflow. Expose virtual-disk materialization, if supported, as an action on an existing whole-disk image.
 
 ## Shared implementation
 
@@ -138,11 +138,11 @@ All representations use:
 - Format-specific capture/restore/materialization adapters with explicit capabilities.
 - A guest-adaptation interface invoked by virtual-disk materialization, with isolated working-copy semantics and explicit platform capabilities.
 
-Avoid parallel RAW, QCOW2, Partclone and P2V orchestration implementations where shared orchestration plus adapters suffice.
+Avoid parallel RAW, QCOW2, Partclone and duplicate virtual-disk orchestration implementations where shared orchestration plus adapters suffice.
 
 ## Implementation order
 
-1. Inventory all current manifest, capture, restore, repository, GTK, API and P2V call sites; identify pre-release contracts to replace/remove.
+1. Inventory all current manifest, capture, restore, repository, GTK, API and virtual-disk conversion call sites; identify pre-release contracts to replace/remove.
 2. Implement canonical typed manifest models, strict validation and fixtures for RAW, QCOW2 and Partclone bundles.
 3. Build the shared artifact pipeline.
 4. Implement RAW, QCOW2 and per-partition Partclone/raw bundle capture adapters.
@@ -150,8 +150,8 @@ Avoid parallel RAW, QCOW2, Partclone and P2V orchestration implementations where
 6. Implement physical restore adapters, including QCOW2-to-RAW.
 7. Implement virtual-disk materialization from every supported whole-disk representation.
 8. Define the guest-adaptation interface and isolated working-copy pipeline; implement only explicitly supported OS adapters and report unsupported guests without destructive fallback.
-9. Unify GTK into one Create Image and one Restore Image workflow; expose virtual-disk materialization and its adaptation policy from a whole-disk image, not as a separate P2V capture flow.
-10. Remove superseded pre-release formats, duplicate orchestration and P2V sidecars/APIs after internal callers and tests have moved.
+9. Unify GTK into one Create Image and one Restore Image workflow; expose virtual-disk materialization and its adaptation policy from a whole-disk image, not as a separate QCOW2 capture flow.
+10. Remove superseded pre-release formats, duplicate orchestration and legacy sidecars/APIs after internal callers and tests have moved.
 
 ## Acceptance tests
 
