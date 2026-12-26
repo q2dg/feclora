@@ -272,7 +272,7 @@ def _prepare_image(
             staged.unlink(missing_ok=True)
             cached_digest.unlink(missing_ok=True)
         partial = temporary / f"disk.raw.{uuid.uuid4().hex}.partial"
-        with _verified_artifact_stream(str(repository), artifact, age_identity_file) as stored:
+        with _verified_artifact_stream(str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes)
             decoded = _decoded_stream(stored, artifact.compression)
             try:
@@ -351,7 +351,7 @@ def _prepare_partition_image(
         from .partition_restore import _qcow2_to_raw_temp
         try:
             with _verified_artifact_stream(
-                str(repository), artifact, age_identity_file, shutil.which("age"),
+                str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase,
             ) as stored:
                 raw_path, _ = _qcow2_to_raw_temp(
                     stored, source_size_bytes, str(temporary),
