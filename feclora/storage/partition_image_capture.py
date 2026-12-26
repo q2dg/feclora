@@ -1,6 +1,5 @@
 """Create a manifest-backed partition image set from the generic capture engine."""
 from __future__ import annotations
-import hashlib
 import os
 import re
 import shutil
@@ -10,7 +9,7 @@ import tempfile
 from typing import Any, Callable, Mapping
 from .capture import CaptureCancelled, CaptureError, capture_partition, _FILESYSTEM_TO_PARTCLONE
 from .capture_plan import CapturePlanError, plan_storage_capture
-from .image_manifest import ImageArtifact, ImageManifest, ManifestValidationError
+from .image_manifest import ImageManifest, ManifestValidationError
 from .image_publication import ImagePublicationError, publish_image_set
 from .image_security import (
     ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase,
