@@ -56,8 +56,6 @@ def execute_restore(
         "executables": executables,
     }
     if age_passphrase is not None:
-        if target_type != "disk":
-            raise RestoreExecutionError("one-shot age passphrases are currently supported only for whole-disk restores")
         kwargs["age_passphrase"] = age_passphrase
     if target_type == "disk" and pre_write_callback is not None:
         kwargs["pre_write_callback"] = pre_write_callback
