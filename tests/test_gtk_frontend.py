@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class GTKFrontendStructureTests(unittest.TestCase):
+class GTKFrontendAdditionalStructureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
