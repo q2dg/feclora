@@ -1,4 +1,5 @@
 import json
+import shutil
 import stat
 import struct
 import unittest
@@ -124,7 +125,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
             result = execute_client_image_job(
                 make_job("save"), tls, approval,
                 server_identity="URI:feclora-server", repository="/repo",
-                age_recipients_file="/keys/recipients.txt",
+                age_passphrase="remote capture phrase",
                 encrypt_image=True,
                 transfer_progress_callback=lambda current, total: None,
             )
@@ -149,6 +150,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
             result = execute_client_image_job(
                 make_job("save", "logical_volume"), tls, approval,
                 server_identity="URI:feclora-server", repository="/repo",
+                age_passphrase="remote capture phrase",
                 compression="zstd", compression_level=3,
             )
         self.assertTrue(result[0])
@@ -164,23 +166,20 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertEqual(send.call_args.kwargs["expected_image_id"], "golden-image")
         self.assertIn(b"transfer_ready", bytes(tls.outgoing))
 
-    def test_save_defaults_to_unencrypted(self):
+    def test_save_rejects_missing_symmetric_passphrase(self):
         tls = FakeTLS()
         approval = LocalTargetApproval(
             "/dev/vda", "Virtual disk 1",
             "READ /dev/vda",
         )
         with patch("feclora.deployment.client_runtime.os.lstat", return_value=self.block_device), \
-             patch("feclora.deployment.client_runtime.capture_disk") as capture, \
-             patch("feclora.deployment.client_runtime.send_image_set") as send:
-            result = execute_client_image_job(
-                make_job("save"), tls, approval,
-                server_identity="URI:feclora-server", repository="/repo",
-                age_recipients_file="/keys/recipients.txt",
-            )
-        self.assertTrue(result[0])
-        self.assertIsNone(capture.call_args.kwargs["age_recipients_file"])
-        self.assertNotIn("trusted_public_key", send.call_args.kwargs)
+             patch("feclora.deployment.client_runtime.capture_disk") as capture:
+            with self.assertRaisesRegex(ClientImageRuntimeError, "coordinator's age symmetric passphrase"):
+                execute_client_image_job(
+                    make_job("save"), tls, approval,
+                    server_identity="URI:feclora-server", repository="/repo",
+                )
+        capture.assert_not_called()
 
     def test_remote_luks2_container_partition_restore_uses_verified_partition_engine(self):
         tls = FakeTLS(control_frame({
