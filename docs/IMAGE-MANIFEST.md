@@ -8,8 +8,8 @@ It is not an executable restore plan and never authorizes a target write.
 
 | Manifest image type | Meaning | Capture status | Restore status |
 |---|---|---|---|
-| `disk` | Complete block-device image plus partition-table metadata | Implemented in local GTK workflow as compressed/encrypted RAW, QCOW2 or Partclone/RAW bundle | Implemented for an existing whole-disk target; QCOW2 and Partclone/RAW bundles are verified and materialized into private RAW staging before writing |
-| `partition` | One existing partition, captured as RAW, QCOW2 or Partclone + manifest | Implemented in local GTK workflow; requires current storage inventory | Implemented for an existing partition target; QCOW2 is verified and converted into private RAW staging before writing |
+| `disk` | Complete block-device image plus partition-table metadata | Implemented in local GTK workflow as QCOW2 or Partclone + manifest; the latter uses Partclone per supported partition and internal RAW fallback for unsupported partitions and exact disk ranges | Implemented for an existing whole-disk target; QCOW2 and Partclone + manifest sets are verified and materialized into private RAW staging before writing |
+| `partition` | One existing partition, captured as Partclone + manifest with automatic internal RAW fallback | Implemented in local GTK workflow as Partclone + manifest; requires current storage inventory | Implemented for an existing partition target; legacy QCOW2 manifests remain readable |
 | `logical_volume` | One active LVM logical volume in a healthy VG | Implemented in local GTK workflow for uniquely identified, non-hidden, non-snapshot LVs | Implemented into an existing active, unmounted linear or thin LV after topology, identity, capacity and sector-size preflight; no LVM objects are created or resized |
 | `stratis_filesystem` | Filesystem data from one existing Stratis XFS filesystem | Implemented in local GTK workflow; requires complete Stratis metadata and `partclone.xfs` | Implemented into a distinct, pre-created, active and unmounted Stratis XFS filesystem; no pool/filesystem provisioning or resize |
 
@@ -81,14 +81,14 @@ Artifact roles include:
 - `disk-metadata`: descriptive source metadata.
 - `boot-area`: raw boot-area bytes where explicitly captured.
 - `disk-image`: raw whole-disk stream or QCOW2 virtual-disk container.
-- `partition-image`: RAW bytes, a QCOW2 container for exactly one partition, or a Partclone stream.
+- `partition-image`: a Partclone stream or an internal RAW fallback for exactly one partition.
 - `logical-volume-image`: Partclone stream or raw LV byte stream; valid only
   for `logical_volume` manifests and requires storage metadata.
 - `stratis-filesystem-image`: Partclone XFS stream; valid only for
   `stratis_filesystem` manifests and requires Stratis pool/filesystem metadata.
 
-For monolithic whole-disk images, the disk-image format may be RAW or QCOW2. A standalone partition-image may also use RAW, QCOW2 or Partclone; QCOW2 virtual capacity must equal the selected partition capacity and never includes the parent disk or sibling partitions. A partition bundle instead contains one `partition-image` artifact for each manifest partition, plus zero or more exact-range `boot-area` artifacts. Those payloads must cover the entire source disk exactly once, with no gaps or overlaps; bundle manifests cannot mix these payloads with a monolithic `disk-image` artifact. Supported partitions use Partclone, while unsupported filesystems and partitions without a matching Partclone utility use RAW.
-QCOW2 payloads are not compressed internally by Feclora. When the operator enables age encryption, the QCOW2 container is stored inside the standard age artifact envelope; when encryption is disabled, it is stored unencrypted. This opt-in rule applies to whole-disk and standalone partition QCOW2 images. The manifest's `source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
+For whole-disk capture, the `disk-image` format may be QCOW2, or the manifest may describe a Partclone + manifest set. A disk set contains one `partition-image` artifact for each partition, plus exact-range RAW artifacts for disk regions outside partitions. Supported partitions use Partclone; only unsupported partitions use an internal RAW fallback. The recorded partition layout and byte ranges must cover the source disk exactly once, with no gaps or overlaps. QCOW2 is available only for whole-disk capture. New partition capture always produces one `partition-image` artifact in Partclone format when supported, otherwise RAW; RAW is never a selectable format. Legacy RAW/QCOW2 partition manifests remain readable for compatibility.
+QCOW2 payloads are not compressed internally by Feclora. When the operator enables age encryption, the QCOW2 container is stored inside the standard age artifact envelope; when encryption is disabled, it is stored unencrypted. The manifest's `source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
 Restore verifies the stored digest, rejects backing or external data-file
 dependencies before structural checking, checks the virtual capacity, and
 converts to a private RAW staging file before using the normal whole-disk
