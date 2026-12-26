@@ -5501,7 +5501,7 @@ class FecloraGTK:
             operation_id not in {"receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "clone_disk", "clone_partition", "restore_stratis_filesystem", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk"}
             and not qcow2_selected
         )
-        recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"}
+        recipient_encryption_visible = False
         passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"}
         decrypt_passphrase_mode = operation_id in {"restore_disk", "restore_partition"}
         previous_mode = getattr(self, "_capture_passphrase_decrypt_mode", False)
@@ -5511,7 +5511,7 @@ class FecloraGTK:
         self._capture_passphrase_decrypt_mode = decrypt_passphrase_mode
         self.capture_passphrase_toggle.set_label(self.tr("cap_passphrase"))
         self.capture_passphrase_toggle_row.set_title(self.tr("cap_passphrase"))
-        self.capture_encrypt_row.set_visible(recipient_encryption_visible)
+        self.capture_encrypt_row.set_visible(False)
         self.capture_passphrase_toggle_row.set_visible(passphrase_encryption_visible)
         self.capture_passphrase_row.set_visible(passphrase_encryption_visible and self.capture_passphrase_toggle.get_active())
         # The one-shot phrase is scoped to one disk/partition operation.
@@ -5559,8 +5559,7 @@ class FecloraGTK:
 
     def _capture_encryption_changed(self, widget: Gtk.CheckButton) -> None:
         if widget is self.capture_encrypt:
-            if widget.get_active():
-                self.capture_passphrase_toggle.set_active(False)
+            widget.set_active(False)
             self.capture_passphrase.set_text("")
         elif widget.get_active():
             self.capture_encrypt.set_active(False)
