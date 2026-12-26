@@ -77,9 +77,9 @@ For local multi-disk cloning, show a target table with independent status (pendi
 | Partition image → local partition/repository | Create image → Partition → choose source partition → choose a different local filesystem repository/partition → image ID and compression → age passphrase → review source/repository separation and free-space test → create |
 | Partition image → remote repository | Create image → Partition → choose source → SSH/NFS/SMB/S3 repository → select destination directory → compression → age passphrase → bounded repository test → create |
 | Disk image → remote repository | Create image → Disk → select source disk → remote repository → RAW/QCOW2 as supported → compression where supported → age passphrase → review virtual capacity and repository separation → create |
-| Physical → virtual (P2V) | Create image → Physical to virtual → select physical source disk → remote/local repository → QCOW2 output → age passphrase envelope → review virtual capacity, source consistency and output path → create and validate with qemu-img |
+| Disk image in QCOW2 format | Create image → Disk → select source disk → choose QCOW2 as the image format → select local/remote repository → configure compression and age protection → review output path and available space → create and validate with qemu-img |
 
-P2V must be presented as a disk-image workflow with a clear QCOW2 label, not as a generic partition capture. The resulting QCOW2 is still an age-protected Feclora artifact under the documented security contract.
+QCOW2 is a disk-image output format, alongside RAW. It is not a separate operation or a P2V workflow. The operator selects a physical disk as the source and QCOW2 as the output format in the ordinary disk-image creation flow. The resulting image is still an age-protected Feclora artifact under the documented security contract.
 
 ### Restore image
 
