@@ -761,11 +761,11 @@ class APITests(unittest.TestCase):
         })
         self.assertEqual(result, queued)
 
-    def test_symmetric_disk_capture_accepts_one_shot_passphrase(self):
+    def test_symmetric_partition_capture_accepts_one_shot_passphrase(self):
         operation_id = "00000000-0000-4000-8000-000000000001"
         store = Mock()
         store.definition.return_value = {
-            "action": "capture_disk",
+            "action": "restore_disk",
             "params": {"encrypt_passphrase": True},
         }
         store.status.return_value = {"state": "running"}
@@ -777,7 +777,7 @@ class APITests(unittest.TestCase):
         self.assertEqual(result, {"operation_id": operation_id, "provided": True})
         provide.assert_called_once_with(operation_id, "capture secret")
 
-    def test_symmetric_disk_capture_rejects_passphrase_for_other_operation(self):
+    def test_passphrase_handoff_rejects_non_capture_operation(self):
         store = Mock()
         store.definition.return_value = {
             "action": "capture_partition",
@@ -785,7 +785,7 @@ class APITests(unittest.TestCase):
         }
         store.status.return_value = {"state": "running"}
         with patch("feclora.api._local_operation_store", return_value=store):
-            with self.assertRaisesRegex(APIError, "not awaiting a passphrase-encrypted disk capture"):
+            with self.assertRaisesRegex(APIError, "not awaiting a passphrase-encrypted image capture"):
                 dispatch({"action": "provide_capture_passphrase", "params": {
                     "operation_id": "00000000-0000-4000-8000-000000000001",
                     "passphrase": "capture secret",
