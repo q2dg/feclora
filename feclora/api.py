@@ -385,35 +385,19 @@ def _client_runtime_config() -> Any | None:
     return load_client_runtime_config(str(path))
 
 
-def _capture_material() -> Path | None:
-    pki = Path("/etc/feclora/pki")
-    client = _client_runtime_config()
-    recipients = Path(client.age_recipients_file) if client and client.age_recipients_file else pki / "age-recipients.txt"
-    return recipients
+def _capture_material() -> None:
+    """Recipient-based age encryption is intentionally unsupported."""
+    return None
 
 
 def _security_material() -> dict[str, bool]:
-    directory = Path("/etc/feclora/pki")
-    files = {
-        "age_encryption_available": directory / "age-recipients.txt",
-        "age_decryption_available": directory / "server.age",
+    """Report symmetric age CLI availability; no age identities are managed."""
+    available = bool(shutil.which("age"))
+    return {
+        "age_executable_available": available,
+        "age_encryption_available": False,
+        "age_decryption_available": False,
     }
-    result = {"age_executable_available": bool(shutil.which("age"))}
-    for label, path in files.items():
-        try:
-            info = os.lstat(path)
-            result[label] = (
-                stat.S_ISREG(info.st_mode) and not stat.S_ISLNK(info.st_mode)
-                and info.st_uid == 0
-                and (label != "age_decryption_available" or not info.st_mode & 0o077)
-            )
-        except OSError:
-            result[label] = False
-    client = _client_runtime_config()
-    if client:
-        result["age_encryption_available"] = result["age_encryption_available"] or bool(client.age_recipients_file)
-        result["age_decryption_available"] = result["age_decryption_available"] or bool(client.age_identity_file)
-    return result
 
 
 def _assert_no_active_deployment_jobs(operation: str) -> None:
@@ -497,110 +481,25 @@ def _rotate_server_keypair(params: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _publish_generated_keypair(staged_paths: tuple[Path, ...], final_paths: tuple[Path, ...]) -> None:
-    """Publish an optional keypair without leaving half of it on failure."""
-    if not staged_paths or len(staged_paths) != len(final_paths):
-        raise APIError("generated image-security keypair is incomplete")
-    parent = final_paths[0].parent
-    if any(path.parent != parent for path in final_paths):
-        raise APIError("generated image-security keypair must share one destination directory")
-    directory_fd = None
-    published: list[str] = []
-    try:
-        directory_fd = os.open(
-            parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0),
-        )
-        info = os.fstat(directory_fd)
-        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
-            raise APIError("Feclora PKI directory is unsafe for image-security key publication")
-        for staged, final in zip(staged_paths, final_paths):
-            staged_fd = os.open(staged, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
-            try:
-                staged_info = os.fstat(staged_fd)
-                if not stat.S_ISREG(staged_info.st_mode) or staged_info.st_size <= 0:
-                    raise APIError("generated image-security key must be a non-empty regular non-symlink file")
-                os.fsync(staged_fd)
-            finally:
-                os.close(staged_fd)
-            os.link(staged, final.name, dst_dir_fd=directory_fd, follow_symlinks=False)
-            published.append(final.name)
-        os.fsync(directory_fd)
-    except Exception as exc:
-        if directory_fd is not None:
-            for name in reversed(published):
-                try:
-                    os.unlink(name, dir_fd=directory_fd)
-                except OSError:
-                    pass
-            try:
-                os.fsync(directory_fd)
-            except OSError:
-                pass
-        if isinstance(exc, APIError):
-            raise
-        raise APIError(f"could not atomically publish optional image-security keys: {exc}") from exc
-    finally:
-        if directory_fd is not None:
-            os.close(directory_fd)
-
-
-
 def _initialize_security() -> dict[str, Any]:
-    """Initialize TLS identity and optional age encryption material.
-
-    Age encryption is optional and must never prevent TLS bootstrap or ordinary imaging.
-    """
+    """Initialize TLS only; age uses per-operation symmetric passphrases."""
     from feclora.deployment.managed_pki import initialize_server_pki
 
     pki = Path("/etc/feclora/pki")
     tls_paths = (pki / "ca.key", pki / "ca.crt", pki / "server.key", pki / "server.crt")
     tls_created = not all(path.exists() for path in tls_paths)
     initialize_server_pki(pki)
-    created = tls_created
-
-    age_identity = pki / "server.age"
-    age_recipients = pki / "age-recipients.txt"
-    if os.path.lexists(age_identity) != os.path.lexists(age_recipients):
-        raise APIError("partial age identity exists; refusing to regenerate trust material")
-    age_keygen = shutil.which("age-keygen")
-    if not os.path.lexists(age_identity) and age_keygen:
-        with tempfile.TemporaryDirectory(prefix=".feclora-age-keys-", dir=pki) as staging:
-            staged_identity = Path(staging) / "server.age"
-            staged_recipients = Path(staging) / "age-recipients.txt"
-            generated = subprocess.run(
-                [age_keygen, "-o", str(staged_identity)],
-                stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                check=False, timeout=60,
-            )
-            if generated.returncode != 0 or not staged_identity.is_file():
-                raise APIError("age-keygen failed while creating the optional local image identity")
-            public = subprocess.run(
-                [age_keygen, "-y", str(staged_identity)],
-                stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                check=False, timeout=30,
-            )
-            recipient = public.stdout.strip()
-            if public.returncode != 0 or not re.fullmatch(r"age1[0-9a-z]{20,}", recipient):
-                raise APIError("age-keygen did not return a valid recipient")
-            fd = os.open(staged_recipients, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-            with os.fdopen(fd, "w", encoding="ascii") as stream:
-                stream.write(recipient + "\n")
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.chmod(staged_identity, 0o600)
-            _publish_generated_keypair(
-                (staged_identity, staged_recipients), (age_identity, age_recipients),
-            )
-            created = True
-
-    security = _security_material()
-    unavailable = []
-    if not age_keygen:
-        unavailable.append("age-keygen")
+    age_available = bool(shutil.which("age"))
     message = "TLS identity is ready."
-    if unavailable:
-        message += " Optional age encryption unavailable because this tool is not installed: " + ", ".join(unavailable) + ". Ordinary imaging remains available."
-    return {"created": created, **security, "message": message}
+    if not age_available:
+        message += " Optional age passphrase encryption is unavailable because age is not installed. Ordinary imaging remains available."
+    return {
+        "created": tls_created,
+        "age_executable_available": age_available,
+        "age_encryption_available": age_available,
+        "age_decryption_available": age_available,
+        "message": message,
+    }
 
 
 
