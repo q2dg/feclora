@@ -6,7 +6,7 @@ Image encryption with `age` is optional. The operator decides whether to enable 
 
 - When encryption is disabled, Feclora stores the generated image artifacts without an `age` envelope. No passphrase or encryption setup is required.
 - When encryption is enabled, Feclora encrypts the image payload artifacts with `age` using a symmetric passphrase before publishing the image set. The operation must fail rather than publish a partially encrypted image set.
-- The choice is independent of the selected source (whole disk or partition) and available representation: whole disks use QCOW2 or Partclone + manifest; partitions use Partclone + manifest with internal RAW fallback. A format must not silently disable encryption or reject it merely because it is QCOW2.
+- The choice is independent of the selected source and representation: whole disks use QCOW2 or Partclone + manifest; partitions use Partclone + manifest with internal RAW fallback; LVM and Stratis use Partclone-based filesystem payloads; Btrfs uses `btrfs send` streams. No supported capture format may silently disable encryption.
 - Compression, where supported, is applied before encryption. QCOW2's internal format is not a substitute for optional artifact encryption.
 - The manifest remains readable catalog metadata. It must accurately identify which artifacts are encrypted and record the stored artifact size and SHA-256 digest. Encryption is exclusively age symmetric passphrase mode; identity files and recipient inventories are not supported.
 
