@@ -447,6 +447,14 @@ class DeploymentService:
             if passphrase_required else {"job_id", "confirmation"}
         )
         if set(params) != expected_params:
+            if passphrase_required and set(params) == {"job_id", "confirmation"}:
+                raise DeploymentServiceError(
+                    "this encrypted image job requires the one-time symmetric age passphrase"
+                )
+            if not passphrase_required and "passphrase" in params:
+                raise DeploymentServiceError(
+                    "a passphrase must not be supplied for an unencrypted image job"
+                )
             raise DeploymentServiceError("deployment command has missing or unknown parameters")
         if params["job_id"] != self.job.job_id:
             raise DeploymentServiceError("command job UUID does not match the active job")
