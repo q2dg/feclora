@@ -4482,6 +4482,10 @@ class FecloraGTK:
         inspect.connect("clicked", self._inspect_selected_image)
         self.image_partition = Gtk.DropDown.new_from_strings([self.tr("image_select_partition_first")])
         add_image_row(inspect_group, self.tr("image_partition"), self.image_partition)
+        self.image_passphrase = Gtk.PasswordEntry()
+        self.image_passphrase.set_show_peek_icon(True)
+        self.image_passphrase.set_placeholder_text(self.tr("cap_age_passphrase_hint"))
+        add_image_row(inspect_group, self.tr("cap_passphrase"), self.image_passphrase)
         verify = Gtk.Button(label=self.tr("image_verify_integrity"))
         add_image_row(inspect_group, self.tr("image_integrity"), verify)
         verify.connect("clicked", self._verify_selected_image)
@@ -4679,6 +4683,23 @@ class FecloraGTK:
         index = self.image_select.get_selected()
         return self.image_catalog[index] if index < len(getattr(self, "image_catalog", [])) else None
 
+    def _submit_image_request(self, action: str, params: dict[str, Any], *, on_success: Any, on_error: Any) -> None:
+        passphrase = self.image_passphrase.get_text() if hasattr(self, "image_passphrase") else ""
+        if not passphrase:
+            self.api.submit(action, params, on_success=on_success, on_error=on_error)
+            return
+        operation_id = str(uuid.uuid4())
+        self.image_passphrase.set_text("")
+        self.api.submit(
+            "provide_image_passphrase",
+            {"operation_id": operation_id, "passphrase": passphrase},
+            on_success=lambda _result: self.api.submit(
+                action, {**params, "passphrase_operation_id": operation_id},
+                on_success=on_success, on_error=on_error,
+            ),
+            on_error=on_error,
+        )
+
     def _verify_selected_image(self, _button: Gtk.Button) -> None:
         image = self._selected_image()
         if not image:
@@ -4695,7 +4716,7 @@ class FecloraGTK:
         window_generation = self._image_window_page_generation
         catalog_generation = self._image_catalog_generation
         image_id = image["image_id"]
-        self.api.submit(
+        self._submit_image_request(
             "verify_image", params,
             on_success=lambda result: self._show_image_verification(result, image_id, repository_id, page_generation, window_generation, catalog_generation, request_generation),
             on_error=lambda error: self._image_page_failed(error, page_generation, window_generation)
@@ -4823,7 +4844,7 @@ class FecloraGTK:
         page_generation = self._image_page_generation
         window_generation = self._image_window_page_generation
         catalog_generation = self._image_catalog_generation
-        self.api.submit(
+        self._submit_image_request(
             "browse_image", params,
             on_success=lambda result: self._show_image_directory(result)
             if browse_generation == self._image_browse_generation
@@ -4937,7 +4958,7 @@ class FecloraGTK:
         catalog_generation = self._image_catalog_generation
         image_id = (self._selected_image() or {}).get("image_id")
         repository_id = self._image_repository_id()
-        self.api.submit(
+        self._submit_image_request(
             "browse_image", params,
             on_success=lambda result: self._save_image_download(result, page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id),
             on_error=lambda error: self._image_download_failed(error, page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id),
