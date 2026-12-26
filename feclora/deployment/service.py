@@ -496,6 +496,7 @@ class DeploymentService:
                 except Exception as exc:
                     self._worker = None
                     self._arm_requested = False
+                    self.control.clear_operation_passphrase()
                     raise DeploymentServiceError(
                         f"cannot start deployment worker: {exc}"
                     ) from exc
