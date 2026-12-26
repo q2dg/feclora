@@ -42,7 +42,7 @@ Clonezilla image directories are not directly interchangeable.
 | Disk → disk | Operations → Clone disk | Direct block copy; no intermediate image. Destination is overwritten. |
 | Disk → multiple local disks | Operations → Clone disk to multiple targets | Select each destination explicitly. Targets are processed sequentially and independently; a failed target does not undo earlier successful clones. |
 | Partition → image on another local partition | Repositories → select a mounted local repository; Operations → Capture partition | Local repositories are discovered from already-mounted, supported filesystem partitions and bound to filesystem UUID and major:minor identity. The repository must not reside on the source device. |
-| Disk → image on another local partition | Repositories → select a mounted local repository; Operations → Capture disk | Same repository rules. RAW preserves the disk byte stream and partition-table metadata. QCOW2 is a normal manifest-backed whole-disk image representation; it is not a separate P2V-only format and currently does not support age encryption or outer compression. |
+| Disk → image on another local partition | Repositories → select a mounted local repository; Operations → Capture disk | Same repository rules. RAW preserves the disk byte stream and partition-table metadata. QCOW2 is a normal manifest-backed whole-disk image representation; it is a normal disk-image output format and currently does not support optional age encryption or outer compression. |
 | Restore partition image from local storage | Operations → Restore partition | The target partition must already exist and be large enough. This does not create or resize a partition table. |
 
 Local repository discovery is intentionally conservative: it does not mount
@@ -123,7 +123,7 @@ Use **Remote jobs / Deployments**, not repeated local restores on the Server.
 See [PXE unattended restore](PXE-UNATTENDED.md) and
 [unattended restore](UNATTENDED-RESTORE.md) for network boot and answer-file details.
 
-## P2V: physical disk to QCOW2
+## Whole-disk image with QCOW2 output
 
 The canonical image path is **Operations → Create image → Capture disk** with
 **QCOW2** selected. It creates a self-contained, manifest-backed whole-disk
@@ -133,7 +133,7 @@ bootloader configuration or guarantee BIOS/UEFI compatibility. Keep the
 physical source unchanged and validate the resulting VM in an isolated
 QEMU/KVM environment before production use.
 
-The retired standalone P2V import/export workflow is not part of the current
+The retired standalone QCOW2 sidecar workflow is not part of the current
 application. Whole-disk QCOW2 images use the canonical manifest-backed image
 pipeline described in the [unified image architecture](IMAGE-ARCHITECTURE.html).
 
