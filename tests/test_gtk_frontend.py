@@ -857,6 +857,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("capture_disk", CAPTURE_OPERATION_BY_ID)
         self.assertNotIn("capture_p2v", CAPTURE_OPERATION_BY_ID)
         self.assertIn('"QCOW2"', self.source)
+        self.assertNotIn("capture_p2v", self.source)
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         self.assertNotIn('"capture_p2v"', api_source)
 

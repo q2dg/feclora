@@ -5249,7 +5249,6 @@ class FecloraGTK:
             "capture_disk", "capture_partition", "capture_logical_volume",
             "capture_stratis_filesystem", "capture_btrfs_subvolume",
             "receive_btrfs_subvolume", "recover_disk", "finalize_recovery",
-            "capture_p2v",
         }
 
     def _set_capture_wizard_step(self, step: int) -> None:
@@ -5334,8 +5333,6 @@ class FecloraGTK:
             guidance_key = "cap_guidance_batch"
         elif is_clone:
             guidance_key = "cap_guidance_clone"
-        elif operation_id == "capture_p2v":
-            guidance_key = "cap_guidance_p2v"
         elif is_recovery or is_finalize:
             guidance_key = "cap_guidance_recovery"
         else:
@@ -5369,9 +5366,9 @@ class FecloraGTK:
         self.capture_btrfs_receive_parent_row.set_visible(is_btrfs_receive)
         self.capture_retry_row.set_visible(is_recovery)
         self.capture_resume_row.set_visible(is_recovery)
-        if operation_id in {"capture_disk", "recover_disk", "clone_disk", "clone_disk_batch", "restore_proportional_disk", "capture_p2v"}:
+        if operation_id in {"capture_disk", "recover_disk", "clone_disk", "clone_disk_batch", "restore_proportional_disk"}:
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == "disk" and isinstance(d.get("path"), str)]
-            label = self.tr("cap_disks") if operation_id == "capture_disk" else self.tr("cap_disks_for_ddrescue") if operation_id == "recover_disk" else self.tr("cap_proportional_source_disks") if operation_id == "restore_proportional_disk" else self.tr("cap_p2v_source_disks") if operation_id == "capture_p2v" else self.tr("cap_clone_source_disks")
+            label = self.tr("cap_disks") if operation_id == "capture_disk" else self.tr("cap_disks_for_ddrescue") if operation_id == "recover_disk" else self.tr("cap_proportional_source_disks") if operation_id == "restore_proportional_disk" else self.tr("cap_clone_source_disks")
         elif operation_id in {"capture_partition", "clone_partition"}:
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == "part" and isinstance(d.get("path"), str)]
             label = self.tr("cap_partitions")
@@ -5404,7 +5401,7 @@ class FecloraGTK:
         self.capture_target.set_selected(0)
         self.capture_summary.set_text(self.tr("cap_detected_count").format(label=label, count=len(self.capture_devices)))
         self.capture_format_label.set_visible(operation_id == "capture_disk")
-        self.capture_compression_row.set_visible(operation_id not in {"receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "clone_disk", "clone_partition", "restore_stratis_filesystem", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "capture_p2v"})
+        self.capture_compression_row.set_visible(operation_id not in {"receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "clone_disk", "clone_partition", "restore_stratis_filesystem", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk"})
         recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"} and not (operation_id == "capture_disk" and self.capture_format.get_selected() == 1)
         passphrase_encryption_visible = operation_id == "capture_disk" and self.capture_format.get_selected() != 1
         self.capture_encrypt_row.set_visible(recipient_encryption_visible)
@@ -5415,7 +5412,7 @@ class FecloraGTK:
         if operation_id != "capture_disk" or self.capture_format.get_selected() == 1:
             self.capture_passphrase.set_text("")
         self.capture_image_id_label.set_title(self.tr("cap_stream_id_title") if operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"} else self.tr("cap_recovery_job_id_title") if operation_id == "finalize_recovery" else self.tr("cap_recovery_id_title") if operation_id == "recover_disk" else self.tr("cap_image_id_title"))
-        start_label = self.tr("cap_receive_btrfs") if operation_id == "receive_btrfs_subvolume" else self.tr("cap_start_ddrescue_recovery") if operation_id == "recover_disk" else self.tr("cap_finalize_ddrescue_recovery") if operation_id == "finalize_recovery" else self.tr("cap_proportional_restore") if is_proportional else self.tr("cap_capture_qcow2") if operation_id == "capture_p2v" else self.tr("cap_start_restore") if is_restore else self.tr("cap_start_clone") if is_clone else self.tr("cap_build_recovery_iso") if is_recovery_iso else self.tr("cap_build_deployment_bundle") if is_bundle else self.tr("cap_start_capture_label").format(label=label.lower())
+        start_label = self.tr("cap_receive_btrfs") if operation_id == "receive_btrfs_subvolume" else self.tr("cap_start_ddrescue_recovery") if operation_id == "recover_disk" else self.tr("cap_finalize_ddrescue_recovery") if operation_id == "finalize_recovery" else self.tr("cap_proportional_restore") if is_proportional else self.tr("cap_start_restore") if is_restore else self.tr("cap_start_clone") if is_clone else self.tr("cap_build_recovery_iso") if is_recovery_iso else self.tr("cap_build_deployment_bundle") if is_bundle else self.tr("cap_start_capture_label").format(label=label.lower())
         self.capture_start.set_label(start_label)
         self._update_capture_confirmation_hint()
         if hasattr(self, "capture_wizard_groups"):
@@ -5786,20 +5783,6 @@ class FecloraGTK:
             self.capture_start.set_sensitive(False)
             self.capture_result.set_text(self.tr("cap_requesting_btrfs_capture"))
             self._submit_capture_operation("capture_btrfs_subvolume", params)
-            return
-        if operation_id == "capture_p2v":
-            if index >= len(getattr(self, "capture_devices", [])) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-                self.capture_result.set_text(self.tr("cap_source_image_id_required"))
-                return
-            params = {"source": self.capture_devices[index]["path"], "image_id": image_id}
-            repository_index = self.capture_repository.get_selected()
-            if repository_index < len(getattr(self, "capture_repositories", [])):
-                repository = self.capture_repositories[repository_index]
-                if repository.get("id"):
-                    params["repository_id"] = repository["id"]
-            self.capture_start.set_sensitive(False)
-            self.capture_result.set_text(self.tr("cap_requesting_p2v"))
-            self._submit_capture_operation("capture_p2v", params)
             return
         if index >= len(getattr(self, "capture_devices", [])):
             self.capture_result.set_text(self.tr("cap_source_disk_required"))
