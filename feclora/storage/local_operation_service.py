@@ -289,7 +289,13 @@ def execute(operation_id: str) -> int:
         # Reuse the existing host-wide Server/Client/storage exclusion lock.
         from feclora.api import _execute_operation, _storage_operation_lock
         execution_params = dict(definition["params"])
-        if definition["action"] in {"capture_disk", "capture_partition"} and execution_params.get("encrypt_passphrase"):
+        if (
+            definition["action"] in {"capture_disk", "capture_partition"}
+            and execution_params.get("encrypt_passphrase")
+        ) or (
+            definition["action"] in {"restore_disk", "restore_partition"}
+            and execution_params.get("decrypt_passphrase")
+        ):
             from feclora.storage.capture_passphrase import consume
             execution_params["age_passphrase"] = consume(operation_id)
         with _storage_operation_lock():
@@ -348,8 +354,12 @@ def execute(operation_id: str) -> int:
                 pass
         raise
     finally:
-        if (definition is not None and definition["action"] in {"capture_disk", "capture_partition"}
-                and definition["params"].get("encrypt_passphrase")):
+        if definition is not None and (
+            (definition["action"] in {"capture_disk", "capture_partition"}
+             and definition["params"].get("encrypt_passphrase"))
+            or (definition["action"] in {"restore_disk", "restore_partition"}
+                and definition["params"].get("decrypt_passphrase"))
+        ):
             try:
                 from feclora.storage.capture_passphrase import discard
                 discard(operation_id)
