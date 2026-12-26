@@ -1484,24 +1484,25 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
-    def test_overview_exposes_direct_live_to_live_clone(self):
+    def test_overview_exposes_four_primary_workflows_and_live_clone(self):
         overview = self.source[self.source.index('        if page_id == "overview":'):self.source.index('        elif page_id == "inventory":')]
         self.assertIn("_open_remote_clone_workflow", overview)
         self.assertIn('self._select_page(None, "remote-jobs")', self.source)
         self.assertIn('operation.set_selected(2)', self.source)
-        self.assertIn('"remote_job_form_clone"', overview)
+        for card in (
+            '("quick_clone", "clone_disk", "drive-harddisk")',
+            '("quick_create_image", "capture_disk", "drive-removable-media")',
+            '("quick_restore", "restore_disk", "document-revert")',
+            '("quick_recover_files", None, "folder-open")',
+        ):
+            self.assertIn(card, overview)
 
-    def test_overview_contains_only_operator_workflows(self):
+    def test_overview_contains_only_four_primary_workflows(self):
         start = self.source.index('        if page_id == "overview":')
         end = self.source.index('        elif page_id == "inventory":', start)
         page = self.source[start:end]
-        self.assertIn('self.tr("quick_workflows")', page)
-        self.assertIn('for label_key, operation_id in (', page)
-        self.assertIn('("quick_clone", "clone_disk")', page)
-        self.assertIn('("quick_create_image", "capture_disk")', page)
-        self.assertIn('("quick_restore", "restore_disk")', page)
-        self.assertIn('self.tr("quick_recover_files")', page)
-        self.assertIn('self._open_remote_clone_workflow', page)
+        self.assertIn("Gtk.Grid()", page)
+        self.assertIn('self.tr("overview_description")', page)
         for obsolete in (
             "system_identity", "feclora_configuration", "system_services",
             "overview_configuration", "overview_services", "status_summary",
