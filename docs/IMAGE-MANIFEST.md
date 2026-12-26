@@ -9,7 +9,7 @@ It is not an executable restore plan and never authorizes a target write.
 | Manifest image type | Meaning | Capture status | Restore status |
 |---|---|---|---|
 | `disk` | Complete block-device image plus partition-table metadata | Implemented in local GTK workflow as QCOW2 or Partclone + manifest; the latter uses Partclone per supported partition and internal RAW fallback for unsupported partitions and exact disk ranges | Implemented for an existing whole-disk target; QCOW2 and Partclone + manifest sets are verified and materialized into private RAW staging before writing |
-| `partition` | One existing partition, captured as Partclone + manifest with automatic internal RAW fallback | Implemented in local GTK workflow as Partclone + manifest; requires current storage inventory | Implemented for an existing partition target; legacy QCOW2 manifests remain readable |
+| `partition` | One existing partition, captured as Partclone + manifest with automatic internal RAW fallback | Implemented in local GTK workflow as Partclone + manifest; requires current storage inventory | Implemented for an existing partition target; QCOW2 is restricted to whole-disk artifacts |
 | `logical_volume` | One active LVM logical volume in a healthy VG | Implemented in local GTK workflow for uniquely identified, non-hidden, non-snapshot LVs | Implemented into an existing active, unmounted linear or thin LV after topology, identity, capacity and sector-size preflight; no LVM objects are created or resized |
 | `stratis_filesystem` | Filesystem data from one existing Stratis XFS filesystem | Implemented in local GTK workflow; requires complete Stratis metadata and `partclone.xfs` | Implemented into a distinct, pre-created, active and unmounted Stratis XFS filesystem; no pool/filesystem provisioning or resize |
 
@@ -87,7 +87,7 @@ Artifact roles include:
 - `stratis-filesystem-image`: Partclone XFS stream; valid only for
   `stratis_filesystem` manifests and requires Stratis pool/filesystem metadata.
 
-For whole-disk capture, the `disk-image` format may be QCOW2, or the manifest may describe a Partclone + manifest set. A disk set contains one `partition-image` artifact for each partition, plus exact-range RAW artifacts for disk regions outside partitions. Supported partitions use Partclone; only unsupported partitions use an internal RAW fallback. The recorded partition layout and byte ranges must cover the source disk exactly once, with no gaps or overlaps. QCOW2 is available only for whole-disk capture. New partition capture always produces one `partition-image` artifact in Partclone format when supported, otherwise RAW; RAW is never a selectable format. Legacy RAW/QCOW2 partition manifests remain readable for compatibility.
+For whole-disk capture, the `disk-image` format may be QCOW2, or the manifest may describe a Partclone + manifest set. A disk set contains one `partition-image` artifact for each partition, plus exact-range RAW artifacts for disk regions outside partitions. Supported partitions use Partclone; only unsupported partitions use an internal RAW fallback. The recorded partition layout and byte ranges must cover the source disk exactly once, with no gaps or overlaps. QCOW2 is available only for whole-disk capture. New partition capture always produces one `partition-image` artifact in Partclone format when supported, otherwise RAW; RAW is never a selectable format. Partition artifacts are restricted to Partclone or internal RAW fallback; QCOW2 is valid only for a whole-disk `disk-image` artifact.
 QCOW2 payloads are not compressed internally by Feclora. When the operator enables age encryption, the QCOW2 container is stored inside the standard age artifact envelope; when encryption is disabled, it is stored unencrypted. The manifest's `source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
 Restore verifies the stored digest, rejects backing or external data-file
 dependencies before structural checking, checks the virtual capacity, and
@@ -105,9 +105,7 @@ other artifact role.
 The optional `storage` object has its own schema version and validates
 capture scope, source layer, supported LUKS/LVM/Btrfs identifiers (including
 the positive Btrfs device count) and a restricted dependency list. Unknown fields, invalid types, incompatible
-scopes and unsupported dependency kinds are rejected. Legacy disk/partition
-manifests without `storage` remain readable; legacy Btrfs partition images without
-single-device topology provenance are intentionally refused by the restore preflight.
+scopes and unsupported dependency kinds are rejected. Disk and partition image types may omit the optional `storage` provenance object when the source is an ordinary block device; LVM and Stratis image types require it. Btrfs partition capture is restricted to current single-device topology and records the relevant storage provenance.
 
 ## Integrity and encryption
 
