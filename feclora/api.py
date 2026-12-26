@@ -2673,10 +2673,10 @@ def _provide_capture_passphrase(params: dict[str, Any]) -> dict[str, Any]:
         store = _local_operation_store()
         definition = store.definition(operation_id)
         report = store.status(operation_id)
-        if (definition["action"] != "capture_disk"
+        if (definition["action"] not in {"capture_disk", "capture_partition"}
                 or not definition["params"].get("encrypt_passphrase")
                 or report["state"] not in {"queued", "preflight", "running"}):
-            raise APIError("operation is not awaiting a passphrase-encrypted disk capture")
+            raise APIError("operation is not awaiting a passphrase-encrypted image capture")
         from feclora.storage.capture_passphrase import provide
         provide(operation_id, params["passphrase"])
         return {"operation_id": operation_id, "provided": True}
