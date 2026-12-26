@@ -1032,7 +1032,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
                 decoded_bytes = manifest.source_size_bytes
             else:
                 with _verified_artifact_stream(
-                    str(repository), artifact, identity_file, shutil.which("age"),
+                    str(repository), artifact, identity_file, shutil.which("age"), age_passphrase,
                 ) as verified_stream:
                     decoded_stream = _decoded_stream(verified_stream, artifact.compression)
                     try:
