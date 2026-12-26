@@ -38,13 +38,13 @@ The main task screen exposes Live-to-Live clone and opens the remote clone opera
 | Local partition/disk clone; local disk to multiple disks | Implemented in Operations; batch targets run sequentially with independent results | No partition-to-multiple batch workflow is implied |
 | Remote disk/partition clone between Live nodes | Implemented through Remote Jobs and the Server/Client clone stream; the main task screen now exposes a direct Live-to-Live entry with clone preselected | Both endpoints need the Live environment and local device approval; transport choice remains an internal execution detail |
 | Partition/disk image to local or remote repository | Implemented in Operations and repository selection | Filesystem repositories include local, SSHFS, NFS and SMB/CIFS; S3 support is provider/operation-specific |
-| Physical disk to QCOW2 (P2V) | `Create image → Capture disk → QCOW2` creates a manifest-backed image through the canonical image pipeline | Legacy `.p2v.json` sidecars remain inventory-compatible but are no longer produced; QCOW2 does not currently support age encryption or outer compression |
+| Whole-disk QCOW2 image | `Create image → Disk → QCOW2` creates a manifest-backed image through the canonical image pipeline | QCOW2 does not yet support the optional age-encryption choice or outer compression; this is an implementation gap, not a reason to make encryption mandatory for other formats |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
 | Remote disk/partition restore to one or multiple Live nodes | Implemented through one coordinated job using unicast or multicast | Per-client target selection/binding and readiness remain mandatory; multicast is UDPcast restore-only; transport is independent of ISO/PXE boot |
 | Unattended remote disk/partition restore | Backend supports schema-v1 shared HTTP(S) answer documents and coordinated disk/partition restore | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding. The active GTK Remote Jobs page does not start PXE services or publish/revoke the answer; the guided GUI flow is incomplete |
 | Unattended local restore | Backend profile model/executor support single-use disk and partition restore; profile management is not exposed in current GTK navigation | Partition profiles bind parent disk WWN/serial plus PARTUUID and require an existing destination partition; proportional-layout restore is not supported by the profile executor |
 | Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and standalone RAW/Partclone partition-image manifests | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
-| Mandatory image encryption | Target contract: every image artifact is encrypted with age symmetric mode using the operation's secret phrase; no recipient/identity mode and no legacy encrypted-image compatibility | Not yet implemented end to end. Current recipient/identity code and partial passphrase paths are defects to remove, not supported alternatives. See IMAGE-ENCRYPTION.md |
+| Optional image encryption | The operator explicitly enables age encryption per capture; when disabled, artifacts remain unencrypted and no phrase is requested | Not yet consistent across all capture formats and workflows. See IMAGE-ENCRYPTION.md |
 
 This table describes existing implementation, not hardware acceptance. A GTK
 control is enabled only where the corresponding API/backend contract exists;
@@ -107,7 +107,7 @@ Create image:
 - Select source disk/partition.
 - Select local partition or configured remote repository.
 - Select supported format and compression.
-- Require age symmetric passphrase encryption for every image format and backend path; capture must not proceed without it.
+- Offer age encryption as an explicit optional choice. Request a passphrase only when the operator enables it; otherwise capture proceeds without encryption.
 
 Restore:
 - Select image and repository.
@@ -127,16 +127,13 @@ Recover files:
 Only show relevant options:
 
 - Image format and compression.
-- Mandatory age symmetric encryption using the operation's secret phrase; no recipients, identities or plaintext-image mode.
+- Optional age encryption, explicitly selected by the operator. When disabled, publish unencrypted artifacts and do not request a passphrase.
 - Integrity verification.
 - Repository details and the already-verified network interface. Network addressing belongs to the shared network preflight, not to an unrelated advanced-options field.
 - Unattended answer-file URL for restore operations.
 - Advanced options behind an expander.
 
-Compression must happen before encryption. Never imply that QCOW2 is age-encrypted
-by the current disk-capture path: the existing guidance describes QCOW2 as
-self-contained and not age-encrypted. The UI must derive availability from the
-backend capability rather than showing an unusable toggle.
+Compression must happen before encryption when both are selected. The encryption choice must remain optional; do not request a phrase or block capture when it is disabled. QCOW2 encryption support remains an implementation gap to close across capture, inspection and restore.
 
 ### Step 5 — Review and authorize
 
