@@ -59,11 +59,6 @@ msgstr "Voer een absoluut pad naar een .iso-bestand in."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Aflevering van de age-wachtwoordzin mislukt; annulering aangevraagd: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "Eenmalige age-wachtwoordzin (alleen RAW-schijf)"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Age-wachtwoordzin aan de bewerking geleverd."
 
