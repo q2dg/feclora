@@ -98,7 +98,8 @@ def capture_stratis_filesystem_image(
         raise StratisFilesystemCaptureError("repository directory is unavailable") from exc
     available = executables or {}
     try:
-        preflight_image_security(age_executable=available.get("age"))
+        if age_passphrase is not None:
+            preflight_image_security(age_executable=available.get("age"))
         pool, filesystem_info = _stratis_source(inventory, source_path)
     except (ImageSecurityError, StratisFilesystemCaptureError) as exc:
         raise StratisFilesystemCaptureError(f"Stratis capture preflight failed: {exc}") from exc
