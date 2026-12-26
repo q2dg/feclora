@@ -24,7 +24,7 @@ Home exposes four primary tasks:
 3. **Restore image** — local or remote repository, one or multiple targets, interactive or unattended.
 4. **Recover files** — browse an image read-only and extract selected files/directories.
 
-Secondary navigation retains Inventory, Repositories, Remote Jobs, Deployments, PXE Server, Operation History and System.
+The home screen has no persistent sidebar or page selector. It presents exactly four large task cards. A contextual Home button appears in the header only after entering a workflow; secondary inventory, repository, remote-job and deployment controls remain inside the relevant task flow rather than becoming permanent navigation.
 
 ## Shared wizard model
 
@@ -96,13 +96,13 @@ For remote restore, ISO/USB Live and PXE are boot methods, not different restore
 Every restore flow that supports unattended execution should offer an execution-mode choice near the end of configuration:
 
 - **Interactive** — operator confirms the destination on the Live Client.
-- **Unattended** — fetch a schema-validated answer/DeploymentJob from a configured HTTP(S) URL.
+- **Unattended** — fetch a schema-validated answer/DeploymentJob from a configured HTTP URL. HTTPS is not required by the Feclora PXE design.
 
-The URL field must be explicit and testable, for example `https://deploy.example/answers/lab-a.json` or an isolated-network HTTP endpoint. Validate reachability, content type, schema version, expiry/activation window, image/repository reference, target binding and expected device identity before dispatch. HTTP is acceptable only where the operator deliberately trusts the isolated deployment network; prefer HTTPS with server authentication otherwise.
+The URL field must be explicit and testable, for example `http://deploy.example/answers/lab-a.json`. HTTP without TLS is the deliberate PXE transport contract; do not silently upgrade, require TLS, or describe the absence of TLS authentication as a defect. Validate reachability, content type, schema version, expiry/activation window, image/repository reference, target binding and expected device identity before dispatch.
 
 Answer files must not contain passphrases, SSH private keys, age identities, or other secrets. Use WWN/serial or disk identity plus PARTUUID as appropriate; reject ambiguous bindings. For a multi-node deployment, the shared answer defines each Client's target binding and policy, while the coordinator still gates dispatch on READY/ARM and explicit authorization. A Client without the operation-scoped age phrase must not begin destructive work.
 
-The current feature matrix notes that shared schema-v1 DeploymentJobs support multi-client disk/partition restore and ISO/USB or PXE boot, but the active GTK Remote Jobs page cannot yet start PXE services or publish/revoke the HTTP answer. The guided publication and revocation flow is a required integration task.
+The current feature matrix notes that shared schema-v1 DeploymentJobs support multi-client disk/partition restore and ISO/USB or PXE boot, but the active GTK Remote Jobs page cannot yet start PXE services or publish/revoke the HTTP answer. The guided publication and revocation flow remains an implementation task.
 
 ### Recover files
 
@@ -139,7 +139,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 ## Implementation order
 
 1. **Done:** configure tty2 through Fedora's kmsconvt service as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
-2. Refactor the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper; keep the existing API actions and operation IDs.
+2. Replace the former page selector with the four-card home screen and contextual Home action; continue refactoring the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper, keeping existing API actions and operation IDs.
 3. Integrate and test the age passphrase handoff end-to-end for each image type before presenting encryption as available.
 4. Complete guided remote repository checks and the GTK PXE answer publication/revocation flow.
 5. Complete QCOW2 format workflow validation and selected-file extraction UX.
