@@ -784,7 +784,7 @@ class APITests(unittest.TestCase):
             "params": {"decrypt_passphrase": True},
         }
         store.status.return_value = {"state": "running"}
-        with patch("feclora.api._local_operation_store", return_value=store), \\
+        with patch("feclora.api._local_operation_store", return_value=store), \
              patch("feclora.storage.capture_passphrase.provide") as provide:
             result = dispatch({"action": "provide_capture_passphrase", "params": {
                 "operation_id": "00000000-0000-4000-8000-000000000001",
