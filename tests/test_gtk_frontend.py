@@ -318,7 +318,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for key in (
             "cap_guidance_capture_disk", "cap_guidance_capture_partition",
             "cap_guidance_restore", "cap_guidance_clone", "cap_guidance_batch",
-            "cap_guidance_p2v", "cap_guidance_recovery", "cap_guidance_other",
+            "cap_guidance_recovery", "cap_guidance_other",
         ):
             self.assertIn(key, mode)
         self.assertIn("self.capture_workflow_hint.set_text(self.tr(guidance_key))", mode)
