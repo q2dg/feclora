@@ -501,7 +501,7 @@ def _initialize_security() -> dict[str, Any]:
 def _filesystem_images(
     path: Path, *, missing_ok: bool = False,
 ) -> list[dict[str, Any]]:
-    """Read committed image manifests and verified QCOW2 P2V sidecars."""
+    """Read only committed and validated image manifests."""
     try:
         with os.scandir(path) as entries:
             names = sorted(entry.name for entry in entries)
