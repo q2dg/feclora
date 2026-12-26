@@ -1721,7 +1721,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertGreaterEqual(page.count("Adw.PreferencesGroup("), 4)
         for key in (
             "server_status", "server_identity_tls", "pxe_services",
-            "unattended_pxe_answers", "age_encryption_recipients",
+            "unattended_pxe_answers", "age_passphrase_request",
         ):
             self.assertIn(f'self.tr("{key}")', page)
         self.assertIn("def add_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget)", page)
@@ -1739,8 +1739,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
             'self._stop_pxe_services',
             'self._publish_pxe_answer',
             'self._revoke_pxe_answer',
-            'self._export_server_age_recipients',
-            'self._refresh_client_age_recipients',
             'self._submit_pxe_passphrase',
         ):
             self.assertIn(action, page)
@@ -1759,8 +1757,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "preflight_no_changes", "start_pxe", "stop_pxe", "pxe_unvalidated",
             "unattended_pxe_answers", "pxe_answers_description", "answer_source",
             "deployment_job", "path_or_url", "publish_validate_pxe", "revoke_pxe_answer",
-            "age_encryption_recipients", "age_description", "export_age_recipients",
-            "client_inventory", "querying_age_request", "age_passphrase",
+            "age_description", "querying_age_request", "age_passphrase_request", "age_passphrase",
             "deliver_passphrase_worker",
         ):
             self.assertIn(f'self.tr("{key}")', page)
@@ -2302,14 +2299,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.tr("pxe_age_status_failed_prefix")', self.source)
         self.assertIn('self.tr("server_status_failed_prefix")', self.source)
 
-    def test_age_recipient_actions_use_server_page_callbacks(self):
-        export = ast.get_source_segment(self.source, self.methods["_export_server_age_recipients"])
-        refresh = ast.get_source_segment(self.source, self.methods["_refresh_client_age_recipients"])
-        self.assertIn("page_generation = self._server_status_page_generation", export)
-        self.assertIn("self._server_action_done(result, page, window)", export)
-        self.assertIn("page_generation = self._server_status_page_generation", refresh)
-        self.assertIn("self._server_action_done(result, page, window)", refresh)
-
     def test_client_action_callbacks_preserve_results_and_reject_stale_views(self):
         start = self.source.index("    def _start_client_job")
         end = self.source.index("    def _show_client_job_rows", start)
@@ -2572,18 +2561,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
         start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
         toggle = ast.get_source_segment(self.source, self.methods["_capture_encryption_changed"])
-        self.assertIn('Gtk.CheckButton(label=self.tr("cap_age_encrypt"))', page)
+        self.assertNotIn("self.capture_encrypt", self.source)
         self.assertIn('Gtk.CheckButton(label=self.tr("cap_passphrase_encrypt"))', page)
-        self.assertIn('self.capture_encrypt.connect("toggled", self._capture_encryption_changed)', page)
         self.assertIn('self.capture_passphrase_toggle.connect("toggled", self._capture_encryption_changed)', page)
-        self.assertIn("self.capture_passphrase_toggle.set_active(False)", toggle)
-        self.assertIn("self.capture_encrypt.set_active(False)", toggle)
-        self.assertIn('recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"}', mode)
         self.assertIn('passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"}', mode)
-        self.assertIn('"encrypt": self.capture_encrypt.get_active() or passphrase_encryption', start)
+        self.assertIn('"encrypt": passphrase_encryption', start)
         self.assertIn('and self.capture_passphrase_toggle.get_active():', start)
         self.assertIn('elif operation_id == "capture_partition":', start)
-        self.assertIn('"encrypt": self.capture_encrypt.get_active() or passphrase_encryption', start)
         self.assertIn('params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition"} else "decrypt_passphrase"] = True', start)
         self.assertIn("capture_passphrase = self.capture_passphrase.get_text()", start)
 
@@ -2639,8 +2623,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("window_generation != self._page_generation", server_failed)
         self.assertIn("window_generation != self._page_generation", pxe_done)
         self.assertIn("window_generation != self._page_generation", pxe_failed)
-        for action in ("_bootstrap_server", "_renew_server_certificate", "_rotate_server_keypair",
-                       "_export_server_age_recipients", "_refresh_client_age_recipients"):
+        for action in ("_bootstrap_server", "_renew_server_certificate", "_rotate_server_keypair"):
             method = ast.get_source_segment(self.source, self.methods[action])
             self.assertIn("window_generation = self._server_window_page_generation", method)
             self.assertIn("window=window_generation", method)
