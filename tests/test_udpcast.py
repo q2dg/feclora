@@ -28,9 +28,9 @@ class UDPcastRestoreTests(unittest.TestCase):
     def test_multicast_firewall_scope_opens_and_closes_only_required_ports(self):
         firewall = Mock()
         firewall.is_open.return_value = False
-        with multicast_firewall_scope(firewall, "enp1s0", 12000):
+        with multicast_firewall_scope(firewall, "enp1s0", 12000, extra_udp_ports=(12002,)):
             firewall.open.assert_called_once_with(
-                "enp1s0", ["12000/udp", "12001/udp"], include_tftp=False,
+                "enp1s0", ["12000/udp", "12001/udp", "12002/udp"], include_tftp=False,
             )
             firewall.add_protocols.assert_called_once_with("enp1s0", ["igmp"])
         firewall.close.assert_called_once_with("enp1s0")

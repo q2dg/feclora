@@ -15,6 +15,7 @@ import json
 import math
 import os
 import posixpath
+import secrets
 import socket
 import ssl
 import struct
@@ -35,10 +36,12 @@ from feclora.storage.image_manifest import ImageManifest, ManifestValidationErro
 from feclora.network.udpcast import UDPcastConfig, UDPcastError, send_multicast_artifact, verify_artifact_file
 from feclora.network.firewall import PXEFirewallError
 from feclora.network.tls import accept_tls, connect_tls
+from feclora.network.interface_discovery import discover_interface_addresses
+from feclora.network.udpcast import multicast_firewall_scope
 from feclora.network.remote_clone import build_remote_clone_header, send_remote_disk
 
 MAX_CONTROL_FRAME = 16 * 1024
-_CONTROL_TYPES = {"hello", "inspect", "job", "ready", "start", "result", "cancel", "error", "transfer_offer", "transfer_ready", "progress"}
+_CONTROL_TYPES = {"hello", "inspect", "job", "ready", "start", "result", "cancel", "error", "transfer_offer", "transfer_ready", "progress", "multicast_probe", "multicast_listening", "multicast_received"}
 
 
 class DeploymentControlError(RuntimeError):
@@ -945,6 +948,100 @@ class DeploymentControlServer:
                         current.pop("monotonic", None)
         return self.collect_results(timeout=result_timeout)
 
+
+    def _verify_multicast_receivers(self, config: UDPcastConfig) -> tuple[str, ...]:
+        """Prove each admitted Client receives a real UDP multicast datagram before arming."""
+        job = self.coordinator.job
+        if not self.interface or config.interface != self.interface or self.firewall is None:
+            raise DeploymentControlError("multicast probe requires the Server's selected interface-scoped firewall")
+        try:
+            addresses = discover_interface_addresses(config.interface)
+            local_address = next((item.address for item in addresses
+                                  if ipaddress.ip_address(item.address).version == 4), None)
+        except Exception as exc:
+            raise DeploymentControlError(f"cannot resolve Server IPv4 address for multicast probe: {exc}") from exc
+        if not local_address:
+            raise DeploymentControlError("Server multicast interface has no IPv4 address")
+        probe_port = config.portbase + 2 if config.portbase <= 65533 else config.portbase - 2
+        with self._lock:
+            sessions = tuple(
+                (mac, self._sessions[mac]) for mac in sorted(self._sessions)
+                if any(record.mac_address == mac and record.state is ClientState.READY
+                       for record in self.coordinator.clients())
+            )
+        nonce = secrets.token_hex(24)
+        added_ports: tuple[str, ...] = ()
+        listening: list[tuple[str, Any]] = []
+        verified: list[str] = []
+        try:
+            if not self.firewall.is_open(self.interface):
+                raise DeploymentControlError("Server firewall zone is not active for the selected multicast interface")
+            added_ports = self.firewall.add_ports(self.interface, [f"{probe_port}/udp"])
+            for mac, tls_socket in sessions:
+                try:
+                    tls_socket.settimeout(min(30, config.max_wait_seconds))
+                    send_control_message(tls_socket, {
+                        "type": "multicast_probe", "job_id": job.job_id,
+                        "group": job.multicast_group, "port": probe_port, "nonce": nonce,
+                    })
+                    response = receive_control_message(tls_socket, expected_type="multicast_listening")
+                    if (set(response) != {"type", "job_id", "nonce"}
+                            or response.get("job_id") != job.job_id
+                            or response.get("nonce") != nonce):
+                        raise DeploymentControlError("Client multicast listener acknowledgement is invalid")
+                    listening.append((mac, tls_socket))
+                except Exception as exc:
+                    try:
+                        self.coordinator.disconnect_client(mac, f"multicast listener setup failed: {exc}")
+                    except CoordinatorError:
+                        pass
+                    with self._lock:
+                        self._sessions.pop(mac, None)
+                    try:
+                        tls_socket.close()
+                    except OSError:
+                        pass
+            if len(listening) < job.minimum_ready_clients:
+                raise DeploymentControlError(
+                    f"only {len(listening)} Client(s) joined the multicast probe; "
+                    f"{job.minimum_ready_clients} are required"
+                )
+            sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
+            try:
+                sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(local_address))
+                sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, config.ttl)
+                sender.sendto(nonce.encode("ascii"), (job.multicast_group, probe_port))
+            finally:
+                sender.close()
+            for mac, tls_socket in listening:
+                try:
+                    response = receive_control_message(tls_socket, expected_type="multicast_received")
+                    if (set(response) != {"type", "job_id", "nonce"}
+                            or response.get("job_id") != job.job_id
+                            or response.get("nonce") != nonce):
+                        raise DeploymentControlError("Client multicast reception acknowledgement is invalid")
+                    verified.append(mac)
+                except Exception as exc:
+                    try:
+                        self.coordinator.disconnect_client(mac, f"multicast datagram was not received: {exc}")
+                    except CoordinatorError:
+                        pass
+                    with self._lock:
+                        self._sessions.pop(mac, None)
+                    try:
+                        tls_socket.close()
+                    except OSError:
+                        pass
+            if len(verified) < job.minimum_ready_clients:
+                raise DeploymentControlError(
+                    f"only {len(verified)} Client(s) received the multicast probe; "
+                    f"{job.minimum_ready_clients} are required; restoration was not started"
+                )
+            return tuple(verified)
+        finally:
+            if added_ports:
+                self.firewall.remove_ports(self.interface, added_ports)
+
     def run_multicast_restore_job(
         self,
         repository: str,
@@ -994,6 +1091,9 @@ class DeploymentControlServer:
                 verify_artifact_file(os.path.join(repository, artifact.filename), artifact)
         except (OSError, UnicodeError, ManifestValidationError, UDPcastError) as exc:
             raise DeploymentControlError(f"cannot verify multicast image manifest: {exc}") from exc
+        verified_clients = self._verify_multicast_receivers(udpcast_config)
+        with self._lock:
+            self._sessions = {mac: sock for mac, sock in self._sessions.items() if mac in verified_clients}
         started = self.arm_and_start()
         # A failed START is isolated to that Client. Peers that accepted START
         # continue with the identical manifest and multicast payload.
@@ -1200,6 +1300,8 @@ def join_deployment(
     timeout: float = 120,
     source_address: str | None = None,
     network_interface: str | None = None,
+    multicast_receive_interface: str | None = None,
+    multicast_firewall: Any = None,
 ) -> tuple[DeploymentJob, bool, str]:
     """Connect using Server-authenticated TLS, obtain local target approval, then execute on START."""
     if not isinstance(mac_address, str) or not mac_address or len(mac_address) > 32:
@@ -1253,7 +1355,59 @@ def join_deployment(
         if job.operation == "clone":
             ready_message["target_device"] = device_path
         send_control_message(tls_socket, ready_message)
-        start = receive_control_message(tls_socket)
+        while True:
+            start = receive_control_message(tls_socket)
+            if start.get("type") != "multicast_probe":
+                break
+            expected_probe = {"type", "job_id", "group", "port", "nonce"}
+            if (job.transport != "multicast" or set(start) != expected_probe
+                    or start.get("job_id") != job.job_id
+                    or start.get("group") != job.multicast_group
+                    or isinstance(start.get("port"), bool)
+                    or not isinstance(start.get("port"), int)
+                    or not 1024 <= start["port"] <= 65535
+                    or not isinstance(start.get("nonce"), str)
+                    or len(start["nonce"]) != 48
+                    or not multicast_receive_interface):
+                raise DeploymentControlError("Server multicast probe is invalid or this Client has no selected multicast interface")
+            probe_socket = None
+            try:
+                addresses = discover_interface_addresses(multicast_receive_interface)
+                local_address = next((item.address for item in addresses
+                                      if ipaddress.ip_address(item.address).version == 4), None)
+                if not local_address:
+                    raise DeploymentControlError("selected Client multicast interface has no IPv4 address")
+                if multicast_firewall is None:
+                    raise DeploymentControlError("Client multicast probe requires a scoped firewall manager")
+                with multicast_firewall_scope(
+                    multicast_firewall, multicast_receive_interface, job.multicast_port,
+                    extra_udp_ports=(start["port"],),
+                ):
+                    probe_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
+                    try:
+                        probe_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                        probe_socket.bind(("", start["port"]))
+                        membership = socket.inet_aton(start["group"]) + socket.inet_aton(local_address)
+                        probe_socket.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, membership)
+                        send_control_message(tls_socket, {
+                            "type": "multicast_listening", "job_id": job.job_id,
+                            "nonce": start["nonce"],
+                        })
+                        probe_socket.settimeout(30)
+                        datagram, _sender = probe_socket.recvfrom(256)
+                        if datagram != start["nonce"].encode("ascii"):
+                            raise DeploymentControlError("received multicast probe did not match the Server nonce")
+                        send_control_message(tls_socket, {
+                            "type": "multicast_received", "job_id": job.job_id,
+                            "nonce": start["nonce"],
+                        })
+                    finally:
+                        probe_socket.close()
+            except (OSError, ValueError) as exc:
+                raise DeploymentControlError(f"multicast receive probe failed: {exc}") from exc
+            finally:
+                if probe_socket is not None:
+                    probe_socket.close()
         if start.get("type") == "cancel":
             if set(start) != {"type", "job_id"} or start.get("job_id") != job.job_id:
                 raise DeploymentControlError("server cancellation is not bound to this job")

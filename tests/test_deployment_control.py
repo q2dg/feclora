@@ -1744,6 +1744,51 @@ class CancelControlTests(unittest.TestCase):
 
 
 class MulticastRestoreControlTests(unittest.TestCase):
+
+    def test_multicast_probe_failure_never_arms_or_sends_payload(self):
+        job = make_job(
+            transport="multicast", authorized_clients=[MAC],
+            multicast_group="239.192.12.20", multicast_port=12000,
+        )
+        coordinator = Mock()
+        coordinator.job = job
+        coordinator.clients.return_value = [
+            SimpleNamespace(mac_address=MAC, state=ClientState.READY),
+        ]
+        server = DeploymentControlServer.__new__(DeploymentControlServer)
+        server.coordinator = coordinator
+        server._lock = threading.RLock()
+        server._sessions = {MAC: Mock()}
+        server.firewall = Mock()
+        server.interface = "enp1s0"
+        config = UDPcastConfig(
+            "enp1s0", job.multicast_group, "239.192.12.21",
+            portbase=job.multicast_port, min_receivers=1,
+        )
+        manifest = SimpleNamespace(
+            image_id="golden-image", image_type="disk",
+            artifacts=(SimpleNamespace(filename="image.raw", encryption="none"),),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = os.path.join(directory, "golden-image.manifest.json")
+            with open(manifest_path, "wb") as stream:
+                stream.write(b"{}")
+            with open(os.path.join(directory, "image.raw"), "wb") as stream:
+                stream.write(b"payload")
+            with (
+                patch("feclora.deployment.control.ImageManifest.from_json", return_value=manifest),
+                patch("feclora.deployment.control.verify_artifact_file"),
+                patch.object(server, "_verify_multicast_receivers",
+                             side_effect=DeploymentControlError("multicast probe failed")) as probe,
+                patch.object(server, "arm_and_start") as arm,
+                patch("feclora.deployment.control.send_multicast_artifact") as send_data,
+            ):
+                with self.assertRaisesRegex(DeploymentControlError, "multicast probe failed"):
+                    server.run_multicast_restore_job(directory, manifest_path, udpcast_config=config)
+        probe.assert_called_once_with(config)
+        arm.assert_not_called()
+        send_data.assert_not_called()
+
     def test_server_arms_clients_and_sends_each_artifact_once(self):
         second_mac = "52:54:00:12:34:57"
         job = make_job(
@@ -1780,6 +1825,7 @@ class MulticastRestoreControlTests(unittest.TestCase):
                 patch("feclora.deployment.control.verify_artifact_file"),
                 patch("feclora.deployment.control.send_control_message"),
                 patch("feclora.deployment.control.send_multicast_artifact") as send_data,
+                patch.object(server, "_verify_multicast_receivers", return_value=(MAC, second_mac)) as probe,
                 patch.object(server, "arm_and_start", return_value=(MAC, second_mac)),
                 patch.object(server, "collect_results", return_value={MAC: "succeeded", second_mac: "succeeded"}),
             ):

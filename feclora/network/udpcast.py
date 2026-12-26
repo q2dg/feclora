@@ -200,11 +200,15 @@ def _run_process(
 
 
 @contextmanager
-def multicast_firewall_scope(firewall: Any, interface: str, portbase: int) -> Iterator[None]:
+def multicast_firewall_scope(
+    firewall: Any, interface: str, portbase: int, *, extra_udp_ports: tuple[int, ...] = (),
+) -> Iterator[None]:
     """Temporarily allow UDPcast ports and IGMP on the selected interface only."""
     if firewall is None:
         raise UDPcastError("A scoped firewalld manager is required for multicast transport")
-    ports = [f"{portbase}/udp", f"{portbase + 1}/udp"]
+    if any(isinstance(port, bool) or not isinstance(port, int) or not 1024 <= port <= 65535 for port in extra_udp_ports):
+        raise UDPcastError("Extra multicast UDP ports must be unprivileged valid ports")
+    ports = list(dict.fromkeys([f"{portbase}/udp", f"{portbase + 1}/udp", *(f"{port}/udp" for port in extra_udp_ports)]))
     protocols = ["igmp"]
     if firewall.is_open(interface):
         added_ports: tuple[str, ...] = ()
