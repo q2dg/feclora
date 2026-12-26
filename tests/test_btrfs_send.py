@@ -472,7 +472,7 @@ class BtrfsSendTests(unittest.TestCase):
                 raise AssertionError(argv)
 
             with patch(
-                "feclora.storage.btrfs_send.decrypt_artifact_stream_to_temp",
+                "feclora.storage.btrfs_send.decrypt_artifact_stream_with_passphrase_to_temp",
                 side_effect=ImageSecurityError("authentication failed"),
             ):
                 with self.assertRaisesRegex(BtrfsSendError, "decode/restore failed"):
