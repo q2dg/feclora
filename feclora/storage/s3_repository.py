@@ -523,6 +523,66 @@ class S3ObjectRepository:
                 ) from exc
         return {"image_id": image_id, "artifact_count": len(manifest.artifacts), "committed": True}
 
+    def list_images(self) -> list[dict[str, Any]]:
+        """Return only complete, validated image sets; no legacy sidecars are scanned."""
+        prefix = f"{self.prefix}/" if self.prefix else ""
+        paginator = self.client.get_paginator("list_objects_v2")
+        result = []
+        try:
+            for page in paginator.paginate(Bucket=self.config.bucket, Prefix=prefix):
+                for item in page.get("Contents", []):
+                    key = item.get("Key", "")
+                    filename = key.rsplit("/", 1)[-1]
+                    if not filename.endswith(".manifest.json"):
+                        continue
+                    candidate_id = filename[:-len(".manifest.json")]
+                    if not _IMAGE_ID.fullmatch(candidate_id) or key != self._manifest_key(candidate_id):
+                        continue
+                    try:
+                        body = self.client.get_object(Bucket=self.config.bucket, Key=key)["Body"]
+                        try:
+                            manifest_bytes = self._read_body_bounded(body, MAX_MANIFEST_BYTES)
+                            if len(manifest_bytes) > MAX_MANIFEST_BYTES:
+                                raise S3RepositoryError(f"S3 manifest {key} exceeds the 1 MiB size limit")
+                            manifest = ImageManifest.from_json(manifest_bytes.decode("utf-8"))
+                        finally:
+                            body.close()
+                    except Exception as exc:
+                        if isinstance(exc, S3RepositoryError):
+                            raise
+                        raise S3RepositoryError(f"cannot read S3 manifest {key}: {exc}") from exc
+                    if manifest.image_id != candidate_id:
+                        continue
+                    complete = True
+                    for artifact in manifest.artifacts:
+                        head = self._head(self._artifact_key(manifest.image_id, artifact.filename))
+                        if head is None or head.get("ContentLength") != artifact.size_bytes or head.get("Metadata", {}).get("sha256") != artifact.sha256:
+                            complete = False
+                            break
+                    if not complete:
+                        continue
+                    result.append({
+                        "image_id": manifest.image_id, "image_type": manifest.image_type,
+                        "image_format": (
+                            "bundle" if manifest.image_type == "disk"
+                            and not any(a.role == "disk-image" for a in manifest.artifacts)
+                            and any(a.role == "partition-image" for a in manifest.artifacts)
+                            else next((a.format for a in manifest.artifacts if a.role in {
+                                "disk-image", "partition-image", "logical-volume-image",
+                                "stratis-filesystem-image", "btrfs-stream",
+                            }), None)
+                        ),
+                        "source_size_bytes": manifest.source_size_bytes,
+                        "artifact_bytes": sum(a.size_bytes for a in manifest.artifacts),
+                        "logical_sector_size": manifest.logical_sector_size,
+                        "encrypted": any(a.encryption == "age" for a in manifest.artifacts),
+                        "artifact_count": len(manifest.artifacts),
+                    })
+        except Exception as exc:
+            if isinstance(exc, S3RepositoryError):
+                raise
+            raise S3RepositoryError(f"S3 image inventory failed: {exc}") from exc
+        return sorted(result, key=lambda item: item["image_id"])
     def download_image_set(
         self, image_id: str, destination: str | os.PathLike[str],
     ) -> Path:
