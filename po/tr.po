@@ -1849,67 +1849,6 @@ msgstr "Genel bakış"
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr "Sistem durumu, rol yapılandırması ve yerel hizmetler."
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr ". İlerleme denetleniyor…"
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr "Geçerli bir hedef depo seçin."
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr "S3 üzerinden P2V dışa aktarımı isteniyor…"
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr "Geçerli bir dosya deposu seçin."
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr "Kaynak QCOW2 imajı ve yeni imaj için geçerli kimlikleri girin."
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr "P2V içe aktarımı isteniyor…"
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr "Eski QCOW2 imajı için geçerli bir kimlik girin."
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr "P2V işlemi kabul edildi: "
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr "Döndürülen durum şu işlemle eşleşmiyor: "
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr "P2V işlemi "
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr "P2V işlemi tamamlandı "
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr "P2V ilerlemesi sorgulanamadı; işlem kimliği korunuyor "
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr "; yeniden deneniyor."
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr "Yazılabilir bir S3 kaynak deposu seçin."
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr "P2V işlemi başlatılamadı: "
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr "Yol veya URL"
@@ -2473,11 +2412,6 @@ msgstr "Geçmişi yenile"
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr "Envanteri yenile"
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr "Alıcıları yenile"
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr "Durumu yenile"
@@ -2833,11 +2767,6 @@ msgstr "Dışa aktar"
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr "Dışa aktarılacak QCOW2 imajı"
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr "S3'ten eski P2V paketini dışa aktar"
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr "Dışa aktarma için kaynak S3 deposu"
@@ -2865,11 +2794,6 @@ msgstr "İçe aktar"
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr "Kimlik bilgisi içe aktar"
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr "Eski P2V paketini içe aktar"
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr "İçe aktarma için kaynak depo"
@@ -2893,15 +2817,6 @@ msgstr "Korumalı known_hosts"
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr "known_hosts seçin…"
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr "Eski P2V uyumluluğu"
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr "Eski QCOW2 paketlerini dosya deposundan içe aktarın; eski paketleri S3'ten dışa aktarın."
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr "Eski QCOW2 kimliği"
@@ -2945,11 +2860,6 @@ msgstr "Yeni Feclora imaj kimliği"
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr "Hedef (isteğe bağlı; boş = yerel depo)"
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr "P2V sonucu"
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr "İzinler"
@@ -2993,11 +2903,6 @@ msgstr "Salt okunur"
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr "Salt okunur bağla"
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr "P2V izleme bilgisi kurtarılıyor "
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr "Depoları yenile"
@@ -3313,11 +3218,6 @@ msgstr "Sunucu yönetimi, TLS, PXE, yanıt yayımlama/iptal etme ve age alıcı 
 #. English source: Server administration error:
 msgid "server_admin_error"
 msgstr "Sunucu yönetimi hatası:"
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr "Korumalı dışa aktarma dizinini girin."
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr "Server ve Client rollerinin kullanılabilirliği."
@@ -3341,11 +3241,6 @@ msgstr "Sunucu arayüzü"
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr "Arayüzler yükleniyor…"
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr "Sunucu alıcıları"
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr "Etkin arayüz/adres seç…"
@@ -3757,11 +3652,6 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
-
-#. English source: Convert a physical disk to QCOW2 (P2V)
-msgid "quick_p2v"
-msgstr "Convert a physical disk to QCOW2 (P2V)"
-
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
@@ -3793,11 +3683,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-
-#. English source: P2V conversion
-msgid "workflow_family_p2v"
-msgstr "P2V conversion"
-
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"

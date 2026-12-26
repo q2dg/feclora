@@ -1849,67 +1849,6 @@ msgstr "Oversikt"
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr "Systemstatus, rollekonfigurasjon og lokale tjenester."
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr ". Kontrollerer fremdrift…"
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr "Velg et gyldig målkodelager."
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr "Ber om P2V-eksport fra S3…"
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr "Velg et gyldig fillager."
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr "Oppgi gyldige ID-er for kildebildet i QCOW2-format og det nye bildet."
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr "Ber om P2V-import…"
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr "Oppgi en gyldig ID for det eldre QCOW2-bildet."
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr "P2V-operasjonen er godtatt: "
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr "Den returnerte statusen samsvarer ikke med operasjonen "
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr "P2V-operasjon "
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr "P2V-operasjonen er avsluttet "
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr "Kunne ikke hente P2V-fremdrift; beholder operasjons-ID-en "
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr "; prøver på nytt."
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr "Velg et skrivbart S3-kildelager."
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr "Kunne ikke starte P2V-operasjonen: "
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr "Bane eller URL"
@@ -2473,11 +2412,6 @@ msgstr "Oppdater historikk"
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr "Oppdater inventar"
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr "Oppdater mottakere"
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr "Oppdater status"
@@ -2833,11 +2767,6 @@ msgstr "Eksporter"
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr "QCOW2-bilde som skal eksporteres"
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr "Eksporter eldre P2V-pakke fra S3"
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr "S3-kildelager for eksport"
@@ -2865,11 +2794,6 @@ msgstr "Importer"
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr "Importer legitimasjon"
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr "Importer eldre P2V-pakke"
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr "Kildelager for import"
@@ -2893,15 +2817,6 @@ msgstr "Beskyttet known_hosts"
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr "Velg known_hosts…"
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr "Kompatibilitet med eldre P2V"
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr "Importer eldre QCOW2-pakker fra fillager; eksporter eldre pakker fra S3."
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr "Eldre QCOW2-ID"
@@ -2945,11 +2860,6 @@ msgstr "ID for nytt Feclora-bilde"
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr "Mål (valgfritt; tom = lokalt kodelager)"
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr "P2V-resultat"
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr "Tillatelser"
@@ -2993,11 +2903,6 @@ msgstr "Skrivebeskyttet"
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr "Monter skrivebeskyttet"
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr "Gjenoppretter P2V-sporing "
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr "Oppdater kodelagre"
@@ -3313,11 +3218,6 @@ msgstr "Serveradministrasjon, TLS, PXE, publisering/tilbakekalling av svar og ad
 #. English source: Server administration error:
 msgid "server_admin_error"
 msgstr "Serveradministrasjonsfeil:"
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr "Angi den beskyttede eksportkatalogen."
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr "Tilgjengelighet for Server- og Client-rollene."
@@ -3341,11 +3241,6 @@ msgstr "Servergrensesnitt"
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr "Laster grensesnitt…"
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr "Servermottakere"
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr "Velg aktivt grensesnitt/adresse…"
@@ -3757,11 +3652,6 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
-
-#. English source: Convert a physical disk to QCOW2 (P2V)
-msgid "quick_p2v"
-msgstr "Convert a physical disk to QCOW2 (P2V)"
-
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
@@ -3793,11 +3683,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-
-#. English source: P2V conversion
-msgid "workflow_family_p2v"
-msgstr "P2V conversion"
-
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"

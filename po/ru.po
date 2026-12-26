@@ -1849,67 +1849,6 @@ msgstr "Обзор"
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr "Состояние системы, конфигурация ролей и локальные службы."
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr ". Проверка хода выполнения…"
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr "Выберите допустимый репозиторий назначения."
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr "Запрос экспорта P2V из S3…"
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr "Выберите допустимый файловый репозиторий."
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr "Введите допустимые идентификаторы исходного образа QCOW2 и нового образа."
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr "Запрос импорта P2V…"
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr "Введите допустимый идентификатор старого образа QCOW2."
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr "Операция P2V принята: "
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr "Возвращённое состояние не соответствует операции "
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr "Операция P2V "
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr "Операция P2V завершена "
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr "Не удалось запросить ход выполнения P2V; идентификатор операции сохранён "
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr "; повторная попытка."
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr "Выберите доступный для записи исходный репозиторий S3."
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr "Не удалось запустить операцию P2V: "
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr "Путь или URL"
@@ -2473,11 +2412,6 @@ msgstr "Обновить историю"
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr "Обновить инвентаризацию"
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr "Обновить получателей"
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr "Обновить состояние"
@@ -2833,11 +2767,6 @@ msgstr "Экспортировать"
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr "Образ QCOW2 для экспорта"
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr "Экспорт устаревшего пакета P2V из S3"
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr "Исходный репозиторий S3 для экспорта"
@@ -2865,11 +2794,6 @@ msgstr "Импортировать"
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr "Импортировать учётные данные"
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr "Импортировать устаревший пакет P2V"
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr "Исходный репозиторий для импорта"
@@ -2893,15 +2817,6 @@ msgstr "Защищённый known_hosts"
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr "Выберите known_hosts…"
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr "Совместимость с устаревшим P2V"
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr "Импорт устаревших пакетов QCOW2 из файлового репозитория; экспорт устаревших пакетов в S3."
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr "Идентификатор устаревшего QCOW2"
@@ -2945,11 +2860,6 @@ msgstr "Идентификатор нового образа Feclora"
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr "Назначение (необязательно; пусто = локальный репозиторий)"
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr "Результат P2V"
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr "Разрешения"
@@ -2993,11 +2903,6 @@ msgstr "Только для чтения"
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr "Монтировать только для чтения"
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr "Восстановление отслеживания P2V "
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr "Обновить репозитории"
@@ -3313,11 +3218,6 @@ msgstr "Администрирование сервера, TLS, PXE, публи�
 #. English source: Server administration error:
 msgid "server_admin_error"
 msgstr "Ошибка администрирования сервера:"
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr "Укажите защищённый каталог экспорта."
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr "Доступность ролей Server и Client."
@@ -3341,11 +3241,6 @@ msgstr "Интерфейс сервера"
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr "Загрузка интерфейсов…"
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr "Получатели сервера"
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr "Выберите активный интерфейс/адрес…"
@@ -3757,11 +3652,6 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
-
-#. English source: Convert a physical disk to QCOW2 (P2V)
-msgid "quick_p2v"
-msgstr "Convert a physical disk to QCOW2 (P2V)"
-
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
@@ -3793,11 +3683,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-
-#. English source: P2V conversion
-msgid "workflow_family_p2v"
-msgstr "P2V conversion"
-
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"

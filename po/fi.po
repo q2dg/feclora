@@ -1849,67 +1849,6 @@ msgstr "Yleiskatsaus"
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr "Järjestelmän tila, roolien määritys ja paikalliset palvelut."
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr ". Tarkistetaan edistymistä…"
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr "Valitse kelvollinen kohdevarasto."
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr "Pyydetään P2V-vientiä S3:sta…"
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr "Valitse kelvollinen tiedostovarasto."
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr "Anna kelvolliset tunnukset lähteen QCOW2-levykuvalle ja uudelle levykuvalle."
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr "Pyydetään P2V-tuontia…"
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr "Anna kelvollinen vanhan QCOW2-levykuvan tunnus."
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr "P2V-toiminto hyväksytty: "
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr "Palautettu tila ei vastaa toimintoa "
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr "P2V-toiminto "
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr "P2V-toiminto "
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr "P2V-edistymistä ei voitu kysyä; toiminnon tunnus säilytetään "
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr "; yritetään uudelleen."
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr "Valitse kirjoitettavissa oleva S3-lähdevarasto."
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr "P2V-toimintoa ei voitu käynnistää: "
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr "Polku tai URL"
@@ -2473,11 +2412,6 @@ msgstr "Päivitä historia"
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr "Päivitä inventaario"
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr "Päivitä vastaanottajat"
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr "Päivitä tila"
@@ -2833,11 +2767,6 @@ msgstr "Vie"
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr "Vietävä QCOW2-levykuva"
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr "Vie vanha P2V-paketti S3:sta"
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr "Viennin S3-lähdevarasto"
@@ -2865,11 +2794,6 @@ msgstr "Tuo"
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr "Tuo tunnistetiedot"
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr "Tuo vanha P2V-paketti"
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr "Tuonnin lähdevarasto"
@@ -2893,15 +2817,6 @@ msgstr "Suojattu known_hosts"
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr "Valitse known_hosts…"
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr "Vanhan P2V:n yhteensopivuus"
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr "Tuo vanhoja QCOW2-paketteja tiedostovarastosta; vie vanhoja paketteja S3:een."
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr "Vanhan QCOW2:n tunniste"
@@ -2945,11 +2860,6 @@ msgstr "Uusi Feclora-levykuvan tunnus"
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr "Kohde (valinnainen; tyhjä = paikallinen varasto)"
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr "P2V-tulos"
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr "Käyttöoikeudet"
@@ -2993,11 +2903,6 @@ msgstr "Vain luku"
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr "Liitä vain luku -tilassa"
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr "Palautetaan P2V-seurantaa "
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr "Päivitä varastot"
@@ -3313,11 +3218,6 @@ msgstr "Palvelimen hallinta, TLS, PXE, vastausten julkaisu/peruutus ja age-vasta
 #. English source: Server administration error:
 msgid "server_admin_error"
 msgstr "Palvelimen hallintavirhe:"
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr "Anna suojattu vientihakemisto."
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr "Palvelin- ja asiakasroolien saatavuus."
@@ -3341,11 +3241,6 @@ msgstr "Palvelimen liitäntä"
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr "Ladataan liitäntöjä…"
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr "Palvelimen vastaanottajat"
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr "Valitse aktiivinen liitäntä/osoite…"
@@ -3757,11 +3652,6 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
-
-#. English source: Convert a physical disk to QCOW2 (P2V)
-msgid "quick_p2v"
-msgstr "Convert a physical disk to QCOW2 (P2V)"
-
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
@@ -3793,11 +3683,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-
-#. English source: P2V conversion
-msgid "workflow_family_p2v"
-msgstr "P2V conversion"
-
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"
