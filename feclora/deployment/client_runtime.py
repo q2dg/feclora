@@ -20,6 +20,7 @@ from feclora.deployment.job import DeploymentJob
 from feclora.deployment.restore_execution import execute_restore, RestoreExecutionError
 from feclora.storage.disk_capture import DiskCaptureError, capture_disk
 from feclora.storage.logical_volume_image_capture import LogicalVolumeImageCaptureError, capture_logical_volume_image
+from feclora.storage.partition_image_capture import PartitionImageCaptureError, capture_partition_image
 from feclora.storage.inventory import collect_inventory
 from feclora.network.remote_clone import receive_remote_disk
 
@@ -124,6 +125,14 @@ def execute_client_image_job(
                     age_passphrase=age_passphrase,
                     progress_callback=progress_callback, executables=executables,
                 )
+            elif job.target_type == "partition":
+                capture_partition_image(
+                    local_device_path, job.image_id, os.path.basename(local_device_path),
+                    repository, compression=compression,
+                    compression_level=compression_level,
+                    age_passphrase=age_passphrase, inventory=collect_inventory(),
+                    progress_callback=progress_callback, executables=executables,
+                )
             else:
                 capture_disk(
                     local_device_path, job.image_id, repository,
@@ -143,7 +152,7 @@ def execute_client_image_job(
                 progress_callback=transfer_progress_callback,
             )
             return True, f"image {job.image_id} captured with mandatory age passphrase encryption and transferred"
-        except (ImageTransferError, DiskCaptureError, LogicalVolumeImageCaptureError, OSError) as exc:
+        except (ImageTransferError, DiskCaptureError, LogicalVolumeImageCaptureError, PartitionImageCaptureError, OSError) as exc:
             raise ClientImageRuntimeError(f"capture/transfer failed: {exc}") from exc
 
     raise ClientImageRuntimeError("unsupported deployment operation")
