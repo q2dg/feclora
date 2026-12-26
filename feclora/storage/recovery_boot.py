@@ -172,18 +172,8 @@ def execute_recovery(directory: Path) -> str:
     manifest = _load_manifest(directory, answer["image_id"])
     target_path, _initial_device = _resolve(answer["selector"])
     manifest_path = directory / "manifest.json"
-    age_identity_file = None
     if any(item.encryption == "age" for item in manifest.artifacts):
-        try:
-            from feclora.deployment.runtime_config import load_client_runtime_config
-            runtime = load_client_runtime_config("/etc/feclora/deployment-client.json")
-            age_identity_file = runtime.age_identity_file
-        except Exception as exc:
-            raise RecoveryBootError(
-                f"age-encrypted recovery requires a provisioned Live client identity: {exc}"
-            ) from exc
-        if not age_identity_file:
-            raise RecoveryBootError("age-encrypted recovery requires a provisioned Live client identity")
+        raise RecoveryBootError("encrypted recovery ISO requires an interactive passphrase; unattended recovery cannot supply one")
     with operation_record(
         "restore_disk", target_path, image_id=manifest.image_id,
         log_path="/var/lib/feclora/operations.jsonl",
@@ -192,7 +182,6 @@ def execute_recovery(directory: Path) -> str:
             str(manifest_path), str(directory), target_path,
             target_type="disk",
             confirmation=f"ERASE {target_path}",
-            age_identity_file=age_identity_file,
             progress_callback=record_progress,
             pre_write_callback=lambda: _revalidate(answer["selector"], target_path),
         )
