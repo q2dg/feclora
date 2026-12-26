@@ -342,6 +342,26 @@ def _prepare_partition_image(
 
     from .disk_restore import _decoded_stream, _verified_artifact_stream, DiskRestoreError
     from .partition_restore import _PARTCLONE
+    if artifact.format == "qcow2":
+        if artifact.compression != "none":
+            raise ImageBrowserError("QCOW2 partition artifacts cannot use separate compression")
+        if shutil.disk_usage(temporary).free < source_size_bytes + info.st_size:
+            raise ImageBrowserError("insufficient temporary storage to prepare QCOW2 partition filesystem")
+        from .partition_restore import _qcow2_to_raw_temp
+        try:
+            with _verified_artifact_stream(
+                str(repository), artifact, age_identity_file, shutil.which("age"),
+            ) as stored:
+                raw_path, _ = _qcow2_to_raw_temp(
+                    stored, source_size_bytes, str(temporary),
+                    {"qemu-img": shutil.which("qemu-img")},
+                )
+            return Path(raw_path), "raw"
+        except Exception as exc:
+            if isinstance(exc, ImageBrowserError):
+                raise
+            raise ImageBrowserError(f"cannot verify or convert QCOW2 partition image: {exc}") from exc
+
     if artifact.format == "raw" and artifact.compression == "none" and artifact.encryption == "none":
         from .disk_restore import _open_artifact, _verify_stored_artifact
         try:

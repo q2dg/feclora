@@ -1,4 +1,5 @@
 import base64
+from contextlib import contextmanager
 import hashlib
 import io
 import json
@@ -271,6 +272,36 @@ class ImageBrowserTests(unittest.TestCase):
             with self.assertRaisesRegex(image_browser.ImageBrowserError, "external backing"):
                 image_browser._qcow2_info(self.image_path, 4096)
 
+
+    def test_prepares_qcow2_partition_as_verified_raw_for_browsing(self):
+        manifest = image_browser.ImageManifest.from_dict({
+            "schema_version": 1, "image_id": "partition-qcow2", "image_type": "partition",
+            "source_size_bytes": 4096, "logical_sector_size": 512, "partition_table": "none",
+            "artifacts": [{
+                "filename": "partition.qcow2", "role": "partition-image",
+                "format": "qcow2", "compression": "none", "size_bytes": 100,
+                "sha256": "a" * 64, "partition_id": "sda1", "filesystem": "ext4",
+            }],
+        })
+        artifact = manifest.artifacts[0]
+        (self.repository / artifact.filename).write_bytes(b"qcow2")
+        temporary = self.repository / "private"
+        temporary.mkdir()
+        raw = temporary / "partition.raw"
+        raw.write_bytes(b"x" * 4096)
+
+        @contextmanager
+        def verified_stream(*_args, **_kwargs):
+            yield io.BytesIO(b"authenticated qcow2")
+
+        with patch("feclora.storage.disk_restore._verified_artifact_stream", verified_stream), \
+             patch("feclora.storage.partition_restore._qcow2_to_raw_temp", return_value=(str(raw), 4096)) as convert:
+            prepared, image_format = image_browser._prepare_partition_image(
+                manifest, self.repository, temporary, None, artifact=artifact,
+            )
+        self.assertEqual(prepared, raw)
+        self.assertEqual(image_format, "raw")
+        convert.assert_called_once()
 
     def test_browses_standalone_raw_partition_without_partition_table(self):
         manifest = {

@@ -77,7 +77,7 @@ class PartitionImageCaptureTests(unittest.TestCase):
         payload = b"qcow2 partition container"
         with tempfile.TemporaryDirectory() as directory:
             def runner(command, **kwargs):
-                return SimpleNamespace(stdout="4096 512 part ext4\\n")
+                return SimpleNamespace(stdout="4096 512 part ext4\n")
             def convert(source, output, **kwargs):
                 self.assertEqual(source, "/dev/fake1")
                 with open(output, "wb") as stream:
@@ -108,7 +108,7 @@ class PartitionImageCaptureTests(unittest.TestCase):
         payload = b"qcow2 partition container"
         with tempfile.TemporaryDirectory() as directory:
             def runner(command, **kwargs):
-                return SimpleNamespace(stdout="4096 512 part ext4\\n")
+                return SimpleNamespace(stdout="4096 512 part ext4\n")
             def convert(_source, output, **kwargs):
                 with open(output, "wb") as stream:
                     stream.write(payload)
@@ -120,7 +120,7 @@ class PartitionImageCaptureTests(unittest.TestCase):
                 return replace(
                     artifact, filename=os.path.basename(encrypted_path),
                     size_bytes=os.path.getsize(encrypted_path),
-                    sha256=hashlib.sha256(open(encrypted_path, "rb").read()).hexdigest(),
+                    sha256=hashlib.sha256(Path(encrypted_path).read_bytes()).hexdigest(),
                     encryption="age",
                 )
             with patch(

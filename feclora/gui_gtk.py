@@ -5455,7 +5455,7 @@ class FecloraGTK:
         self.capture_passphrase_toggle_row.set_visible(passphrase_encryption_visible)
         self.capture_passphrase_row.set_visible(passphrase_encryption_visible and self.capture_passphrase_toggle.get_active())
         # A passphrase is scoped to the current disk/partition capture. Clear it
-        # when leaving capture mode or when switching disk output format.
+        # when leaving capture mode.
         if operation_id not in {"capture_disk", "capture_partition"}:
             self.capture_passphrase.set_text("")
         self.capture_image_id_label.set_title(self.tr("cap_stream_id_title") if operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"} else self.tr("cap_recovery_job_id_title") if operation_id == "finalize_recovery" else self.tr("cap_recovery_id_title") if operation_id == "recover_disk" else self.tr("cap_image_id_title"))
