@@ -1849,67 +1849,6 @@ msgstr "Översikt"
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr "Systemstatus, rollkonfiguration och lokala tjänster."
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr ". Kontrollerar förlopp…"
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr "Välj ett giltigt målargiv."
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr "Begär P2V-export från S3…"
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr "Välj ett giltigt filarkiv."
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr "Ange giltiga ID:n för källans QCOW2-avbildning och den nya avbildningen."
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr "Begär P2V-import…"
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr "Ange ett giltigt äldre QCOW2-avbildnings-ID."
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr "P2V-åtgärd accepterad: "
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr "Den returnerade statusen matchar inte åtgärden "
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr "P2V-åtgärd "
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr "P2V-åtgärd "
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr "Kunde inte hämta P2V-förloppet; behåller åtgärds-ID "
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr "; försöker igen."
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr "Välj ett skrivbart S3-källarkiv."
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr "Kunde inte starta P2V-åtgärden: "
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr "Sökväg eller URL"
@@ -2473,11 +2412,6 @@ msgstr "Uppdatera historik"
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr "Uppdatera inventering"
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr "Uppdatera mottagare"
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr "Uppdatera status"
@@ -2833,11 +2767,6 @@ msgstr "Exportera"
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr "QCOW2-avbildning att exportera"
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr "Exportera äldre P2V-paket från S3"
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr "S3-källarkiv för export"
@@ -2865,11 +2794,6 @@ msgstr "Importera"
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr "Importera autentiseringsuppgift"
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr "Importera äldre P2V-paket"
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr "Källarkiv för import"
@@ -2893,15 +2817,6 @@ msgstr "Skyddad known_hosts"
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr "Välj known_hosts…"
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr "Kompatibilitet med äldre P2V"
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr "Importera äldre QCOW2-paket från ett filarkiv; exportera äldre paket från S3."
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr "Äldre QCOW2-identifierare"
@@ -2945,11 +2860,6 @@ msgstr "Nytt Feclora-avbildnings-ID"
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr "Mål (valfritt; tomt = lokalt arkiv)"
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr "P2V-resultat"
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr "Behörigheter"
@@ -2993,11 +2903,6 @@ msgstr "Skrivskyddat"
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr "Montera skrivskyddat"
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr "Återställer P2V-spårning "
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr "Uppdatera arkiv"
@@ -3313,11 +3218,6 @@ msgstr "Serveradministration, TLS, PXE, publicering/återkallande av svar och ha
 #. English source: Server administration error:
 msgid "server_admin_error"
 msgstr "Serveradministrationsfel:"
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr "Ange den skyddade exportkatalogen."
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr "Tillgänglighet för rollerna Server och Klient."
@@ -3341,11 +3241,6 @@ msgstr "Servergränssnitt"
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr "Läser in gränssnitt…"
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr "Servermottagare"
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr "Välj ett aktivt gränssnitt/en aktiv adress…"
@@ -3757,11 +3652,6 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
-
-#. English source: Convert a physical disk to QCOW2 (P2V)
-msgid "quick_p2v"
-msgstr "Convert a physical disk to QCOW2 (P2V)"
-
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
@@ -3793,11 +3683,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-
-#. English source: P2V conversion
-msgid "workflow_family_p2v"
-msgstr "P2V conversion"
-
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"

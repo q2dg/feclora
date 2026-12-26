@@ -1849,67 +1849,6 @@ msgstr "개요"
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr "시스템 상태, 역할 구성 및 로컬 서비스."
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr ". 진행률 확인 중…"
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr "유효한 대상 저장소를 선택하세요."
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr "S3에서 P2V 내보내기 요청 중…"
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr "유효한 파일 저장소를 선택하세요."
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr "원본 QCOW2 이미지와 새 이미지의 유효한 ID를 입력하세요."
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr "P2V 가져오기 요청 중…"
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr "기존 QCOW2 이미지의 유효한 ID를 입력하세요."
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr "P2V 작업이 승인되었습니다: "
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr "반환된 상태가 다음 작업과 일치하지 않습니다: "
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr "P2V 작업 "
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr "P2V 작업 종료 "
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr "P2V 진행률을 조회할 수 없습니다. 작업 ID 유지 "
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr "; 다시 시도합니다."
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr "쓰기 가능한 S3 원본 저장소를 선택하세요."
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr "P2V 작업을 시작할 수 없습니다: "
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr "경로 또는 URL"
@@ -2473,11 +2412,6 @@ msgstr "기록 새로 고침"
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr "인벤토리 새로 고침"
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr "수신자 새로 고침"
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr "상태 새로 고침"
@@ -2833,11 +2767,6 @@ msgstr "내보내기"
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr "내보낼 QCOW2 이미지"
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr "S3에서 레거시 P2V 번들 내보내기"
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr "내보낼 원본 S3 저장소"
@@ -2865,11 +2794,6 @@ msgstr "가져오기"
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr "자격 증명 가져오기"
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr "레거시 P2V 번들 가져오기"
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr "가져올 원본 저장소"
@@ -2893,15 +2817,6 @@ msgstr "보호된 known_hosts"
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr "known_hosts 선택…"
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr "레거시 P2V 호환성"
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr "파일 저장소에서 레거시 QCOW2 번들을 가져오고 S3에서 레거시 번들을 내보냅니다."
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr "레거시 QCOW2 ID"
@@ -2945,11 +2860,6 @@ msgstr "새 Feclora 이미지 ID"
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr "대상(선택 사항; 비워 두면 로컬 저장소)"
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr "P2V 결과"
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr "권한"
@@ -2993,11 +2903,6 @@ msgstr "읽기 전용"
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr "읽기 전용 마운트"
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr "P2V 추적 복구 중 "
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr "저장소 새로 고침"
@@ -3313,11 +3218,6 @@ msgstr "서버 관리, TLS, PXE, 응답 게시/취소 및 age 수신자 관리."
 #. English source: Server administration error:
 msgid "server_admin_error"
 msgstr "서버 관리 오류:"
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr "보호된 내보내기 디렉터리를 입력하세요."
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr "Server 및 Client 역할의 사용 가능 여부."
@@ -3341,11 +3241,6 @@ msgstr "서버 인터페이스"
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr "인터페이스를 불러오는 중…"
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr "서버 수신자"
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr "활성 인터페이스/주소 선택…"
@@ -3757,11 +3652,6 @@ msgstr "Create a disk image"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "Restore a disk image"
-
-#. English source: Convert a physical disk to QCOW2 (P2V)
-msgid "quick_p2v"
-msgstr "Convert a physical disk to QCOW2 (P2V)"
-
 #. English source: Recover individual files
 msgid "quick_recover_files"
 msgstr "Recover individual files"
@@ -3793,11 +3683,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-
-#. English source: P2V conversion
-msgid "workflow_family_p2v"
-msgstr "P2V conversion"
-
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"
