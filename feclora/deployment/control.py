@@ -1493,6 +1493,10 @@ def join_deployment(
             except Exception:
                 operation_passphrase[:] = b"\x00" * len(operation_passphrase)
                 raise
+        if job.operation in {"save", "restore"} and operation_passphrase is None:
+            raise DeploymentControlError(
+                "Server did not deliver the mandatory coordinator age passphrase before START"
+            )
         if start.get("type") == "cancel":
             if set(start) != {"type", "job_id"} or start.get("job_id") != job.job_id:
                 raise DeploymentControlError("server cancellation is not bound to this job")
