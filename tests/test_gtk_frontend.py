@@ -349,7 +349,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertLess(assignments[0].lineno, submit_calls[0].lineno)
         self.assertIn('capture_passphrase = ""', method)
         capture_mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
-        self.assertIn('if operation_id not in {"capture_disk", "capture_partition"}:', capture_mode)
+        self.assertIn("if not passphrase_encryption_visible:", capture_mode)
         self.assertIn('self.capture_passphrase.set_text("")', capture_mode)
 
 
@@ -1751,7 +1751,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_raw_disk_capture_supports_one_shot_age_passphrase_delivery(self):
         self.assertIn("self.capture_passphrase = Gtk.PasswordEntry()", self.source)
         self.assertIn('"provide_capture_passphrase"', self.source)
-        self.assertIn('params["encrypt_passphrase"] = True', self.source)
+        self.assertIn('params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition"} else "decrypt_passphrase"] = True', self.source)
         self.assertIn("self.capture_passphrase.set_text(\"\")", self.source)
         self.assertIn("self._capture_passphrase_failed", self.source)
 
@@ -1953,7 +1953,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('and self.capture_passphrase_toggle.get_active():', start)
         self.assertIn('elif operation_id == "capture_partition":', start)
         self.assertIn('"encrypt": self.capture_encrypt.get_active() or passphrase_encryption', start)
-        self.assertIn('params["encrypt_passphrase"] = True', start)
+        self.assertIn('params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition"} else "decrypt_passphrase"] = True', start)
         self.assertIn("capture_passphrase = self.capture_passphrase.get_text()", start)
 
     def test_operation_catalog_covers_english_spanish_and_catalan(self):
