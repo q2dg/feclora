@@ -127,7 +127,7 @@ def capture_qcow2_disk(
             stream.write(manifest.to_json())
             stream.flush()
             os.fsync(stream.fileno())
-        publish_image_set(repo, stage, names)
+        publish_image_set(repo, stage, [artifact.filename for artifact in artifacts] + [names[2]])
         return manifest
     except (P2VError, OSError, ValueError) as exc:
         raise QCOW2CaptureError(f"QCOW2 disk capture failed: {exc}") from exc
