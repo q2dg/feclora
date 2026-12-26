@@ -8,6 +8,8 @@ each session with the MAC address reported by the Client and checks it against
 the active job's selected MAC list. Each Client performs local
 device checks, and the Server operator explicitly ARMs the complete READY set.
 
+**Encryption status:** modern schema-v1 Client runtime paths currently decrypt age-encrypted artifacts with locally provisioned age identity files. They do not consume the one-time passphrase used by the legacy schema-v2 whole-disk PXE adapter. This is a known mismatch with Feclora's passphrase-only operator contract; see [Image encryption](IMAGE-ENCRYPTION.md).
+
 ## Example: multi-Client restore with stable target bindings
 
 ~~~json

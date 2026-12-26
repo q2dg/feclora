@@ -46,7 +46,7 @@ A Client failure does not cancel the other transfers. PXE is only an optional
 Live boot transport; answer discovery also works from ISO/USB through DHCP
 option 224. The Server uses the selected restore transport: a per-Client unicast stream or one shared UDPcast multicast stream.
 
-The GTK PXE panel can generate this JSON, let the operator review and save it, or import a JSON document from local upload, HTTP(S), a configured remote repository, or SCP. The ISO/Client deployment panel can import the same schema-v1 document from a local file, HTTP(S), a mounted and verified repository, S3, or SCP through saved SSH credentials. Both import paths validate the document with `DeploymentJob.from_dict()` before the operator reviews and creates or publishes the job. The legacy schema-v2 PXE answer remains readable for compatibility and retains its original local unicast restore path. New schema-v1 PXE jobs use the shared Server-authenticated deployment control plane and support whole-disk or partition unicast/multicast restore. Disk bindings use WWN/serial; partition bindings use the parent disk WWN/serial plus PARTUUID. All clients fetch the same published JSON; `target_bindings` is a shared MAC-to-stable-target map, not a set of per-client answer files.
+The current four-page GTK navigation exposes the Remote Jobs builder/import editor, but it does not expose PXE profile validation/start/stop or HTTP answer publication/revocation. The older GTK Server/PXE panel implementation remains in source but is not routable; do not treat it as an available GUI workflow. The Remote Jobs editor can create/import schema-v1 DeploymentJobs, but it does not publish them as HTTP answers. The backend API still provides the PXE service and answer actions, so the guided GUI workflow is incomplete. The legacy schema-v2 PXE answer remains readable for compatibility and retains its original local whole-disk restore path. New schema-v1 PXE jobs use the shared Server-authenticated deployment control plane and support whole-disk or partition unicast/multicast restore. Disk bindings use WWN/serial; partition bindings use the parent disk WWN/serial plus PARTUUID. All clients fetch the same published JSON; `target_bindings` is a shared MAC-to-stable-target map, not a set of per-client answer files. The legacy schema-v2 PXE answer remains readable for compatibility and retains its original local unicast restore path. New schema-v1 PXE jobs use the shared Server-authenticated deployment control plane and support whole-disk or partition unicast/multicast restore. Disk bindings use WWN/serial; partition bindings use the parent disk WWN/serial plus PARTUUID. All clients fetch the same published JSON; `target_bindings` is a shared MAC-to-stable-target map, not a set of per-client answer files.
 
 The Feclora PXE Server is the single deployment component containing DHCP,
 Caddy and the services needed to distribute Live boot assets and publish
@@ -68,15 +68,11 @@ validator and restore client. The Live service checks the NetworkManager
 DHCPv4 lease for option 224 on ISO boots and otherwise leaves interactive
 boots unchanged.
 
-No per-Client identity medium or credential provisioning is required. The
-PXE admission ledger records reported MAC addresses for operational selection
-and limits only.
+No per-Client identity medium is required for PXE admission; the admission ledger records reported MAC addresses for operational selection and limits only. This does not mean encrypted modern schema-v1 deployment artifacts are identity-free: the current Client runtime still uses locally provisioned age identity files, which is not compliant with the passphrase-only operator contract.
 
 ## Deployment preparation
 
-The GTK Server setup accepts a prewritten JSON answer from three
-sources: a local file upload, an HTTP/HTTPS URL, or a path inside an already
-configured image repository. For HTTP/HTTPS, the Server downloads the document
+The former GTK Server setup form accepted a prewritten JSON answer from a local file, HTTP/HTTPS URL, configured repository path or SCP source. That form is not reachable from the current operator navigation. The same source-handling and validation contracts remain in the privileged backend API, but there is no active guided GTK publication form. For HTTP/HTTPS, the Server downloads the document
 directly, verifies TLS certificates, rejects redirects and embedded URL
 credentials, and enforces the 64 KiB limit. For SSHFS/SFTP, NFS and SMB/CIFS,
 the selected repository must already be mounted and identity-verified; the
@@ -129,21 +125,17 @@ ambiguous matches fail closed.
 ## Security boundary
 
 An answer file can authorize a destructive operation, so it must not be
-treated as harmless configuration. It is published only after administrator
-action through GTK, is scoped to one generated job UUID, and can currently
-be revoked explicitly from the same GTK form. A new PXE session clears
+treated as harmless configuration. It is published only through the privileged `publish_pxe_answer` backend action, is scoped to one generated job UUID, and can be revoked through `revoke_pxe_answer`. The old GTK controls are not routable from the current operator navigation, so these operations do not yet have a guided UI flow. A new PXE session clears
 stale published answer directories. Successful explicit deployment-job
 cancellation revokes its answer. Answers do not expire automatically and can
 be reused until revoked or cleared by a new PXE session. Clients validate the
 schema and repository integrity metadata before any write. For this deployment, the operator explicitly chooses to trust the answer
 served by the configured HTTP server. This is an operational trust assumption,
 not cryptographic authenticity: an attacker able to modify HTTP traffic or the
-server's published file can alter the instructions. The answer is served over HTTP without cryptographic authenticity or transport-confidentiality protection. The workflow does not identify individual Clients; its admission ledger records reported MAC addresses for operational limits only. Optional age encryption protects image artifacts,
-not the answer JSON or HTTP transport.
+server's published file can alter the instructions. The answer is served over HTTP without cryptographic authenticity or transport-confidentiality protection. The workflow does not identify individual Clients; its admission ledger records reported MAC addresses for operational limits only. Current encrypted image paths still mix recipient/identity handling with a limited one-time passphrase path; this does not meet the passphrase-only contract. Age protects image artifacts, not the answer JSON or the deliberately HTTP-only PXE transport.
 
 The PXE Server can register the MAC address supplied by iPXE on the first
-unattended boot request. In GTK, the administrator may configure a maximum
-number of distinct MAC addresses, a serving-time deadline, or both. Both fields
+unattended boot request. The backend accepts a maximum number of distinct MAC addresses, a serving-time deadline, or both; the current operator GTK navigation does not expose those PXE admission controls. Both fields
 are empty by default: no client-count or time limit is imposed unless the
 administrator explicitly enters one. Repeated requests from a MAC already
 registered do not consume another client slot. When a configured client cap
@@ -212,15 +204,14 @@ image-set download path. The PXE Server never accesses these repositories.
       from the Live NetworkManager lease on ISO boots.
 - [x] Resolve the repository ID using the normal managed repository managers, unique WWN/serial target resolution,
       pre-write identity revalidation and existing whole-disk restore engine.
-- [x] Add one GTK JSON answer-file upload control; the repository ID is
-      taken directly from the JSON document.
+- [ ] Rehome the existing JSON answer-file upload/publication control into the active Remote Jobs workflow; the old Server/PXE GTK control is unreachable.
 - [x] Validate and atomically publish/revoke job-scoped JSON files through Caddy.
 - [x] Register unique iPXE MAC addresses in a persistent Server-side admission ledger; enforce configurable distinct-client and/or elapsed-time limits, and deny direct static access to the boot script.
 - [x] Clear stale answer files and handoff scripts when a new PXE session starts.
 - [x] Keep answer files reusable; explicit revocation and stale-session cleanup remain available. Successful deployment-job cancellation revokes its published answer.
 - [x] Connect the normal SSHFS, NFS, SMB/CIFS and S3 repository managers to the shared whole-disk restore engine.
-- [x] Support age symmetric decryption with one-shot GTK passphrase handoff on the Live client.
-- [x] Support symmetric age passphrase encryption for whole-disk capture through GTK; partition and logical-volume capture remain recipient-based.
+- [ ] Expose the existing one-shot PXE passphrase handoff in the active PXE Live workflow; backend status/provide actions exist, but the GTK controls remain on the unreachable Server/PXE page.
+- [ ] Complete the passphrase-only migration across capture and restore. Current GTK still exposes recipient-based encryption for partition/LV/Stratis/Btrfs paths; passphrase capture is limited to whole-disk RAW/bundle and the normal restore/modern remote paths do not consume it.
 - [x] Implement exact whole-disk target resolution, pre-write revalidation and
       execution through the existing verified whole-disk restore engine.
 - [ ] Execute the automated repository-manager integration tests and add Live acceptance coverage for private credentials, provider mount failures and interrupted restore cleanup.

@@ -8,7 +8,7 @@ title: Restore profiles
 
 ![Illustrative restore-profile authorization workflow]({{ '/assets/mockups/restore-profile.svg' | relative_url }})
 
-*Illustrative mockup — not a screenshot. The GTK profile flow requires a persistent filesystem repository and a single-use authorization.*
+*Illustrative mockup — not a screenshot. The former GTK profile flow required a persistent filesystem repository and a single-use authorization; that page is not reachable from the current four-page operator navigation.*
 
 A restore profile records repeatable operator choices without embedding private keys or bypassing the storage safety checks in the restore engine.
 
@@ -58,7 +58,7 @@ workflow exposes this operation. No LV/VG/PV creation, resizing, activation or
 LVM metadata restoration is performed. Deployment-job LV restore remains
 pending.
 
-The profile model and unattended disk/partition executor are implemented in `feclora/storage/restore_profile.py` and `feclora/storage/profile_executor.py`. They strictly validate schema fields, reject duplicate JSON keys and path traversal, match whole disks by WWN/serial or partitions by parent WWN/serial plus PARTUUID, enforce root-owned local authorization and atomically consume single-use authorization immediately before the first write. Partition profiles require an existing destination partition; they do not create or resize partitions. Both paths use the normal verified disk or partition restore engine. GTK now creates, lists and explicitly executes single-use profiles through the durable local-operation worker. Profile files, the replay ledger and the operation audit are stored on the selected mounted persistent filesystem repository; root-overlay, root-filesystem and S3 storage are rejected. The boot-time systemd service remains disabled by default. Proportional layout execution remains unsupported for profiles.
+The backend profile model and unattended disk/partition executor are implemented in `feclora/storage/restore_profile.py` and `feclora/storage/profile_executor.py`. The former GTK profile-management page is not routable in the current operator navigation; there is no active guided GTK profile authoring/execution flow. They strictly validate schema fields, reject duplicate JSON keys and path traversal, match whole disks by WWN/serial or partitions by parent WWN/serial plus PARTUUID, enforce root-owned local authorization and atomically consume single-use authorization immediately before the first write. Partition profiles require an existing destination partition; they do not create or resize partitions. Both paths use the normal verified disk or partition restore engine. The legacy GTK page created, listed and explicitly executed single-use profiles through the durable local-operation worker; that page is no longer reachable from the current navigation. The backend model, executor and CLI remain. Profile files, the replay ledger and the operation audit are stored on the selected mounted persistent filesystem repository; root-overlay, root-filesystem and S3 storage are rejected. The boot-time systemd service remains disabled by default. Proportional layout execution remains unsupported for profiles.
 
 ## Running an unattended disk or partition restore
 
@@ -98,7 +98,7 @@ mkdir -p /mnt/restore-media/{profiles,trust,images,audit}
 
 Create the profile as root in a root-owned directory that is not writable by group or other users. The profile is stored with mode 0600.
 
-For images encrypted with the optional age integration, additionally pass `--age-identity` with a protected
+For images encrypted with the current legacy recipient/identity integration (not the intended passphrase-only contract), additionally pass `--age-identity` with a protected
 identity file supplied outside the profile. Use a Linux filesystem with POSIX ownership, permissions, locking and hard-link support (for example ext4, XFS or Btrfs); FAT/exFAT volumes may not provide the required semantics. The standalone CLI currently verifies that its consumption ledger and operation journal reside on a dedicated persistent mounted filesystem (not the Live overlay, tmpfs or root filesystem). This CLI constraint does not define the PXE architecture: PXE jobs use the Server's session-scoped journal and never require a persistent Client Live filesystem. For disk profiles it rechecks the WWN and serial; for partition profiles it rechecks the parent WWN/serial and PARTUUID immediately before writing, after artifact and target preflight. It atomically consumes
 the profile ID in the durable ledger at that same pre-write boundary. A consumed profile cannot be replayed from the same persistent
 ledger, including after a reboot, interrupted or failed write. If the ledger
@@ -107,9 +107,9 @@ before the disk write. The disk restore still performs its own
 artifact verification, target safety checks, exact confirmation gate,
 streaming write and read-back SHA-256 verification.
 
-The current unattended executor requires root-owned profile and parent-directory permissions and supports whole-disk images with the
+The current unattended executor requires root-owned profile and parent-directory permissions and supports matching whole-disk and partition images with the
 `preserve` layout policy. It rejects `proportional` rather than silently
-pretending to resize partitions. The GTK Restore profiles tab requires a mounted, verified, writable filesystem repository. It stores profiles in `.feclora/restore-profiles` and creates the replay ledger and operation journal in `.feclora/restore-audit` on that same persistent mount. It rejects local root-overlay storage and S3. The operator must type the exact `ERASE /dev/...` phrase to submit execution; the durable worker locks the selected target, the profile executor rechecks the WWN/serial binding and expiry, and the profile ID is atomically consumed immediately before the first write. A consumed profile is displayed as consumed and cannot be replayed from that repository ledger. The boot-time systemd service is not enabled by GTK and remains disabled by default. This standalone profile executor is not used by the PXE fleet workflow. The identity-free PXE answer workflow uses a shared JSON answer and WWN/serial target binding; it does not enroll or identify individual Clients. Automatic startup for this standalone profile executor remains disabled by default; an operator must explicitly configure it after mounting persistent profile, image and audit storage.
+pretending to resize partitions. The former GTK Restore profiles tab required a mounted, verified, writable filesystem repository; it is not part of the current operator navigation. It stores profiles in `.feclora/restore-profiles` and creates the replay ledger and operation journal in `.feclora/restore-audit` on that same persistent mount. It rejects local root-overlay storage and S3. The operator must type the exact `ERASE /dev/...` phrase to submit execution; the durable worker locks the selected target, the profile executor rechecks the WWN/serial binding and expiry, and the profile ID is atomically consumed immediately before the first write. A consumed profile is displayed as consumed and cannot be replayed from that repository ledger. The boot-time systemd service is not enabled by GTK and remains disabled by default. This standalone profile executor is not used by the PXE fleet workflow. The PXE answer workflow does not enroll or cryptographically identify individual Clients; admission uses reported MAC addresses. Encrypted artifacts in the modern schema-v1 Client runtime still rely on locally provisioned age identity files, which is not the intended passphrase-only contract. Automatic startup for this standalone profile executor remains disabled by default; an operator must explicitly configure it after mounting persistent profile, image and audit storage.
 
 
 ## Optional boot-time execution
@@ -154,7 +154,7 @@ before writing. Disable the unit after the intended deployment if repeated
 boot attempts are not wanted.
 
 
-## GTK profile authoring
+## Legacy GTK profile authoring (not currently reachable)
 
 Open **Restore profiles** in GTK and select a mounted, verified,
 writable filesystem repository. The repository must be backed by a dedicated

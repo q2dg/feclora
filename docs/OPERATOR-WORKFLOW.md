@@ -41,10 +41,10 @@ The main task screen exposes Live-to-Live clone and opens the remote clone opera
 | Physical disk to QCOW2 (P2V) | `Create image → Capture disk → QCOW2` creates a manifest-backed image through the canonical image pipeline | Legacy `.p2v.json` sidecars remain inventory-compatible but are no longer produced; QCOW2 does not currently support age encryption or outer compression |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
 | Remote disk/partition restore to one or multiple Live nodes | Implemented through one coordinated job using unicast or multicast | Per-client target selection/binding and readiness remain mandatory; multicast is UDPcast restore-only; transport is independent of ISO/PXE boot |
-| Unattended remote disk/partition restore | Implemented for schema-v1 shared HTTP(S) answer documents | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding |
-| Unattended local restore | Local restore profiles support unattended whole-disk and partition restore from matching RAW manifests | This is a root-owned local profile with stable disk identity (WWN/serial) and PARTUUID binding for partitions, not an HTTP answer URL; proportional-layout restore is not supported by this executor |
+| Unattended remote disk/partition restore | Backend supports schema-v1 shared HTTP(S) answer documents and coordinated disk/partition restore | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding. The active GTK Remote Jobs page does not start PXE services or publish/revoke the answer; the guided GUI flow is incomplete |
+| Unattended local restore | Backend profile model/executor support single-use disk and partition restore; profile management is not exposed in current GTK navigation | Partition profiles bind parent disk WWN/serial plus PARTUUID and require an existing destination partition; proportional-layout restore is not supported by the profile executor |
 | Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and standalone RAW/Partclone partition-image manifests | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
-| Optional age encryption on image creation | Implemented for compatible RAW and Partclone artifacts, including supported disk bundles and partition images | QCOW2 currently cannot be age-encrypted; this is a capability gap against the requested all-format age option. Private identities never belong in an answer file |
+| Optional age encryption on image creation | Current implementation is not passphrase-only: recipient-based controls remain for disk/partition/LVM/Stratis/Btrfs capture; one-time passphrase is limited to whole-disk RAW/bundle capture | The normal local restore API does not accept the passphrase; modern remote deployment, image browsing/extraction and several restore paths still use identities. QCOW2 remains unencrypted. See IMAGE-ENCRYPTION.md |
 
 This table describes existing implementation, not hardware acceptance. A GTK
 control is enabled only where the corresponding API/backend contract exists;
@@ -93,7 +93,7 @@ Show this stage whenever an operation crosses Live nodes or uses a remote servic
 - Apply NetworkManager changes with its timed rollback checkpoint. If activation or verification fails, roll back and keep the operation blocked. Do not persist these settings beyond the disposable Live session unless a workflow explicitly requires otherwise.
 - Display a per-node network status (configured, address acquired, reachable, failed) and the exact interface/address used. Do not expose unrelated host/network administration controls.
 
-This stage reuses the guarded NetworkManager IPv4 apply/rollback backend, but the current discovery/UI path is not yet sufficient for first-time setup: it lists active profiles and interfaces that already have a usable IPv4 address. Before this stage can be enabled, discovery must also expose eligible interfaces and compatible profiles that have no current IPv4 lease/address, without weakening device/profile binding checks. The existing network administration page is not the operator workflow; the shared assistant must call the backend through a narrowly scoped operation contract.
+The current discovery/UI path exposes eligible non-loopback interfaces even without an IPv4 address and lists compatible NetworkManager profiles even when inactive or not yet bound to a device. The contextual setup block is always available in Remote Jobs and is loaded lazily in Operations and Images when a remote or S3 repository is selected. Each Live configures only its own interface; the coordinator never changes a peer remotely. DHCP/static apply uses the guarded NetworkManager rollback checkpoint. Multicast restore additionally validates multicast capability and verifies receiver datagram delivery before arming destructive work.
 
 ### Step 3 — Source and destination
 
@@ -218,33 +218,19 @@ first have an explicit backend/API schema.
 
 ## Implementation sequence
 
-1. Consolidate the existing selector into the four task families above; place
-   QCOW2/P2V under Create image and keep advanced/admin operations out of the
-   primary task list.
+1. Completed: the primary navigation exposes the four operator task families and keeps QCOW2/P2V within Create image. No administrative page is routable. The old administrative implementations remain dead code; the required PXE answer controls must be rehomed before that code can be removed safely.
 2. Keep local disk/partition cloning and sequential disk-to-many cloning on
    the existing engines; make topology and target count explicit in the flow.
 3. Route remote disk/partition cloning through the existing Server/Client
    contracts, with local source/target approval and clear unicast limits.
-4. Keep Create image source scope, repository, format, compression and age
-   options together. Retire the duplicate P2V sidecar capture only after its
-   remaining import/export consumers are accounted for.
+4. Completed: Create image uses the canonical manifest-backed QCOW2 path; the duplicate `capture_p2v` writer and S3 publication path are retired. Legacy sidecars are inventory-only. The passphrase-only encryption migration remains open.
 5. Close the QCOW2 age-encryption gap if the selected artifact pipeline can
    support it without creating a second encryption mechanism.
-6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended
-   choices explicit; remote schema-v1 answers support disk and existing-partition
-   targets, while local unattended profiles currently cover whole disks only.
+6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. Backend schema-v1 shared answers and the local profile executor both support disk and existing-partition targets; the local profile-management GTK page is not routable, and PXE answer publication is not exposed in the active Remote Jobs workflow.
 7. Keep file recovery in the Images workflow; whole-disk and standalone
    partition-image browsing are already implemented. Add no duplicate browser.
-8. Extend NetworkManager discovery to handle eligible interfaces/profiles without
-   an existing IPv4 address, then extract profile selection and guarded IPv4
-   apply/rollback into a shared operation preflight used by remote clone,
-   remote image capture, single/multi-node restore and PXE workflows. Keep peer
-   configuration local to each Live node; never imply that the coordinator can
-   reconfigure a remote peer through the current job schema.
-9. Add automated coverage for the network preflight state machine, DHCP/static
-   validation, rollback failures, per-node readiness and multicast-specific
-   checks. Real ISO, firmware, hardware and multi-host network acceptance
-   remains owner-run.
+8. Completed for the current operator paths: `network_devices` exposes non-loopback links without requiring an IPv4 address; compatible inactive/unbound profiles are selectable. The local network setup component is shown in Remote Jobs and conditionally in Operations/Images for remote or S3 repositories. Each Live configures itself; the coordinator cannot reconfigure a peer.
+9. Completed in software: automated tests cover interface/profile discovery, DHCP/static validation, rollback handling, remote readiness, multicast interface checks and receive-probe gating. Real ISO, firmware, hardware and multi-host network acceptance remains owner-run.
 
 ## Acceptance criteria
 

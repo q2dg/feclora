@@ -1,39 +1,38 @@
-# Image encryption and integrity
+# Image encryption
 
-Image integrity is checked with the SHA-256 digest and byte count recorded for every artifact in the manifest. Repository access controls and authenticated transport provide the trust boundary.
+## Required operator contract
 
-## Optional age encryption
+The intended operator-facing contract is **age symmetric encryption with a one-time passphrase only**. Feclora must not require recipient inventories, private age identity files, or key-distribution workflows. A passphrase must be delivered through a short-lived, operation-scoped channel and must never be stored in an image manifest, deployment answer, durable operation definition, command line or environment variable.
 
-Artifact encryption is optional and uses the upstream `age` tools. Feclora does not implement cryptographic primitives or key derivation.
+## Current implementation gap
 
-- The capture workflow can encrypt each completed artifact to the configured age recipient set.
-- The manifest records which artifacts use age encryption.
-- Restore and verification require an age identity only when at least one selected artifact is encrypted.
-- Private age identities must remain in protected local storage; they are never embedded in an image, manifest, job record or browser request.
-- A missing age executable or recipient inventory blocks only an operation that explicitly selects age encryption. Ordinary unencrypted capture and restore remain available.
+The current source tree does **not** yet satisfy that contract end to end:
+
+| Workflow | Current implementation |
+|---|---|
+| Whole-disk RAW/bundle capture | GTK offers one-time passphrase encryption, but also still exposes a separate recipient-based age option. |
+| Partition, logical-volume, Stratis and Btrfs capture | The exposed age option uses configured recipients; these paths do not use the one-time passphrase flow. |
+| Local whole-disk restore | The low-level `disk_restore.py` engine accepts a passphrase, but the normal API/local-operation restore path does not accept or deliver it; that path still supplies an age identity file. |
+| Partition/LV/Stratis/Btrfs restore and proportional restore | Restore paths use age identity files; passphrase handling is not wired end to end. |
+| Shared schema-v1 remote deployment and multicast restore | Client runtime and deployment configuration use age identity files; they do not consume the one-time passphrase used by the legacy PXE adapter. |
+| Legacy schema-v2 PXE whole-disk restore | A one-shot passphrase handoff exists in the backend, but its GTK controls are on the unreachable legacy Server/PXE page. |
+| Image browsing, verification and file/partition extraction | Encrypted artifacts are handled through identity-based paths; passphrase entry is not integrated into the active Images workflow. |
+| Unattended local restore profiles | The profile executor accepts an age identity file supplied outside the profile; it does not accept a passphrase. |
+
+Consequently, a whole-disk image can be created with a passphrase through GTK but cannot currently be restored through the ordinary local restore workflow using that passphrase. Other capture/restore paths still expose or depend on recipients and identities. Do not describe the current implementation as passphrase-only or claim that every encrypted artifact can be restored by entering one passphrase.
+
+The operator contract in `OPERATOR-WORKFLOW.md` is the intended design. The code and the older recipient/identity documentation have not yet converged. The migration must cover capture, local restore, remote unicast/multicast, PXE, image verification, browsing, extraction and unattended profiles before recipient/identity support can be removed safely.
 
 ## Current format limits
 
-Age is applied to supported image artifacts, not to every container format. The current manifest-backed QCOW2 image path requires an uncompressed, unencrypted QCOW2 container. Legacy `.p2v.json` sidecar images, if encountered, are inventory-only compatibility entries and are not created by current capture workflows. This is a known capability gap against the goal of offering age protection for every image-creation format. Do not imply that a QCOW2 image is encrypted merely because the repository or transport is protected.
+The manifest-backed QCOW2 image path requires an uncompressed, unencrypted QCOW2 container. Legacy `.p2v.json` sidecar images, if encountered, are inventory-only compatibility entries and are not created by current capture workflows. QCOW2 is therefore not age-encrypted. Do not imply that a QCOW2 image is encrypted merely because the repository or transport is protected.
 
-## SHA-256 integrity checks
+## Integrity and storage
 
-For each artifact, the manifest records its stored byte count and SHA-256 digest. Feclora verifies these values during local image verification, TLS unicast image-set transfer and restore preflight. Compressed and age-encrypted artifacts are also decoded/authenticated as applicable before a destructive restore is allowed to proceed.
+For each manifest-backed artifact, Feclora records the encoded artifact size and SHA-256 digest. Verification checks the stored bytes before decoding and, where supported, validates the decompressed image size and format. Age authentication is an additional check for encrypted artifacts; it does not replace the manifest digest.
 
-A digest stored in the same manifest as the artifact is an integrity check, not an independent authenticity proof. The trust boundary therefore comes from the authenticated transport or the operator-controlled local repository:
+Private secrets must remain outside manifests, answer files, job records and repository metadata. Any eventual passphrase handoff must remain one-shot, scoped to the operation, held only in protected runtime storage, and cleared on completion, failure or cancellation.
 
-- Unicast deployment uses the Server-authenticated TLS control session.
-- Remote deployment uses the Server-authenticated TLS control session and unicast image transfer.
-- Local image repositories and unattended restore profiles rely on root-owned directories and protected file permissions.
+## Compatibility
 
-An attacker able to replace both a manifest and its artifacts in a trusted repository or transport endpoint can replace the image coherently. SHA-256 alone does not prevent that. Protect repository write access and the transport trust anchors accordingly.
-
-## Unattended restore profiles
-
-Unattended profiles are authorized by local filesystem policy. The profile and its containing directory must be root-owned; the profile must have mode 0600 and the directory must not be writable by group or other users. Profiles remain single-use, expire, bind to stable target identity and require post-write verification. The replay ledger must be on persistent storage.
-
-This policy assumes the local root account and boot environment are trusted. Profiles are intended for local use, not distribution across mutually untrusted systems.
-
-## Operational acceptance
-
-Unit tests cover digest mismatch, interrupted transfers, no-overwrite publication and age encryption/decryption paths. Operators must still perform the documented physical-device acceptance tests on their target Fedora Live environment.
+Existing recipient-encrypted images may still be encountered in configured repositories. The current compatibility paths rely on locally provisioned age identities. They are legacy behavior, not the intended operator contract; removing them requires an explicit migration or a decision to make those old images unsupported. Do not silently reinterpret recipient-encrypted artifacts as passphrase-encrypted.
