@@ -8,7 +8,7 @@ import stat
 import subprocess
 import tempfile
 from typing import Any, Callable, Mapping
-from .capture import CaptureCancelled, CaptureError, capture_partition
+from .capture import CaptureCancelled, CaptureError, capture_partition, _FILESYSTEM_TO_PARTCLONE
 from .capture_plan import CapturePlanError, plan_storage_capture
 from .image_manifest import ImageArtifact, ImageManifest, ManifestValidationError
 from .image_publication import ImagePublicationError, publish_image_set
@@ -174,7 +174,8 @@ def capture_partition_image(
             artifact = ImageArtifact(
                 filename=artifact_name, role="partition-image", format="qcow2",
                 compression="none", size_bytes=info.st_size, sha256=digest.hexdigest(),
-                partition_id=partition_id, filesystem=filesystem,
+                partition_id=partition_id,
+                filesystem=filesystem if filesystem in _FILESYSTEM_TO_PARTCLONE else None,
             )
         else:
             artifact = capture_partition(
