@@ -661,7 +661,6 @@ class APITests(unittest.TestCase):
                 "extract_partition_image", params, "operation-2"
             )
         self.assertTrue(result["encrypted"])
-        self.assertIsNone(extract.call_args.kwargs["age_identity_file"])
         self.assertEqual(extract.call_args.kwargs["age_passphrase"], "symmetric secret")
 
     def test_browse_image_is_exposed_as_read_only_action(self):
@@ -1343,8 +1342,7 @@ class APITests(unittest.TestCase):
         config = SimpleNamespace(
             host="192.0.2.10", port=9443,
             server_identity="URI:feclora-server", mac_address="52:54:00:12:34:56",
-            ca_file="/etc/feclora/pki/ca.crt", age_identity_file=None,
-            age_recipients_file=None,
+            ca_file="/etc/feclora/pki/ca.crt",
         )
         with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config), \
              patch("feclora.network.remote_clone_protocol.create_tls_context", return_value=object()), \
@@ -1484,7 +1482,6 @@ class APITests(unittest.TestCase):
         from pathlib import Path
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         config = SimpleNamespace(
-            age_recipients_file="/pki/recipients.txt",
         )
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -1905,9 +1902,7 @@ class APITests(unittest.TestCase):
             manifest = SimpleNamespace(
                 image_id="plain", image_type="disk", artifacts=[],
             )
-            client = SimpleNamespace(
-                age_identity_file=None,
-            )
+            client = SimpleNamespace()
             params = {
                 "image_id": "plain", "target": "/dev/sdb",
                 "confirmation": "ERASE /dev/sdb",
