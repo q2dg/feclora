@@ -134,7 +134,7 @@ The final implementation should keep one shared stepper and reusable selectors r
 
 ## TTY access
 
-The Kickstart currently masks getty on tty1 and tty2, then masks tty3–tty6. This does not match the stated product contract of a root maintenance terminal on tty2. Keep tty1 reserved for Weston/GTK; explicitly provide the intended root maintenance path on tty2 only; keep tty3–tty6 (and any additional local VTs) without login shells. Do not enable a general root autologin as a side effect of unmasking getty: decide and test the tty2 authentication policy explicitly. Add build-time checks that tty3+ cannot start getty/kmscon and that tty2 behaves as documented.
+The Kickstart now reserves tty1 for Weston/GTK, enables tty2 as the sole root maintenance console using an explicit agetty root autologin override, and masks getty on tty3–tty6. The root account password remains locked; tty2 autologin is an intentional physical-console policy for this disposable Live appliance, not a general remote login mechanism. kmscon is masked on tty1–tty6. Keep these boundaries explicit and test them in the boot image: tty1 must remain the GTK seat, tty2 must reach the root maintenance shell, and tty3+ must not expose login shells.
 
 ## Implementation order
 
