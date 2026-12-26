@@ -32,29 +32,23 @@ class SharedRestoreExecutionTests(unittest.TestCase):
             execute_restore(
                 "/repo/part.manifest.json", "/repo", "/dev/sda2",
                 target_type="partition", confirmation="ERASE /dev/sda2",
-                age_identity_file="/keys/client.age",
+                age_passphrase="symmetric secret",
             )
             execute_restore(
                 "/repo/lv.manifest.json", "/repo", "/dev/vg0/root",
                 target_type="logical_volume", confirmation="ERASE /dev/vg0/root",
             )
         partition.assert_called_once()
-        self.assertEqual(partition.call_args.kwargs["age_identity_file"], "/keys/client.age")
+        self.assertEqual(partition.call_args.kwargs["age_passphrase"], "symmetric secret")
         logical.assert_called_once()
         self.assertTrue(callable(logical.call_args.kwargs["inventory_provider"]))
 
-    def test_wrong_confirmation_and_conflicting_age_sources_fail_before_io(self):
+    def test_wrong_confirmation_fails_before_io(self):
         with patch("feclora.deployment.restore_execution.restore_disk") as restore:
             with self.assertRaisesRegex(RestoreExecutionError, "explicit local restore confirmation"):
                 execute_restore(
                     "/repo/image.manifest.json", "/repo", "/dev/sda",
                     target_type="disk", confirmation="ERASE /dev/sdb",
-                )
-            with self.assertRaisesRegex(RestoreExecutionError, "either an age identity"):
-                execute_restore(
-                    "/repo/image.manifest.json", "/repo", "/dev/sda",
-                    target_type="disk", confirmation="ERASE /dev/sda",
-                    age_identity_file="/keys/client.age", age_passphrase="secret",
                 )
         restore.assert_not_called()
 
