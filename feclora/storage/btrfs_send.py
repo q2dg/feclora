@@ -20,7 +20,7 @@ import uuid
 from typing import Callable, Mapping
 
 from .artifact_writer import write_artifact
-from .image_security import encrypt_artifact_with_passphrase, decrypt_artifact_stream_with_passphrase_to_temp, ImageSecurityError
+from .image_security import encrypt_artifact_with_passphrase, decrypt_artifact_stream_with_passphrase_to_temp, ImageSecurityError, preflight_image_security
 from .compression import ExternalDecompressionStream, CompressionError
 
 from .btrfs_send_manifest import BtrfsSendManifest, BtrfsSendManifestError
@@ -125,6 +125,11 @@ def capture_btrfs_subvolume(
     available = dict(executables or {})
     if compression not in {"none", "gzip", "xz", "zstd", "lz4"}:
         raise BtrfsSendError("unsupported Btrfs stream compression")
+    if age_passphrase is not None:
+        try:
+            preflight_image_security(age_executable=available.get("age"), age_passphrase=age_passphrase)
+        except ImageSecurityError as exc:
+            raise BtrfsSendError(f"Btrfs encryption preflight failed: {exc}") from exc
     btrfs = available.get("btrfs") or shutil.which("btrfs")
     if not btrfs:
         raise BtrfsSendError("btrfs-progs is required")
