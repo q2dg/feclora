@@ -109,7 +109,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_only_operator_workflow_pages_are_routable(self):
         select_page = ast.get_source_segment(self.source, self.methods["_select_page"])
-        self.assertIn("if page_id not in self.navigation_page_ids:", select_page)
+        self.assertIn('page_id == "server" and getattr(self, "_active_page", None) == "remote-jobs"', select_page)
+        self.assertIn('pxe_admin.connect("clicked", lambda _button: self._select_page(None, "server"))', remote_jobs)
         self.assertLess(
             select_page.index("if page_id not in self.navigation_page_ids:"),
             select_page.index("self._clear_page()"),
@@ -629,6 +630,639 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('status.get("certificate_status")', status)
         self.assertIn('Adw.ActionRow(title=name, subtitle=value)', status)
 
+from __future__ import annotations
+
+import ast
+import os
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class GTKFrontendStructureTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
+        cls.tree = ast.parse(cls.source)
+        cls.methods = {
+            node.name: node
+            for node in ast.walk(cls.tree)
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        }
+
+    def test_history_and_system_pages_use_translation_catalog(self):
+        history = ast.get_source_segment(self.source, self.methods["_history_page"])
+        refresh_history = ast.get_source_segment(self.source, self.methods["_refresh_history"])
+        show_history = ast.get_source_segment(self.source, self.methods["_show_history_rows"])
+        history_failed = ast.get_source_segment(self.source, self.methods["_history_failed"])
+        system = ast.get_source_segment(self.source, self.methods["_show_system_page"])
+        for key in ("history_query", "querying_records", "status", "refresh", "refresh_history",
+                    "inspection_errors", "inspection_hold", "affected_records"):
+            self.assertIn(f'self.tr("{key}")', history)
+        self.assertIn('self.tr("querying")', refresh_history)
+        for key in ("readable_records", "inspection_errors_count", "records"):
+            self.assertIn(f"self.tr('{key}')", show_history)
+        self.assertIn('self.tr("history_query_failed")', history_failed)
+        for key in ("system_description", "system_status", "system_read_only", "querying_system",
+                    "system_summary", "host_platform_services_certificates", "refresh",
+                    "refresh_status", "query_current_status", "system_details",
+                    "system_details_description"):
+            self.assertIn(f'self.tr("{key}")', system)
+
+    def test_history_and_system_catalog_entries_cover_english_spanish_and_catalan(self):
+        from feclora.ui_catalog import MESSAGES
+        required = {
+            "history_query", "querying_records", "status", "refresh", "refresh_history",
+            "inspection_errors", "inspection_hold", "affected_records", "querying",
+            "readable_records", "inspection_errors_count", "records", "history_query_failed",
+            "system_description", "system_status", "system_read_only", "querying_system",
+            "system_summary", "host_platform_services_certificates", "refresh_status",
+            "query_current_status", "system_details", "system_details_description",
+        }
+        for language in ("en", "es", "ca"):
+            with self.subTest(language=language):
+                self.assertTrue(required.issubset(MESSAGES[language]))
+
+    def test_frontend_loads_compiled_gettext_catalogs_with_dictionary_fallback(self):
+        self.assertIn("import gettext", self.source)
+        self.assertIn('locale_dir = Path(__file__).resolve().parent / "locale"', self.source)
+        self.assertIn('"feclora", localedir=str(locale_dir), languages=[code], fallback=True', self.source)
+        translate = ast.get_source_segment(self.source, self.methods["tr"])
+        self.assertIn('self._gettext.gettext(key)', translate)
+        self.assertIn('MESSAGES.get(self.language, MESSAGES["en"])', translate)
+        changed = ast.get_source_segment(self.source, self.methods["_language_changed"])
+        self.assertIn("self._gettext = self._load_gettext(self.language)", changed)
+
+    def test_language_selection_is_session_only_and_not_persisted(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        self.assertIn('self.language = session_preferences.get("language", "en")', init)
+        self.assertIn('Path("/run/feclora/session.json")', self.source)
+        self.assertNotIn("_load_language", self.source)
+        self.assertNotIn("_save_language", self.source)
+        self.assertNotIn("_language_path", self.source)
+        continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
+        self.assertNotIn("write_text", continue_method)
+        self.assertNotIn("save_language", continue_method)
+
+    def test_destructive_review_messages_are_translated_in_all_25_locales(self):
+        from feclora.ui_catalog import LANGUAGES
+
+        keys = (
+            "cap_operation_review_cancelled", "cap_review_operation",
+            "cap_review_source", "cap_review_image", "cap_review_destinations",
+            "cap_review_overwrite", "cap_review_destination",
+            "cap_review_warning", "cap_review_confirmation",
+        )
+        for _label, language in LANGUAGES:
+            content = (ROOT / "po" / f"{language}.po").read_text(encoding="utf-8")
+            for key in keys:
+                with self.subTest(language=language, key=key):
+                    needle = f'msgid "{key}"\nmsgstr "'
+                    self.assertEqual(content.count(needle), 1)
+                    translation = content.split(needle, 1)[1].split('"', 1)[0]
+                    self.assertTrue(translation.strip())
+
+    def test_frontend_uses_libadwaita_application_shell(self):
+        self.assertIn('gi.require_version("Adw", "1")', self.source)
+        self.assertIn("Adw.ApplicationWindow(application=application)", self.source)
+        self.assertIn("Adw.ToolbarView()", self.source)
+        self.assertIn("Adw.HeaderBar()", self.source)
+        self.assertIn("Adw.WindowTitle.new(title, subtitle)", self.source)
+        self.assertIn("Adw.Clamp()", self.source)
+        self.assertIn("Adw.ToastOverlay()", self.source)
+        self.assertIn("Adw.Toast.new(message)", self.source)
+        self.assertIn('app = Adw.Application(application_id="org.feclora.Appliance")', self.source)
+        self.assertNotIn("Gtk.ApplicationWindow(application=application)", self.source)
+
+    def test_only_operator_workflow_pages_are_routable(self):
+        select_page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertIn('page_id == "server" and getattr(self, "_active_page", None) == "remote-jobs"', select_page)
+        self.assertIn('pxe_admin.connect("clicked", lambda _button: self._select_page(None, "server"))', remote_jobs)
+        self.assertLess(
+            select_page.index("if page_id not in self.navigation_page_ids:"),
+            select_page.index("self._clear_page()"),
+        )
+
+    def test_navigation_uses_four_workflow_cards_and_contextual_home_button(self):
+        show = ast.get_source_segment(self.source, self.methods["_show_navigation"])
+        present = ast.get_source_segment(self.source, self.methods["_present_content"])
+        select = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertNotIn("Adw.NavigationSplitView", self.source)
+        self.assertNotIn("navigation-sidebar", self.source)
+        self.assertNotIn("navigation_dropdown", self.source)
+        self.assertIn("Gtk.Grid()", select)
+        self.assertIn('("quick_clone", "clone_disk", "drive-harddisk")', select)
+        self.assertIn('("quick_create_image", "capture_disk", "drive-removable-media")', select)
+        self.assertIn('("quick_restore", "restore_disk", "document-revert")', select)
+        self.assertIn('("quick_recover_files", None, "folder-open")', select)
+        self.assertIn("self.home_button = Gtk.Button(", present)
+        self.assertIn('self.home_button.set_visible(hasattr(self, "navigation_page_ids")', present)
+        self.assertIn('self.home_button.set_visible(page_id != "overview")', select)
+        self.assertIn("self.window_title.set_title(page_title)", select)
+
+    def test_every_catalog_navigation_page_has_a_gtk_route(self):
+        catalog = ast.parse(Path("feclora/ui_catalog.py").read_text(encoding="utf-8"))
+        pages_node = next(
+            node for node in catalog.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "PAGES" for target in node.targets)
+        )
+        pages = ast.literal_eval(pages_node.value)
+        select = ast.get_source_segment(self.source, self.methods["_select_page"])
+        for page_id, _label in pages:
+            with self.subTest(page_id=page_id):
+                self.assertIn(f'page_id == "{page_id}"', select)
+
+    def test_home_button_returns_to_overview_without_exposing_other_pages(self):
+        present = ast.get_source_segment(self.source, self.methods["_present_content"])
+        select = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertIn('self.home_button.connect("clicked", lambda _button: self._select_page(None, "overview"))', present)
+        self.assertIn('self._active_page = page_id', select)
+        self.assertIn('self.home_button.set_visible(page_id != "overview")', select)
+
+    def test_continue_waits_for_saved_keyboard_layout_or_manual_choice(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
+        changed = ast.get_source_segment(self.source, self.methods["_keyboard_selection_changed"])
+        accepted = ast.get_source_segment(self.source, self.methods["_accept_keyboard_layout"])
+        self.assertIn("self._keyboard_preferences_loaded = False", init)
+        self.assertIn("self.continue_button.set_sensitive(self._keyboard_preferences_loaded or self._keyboard_selection_touched)", welcome)
+        self.assertIn("self.continue_button.set_sensitive(True)", changed)
+        self.assertIn("self._keyboard_preferences_loaded = True", accepted)
+        self.assertIn("self.continue_button.set_sensitive(True)", accepted)
+
+    def test_keyboard_feedback_is_shown_after_continue(self):
+        continued = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
+        self.assertIn('self.tr("wayland_restart_requested")', continued)
+        self.assertNotIn("_keyboard_layout_applied", self.methods)
+
+    def test_weston_restart_restores_live_language_and_keyboard_from_run(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        self.assertIn('Path("/run/feclora/session.json")', self.source)
+        self.assertIn("_read_live_session_preferences()", init)
+        self.assertIn('self.language = session_preferences.get("language", "en")', init)
+        self.assertIn('self.keyboard_layout = session_preferences.get("layout", "us")', init)
+        self.assertIn("info.st_uid != 0", self.source)
+
+    def test_weston_restart_resumes_main_navigation_after_welcome_setup(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        self.assertIn('if {"language", "layout"}.issubset(session_preferences):', init)
+        self.assertIn("self._show_navigation()", init)
+        self.assertIn("self._show_welcome()", init)
+        self.assertLess(init.index("self._show_navigation()"), init.index("self._show_welcome()"))
+
+    def test_initial_keyboard_query_does_not_overwrite_manual_selection(self):
+        init = ast.get_source_segment(self.source, self.methods["__init__"])
+        welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
+        changed = ast.get_source_segment(self.source, self.methods["_keyboard_selection_changed"])
+        accepted = ast.get_source_segment(self.source, self.methods["_accept_keyboard_layout"])
+        self.assertIn("self._keyboard_selection_touched = False", init)
+        self.assertIn('connect("notify::selected", self._keyboard_selection_changed)', welcome)
+        self.assertIn("self._keyboard_selection_touched = True", changed)
+        self.assertIn("if not self._keyboard_selection_touched:", accepted)
+        self.assertIn("self._keyboard_layout_loading = True", accepted)
+        self.assertIn("finally:", accepted)
+        self.assertIn("self._keyboard_layout_loading = False", accepted)
+
+    def test_async_callbacks_are_guarded_against_replaced_views(self):
+        continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
+        accepted_method = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
+        select_method = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertIn("welcome_generation = self._welcome_generation", continue_method)
+        self.assertIn("welcome_generation != self._welcome_generation", accepted_method)
+        self.assertIn("self._page_generation = getattr(self, \"_page_generation\", 0) + 1", select_method)
+        self.assertIn("page_generation != self._page_generation", self.source)
+
+    def test_frontend_fails_closed_to_native_wayland(self):
+        self.assertIn('os.environ["GDK_BACKEND"] = "wayland"', self.source)
+        self.assertIn('os.environ["GSK_RENDERER"] = "cairo"', self.source)
+        self.assertIn('os.environ["GDK_DISABLE"] = "gl,egl,glx,vulkan,dmabuf"', self.source)
+        self.assertIn('os.environ.pop("DISPLAY", None)', self.source)
+        self.assertIn('if not os.environ.get("WAYLAND_DISPLAY")', self.source)
+
+    def test_wayland_environment_is_set_and_required_before_gtk_import(self):
+        gtk_import = self.source.index("import gi")
+        backend = self.source.index('os.environ["GDK_BACKEND"] = "wayland"')
+        renderer = self.source.index('os.environ["GSK_RENDERER"] = "cairo"')
+        graphics_disable = self.source.index('os.environ["GDK_DISABLE"] = "gl,egl,glx,vulkan,dmabuf"')
+        display_cleanup = self.source.index('os.environ.pop("DISPLAY", None)')
+        display_guard = self.source.index('if not os.environ.get("WAYLAND_DISPLAY"):')
+        self.assertLess(backend, gtk_import)
+        self.assertLess(renderer, gtk_import)
+        self.assertLess(graphics_disable, gtk_import)
+        self.assertLess(display_cleanup, gtk_import)
+        self.assertLess(display_guard, gtk_import)
+        self.assertIn("raise RuntimeError(", self.source[display_guard:gtk_import])
+
+    def test_import_fails_without_wayland_display_before_loading_gi(self):
+        environment = os.environ.copy()
+        environment.pop("WAYLAND_DISPLAY", None)
+        environment["DISPLAY"] = ":99"
+        source_root = str(Path(".").resolve())
+        environment["PYTHONPATH"] = source_root + os.pathsep + environment.get("PYTHONPATH", "")
+        result = subprocess.run(
+            [sys.executable, "-c", "import feclora.gui_gtk"],
+            cwd=Path.cwd(), env=environment, capture_output=True, text=True, check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("WAYLAND_DISPLAY is unset", result.stderr)
+        self.assertNotIn("No module named 'gi'", result.stderr)
+
+    def test_validator_runs_gtk_boot_docs_and_unit_checks(self):
+        validator = (ROOT / "build/validate.sh").read_text(encoding="utf-8")
+        self.assertIn("bash build/validate-gtk-candidate.sh", validator)
+        candidate_validator = (ROOT / "build/validate-gtk-candidate.sh").read_text(encoding="utf-8")
+        self.assertIn('grep -Fxq "$package" "$KS"', candidate_validator)
+        self.assertIn('weston gtk4 libadwaita python3-gobject python3-cairo', candidate_validator)
+        self.assertNotIn("wayland-rpms", candidate_validator)
+        self.assertIn('os.environ["GSK_RENDERER"] = "cairo"', self.source)
+        self.assertIn("python3 build/check_docs.py", validator)
+        build_script = (ROOT / "build/build-iso.sh").read_text(encoding="utf-8")
+        self.assertIn('python3 "${ROOT_DIR}/build/compile_translations.py"', build_script)
+        self.assertIn("python3 -m unittest discover", validator)
+        self.assertIn("feclora/ui_api.py", validator)
+
+    def test_welcome_uses_semantic_libadwaita_preference_groups(self):
+        welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
+        for title in ('self.tr("language_group_title")', 'self.tr("keyboard_group_title")', 'self.tr("actions")'):
+            self.assertIn(title, welcome)
+        self.assertEqual(welcome.count("Adw.PreferencesGroup("), 3)
+        self.assertIn("Adw.ActionRow(", welcome)
+        self.assertIn("self.keyboard_selection", welcome)
+        self.assertIn("self.keyboard_dropdown.set_selected(", welcome)
+        self.assertIn("set_activatable_widget", welcome)
+
+    def test_welcome_applies_keyboard_only_when_continuing(self):
+        welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
+        continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
+        self.assertNotIn("_apply_keyboard", self.methods)
+        self.assertNotIn("apply_keyboard", welcome)
+        self.assertNotIn("apply_selected_layout", welcome)
+        self.assertIn('"configure_wayland_keyboard"', continue_method)
+        self.assertIn('"layout": layout', continue_method)
+        self.assertIn('"language": self.language', continue_method)
+        self.assertNotIn("_open_root_terminal", self.methods)
+        self.assertNotIn("open_root_terminal", welcome)
+
+    def test_continue_configures_weston_before_controlled_restart(self):
+        continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
+        accepted = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
+        failed = ast.get_source_segment(self.source, self.methods["_welcome_configuration_failed"])
+        self.assertIn('"configure_wayland_keyboard"', continue_method)
+        self.assertIn('"layout": layout', continue_method)
+        self.assertIn('"language": self.language', continue_method)
+        self.assertIn("self.continue_button.set_sensitive(False)", continue_method)
+        self.assertIn("_welcome_configuration_applied(layout, welcome_generation)", continue_method)
+        self.assertIn('self.tr("wayland_restart_requested")', accepted)
+        self.assertNotIn("self._show_navigation()", accepted)
+        self.assertIn("self.continue_button.set_sensitive(True)", failed)
+        self.assertIn("welcome_generation != self._welcome_generation", failed)
+
+    def test_keyboard_layout_selection_is_preserved_when_language_changes(self):
+        language = ast.get_source_segment(self.source, self.methods["_language_changed"])
+        continue_method = ast.get_source_segment(self.source, self.methods["_continue"])
+        accepted = ast.get_source_segment(self.source, self.methods["_welcome_configuration_applied"])
+        self.assertIn("self.keyboard_selection = KEYBOARD_LAYOUTS[keyboard_index][1]", language)
+        self.assertIn('"layout": layout', continue_method)
+        self.assertIn("self.keyboard_layout = layout", accepted)
+        self.assertIn("self.keyboard_selection = layout", accepted)
+    def test_local_operation_form_uses_progressive_task_steps(self):
+        operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        set_step = ast.get_source_segment(self.source, self.methods["_set_capture_wizard_step"])
+        advance = ast.get_source_segment(self.source, self.methods["_advance_capture_wizard"])
+        self.assertIn('self.capture_wizard_groups = {', operations_page)
+        self.assertIn('"selection": summary_group', operations_page)
+        self.assertIn('"devices": source_group', operations_page)
+        self.assertIn('"format": format_group', operations_page)
+        self.assertIn('self._set_capture_wizard_step(0)', operations_page)
+        self.assertIn('self._capture_wizard_has_options()', set_step)
+        self.assertIn('groups["review"].set_visible(step == steps - 1)', set_step)
+        review = ast.get_source_segment(self.source, self.methods["_update_capture_review_summary"])
+        self.assertIn('self.capture_review_summary.set_text("\\n".join(lines))', review)
+        self.assertIn('self.tr("cap_age_encrypt")', review)
+        self.assertIn('self._set_capture_wizard_step(self.capture_wizard_step + 1)', advance)
+
+    def test_operation_form_displays_contextual_workflow_guidance(self):
+        operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        self.assertIn("self.capture_workflow_hint = Gtk.Label", operations_page)
+        self.assertIn("self.capture_workflow_hint.set_wrap(True)", operations_page)
+        for key in (
+            "cap_guidance_capture_disk", "cap_guidance_capture_partition",
+            "cap_guidance_restore", "cap_guidance_clone", "cap_guidance_batch",
+            "cap_guidance_recovery", "cap_guidance_other",
+        ):
+            self.assertIn(key, mode)
+        self.assertIn("self.capture_workflow_hint.set_text(self.tr(guidance_key))", mode)
+
+    def test_capture_passphrase_is_not_retained_in_frontend_state(self):
+        self.assertNotIn("_capture_requests", self.source)
+        accepted = ast.get_source_segment(self.source, self.methods["_capture_accepted"])
+        self.assertIn('"provide_capture_passphrase"', accepted)
+        self.assertIn('"passphrase": passphrase', accepted)
+
+    def test_restore_and_clone_operations_initialize_optional_capture_secret(self):
+        method_node = self.methods["_start_disk_capture"]
+        method = ast.get_source_segment(self.source, method_node)
+        assignments = [
+            statement for statement in method_node.body
+            if isinstance(statement, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "capture_passphrase" for target in statement.targets)
+        ]
+        submit_calls = [
+            node for node in ast.walk(method_node)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "_submit_capture_operation"
+            and any(keyword.arg == "passphrase" for keyword in node.keywords)
+        ]
+        self.assertEqual(len(assignments), 1, "the optional passphrase should have one operation-wide initialization")
+        self.assertTrue(submit_calls, "restore/clone submissions must keep the shared passphrase argument safe")
+        self.assertLess(assignments[0].lineno, submit_calls[0].lineno)
+        self.assertIn('capture_passphrase = ""', method)
+        capture_mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        self.assertIn("if not passphrase_encryption_visible:", capture_mode)
+        self.assertIn('self.capture_passphrase.set_text("")', capture_mode)
+
+
+    def test_capture_completion_refreshes_inventory_and_image_catalog(self):
+        status = ast.get_source_segment(self.source, self.methods["_show_capture_status"])
+        self.assertIn('status.get("operation_id") not in (None, operation_id)', status)
+        self.assertIn('message = self.tr("capture_status_wrong_operation")', status)
+        self.assertIn("self._capture_action_errors[operation_id] = message", status)
+        terminal = status[status.index('if state in {"completed", "failed", "cancelled", "interrupted"}:'):]
+        self.assertIn('if state == "completed":', terminal)
+        self.assertIn('self.api.submit(\n                    "inventory"', terminal)
+        self.assertIn("self._populate_capture_devices(response)", terminal)
+        self.assertIn("self._capture_repository_changed(self.capture_repository, None)", terminal)
+
+    def test_overview_uses_real_status_api(self):
+        method = ast.get_source_segment(self.source, self.methods["_refresh_status"])
+        self.assertIn('"status"', method)
+        self.assertIn("_show_status", method)
+
+    def test_inventory_uses_real_inventory_api_and_semantic_hierarchical_rows(self):
+        method = ast.get_source_segment(self.source, self.methods["_refresh_inventory"])
+        self.assertIn('"inventory"', method)
+        flatten = ast.get_source_segment(self.source, self.methods["_flatten_devices"])
+        self.assertIn('device.get("children")', flatten)
+        render = ast.get_source_segment(self.source, self.methods["_show_inventory"])
+        subtitle = ast.get_source_segment(self.source, self.methods["_inventory_device_subtitle"])
+        append = ast.get_source_segment(self.source, self.methods["_append_inventory_device"])
+        for field in ("type", "size_bytes", "model", "filesystem", "mountpoints"):
+            self.assertIn(field, subtitle)
+        self.assertIn("Adw.PreferencesGroup(", render)
+        self.assertIn("Adw.StatusPage(", render)
+        self.assertIn("Adw.ActionRow(", append)
+        self.assertIn("device.get(\"children\")", append)
+        self.assertIn("self._append_inventory_device(group, child, depth + 1)", append)
+        self.assertNotIn("Gtk.Grid(", render)
+        self.assertIn("_inventory_refresh_generation", method)
+        self.assertIn("page_generation == self._page_generation", method)
+        self.assertIn("generation != self._inventory_refresh_generation", render)
+
+    def test_disk_capture_uses_inventory_and_privileged_operation_api(self):
+        populate = ast.get_source_segment(self.source, self.methods["_populate_capture_devices"])
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
+        poll = ast.get_source_segment(self.source, self.methods["_poll_capture_status"])
+        cancel = ast.get_source_segment(self.source, self.methods["_cancel_disk_capture"])
+        self.assertIn('"inventory"', self.source)
+        self.assertIn('action = "capture_disk"', start)
+        self.assertIn('action = "capture_partition"', start)
+        self.assertIn('"local_operation_status"', poll)
+        self.assertIn('"cancel_local_operation"', cancel)
+        self.assertIn('self._flatten_devices(inventory.get("devices"))', populate)
+        self.assertIn('d.get("type") == device_type', mode)
+        self.assertIn("image_id", start)
+        self.assertIn("image_format", start)
+        self.assertIn("compression", start)
+        self.assertIn("encrypt", start)
+        page_select = ast.get_source_segment(self.source, self.methods["_select_page"])
+        repository_change = ast.get_source_segment(self.source, self.methods["_capture_repository_changed"])
+        self.assertIn("operations_page_generation = self._page_generation", page_select)
+        self.assertIn("operations_page_generation == self._page_generation", page_select)
+        self.assertIn("_capture_catalog_generation", repository_change)
+        self.assertIn("generation == self._capture_catalog_generation", repository_change)
+        self.assertIn('Gtk.StringList.new([self.tr("cap_loading_images")])', repository_change)
+
+    def test_lvm_and_stratis_capture_use_filtered_inventory_devices(self):
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        flatten = ast.get_source_segment(self.source, self.methods["_flatten_logical_volumes"])
+        start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
+        self.assertIn('"capture_logical_volume"', start)
+        self.assertIn('"capture_stratis_filesystem"', start)
+        self.assertIn('d.get("type") == "dm"', mode)
+        self.assertIn('"xfs"', mode)
+        self.assertIn('group.get("status") == "healthy"', flatten)
+        self.assertIn('volume.get("snapshot")', flatten)
+        self.assertIn('identity_counts.get(identity) != 1', flatten)
+
+    def test_btrfs_capture_uses_absolute_paths_and_incremental_parent(self):
+        start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        self.assertIn('"capture_btrfs_subvolume"', start)
+        self.assertIn('"receive_btrfs_subvolume"', start)
+        self.assertIn("source_path", start)
+        self.assertIn("target_directory", start)
+        self.assertIn("parent_path", start)
+        self.assertIn("startswith(\"/\")", start)
+        self.assertIn('operation_id == "capture_btrfs_subvolume"', mode)
+        self.assertIn('operation_id == "receive_btrfs_subvolume"', mode)
+        self.assertIn('self.tr("cap_btrfs_subvolumes_manual")', mode)
+
+    def test_btrfs_operations_preserve_selected_repository(self):
+        start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
+        self.assertEqual(start.count('params["repository_id"] = selected_repository["id"]'), 6)
+        self.assertIn('"capture_btrfs_subvolume"', start)
+        self.assertIn('"receive_btrfs_subvolume"', start)
+
+    def test_remote_job_actions_include_refresh_and_preserve_action_mapping(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
+        action = ast.get_source_segment(self.source, self.methods["_run_remote_job_action"])
+        self.assertIn("self.tr('remote_job_actions')", page)
+        self.assertIn('("status", "start", "refresh", "arm", "cancel", "stop", "reconcile")', action)
+        self.assertIn('action in {"status", "refresh"}', action)
+
+    def test_pxe_answer_publication_supports_scp_over_sshfs(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_server_status_page"])
+        publisher = ast.get_source_segment(self.source, self.methods["_publish_pxe_answer"])
+        self.assertIn('self.tr("scp_sshfs")', page)
+        self.assertIn('("upload", "url", "repository", "scp")[source_index] if source_index < 4', publisher)
+        self.assertIn('source in {"repository", "scp"}', publisher)
+        self.assertIn('repository.get("provider") != "sshfs"', publisher)
+        self.assertIn('"repository_id"', publisher)
+        self.assertIn('"source_path"', publisher)
+
+    def test_remote_job_import_supports_scp_over_sshfs(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
+        importer = ast.get_source_segment(self.source, self.methods["_import_remote_job"])
+        self.assertIn("self.tr('remote_job_import_sources')", page)
+        self.assertIn('"scp"', importer)
+        self.assertIn('("upload", "url", "repository", "scp")[source_index] if source_index < 4', importer)
+        self.assertIn('source in {"repository", "scp"}', importer)
+        self.assertIn('repository.get("provider") != "sshfs"', importer)
+        self.assertIn('"repository_id"', importer)
+        self.assertIn('"source_path"', importer)
+
+    def test_operations_repository_selector_supports_local_remote_and_s3(self):
+        remote = ast.get_source_segment(self.source, self.methods["_populate_capture_repositories"])
+        s3 = ast.get_source_segment(self.source, self.methods["_populate_capture_s3_repositories"])
+        finish = ast.get_source_segment(self.source, self.methods["_finish_capture_repository_loading"])
+        changed = ast.get_source_segment(self.source, self.methods["_capture_repository_changed"])
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        self.assertIn('item.get("mounted") and item.get("verified")', remote)
+        self.assertIn('self._capture_s3_repositories', s3)
+        self.assertIn('{"id": None, "_kind": "local"}', finish)
+        self.assertIn('{**item, "_kind": "s3"}', finish)
+        self.assertIn('"repository_images"', changed)
+        self.assertIn('self.capture_repository_label.set_visible(not is_clone)', mode)
+        self.assertIn('self.tr("cap_image_repository")', self.source)
+        self.assertIn('self.capture_repository.connect("notify::selected", self._capture_repository_changed)', self.source)
+
+    def test_ddrescue_recovery_and_finalization_use_privileged_api(self):
+        start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        self.assertIn('"recover_disk"', start)
+        self.assertIn('"finalize_recovery"', start)
+        self.assertIn('"retry_passes"', start)
+        self.assertIn('"resume"', start)
+        self.assertIn('operation_id == "recover_disk"', mode)
+        self.assertIn('operation_id == "finalize_recovery"', mode)
+
+    def test_every_shared_local_operation_has_a_gtk_and_api_implementation(self):
+        catalog = ast.parse(Path("feclora/ui_catalog.py").read_text(encoding="utf-8"))
+        operations_node = next(
+            node for node in catalog.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "OPERATIONS" for target in node.targets)
+        )
+        operations = ast.literal_eval(operations_node.value)
+        self.assertEqual(len(operations), 18)
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
+        for _label, action in operations:
+            with self.subTest(action=action):
+                self.assertIn(f'"{action}"', self.source)
+                self.assertIn(f'"{action}"', api_source)
+
+    def test_all_migrated_operations_are_exposed_by_api_dispatch(self):
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
+        dispatch = api_source[api_source.index('    if action in {"capture_disk"'):]
+        for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "execute_restore_profile"):
+            self.assertIn('"' + action + '"', dispatch)
+
+    def test_disk_capture_format_is_allowlisted_by_privileged_api(self):
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
+        self.assertIn('"image_format", "encrypt_passphrase"', api_source)
+
+    def test_disk_capture_status_identity_mismatch_retries_original_operation(self):
+        status = ast.get_source_segment(self.source, self.methods["_show_capture_status"])
+        self.assertIn('status.get("operation_id") not in (None, operation_id)', status)
+        self.assertIn('self.tr("capture_status_wrong_operation")', status)
+        self.assertIn("self._poll_capture_status(operation_id, page_generation)", status)
+        self.assertIn("self._capture_view_is_current(page_generation, operation_id)", status)
+
+    def test_disk_capture_cancel_failure_allows_retry_without_resetting_operation(self):
+        failed = ast.get_source_segment(self.source, self.methods["_capture_failed"])
+        cancel = ast.get_source_segment(self.source, self.methods["_cancel_disk_capture"])
+        self.assertIn("operation_id is not None", failed)
+        self.assertIn('self.tr("cap_cancel_request_failed_prefix")', failed)
+        self.assertIn("self.capture_cancel.set_sensitive(True)", failed)
+        self.assertIn("self.capture_start.set_sensitive(True)", failed)
+        self.assertIn("operation_id=operation_id", cancel)
+
+    def test_disk_capture_polls_terminal_states_and_exposes_cancel(self):
+        status = ast.get_source_segment(self.source, self.methods["_show_capture_status"])
+        self.assertIn('"completed"', status)
+        self.assertIn('"failed"', status)
+        self.assertIn('"cancelled"', status)
+        self.assertIn('"interrupted"', status)
+        self.assertIn("GLib.timeout_add_seconds", status)
+        self.assertIn('self.capture_cancel = Gtk.Button(label=self.tr("cap_request_cancel"))', self.source)
+        self.assertIn('self.tr("cap_cancel_active"), self.capture_cancel', self.source)
+    def test_image_page_inspects_browses_downloads_and_extracts_partition_images(self):
+        self.assertIn('"inspect_image_layout"', self.source)
+        self.assertIn('"browse_image"', self.source)
+        self.assertIn('"verify_image"', self.source)
+        self.assertIn('"extract_partition_image"', self.source)
+        self.assertIn("base64.b64decode(encoded, validate=True)", self.source)
+        self.assertIn("os.O_EXCL, 0o600", self.source)
+        self.assertIn('os.fdopen(file_descriptor, "wb")', self.source)
+        self.assertIn("self.image_layout", self.source)
+        self.assertIn('"repository_images"', self.source)
+        repository_loader = ast.get_source_segment(self.source, self.methods["_refresh_repositories"])
+        self.assertIn("_repository_refresh_generation", repository_loader)
+        self.assertIn("generation == self._repository_refresh_generation", repository_loader)
+        repository_page = ast.get_source_segment(self.source, self.methods["_show_repositories_page"])
+        self.assertIn("_repository_page_generation", repository_page)
+        self.assertIn('self.image_session_id = result.get("session_id", "")', self.source)
+        image_loader = ast.get_source_segment(self.source, self.methods["_load_image_catalog"])
+        self.assertIn("_image_catalog_generation", image_loader)
+        self.assertIn("generation == self._image_catalog_generation", image_loader)
+        image_page = ast.get_source_segment(self.source, self.methods["_show_images_page"])
+        self.assertIn("_image_page_generation", image_page)
+        self.assertIn("self.image_catalog = []", image_page)
+        self.assertIn("self.image_layout = None", image_page)
+        self.assertIn("self.image_catalog = []", image_loader)
+        self.assertIn('Gtk.StringList.new([self.tr("image_loading_images")])', image_loader)
+        inspect = ast.get_source_segment(self.source, self.methods["_inspect_selected_image"])
+        self.assertLess(inspect.index("_reset_image_layout()"), inspect.index("self.api.submit("))
+        self.assertIn("catalog_generation = self._image_catalog_generation", inspect)
+        self.assertIn("_show_image_layout(layout, image_id, repository_id, page_generation, window_generation, catalog_generation, request_generation)", inspect)
+        browse = ast.get_source_segment(self.source, self.methods["_browse_selected_image"])
+        self.assertIn("_image_browse_generation", browse)
+        self.assertIn("catalog_generation == self._image_catalog_generation", browse)
+        reset = ast.get_source_segment(self.source, self.methods["_reset_image_layout"])
+        self.assertIn("_image_browse_generation", reset)
+        partition_changed = ast.get_source_segment(self.source, self.methods["_image_partition_changed"])
+        self.assertIn("_image_browse_generation", partition_changed)
+
+    def test_image_browser_has_selectable_directory_and_file_entries(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_images_page"])
+        render = ast.get_source_segment(self.source, self.methods["_show_image_directory"])
+        activate = ast.get_source_segment(self.source, self.methods["_image_entry_activated"])
+        self.assertIn("Gtk.ListBox()", page)
+        self.assertIn('connect("row-activated", self._image_entry_activated)', page)
+        self.assertIn("self.image_entry_list.append(row)", render)
+        self.assertIn('if current_path != "/"', render)
+        self.assertIn('parent_row.set_name("directory|" + parent_path)', render)
+        self.assertIn("self.image_entry_list.append(parent_row)", render)
+        self.assertIn('kind not in {"directory", "file"}', render)
+        self.assertIn('self.image_browse_path.set_text(path)', activate)
+        self.assertIn('self.image_download_path.set_text(path)', activate)
+        self.assertIn('self._browse_selected_image(None)', activate)
+        self.assertIn('self.tr("image_file_selected")', activate)
+
+    def test_proportional_restore_requires_smaller_target_and_kernel_identities(self):
+        self.assertIn('self.tr("cap_proportional_restore")', self.source)
+        self.assertIn('"restore_proportional_disk"', self.source)
+        self.assertIn('source_device.get("major_minor")', self.source)
+        self.assertIn('target_device.get("major_minor")', self.source)
+        self.assertIn('target_device["size_bytes"] >= source_device["size_bytes"]', self.source)
+
+    def test_remote_job_selector_backing_rows_exclude_missing_identifiers(self):
+        method = ast.get_source_segment(self.source, self.methods["_populate_remote_job_controls"])
+        self.assertIn('isinstance(item.get("job_id"), str)', method)
+        self.assertIn('item.get("job_id").strip()', method)
+        self.assertIn('for item in self._remote_jobs', method)
+        self.assertNotIn('if item.get("job_id")', method)
+
+    def test_system_page_restores_gtk_configuration_service_and_certificate_details(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_system_page"])
+        status = ast.get_source_segment(self.source, self.methods["_show_status"])
+        self.assertIn("self.system_details_group = Adw.PreferencesGroup(", page)
+        self.assertIn('status.get("server_configured")', status)
+        self.assertIn('status.get("client_configured")', status)
+        self.assertIn('status.get("services")', status)
+        self.assertIn('status.get("certificate_status")', status)
+        self.assertIn('Adw.ActionRow(title=name, subtitle=value)', status)
+
+        remote_jobs = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
     def test_system_and_server_pages_render_service_certificate_and_pxe_status(self):
         self.assertIn('"pxe_service_status"', self.source)
         self.assertIn('"network_interfaces"', self.source)
