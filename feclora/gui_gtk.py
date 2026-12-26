@@ -5443,7 +5443,7 @@ class FecloraGTK:
         elif operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}:
             self.capture_devices = []
             label = self.tr("cap_btrfs_subvolumes_manual")
-        elif operation_id in {"restore_disk", "restore_partition"}:
+        elif operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "receive_btrfs_subvolume"}:
             device_type = "disk" if operation_id == "restore_disk" else "part"
             self.capture_devices = [d for d in self.capture_inventory_devices if d.get("type") == device_type and isinstance(d.get("path"), str)]
             label = self.tr("cap_restore_target_disks") if operation_id == "restore_disk" else self.tr("cap_restore_target_partitions")
@@ -5469,7 +5469,7 @@ class FecloraGTK:
             and not qcow2_selected
         )
         recipient_encryption_visible = False
-        passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"}
+        passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "receive_btrfs_subvolume"}
         decrypt_passphrase_mode = operation_id in {"restore_disk", "restore_partition"}
         previous_mode = getattr(self, "_capture_passphrase_decrypt_mode", False)
         if previous_mode != decrypt_passphrase_mode:
