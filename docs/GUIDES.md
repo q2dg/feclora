@@ -32,7 +32,7 @@ title: Step-by-step operator guides
 <article class="guide-card"><img src="{{ '/assets/mockups/restore-profile.svg' | relative_url }}" alt="Mockup of a single-use restore profile"><div class="guide-card-body"><h3>Create and execute a restore profile</h3><p>Bind a single-use profile to a persistent repository and stable target identity.</p><a href="./RESTORE-PROFILES.html">Restore profiles →</a></div></article>
 </div></section>
 <div class="guide-note"><strong>How to read the illustrations:</strong> all visuals are explicitly labeled mockups, not screenshots of a running system. They explain the sequence and safety concepts; they are not evidence of runtime acceptance. For exact support boundaries, use the <a href="./FEATURE-MATRIX.html">feature and compatibility matrix</a>.</div>
-<section class="section"><section class="section"><h2>5. Clonezilla task mapping</h2><p>Map local and remote clone, image capture, multi-client restore, PXE/unattended deployment, P2V and file recovery tasks to Feclora operator workflows.</p><p><a href="./CLONEZILLA-WORKFLOW-MAPPING.html">Open the complete Clonezilla workflow mapping →</a></p></section>
+<section class="section"><section class="section"><h2>5. Clonezilla task mapping</h2><p>Map local and remote clone, image capture, multi-client restore, PXE/unattended deployment, QCOW2 image creation and file recovery tasks to Feclora operator workflows.</p><p><a href="./CLONEZILLA-WORKFLOW-MAPPING.html">Open the complete Clonezilla workflow mapping →</a></p></section>
 <h2>6. Start here and keep the system healthy</h2><ul>
 <li><a href="./GETTING-STARTED.html">Getting started: first safe steps</a></li>
 <li><a href="./OPERATIONS.html">Operational lifecycle, backup, upgrade and rollback</a></li>
