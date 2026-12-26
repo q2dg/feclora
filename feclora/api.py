@@ -1833,10 +1833,10 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "capture_stratis_filesystem": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "capture_btrfs_subvolume": {"source_path", "image_id", "parent_path", "repository_id", "compression", "encrypt"},
         "receive_btrfs_subvolume": {"image_id", "target_directory", "parent_path", "repository_id"},
-        "restore_disk": {"image_id", "target", "confirmation", "repository_id"},
+        "restore_disk": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_proportional_disk": {"image_id", "source", "target", "source_major_minor", "target_major_minor", "confirmation", "repository_id"},
         "execute_restore_profile": {"profile_id", "target", "confirmation", "repository_id"},
-        "restore_partition": {"image_id", "target", "confirmation", "repository_id"},
+        "restore_partition": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
@@ -1864,6 +1864,9 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         accepted_params = accepted_params + tuple(
             item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params
         )
+    if action in {"restore_disk", "restore_partition"}:
+        accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
+        accepted_params = accepted_params + tuple(item - {"age_passphrase", "decrypt_passphrase"} for item in accepted_params)
     if set(params) not in accepted_params:
         raise APIError("operation parameters do not match the selected operation")
     started = time.monotonic()
@@ -2497,9 +2500,19 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             client_config = _client_runtime_config()
             if client_config and client_config.age_identity_file:
                 identity_paths.append(Path(client_config.age_identity_file))
-            if encrypted and not identity_paths:
-                raise APIError("age-encrypted image requires a configured Client age recipient or local Feclora age identity")
-            identity_context = tempfile.TemporaryDirectory(prefix="feclora-age-identities-") if encrypted and len(identity_paths) > 1 else None
+            age_passphrase = params.get("age_passphrase")
+            decrypt_passphrase = params.get("decrypt_passphrase", False)
+            if not isinstance(decrypt_passphrase, bool):
+                raise APIError("decrypt_passphrase must be boolean")
+            if decrypt_passphrase and not isinstance(age_passphrase, str):
+                raise APIError("the one-shot restore passphrase was not delivered to the worker")
+            if not decrypt_passphrase and age_passphrase is not None:
+                raise APIError("unexpected passphrase when passphrase decryption is disabled")
+            if encrypted and not identity_paths and not decrypt_passphrase:
+                raise APIError("age-encrypted image requires a configured Client age recipient/local identity or an explicit passphrase")
+            if not encrypted and decrypt_passphrase:
+                raise APIError("passphrase decryption was requested for an unencrypted image")
+            identity_context = tempfile.TemporaryDirectory(prefix="feclora-age-identities-") if encrypted and not decrypt_passphrase and len(identity_paths) > 1 else None
             try:
                 if identity_context:
                     identity_file = Path(identity_context.name) / "identities.txt"
@@ -2509,18 +2522,20 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     identity_file.write_text("\n".join(contents) + "\n", encoding="ascii")
                     os.chmod(identity_file, 0o600)
                 else:
-                    identity_file = identity_paths[0] if encrypted else None
+                    identity_file = identity_paths[0] if encrypted and not decrypt_passphrase else None
                 if action == "restore_disk":
                     from feclora.storage.disk_restore import restore_disk
                     restore_disk(
                         manifest_path, repository, target, confirmation=expected,
                         progress_callback=_progress, age_identity_file=identity_file,
+                        age_passphrase=age_passphrase if decrypt_passphrase else None,
                     )
                 elif action == "restore_partition":
                     from feclora.storage.partition_restore import restore_partition
                     restore_partition(
                         manifest_path, repository, target, confirmation=expected,
                         progress_callback=_progress, age_identity_file=identity_file,
+                        age_passphrase=age_passphrase if decrypt_passphrase else None,
                     )
                 elif action == "restore_logical_volume":
                     from feclora.storage.inventory import collect_inventory
