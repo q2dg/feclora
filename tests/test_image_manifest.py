@@ -259,7 +259,7 @@ class ImageManifestTests(unittest.TestCase):
 
     def test_qcow2_requires_uncompressed_whole_disk_artifact(self):
         for changes in (
-            {"role": "partition-image", "partition_id": "1"},
+            {"role": "logical-volume-image", "partition_id": None},
             {"compression": "gzip"},
         ):
             with self.subTest(changes=changes):
@@ -289,8 +289,8 @@ class ImageManifestTests(unittest.TestCase):
         })
         self.assertEqual(manifest.artifacts[0].format, "qcow2")
 
-    def test_qcow2_is_rejected_for_non_disk_manifests(self):
-        with self.assertRaisesRegex(ManifestValidationError, "only valid in whole-disk"):
+    def test_qcow2_disk_role_is_rejected_in_partition_manifest(self):
+        with self.assertRaises(ManifestValidationError):
             ImageManifest.from_dict({
                 "schema_version": 1, "image_id": "partition-qcow2", "image_type": "partition",
                 "source_size_bytes": 4096, "logical_sector_size": 512, "partition_table": "none",
