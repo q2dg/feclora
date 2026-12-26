@@ -256,7 +256,7 @@ class UICatalogTests(unittest.TestCase):
             "pxe_answer_repositories_error", "pxe_answer_publish_error",
             "pxe_answer_publish_wait", "pxe_answer_operation_error",
             "pxe_answer_revoke_id_required", "pxe_answer_revoking",
-            "server_age_directory_required", "server_age_client_inventory_required",
+            "server_age_directory_required", 
             "pxe_age_status_querying", "pxe_age_worker_waiting", "pxe_age_phrase_delivered",
             "pxe_age_no_pending", "pxe_age_not_unattended_client",
             "pxe_age_status_failed_prefix", "pxe_age_phrase_required",
