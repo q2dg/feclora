@@ -396,10 +396,6 @@ class FecloraGTK:
                     card.connect("clicked", self._open_operation_workflow, operation_id)
                 cards.attach(card, index % 2, index // 2, 1, 1)
 
-            remote_clone = Gtk.Button(label=self.tr("remote_job_form_clone") + " · Live a Live")
-            remote_clone.connect("clicked", self._open_remote_clone_workflow)
-            remote_clone.set_halign(Gtk.Align.CENTER)
-            self.page_body.append(remote_clone)
 
         elif page_id == "inventory":
             self.page_description.set_text(self.tr("inventory_description"))
@@ -479,6 +475,9 @@ class FecloraGTK:
             ])
             self.capture_family.connect("notify::selected", self._capture_family_changed)
             capture_row(summary_group, self.tr("workflow_family"), self.capture_family)
+            remote_clone = Gtk.Button(label=self.tr("remote_job_form_clone") + " · Live a Live")
+            remote_clone.connect("clicked", self._open_remote_clone_workflow)
+            capture_action(summary_group, self.tr("remote_job_form_clone") + " · Live a Live", remote_clone)
             self.capture_operation_ids = []
             self.capture_kind = Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS])
             self.capture_kind.connect("notify::selected", self._capture_mode_changed)
