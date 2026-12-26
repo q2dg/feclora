@@ -2100,37 +2100,18 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         _require_btrfs_stream_filesystem_repository(params)
         with _operation_repository_context(params, write=False, image_id=image_id) as repository:
             manifest_path = _image_manifest(image_id, repository)
-            identity_paths = []
-            server_identity = Path("/etc/feclora/pki/server.age")
-            if server_identity.is_file():
-                identity_paths.append(server_identity)
-            client_config = _client_runtime_config()
-            if client_config and client_config.age_identity_file:
-                identity_paths.append(Path(client_config.age_identity_file))
-            identity_context = tempfile.TemporaryDirectory(prefix="feclora-btrfs-identities-") if len(identity_paths) > 1 else None
-            try:
-                if identity_context:
-                    identity_file = Path(identity_context.name) / "identities.txt"
-                    identity_file.write_text(
-                        "\n".join(path.read_text(encoding="ascii").strip() for path in identity_paths) + "\n",
-                        encoding="ascii",
-                    )
-                    os.chmod(identity_file, 0o600)
-                else:
-                    identity_file = identity_paths[0] if identity_paths else None
-                destination = restore_btrfs_subvolume(
-                    manifest_path, repository, target_directory,
-                    parent_path=parent_path, age_identity_file=identity_file,
-                    executables={
-                        "btrfs": shutil.which("btrfs"), "age": shutil.which("age"),
-                        "zstd": shutil.which("zstd"), "lz4": shutil.which("lz4"),
-                    },
-                )
-            except BtrfsSendError as exc:
-                raise APIError(f"Btrfs subvolume receive failed: {exc}") from exc
-            finally:
-                if identity_context:
-                    identity_context.cleanup()
+            manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
+            if any(item.encryption == "age" for item in manifest.artifacts):
+                raise APIError("Btrfs stream restore does not yet support symmetric age passphrases")
+            destination = restore_btrfs_subvolume(
+                manifest_path, repository, target_directory,
+                parent_path=parent_path, age_identity_file=None,
+                executables={
+                    "btrfs": shutil.which("btrfs"), "age": shutil.which("age"),
+                    "zstd": shutil.which("zstd"), "lz4": shutil.which("lz4"),
+                },
+            )
+
         result = {"image_id": image_id, "target_directory": str(destination),
                   "verified": True, "published": True}
     elif action == "capture_partition":
