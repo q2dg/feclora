@@ -2368,7 +2368,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_raw_disk_capture_supports_one_shot_age_passphrase_delivery(self):
         self.assertIn("self.capture_passphrase = Gtk.PasswordEntry()", self.source)
         self.assertIn('"provide_capture_passphrase"', self.source)
-        self.assertIn('params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition"} else "decrypt_passphrase"] = True', self.source)
+        self.assertIn('params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem"} else "decrypt_passphrase"] = True', self.source)
         self.assertIn("self.capture_passphrase.set_text(\"\")", self.source)
         self.assertIn("self._capture_passphrase_failed", self.source)
 
@@ -2553,7 +2553,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertNotIn("self.history_summary.set_text", inventory)
         self.assertIn("self.history_summary.set_text", history)
 
-    def test_raw_disk_capture_preserves_exclusive_age_encryption_modes(self):
+    def test_local_image_workflows_use_symmetric_age_passphrases(self):
         page = self.source[self.source.index('elif page_id == "operations":'):self.source.index('        else:\n            self.page_description.set_text(self.tr("screen_not_migrated"))', self.source.index('elif page_id == "operations":'))]
         start = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
@@ -2561,7 +2561,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertNotIn("self.capture_encrypt", self.source)
         self.assertIn('Gtk.CheckButton(label=self.tr("cap_passphrase_encrypt"))', page)
         self.assertIn('self.capture_passphrase_toggle.connect("toggled", self._capture_encryption_changed)', page)
-        self.assertIn('passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"}', mode)
+        self.assertIn('passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "receive_btrfs_subvolume"}', mode)
         self.assertIn('"encrypt": passphrase_encryption', start)
         self.assertIn('and self.capture_passphrase_toggle.get_active():', start)
         self.assertIn('elif operation_id == "capture_partition":', start)
