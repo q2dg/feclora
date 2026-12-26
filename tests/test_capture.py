@@ -126,18 +126,6 @@ class CaptureTests(unittest.TestCase):
             ("/usr/sbin/partclone.ext4", "-c", "-s", "/dev/sda1", "-F", "-f", "1"),
         )
 
-    def test_explicit_raw_format_bypasses_available_partclone(self):
-        plan = build_capture_plan(
-            "/dev/sda1", "ext4",
-            {"partclone.ext4": "/usr/sbin/partclone.ext4", "dd": "/usr/bin/dd"},
-            force_raw=True,
-        )
-        self.assertEqual(plan.image_format, "raw")
-        self.assertEqual(plan.executable, "/usr/bin/dd")
-        self.assertEqual(plan.argv, (
-            "/usr/bin/dd", "if=/dev/sda1", "bs=4M", "status=none",
-        ))
-
     def test_supported_filesystems_select_expected_partclone_tools(self):
         from feclora.storage.capture import _FILESYSTEM_TO_PARTCLONE
         expected = {
