@@ -96,6 +96,7 @@ class ListenerShutdownRaceTests(unittest.TestCase):
         server._stop_event = threading.Event()
         server._sessions = {}
         server._target_devices = {}
+        server._client_image_encryption = {}
         server.tls_context = SimpleNamespace(wrap_socket=lambda accepted, server_side: tls_socket)
         server.local_identity = "URI:feclora-server"
         server.coordinator = coordinator
