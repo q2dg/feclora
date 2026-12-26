@@ -41,7 +41,7 @@ from feclora.network.udpcast import multicast_firewall_scope
 from feclora.network.remote_clone import build_remote_clone_header, send_remote_disk
 
 MAX_CONTROL_FRAME = 16 * 1024
-_CONTROL_TYPES = {"hello", "inspect", "job", "ready", "start", "result", "cancel", "error", "transfer_offer", "transfer_ready", "progress", "multicast_probe", "multicast_listening", "multicast_received"}
+_CONTROL_TYPES = {"hello", "inspect", "job", "ready", "start", "result", "cancel", "error", "transfer_offer", "transfer_ready", "progress", "multicast_probe", "multicast_listening", "multicast_received", "age_passphrase", "age_passphrase_received"}
 
 
 class DeploymentControlError(RuntimeError):
@@ -165,6 +165,28 @@ class DeploymentControlServer:
         self._listener = None
         self._listener_thread = None
         self.listener_errors: list[str] = []
+        self._operation_passphrase: bytearray | None = None
+
+    def set_operation_passphrase(self, passphrase: str) -> None:
+        """Keep one job-scoped symmetric age phrase in volatile coordinator memory."""
+        if self.coordinator.job.operation not in {"save", "restore"}:
+            raise DeploymentControlError("age passphrases apply only to image save/restore jobs")
+        if (not isinstance(passphrase, str) or not passphrase
+                or len(passphrase.encode("utf-8")) > 1024
+                or any(char in passphrase for char in "\\r\\n\\x00")):
+            raise DeploymentControlError("age passphrase must be 1-1024 UTF-8 bytes without line breaks")
+        with self._lock:
+            if self._operation_passphrase is not None:
+                raise DeploymentControlError("an age passphrase is already set for this deployment job")
+            self._operation_passphrase = bytearray(passphrase.encode("utf-8"))
+
+    def clear_operation_passphrase(self) -> None:
+        """Best-effort overwrite and release the volatile job-scoped phrase."""
+        with self._lock:
+            phrase = self._operation_passphrase
+            self._operation_passphrase = None
+        if phrase is not None:
+            phrase[:] = b"\\x00" * len(phrase)
 
     @property
     def bound_address(self) -> tuple[str, int] | None:
@@ -495,11 +517,36 @@ class DeploymentControlServer:
             raise
 
     def arm_and_start(self) -> tuple[str, ...]:
-        """Arm only through the coordinator, then notify every READY Client."""
-        self.coordinator.arm()
+        """Deliver the job phrase to every READY Client before arming any writes."""
         started: list[str] = []
         with self._lock:
             sessions = tuple(self._sessions.items())
+            phrase = self._operation_passphrase
+            phrase_bytes = bytes(phrase) if phrase is not None else None
+        if self.coordinator.job.operation in {"save", "restore"} and phrase_bytes is None:
+            raise DeploymentControlError("an operation-scoped age passphrase is required before starting image jobs")
+        try:
+            if phrase_bytes is not None:
+                decoded = phrase_bytes.decode("utf-8")
+                for mac, tls_socket in sessions:
+                    send_control_message(tls_socket, {
+                        "type": "age_passphrase", "job_id": self.coordinator.job.job_id,
+                        "passphrase": decoded,
+                    })
+                    acknowledgement = receive_control_message(
+                        tls_socket, expected_type="age_passphrase_received",
+                    )
+                    if (set(acknowledgement) != {"type", "job_id"}
+                            or acknowledgement.get("job_id") != self.coordinator.job.job_id):
+                        raise DeploymentControlError(
+                            f"Client {mac} did not acknowledge the job age passphrase"
+                        )
+            self.coordinator.arm()
+        except Exception:
+            self.clear_operation_passphrase()
+            raise
+        finally:
+            phrase_bytes = None
         for mac, tls_socket in sessions:
             try:
                 self.coordinator.mark_running(mac)
@@ -1408,9 +1455,27 @@ def join_deployment(
             finally:
                 if probe_socket is not None:
                     probe_socket.close()
+        operation_passphrase: bytearray | None = None
+        if start.get("type") == "age_passphrase":
+            expected_phrase_fields = {"type", "job_id", "passphrase"}
+            phrase = start.get("passphrase")
+            if (job.operation not in {"save", "restore"}
+                    or set(start) != expected_phrase_fields
+                    or start.get("job_id") != job.job_id
+                    or not isinstance(phrase, str) or not phrase
+                    or len(phrase.encode("utf-8")) > 1024
+                    or any(char in phrase for char in "\\r\\n\\x00")):
+                raise DeploymentControlError("Server age passphrase delivery is invalid or belongs to another job")
+            operation_passphrase = bytearray(phrase.encode("utf-8"))
+            send_control_message(tls_socket, {
+                "type": "age_passphrase_received", "job_id": job.job_id,
+            })
+            start = receive_control_message(tls_socket)
         if start.get("type") == "cancel":
             if set(start) != {"type", "job_id"} or start.get("job_id") != job.job_id:
                 raise DeploymentControlError("server cancellation is not bound to this job")
+            if operation_passphrase is not None:
+                operation_passphrase[:] = b"\\x00" * len(operation_passphrase)
             raise DeploymentControlError("server cancelled the deployment before start")
         expected_start_fields = {"type", "job_id", "operation", "image_id"}
         if set(start) != expected_start_fields:
@@ -1420,9 +1485,19 @@ def join_deployment(
         if start.get("operation") != job.operation or start.get("image_id") != job.image_id:
             raise DeploymentControlError("server start command does not match the active job")
         try:
+            if operation_passphrase is not None:
+                passphrase_callback = getattr(execute_job, "set_age_passphrase", None)
+                if not callable(passphrase_callback):
+                    raise DeploymentControlError(
+                        "Client runtime does not accept the required operation age passphrase"
+                    )
+                passphrase_callback(operation_passphrase)
             success, detail = execute_job(job, tls_socket, approval)
         except Exception as exc:
             success, detail = False, str(exc)
+        finally:
+            if operation_passphrase is not None:
+                operation_passphrase[:] = b"\\x00" * len(operation_passphrase)
         if not isinstance(success, bool) or not isinstance(detail, str):
             raise DeploymentControlError("Client execution callback returned an invalid result")
         detail = detail[:512]
