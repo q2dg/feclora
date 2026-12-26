@@ -42,8 +42,14 @@ def _digest_file(path: str) -> tuple[int, str]:
 
 
 
-def preflight_image_security(*, age_executable: str | None = None) -> None:
-    """Require the upstream age executable before starting an encrypted capture."""
+def preflight_image_security(*, age_executable: str | None = None, age_passphrase: str | None = None) -> None:
+    """Validate a symmetric secret and require age before starting a capture."""
+    if age_passphrase is not None and (
+        not isinstance(age_passphrase, str) or not age_passphrase
+        or len(age_passphrase.encode("utf-8")) > 1024
+        or any(char in age_passphrase for char in "\\r\\n\\x00")
+    ):
+        raise ImageSecurityError("age passphrase must be 1-1024 UTF-8 bytes without line breaks")
     executable = age_executable or shutil.which("age")
     if not executable or not os.path.isfile(executable) or not os.access(executable, os.X_OK):
         raise ImageSecurityError("age executable is required for symmetric image encryption")
