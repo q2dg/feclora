@@ -186,7 +186,6 @@ def _session_directory(
 
 def _prepare_image(
     manifest: ImageManifest, repository: Path, temporary: Path,
-    age_identity_file: str | os.PathLike[str] | None,
     age_passphrase: str | None = None,
 ) -> tuple[Path, str]:
     disks = [item for item in manifest.artifacts if item.role == "disk-image"]
@@ -209,7 +208,7 @@ def _prepare_image(
             qcow2_path = temporary / f".disk.qcow2.{uuid.uuid4().hex}"
             try:
                 with _verified_artifact_stream(
-                    str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase,
+                    str(repository), artifact, None, shutil.which("age"), age_passphrase,
                 ) as stream, qcow2_path.open("xb") as output:
                     shutil.copyfileobj(stream, output, 1024 * 1024)
                     output.flush()
@@ -221,7 +220,7 @@ def _prepare_image(
         else:
             try:
                 with _verified_artifact_stream(
-                    str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase,
+                    str(repository), artifact, None, shutil.which("age"), age_passphrase,
                 ):
                     pass
             except Exception as exc:
@@ -272,7 +271,7 @@ def _prepare_image(
             staged.unlink(missing_ok=True)
             cached_digest.unlink(missing_ok=True)
         partial = temporary / f"disk.raw.{uuid.uuid4().hex}.partial"
-        with _verified_artifact_stream(str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase) as stored:
+        with _verified_artifact_stream(str(repository), artifact, None, shutil.which("age"), age_passphrase) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes)
             decoded = _decoded_stream(stored, artifact.compression)
             try:
@@ -325,7 +324,7 @@ _PARTCLONE_BROWSERS = {
 
 
 def _prepare_partition_image(
-    manifest, repository, temporary, age_identity_file, *, age_passphrase=None, artifact=None, expected_size_bytes=None,
+    manifest, repository, temporary, *, age_passphrase=None, artifact=None, expected_size_bytes=None,
 ):
     if artifact is None:
         artifacts = [item for item in manifest.artifacts if item.role == "partition-image"]
@@ -351,7 +350,7 @@ def _prepare_partition_image(
         from .partition_restore import _qcow2_to_raw_temp
         try:
             with _verified_artifact_stream(
-                str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase,
+                str(repository), artifact, None, shutil.which("age"), age_passphrase,
             ) as stored:
                 raw_path, _ = _qcow2_to_raw_temp(
                     stored, source_size_bytes, str(temporary),
@@ -379,7 +378,7 @@ def _prepare_partition_image(
     staged = temporary / ("partition.raw" if artifact.format == "raw" else "partition.partclone")
     partial = temporary / f"{staged.name}.{uuid.uuid4().hex}.partial"
     try:
-        with _verified_artifact_stream(str(repository), artifact, age_identity_file, shutil.which("age"), age_passphrase) as stored:
+        with _verified_artifact_stream(str(repository), artifact, None, shutil.which("age"), age_passphrase) as stored:
             decoded = _decoded_stream(stored, artifact.compression)
             total = 0
             try:
@@ -457,7 +456,6 @@ def browse_image(
     download: bool = False,
     expected_partition_count: int | None = None,
     expected_partition_selector: str | None = None,
-    age_identity_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
     session_id: str | None = None,
 ) -> dict[str, Any]:
@@ -510,16 +508,16 @@ def browse_image(
     try:
         if manifest.image_type == "disk" and bundle_partition is None:
             image_path, image_format = _prepare_image(
-                manifest, repo, session_directory, age_identity_file, age_passphrase,
+                manifest, repo, session_directory, age_passphrase,
             )
         elif manifest.image_type == "disk":
             image_path, image_format = _prepare_partition_image(
-                manifest, repo, session_directory, age_identity_file,
+                manifest, repo, session_directory,
                 age_passphrase=age_passphrase, artifact=artifacts[0], expected_size_bytes=bundle_size,
             )
         else:
             image_path, image_format = _prepare_partition_image(
-                manifest, repo, session_directory, age_identity_file,
+                manifest, repo, session_directory,
                 age_passphrase=age_passphrase,
             )
         if image_path.parent == session_directory:
