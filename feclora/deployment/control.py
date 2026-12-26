@@ -155,6 +155,7 @@ class DeploymentControlServer:
         self._firewall_state_callback: Callable[[dict[str, Any] | None], None] | None = None
         self._sessions: dict[str, Any] = {}
         self._target_devices: dict[str, str] = {}
+        self._client_image_encryption: dict[str, bool] = {}
         self._progress: dict[str, dict[str, Any]] = {}
         self._progress_event_sink = progress_event_sink
         self._last_persisted_progress: dict[str, dict[str, Any]] = {}
@@ -169,6 +170,22 @@ class DeploymentControlServer:
         self._operation_passphrase: bytearray | None = None
         self.require_operation_passphrase = bool(require_operation_passphrase)
 
+    def operation_passphrase_required(self) -> bool:
+        """Return whether this job actually needs an age passphrase."""
+        if not self.require_operation_passphrase:
+            return False
+        operation = self.coordinator.job.operation
+        if operation == "restore":
+            return True
+        if operation == "save":
+            with self._lock:
+                values = {self._client_image_encryption.get(mac, False) for mac in self._sessions}
+            if len(values) > 1:
+                raise DeploymentControlError(
+                    "all Clients in one save job must agree on symmetric image encryption"
+                )
+            return values == {True}
+        return False
     def set_operation_passphrase(self, passphrase: str) -> None:
         """Keep one job-scoped symmetric age phrase in volatile coordinator memory."""
         if self.coordinator.job.operation not in {"save", "restore"}:
@@ -441,8 +458,18 @@ class DeploymentControlServer:
                 self._pending_sockets.add(tls_socket)
             tls_socket.settimeout(120)
             hello = receive_control_message(tls_socket)
-            if set(hello) != {"type", "job_id", "mac_address"}:
+            hello_type = hello.get("type") if isinstance(hello, dict) else None
+            expected_hello_fields = (
+                {"type", "job_id", "mac_address"}
+                if hello_type == "inspect"
+                else {"type", "job_id", "mac_address", "image_encrypt"}
+            )
+            if set(hello) != expected_hello_fields:
                 raise DeploymentControlError("client hello contains missing or unknown fields")
+            image_encrypt = hello.get("image_encrypt", False)
+            if (not isinstance(image_encrypt, bool)
+                    or (self.coordinator.job.operation != "save" and image_encrypt)):
+                raise DeploymentControlError("Client image encryption selection is invalid for this job")
             mac = hello["mac_address"]
             if (not isinstance(mac, str) or len(mac) > 32
                     or hello["job_id"] != self.coordinator.job.job_id):
@@ -494,6 +521,7 @@ class DeploymentControlServer:
                     raise DeploymentControlError("Server control service stopped during Client admission")
                 self._pending_sockets.discard(tls_socket)
                 self._sessions[mac] = tls_socket
+                self._client_image_encryption[mac] = image_encrypt
                 if target_device is not None:
                     self._target_devices[mac] = target_device
             return ReadyClient(mac, description, target_device)
@@ -526,9 +554,11 @@ class DeploymentControlServer:
             sessions = tuple(self._sessions.items())
             phrase = getattr(self, "_operation_passphrase", None)
             phrase_bytes = bytes(phrase) if phrase is not None else None
-            enforce_phrase = getattr(self, "require_operation_passphrase", False)
-        if enforce_phrase and self.coordinator.job.operation in {"save", "restore"} and phrase_bytes is None:
-            raise DeploymentControlError("an operation-scoped age passphrase is required before starting image jobs")
+            enforce_phrase = self.operation_passphrase_required()
+        if enforce_phrase and phrase_bytes is None:
+            raise DeploymentControlError("an operation-scoped age passphrase is required before starting encrypted image jobs")
+        if not enforce_phrase and phrase_bytes is not None:
+            raise DeploymentControlError("an age passphrase was supplied for an unencrypted image job")
         try:
             if phrase_bytes is not None:
                 decoded = phrase_bytes.decode("utf-8")
@@ -1329,6 +1359,8 @@ def inspect_deployment_job(
         raise DeploymentControlError("client MAC address is required")
     if not isinstance(job_id, str) or not job_id or len(job_id) > 64:
         raise DeploymentControlError("deployment job UUID is required")
+    if not isinstance(image_encrypt, bool):
+        raise DeploymentControlError("image_encrypt must be a boolean")
     tls_socket = connect_tls(
         tls_context, host, port, expected_peer_identity=expected_server_identity,
         timeout=timeout, io_timeout=timeout, source_address=source_address,
@@ -1367,6 +1399,7 @@ def join_deployment(
     network_interface: str | None = None,
     multicast_receive_interface: str | None = None,
     multicast_firewall: Any = None,
+    image_encrypt: bool = False,
 ) -> tuple[DeploymentJob, bool, str]:
     """Connect using Server-authenticated TLS, obtain local target approval, then execute on START."""
     if not isinstance(mac_address, str) or not mac_address or len(mac_address) > 32:
@@ -1381,6 +1414,7 @@ def join_deployment(
     with tls_socket:
         send_control_message(tls_socket, {
             "type": "hello", "job_id": job_id, "mac_address": mac_address.lower(),
+            "image_encrypt": image_encrypt,
         })
         offer = receive_control_message(tls_socket, expected_type="job")
         if set(offer) != {"type", "job", "server_identity"}:
