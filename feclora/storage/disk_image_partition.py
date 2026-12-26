@@ -115,7 +115,7 @@ def extract_partition_image(
     directory_fd = None
     try:
         with _verified_artifact_stream(
-            repo, artifact, None, (executables or {}).get("age"), age_passphrase
+            repo, artifact, (executables or {}).get("age"), age_passphrase
         ) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes, executables)
             decoded = _decoded_stream(stored, artifact.compression, executables)
