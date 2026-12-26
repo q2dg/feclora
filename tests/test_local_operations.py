@@ -665,7 +665,7 @@ class QCOW2LocalOperationSchemaTests(unittest.TestCase):
         }
         self.assertEqual(validate_definition(definition)["params"]["image_format"], "qcow2")
 
-    def test_qcow2_capture_rejects_separate_compression_and_encryption(self):
+    def test_qcow2_capture_rejects_separate_compression_but_accepts_age_encryption(self):
         import uuid
         base = {
             "schema_version": 1, "operation_id": str(uuid.uuid4()),
@@ -675,13 +675,17 @@ class QCOW2LocalOperationSchemaTests(unittest.TestCase):
                 "image_format": "qcow2", "compression": "none", "encrypt": False,
             },
         }
-        for changes in ({"compression": "gzip"}, {"encrypt": True}, {"image_format": []}):
+        for changes in ({"compression": "gzip"}, {"image_format": []}):
             with self.subTest(changes=changes):
                 invalid = dict(base)
                 invalid["operation_id"] = str(uuid.uuid4())
                 invalid["params"] = {**base["params"], **changes}
                 with self.assertRaises(LocalOperationError):
                     validate_definition(invalid)
+        encrypted = dict(base)
+        encrypted["operation_id"] = str(uuid.uuid4())
+        encrypted["params"] = {**base["params"], "encrypt": True}
+        self.assertTrue(validate_definition(encrypted)["params"]["encrypt"])
 
 
 class PartitionCapturePassphraseSchemaTests(unittest.TestCase):
