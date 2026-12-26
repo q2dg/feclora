@@ -16,7 +16,7 @@ Feclora restores a verified RAW or QCOW2 whole-disk image to a whole-disk
 block device. The destination is overwritten. A restore is not reversible
 and an interruption can leave the destination partially written.
 
-When age encryption was explicitly selected during capture, RAW and QCOW2 artifacts are authenticated and decrypted through the recorded age envelope (recipient identity or symmetric passphrase). When encryption was disabled, no passphrase or key is required. Compression, where supported, precedes encryption. QCOW2 remains a self-contained virtual-disk container inside the artifact. Restore requires `qemu-img` and temporary local space for both the stored QCOW2 file and its expanded RAW image.
+When age encryption was explicitly selected during capture, RAW and QCOW2 artifacts are authenticated and decrypted using the same operator-supplied symmetric passphrase. Recipient keys and identity files are not supported. When encryption was disabled, no passphrase is required. Compression, where supported, precedes encryption. QCOW2 remains a self-contained virtual-disk container inside the artifact. Restore requires `qemu-img` and temporary local space for both the stored QCOW2 file and its expanded RAW image.
 
 ![Illustrative mockup of the destination review screen]({{ '/assets/mockups/restore-wizard.svg' | relative_url }})
 
