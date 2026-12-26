@@ -345,7 +345,9 @@ class FecloraGTK:
         # Only the four operator workflows are routable in the disposable Live UI.
         # Keep legacy/admin implementations unreachable even if a stale callback
         # or internal caller still supplies an old page identifier.
-        if page_id not in self.navigation_page_ids:
+        if page_id not in self.navigation_page_ids and not (
+            page_id == "server" and getattr(self, "_active_page", None) == "remote-jobs"
+        ):
             return
         self._active_page = page_id
         self._page_generation = getattr(self, "_page_generation", 0) + 1
@@ -2264,6 +2266,17 @@ class FecloraGTK:
                 item.get("event_count") or 0,
             )
         self._append_local_network_setup()
+        pxe_admin = Gtk.Button(label=self.tr("pxe_services"))
+        pxe_admin.connect("clicked", lambda _button: self._select_page(None, "server"))
+        pxe_admin_row = Adw.ActionRow(
+            title=self.tr("server_admin_description"),
+            subtitle=self.tr("pxe_description"),
+        )
+        pxe_admin_row.add_suffix(pxe_admin)
+        pxe_admin_row.set_activatable_widget(pxe_admin)
+        pxe_admin_group = Adw.PreferencesGroup(title=self.tr("pxe_services"))
+        pxe_admin_group.add(pxe_admin_row)
+        self.page_body.append(pxe_admin_group)
         self._history_page(self.tr('remote_job_history_description'), (self.tr("repo_identifier"),) + tuple(self.tr(key) for key in ("remote_job_history_column_operation", "remote_job_history_column_image_source", "remote_job_history_column_destination", "remote_job_history_column_transport", "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events")), "deployment_jobs", "jobs", render)
         title = Gtk.Label(label=self.tr('remote_job_create_import_title'), xalign=0)
         title.add_css_class("heading")
