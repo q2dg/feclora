@@ -664,6 +664,35 @@ class APITests(unittest.TestCase):
         self.assertTrue(result["encrypted"])
         self.assertEqual(extract.call_args.kwargs["age_passphrase"], "symmetric secret")
 
+    def test_encrypted_stratis_restore_passes_symmetric_phrase_to_storage_engine(self):
+        from pathlib import Path
+        from feclora.storage import stratis_filesystem_restore
+        from contextlib import nullcontext
+        manifest = SimpleNamespace(
+            image_id="stratis-image", image_type="stratis_filesystem",
+            artifacts=[SimpleNamespace(encryption="age")],
+        )
+        params = {
+            "image_id": "stratis-image", "target": "/dev/dm-9",
+            "confirmation": "ERASE /dev/dm-9", "decrypt_passphrase": True,
+            "age_passphrase": "stratis symmetric secret",
+        }
+        with patch("feclora.api._device", return_value="/dev/dm-9"), patch(
+            "feclora.api._operation_repository_context", return_value=nullcontext("/repo"),
+        ), patch(
+            "feclora.api._image_manifest", return_value=Path("/repo/stratis-image.manifest.json"),
+        ), patch(
+            "pathlib.Path.read_text", return_value="{}",
+        ), patch(
+            "feclora.api.ImageManifest.from_json", return_value=manifest,
+        ), patch.object(
+            stratis_filesystem_restore, "restore_stratis_filesystem_image",
+        ) as restore:
+            result = __import__("feclora.api", fromlist=["_execute_operation"])._execute_operation(
+                "restore_stratis_filesystem", params, "operation-stratis-restore",
+            )
+        self.assertTrue(result["verified"])
+        self.assertEqual(restore.call_args.kwargs["age_passphrase"], "stratis symmetric secret")
     def test_browse_image_is_exposed_as_read_only_action(self):
         expected = {"partition": "/dev/sda1", "filesystem": "ext4", "path": "/", "entries": []}
         with patch("feclora.api._browse_image", return_value=expected) as browse:
