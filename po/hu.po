@@ -11,14 +11,6 @@ msgstr "Műveletek"
 msgid "affected_records"
 msgstr "Érintett rekordok"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Kiszolgálóexport, ügyfélleltár és egyszer használatos jelmondat átadása"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age-titkosítás és címzettek"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age-jelmondat"
@@ -66,14 +58,6 @@ msgstr "Adja meg egy ISO-fájl abszolút elérési útját."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Nem sikerült kézbesíteni az age jelmondatot; megszakítást kértünk: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Titkosítás age-címzettekkel"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Címzettalapú titkosítás"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS-kiszolgáló"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "A letöltéseknek a saját könyvtáron belül kell maradniuk."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "Age-címzettek exportálása"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Aktuális állapot újbóli lekérdezése"
 msgid "querying"
 msgstr "Lekérdezés"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "Age-kérés lekérdezése…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Konfiguráció lekérdezése…"
@@ -3343,10 +3319,6 @@ msgstr "Kiszolgálófelügyelet, TLS, PXE, válaszok közzététele/visszavonás
 msgid "server_admin_error"
 msgstr "Kiszolgálófelügyeleti hiba:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Adja meg az ügyfél címzettleltárának elérési útját."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Adja meg a védett exportkönyvtárat."
@@ -3886,3 +3858,11 @@ msgstr "A Wayland-billentyűzet beállítva. A grafikus munkamenet újraindul…
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Egyszer használatos szimmetrikus jelmondat küldése hitelesített PXE-helyreállítási ügyfélnek."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Függőben lévő szimmetrikus jelmondatkérés ellenőrzése…"
