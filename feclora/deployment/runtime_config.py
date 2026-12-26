@@ -152,15 +152,14 @@ def load_client_runtime_config(path: str) -> ClientRuntimeConfig:
     host = value["host"]
     if not isinstance(host, str) or not host or len(host) > 253 or any(ord(c) < 33 for c in host):
         raise RuntimeConfigError("Server host must be a valid hostname or address")
-    age_identity = value["age_identity_file"]
-    age_recipients = value["age_recipients_file"]
     return ClientRuntimeConfig(
         host=host,
         port=_port(value["port"]),
         server_identity=_identity(value["server_identity"], "Server certificate identity"),
         mac_address=_mac(value["mac_address"]),
         ca_file=_secure_file(value["ca_file"], "deployment CA certificate"),
-        age_identity_file=_secure_file(age_identity, "age identity file", private=True) if age_identity is not None else None,
-        age_recipients_file=_secure_file(age_recipients, "age recipients file") if age_recipients is not None else None,
+        # Legacy asymmetric age settings are accepted in old config files but ignored.
+        age_identity_file=None,
+        age_recipients_file=None,
         repository=_repository(value["repository"]),
     )
