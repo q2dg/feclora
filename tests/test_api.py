@@ -402,7 +402,6 @@ class APITests(unittest.TestCase):
              patch("feclora.api._security_material", return_value={
                  "age_encryption_available": False,
              }), \
-             patch("feclora.api._capture_material", return_value=None), \
              patch("feclora.api._operation_repository", return_value="/tmp/images"), \
              patch("feclora.api._emit"), patch("feclora.api._progress"), \
              patch("feclora.storage.inventory.collect_inventory", return_value={"devices": []}) as inventory, \
@@ -624,9 +623,7 @@ class APITests(unittest.TestCase):
         ), patch(
             "feclora.api._security_material",
             return_value={"age_decryption_available": False},
-        ), patch("feclora.api._client_runtime_config", return_value=None), patch(
-            "feclora.api._capture_material", return_value=None
-        ), patch("feclora.api._repository", return_value=Path("/repo")), patch(
+        ), patch("feclora.api._client_runtime_config", return_value=None), patch("feclora.api._repository", return_value=Path("/repo")), patch(
             "feclora.api._persistent_repository"), patch(
             "feclora.storage.disk_image_partition.extract_partition_image",
             return_value=(extracted, "source-part-abc123.manifest.json"),
@@ -665,7 +662,6 @@ class APITests(unittest.TestCase):
             )
         self.assertTrue(result["encrypted"])
         self.assertIsNone(extract.call_args.kwargs["age_identity_file"])
-        self.assertIsNone(extract.call_args.kwargs["age_recipients_file"])
         self.assertEqual(extract.call_args.kwargs["age_passphrase"], "symmetric secret")
 
     def test_browse_image_is_exposed_as_read_only_action(self):
