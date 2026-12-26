@@ -689,7 +689,7 @@ class ClientDeploymentService:
                     
                     repository=config.repository,
                     age_passphrase=operation_passphrase,
-                    encrypt_image=True,
+                    encrypt_image=operation_passphrase is not None,
                     compression=compression,
                     compression_level=level,
                     progress_callback=progress,
@@ -698,7 +698,7 @@ class ClientDeploymentService:
                 )
 
             execute_job.set_age_passphrase = set_age_passphrase
-            execute_job.requires_age_passphrase = True
+            execute_job.requires_age_passphrase = False
             try:
                 job, success, detail = join_deployment(
                     host, control_port or config.port, context,
