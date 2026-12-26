@@ -520,6 +520,12 @@ class DeploymentService:
         """Arm unattended jobs once every selected Client has reached READY."""
         if self.job.start_policy != "automatic":
             return False
+        if (self.job.operation in {"save", "restore"}
+                and getattr(self.control, "_operation_passphrase", None) is None):
+            # The operator must enter the phrase at the coordinator before
+            # any unattended image job can be armed. Never spin up workers
+            # that are guaranteed to fail the mandatory phrase gate.
+            return False
         with self._worker_lock:
             if (self._stop_event.is_set()
                     or self._arm_requested
