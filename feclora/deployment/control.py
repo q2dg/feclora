@@ -173,7 +173,7 @@ class DeploymentControlServer:
             raise DeploymentControlError("age passphrases apply only to image save/restore jobs")
         if (not isinstance(passphrase, str) or not passphrase
                 or len(passphrase.encode("utf-8")) > 1024
-                or any(char in passphrase for char in "\\r\\n\\x00")):
+                or any(char in passphrase for char in "\r\n\x00")):
             raise DeploymentControlError("age passphrase must be 1-1024 UTF-8 bytes without line breaks")
         with self._lock:
             if self._operation_passphrase is not None:
@@ -186,7 +186,7 @@ class DeploymentControlServer:
             phrase = self._operation_passphrase
             self._operation_passphrase = None
         if phrase is not None:
-            phrase[:] = b"\\x00" * len(phrase)
+            phrase[:] = b"\x00" * len(phrase)
 
     @property
     def bound_address(self) -> tuple[str, int] | None:
@@ -1464,7 +1464,7 @@ def join_deployment(
                     or start.get("job_id") != job.job_id
                     or not isinstance(phrase, str) or not phrase
                     or len(phrase.encode("utf-8")) > 1024
-                    or any(char in phrase for char in "\\r\\n\\x00")):
+                    or any(char in phrase for char in "\r\n\x00")):
                 raise DeploymentControlError("Server age passphrase delivery is invalid or belongs to another job")
             operation_passphrase = bytearray(phrase.encode("utf-8"))
             send_control_message(tls_socket, {
@@ -1475,7 +1475,7 @@ def join_deployment(
             if set(start) != {"type", "job_id"} or start.get("job_id") != job.job_id:
                 raise DeploymentControlError("server cancellation is not bound to this job")
             if operation_passphrase is not None:
-                operation_passphrase[:] = b"\\x00" * len(operation_passphrase)
+                operation_passphrase[:] = b"\x00" * len(operation_passphrase)
             raise DeploymentControlError("server cancelled the deployment before start")
         expected_start_fields = {"type", "job_id", "operation", "image_id"}
         if set(start) != expected_start_fields:
@@ -1497,7 +1497,7 @@ def join_deployment(
             success, detail = False, str(exc)
         finally:
             if operation_passphrase is not None:
-                operation_passphrase[:] = b"\\x00" * len(operation_passphrase)
+                operation_passphrase[:] = b"\x00" * len(operation_passphrase)
         if not isinstance(success, bool) or not isinstance(detail, str):
             raise DeploymentControlError("Client execution callback returned an invalid result")
         detail = detail[:512]
