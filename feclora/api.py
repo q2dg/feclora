@@ -4093,45 +4093,22 @@ def _execute_restore_profile_operation(params: dict[str, Any]) -> dict[str, Any]
         if (not stat.S_ISDIR(audit_info.st_mode) or stat.S_ISLNK(audit_info.st_mode)
                 or audit_info.st_uid != 0 or audit_info.st_mode & 0o077):
             raise APIError("restore profile audit directory must be root-owned and mode 0700")
-        client_config = _client_runtime_config()
-        identity_paths = []
-        server_identity = Path("/etc/feclora/pki/server.age")
-        try:
-            server_info = os.lstat(server_identity)
-            if stat.S_ISREG(server_info.st_mode) and not stat.S_ISLNK(server_info.st_mode) and server_info.st_uid == 0 and not server_info.st_mode & 0o077:
-                identity_paths.append(server_identity)
-        except OSError:
-            pass
-        if client_config and client_config.age_identity_file:
-            identity_paths.append(Path(client_config.age_identity_file))
         manifest_path = _image_manifest(profile.image_manifest[:-len(".manifest.json")], repository)
         manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
         encrypted = any(item.encryption == "age" for item in manifest.artifacts)
-        if encrypted and not identity_paths:
-            raise APIError("age-encrypted profile image requires a separately provisioned age identity")
+        if encrypted:
+            raise APIError("unattended restore profiles do not support symmetric age passphrases; use an interactive disk restore")
         from feclora.storage.profile_executor import execute_unattended_restore_profile
-        identity_context = tempfile.TemporaryDirectory(prefix="feclora-profile-identities-") if encrypted and len(identity_paths) > 1 else None
-        try:
-            if identity_context:
-                identity_file = Path(identity_context.name) / "identities.txt"
-                identity_file.write_text("\n".join(path.read_text(encoding="ascii").strip() for path in identity_paths) + "\n", encoding="ascii")
-                os.chmod(identity_file, 0o600)
-            else:
-                identity_file = identity_paths[0] if identity_paths else None
-            restored = execute_unattended_restore_profile(
-                profile_path,
-                consumption_ledger=audit / "consumed-profiles.jsonl",
-                operation_log_path=audit / "operations.jsonl",
-                repository=repository,
-                age_identity_file=identity_file,
-                progress_callback=_progress,
-                expected_target_path=target_path,
-            )
-        except Exception as exc:
-            raise APIError(f"unattended restore profile execution failed: {exc}") from exc
-        finally:
-            if identity_context:
-                identity_context.cleanup()
+        restored = execute_unattended_restore_profile(
+            profile_path,
+            consumption_ledger=audit / "consumed-profiles.jsonl",
+            operation_log_path=audit / "operations.jsonl",
+            repository=repository,
+            age_identity_file=None,
+            progress_callback=_progress,
+            expected_target_path=target_path,
+        )
+
     return {
         "profile_id": profile_id, "image_id": restored.image_id,
         "target": target_path, "verified": True,
