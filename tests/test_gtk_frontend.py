@@ -1491,7 +1491,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("_open_remote_clone_workflow", self.source)
         self.assertIn('self._select_page(None, "remote-jobs")', self.source)
         self.assertIn('operation.set_selected(2)', self.source)
-        self.assertIn('self.remote_clone_action = capture_row(summary_group, self.tr("remote_job_form_clone")', operations)
+        self.assertIn('self.remote_clone_action = capture_row(summary_group, self.tr("remote_job_form_clone")', self.source)
+        family_changed = ast.get_source_segment(self.source, self.methods["_capture_family_changed"])
+        self.assertIn('self.remote_clone_action.set_visible(family.family_id == "clone")', family_changed)
 
     def test_overview_contains_only_four_primary_workflows(self):
         start = self.source.index('        if page_id == "overview":')
