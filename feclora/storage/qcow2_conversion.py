@@ -17,7 +17,7 @@ from typing import Any, Callable
 
 
 class QCOW2ConversionError(RuntimeError):
-    """Physical-to-virtual conversion failed closed."""
+    """QCOW2 disk-image conversion failed closed."""
 
 
 def _run(argv: list[str], runner: Callable[..., Any]) -> Any:
