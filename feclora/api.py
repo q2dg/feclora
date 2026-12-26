@@ -2320,27 +2320,12 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             if manifest.source_size_bytes != source_disk.get("size_bytes"):
                 raise APIError("selected source disk capacity differs from the verified image")
             encrypted = any(item.encryption == "age" for item in manifest.artifacts)
-            identity_paths = []
-            server_identity = Path("/etc/feclora/pki/server.age")
-            if server_identity.is_file():
-                identity_paths.append(server_identity)
-            client_config = _client_runtime_config()
-            if client_config and client_config.age_identity_file:
-                identity_paths.append(Path(client_config.age_identity_file))
-            if encrypted and not identity_paths:
-                raise APIError("age-encrypted image requires a configured Client or local age identity")
-            identity_context = tempfile.TemporaryDirectory(prefix="feclora-proportional-identities-") if encrypted and len(identity_paths) > 1 else None
-            try:
-                if identity_context:
-                    identity_file = Path(identity_context.name) / "identities.txt"
-                    identity_file.write_text("\n".join(path.read_text(encoding="ascii").strip() for path in identity_paths) + "\n", encoding="ascii")
-                    os.chmod(identity_file, 0o600)
-                else:
-                    identity_file = identity_paths[0] if encrypted else None
-                with stage_verified_raw_disk_image(
-                    manifest, repository, staging_root="/var/tmp",
-                    age_identity_file=identity_file,
-                ) as staged:
+            if encrypted:
+                raise APIError("proportional restore does not yet support symmetric age passphrases; use standard disk restore")
+            with stage_verified_raw_disk_image(
+                manifest, repository, staging_root="/var/tmp",
+                age_identity_file=None,
+            ) as staged:
                     plans = []
                     def capture_plan(value):
                         plans.extend(value)
@@ -2366,9 +2351,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                         confirmation=expected, pre_write_callback=revalidate_source,
                         cancellation_requested=lambda: False,
                     )
-            finally:
-                if identity_context:
-                    identity_context.cleanup()
         result = {
             "image_id": image_id, "source": source, "target": target,
             "source_size_bytes": manifest.source_size_bytes,
@@ -2397,38 +2379,23 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             expected_type = {"restore_disk": "disk", "restore_partition": "partition", "restore_logical_volume": "logical_volume", "restore_stratis_filesystem": "stratis_filesystem"}[action]
             if manifest.image_type != expected_type:
                 raise APIError(f"selected image is not a {expected_type} image")
-            security = _security_material()
             encrypted = any(item.encryption == "age" for item in manifest.artifacts)
-            pki = Path("/etc/feclora/pki")
-            identity_paths: list[Path] = []
-            if security["age_decryption_available"]:
-                identity_paths.append(pki / "server.age")
-            client_config = _client_runtime_config()
-            if client_config and client_config.age_identity_file:
-                identity_paths.append(Path(client_config.age_identity_file))
             age_passphrase = params.get("age_passphrase")
             decrypt_passphrase = params.get("decrypt_passphrase", False)
             if not isinstance(decrypt_passphrase, bool):
                 raise APIError("decrypt_passphrase must be boolean")
-            if decrypt_passphrase and not isinstance(age_passphrase, str):
+            if decrypt_passphrase and (not isinstance(age_passphrase, str) or not age_passphrase):
                 raise APIError("the one-shot restore passphrase was not delivered to the worker")
             if not decrypt_passphrase and age_passphrase is not None:
                 raise APIError("unexpected passphrase when passphrase decryption is disabled")
-            if encrypted and not identity_paths and not decrypt_passphrase:
-                raise APIError("age-encrypted image requires a configured Client age recipient/local identity or an explicit passphrase")
+            if encrypted and action not in {"restore_disk", "restore_partition"}:
+                raise APIError("symmetric age passphrase restore is currently supported only for disk and partition images")
+            if encrypted and not decrypt_passphrase:
+                raise APIError("age-encrypted images require their one-time symmetric passphrase")
             if not encrypted and decrypt_passphrase:
                 raise APIError("passphrase decryption was requested for an unencrypted image")
-            identity_context = tempfile.TemporaryDirectory(prefix="feclora-age-identities-") if encrypted and not decrypt_passphrase and len(identity_paths) > 1 else None
+            identity_file = None
             try:
-                if identity_context:
-                    identity_file = Path(identity_context.name) / "identities.txt"
-                    contents = []
-                    for identity_path in identity_paths:
-                        contents.append(identity_path.read_text(encoding="ascii").strip())
-                    identity_file.write_text("\n".join(contents) + "\n", encoding="ascii")
-                    os.chmod(identity_file, 0o600)
-                else:
-                    identity_file = identity_paths[0] if encrypted and not decrypt_passphrase else None
                 if action == "restore_disk":
                     from feclora.storage.disk_restore import restore_disk
                     restore_disk(
@@ -2460,8 +2427,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                         progress_callback=_progress, age_identity_file=identity_file,
                     )
             finally:
-                if identity_context:
-                    identity_context.cleanup()
+                pass
             result = {"image_id": image_id, "target": target, "verified": True}
     elif action == "clone_disk_batch":
         from feclora.storage.disk_clone_batch import batch_confirmation, clone_disks
