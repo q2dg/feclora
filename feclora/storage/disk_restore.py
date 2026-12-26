@@ -13,8 +13,7 @@ import zlib
 from contextlib import contextmanager
 from typing import Any, Callable
 from .image_manifest import ImageArtifact, ImageManifest, ManifestValidationError
-from .image_security import (ImageSecurityError, decrypt_artifact_stream_to_temp,
-                             decrypt_artifact_stream_with_passphrase_to_temp)
+from .image_security import (ImageSecurityError, decrypt_artifact_stream_with_passphrase_to_temp)
 from .source_safety import SourceSafetyError, check_capture_source_safe
 from .privilege import PrivilegeError, privileged_argv
 from .compression import CompressionError, ExternalDecompressionStream
@@ -68,23 +67,15 @@ def _verified_artifact_stream(repository: str, artifact: ImageArtifact,
             return
         if artifact.encryption != "age":
             raise DiskRestoreError("unsupported image encryption")
-        if age_identity_file is not None and age_passphrase is not None:
-            raise DiskRestoreError("choose either an age identity file or a symmetric passphrase, not both")
+        if age_identity_file is not None:
+            raise DiskRestoreError("identity-based age decryption is not supported; use a symmetric passphrase")
+        if age_passphrase is None:
+            raise DiskRestoreError("age-encrypted images require a symmetric passphrase")
         try:
-            # The source repository may be a read-only remote mount. Keep
-            # authenticated plaintext in the local temporary filesystem instead.
-            if age_passphrase is not None:
-                staged = decrypt_artifact_stream_with_passphrase_to_temp(
-                    stored, age_passphrase, tempfile.gettempdir(),
-                    age_executable=age_executable,
-                )
-            elif age_identity_file:
-                staged = decrypt_artifact_stream_to_temp(
-                    stored, age_identity_file,
-                    tempfile.gettempdir(), age_executable=age_executable,
-                )
-            else:
-                raise DiskRestoreError("this image is age-encrypted; an identity file or symmetric passphrase is required")
+            staged = decrypt_artifact_stream_with_passphrase_to_temp(
+                stored, age_passphrase, tempfile.gettempdir(),
+                age_executable=age_executable,
+            )
         except ImageSecurityError as exc:
             raise DiskRestoreError(f"image decryption/authentication failed: {exc}") from exc
         try:
