@@ -477,7 +477,8 @@ class FecloraGTK:
             capture_row(summary_group, self.tr("workflow_family"), self.capture_family)
             remote_clone = Gtk.Button(label=self.tr("remote_job_form_clone") + " · Live a Live")
             remote_clone.connect("clicked", self._open_remote_clone_workflow)
-            capture_action(summary_group, self.tr("remote_job_form_clone") + " · Live a Live", remote_clone)
+            self.remote_clone_action = capture_row(summary_group, self.tr("remote_job_form_clone") + " · Live a Live", remote_clone)
+            self.remote_clone_action.set_visible(False)
             self.capture_operation_ids = []
             self.capture_kind = Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS])
             self.capture_kind.connect("notify::selected", self._capture_mode_changed)
@@ -5300,6 +5301,8 @@ class FecloraGTK:
         if family_index >= len(OPERATION_FAMILIES):
             family_index = 0
         family = OPERATION_FAMILIES[family_index]
+        if hasattr(self, "remote_clone_action"):
+            self.remote_clone_action.set_visible(family.family_id == "clone")
         operations = operations_for_family(family.family_id)
         self.capture_operation_ids = [item.operation_id for item in operations]
         self.capture_kind.set_model(Gtk.StringList.new([
