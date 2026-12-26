@@ -805,7 +805,7 @@ def _inspect_image_layout_from_repository(params: dict[str, Any], repository: Pa
 
 def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
     required = {"image_id", "partition_index", "path"}
-    optional = {"repository_id", "download", "session_id"}
+    optional = {"repository_id", "download", "session_id", "passphrase_operation_id"}
     if not required.issubset(params) or set(params) - required - optional:
         raise APIError("browse_image requires image_id, partition_index and path, with optional repository_id, download and session_id")
     image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
@@ -849,6 +849,23 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
             expected_partition_count = None
             artifact_role = "partition-image"
         encrypted = any(item.role == artifact_role and item.encryption == "age" for item in manifest.artifacts)
+        passphrase_operation_id = params.get("passphrase_operation_id")
+        if passphrase_operation_id is not None and (
+            not isinstance(passphrase_operation_id, str)
+            or not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", passphrase_operation_id)
+        ):
+            raise APIError("passphrase_operation_id must be a canonical UUID")
+        age_passphrase = None
+        if passphrase_operation_id is not None:
+            if not encrypted:
+                from feclora.storage.capture_passphrase import discard
+                discard(passphrase_operation_id)
+                raise APIError("a passphrase was supplied for an unencrypted image")
+            from feclora.storage.capture_passphrase import consume
+            try:
+                age_passphrase = consume(passphrase_operation_id, timeout=1.0, poll_interval=0.05)
+            except Exception as exc:
+                raise APIError(f"cannot obtain the one-time image passphrase: {exc}") from exc
         identity_paths: list[Path] = []
         pki = Path("/etc/feclora/pki")
         security = _security_material()
@@ -857,9 +874,9 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
         client_config = _client_runtime_config()
         if client_config and client_config.age_identity_file:
             identity_paths.append(Path(client_config.age_identity_file))
-        if encrypted and not identity_paths:
-            raise APIError("age-encrypted image requires a configured age identity")
-        identity_context = tempfile.TemporaryDirectory(prefix="feclora-image-browser-identities-") if encrypted and len(identity_paths) > 1 else None
+        if encrypted and not identity_paths and age_passphrase is None:
+            raise APIError("age-encrypted image requires a configured age identity or an explicitly supplied one-time passphrase")
+        identity_context = tempfile.TemporaryDirectory(prefix="feclora-image-browser-identities-") if encrypted and age_passphrase is None and len(identity_paths) > 1 else None
         try:
             if identity_context:
                 identity_file = Path(identity_context.name) / "identities.txt"
@@ -869,7 +886,7 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
                 )
                 os.chmod(identity_file, 0o600)
             else:
-                identity_file = identity_paths[0] if encrypted else None
+                identity_file = identity_paths[0] if encrypted and age_passphrase is None else None
             from feclora.storage.image_browser import ImageBrowserError, browse_image
             try:
                 return browse_image(
@@ -878,6 +895,7 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
                     expected_partition_count=expected_partition_count,
                     expected_partition_selector=partition_selector,
                     age_identity_file=identity_file,
+                    age_passphrase=age_passphrase,
                     session_id=session_id,
                 )
             except ImageBrowserError as exc:
@@ -895,8 +913,8 @@ def _verify_image(params: dict[str, Any]) -> dict[str, Any]:
 
 def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> dict[str, Any]:
     """Read-only, end-to-end verification of every stored image artifact."""
-    if set(params) not in ({"image_id"}, {"image_id", "repository_id"}):
-        raise APIError("verify_image requires image_id and optional repository_id")
+    if set(params) not in ({"image_id"}, {"image_id", "repository_id"}, {"image_id", "passphrase_operation_id"}, {"image_id", "repository_id", "passphrase_operation_id"}):
+        raise APIError("verify_image requires image_id and optional repository_id/passphrase_operation_id")
     image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
     manifest_path = _image_manifest(image_id, repository)
     try:
@@ -915,8 +933,25 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
         identities.append(pki / "server.age")
     if client_config and client_config.age_identity_file:
         identities.append(Path(client_config.age_identity_file))
-    if encrypted and not identities:
-        raise APIError("image contains age-encrypted artifacts but no local age identity is available")
+    passphrase_operation_id = params.get("passphrase_operation_id")
+    if passphrase_operation_id is not None and (
+        not isinstance(passphrase_operation_id, str)
+        or not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", passphrase_operation_id)
+    ):
+        raise APIError("passphrase_operation_id must be a canonical UUID")
+    age_passphrase = None
+    if passphrase_operation_id is not None:
+        if not encrypted:
+            from feclora.storage.capture_passphrase import discard
+            discard(passphrase_operation_id)
+            raise APIError("a passphrase was supplied for an unencrypted image")
+        from feclora.storage.capture_passphrase import consume
+        try:
+            age_passphrase = consume(passphrase_operation_id, timeout=1.0, poll_interval=0.05)
+        except Exception as exc:
+            raise APIError(f"cannot obtain the one-time image passphrase: {exc}") from exc
+    if encrypted and not identities and age_passphrase is None:
+        raise APIError("image contains age-encrypted artifacts but no local age identity or one-time passphrase is available")
 
     from feclora.storage.disk_restore import (
         _decoded_stream, _verified_artifact_stream,
@@ -925,7 +960,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
     total_decoded = 0
     for artifact in manifest.artifacts:
         identity_context = tempfile.TemporaryDirectory(prefix="feclora-verify-identities-") if (
-            artifact.encryption == "age" and len(identities) > 1
+            artifact.encryption == "age" and age_passphrase is None and len(identities) > 1
         ) else None
         try:
             if identity_context:
@@ -936,7 +971,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
                 )
                 os.chmod(identity_file, 0o600)
             else:
-                identity_file = identities[0] if artifact.encryption == "age" else None
+                identity_file = identities[0] if artifact.encryption == "age" and age_passphrase is None else None
             decoded_bytes = 0
             if artifact.format == "qcow2":
                 qemu_img = shutil.which("qemu-img")
@@ -945,7 +980,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
                 with tempfile.TemporaryDirectory(prefix="feclora-verify-qcow2-") as temporary:
                     staged = Path(temporary) / "image.qcow2"
                     with _verified_artifact_stream(
-                        str(repository), artifact, identity_file, shutil.which("age"),
+                        str(repository), artifact, identity_file, shutil.which("age"), age_passphrase,
                     ) as verified_stream, staged.open("xb") as output:
                         shutil.copyfileobj(verified_stream, output, 1024 * 1024)
                     info_result = subprocess.run(
