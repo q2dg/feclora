@@ -63,11 +63,6 @@ msgstr ""
 
 
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr ""
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr ""
 
