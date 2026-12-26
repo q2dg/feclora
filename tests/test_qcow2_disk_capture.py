@@ -12,7 +12,7 @@ from feclora.storage.qcow2_disk_capture import QCOW2CaptureError, capture_qcow2_
 class QCOW2DiskCaptureTests(unittest.TestCase):
     def test_rejects_path_like_image_identifier_before_conversion(self):
         with tempfile.TemporaryDirectory() as repository:
-            with patch("feclora.storage.qcow2_disk_capture.convert_block_device_to_qcow2") as convert:
+            with patch("feclora.storage.qcow2_disk_capture.create_qcow2_disk_image") as convert:
                 with self.assertRaisesRegex(QCOW2CaptureError, "safe identifier"):
                     capture_qcow2_disk("/dev/fake", "../outside", repository)
             convert.assert_not_called()
@@ -39,7 +39,7 @@ class QCOW2DiskCaptureTests(unittest.TestCase):
                                size_bytes=encrypted.stat().st_size,
                                sha256="b" * 64, encryption="age")
 
-            with patch("feclora.storage.qcow2_disk_capture.convert_block_device_to_qcow2", side_effect=convert), \
+            with patch("feclora.storage.qcow2_disk_capture.create_qcow2_disk_image", side_effect=convert), \
                  patch("feclora.storage.qcow2_disk_capture.shutil.which",
                        side_effect=lambda name: {"lsblk": "/usr/bin/lsblk", "sfdisk": "/usr/bin/sfdisk",
                                                  "age": "/usr/bin/age"}.get(name)), \
@@ -76,7 +76,7 @@ class QCOW2DiskCaptureTests(unittest.TestCase):
                     return SimpleNamespace(stdout="label: gpt\nunit: sectors\n")
                 self.fail(f"unexpected command: {command}")
 
-            with patch("feclora.storage.qcow2_disk_capture.convert_block_device_to_qcow2", side_effect=convert), \
+            with patch("feclora.storage.qcow2_disk_capture.create_qcow2_disk_image", side_effect=convert), \
                  patch("feclora.storage.qcow2_disk_capture.shutil.which",
                        side_effect=lambda name: {"lsblk": "/usr/bin/lsblk", "sfdisk": "/usr/bin/sfdisk"}.get(name)), \
                  patch("feclora.storage.qcow2_disk_capture.privileged_argv", side_effect=lambda command: command):
