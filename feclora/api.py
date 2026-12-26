@@ -2339,8 +2339,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 raise APIError("the one-shot restore passphrase was not delivered to the worker")
             if not decrypt_passphrase and age_passphrase is not None:
                 raise APIError("unexpected passphrase when passphrase decryption is disabled")
-            if encrypted and action not in {"restore_disk", "restore_partition"}:
-                raise APIError("symmetric age passphrase restore is currently supported only for disk and partition images")
             if encrypted and not decrypt_passphrase:
                 raise APIError("age-encrypted images require their one-time symmetric passphrase")
             if not encrypted and decrypt_passphrase:
@@ -2367,7 +2365,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     restore_logical_volume(
                         manifest_path, repository, target, confirmation=expected,
                         inventory_provider=collect_inventory,
-                        progress_callback=_progress, age_identity_file=identity_file,
+                        progress_callback=_progress, age_passphrase=age_passphrase if decrypt_passphrase else None,
                     )
                 else:
                     from feclora.storage.inventory import collect_inventory
