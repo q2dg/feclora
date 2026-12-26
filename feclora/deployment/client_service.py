@@ -684,12 +684,15 @@ class ClientDeploymentService:
                         pre_write_callback=recheck_unattended_target if unattended else None,
                     )
 
+                passphrase_for_job = (
+                    operation_passphrase
+                    if job.operation == "restore" or image_encrypt else None
+                )
                 return execute_client_image_job(
                     job, tls_socket, approval,
-                    
                     repository=config.repository,
-                    age_passphrase=operation_passphrase,
-                    encrypt_image=operation_passphrase is not None,
+                    age_passphrase=passphrase_for_job,
+                    encrypt_image=image_encrypt,
                     compression=compression,
                     compression_level=level,
                     progress_callback=progress,
@@ -698,7 +701,7 @@ class ClientDeploymentService:
                 )
 
             execute_job.set_age_passphrase = set_age_passphrase
-            execute_job.requires_age_passphrase = False
+            execute_job.requires_age_passphrase = bool(image_encrypt) if self.job_operation == "save" else self.job_operation == "restore"
             try:
                 job, success, detail = join_deployment(
                     host, control_port or config.port, context,
