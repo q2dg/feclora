@@ -140,7 +140,7 @@ def restore_stratis_filesystem_image(
     target_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
-    age_identity_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
 ) -> ImageManifest:
     """Restore XFS data to a distinct, pre-created and unmounted Stratis filesystem."""
     if not isinstance(target_path, str) or not target_path.startswith("/dev/") or "\x00" in target_path:
@@ -207,7 +207,7 @@ def restore_stratis_filesystem_image(
 
     staged_path = None
     try:
-        with _verified_artifact_stream(repo, artifact, age_identity_file, available.get("age")) as image:
+        with _verified_artifact_stream(repo, artifact, None, available.get("age"), age_passphrase) as image:
             staged_path, _ = _decompress_to_temp(
                 image, artifact.compression, None, tempfile.gettempdir(), available,
             )
