@@ -13,8 +13,8 @@ Compression, when selected, is applied before age encryption. QCOW2 remains a va
 - Never put the phrase in argv, environment variables, logs, manifests, repository metadata, durable operation definitions, deployment answer JSON, profile files or shell command text.
 - The GUI collects the phrase as a password field and transfers it through the operation-scoped volatile handoff. The worker consumes it once and removes the handoff on success, failure or cancellation.
 - Restore, verification, browsing and extraction must request the phrase through the same protected, operation-scoped mechanism before decrypting an artifact.
-- For remote Live clients, the phrase must reach each client through a protected transient channel or be entered locally at that client. It must never be embedded in the deliberately HTTP-only PXE answer or sent over the PXE HTTP transport.
-- Clear references to the phrase as soon as the age process has consumed it. Do not retain it in job state or operation history.
+- For coordinated remote jobs, the operator enters the phrase once at the coordinator. The coordinator holds it only in volatile memory for that job and sends it to each admitted Client over that Client's authenticated TLS control session. Each Client acknowledges receipt before the coordinator may start destructive restore work. A Client that does not receive the phrase is not eligible to start. The phrase is never placed in the DeploymentJob, answer JSON, PXE HTTP response, or deployment journal, and is never sent over the deliberately HTTP-only PXE transport.
+- Clear coordinator and Client references when the job ends or fails, and clear each Client's copy as soon as the age process has consumed it. Do not retain it in job state or operation history.
 
 Age is invoked through its passphrase terminal prompt. The phrase must not be sent through stdin, a pipe, command arguments or environment variables. Plaintext staging remains private, is removed on all failure paths, and is only exposed to the selected restore/inspection operation after age authentication succeeds.
 
