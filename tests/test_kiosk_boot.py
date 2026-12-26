@@ -59,14 +59,13 @@ class KioskBootConfigurationTests(unittest.TestCase):
 
     def test_tty2_is_the_only_root_maintenance_console(self):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
-        self.assertIn('enable feclora-gtk.service getty@tty2.service', kickstart)
-        self.assertIn('mask getty@tty1.service', kickstart)
-        self.assertNotIn('mask getty@tty1.service getty@tty2.service', kickstart)
-        self.assertIn('ExecStart=-/usr/sbin/agetty --autologin root --noclear %I $TERM', kickstart)
-        for tty in range(3, 7):
-            self.assertIn(f'getty@tty{tty}.service', kickstart)
+        self.assertIn('enable feclora-gtk.service kmsconvt@tty2.service', kickstart)
+        self.assertIn('mask kmsconvt@tty1.service', kickstart)
+        self.assertIn('login=/usr/bin/bash --login', kickstart)
+        self.assertNotIn('agetty', kickstart)
+        self.assertNotIn('getty@tty2.service', kickstart)
+        self.assertIn('mask kmsconvt@tty3.service kmsconvt@tty4.service kmsconvt@tty5.service kmsconvt@tty6.service', kickstart)
         self.assertIn('mask getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service', kickstart)
-        self.assertIn('mask kmsconvt@tty1.service kmsconvt@tty2.service kmsconvt@tty3.service', kickstart)
 
     def test_root_password_is_locked_in_the_live_image(self):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
