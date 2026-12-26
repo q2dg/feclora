@@ -948,22 +948,10 @@ class FecloraGTK:
         answer_group.add(answer_result_row)
 
         age_group = Adw.PreferencesGroup(
-            title=self.tr("age_encryption_recipients"),
+            title=self.tr("age_passphrase_request"),
             description=self.tr("age_description"),
         )
         self.page_body.append(age_group)
-        self.server_age_directory = Gtk.Entry()
-        self.server_age_directory.set_placeholder_text(self.tr("protected_server_export_directory"))
-        add_row(age_group, self.tr("export_directory"), self.server_age_directory)
-        export_age = Gtk.Button(label=self.tr("export_age_recipients"))
-        export_age.connect("clicked", self._export_server_age_recipients)
-        add_row(age_group, self.tr("server_recipients"), export_age)
-        self.client_age_path = Gtk.Entry()
-        self.client_age_path.set_placeholder_text(self.tr("client_age_inventory_path"))
-        add_row(age_group, self.tr("client_inventory"), self.client_age_path)
-        refresh_age = Gtk.Button(label=self.tr("refresh_age_inventory"))
-        refresh_age.connect("clicked", self._refresh_client_age_recipients)
-        add_row(age_group, self.tr("refresh_recipients"), refresh_age)
         self.pxe_passphrase_status = Gtk.Label(label=self.tr("querying_age_request"), xalign=0)
         self.pxe_passphrase_status.set_wrap(True)
         passphrase_status_row = Adw.ActionRow(title=self.tr("age_passphrase_request"))
@@ -1387,24 +1375,6 @@ class FecloraGTK:
         self._pxe_published_answer = None
         self.pxe_answer_result.set_text(str(result.get("message") or result))
         self._refresh_pxe_passphrase_status()
-
-    def _export_server_age_recipients(self, _button: Gtk.Button) -> None:
-        directory = self.server_age_directory.get_text().strip()
-        if not directory:
-            self.server_status.set_text(self.tr("server_age_directory_required"))
-            return
-        page_generation = self._server_status_page_generation
-        window_generation = self._server_window_page_generation
-        self.api.submit("export_server_age_recipients", {"export_directory": directory}, on_success=lambda result, page=page_generation, window=window_generation: self._server_action_done(result, page, window), on_error=lambda error, page=page_generation, window=window_generation: self._server_action_failed(error, page, window))
-
-    def _refresh_client_age_recipients(self, _button: Gtk.Button) -> None:
-        path = self.client_age_path.get_text().strip()
-        if not path:
-            self.server_status.set_text(self.tr("server_age_client_inventory_required"))
-            return
-        page_generation = self._server_status_page_generation
-        window_generation = self._server_window_page_generation
-        self.api.submit("refresh_client_age_recipients", {"inventory_path": path}, on_success=lambda result, page=page_generation, window=window_generation: self._server_action_done(result, page, window), on_error=lambda error, page=page_generation, window=window_generation: self._server_action_failed(error, page, window))
 
     def _refresh_pxe_passphrase_status(self) -> None:
         self._pxe_passphrase_status_generation = getattr(self, "_pxe_passphrase_status_generation", 0) + 1
