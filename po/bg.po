@@ -11,14 +11,6 @@ msgstr "Действия"
 msgid "affected_records"
 msgstr "Засегнати записи"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Експортиране на сървъра, инвентаризация на клиентите и предаване на еднократна парола"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "Шифроване с age и получатели"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "Парола за age"
@@ -66,14 +58,6 @@ msgstr "Въведете абсолютен път до ISO файл."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Неуспешно предаване на паролата за age; заявено е отказване: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Шифроване с получатели на age"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Шифроване за получатели"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS сървър"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Изтеглянията трябва да останат в домашната директория."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "Експортиране на age получатели"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Заявка за текущото състояние отново"
 msgid "querying"
 msgstr "Заявка"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "Заявка за age…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Заявка за конфигурацията…"
@@ -3343,10 +3319,6 @@ msgstr "Администриране на сървъра, TLS, PXE, публик
 msgid "server_admin_error"
 msgstr "Грешка при администриране на сървъра:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Въведете пътя до инвентара на получателите на клиента."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Въведете защитената директория за експортиране."
@@ -3886,3 +3858,11 @@ msgstr "Клавиатурата на Wayland е конфигурирана. Г�
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Изпращане на еднократна симетрична парола към удостоверен PXE клиент за възстановяване."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Проверка за чакаща заявка за симетрична парола…"
