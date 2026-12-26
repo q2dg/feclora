@@ -59,11 +59,6 @@ msgstr "Indica una ruta absoluta a un fitxer .iso."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "No s'ha pogut lliurar la frase age a l'operació; se n'ha sol·licitat la cancel·lació: "
 
-#. English source: One-time age passphrase for this capture
-msgid "cap_age_passphrase_hint"
-msgstr "Frase age d'un sol ús per a aquesta captura"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Frase age lliurada a l'operació."
 
