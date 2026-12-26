@@ -229,7 +229,7 @@ msgstr "Captura, restauració i clonació local. Les escriptures destructives ex
 
 #. English source: Workflow guidance
 msgid "cap_workflow_guidance"
-msgstr "Workflow guidance"
+msgstr "Orientació del flux de treball"
 
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
