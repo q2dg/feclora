@@ -6,7 +6,7 @@ Image encryption with `age` is optional. The operator decides whether to enable 
 
 - When encryption is disabled, Feclora stores the generated image artifacts without an `age` envelope. No passphrase, recipient key or encryption setup is required.
 - When encryption is enabled, Feclora encrypts the image payload artifacts with `age` before publishing the image set. The operation must fail rather than publish a partially encrypted image set.
-- The choice is independent of the selected source (whole disk or partition) and output representation (RAW, QCOW2, or Partclone + manifest). A format must not silently disable encryption or reject it merely because it is QCOW2.
+- The choice is independent of the selected source (whole disk or partition) and available representation: whole disks use QCOW2 or Partclone + manifest; partitions use Partclone + manifest with internal RAW fallback. A format must not silently disable encryption or reject it merely because it is QCOW2.
 - Compression, where supported, is applied before encryption. QCOW2's internal format is not a substitute for optional artifact encryption.
 - The manifest remains readable catalog metadata. It must accurately identify which artifacts are encrypted and record the stored artifact size and SHA-256 digest.
 
@@ -30,6 +30,6 @@ A published image set must never mix encrypted and unencrypted payload artifacts
 
 ## Implementation status
 
-This document defines the intended operator-facing contract. Disk and partition capture now support the optional age envelope for RAW, QCOW2 and Partclone + manifest payloads. Physical restore verifies and decrypts encrypted RAW/QCOW2/Partclone artifacts when a configured age identity is available. The read-only browser also supports encrypted artifacts with a configured identity. Passphrase-based physical restore, browsing and some verification/extraction consumers are not yet integrated. QCOW2 does not support separate compression. These remaining consumer gaps do not change the opt-in rule: unencrypted artifacts remain usable without a passphrase or key setup.
+This document defines the intended operator-facing contract. Disk capture supports QCOW2 and Partclone + manifest; partition capture supports Partclone + manifest with internal RAW fallback for unsupported filesystems. All resulting payload artifacts support the optional age envelope. Physical restore verifies and decrypts encrypted artifacts when a configured age identity is available. Passphrase-based physical restore, browsing and some verification/extraction consumers are not yet integrated. QCOW2 does not support separate compression. Unencrypted artifacts remain usable without a passphrase or key setup.
 
 Track completion in [the operator workflow](OPERATOR-WORKFLOW.md) and [the audit findings](AUDIT-FINDINGS.md).
