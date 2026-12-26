@@ -20,7 +20,7 @@ import uuid
 from typing import Callable, Mapping
 
 from .artifact_writer import write_artifact
-from .image_security import encrypt_artifact, decrypt_artifact_stream_to_temp, ImageSecurityError
+from .image_security import encrypt_artifact_with_passphrase, decrypt_artifact_stream_with_passphrase_to_temp, ImageSecurityError
 from .compression import ExternalDecompressionStream, CompressionError
 
 from .btrfs_send_manifest import BtrfsSendManifest, BtrfsSendManifestError
@@ -115,7 +115,7 @@ def capture_btrfs_subvolume(
     executables: Mapping[str, str | None] | None = None,
     runner: Callable[..., Any] | None = None,
     compression: str = "none",
-    age_recipients_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
 ) -> BtrfsSendManifest:
     """Create a full or incremental stream from a stable read-only subvolume."""
     if not isinstance(image_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
@@ -125,8 +125,6 @@ def capture_btrfs_subvolume(
     available = dict(executables or {})
     if compression not in {"none", "gzip", "xz", "zstd", "lz4"}:
         raise BtrfsSendError("unsupported Btrfs stream compression")
-    if age_recipients_file is not None and not os.path.isfile(age_recipients_file):
-        raise BtrfsSendError("age recipients file is unavailable")
     btrfs = available.get("btrfs") or shutil.which("btrfs")
     if not btrfs:
         raise BtrfsSendError("btrfs-progs is required")
@@ -193,9 +191,9 @@ def capture_btrfs_subvolume(
                     compression_executable=available.get(compression),
                 )
             partial.unlink()
-            if age_recipients_file is not None:
-                artifact = encrypt_artifact(
-                    stage / artifact.filename, artifact, age_recipients_file,
+            if age_passphrase is not None:
+                artifact = encrypt_artifact_with_passphrase(
+                    stage / artifact.filename, artifact, age_passphrase,
                     age_executable=available.get("age"),
                 )
             stream_name = artifact.filename
@@ -211,7 +209,7 @@ def capture_btrfs_subvolume(
             "stream_parent_uuid": parent_info["uuid"] if parent_info is not None else None,
             "stream_filename": stream_name, "stream_size_bytes": size,
             "stream_sha256": digest, "compression": compression,
-            "encryption": "age" if age_recipients_file is not None else "none",
+            "encryption": "age" if age_passphrase is not None else "none",
             "parent_uuid": send_info["parent_uuid"],
             "received_uuid": send_info["received_uuid"],
         })
@@ -245,7 +243,7 @@ def restore_btrfs_subvolume(
     parent_path: str | os.PathLike[str] | None = None,
     executables: Mapping[str, str | None] | None = None,
     runner: Callable[..., Any] | None = None,
-    age_identity_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
 ) -> Path:
     """Receive to hidden staging and expose the result only after provenance checks."""
     repo = _real_directory(repository, "image repository")
@@ -260,8 +258,8 @@ def restore_btrfs_subvolume(
         manifest = BtrfsSendManifest.from_json(manifest_file.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, BtrfsSendManifestError) as exc:
         raise BtrfsSendError(f"cannot load Btrfs send manifest: {exc}") from exc
-    if manifest.encryption == "age" and age_identity_file is None:
-        raise BtrfsSendError("age identity file is required to decrypt this Btrfs stream")
+    if manifest.encryption == "age" and (not isinstance(age_passphrase, str) or not age_passphrase):
+        raise BtrfsSendError("age passphrase is required to decrypt this Btrfs stream")
     stream = repo / manifest.stream_filename
     try:
         stream_info = os.lstat(stream)
@@ -301,8 +299,8 @@ def restore_btrfs_subvolume(
             with stream.open("rb") as stored_stream:
                 input_stream = stored_stream
                 if manifest.encryption == "age":
-                    decoded_path = decrypt_artifact_stream_to_temp(
-                        stored_stream, age_identity_file, stage,
+                    decoded_path = decrypt_artifact_stream_with_passphrase_to_temp(
+                        stored_stream, age_passphrase, stage,
                         age_executable=available.get("age"),
                     )
                     decrypted_stream = open(decoded_path, "rb")
