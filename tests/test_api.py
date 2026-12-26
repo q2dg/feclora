@@ -638,7 +638,7 @@ class APITests(unittest.TestCase):
         self.assertEqual(result["source_image_id"], "source")
         extract.assert_called_once()
 
-    def test_encrypted_partition_extraction_reencrypts_to_current_recipients(self):
+    def test_encrypted_partition_extraction_uses_the_same_symmetric_passphrase(self):
         from pathlib import Path
         manifest = SimpleNamespace(
             image_id="source", image_type="disk",
@@ -648,29 +648,25 @@ class APITests(unittest.TestCase):
             image_id="source-part-abc123", image_type="partition",
             artifacts=[SimpleNamespace(encryption="age")],
         )
+        params = {
+            "image_id": "source", "selector": "PARTUUID=abc",
+            "decrypt_passphrase": True, "age_passphrase": "symmetric secret",
+        }
         with patch("feclora.api._image_manifest", return_value=Path("/repo/source.manifest.json")), patch(
             "pathlib.Path.read_text", return_value="{}"
         ), patch("feclora.api.ImageManifest.from_json", return_value=manifest), patch(
-            "feclora.api.os.path.isfile", return_value=False
-        ), patch("feclora.api._security_material", return_value={
-            "age_decryption_available": True, "age_encryption_available": True,
-             
-        }), patch("feclora.api._client_runtime_config", return_value=None), patch(
-            "feclora.api._capture_material",
-            return_value=Path("/etc/feclora/pki/age-recipients.txt"),
-        ), patch("feclora.api._repository", return_value=Path("/repo")), patch(
-            "feclora.api._persistent_repository"), patch(
+            "feclora.api._repository", return_value=Path("/repo")
+        ), patch("feclora.api._persistent_repository"), patch(
             "feclora.storage.disk_image_partition.extract_partition_image",
             return_value=(extracted, "source-part-abc123.manifest.json"),
         ) as extract:
             result = __import__("feclora.api", fromlist=["_execute_operation"])._execute_operation(
-                "extract_partition_image", {"image_id": "source", "selector": "PARTUUID=abc"}, "operation-2"
+                "extract_partition_image", params, "operation-2"
             )
         self.assertTrue(result["encrypted"])
-        self.assertEqual(
-            extract.call_args.kwargs["age_recipients_file"],
-            Path("/etc/feclora/pki/age-recipients.txt"),
-        )
+        self.assertIsNone(extract.call_args.kwargs["age_identity_file"])
+        self.assertIsNone(extract.call_args.kwargs["age_recipients_file"])
+        self.assertEqual(extract.call_args.kwargs["age_passphrase"], "symmetric secret")
 
     def test_browse_image_is_exposed_as_read_only_action(self):
         expected = {"partition": "/dev/sda1", "filesystem": "ext4", "path": "/", "entries": []}
@@ -847,19 +843,11 @@ class APITests(unittest.TestCase):
         })
         self.assertEqual(result, accepted)
 
-    def test_age_recipient_export_and_refresh_actions_are_allowlisted(self):
-        with patch("feclora.deployment.recipient_inventory_export.export_server_age_recipients",
-                   return_value={"recipient_count": 2}) as export:
-            self.assertEqual(dispatch({"action": "export_server_age_recipients", "params": {
-                "export_directory": "/run/media/usb",
-            }}), {"recipient_count": 2})
-        export.assert_called_once_with({"export_directory": "/run/media/usb"})
-        with patch("feclora.deployment.recipient_inventory_refresh.refresh_client_age_recipients",
-                   return_value={"recipient_count": 2}) as refresh:
-            self.assertEqual(dispatch({"action": "refresh_client_age_recipients", "params": {
-                "inventory_path": "/run/media/usb/age-recipients.txt",
-            }}), {"recipient_count": 2})
-        refresh.assert_called_once_with({"inventory_path": "/run/media/usb/age-recipients.txt"})
+    def test_age_recipient_inventory_actions_are_not_exposed(self):
+        for action in ("export_server_age_recipients", "refresh_client_age_recipients"):
+            with self.subTest(action=action):
+                with self.assertRaisesRegex(APIError, "unknown action"):
+                    dispatch({"action": action, "params": {}})
 
     def test_bootstrap_server_requires_exact_parameters(self):
         with self.assertRaisesRegex(APIError, "requires interface"):
@@ -1997,39 +1985,25 @@ class APITests(unittest.TestCase):
                 )
 
 
-    def test_optional_image_keypair_publication_rolls_back_partial_pair(self):
-        from feclora.api import _publish_generated_keypair
-        with tempfile.TemporaryDirectory() as root:
-            pki = Path(root) / "pki"
-            staging = Path(root) / "staging"
-            pki.mkdir(mode=0o700)
-            staging.mkdir(mode=0o700)
-            first_stage, second_stage = staging / "first", staging / "second"
-            first_final, second_final = pki / "first", pki / "second"
-            first_stage.write_text("first key", encoding="ascii")
-            second_stage.write_text("second key", encoding="ascii")
-            second_final.write_text("pre-existing", encoding="ascii")
-            with self.assertRaisesRegex(APIError, "atomically publish"):
-                _publish_generated_keypair(
-                    (first_stage, second_stage), (first_final, second_final),
-                )
-            self.assertFalse(first_final.exists())
-            self.assertEqual(second_final.read_text(encoding="ascii"), "pre-existing")
+    def test_age_keypair_management_is_not_available(self):
+        from feclora.api import _capture_material, _security_material
+        with patch("feclora.api.shutil.which", return_value="/usr/bin/age"):
+            self.assertIsNone(_capture_material())
+            self.assertEqual(_security_material(), {
+                "age_executable_available": True,
+                "age_encryption_available": False,
+                "age_decryption_available": False,
+            })
 
-    def test_optional_image_keypair_publication_commits_both_files(self):
-        from feclora.api import _publish_generated_keypair
-        with tempfile.TemporaryDirectory() as root:
-            pki = Path(root) / "pki"
-            staging = Path(root) / "staging"
-            pki.mkdir(mode=0o700)
-            staging.mkdir(mode=0o700)
-            staged = (staging / "secret", staging / "public")
-            final = (pki / "secret", pki / "public")
-            staged[0].write_text("secret", encoding="ascii")
-            staged[1].write_text("public", encoding="ascii")
-            _publish_generated_keypair(staged, final)
-            self.assertEqual(final[0].read_text(encoding="ascii"), "secret")
-            self.assertEqual(final[1].read_text(encoding="ascii"), "public")
+    def test_initialize_security_does_not_create_age_keypairs(self):
+        from feclora.api import _initialize_security
+        with patch("feclora.deployment.managed_pki.initialize_server_pki"), patch(
+            "feclora.api.Path.exists", return_value=True
+        ), patch("feclora.api.shutil.which", return_value="/usr/bin/age"):
+            result = _initialize_security()
+        self.assertTrue(result["age_executable_available"])
+        self.assertTrue(result["age_encryption_available"])
+        self.assertTrue(result["age_decryption_available"])
 
     def test_create_distributed_restore_from_s3_repository(self):
         payload = self._valid_deployment_payload(operation="restore")
