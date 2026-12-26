@@ -182,6 +182,7 @@ class FecloraGTK:
         if self.home_button is None:
             self.home_button = Gtk.Button(label=self.tr("back_to_navigation"))
             self.home_button.connect("clicked", lambda _button: self._select_page(None, "overview"))
+        self.home_button.set_visible(hasattr(self, "navigation_page_ids") and getattr(self, "_active_page", "overview") != "overview")
         header.pack_start(self.home_button)
         toolbar.add_top_bar(header)
         toolbar.set_content(content)
@@ -346,6 +347,7 @@ class FecloraGTK:
         # or internal caller still supplies an old page identifier.
         if page_id not in self.navigation_page_ids:
             return
+        self._active_page = page_id
         self._page_generation = getattr(self, "_page_generation", 0) + 1
         if hasattr(self, "home_button"):
             self.home_button.set_visible(page_id != "overview")
