@@ -3675,7 +3675,6 @@ msgstr "ディスクイメージを復元"
 msgid "quick_recover_files"
 msgstr "Recover individual files"
 
-msgstr "Recover individual files"
 
 #. English source: Start
 msgid "quick_start"
@@ -3709,7 +3708,6 @@ msgstr "Restore"
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"
 
-msgstr "Other / advanced"
 
 #. English source: No operations in this category.
 msgid "workflow_no_operations"
