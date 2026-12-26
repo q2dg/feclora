@@ -1914,7 +1914,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         accepted_params = accepted_params + tuple(
             item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params
         )
-    if action in {"restore_disk", "restore_partition"}:
+    if action in {"restore_disk", "restore_partition", "extract_partition_image"}:
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(item - {"age_passphrase", "decrypt_passphrase"} for item in accepted_params)
     if set(params) not in accepted_params:
