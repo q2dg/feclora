@@ -15,8 +15,7 @@ title: Whole-disk capture
 *Illustrative mockup — not a screenshot. Sample devices and capacities are fictional.*
 
 
-`feclora.storage.disk_capture.capture_disk` creates a raw whole-disk image,
-an `sfdisk --dump` partition-table artifact, and a validated v1 manifest.
+Whole-disk capture offers two representations: QCOW2 for a complete virtual-disk image, or Partclone + manifest for a partition-aware image set. RAW is not a selectable whole-disk representation.
 
 The GTK whole-disk capture workflow also offers QCOW2 through
 `feclora.storage.qcow2_disk_capture.capture_qcow2_disk`. It converts the source
@@ -42,7 +41,7 @@ whole-disk restore path write it to the selected target and perform read-back
 verification. The target is not touched if artifact verification, decryption,
 decompression or bundle materialization fails.
 
-The monolithic RAW whole-disk format is captured with generic `dd if=DEVICE bs=4M status=none`. This deliberately does not use Partclone. The Partclone bundle path captures supported partitions separately and uses exact-range RAW reads for the partition table's surrounding disk regions, gaps and unsupported filesystems. Compression
+The Partclone + manifest path captures supported partitions separately and uses exact-range RAW reads for partition-table surroundings, gaps and unsupported filesystems. RAW is an internal fallback for those specific regions or partitions, not a selectable whole-disk format. Compression
 may be none, gzip, xz, zstd or lz4. zstd and lz4 use the installed system
 executables; the selected compression level is recorded in the manifest.
 
