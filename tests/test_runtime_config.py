@@ -34,7 +34,7 @@ class RuntimeConfigTests(unittest.TestCase):
             "schema_version": 1, "host": "192.0.2.2", "port": 9443,
             "server_identity": "URI:feclora-server",
             "mac_address": "52:54:00:12:34:56", "ca_file": "/pki/ca.crt",
-            "age_identity_file": None, "age_recipients_file": None, "repository": "/repo",
+            "repository": "/repo",
         }
 
     def test_loads_server_configuration_without_client_enrollment_state(self):
@@ -45,15 +45,13 @@ class RuntimeConfigTests(unittest.TestCase):
         self.assertEqual(config.bind_address, "192.0.2.2")
         self.assertEqual(config.local_identity, "URI:feclora-server")
 
-    def test_loads_client_server_trust_and_optional_age_config(self):
+    def test_loads_client_server_trust_without_age_key_configuration(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_config(directory, self.client_config())
             with patch("feclora.deployment.runtime_config.os.lstat", side_effect=fake_lstat):
                 config = load_client_runtime_config(path)
         self.assertEqual(config.server_identity, "URI:feclora-server")
         self.assertEqual(config.mac_address, "52:54:00:12:34:56")
-        self.assertIsNone(config.age_identity_file)
-        self.assertIsNone(config.age_recipients_file)
 
     def test_rejects_non_ipv4_or_unspecified_server_bind(self):
         payload = self.server_config()
