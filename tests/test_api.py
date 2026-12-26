@@ -1991,8 +1991,8 @@ class APITests(unittest.TestCase):
             self.assertIsNone(_capture_material())
             self.assertEqual(_security_material(), {
                 "age_executable_available": True,
-                "age_encryption_available": False,
-                "age_decryption_available": False,
+                "age_encryption_available": True,
+                "age_decryption_available": True,
             })
 
     def test_initialize_security_does_not_create_age_keypairs(self):
