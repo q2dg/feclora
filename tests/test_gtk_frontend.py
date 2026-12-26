@@ -631,14 +631,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('status.get("certificate_status")', status)
         self.assertIn('Adw.ActionRow(title=name, subtitle=value)', status)
 
-from __future__ import annotations
-
-import ast
-import os
-import re
-import subprocess
-import sys
-import unittest
 from pathlib import Path
 
 
