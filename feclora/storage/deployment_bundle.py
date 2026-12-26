@@ -1,7 +1,7 @@
 """Atomically assemble a generic Live ISO, Feclora disk image and one shared answer.
 
 This coordinator consumes already-built/selected inputs. It does not build an ISO,
-capture a disk, import P2V QCOW2 or publish repository credentials.
+capture a disk or publish repository credentials.
 """
 from __future__ import annotations
 
