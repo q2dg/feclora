@@ -383,7 +383,7 @@ def _prepare_partition_image(
     staged = temporary / ("partition.raw" if artifact.format == "raw" else "partition.partclone")
     partial = temporary / f"{staged.name}.{uuid.uuid4().hex}.partial"
     try:
-        with _verified_artifact_stream(str(repository), artifact, None, shutil.which("age"), age_passphrase) as stored:
+        with _verified_artifact_stream(str(repository), artifact, shutil.which("age"), age_passphrase) as stored:
             decoded = _decoded_stream(stored, artifact.compression)
             total = 0
             try:
