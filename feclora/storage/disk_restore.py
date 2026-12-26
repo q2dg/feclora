@@ -58,7 +58,6 @@ def _verify_stored_artifact(stream: Any, artifact: ImageArtifact) -> None:
 
 @contextmanager
 def _verified_artifact_stream(repository: str, artifact: ImageArtifact,
-                              age_identity_file: str | os.PathLike[str] | None,
                               age_executable: str | None, age_passphrase: str | None = None):
     with _open_artifact(repository, artifact) as stored:
         _verify_stored_artifact(stored, artifact)
@@ -67,8 +66,6 @@ def _verified_artifact_stream(repository: str, artifact: ImageArtifact,
             return
         if artifact.encryption != "age":
             raise DiskRestoreError("unsupported image encryption")
-        if age_identity_file is not None:
-            raise DiskRestoreError("identity-based age decryption is not supported; use a symmetric passphrase")
         if age_passphrase is None:
             raise DiskRestoreError("age-encrypted images require a symmetric passphrase")
         try:
@@ -193,7 +190,7 @@ def _restore_qcow2_disk(
         staged_source = os.path.join(temporary, "source.qcow2")
         copied = 0
         with _verified_artifact_stream(
-            repository, artifact, age_identity_file, (executables or {}).get("age"), age_passphrase,
+            repository, artifact, (executables or {}).get("age"), age_passphrase,
         ) as source, open(staged_source, "xb") as destination:
             while True:
                 chunk = source.read(1024 * 1024)
@@ -371,7 +368,7 @@ def _restore_disk_bundle(
         table_digest = hashlib.sha256()
         table_size = 0
         with _verified_artifact_stream(
-            repository, table_artifacts[0], age_identity_file, available.get("age"), age_passphrase,
+            repository, table_artifacts[0], available.get("age"), age_passphrase,
         ) as table_stored:
             decoded_table = _decoded_stream(table_stored, table_artifacts[0].compression, available)
             try:
@@ -409,7 +406,7 @@ def _restore_disk_bundle(
                 offset = artifact.source_offset_bytes
                 length = artifact.source_length_bytes
                 with _verified_artifact_stream(
-                    repository, artifact, age_identity_file, available.get("age"), age_passphrase,
+                    repository, artifact, available.get("age"), age_passphrase,
                 ) as stored:
                     decoded = _decoded_stream(stored, artifact.compression, available)
                     written = 0
@@ -668,7 +665,6 @@ def restore_disk(
             executables=executables, device_validator=device_validator, runner=runner,
             popen_factory=popen_factory, target_safety_check=target_safety_check,
             effective_uid=effective_uid, progress_callback=progress_callback,
-            age_identity_file=age_identity_file, age_passphrase=age_passphrase,
             pre_write_callback=pre_write_callback,
         )
     if len(disk_artifacts) != 1:
@@ -680,7 +676,7 @@ def restore_disk(
             executables=executables, device_validator=device_validator, runner=runner,
             popen_factory=popen_factory, target_safety_check=target_safety_check,
             effective_uid=effective_uid, progress_callback=progress_callback,
-            age_identity_file=age_identity_file, age_passphrase=age_passphrase,
+            age_passphrase=age_passphrase,
             pre_write_callback=pre_write_callback,
         )
     if disk_artifacts[0].format != "raw":
@@ -709,7 +705,7 @@ def restore_disk(
     except SourceSafetyError as exc:
         raise DiskRestoreError(f"unsafe restore target: {exc}") from exc
 
-    with _verified_artifact_stream(repo, artifact, age_identity_file, available.get("age"), age_passphrase) as image:
+    with _verified_artifact_stream(repo, artifact, available.get("age"), age_passphrase) as image:
         _preflight_decoded_size(image, artifact, manifest.source_size_bytes, available)
         try:
             if not validator(target_path):
