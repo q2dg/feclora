@@ -765,7 +765,7 @@ class APITests(unittest.TestCase):
         operation_id = "00000000-0000-4000-8000-000000000001"
         store = Mock()
         store.definition.return_value = {
-            "action": "restore_disk",
+            "action": "capture_partition",
             "params": {"encrypt_passphrase": True},
         }
         store.status.return_value = {"state": "running"}
@@ -780,7 +780,7 @@ class APITests(unittest.TestCase):
     def test_passphrase_handoff_rejects_non_capture_operation(self):
         store = Mock()
         store.definition.return_value = {
-            "action": "capture_partition",
+            "action": "restore_disk",
             "params": {"encrypt_passphrase": True},
         }
         store.status.return_value = {"state": "running"}
