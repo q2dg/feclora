@@ -812,7 +812,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
                 with tempfile.TemporaryDirectory(prefix="feclora-verify-qcow2-") as temporary:
                     staged = Path(temporary) / "image.qcow2"
                     with _verified_artifact_stream(
-                        str(repository), artifact, None, shutil.which("age"), age_passphrase,
+                        str(repository), artifact, shutil.which("age"), age_passphrase,
                     ) as verified_stream, staged.open("xb") as output:
                         shutil.copyfileobj(verified_stream, output, 1024 * 1024)
                     info_result = subprocess.run(
@@ -849,7 +849,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
                 decoded_bytes = manifest.source_size_bytes
             else:
                 with _verified_artifact_stream(
-                    str(repository), artifact, identity_file, shutil.which("age"), age_passphrase,
+                    str(repository), artifact, shutil.which("age"), age_passphrase,
                 ) as verified_stream:
                     decoded_stream = _decoded_stream(verified_stream, artifact.compression)
                     try:
