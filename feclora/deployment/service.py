@@ -438,23 +438,12 @@ class DeploymentService:
     def _handle_ipc(self, action: str, params: dict[str, Any]) -> dict[str, Any]:
         if action == "status":
             return self._status()
-        passphrase_required = (
-            action == "arm"
-            and self.control.operation_passphrase_required()
+        base_params = {"job_id", "confirmation"}
+        allowed_params = (
+            (base_params, base_params | {"passphrase"})
+            if action == "arm" else (base_params,)
         )
-        expected_params = (
-            {"job_id", "confirmation", "passphrase"}
-            if passphrase_required else {"job_id", "confirmation"}
-        )
-        if set(params) != expected_params:
-            if passphrase_required and set(params) == {"job_id", "confirmation"}:
-                raise DeploymentServiceError(
-                    "this encrypted image job requires the one-time symmetric age passphrase"
-                )
-            if not passphrase_required and "passphrase" in params:
-                raise DeploymentServiceError(
-                    "a passphrase must not be supplied for an unencrypted image job"
-                )
+        if set(params) not in allowed_params:
             raise DeploymentServiceError("deployment command has missing or unknown parameters")
         if params["job_id"] != self.job.job_id:
             raise DeploymentServiceError("command job UUID does not match the active job")
@@ -489,8 +478,18 @@ class DeploymentService:
                     raise DeploymentServiceError(
                         "manual start requires every selected Client to be connected and READY"
                     )
+                passphrase_required = self.control.operation_passphrase_required()
+                passphrase_supplied = "passphrase" in params
+                if passphrase_required and not passphrase_supplied:
+                    raise DeploymentServiceError(
+                        "this encrypted image job requires the one-time symmetric age passphrase"
+                    )
+                if not passphrase_required and passphrase_supplied:
+                    raise DeploymentServiceError(
+                        "a passphrase must not be supplied for an unencrypted image job"
+                    )
                 if passphrase_required:
-                    passphrase = params.get("passphrase")
+                    passphrase = params["passphrase"]
                     if (not isinstance(passphrase, str) or not passphrase
                             or len(passphrase.encode("utf-8")) > 1024
                             or any(char in passphrase for char in "\r\n\x00")):
