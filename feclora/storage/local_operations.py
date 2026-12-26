@@ -102,7 +102,6 @@ def validate_definition(value: Any) -> dict[str, Any]:
         "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
-        "capture_p2v": {"source", "image_id", "repository_id"},
         "build_recovery_iso": {"base_iso_path", "image_id", "target_wwn", "target_serial", "confirm_build", "repository_id"},
         "build_deployment_bundle": {"base_iso_path", "image_id", "deployment_job", "bundle_name", "repository_id"},
     }

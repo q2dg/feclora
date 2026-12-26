@@ -52,7 +52,6 @@ A finding is recorded as a defect only when there is a specific affected path, a
 
 The following are genuine incomplete capabilities or acceptance items, not additional confirmed runtime safety defects:
 
-- The separate GTK/API `capture_p2v` action remains active and writes a QCOW2 plus `.p2v.json` sidecar, duplicating the canonical manifest-backed `Capture disk → QCOW2` path. The unified image architecture calls for retiring it; sidecar import/export should remain only if a concrete external consumer is identified.
 - QCOW2 currently cannot use age encryption or outer compression. This is a real capability gap against the requested age option for all image creation, not a reason to add a parallel encryption mechanism.
 - Local unattended restore profiles currently support whole-disk restore only; unattended local partition restore is not implemented. Remote schema-v1 unattended DeploymentJobs support both whole-disk and existing-partition targets.
 - Materializing an existing whole-disk image as a virtual disk, with optional guest adaptation, remains an architecture item and is not implemented. Physical-to-QCOW2 capture exists, but does not prepare guest drivers or prove bootability.
@@ -107,6 +106,7 @@ Each entry records the scope inspected and the strength of the conclusion. “No
 | 2026-12-24 · `b53858f` | Feature traceability cross-check against Live persistence and gettext review state | Found and fixed AUD-2026-018: clarified that default Live journals are lost on reboot and that ten machine-generated catalogs still need native review. |
 | 2026-12-24 · `bafbd26` | GTK test-suite structure and Python class method resolution | Found and fixed AUD-2026-019: removed 130 shadowed duplicate test methods (1,967 lines) and added a suite-wide uniqueness validator. |
 | 2026-12-25 · `0bc78d9` | Full GTK workflow, image architecture, operator documentation, gettext catalogs, validation workflows and CI cross-check | Found and fixed AUD-2026-020 through AUD-2026-023: corrected stale workflow documentation, fixed a Spanish translation in the Basque catalog, and exposed the required ddrescue finalization job-ID field. Project validation and CodeQL passed on this code head; documentation site and link audit passed on the latest documentation-bearing commit. |
+| 2026-12-26 · `d099149` | P2V/QCOW2 capture architecture, API/local-operation dispatch, S3 publication, GTK selector, compatibility inventory and operator documentation | Retired the duplicate `capture_p2v` writer and S3 publication path. Physical-to-QCOW2 capture now uses the canonical manifest-backed `Capture disk → QCOW2` operation; legacy `.p2v.json` entries remain inventory-only. Regression coverage rejects the removed action. |
 | 2026-12-24 · `a4fd269` | Generated manifest/PXE/layout invariants, DeploymentJob↔PXE schema contract, feature traceability and exact-head CI | No additional defect confirmed in the new tests or referenced contracts. The new deterministic input corpus and cross-component contract tests pass in Project validation; CodeQL, documentation link audit and Pages deployment also pass on this exact commit. |
 
 ## CI and verification evidence

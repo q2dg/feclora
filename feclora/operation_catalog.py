@@ -34,7 +34,6 @@ CAPTURE_OPERATIONS: tuple[CaptureOperation, ...] = (
     CaptureOperation("build_recovery_iso", "cap_recovery_iso", "artifact"),
     CaptureOperation("build_deployment_bundle", "cap_deployment_bundle", "artifact"),
     CaptureOperation("restore_proportional_disk", "cap_proportional_restore", "restore"),
-    CaptureOperation("capture_p2v", "cap_capture_qcow2", "capture"),
 )
 
 CAPTURE_OPERATION_BY_ID = {

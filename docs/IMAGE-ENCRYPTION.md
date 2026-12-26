@@ -14,7 +14,7 @@ Artifact encryption is optional and uses the upstream `age` tools. Feclora does 
 
 ## Current format limits
 
-Age is applied to supported image artifacts, not to every container format. The current QCOW2 image path requires an uncompressed, unencrypted QCOW2 container; the legacy standalone `capture_p2v` sidecar workflow also does not support age. This is a known capability gap against the goal of offering age protection for every image-creation format. Do not imply that a QCOW2 image is encrypted merely because the repository or transport is protected.
+Age is applied to supported image artifacts, not to every container format. The current manifest-backed QCOW2 image path requires an uncompressed, unencrypted QCOW2 container. Legacy `.p2v.json` sidecar images, if encountered, are inventory-only compatibility entries and are not created by current capture workflows. This is a known capability gap against the goal of offering age protection for every image-creation format. Do not imply that a QCOW2 image is encrypted merely because the repository or transport is protected.
 
 ## SHA-256 integrity checks
 

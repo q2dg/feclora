@@ -17,7 +17,6 @@ OPERATIONS = (
     ("Capturar disco", "capture_disk"),
     ("Recuperar disco con ddrescue", "recover_disk"),
     ("Finalizar recuperación ddrescue", "finalize_recovery"),
-    ("Capturar disco virtual QCOW2 (P2V)", "capture_p2v"),
     ("Capturar partición", "capture_partition"),
     ("Capturar volumen lógico", "capture_logical_volume"),
     ("Capturar filesystem Stratis", "capture_stratis_filesystem"),

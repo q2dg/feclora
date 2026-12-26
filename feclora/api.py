@@ -1843,7 +1843,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
         "extract_partition_image": {"image_id", "selector", "repository_id"},
-        "capture_p2v": {"source", "image_id", "repository_id"},
         "build_recovery_iso": {"base_iso_path", "image_id", "target_wwn", "target_serial", "confirm_build", "repository_id"},
         "build_deployment_bundle": {"base_iso_path", "image_id", "deployment_job", "bundle_name", "repository_id"},
     }
@@ -2281,91 +2280,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 age_recipients_file=recipients_file if encrypt else None,
             )
         result = {"image_id": manifest.image_id, "image_type": manifest.image_type}
-    elif action == "capture_p2v":
-        from feclora.storage.p2v import convert_block_device_to_qcow2
-        source = _device(params["source"], "source")
-        _assert_local_repository_device_separation(params, source, operation="capture_disk")
-        image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
-        repository_id = params.get("repository_id")
-        from feclora.storage.s3_repository_manager import S3RepositoryManager
-        s3_manager = S3RepositoryManager()
-        is_s3 = repository_id is not None and any(item["id"] == repository_id for item in s3_manager.list())
-        if is_s3:
-            _assert_unambiguous_repository_id(repository_id)
-        s3_lease = None
-        temporary_context = None
-        if is_s3:
-            try:
-                s3_lease = s3_manager.acquire_usage_lock(repository_id)
-                s3_repository = s3_manager.repository(repository_id, progress=_progress)
-                if s3_repository.config.read_only:
-                    raise APIError("S3 repository is configured read-only")
-            except Exception as exc:
-                if s3_lease is not None:
-                    os.close(s3_lease)
-                raise APIError(f"selected S3 repository is not safely available: {exc}") from exc
-            temporary_context = tempfile.TemporaryDirectory(prefix="feclora-p2v-s3-")
-            repository = Path(temporary_context.name)
-            os.chmod(repository, 0o700)
-        else:
-            repository = _operation_repository(params, write=True, create_local=True)
-        output_path = repository / f"{image_id}.qcow2"
-        metadata_path = repository / f"{image_id}.p2v.json"
-        if os.path.lexists(output_path) or os.path.lexists(metadata_path):
-            if temporary_context:
-                temporary_context.cleanup()
-            if s3_lease is not None:
-                os.close(s3_lease)
-            raise APIError("P2V image identifier already exists in the selected repository")
-        temporary_directory = tempfile.mkdtemp(prefix=".feclora-p2v-publish-", dir=repository)
-        os.chmod(temporary_directory, 0o700)
-        staged_output = Path(temporary_directory) / f"{image_id}.qcow2"
-        try:
-            converted = convert_block_device_to_qcow2(source, staged_output)
-            digest = hashlib.sha256()
-            with staged_output.open("rb") as stream:
-                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                    digest.update(chunk)
-            metadata = {
-                "schema_version": 1, "image_id": image_id, "format": "qcow2",
-                "source_device": source, "virtual_size_bytes": converted["virtual_size_bytes"],
-                "logical_sector_size": converted["logical_sector_size"],
-                "file_size_bytes": converted["file_size_bytes"], "qcow2_sha256": digest.hexdigest(),
-                "verified": True,
-                "bootability_note": "QCOW2 conversion preserves disk sectors and partition metadata; guest boot may require driver or initramfs changes.",
-            }
-            metadata_tmp = Path(temporary_directory) / f"{image_id}.p2v.json"
-            with metadata_tmp.open("x", encoding="utf-8") as stream:
-                json.dump(metadata, stream, sort_keys=True, separators=(",", ":"))
-                stream.write("\n")
-                stream.flush()
-                os.fsync(stream.fileno())
-            if is_s3:
-                s3_result = s3_repository.publish_p2v(image_id, staged_output, metadata_tmp)
-                result = {
-                    "image_id": image_id, "repository_id": repository_id, "format": "qcow2",
-                    "virtual_size_bytes": converted["virtual_size_bytes"],
-                    "file_size_bytes": converted["file_size_bytes"], "sha256": digest.hexdigest(),
-                    "verified": bool(s3_result.get("committed")),
-                }
-            else:
-                from feclora.storage.image_publication import publish_image_set
-                publish_image_set(
-                    repository, temporary_directory,
-                    [output_path.name, metadata_path.name],
-                )
-                result = {
-                    "image_id": image_id, "output_path": str(output_path),
-                    "virtual_size_bytes": converted["virtual_size_bytes"],
-                    "file_size_bytes": converted["file_size_bytes"], "sha256": digest.hexdigest(),
-                    "verified": True,
-                }
-        finally:
-            shutil.rmtree(temporary_directory, ignore_errors=True)
-            if temporary_context:
-                temporary_context.cleanup()
-            if s3_lease is not None:
-                os.close(s3_lease)
     elif action == "extract_partition_image":
         from feclora.storage.disk_image_partition import extract_partition_image
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
@@ -4565,7 +4479,7 @@ def dispatch(request: Any) -> dict[str, Any]:
         return _local_operations(params)
     if action in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem",
                   "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery",
-                  "capture_p2v", "restore_disk", "restore_partition",
+                  "restore_disk", "restore_partition",
                   "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "extract_partition_image",
                   "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "execute_restore_profile"}:
         return _submit_local_operation({"operation": action, "operation_params": params})

@@ -2163,79 +2163,12 @@ class APITests(unittest.TestCase):
         self.assertEqual(result[0]["status"], "expiring")
         self.assertEqual(result[0]["ca_status"], "valid")
 
-class P2VAPITests(unittest.TestCase):
-    def test_p2v_operation_publishes_qcow2_and_metadata_to_filesystem_repository(self):
-        from feclora.api import _execute_operation
-        with tempfile.TemporaryDirectory() as root:
-            repository = Path(root)
-            def fake_convert(source, output):
-                Path(output).write_bytes(b"verified-qcow2")
-                return {
-                    "source": source, "output": str(output), "format": "qcow2",
-                    "virtual_size_bytes": 8192, "logical_sector_size": 4096,
-                    "file_size_bytes": 13, "verified": True,
-                }
-            with patch("feclora.api._operation_repository", return_value=repository), patch(
-                "feclora.storage.p2v.convert_block_device_to_qcow2", side_effect=fake_convert
-            ):
-                result = _execute_operation(
-                    "capture_p2v", {"source": "/dev/sda", "image_id": "vm-disk"}, "p2v-test"
-                )
-            self.assertTrue(result["verified"])
-            self.assertEqual(Path(result["output_path"]).read_bytes(), b"verified-qcow2")
-            metadata = json.loads((repository / "vm-disk.p2v.json").read_text())
-            self.assertEqual(metadata["format"], "qcow2")
-            self.assertEqual(metadata["virtual_size_bytes"], 8192)
-
-    def test_p2v_capture_rejects_ambiguous_s3_repository_id_before_locking(self):
-        from unittest.mock import Mock
+class LegacyP2VOperationRemovalTests(unittest.TestCase):
+    def test_legacy_capture_p2v_action_is_rejected(self):
         from feclora.api import APIError, _execute_operation
-
-        s3_manager = SimpleNamespace(
-            list=lambda: [{"id": "shared-archive"}],
-            acquire_usage_lock=Mock(),
-        )
-        params = {
-            "source": "/dev/sda", "image_id": "vm-disk",
-            "repository_id": "shared-archive",
-        }
-        with patch("feclora.api._device", return_value="/dev/sda"), patch(
-            "feclora.storage.s3_repository_manager.S3RepositoryManager",
-            return_value=s3_manager,
-        ), patch(
-            "feclora.api._assert_unambiguous_repository_id",
-            side_effect=APIError("repository ID is ambiguous"),
-        ) as assert_unambiguous:
-            with self.assertRaisesRegex(APIError, "ambiguous"):
-                _execute_operation("capture_p2v", params, "p2v-test")
-        assert_unambiguous.assert_called_once_with("shared-archive")
-        s3_manager.acquire_usage_lock.assert_not_called()
-
-    def test_p2v_publication_rolls_back_both_files_when_directory_sync_fails(self):
-        from feclora.api import _execute_operation
-        from feclora.storage.image_publication import ImagePublicationError
-        with tempfile.TemporaryDirectory() as root:
-            repository = Path(root)
-            def fake_convert(source, output):
-                Path(output).write_bytes(b"verified-qcow2")
-                return {
-                    "source": source, "output": str(output), "format": "qcow2",
-                    "virtual_size_bytes": 8192, "logical_sector_size": 4096,
-                    "file_size_bytes": 13, "verified": True,
-                }
-            import os
-            import stat
-            real_fsync = os.fsync
-            def fail_directory_sync(fd):
-                if stat.S_ISDIR(os.fstat(fd).st_mode):
-                    raise OSError("sync failed")
-                return real_fsync(fd)
-            with patch("feclora.api._operation_repository", return_value=repository), \
-                 patch("feclora.storage.p2v.convert_block_device_to_qcow2", side_effect=fake_convert), \
-                 patch("feclora.storage.image_publication.os.fsync", side_effect=fail_directory_sync):
-                with self.assertRaises(ImagePublicationError):
-                    _execute_operation(
-                        "capture_p2v", {"source": "/dev/sda", "image_id": "vm-disk"}, "p2v-test"
-                    )
-            self.assertFalse((repository / "vm-disk.qcow2").exists())
-            self.assertFalse((repository / "vm-disk.p2v.json").exists())
+        with self.assertRaisesRegex(APIError, "operation parameters"):
+            _execute_operation(
+                "capture_p2v",
+                {"source": "/dev/sda", "image_id": "vm-disk"},
+                "legacy-p2v-test",
+            )

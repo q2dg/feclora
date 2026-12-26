@@ -516,7 +516,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_all_migrated_operations_are_exposed_by_api_dispatch(self):
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         dispatch = api_source[api_source.index('    if action in {"capture_disk"'):]
-        for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "capture_p2v", "execute_restore_profile"):
+        for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "execute_restore_profile"):
             self.assertIn('"' + action + '"', dispatch)
 
     def test_disk_capture_format_is_allowlisted_by_privileged_api(self):
@@ -852,11 +852,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.profile_confirmation.get_text() != expected', self.source)
         self.assertIn('"cancel_local_operation"', self.source)
 
-    def test_p2v_capture_uses_disk_inventory_and_qcow2_conversion_api(self):
-        catalog = Path("feclora/ui_catalog.py").read_text(encoding="utf-8")
-        self.assertIn('("Capturar disco virtual QCOW2 (P2V)", "capture_p2v")', catalog)
-        self.assertIn('"capture_p2v"', self.source)
-        self.assertIn('params = {"source": self.capture_devices[index]["path"], "image_id": image_id}', self.source)
+    def test_qcow2_capture_uses_the_canonical_disk_image_operation(self):
+        from feclora.operation_catalog import CAPTURE_OPERATION_BY_ID
+        self.assertIn("capture_disk", CAPTURE_OPERATION_BY_ID)
+        self.assertNotIn("capture_p2v", CAPTURE_OPERATION_BY_ID)
+        self.assertIn('"QCOW2"', self.source)
+        api_source = Path("feclora/api.py").read_text(encoding="utf-8")
+        self.assertNotIn('"capture_p2v"', api_source)
 
     def test_batch_disk_clone_uses_inventory_selected_targets_and_exact_confirmation(self):
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])

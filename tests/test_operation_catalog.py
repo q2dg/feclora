@@ -56,7 +56,8 @@ class CaptureOperationCatalogTests(unittest.TestCase):
             ["clone", "image", "restore", "advanced"],
         )
         self.assertEqual(family_for_operation("capture_disk"), "image")
-        self.assertEqual(family_for_operation("capture_p2v"), "advanced")
+        with self.assertRaises(KeyError):
+            family_for_operation("capture_p2v")
 
     def test_gtk_selector_and_operation_logic_use_semantic_catalog_ids(self):
         source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")

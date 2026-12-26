@@ -684,20 +684,17 @@ class QCOW2LocalOperationSchemaTests(unittest.TestCase):
                     validate_definition(invalid)
 
 
-class P2VLocalOperationSchemaTests(unittest.TestCase):
-    def test_p2v_capture_definition_accepts_only_source_image_and_optional_repository(self):
+class LegacyP2VOperationRemovalTests(unittest.TestCase):
+    def test_legacy_capture_p2v_is_not_a_supported_local_operation(self):
         import uuid
-        base = {
-            "schema_version": 1, "operation_id": str(uuid.uuid4()),
+        definition = {
+            "schema_version": 1,
+            "operation_id": str(uuid.uuid4()),
             "action": "capture_p2v",
-            "params": {"source": "/dev/sda", "image_id": "vm-disk", "repository_id": "archive"},
+            "params": {"source": "/dev/sda", "image_id": "vm-disk"},
         }
-        self.assertEqual(validate_definition(base)["action"], "capture_p2v")
-        invalid = dict(base)
-        invalid["params"] = {**base["params"], "output_path": "/tmp/unsafe.qcow2"}
         with self.assertRaises(LocalOperationError):
-            validate_definition(invalid)
-
+            validate_definition(definition)
 
 
 class ProportionalRestoreOperationValidationTests(unittest.TestCase):
