@@ -17,7 +17,7 @@ from feclora.storage.image_manifest import ImageArtifact, ImageManifest
 from feclora.storage.sfdisk_layout import parse_sfdisk_dump
 from feclora.storage.image_publication import publish_image_set
 from feclora.storage.image_security import ImageSecurityError
-from feclora.storage.p2v import P2VError, convert_block_device_to_qcow2
+from feclora.storage.qcow2_conversion import QCOW2ConversionError, create_qcow2_disk_image
 from feclora.storage.privilege import PrivilegeError, privileged_argv
 
 
@@ -72,7 +72,7 @@ def capture_qcow2_disk(
     stage = Path(tempfile.mkdtemp(prefix=".feclora-qcow2-", dir=repo))
     os.chmod(stage, 0o700)
     try:
-        converted = convert_block_device_to_qcow2(source_path, stage / names[0], runner=runner)
+        converted = create_qcow2_disk_image(source_path, stage / names[0], runner=runner)
         lsblk = shutil.which("lsblk")
         sfdisk = shutil.which("sfdisk")
         if not lsblk or not sfdisk:
@@ -134,7 +134,7 @@ def capture_qcow2_disk(
             os.fsync(stream.fileno())
         publish_image_set(repo, stage, [artifact.filename for artifact in artifacts] + [names[2]])
         return manifest
-    except (P2VError, ImageSecurityError, OSError, ValueError) as exc:
+    except (QCOW2ConversionError, ImageSecurityError, OSError, ValueError) as exc:
         raise QCOW2CaptureError(f"QCOW2 disk capture failed: {exc}") from exc
     finally:
         shutil.rmtree(stage, ignore_errors=True)
