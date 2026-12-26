@@ -11,14 +11,6 @@ msgstr "작업"
 msgid "affected_records"
 msgstr "영향을 받은 레코드"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "서버 내보내기, 클라이언트 인벤토리 및 일회용 암호 구문 전달"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age 암호화 및 수신자"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age 암호 구문"
@@ -66,14 +58,6 @@ msgstr ".iso 파일의 절대 경로를 입력하세요."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "age 암호 구문을 전달할 수 없습니다. 취소를 요청했습니다: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "age 수신자로 암호화"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "수신자 암호화"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS 서버"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "다운로드는 홈 디렉터리 안에 있어야 합니다."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "age 수신자 내보내기"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "현재 상태 다시 조회"
 msgid "querying"
 msgstr "조회 중"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "age 요청 상태 조회 중…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "구성 조회 중…"
@@ -3343,10 +3319,6 @@ msgstr "서버 관리, TLS, PXE, 응답 게시/취소 및 age 수신자 관리."
 msgid "server_admin_error"
 msgstr "서버 관리 오류:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "클라이언트 수신자 인벤토리 경로를 입력하세요."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "보호된 내보내기 디렉터리를 입력하세요."
@@ -3886,3 +3858,11 @@ msgstr "Wayland 키보드를 설정했습니다. 그래픽 세션을 다시 시�
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "인증된 PXE 복원 클라이언트에 일회용 대칭 암호문을 전달합니다."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "대기 중인 대칭 암호문 요청을 확인하는 중…"
