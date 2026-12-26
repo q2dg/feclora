@@ -327,7 +327,7 @@ class ImageBrowserTests(unittest.TestCase):
         with patch("feclora.storage.disk_restore._verified_artifact_stream", verified_stream), \
              patch("feclora.storage.partition_restore._qcow2_to_raw_temp", return_value=(str(raw), 4096)) as convert:
             prepared, image_format = image_browser._prepare_partition_image(
-                manifest, self.repository, temporary, None, artifact=artifact,
+                manifest, self.repository, temporary, artifact=artifact,
             )
         self.assertEqual(prepared, raw)
         self.assertEqual(image_format, "raw")
