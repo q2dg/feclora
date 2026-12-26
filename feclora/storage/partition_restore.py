@@ -3,7 +3,6 @@ from __future__ import annotations
 import gzip
 import hashlib
 import lzma
-import json
 import os
 import re
 import shutil
@@ -167,68 +166,6 @@ def _decompress_to_temp(source: Any, compression: str, expected_raw_size: int | 
                 ) from exc
     source.seek(0)
     return staged_path, total
-
-def _qcow2_to_raw_temp(
-    source: Any, expected_size: int, directory: str,
-    executables: dict[str, str | None] | None = None,
-    runner: Callable[..., Any] = subprocess.run,
-) -> tuple[str, int]:
-    """Authenticate and convert a self-contained QCOW2 partition to staged RAW bytes."""
-    available = executables or {}
-    qemu_img = available.get("qemu-img") or shutil.which("qemu-img")
-    if not qemu_img:
-        raise PartitionRestoreError("qemu-img is required for QCOW2 partition restore")
-    qcow_fd, qcow_path = tempfile.mkstemp(prefix=".feclora-partition-", suffix=".qcow2", dir=directory)
-    raw_fd, raw_path = tempfile.mkstemp(prefix=".feclora-partition-", suffix=".raw", dir=directory)
-    os.fchmod(qcow_fd, 0o600)
-    os.fchmod(raw_fd, 0o600)
-    os.close(raw_fd)
-    try:
-        with os.fdopen(qcow_fd, "wb") as output:
-            shutil.copyfileobj(source, output, 1024 * 1024)
-            output.flush()
-            os.fsync(output.fileno())
-        def run(args: list[str]) -> Any:
-            try:
-                return runner(
-                    args, stdin=subprocess.DEVNULL, capture_output=True,
-                    text=True, check=True, timeout=3600,
-                )
-            except (OSError, subprocess.SubprocessError) as exc:
-                raise PartitionRestoreError(f"QCOW2 validation/conversion failed: {exc}") from exc
-        run([qemu_img, "check", "-f", "qcow2", qcow_path])
-        info_result = run([qemu_img, "info", "--output=json", qcow_path])
-        try:
-            info = json.loads(info_result.stdout)
-        except (TypeError, json.JSONDecodeError) as exc:
-            raise PartitionRestoreError("qemu-img returned invalid QCOW2 metadata") from exc
-        if (not isinstance(info, dict) or info.get("format") != "qcow2"
-                or isinstance(info.get("virtual-size"), bool)
-                or info.get("virtual-size") != expected_size
-                or any(info.get(key) for key in ("backing-filename", "full-backing-filename", "data-file"))):
-            raise PartitionRestoreError("QCOW2 format, virtual capacity or self-contained status is invalid")
-        os.unlink(raw_path)
-        run([qemu_img, "convert", "-p", "-f", "qcow2", "-O", "raw", qcow_path, raw_path])
-        raw_info = os.lstat(raw_path)
-        if not stat.S_ISREG(raw_info.st_mode) or stat.S_ISLNK(raw_info.st_mode) or raw_info.st_size != expected_size:
-            raise PartitionRestoreError("converted RAW partition size does not match the manifest")
-        os.chmod(raw_path, 0o600)
-        with open(raw_path, "rb+") as output:
-            os.fsync(output.fileno())
-        return raw_path, raw_info.st_size
-    except Exception:
-        for path in (qcow_path, raw_path):
-            try:
-                os.unlink(path)
-            except FileNotFoundError:
-                pass
-        raise
-    finally:
-        try:
-            os.unlink(qcow_path)
-        except FileNotFoundError:
-            pass
-
 
 def _target_geometry(target: str, lsblk: str, runner: Callable[..., Any]) -> tuple[int, int]:
     try:
@@ -560,18 +497,11 @@ def restore_partition(
     with _verified_artifact_stream(
         repo, artifact, available.get("age"), age_passphrase,
     ) as image:
-        if artifact.format == "qcow2":
-            if artifact.compression != "none":
-                raise PartitionRestoreError("QCOW2 partition images cannot use separate compression")
-            staged_path, decoded_size = _qcow2_to_raw_temp(
-                image, manifest.source_size_bytes, tempfile.gettempdir(), available, run,
-            )
-        else:
-            staged_path, decoded_size = _decompress_to_temp(
-                image, artifact.compression,
-                manifest.source_size_bytes if artifact.format == "raw" else None,
-                tempfile.gettempdir(), available,
-            )
+        staged_path, decoded_size = _decompress_to_temp(
+            image, artifact.compression,
+            manifest.source_size_bytes if artifact.format == "raw" else None,
+            tempfile.gettempdir(), available,
+        )
         try:
             # Validate the block-device role and safety again immediately before
             # starting the destructive process.
@@ -612,7 +542,7 @@ def restore_partition(
                     )
                 except (OSError, PrivilegeError) as exc:
                     raise PartitionRestoreError(f"could not start restore utility: {exc}") from exc
-                if artifact.format in {"raw", "qcow2"}:
+                if artifact.format == "raw":
                     if process.stdin is None:
                         raise PartitionRestoreError("dd did not provide a writable input pipe")
                     written = 0
