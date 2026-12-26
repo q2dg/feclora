@@ -59,11 +59,6 @@ msgstr "Introduza um caminho absoluto para um arquivo .iso."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Não foi possível entregar a senha age; foi solicitada a anulação: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "Senha age de utilização única (apenas disco RAW)"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Senha age entregue à operação."
 
