@@ -88,21 +88,15 @@ def _verified_artifact_stream(repository: str, artifact: Any,
             return
         if artifact.encryption != "age":
             raise PartitionRestoreError("unsupported image encryption")
-        if (age_identity_file is None) == (age_passphrase is None):
-            raise PartitionRestoreError("age-encrypted images require exactly one symmetric passphrase")
+        if age_identity_file is not None:
+            raise PartitionRestoreError("identity-based age decryption is not supported; use a symmetric passphrase")
+        if age_passphrase is None:
+            raise PartitionRestoreError("age-encrypted images require a symmetric passphrase")
         try:
-            # The source repository may be a read-only remote mount. Keep
-            # authenticated plaintext in the local temporary filesystem instead.
-            if age_passphrase is not None:
-                staged = decrypt_artifact_stream_with_passphrase_to_temp(
-                    stored, age_passphrase, tempfile.gettempdir(),
-                    age_executable=age_executable,
-                )
-            else:
-                staged = decrypt_artifact_stream_to_temp(
-                    stored, age_identity_file,
-                    tempfile.gettempdir(), age_executable=age_executable,
-                )
+            staged = decrypt_artifact_stream_with_passphrase_to_temp(
+                stored, age_passphrase, tempfile.gettempdir(),
+                age_executable=age_executable,
+            )
         except ImageSecurityError as exc:
             raise PartitionRestoreError(f"image decryption/authentication failed: {exc}") from exc
         try:
