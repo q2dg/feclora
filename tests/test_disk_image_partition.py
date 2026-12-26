@@ -84,6 +84,43 @@ class DiskImagePartitionTests(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(self.temp.name, extracted.artifacts[0].filename)))
         self.assertFalse(os.path.exists(os.path.join(self.temp.name, extracted.artifacts[0].filename.removesuffix(".age"))))
 
+    def test_passphrase_decrypts_source_and_reencrypts_extracted_partition(self):
+        import io
+        with open(os.path.join(self.temp.name, self.manifest), encoding="utf-8") as stream:
+            manifest = json.load(stream)
+        manifest["artifacts"][0]["encryption"] = "age"
+        with open(os.path.join(self.temp.name, self.manifest), "w", encoding="utf-8") as stream:
+            json.dump(manifest, stream)
+
+        def encrypt(path, artifact, passphrase, **kwargs):
+            self.assertEqual(passphrase, "one-time secret")
+            encrypted_name = artifact.filename + ".age"
+            encrypted_path = os.path.join(os.path.dirname(path), encrypted_name)
+            with open(encrypted_path, "wb") as stream:
+                stream.write(b"encrypted")
+            os.unlink(path)
+            return replace(
+                artifact, filename=encrypted_name, size_bytes=9,
+                sha256=hashlib.sha256(b"encrypted").hexdigest(), encryption="age",
+            )
+
+        with patch(
+            "feclora.storage.disk_image_partition._verified_artifact_stream",
+            return_value=io.BytesIO(self.stored),
+        ) as verified, patch(
+            "feclora.storage.disk_image_partition.encrypt_artifact_with_passphrase",
+            side_effect=encrypt,
+        ) as encrypt_call:
+            extracted, _filename = extract_partition_image(
+                self.manifest, self.temp.name, "aaaa-bbbb",
+                age_passphrase="one-time secret",
+            )
+        verified.assert_called_once()
+        self.assertEqual(verified.call_args.args[-1], "one-time secret")
+        encrypt_call.assert_called_once()
+        self.assertEqual(extracted.artifacts[0].encryption, "age")
+        self.assertTrue(extracted.artifacts[0].filename.endswith(".age"))
+
     def test_selects_partition_by_name(self):
         extracted, _ = extract_partition_image(
             self.manifest, self.temp.name, "root fs"
