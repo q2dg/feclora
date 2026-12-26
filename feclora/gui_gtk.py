@@ -5445,14 +5445,14 @@ class FecloraGTK:
         self.capture_summary.set_text(self.tr("cap_detected_count").format(label=label, count=len(self.capture_devices)))
         self.capture_format_label.set_visible(operation_id == "capture_disk")
         self.capture_compression_row.set_visible(operation_id not in {"receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "clone_disk", "clone_partition", "restore_stratis_filesystem", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk"})
-        recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"} and not (operation_id == "capture_disk" and self.capture_format.get_selected() == 1)
-        passphrase_encryption_visible = operation_id == "capture_partition" or (operation_id == "capture_disk" and self.capture_format.get_selected() != 1)
+        recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"}
+        passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition"}
         self.capture_encrypt_row.set_visible(recipient_encryption_visible)
         self.capture_passphrase_toggle_row.set_visible(passphrase_encryption_visible)
         self.capture_passphrase_row.set_visible(passphrase_encryption_visible and self.capture_passphrase_toggle.get_active())
         # A passphrase is scoped to the current disk/partition capture. Clear it
         # when leaving capture mode or when switching disk output format.
-        if operation_id != "capture_disk" or self.capture_format.get_selected() == 1:
+        if operation_id not in {"capture_disk", "capture_partition"}:
             self.capture_passphrase.set_text("")
         self.capture_image_id_label.set_title(self.tr("cap_stream_id_title") if operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"} else self.tr("cap_recovery_job_id_title") if operation_id == "finalize_recovery" else self.tr("cap_recovery_id_title") if operation_id == "recover_disk" else self.tr("cap_image_id_title"))
         start_label = self.tr("cap_receive_btrfs") if operation_id == "receive_btrfs_subvolume" else self.tr("cap_start_ddrescue_recovery") if operation_id == "recover_disk" else self.tr("cap_finalize_ddrescue_recovery") if operation_id == "finalize_recovery" else self.tr("cap_proportional_restore") if is_proportional else self.tr("cap_start_restore") if is_restore else self.tr("cap_start_clone") if is_clone else self.tr("cap_build_recovery_iso") if is_recovery_iso else self.tr("cap_build_deployment_bundle") if is_bundle else self.tr("cap_start_capture_label").format(label=label.lower())
@@ -5838,12 +5838,12 @@ class FecloraGTK:
         compression = ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()]
         operation_id = self._selected_capture_operation_id()
         if operation_id == "capture_disk":
-            passphrase_encryption = self.capture_passphrase_toggle.get_active() and not qcow2
+            passphrase_encryption = self.capture_passphrase_toggle.get_active()
             params = {
                 "source": self.capture_devices[index]["path"], "image_id": image_id,
                 "image_format": "qcow2" if qcow2 else "bundle" if bundle else "raw",
                 "compression": "none" if qcow2 else compression,
-                "encrypt": (self.capture_encrypt.get_active() or passphrase_encryption) and not qcow2,
+                "encrypt": self.capture_encrypt.get_active() or passphrase_encryption,
             }
             action = "capture_disk"
         elif operation_id == "capture_partition":
