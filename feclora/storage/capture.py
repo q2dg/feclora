@@ -234,7 +234,6 @@ def build_capture_plan(
     source_path: str,
     filesystem: str | None,
     executables: Mapping[str, str | None] | None = None,
-    *,
 ) -> CapturePlan:
     """Prefer filesystem-aware Partclone and use RAW only for unsupported sources."""
     if not isinstance(source_path, str) or not source_path.startswith("/dev/") or "\x00" in source_path:
