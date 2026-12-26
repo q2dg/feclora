@@ -56,7 +56,6 @@ def capture_disk_bundle(
     source_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
-    age_recipients_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
 ) -> ImageManifest:
     """Capture each partition with Partclone where possible and RAW otherwise.
@@ -67,12 +66,9 @@ def capture_disk_bundle(
     """
     if not isinstance(image_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
         raise DiskBundleCaptureError("image_id must be a safe identifier")
-    if age_recipients_file is not None and age_passphrase is not None:
-        raise DiskBundleCaptureError("choose either age recipients or a symmetric passphrase, not both")
     available = dict(executables or {})
     try:
         preflight_image_security(
-            age_recipients_file=age_recipients_file,
             age_executable=available.get("age"),
         )
     except ImageSecurityError as exc:
@@ -191,11 +187,6 @@ def capture_disk_bundle(
 
     age = available.get("age") or shutil.which("age")
     def protect(artifact):
-        if age_recipients_file is not None:
-            return encrypt_artifact(
-                os.path.join(stage, artifact.filename), artifact, age_recipients_file,
-                age_executable=age,
-            )
         if age_passphrase is not None:
             return encrypt_artifact_with_passphrase(
                 os.path.join(stage, artifact.filename), artifact, age_passphrase,
