@@ -203,10 +203,11 @@ def _prepare_image(
         if artifact.compression != "none":
             raise ImageBrowserError("QCOW2 artifact must not use separate compression")
         from .disk_restore import _verified_artifact_stream
+        encrypted_stage = artifact.encryption == "age"
         qcow2_path = source
-        if artifact.encryption == "age":
-            qcow2_path = temporary / f".disk.qcow2.{uuid.uuid4().hex}"
-            try:
+        try:
+            if encrypted_stage:
+                qcow2_path = temporary / f".disk.qcow2.{uuid.uuid4().hex}"
                 with _verified_artifact_stream(
                     str(repository), artifact, shutil.which("age"), age_passphrase,
                 ) as stream, qcow2_path.open("xb") as output:
@@ -214,20 +215,24 @@ def _prepare_image(
                     output.flush()
                     os.fsync(output.fileno())
                 os.chmod(qcow2_path, 0o600)
-            except Exception as exc:
-                qcow2_path.unlink(missing_ok=True)
-                raise ImageBrowserError(f"QCOW2 image integrity verification or decryption failed: {exc}") from exc
-        else:
-            try:
+            else:
                 with _verified_artifact_stream(
                     str(repository), artifact, shutil.which("age"), age_passphrase,
                 ):
                     pass
-            except Exception as exc:
-                raise ImageBrowserError(f"QCOW2 image integrity verification failed: {exc}") from exc
-        _qcow2_header_is_self_contained(qcow2_path)
-        _qcow2_info(qcow2_path, manifest.source_size_bytes)
-        return qcow2_path, "qcow2"
+            _qcow2_header_is_self_contained(qcow2_path)
+            _qcow2_info(qcow2_path, manifest.source_size_bytes)
+            return qcow2_path, "qcow2"
+        except Exception as exc:
+            if encrypted_stage:
+                try:
+                    qcow2_path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+            if isinstance(exc, ImageBrowserError):
+                raise
+            detail = "integrity verification or decryption" if encrypted_stage else "integrity verification"
+            raise ImageBrowserError(f"QCOW2 image {detail} failed: {exc}") from exc
 
     if artifact.compression == "none" and artifact.encryption == "none":
         from .disk_restore import _open_artifact, _verify_stored_artifact
@@ -350,7 +355,7 @@ def _prepare_partition_image(
         from .partition_restore import _qcow2_to_raw_temp
         try:
             with _verified_artifact_stream(
-                str(repository), artifact, None, shutil.which("age"), age_passphrase,
+                str(repository), artifact, shutil.which("age"), age_passphrase,
             ) as stored:
                 raw_path, _ = _qcow2_to_raw_temp(
                     stored, source_size_bytes, str(temporary),
@@ -505,6 +510,7 @@ def browse_image(
 
     guestfs = None
     download_path = None
+    image_path = None
     try:
         if manifest.image_type == "disk" and bundle_partition is None:
             image_path, image_format = _prepare_image(
@@ -611,10 +617,25 @@ def browse_image(
             shutil.rmtree(session_directory, ignore_errors=True)
         raise ImageBrowserError(f"read-only filesystem inspection failed: {exc}") from exc
     finally:
-        if download_path is not None:
-            download_path.unlink(missing_ok=True)
-        if guestfs is not None:
+        try:
+            if download_path is not None:
+                download_path.unlink(missing_ok=True)
+        finally:
             try:
-                guestfs.shutdown()
+                if guestfs is not None:
+                    try:
+                        guestfs.shutdown()
+                    finally:
+                        guestfs.close()
             finally:
-                guestfs.close()
+                if (image_path is not None and artifacts[0].encryption == "age"
+                        and image_path != repo / artifacts[0].filename):
+                    try:
+                        image_path.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+                    if image_path.name == "disk.raw":
+                        try:
+                            image_path.with_name("disk.raw.sha256").unlink(missing_ok=True)
+                        except OSError:
+                            pass
