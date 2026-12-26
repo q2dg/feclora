@@ -732,7 +732,7 @@ class ClientDeploymentService:
                 self._set_status("failed", success=False, detail=str(exc))
             finally:
                 if operation_passphrase is not None:
-                    operation_passphrase[:] = b"\\x00" * len(operation_passphrase)
+                    operation_passphrase[:] = b"\x00" * len(operation_passphrase)
                     operation_passphrase = None
         except Exception as exc:
             self._set_status("failed", success=False, detail=str(exc))
