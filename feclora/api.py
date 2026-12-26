@@ -4046,7 +4046,6 @@ def _execute_restore_profile_operation(params: dict[str, Any]) -> dict[str, Any]
             consumption_ledger=audit / "consumed-profiles.jsonl",
             operation_log_path=audit / "operations.jsonl",
             repository=repository,
-            age_identity_file=None,
             progress_callback=_progress,
             expected_target_path=target_path,
         )
