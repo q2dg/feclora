@@ -3366,7 +3366,7 @@ def _deployment_service_command(action: str, params: dict[str, Any]) -> dict[str
         passphrase = params["passphrase"]
         if (not isinstance(passphrase, str) or not passphrase
                 or len(passphrase.encode("utf-8")) > 1024
-                or any(char in passphrase for char in "\\r\\n\\x00")):
+                or any(char in passphrase for char in "\r\n\x00")):
             raise APIError("age passphrase must be 1-1024 UTF-8 bytes without line breaks")
         ipc_params["passphrase"] = passphrase
     from feclora.deployment.local_control import LocalControlError, local_control_request
