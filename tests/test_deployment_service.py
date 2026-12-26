@@ -44,6 +44,17 @@ class FakeControl:
     def __init__(self, coordinator):
         self.cancelled = False
         self.coordinator = coordinator
+        self.require_operation_passphrase = False
+        self._operation_passphrase = None
+
+    def operation_passphrase_required(self):
+        return self.require_operation_passphrase
+
+    def set_operation_passphrase(self, value):
+        self._operation_passphrase = value
+
+    def clear_operation_passphrase(self):
+        self._operation_passphrase = None
 
     def cancel(self):
         self.cancelled = True
@@ -137,6 +148,24 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         self.assertTrue(service._arm_requested)
         self.assertEqual(len(FakeThread.instances), 1)
         self.assertTrue(FakeThread.instances[0].started)
+
+    def test_encrypted_image_arm_requires_phrase_but_unencrypted_job_does_not(self):
+        client = SimpleNamespace(mac_address="02:00:00:00:00:01", state=ClientState.READY, detail=None)
+        service = make_service(clients=(client,))
+        service.control.require_operation_passphrase = True
+        with self.assertRaisesRegex(DeploymentServiceError, "missing or unknown parameters"):
+            service._handle_ipc("arm", {
+                "job_id": service.job.job_id,
+                "confirmation": "ARM " + service.job.job_id,
+            })
+        with mock.patch("feclora.deployment.service.threading.Thread", FakeThread):
+            result = service._handle_ipc("arm", {
+                "job_id": service.job.job_id,
+                "confirmation": "ARM " + service.job.job_id,
+                "passphrase": "remote symmetric secret",
+            })
+        self.assertTrue(result["accepted"])
+        self.assertEqual(service.control._operation_passphrase, "remote symmetric secret")
 
     def test_arm_requires_exact_job_specific_confirmation(self):
         client = SimpleNamespace(mac_address="02:00:00:00:00:01", state=ClientState.READY, detail=None)
