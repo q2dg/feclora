@@ -11,14 +11,6 @@ msgstr "Aktionen"
 msgid "affected_records"
 msgstr "Betroffene Einträge"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Serverexport, Clientinventar und Übermittlung einer einmaligen Passphrase"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age-Verschlüsselung und Empfänger"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age-Passphrase"
@@ -66,14 +58,6 @@ msgstr "Geben Sie einen absoluten Pfad zu einer .iso-Datei ein."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Die age-Passphrase konnte nicht übermittelt werden; der Abbruch wurde angefordert: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Mit age-Empfängern verschlüsseln"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Empfängerverschlüsselung"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS-Server"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Downloads müssen innerhalb des Home-Verzeichnisses bleiben."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "age-Empfänger exportieren"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Aktuellen Status erneut abfragen"
 msgid "querying"
 msgstr "Wird abgefragt"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "age-Anfrage wird abgefragt…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Konfiguration wird abgefragt…"
@@ -3343,10 +3319,6 @@ msgstr "Serververwaltung, TLS, PXE, Veröffentlichung und Widerruf von Antworten
 msgid "server_admin_error"
 msgstr "Serververwaltungsfehler:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Pfad zum Client-Empfängerinventar eingeben."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Geschütztes Exportverzeichnis eingeben."
@@ -3886,3 +3858,11 @@ msgstr "Wayland-Tastatur konfiguriert. Grafische Sitzung wird neu gestartet…"
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Eine einmalige symmetrische Passphrase an einen authentifizierten PXE-Wiederherstellungsclient übermitteln."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Auf eine ausstehende Anfrage nach einer symmetrischen Passphrase prüfen…"
