@@ -587,8 +587,20 @@ class ClientDeploymentService:
                 )
                 return LocalTargetApproval(device_path, description, confirmation)
 
+            operation_passphrase: bytearray | None = None
+
+            def set_age_passphrase(value: bytearray) -> None:
+                nonlocal operation_passphrase
+                if operation_passphrase is not None:
+                    raise DeploymentControlError("Client already holds an age passphrase for this job")
+                if not isinstance(value, bytearray) or not value or len(value) > 1024:
+                    raise DeploymentControlError("Server supplied an invalid volatile age passphrase")
+                operation_passphrase = bytearray(value)
+
             def execute_job(job, tls_socket, approval):
                 self._set_status("running", detail="Server armed the job. Client storage operation is in progress.")
+                if job.operation in {"save", "restore"} and operation_passphrase is None:
+                    raise DeploymentControlError("coordinator age passphrase was not delivered before START")
                 level = None if compression == "none" else 6
 
                 def recheck_unattended_target() -> None:
@@ -669,7 +681,7 @@ class ClientDeploymentService:
                         repository=config.repository,
                         firewall=PXEFirewall(),
                         network_interface=multicast_receive_interface,
-                        age_identity_file=config.age_identity_file,
+                        age_passphrase=operation_passphrase,
                         progress_callback=progress,
                         pre_write_callback=recheck_unattended_target if unattended else None,
                     )
@@ -678,9 +690,8 @@ class ClientDeploymentService:
                     job, tls_socket, approval,
                     
                     repository=config.repository,
-                    age_identity_file=config.age_identity_file,
-                    age_recipients_file=config.age_recipients_file if image_encrypt else None,
-                    encrypt_image=image_encrypt,
+                    age_passphrase=operation_passphrase,
+                    encrypt_image=True,
                     compression=compression,
                     compression_level=level,
                     progress_callback=progress,
@@ -688,6 +699,7 @@ class ClientDeploymentService:
                     pre_write_callback=recheck_unattended_target if unattended else None,
                 )
 
+            execute_job.set_age_passphrase = set_age_passphrase
             try:
                 job, success, detail = join_deployment(
                     host, control_port or config.port, context,
@@ -718,6 +730,10 @@ class ClientDeploymentService:
                 self._set_status(phase, success=False, detail=message)
             except Exception as exc:
                 self._set_status("failed", success=False, detail=str(exc))
+            finally:
+                if operation_passphrase is not None:
+                    operation_passphrase[:] = b"\\x00" * len(operation_passphrase)
+                    operation_passphrase = None
         except Exception as exc:
             self._set_status("failed", success=False, detail=str(exc))
         finally:
