@@ -738,7 +738,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('page_id == "server" and getattr(self, "_active_page", None) == "remote-jobs"', select_page)
         self.assertIn('pxe_admin.connect("clicked", lambda _button: self._select_page(None, "server"))', remote_jobs)
         self.assertLess(
-            select_page.index("if page_id not in self.navigation_page_ids:"),
+            select_page.index("if page_id not in self.navigation_page_ids and not ("),
             select_page.index("self._clear_page()"),
         )
 
