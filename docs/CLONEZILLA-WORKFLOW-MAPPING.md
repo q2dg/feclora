@@ -85,15 +85,11 @@ image-set workflows.
    before using it.
 3. Open **Operations**, choose Capture partition or Capture disk, select the
    source, repository, image ID and compression.
-4. For compatible RAW/Partclone artifacts, optionally enable **age encryption**
-   with the configured recipient set. The one-time passphrase option is limited
-   to whole-disk RAW capture. QCOW2 currently cannot be age-encrypted or externally compressed.
+4. Optionally enable **age symmetric passphrase encryption** for the selected image operation. Disk QCOW2, disk Partclone bundles, partition images, LVM, Stratis and Btrfs send streams use the same one-time passphrase contract. QCOW2 does not support separate compression.
 5. Start capture. The worker publishes the manifest after the artifacts have
    been written and their SHA-256 metadata recorded.
 
-Compression is applied before age encryption. Private age identities remain
-outside the image repository. QCOW2 disk artifacts are self-contained and do
-not accept separate compression or age encryption. See
+Compression is applied before age encryption. Age uses a symmetric passphrase only; recipient inventories and identity files are not supported. QCOW2 disk artifacts are self-contained and do not accept separate compression. See
 [image encryption](IMAGE-ENCRYPTION.md).
 
 ## Restore from local or remote repositories
@@ -176,9 +172,8 @@ environment.
 
 This mapping describes Feclora's implemented subsystems and their intended
 operator paths; it does not claim that every Clonezilla scenario has identical
-semantics. In particular, interactive partition restore, schema-v1
-unattended disk/partition restore and the legacy schema-v2 whole-disk answer
-have different support boundaries. The
+semantics. In particular, interactive partition restore and schema-v1
+unattended disk/partition restore have different support boundaries. The
 [feature and compatibility matrix](FEATURE-MATRIX.md) and the dedicated
 workflow documents are authoritative for implementation and acceptance
 status. Automated tests do not replace physical-media, real-network,
