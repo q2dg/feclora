@@ -167,7 +167,6 @@ class ProfileExecutorCliTests(unittest.TestCase):
             consumption_ledger="/mnt/audit/consumed.jsonl",
             operation_log_path="/mnt/audit/operations.jsonl",
             repository="/mnt/images",
-            age_identity_file="/etc/feclora/identity.txt",
         )
 
     def test_explicit_cli_arguments_override_environment_defaults(self):
@@ -191,7 +190,6 @@ class ProfileExecutorCliTests(unittest.TestCase):
             consumption_ledger="/mnt/audit/explicit.jsonl",
             operation_log_path="/mnt/audit/explicit-ops.jsonl",
             repository="/home/feclora/images",
-            age_identity_file=None,
         )
 
 if __name__ == "__main__":
