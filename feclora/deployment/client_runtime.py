@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import os
 import stat
-import shutil
 from typing import Any, Callable
 
 from feclora.deployment.artifact_transfer import (
@@ -96,7 +95,7 @@ def execute_client_image_job(
                 target_type=job.target_type,
                 confirmation=f"ERASE {local_device_path}",
                 age_passphrase=(bytes(age_passphrase).decode("utf-8") if isinstance(age_passphrase, bytearray) else age_passphrase),
-                age_identity_file=age_identity_file,
+                age_identity_file=None if age_passphrase is not None else age_identity_file,
                 progress_callback=progress_callback,
                 pre_write_callback=pre_write_callback,
                 executables=executables,
@@ -112,7 +111,7 @@ def execute_client_image_job(
             age_passphrase = bytes(age_passphrase).decode("utf-8")
         if (not isinstance(age_passphrase, str) or not age_passphrase
                 or len(age_passphrase.encode("utf-8")) > 1024
-                or any(char in age_passphrase for char in "\\r\\n\\x00")):
+                or any(char in age_passphrase for char in "\r\n\x00")):
             raise ClientImageRuntimeError("coordinator age passphrase is invalid")
         required = f"READ {local_device_path}"
         if confirmation != required:
