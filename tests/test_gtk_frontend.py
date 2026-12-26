@@ -1356,10 +1356,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_remote_jobs_exposes_local_live_network_setup(self):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         setup = ast.get_source_segment(self.source, self.methods["_append_local_network_setup"])
+        loader = ast.get_source_segment(self.source, self.methods["_load_local_network_setup"])
         apply = ast.get_source_segment(self.source, self.methods["_apply_local_network_setup"])
         self.assertIn("self._append_local_network_setup()", page)
-        for action in ('"network_connection_profiles"', '"network_devices"', '"apply_network_profile"'):
-            self.assertIn(action, setup + apply)
+        for action in ('"network_connection_profiles"', '"network_devices"'):
+            self.assertIn(action, loader)
+        self.assertIn('"apply_network_profile"', apply)
         self.assertIn("self.local_network_devices", setup)
         remote_page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         remote_value = ast.get_source_segment(self.source, self.methods["_remote_job_form_value"])
