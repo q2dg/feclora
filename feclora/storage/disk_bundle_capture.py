@@ -69,7 +69,6 @@ def capture_disk_bundle(
     available = dict(executables or {})
     try:
         if age_passphrase is not None:
-            if age_passphrase is not None:
             preflight_image_security(age_executable=available.get("age"), age_passphrase=age_passphrase)
     except ImageSecurityError as exc:
         raise DiskBundleCaptureError(f"image security preflight failed: {exc}") from exc
