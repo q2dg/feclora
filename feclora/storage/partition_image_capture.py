@@ -62,7 +62,7 @@ def capture_partition_image(
     try:
         if age_passphrase is not None:
             if age_passphrase is not None:
-            preflight_image_security(age_executable=available.get("age"))
+            preflight_image_security(age_executable=available.get("age"), age_passphrase=age_passphrase)
     except ImageSecurityError as exc:
         raise PartitionImageCaptureError(f"image security preflight failed: {exc}") from exc
     lsblk = available.get("lsblk") or shutil.which("lsblk")
