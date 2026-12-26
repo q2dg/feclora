@@ -11,14 +11,6 @@ msgstr "Ekintzak"
 msgid "affected_records"
 msgstr "Erregistroak eragindakoak"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Exportación del zerbitzaria, inventario del bezeroa y entrega de frases de un solo uso"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "Cifrado age y destinatarios"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "Frase age"
@@ -66,14 +58,6 @@ msgstr "Indica una bidea absoluta a un fitxategia .iso."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Ezin izan da entregar la frase age a la eragiketa; se solicitó su cancelación: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Cifrar con destinatarios age"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Cifrado con destinatarios"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "Zerbitzaria DNS IPv4"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Las descargas deben permanecer dentro del direktorioa personal."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "Exportar destinatarios age"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Consultar de nuevo el egoera actual"
 msgid "querying"
 msgstr "Consultando"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "Consultando solicitud age…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Consultando configuración…"
@@ -3343,10 +3319,6 @@ msgstr "Administración del zerbitzaria, TLS, PXE, publicación/revocación de r
 msgid "server_admin_error"
 msgstr "Error de administración del zerbitzaria:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Indica la bidea del inventario de destinatarios del bezeroa."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Indica el direktorioa de exportación protegido."
@@ -3886,3 +3858,11 @@ msgstr "Waylandeko teklatua konfiguratu da. Saio grafikoa berrabiarazten…"
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Eman behin erabiltzeko pasahitz simetrikoa autentifikatutako PXE leheneratze-bezero bati."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Behin erabiltzeko pasahitz simetrikoaren eskaera dagoen egiaztatzen…"
