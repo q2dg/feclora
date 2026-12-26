@@ -88,8 +88,7 @@ Artifact roles include:
   `stratis_filesystem` manifests and requires Stratis pool/filesystem metadata.
 
 For monolithic whole-disk images, the `disk-image` format may be `raw` or `qcow2`. A partition bundle instead contains one `partition-image` artifact for each manifest partition, plus zero or more exact-range `boot-area` artifacts. Those payloads must cover the entire source disk exactly once, with no gaps or overlaps; bundle manifests cannot mix these payloads with a monolithic `disk-image` artifact. Supported partitions use Partclone, while unsupported filesystems and partitions without a matching Partclone utility use RAW.
-QCOW2 artifacts must be uncompressed and unencrypted; the manifest's
-`source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
+QCOW2 payloads are not compressed internally by Feclora. The QCOW2 container is stored inside the standard age-encrypted artifact envelope, like every other image type. The manifest's `source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
 Restore verifies the stored digest, rejects backing or external data-file
 dependencies before structural checking, checks the virtual capacity, and
 converts to a private RAW staging file before using the normal whole-disk
@@ -113,9 +112,7 @@ single-device topology provenance are intentionally refused by the restore prefl
 ## Integrity and encryption
 
 SHA-256 covers the exact stored artifact bytes. Compression is applied before
-optional age encryption. For an age-encrypted artifact, restore verifies the
-ciphertext size/digest first, then authenticates/decrypts into private staging
-before decompression or target writes.
+mandatory age symmetric passphrase encryption. Every image artifact is encrypted after compression. Restore verifies the ciphertext size/digest first, then authenticates/decrypts into private staging before decompression or target writes. Recipient-based age encryption and identity-file decryption are not supported; there is no compatibility fallback.
 
 SHA-256 digests in the manifest detect artifact corruption relative to the recorded metadata. They do not authenticate the publisher. The manifest is repository metadata protected by transport authentication and repository access controls.
 

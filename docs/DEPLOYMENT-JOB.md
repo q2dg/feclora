@@ -56,9 +56,7 @@ device checks, and the Server operator explicitly ARMs the complete READY set.
   validates encrypted-container provenance and the included header UUID,
   writes raw ciphertext/header/keyslot bytes, verifies read-back and the
   resulting LUKS2 JSON metadata, and leaves the mapping closed. The Client
-  must have `cryptsetup`; age-encrypted artifacts additionally need its local
-  age identity. No passphrase or keyslot material is sent as a deployment
-  control field. The persistent service
+  must have `cryptsetup`; age-encrypted artifacts require the operation's secret phrase, delivered to the Client through a protected transient channel or entered locally. The phrase is never stored in the DeploymentJob control document. The persistent service
   and GTK API independently validate the selected LV against healthy local
   LVM topology before reporting READY.
 - `authorized_clients`: non-empty allowlist of unique unicast MAC addresses.

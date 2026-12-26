@@ -1,38 +1,31 @@
 # Image encryption
 
-## Required operator contract
+## Mandatory contract
 
-The intended operator-facing contract is **age symmetric encryption with a one-time passphrase only**. Feclora must not require recipient inventories, private age identity files, or key-distribution workflows. A passphrase must be delivered through a short-lived, operation-scoped channel and must never be stored in an image manifest, deployment answer, durable operation definition, command line or environment variable.
+Every Feclora image artifact is encrypted with **age symmetric passphrase mode**. There is no optional encryption toggle, no recipient-based mode, no public/private age identity, no recipient inventory and no key-distribution workflow.
 
-## Current implementation gap
+The operator supplies the secret phrase for the operation. The same contract applies to every source and representation: whole disks, partitions, LVM logical volumes, Stratis filesystems, Btrfs streams, RAW, Partclone bundles, QCOW2/P2V output and any additional image format introduced later. Container-native encryption does not replace this artifact encryption.
 
-The current source tree does **not** yet satisfy that contract end to end:
+Compression, when selected, is applied before age encryption. QCOW2 remains a valid virtual-disk container, but Feclora stores it inside the same age-encrypted artifact envelope as every other format; it is not an exception.
 
-| Workflow | Current implementation |
-|---|---|
-| Whole-disk RAW/bundle capture | GTK offers one-time passphrase encryption, but also still exposes a separate recipient-based age option. |
-| Partition, logical-volume, Stratis and Btrfs capture | The exposed age option uses configured recipients; these paths do not use the one-time passphrase flow. |
-| Local whole-disk restore | The low-level `disk_restore.py` engine accepts a passphrase, but the normal API/local-operation restore path does not accept or deliver it; that path still supplies an age identity file. |
-| Partition/LV/Stratis/Btrfs restore and proportional restore | Restore paths use age identity files; passphrase handling is not wired end to end. |
-| Shared schema-v1 remote deployment and multicast restore | Client runtime and deployment configuration use age identity files; they do not consume the one-time passphrase used by the legacy PXE adapter. |
-| Legacy schema-v2 PXE whole-disk restore | A one-shot passphrase handoff exists in the backend, but its GTK controls are on the unreachable legacy Server/PXE page. |
-| Image browsing, verification and file/partition extraction | Encrypted artifacts are handled through identity-based paths; passphrase entry is not integrated into the active Images workflow. |
-| Unattended local restore profiles | The profile executor accepts an age identity file supplied outside the profile; it does not accept a passphrase. |
+## Secret handling
 
-Consequently, a whole-disk image can be created with a passphrase through GTK but cannot currently be restored through the ordinary local restore workflow using that passphrase. Other capture/restore paths still expose or depend on recipients and identities. Do not describe the current implementation as passphrase-only or claim that every encrypted artifact can be restored by entering one passphrase.
+- Never put the phrase in argv, environment variables, logs, manifests, repository metadata, durable operation definitions, deployment answer JSON, profile files or shell command text.
+- The GUI collects the phrase as a password field and transfers it through the operation-scoped volatile handoff. The worker consumes it once and removes the handoff on success, failure or cancellation.
+- Restore, verification, browsing and extraction must request the phrase through the same protected, operation-scoped mechanism before decrypting an artifact.
+- For remote Live clients, the phrase must reach each client through a protected transient channel or be entered locally at that client. It must never be embedded in the deliberately HTTP-only PXE answer or sent over the PXE HTTP transport.
+- Clear references to the phrase as soon as the age process has consumed it. Do not retain it in job state or operation history.
 
-The operator contract in `OPERATOR-WORKFLOW.md` is the intended design. The code and the older recipient/identity documentation have not yet converged. The migration must cover capture, local restore, remote unicast/multicast, PXE, image verification, browsing, extraction and unattended profiles before recipient/identity support can be removed safely.
+Age is invoked through its passphrase terminal prompt. The phrase must not be sent through stdin, a pipe, command arguments or environment variables. Plaintext staging remains private, is removed on all failure paths, and is only exposed to the selected restore/inspection operation after age authentication succeeds.
 
-## Current format limits
+## Image integrity and manifest
 
-The manifest-backed QCOW2 image path requires an uncompressed, unencrypted QCOW2 container. Legacy `.p2v.json` sidecar images, if encountered, are inventory-only compatibility entries and are not created by current capture workflows. QCOW2 is therefore not age-encrypted. Do not imply that a QCOW2 image is encrypted merely because the repository or transport is protected.
+The manifest records the encrypted artifact's stored byte length and SHA-256 digest. Verification checks the ciphertext bytes before age decryption, then validates the decoded/decompressed payload and expected image size/format where supported. Age authentication and the manifest digest are complementary checks.
 
-## Integrity and storage
+The manifest must not contain the phrase or any recipient/identity metadata. The encryption marker identifies the age-encrypted artifact envelope; it does not select a recipient set.
 
-For each manifest-backed artifact, Feclora records the encoded artifact size and SHA-256 digest. Verification checks the stored bytes before decoding and, where supported, validates the decompressed image size and format. Age authentication is an additional check for encrypted artifacts; it does not replace the manifest digest.
+## No legacy compatibility
 
-Private secrets must remain outside manifests, answer files, job records and repository metadata. Any eventual passphrase handoff must remain one-shot, scoped to the operation, held only in protected runtime storage, and cleared on completion, failure or cancellation.
+Feclora is pre-release and has no image-encryption compatibility requirement. Recipient-encrypted artifacts, identity-file decryption, optional plaintext image artifacts, and old mixed encryption contracts are **unsupported**. Do not add fallback detection, migration, import compatibility or dual-mode APIs for them. An artifact that cannot be decrypted with the operation's symmetric phrase must fail closed.
 
-## Compatibility
-
-Existing recipient-encrypted images may still be encountered in configured repositories. The current compatibility paths rely on locally provisioned age identities. They are legacy behavior, not the intended operator contract; removing them requires an explicit migration or a decision to make those old images unsupported. Do not silently reinterpret recipient-encrypted artifacts as passphrase-encrypted.
+The implementation is not yet compliant end to end. Recipient/identity code remains in capture, restore, verification, browsing, deployment and bootstrap paths; several image types do not yet accept the phrase, and the local/remote operation handoffs are incomplete. These are implementation defects to remove, not compatibility behavior to preserve. Track the work in [the operator workflow](OPERATOR-WORKFLOW.md) and [the audit findings](AUDIT-FINDINGS.md).

@@ -44,7 +44,7 @@ The main task screen exposes Live-to-Live clone and opens the remote clone opera
 | Unattended remote disk/partition restore | Backend supports schema-v1 shared HTTP(S) answer documents and coordinated disk/partition restore | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding. The active GTK Remote Jobs page does not start PXE services or publish/revoke the answer; the guided GUI flow is incomplete |
 | Unattended local restore | Backend profile model/executor support single-use disk and partition restore; profile management is not exposed in current GTK navigation | Partition profiles bind parent disk WWN/serial plus PARTUUID and require an existing destination partition; proportional-layout restore is not supported by the profile executor |
 | Recover selected files from an image | Images page uses the read-only browser for RAW/QCOW2 whole-disk images and standalone RAW/Partclone partition-image manifests | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
-| Optional age encryption on image creation | Current implementation is not passphrase-only: recipient-based controls remain for disk/partition/LVM/Stratis/Btrfs capture; one-time passphrase is limited to whole-disk RAW/bundle capture | The normal local restore API does not accept the passphrase; modern remote deployment, image browsing/extraction and several restore paths still use identities. QCOW2 remains unencrypted. See IMAGE-ENCRYPTION.md |
+| Mandatory image encryption | Target contract: every image artifact is encrypted with age symmetric mode using the operation's secret phrase; no recipient/identity mode and no legacy encrypted-image compatibility | Not yet implemented end to end. Current recipient/identity code and partial passphrase paths are defects to remove, not supported alternatives. See IMAGE-ENCRYPTION.md |
 
 This table describes existing implementation, not hardware acceptance. A GTK
 control is enabled only where the corresponding API/backend contract exists;
@@ -107,7 +107,7 @@ Create image:
 - Select source disk/partition.
 - Select local partition or configured remote repository.
 - Select supported format and compression.
-- Offer only age passphrase encryption, and only for formats/backend paths that implement it.
+- Require age symmetric passphrase encryption for every image format and backend path; capture must not proceed without it.
 
 Restore:
 - Select image and repository.
@@ -127,7 +127,7 @@ Recover files:
 Only show relevant options:
 
 - Image format and compression.
-- age symmetric encryption using a one-time passphrase only.
+- Mandatory age symmetric encryption using the operation's secret phrase; no recipients, identities or plaintext-image mode.
 - Integrity verification.
 - Repository details and the already-verified network interface. Network addressing belongs to the shared network preflight, not to an unrelated advanced-options field.
 - Unattended answer-file URL for restore operations.

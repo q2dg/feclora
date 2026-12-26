@@ -25,7 +25,7 @@ Schema version 1 stores:
 - Optional success action: no action, reboot or poweroff.
 - Optional expiry and single-use policy.
 
-Profiles contain choices only. They must never contain age identity contents, passwords, TLS private keys, or other secret material. The caller supplies credentials through a separate protected mechanism.
+Profiles contain choices only. They must never contain the image secret phrase, passwords, TLS private keys, or other secret material. The operator supplies the image phrase through the operation-scoped volatile handoff when the restore runs.
 
 ## Execution modes
 
@@ -98,8 +98,7 @@ mkdir -p /mnt/restore-media/{profiles,trust,images,audit}
 
 Create the profile as root in a root-owned directory that is not writable by group or other users. The profile is stored with mode 0600.
 
-For images encrypted with the current legacy recipient/identity integration (not the intended passphrase-only contract), additionally pass `--age-identity` with a protected
-identity file supplied outside the profile. Use a Linux filesystem with POSIX ownership, permissions, locking and hard-link support (for example ext4, XFS or Btrfs); FAT/exFAT volumes may not provide the required semantics. The standalone CLI currently verifies that its consumption ledger and operation journal reside on a dedicated persistent mounted filesystem (not the Live overlay, tmpfs or root filesystem). This CLI constraint does not define the PXE architecture: PXE jobs use the Server's session-scoped journal and never require a persistent Client Live filesystem. For disk profiles it rechecks the WWN and serial; for partition profiles it rechecks the parent WWN/serial and PARTUUID immediately before writing, after artifact and target preflight. It atomically consumes
+The standalone CLI's current identity-file option is obsolete and must be removed. The target CLI must prompt for the operation's secret phrase without storing it in the profile or command arguments. Use a Linux filesystem with POSIX ownership, permissions, locking and hard-link support (for example ext4, XFS or Btrfs); FAT/exFAT volumes may not provide the required semantics. The standalone CLI currently verifies that its consumption ledger and operation journal reside on a dedicated persistent mounted filesystem (not the Live overlay, tmpfs or root filesystem). This CLI constraint does not define the PXE architecture: PXE jobs use the Server's session-scoped journal and never require a persistent Client Live filesystem. For disk profiles it rechecks the WWN and serial; for partition profiles it rechecks the parent WWN/serial and PARTUUID immediately before writing, after artifact and target preflight. It atomically consumes
 the profile ID in the durable ledger at that same pre-write boundary. A consumed profile cannot be replayed from the same persistent
 ledger, including after a reboot, interrupted or failed write. If the ledger
 volume is unavailable, unmounted, corrupt or not writable, execution stops
@@ -109,7 +108,7 @@ streaming write and read-back SHA-256 verification.
 
 The current unattended executor requires root-owned profile and parent-directory permissions and supports matching whole-disk and partition images with the
 `preserve` layout policy. It rejects `proportional` rather than silently
-pretending to resize partitions. The former GTK Restore profiles tab required a mounted, verified, writable filesystem repository; it is not part of the current operator navigation. It stores profiles in `.feclora/restore-profiles` and creates the replay ledger and operation journal in `.feclora/restore-audit` on that same persistent mount. It rejects local root-overlay storage and S3. The operator must type the exact `ERASE /dev/...` phrase to submit execution; the durable worker locks the selected target, the profile executor rechecks the WWN/serial binding and expiry, and the profile ID is atomically consumed immediately before the first write. A consumed profile is displayed as consumed and cannot be replayed from that repository ledger. The boot-time systemd service is not enabled by GTK and remains disabled by default. This standalone profile executor is not used by the PXE fleet workflow. The PXE answer workflow does not enroll or cryptographically identify individual Clients; admission uses reported MAC addresses. Encrypted artifacts in the modern schema-v1 Client runtime still rely on locally provisioned age identity files, which is not the intended passphrase-only contract. Automatic startup for this standalone profile executor remains disabled by default; an operator must explicitly configure it after mounting persistent profile, image and audit storage.
+pretending to resize partitions. The former GTK Restore profiles tab required a mounted, verified, writable filesystem repository; it is not part of the current operator navigation. It stores profiles in `.feclora/restore-profiles` and creates the replay ledger and operation journal in `.feclora/restore-audit` on that same persistent mount. It rejects local root-overlay storage and S3. The operator must type the exact `ERASE /dev/...` phrase to submit execution; the durable worker locks the selected target, the profile executor rechecks the WWN/serial binding and expiry, and the profile ID is atomically consumed immediately before the first write. A consumed profile is displayed as consumed and cannot be replayed from that repository ledger. The boot-time systemd service is not enabled by GTK and remains disabled by default. This standalone profile executor is not used by the PXE fleet workflow. The PXE answer workflow does not enroll or cryptographically identify individual Clients; admission uses reported MAC addresses. Encrypted artifacts in the modern schema-v1 Client runtime still rely on locally provisioned age identity files; this is a defect to remove. The required passphrase-only design has no recipient or identity fallback. Automatic startup for this standalone profile executor remains disabled by default; an operator must explicitly configure it after mounting persistent profile, image and audit storage.
 
 
 ## Optional boot-time execution
@@ -128,7 +127,7 @@ FECLORA_PROFILE=/mnt/restore-media/profiles/lab.json
 FECLORA_IMAGE_REPOSITORY=/mnt/restore-media/images
 FECLORA_CONSUMPTION_LEDGER=/mnt/restore-media/audit/consumed-profiles.jsonl
 FECLORA_OPERATION_LOG=/mnt/restore-media/audit/operations.jsonl
-FECLORA_AGE_IDENTITY=
+
 ```
 
 3. Create the environment directory and protect its configuration:
@@ -141,7 +140,7 @@ sudo chown root:feclora /etc/feclora/restore-profile.env
 ```
 
    Ensure the profile, image manifest,
-   age identity (only if the image uses age), audit directory and mount are readable/writable
+   phrase handoff, audit directory and mount are available
    as appropriate by the live `feclora` account.
 4. Enable the service explicitly with
    `systemctl enable feclora-restore-profile.service`.

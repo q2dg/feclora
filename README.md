@@ -33,8 +33,12 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
   supports whole disks and existing partitions through the same shared
   DeploymentJob, using WWN/serial or parent-disk identity plus PARTUUID.
 - Capture Btrfs subvolume streams with full or incremental `btrfs send`,
-  optional gzip/xz/zstd/lz4 compression and optional age encryption.
-- Optionally encrypt supported image artifacts with age. Artifact integrity
+  optional gzip/xz/zstd/lz4 compression.
+- Target contract: every image artifact is age-symmetrically encrypted with the
+  operation's secret phrase. Recipient keys, identity files, plaintext-image
+  mode and legacy encrypted-image compatibility are not supported. The current
+  implementation is not yet compliant across all capture/restore paths; see
+  [image-encryption status](docs/IMAGE-ENCRYPTION.md). Artifact integrity
   metadata uses SHA-256.
 
 The GTK language selector offers all 25 supported locales. Translation completeness and review status are tracked separately; see [gettext catalog status and workflow](po/README.md).

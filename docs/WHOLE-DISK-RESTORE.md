@@ -16,10 +16,7 @@ Feclora restores a verified RAW or QCOW2 whole-disk image to a whole-disk
 block device. The destination is overwritten. A restore is not reversible
 and an interruption can leave the destination partially written.
 
-RAW artifacts support the configured compression codecs and optional age
-encryption. QCOW2 artifacts are self-contained, uncompressed and not separately
-age-encrypted; restore requires `qemu-img` and temporary local space for both
-the stored QCOW2 file and its expanded RAW image.
+RAW and QCOW2 artifacts must both use the same age symmetric passphrase envelope; compression, where supported, precedes encryption. QCOW2 remains a self-contained virtual-disk container inside the encrypted artifact. Restore requires `qemu-img` and temporary local space for both the stored QCOW2 file and its expanded RAW image.
 
 ![Illustrative mockup of the destination review screen]({{ '/assets/mockups/restore-wizard.svg' | relative_url }})
 
@@ -34,9 +31,7 @@ the stored QCOW2 file and its expanded RAW image.
   not rely on a transient `/dev/sdX` name alone.
 - The destination must be at least as large as the source image and use the
   same logical sector size.
-- For a compressed or age-encrypted RAW artifact, have the required decoder
-  and, when encrypted, the configured identity file or symmetric passphrase
-  available. Decryption is staged on the Live system's temporary filesystem.
+- Enter the operation's secret phrase for every image. Decryption is staged in a private Live temporary directory; there is no identity-file or recipient fallback.
 - For QCOW2, ensure `qemu-img` is installed and the temporary filesystem has
   at least the stored artifact size plus the virtual disk size and 64 MiB free.
 
@@ -70,7 +65,7 @@ and requires exactly one `disk-image` artifact.
 For RAW artifacts, it:
 - opens the repository and artifact without following symlinks;
 - checks the stored artifact byte count and SHA-256 against the manifest;
-- decrypts and authenticates age-protected artifacts when configured;
+- requires the operation's secret phrase and authenticates/decrypts the age artifact before decoding;
 - fully decodes the compressed stream and checks that its byte count equals
   the source disk size;
 - checks destination type, capacity, logical sector size, writability and
@@ -104,7 +99,7 @@ automatically resume it. Treat the target as untrusted, inspect the operation
 journal and device identity, and repeat the restore only after a new explicit
 review.
 
-If the image is encrypted, a wrong identity or passphrase fails authentication
+A wrong secret phrase fails age authentication
 before the destination writer starts. Keep key material out of screenshots,
 logs and documentation.
 
