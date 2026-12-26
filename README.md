@@ -11,23 +11,24 @@ The target graphical stack is native Wayland: Fedora's Weston package provides
 the DRM/KMS compositor and kiosk-shell; Fedora's GTK4 and libadwaita packages
 provide the operator interface. Feclora uses GDK's Wayland backend and does
 not install Xorg, XWayland or Openbox. These components are installed directly
-from the official Fedora 45 repositories; no custom RPM rebuild is part of
-the project. GTK is enabled as the Live image operator interface; VM,
+from the official Fedora 45 repositories; no custom RPM rebuild is part of the
+project. GTK is enabled as the Live image operator interface; VM,
 BIOS/UEFI and physical-hardware acceptance are tracked separately from
 source-level validation.
 See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 [build and acceptance runbook](docs/BUILD.md).
+
 ## What it does
 
 - Capture whole disks (Feclora RAW or QCOW2) and supported partitions into
   manifest-backed images.
 - Restore verified images to compatible disks or existing partitions, with
   explicit destructive confirmation.
-- Clone local disks and partitions, or deploy images to multiple remote Clients
-  through independent TLS unicast streams or one shared UDPcast multicast restore stream. A single coordinated
-  restore job tracks each destination independently and bounds concurrent
-  transfers. Real multi-host throughput and disposable-media acceptance remain
-  operator validation.
+- Clone local disks and partitions, or deploy images to multiple remote
+  Clients through independent TLS unicast streams or one shared UDPcast
+  multicast restore stream. A single coordinated restore job tracks each
+  destination independently and bounds concurrent transfers. Real multi-host
+  throughput and disposable-media acceptance remain operator validation.
 - Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
 - Boot the same Live environment through PXE; unattended schema-v1 restore
   supports whole disks and existing partitions through the same shared
@@ -68,6 +69,7 @@ Start with the [step-by-step operator guides](https://q2dg.github.io/feclora/GET
 or browse the [complete guide index](https://q2dg.github.io/feclora/GUIDES.html).
 Technical references:
 
+- [Operator UX workflows and screen design](docs/UX-WORKFLOWS.md)
 - [Clonezilla workflow mapping to Feclora](docs/CLONEZILLA-WORKFLOW-MAPPING.md)
 - [Feature and compatibility matrix](docs/FEATURE-MATRIX.md)
 - [Btrfs subvolume send/receive](docs/BTRFS-SUBVOLUME-SEND-RECEIVE.md)
