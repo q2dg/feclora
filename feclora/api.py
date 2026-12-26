@@ -2372,12 +2372,22 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             client_config = _client_runtime_config()
             if client_config and client_config.age_identity_file:
                 identity_paths.append(Path(client_config.age_identity_file))
-            if encrypted and not identity_paths:
-                raise APIError("age-encrypted disk image requires a configured Client age recipient or local Feclora age identity")
-            recipients_file = _capture_material()
-            if encrypted and not security["age_encryption_available"]:
+            decrypt_passphrase = params.get("decrypt_passphrase", False)
+            age_passphrase = params.get("age_passphrase")
+            if not isinstance(decrypt_passphrase, bool):
+                raise APIError("decrypt_passphrase must be boolean")
+            if decrypt_passphrase and (not isinstance(age_passphrase, str) or not age_passphrase):
+                raise APIError("the one-shot extraction passphrase was not delivered to the worker")
+            if not decrypt_passphrase and age_passphrase is not None:
+                raise APIError("unexpected passphrase when extraction passphrase mode is disabled")
+            if encrypted and not identity_paths and not decrypt_passphrase:
+                raise APIError("age-encrypted disk image requires a configured age identity or an explicitly supplied one-time passphrase")
+            if not encrypted and decrypt_passphrase:
+                raise APIError("passphrase extraction was requested for an unencrypted image")
+            recipients_file = _capture_material() if encrypted and not decrypt_passphrase else None
+            if encrypted and not decrypt_passphrase and not security["age_encryption_available"]:
                 raise APIError("extracting an age-encrypted disk image requires an available age recipient inventory for the new partition image")
-            identity_context = tempfile.TemporaryDirectory(prefix="feclora-age-identities-") if encrypted and len(identity_paths) > 1 else None
+            identity_context = tempfile.TemporaryDirectory(prefix="feclora-age-identities-") if encrypted and not decrypt_passphrase and len(identity_paths) > 1 else None
             try:
                 if identity_context:
                     identity_file = Path(identity_context.name) / "identities.txt"
@@ -2387,11 +2397,12 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     )
                     os.chmod(identity_file, 0o600)
                 else:
-                    identity_file = identity_paths[0] if encrypted else None
+                    identity_file = identity_paths[0] if encrypted and not decrypt_passphrase else None
                 extracted, extracted_manifest = extract_partition_image(
                     manifest_path, repository, selector,
                     age_identity_file=identity_file,
-                    age_recipients_file=recipients_file if encrypted else None,
+                    age_recipients_file=recipients_file,
+                    age_passphrase=age_passphrase if decrypt_passphrase else None,
                     progress_callback=_progress,
                 )
             except Exception as exc:
