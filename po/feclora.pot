@@ -11,13 +11,7 @@ msgstr ""
 msgid "affected_records"
 msgstr ""
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr ""
 
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr ""
 
 #. English source: age passphrase
 msgid "age_passphrase"
@@ -67,13 +61,7 @@ msgstr ""
 msgid "cap_age_delivery_failed_prefix"
 msgstr ""
 
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr ""
 
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr ""
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1015,9 +1003,6 @@ msgstr ""
 msgid "download_home_directory_required"
 msgstr ""
 
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr ""
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2339,9 +2324,6 @@ msgstr ""
 msgid "querying"
 msgstr ""
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr ""
 
 #. English source: Querying configuration…
 msgid "querying_configuration"
@@ -3335,9 +3317,6 @@ msgstr ""
 msgid "server_admin_error"
 msgstr ""
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr ""
 
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
