@@ -803,6 +803,21 @@ def _inspect_image_layout_from_repository(params: dict[str, Any], repository: Pa
 
 
 
+def _provide_image_passphrase(params: dict[str, Any]) -> dict[str, Any]:
+    if set(params) != {"operation_id", "passphrase"}:
+        raise APIError("provide_image_passphrase requires operation_id and passphrase")
+    operation_id = params.get("operation_id")
+    if (not isinstance(operation_id, str)
+            or not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", operation_id)):
+        raise APIError("operation_id must be a canonical UUID")
+    try:
+        from feclora.storage.capture_passphrase import provide
+        provide(operation_id, params["passphrase"])
+    except Exception as exc:
+        raise APIError(f"cannot deliver one-time image passphrase: {exc}") from exc
+    return {"operation_id": operation_id, "provided": True}
+
+
 def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
     required = {"image_id", "partition_index", "path"}
     optional = {"repository_id", "download", "session_id", "passphrase_operation_id"}
