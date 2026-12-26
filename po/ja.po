@@ -59,11 +59,6 @@ msgstr "ISO ファイルの絶対パスを入力してください。"
 msgid "cap_age_delivery_failed_prefix"
 msgstr "age パスフレーズを配信できませんでした。キャンセルが要求されました: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "一時 age パスフレーズ（RAW ディスクのみ）"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "age パスフレーズを操作に渡しました。"
 
