@@ -2142,8 +2142,16 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         encrypt = params["encrypt"]
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
-        if encrypt:
-            raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
+        symmetric = params.get("encrypt_passphrase", False)
+        if not isinstance(symmetric, bool) or (symmetric and not encrypt):
+            raise APIError("encrypt_passphrase must be boolean and requires encrypt=true")
+        passphrase = params.get("age_passphrase")
+        if symmetric and (not isinstance(passphrase, str) or not passphrase or not shutil.which("age")):
+            raise APIError("the one-shot capture passphrase and age executable are required")
+        if not symmetric and passphrase is not None:
+            raise APIError("unexpected passphrase when symmetric encryption is disabled")
+        if encrypt and not symmetric:
+            raise APIError("age encryption is symmetric and requires the one-time passphrase option")
         inventory = collect_inventory()
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
