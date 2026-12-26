@@ -73,6 +73,36 @@ class StratisFilesystemCaptureTests(unittest.TestCase):
             self.assertTrue(Path(tmp, "image.manifest.json").exists())
             self.assertTrue(Path(tmp, "image.img").exists())
 
+    def test_symmetric_age_passphrase_encrypts_stratis_artifact(self):
+        import hashlib
+        from dataclasses import replace
+        with tempfile.TemporaryDirectory() as tmp:
+            artifact = ImageArtifact(
+                filename="image.img", role="stratis-filesystem-image",
+                format="partclone", compression="none", size_bytes=5,
+                sha256="a" * 64, filesystem="xfs",
+            )
+            def fake_capture(source, filesystem, stage, filename, partition_id, executables, **kwargs):
+                Path(stage, filename).write_bytes(b"plain")
+                return artifact
+            def fake_encrypt(path, value, passphrase, **kwargs):
+                self.assertEqual(passphrase, "stratis symmetric secret")
+                encrypted = Path(path + ".age")
+                encrypted.write_bytes(b"cipher")
+                Path(path).unlink()
+                return replace(value, filename=encrypted.name, size_bytes=6, sha256=hashlib.sha256(b"cipher").hexdigest(), encryption="age")
+            with patch("feclora.storage.stratis_filesystem_image_capture.capture_partition", side_effect=fake_capture), patch(
+                "feclora.storage.stratis_filesystem_image_capture.preflight_image_security"
+            ), patch("feclora.storage.stratis_filesystem_image_capture.encrypt_artifact_with_passphrase", side_effect=fake_encrypt):
+                manifest = capture_stratis_filesystem_image(
+                    "/dev/dm-3", "encrypted-stratis", tmp, inventory(),
+                    executables={"partclone.xfs": "/usr/bin/partclone.xfs"},
+                    device_validator=lambda _: True, source_safety_check=lambda _: None,
+                    age_passphrase="stratis symmetric secret",
+                )
+            self.assertEqual(manifest.artifacts[0].encryption, "age")
+            self.assertTrue(Path(tmp, "image.img.age").exists() is False)
+            self.assertTrue(Path(tmp, "encrypted-stratis.img.age").exists())
     def test_rejects_incomplete_stratis_inventory(self):
         value = inventory()
         value["stratis_topology"]["status"] = "metadata_incomplete"
