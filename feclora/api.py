@@ -2326,31 +2326,31 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 manifest, repository, staging_root="/var/tmp",
                 age_identity_file=None,
             ) as staged:
-                    plans = []
-                    def capture_plan(value):
-                        plans.extend(value)
-                        _emit({"event": "progress", "phase": "preflight",
-                               "message": "Filesystem minimum sizes and proportional GPT layout validated",
-                               "bytes_done": 0, "bytes_total": staged.size_bytes})
-                    prepared = prepare_from_offline_source_disk(
-                        staged, source_disk, target_size_bytes=target_disk["size_bytes"],
-                        sector_size=manifest.logical_sector_size,
-                        plan_callback=capture_plan,
-                    )
-                    def revalidate_source():
-                        latest = collect_inventory()
-                        found = _find_inventory_device(latest, source, "disk")
-                        if len(found) != 1 or found[0].get("major_minor") != params["source_major_minor"]:
-                            raise APIError("source disk identity changed before proportional restore write")
-                        if os.stat(source).st_rdev != source_identity:
-                            raise APIError("source physical device changed before proportional restore write")
-                        check_capture_source_safe(source)
-                    digest = restore_staged_proportional_image(
-                        prepared, target, sector_size=manifest.logical_sector_size,
-                        expected_device_identity=target_identity,
-                        confirmation=expected, pre_write_callback=revalidate_source,
-                        cancellation_requested=lambda: False,
-                    )
+                plans = []
+                def capture_plan(value):
+                    plans.extend(value)
+                    _emit({"event": "progress", "phase": "preflight",
+                           "message": "Filesystem minimum sizes and proportional GPT layout validated",
+                           "bytes_done": 0, "bytes_total": staged.size_bytes})
+                prepared = prepare_from_offline_source_disk(
+                    staged, source_disk, target_size_bytes=target_disk["size_bytes"],
+                    sector_size=manifest.logical_sector_size,
+                    plan_callback=capture_plan,
+                )
+                def revalidate_source():
+                    latest = collect_inventory()
+                    found = _find_inventory_device(latest, source, "disk")
+                    if len(found) != 1 or found[0].get("major_minor") != params["source_major_minor"]:
+                        raise APIError("source disk identity changed before proportional restore write")
+                    if os.stat(source).st_rdev != source_identity:
+                        raise APIError("source physical device changed before proportional restore write")
+                    check_capture_source_safe(source)
+                digest = restore_staged_proportional_image(
+                    prepared, target, sector_size=manifest.logical_sector_size,
+                    expected_device_identity=target_identity,
+                    confirmation=expected, pre_write_callback=revalidate_source,
+                    cancellation_requested=lambda: False,
+                )
         result = {
             "image_id": image_id, "source": source, "target": target,
             "source_size_bytes": manifest.source_size_bytes,
