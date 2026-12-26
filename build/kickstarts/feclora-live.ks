@@ -1,7 +1,7 @@
 #version=F45
 # Feclora Fedora 45 Live appliance Kickstart for x86_64.
 # Use Fedora's core package group, not the full Server product environment.
-# GTK4/Weston owns tty1; no operator shell is exposed on another VT.
+# GTK4/Weston owns tty1; tty2 is the sole root maintenance console; tty3+ have no login.
 
 url --url=https://download.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/
 
@@ -217,8 +217,18 @@ chmod 0700 "$TARGET_ROOT/var/lib/feclora/pxe"
 chown root:root "$TARGET_ROOT/var/lib/feclora/client-jobs"
 chmod 0700 "$TARGET_ROOT/var/lib/feclora/client-jobs"
 systemctl --root="$TARGET_ROOT" enable feclora-local-operation-recovery.service feclora-pxe-answer.service feclora-recovery-boot.service
-systemctl --root="$TARGET_ROOT" enable feclora-gtk.service
-systemctl --root="$TARGET_ROOT" mask getty@tty1.service getty@tty2.service
+systemctl --root="$TARGET_ROOT" enable feclora-gtk.service getty@tty2.service
+systemctl --root="$TARGET_ROOT" mask getty@tty1.service
+# tty2 is an intentional root maintenance console in this disposable Live OS.
+# No password is stored or enabled for root; tty2 autologin is the explicit
+# physical-console access policy requested for maintenance. All later VTs
+# remain unavailable for login shells.
+install -d -m 0755 "$TARGET_ROOT/etc/systemd/system/getty@tty2.service.d"
+cat > "$TARGET_ROOT/etc/systemd/system/getty@tty2.service.d/override.conf" <<'EOF'
+[Service]
+ExecStart=
+ExecStart=-/usr/sbin/agetty --autologin root --noclear %I $TERM
+EOF
 systemctl --root="$TARGET_ROOT" mask kmsconvt@tty1.service kmsconvt@tty2.service kmsconvt@tty3.service kmsconvt@tty4.service kmsconvt@tty5.service kmsconvt@tty6.service
 systemctl --root="$TARGET_ROOT" set-default multi-user.target
 systemctl --root="$TARGET_ROOT" mask getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service
