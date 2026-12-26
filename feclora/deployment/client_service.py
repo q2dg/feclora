@@ -701,7 +701,7 @@ class ClientDeploymentService:
                 )
 
             execute_job.set_age_passphrase = set_age_passphrase
-            execute_job.requires_age_passphrase = bool(image_encrypt) if self.job_operation == "save" else self.job_operation == "restore"
+            execute_job.requires_age_passphrase = bool(image_encrypt)
             try:
                 job, success, detail = join_deployment(
                     host, control_port or config.port, context,
