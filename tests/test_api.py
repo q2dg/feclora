@@ -777,19 +777,23 @@ class APITests(unittest.TestCase):
         self.assertEqual(result, {"operation_id": operation_id, "provided": True})
         provide.assert_called_once_with(operation_id, "capture secret")
 
-    def test_passphrase_handoff_rejects_non_capture_operation(self):
+    def test_passphrase_handoff_accepts_explicit_restore_decryption(self):
         store = Mock()
         store.definition.return_value = {
             "action": "restore_disk",
-            "params": {"encrypt_passphrase": True},
+            "params": {"decrypt_passphrase": True},
         }
         store.status.return_value = {"state": "running"}
-        with patch("feclora.api._local_operation_store", return_value=store):
-            with self.assertRaisesRegex(APIError, "not awaiting a passphrase-encrypted image capture"):
-                dispatch({"action": "provide_capture_passphrase", "params": {
-                    "operation_id": "00000000-0000-4000-8000-000000000001",
-                    "passphrase": "capture secret",
-                }})
+        with patch("feclora.api._local_operation_store", return_value=store), \\
+             patch("feclora.storage.capture_passphrase.provide") as provide:
+            result = dispatch({"action": "provide_capture_passphrase", "params": {
+                "operation_id": "00000000-0000-4000-8000-000000000001",
+                "passphrase": "restore secret",
+            }})
+        self.assertEqual(result, {
+            "operation_id": "00000000-0000-4000-8000-000000000001", "provided": True,
+        })
+        provide.assert_called_once_with("00000000-0000-4000-8000-000000000001", "restore secret")
 
     def test_cancel_local_operation_stops_active_worker_unit(self):
         operation_id = "00000000-0000-4000-8000-000000000001"
