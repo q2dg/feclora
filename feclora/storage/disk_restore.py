@@ -662,6 +662,7 @@ def restore_disk(
             executables=executables, device_validator=device_validator, runner=runner,
             popen_factory=popen_factory, target_safety_check=target_safety_check,
             effective_uid=effective_uid, progress_callback=progress_callback,
+            age_passphrase=age_passphrase,
             pre_write_callback=pre_write_callback,
         )
     if len(disk_artifacts) != 1:
