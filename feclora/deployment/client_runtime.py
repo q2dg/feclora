@@ -9,6 +9,7 @@ socket and verified before any restore write.
 from __future__ import annotations
 
 import os
+import shutil
 import stat
 from typing import Any, Callable
 
