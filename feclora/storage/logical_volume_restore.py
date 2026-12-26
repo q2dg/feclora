@@ -83,6 +83,7 @@ def restore_logical_volume(
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
     age_identity_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
 ) -> ImageManifest:
     """Restore bytes into an existing LV; no LVM metadata is created or changed."""
     if not isinstance(target_path, str) or not target_path.startswith("/dev/"):
@@ -174,7 +175,9 @@ def restore_logical_volume(
         raise LogicalVolumeRestoreError(f"unsafe restore target: {exc}") from exc
 
     staged_path = None
-    with _verified_artifact_stream(repo, artifact, age_identity_file, available.get("age")) as image:
+    with _verified_artifact_stream(
+        repo, artifact, age_identity_file, available.get("age"), age_passphrase,
+    ) as image:
         try:
             staged_path, decoded_size = _decompress_to_temp(
                 image, artifact.compression,
