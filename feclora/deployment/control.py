@@ -172,14 +172,15 @@ class DeploymentControlServer:
 
     def operation_passphrase_required(self) -> bool:
         """Return whether this job actually needs an age passphrase."""
-        if not self.require_operation_passphrase:
+        if not getattr(self, "require_operation_passphrase", False):
             return False
         operation = self.coordinator.job.operation
         if operation == "restore":
             return True
         if operation == "save":
             with self._lock:
-                values = {self._client_image_encryption.get(mac, False) for mac in self._sessions}
+                client_encryption = getattr(self, "_client_image_encryption", {})
+                values = {client_encryption.get(mac, False) for mac in self._sessions}
             if len(values) > 1:
                 raise DeploymentControlError(
                     "all Clients in one save job must agree on symmetric image encryption"
