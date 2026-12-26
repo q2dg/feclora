@@ -92,10 +92,10 @@ def validate_definition(value: Any) -> dict[str, Any]:
         "receive_btrfs_subvolume": {"image_id", "target_directory", "parent_path", "repository_id"},
         "recover_disk": {"source", "image_id", "retry_passes", "resume", "repository_id"},
         "finalize_recovery": {"job_id", "repository_id"},
-        "restore_disk": {"image_id", "target", "confirmation", "repository_id"},
+        "restore_disk": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase"},
         "restore_proportional_disk": {"image_id", "source", "target", "source_major_minor", "target_major_minor", "confirmation", "repository_id"},
         "execute_restore_profile": {"profile_id", "target", "confirmation", "repository_id"},
-        "restore_partition": {"image_id", "target", "confirmation", "repository_id"},
+        "restore_partition": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase"},
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
         "clone_disk": {"source", "target", "confirmation"},
@@ -113,6 +113,10 @@ def validate_definition(value: Any) -> dict[str, Any]:
         accepted = accepted + tuple(item - {"parent_path"} for item in accepted)
     if action == "capture_btrfs_subvolume":
         accepted = accepted + tuple(item - {"compression", "encrypt"} for item in accepted)
+    if action in {"restore_disk", "restore_partition"}:
+        accepted = accepted + tuple(item - {"decrypt_passphrase"} for item in accepted)
+        if "decrypt_passphrase" in params and not isinstance(params["decrypt_passphrase"], bool):
+            raise LocalOperationError("decrypt_passphrase must be boolean")
     if action in {"capture_disk", "capture_partition"}:
         accepted = accepted + tuple(item - {"encrypt_passphrase"} for item in accepted)
     if action == "capture_disk":
