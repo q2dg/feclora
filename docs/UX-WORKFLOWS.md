@@ -20,7 +20,7 @@ Prefer progressive disclosure over a single very long form. A single-page form m
 Home exposes four primary tasks:
 
 1. **Clone** — local or remote, partition or disk, one or multiple destinations.
-2. **Create image** — partition image or disk image, with RAW, QCOW2 or Partclone + manifest as the selected output representation.
+2. **Create image** — select a disk or one partition. Disk capture offers QCOW2 or Partclone + manifest; partition capture always uses Partclone + manifest, with automatic internal RAW fallback for unsupported filesystems.
 3. **Restore image** — local or remote repository, one or multiple targets, interactive or unattended.
 4. **Recover files** — browse an image read-only and extract selected files/directories.
 
@@ -76,10 +76,10 @@ For local multi-disk cloning, show a target table with independent status (pendi
 |---|---|
 | Partition image → local partition/repository | Create image → Partition → choose source partition → choose a different local filesystem repository/partition → image ID and compression → optional age-encryption choice → passphrase only if enabled → review source/repository separation and free-space test → create |
 | Partition image → remote repository | Create image → Partition → choose source → SSH/NFS/SMB/S3 repository → select destination directory → compression → optional age-encryption choice → passphrase only if enabled → bounded repository test → create |
-| Disk image → remote repository | Create image → Disk → select source disk → remote repository → RAW/QCOW2 as supported → compression where supported → optional age-encryption choice → passphrase only if enabled → review virtual capacity and repository separation → create |
+| Disk image → remote repository | Create image → Disk → select source disk → remote repository → QCOW2 or Partclone + manifest → compression where supported → optional age-encryption choice → passphrase only if enabled → review virtual capacity and repository separation → create |
 | Disk image in QCOW2 format | Create image → Disk → select source disk → choose QCOW2 as the image format → select local/remote repository → choose optional age encryption → review output path and available space → create and validate with qemu-img |
 
-QCOW2 is a disk-image output format, alongside RAW and Partclone + manifest. It is not a separate operation. The operator selects a physical disk as the source and QCOW2 as the output format in the ordinary disk-image creation flow. The resulting image is a normal Feclora artifact; age protection is applied only when the operator explicitly enables it.
+QCOW2 is one of two disk-image representations, alongside Partclone + manifest. It is not a separate operation. The operator selects a physical disk as the source and QCOW2 as the output format in the ordinary disk-image creation flow. Partition capture has only the Partclone + manifest representation; RAW is an internal fallback, never a selectable format. The resulting image is a normal Feclora artifact; age protection is applied only when the operator explicitly enables it.
 
 ### Restore image
 
