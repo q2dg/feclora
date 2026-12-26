@@ -37,6 +37,8 @@ def capture_qcow2_disk(
     image_id: str,
     repository: str | os.PathLike[str],
     *,
+    age_recipients_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
     runner=subprocess.run,
 ) -> ImageManifest:
     """Capture an offline physical disk as a normal Feclora QCOW2 image set."""
@@ -53,6 +55,10 @@ def capture_qcow2_disk(
     if any(os.path.lexists(repo / name) for name in names):
         raise QCOW2CaptureError("image identifier already exists in the selected repository")
 
+    if age_recipients_file is not None and age_passphrase is not None:
+        raise QCOW2CaptureError("choose either age recipients or a symmetric passphrase")
+    if age_passphrase is not None and (not isinstance(age_passphrase, str) or not age_passphrase):
+        raise QCOW2CaptureError("age passphrase must be a non-empty string")
     stage = Path(tempfile.mkdtemp(prefix=".feclora-qcow2-", dir=repo))
     os.chmod(stage, 0o700)
     try:
@@ -90,12 +96,30 @@ def capture_qcow2_disk(
             stage, names[1], io.BytesIO(table_text.encode("utf-8")),
             role="partition-table", image_format="raw",
         )
+        artifacts = [disk_artifact, table_artifact]
+        if age_recipients_file is not None or age_passphrase is not None:
+            from feclora.storage.image_security import (
+                encrypt_artifact, encrypt_artifact_with_passphrase,
+                preflight_image_security,
+            )
+            if age_recipients_file is not None:
+                preflight_image_security(age_recipients_file=age_recipients_file)
+            elif not shutil.which("age"):
+                raise QCOW2CaptureError("age executable is required for passphrase encryption")
+            encrypt = encrypt_artifact if age_recipients_file is not None else encrypt_artifact_with_passphrase
+            artifacts = [
+                encrypt(
+                    stage / artifact.filename, artifact,
+                    age_recipients_file if age_recipients_file is not None else age_passphrase,
+                )
+                for artifact in artifacts
+            ]
         manifest = ImageManifest.from_dict({
             "schema_version": 1, "image_id": image_id, "image_type": "disk",
             "source_size_bytes": source_size, "logical_sector_size": sector_size,
             "partition_table": table_type,
             "partitions": [partition.to_dict() for partition in partitions],
-            "artifacts": [disk_artifact.to_dict(), table_artifact.to_dict()],
+            "artifacts": [artifact.to_dict() for artifact in artifacts],
         })
         manifest_path = stage / names[2]
         fd = os.open(manifest_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600)
