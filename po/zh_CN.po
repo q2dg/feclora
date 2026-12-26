@@ -11,14 +11,6 @@ msgstr "操作"
 msgid "affected_records"
 msgstr "受影响的记录"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "服务器导出、客户端清单和一次性口令交付"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age 加密与接收方"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age 口令"
@@ -66,14 +58,6 @@ msgstr "请输入 .iso 文件的绝对路径。"
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "无法交付 age 口令；已请求取消操作： "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "使用 age 接收方加密"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "接收方加密"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS 服务器"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "下载内容必须保留在主目录内。"
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "导出 age 接收方"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "再次查询当前状态"
 msgid "querying"
 msgstr "正在查询"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "正在查询 age 请求…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "正在查询配置…"
@@ -3343,10 +3319,6 @@ msgstr "服务器管理、TLS、PXE、应答发布/撤销以及 age 接收方管
 msgid "server_admin_error"
 msgstr "服务器管理错误："
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "请输入客户端接收方清单路径。"
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "请输入受保护的导出目录。"
@@ -3886,3 +3858,11 @@ msgstr "Wayland 键盘已配置。正在重新启动图形会话…"
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "向经过身份验证的 PXE 恢复客户端发送一次性对称口令。"
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "正在检查是否有待处理的对称口令请求…"
