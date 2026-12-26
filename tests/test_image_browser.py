@@ -258,7 +258,7 @@ class ImageBrowserTests(unittest.TestCase):
             "feclora.storage.image_browser._qcow2_info",
         ):
             first, first_format = image_browser._prepare_image(
-                manifest, self.repository, temporary, self.identity if hasattr(self, "identity") else None,
+                manifest, self.repository, temporary, None,
             )
             second, second_format = image_browser._prepare_image(
                 manifest, self.repository, temporary, None,
