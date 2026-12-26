@@ -29,7 +29,7 @@ unpublished credentials.
 - [ ] Validate multi-Client unicast deployment. Record Client count, network
       topology, per-Client throughput and independent terminal outcomes
       and failures.
-- [ ] Capture a disposable/offline physical source in RAW and QCOW2 formats.
+- [ ] Capture a disposable/offline physical disk as QCOW2 and Partclone + manifest; capture supported and unsupported partitions as Partclone + manifest to verify Partclone use and internal RAW fallback.
       Verify manifests, artifact digests, logical sector size and partition
       table; restore to disposable media and verify sectors. Separately record
       guest boot tests and any remediation.
