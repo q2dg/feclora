@@ -481,7 +481,7 @@ class DeploymentService:
                     passphrase = params.get("passphrase")
                     if (not isinstance(passphrase, str) or not passphrase
                             or len(passphrase.encode("utf-8")) > 1024
-                            or any(char in passphrase for char in "\\r\\n\\x00")):
+                            or any(char in passphrase for char in "\r\n\x00")):
                         raise DeploymentServiceError("image jobs require a 1-1024 byte age passphrase")
                     try:
                         self.control.set_operation_passphrase(passphrase)
