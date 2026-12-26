@@ -846,7 +846,7 @@ class APITests(unittest.TestCase):
     def test_age_recipient_inventory_actions_are_not_exposed(self):
         for action in ("export_server_age_recipients", "refresh_client_age_recipients"):
             with self.subTest(action=action):
-                with self.assertRaisesRegex(APIError, "unknown action"):
+                with self.assertRaisesRegex(APIError, "unsupported API action"):
                     dispatch({"action": action, "params": {}})
 
     def test_bootstrap_server_requires_exact_parameters(self):
