@@ -5736,6 +5736,12 @@ class FecloraGTK:
                     selected_repository = self.capture_repositories[repository_index]
                     if selected_repository.get("id"):
                         params["repository_id"] = selected_repository["id"]
+                if operation_id in {"restore_disk", "restore_partition"} and self.capture_passphrase_toggle.get_active():
+                    capture_passphrase = self.capture_passphrase.get_text()
+                    if not capture_passphrase:
+                        self.capture_result.set_text(self.tr("cap_encryption_phrase_required"))
+                        return
+                    params["decrypt_passphrase"] = True
             if confirmation != expected:
                 self.capture_result.set_text(self.tr("cap_confirmation_prefix") + expected)
                 return
