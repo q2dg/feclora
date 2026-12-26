@@ -59,11 +59,6 @@ msgstr "Bir ISO dosyasının mutlak yolunu girin."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "age parola ifadesi teslim edilemedi; iptal istendi: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "Tek kullanımlık age parolası (yalnızca RAW disk)"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "age parolası işleme teslim edildi."
 
