@@ -153,7 +153,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         client = SimpleNamespace(mac_address="02:00:00:00:00:01", state=ClientState.READY, detail=None)
         service = make_service(clients=(client,))
         service.control.require_operation_passphrase = True
-        with self.assertRaisesRegex(DeploymentServiceError, "missing or unknown parameters"):
+        with self.assertRaisesRegex(DeploymentServiceError, "requires the one-time symmetric age passphrase"):
             service._handle_ipc("arm", {
                 "job_id": service.job.job_id,
                 "confirmation": "ARM " + service.job.job_id,
