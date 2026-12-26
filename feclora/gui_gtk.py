@@ -452,6 +452,7 @@ class FecloraGTK:
             self._capture_page_generation = operations_page_generation
             self._capture_catalog_generation = getattr(self, "_capture_catalog_generation", 0) + 1
             self.page_description.set_text(self.tr("cap_description"))
+            self._append_local_network_setup(visible=False)
 
             def capture_group(title: str, description: str = "") -> Adw.PreferencesGroup:
                 group = Adw.PreferencesGroup(title=title, description=description)
@@ -2062,8 +2063,8 @@ class FecloraGTK:
     def _repositories_failed(self, error: Exception) -> None:
         self.repositories_summary.set_text(self.tr('repositories_load_error') + str(error))
 
-    def _append_local_network_setup(self) -> None:
-        """Expose local Live network setup alongside remote deployment workflows."""
+    def _append_local_network_setup(self, *, visible: bool = True) -> None:
+        """Build a reusable local-Live network setup section for remote workflows."""
         page_generation = self._page_generation
         group = Adw.PreferencesGroup(
             title=self.tr("network_ipv4_group"),
@@ -2106,6 +2107,18 @@ class FecloraGTK:
         self.local_network_profile.set_selected(0)
         self.local_network_method.set_selected(0)
         self._local_network_method_changed(self.local_network_method, None)
+        self.local_network_group = group
+        self.local_network_group.set_visible(visible)
+        self._local_network_page_generation = page_generation
+        self._local_network_loaded = False
+        if visible:
+            self._load_local_network_setup()
+
+    def _load_local_network_setup(self) -> None:
+        if getattr(self, "_local_network_loaded", False):
+            return
+        self._local_network_loaded = True
+        page_generation = getattr(self, "_local_network_page_generation", self._page_generation)
         self.api.submit(
             "network_connection_profiles",
             on_success=lambda result: self._populate_local_network_profiles(result)
@@ -2120,6 +2133,14 @@ class FecloraGTK:
             on_error=lambda error: self._local_network_failed(error, page_generation)
             if page_generation == self._page_generation else None,
         )
+
+    def _set_local_network_setup_visible(self, visible: bool) -> None:
+        group = getattr(self, "local_network_group", None)
+        if group is None:
+            return
+        group.set_visible(visible)
+        if visible:
+            self._load_local_network_setup()
 
     def _populate_local_network_profiles(self, result: dict[str, Any]) -> None:
         self.local_network_profiles = [
@@ -4393,6 +4414,7 @@ class FecloraGTK:
         self.image_layout = None
         self.image_session_id = ""
         self.page_description.set_text(self.tr("image_page_description"))
+        self._append_local_network_setup(visible=False)
 
         def add_image_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget, subtitle: str = "") -> Adw.ActionRow:
             row = Adw.ActionRow(title=title, subtitle=subtitle)
@@ -4581,6 +4603,10 @@ class FecloraGTK:
         return None
 
     def _image_repository_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
+        index = self.image_repository.get_selected()
+        repositories = getattr(self, "image_repositories", [])
+        selected_repository = repositories[index - 1] if 0 < index <= len(repositories) else {}
+        self._set_local_network_setup_visible(selected_repository.get("_repository_kind") in {"remote", "s3"})
         self._load_image_catalog()
 
     def _load_image_catalog(self) -> None:
@@ -5189,6 +5215,8 @@ class FecloraGTK:
         page_generation = self._capture_page_generation
         index = self.capture_repository.get_selected()
         repositories = getattr(self, "capture_repositories", [])
+        selected_repository = repositories[index] if index < len(repositories) else {}
+        self._set_local_network_setup_visible(selected_repository.get("_kind") in {"remote", "s3"})
         self.capture_images = []
         self.capture_selectable_images = []
         self.capture_image_select.set_model(Gtk.StringList.new([self.tr("cap_loading_images")]))

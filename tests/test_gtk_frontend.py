@@ -1341,6 +1341,18 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"network_interfaces"', page)
         self.assertIn('"inventory"', page)
 
+    def test_remote_repository_workflows_show_local_network_setup_contextually(self):
+        selector = ast.get_source_segment(self.source, self.methods["_select_page"])
+        images = ast.get_source_segment(self.source, self.methods["_show_images_page"])
+        capture_repository = ast.get_source_segment(self.source, self.methods["_capture_repository_changed"])
+        image_repository = ast.get_source_segment(self.source, self.methods["_image_repository_changed"])
+        self.assertIn('self._append_local_network_setup(visible=False)', selector)
+        self.assertIn('self._append_local_network_setup(visible=False)', images)
+        self.assertIn('selected_repository.get("_kind") in {"remote", "s3"}', capture_repository)
+        self.assertIn('selected_repository.get("_repository_kind") in {"remote", "s3"}', image_repository)
+        self.assertIn("def _load_local_network_setup", self.source)
+        self.assertIn("def _set_local_network_setup_visible", self.source)
+
     def test_remote_jobs_exposes_local_live_network_setup(self):
         page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         setup = ast.get_source_segment(self.source, self.methods["_append_local_network_setup"])
