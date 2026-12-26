@@ -102,7 +102,7 @@ def stage_verified_raw_disk_image(
         staged_path = os.path.join(stage_dir, "disk.raw")
         available = executables or {}
         with _verified_artifact_stream(
-            repo, artifact, None, available.get("age"), age_passphrase
+            repo, artifact, available.get("age"), age_passphrase
         ) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes, available)
             decoded = _decoded_stream(stored, artifact.compression, available)
