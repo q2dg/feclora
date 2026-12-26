@@ -1,3 +1,4 @@
+import json
 import subprocess
 import tempfile
 import unittest
@@ -34,6 +35,20 @@ class FakeFirewall:
 
 
 class PxeServiceTests(unittest.TestCase):
+    def test_rejects_retired_schema_v1_runtime_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = {
+                "schema_version": 1, "interface": "enp1s0",
+                "dnsmasq_unit": "feclora-dnsmasq-a1b2c3d4e5f6",
+                "caddy_unit": "feclora-caddy-a1b2c3d4e5f6",
+                "firewall": {"zone": "public", "ports": []},
+            }
+            path = Path(tmp) / "active.json"
+            path.write_text(json.dumps(state), encoding="utf-8")
+            path.chmod(0o600)
+            manager = PXEServiceManager(tmp, firewall=FakeFirewall())
+            with self.assertRaisesRegex(PXEServiceError, "unsupported schema"):
+                manager.status()
     def test_preflight_failure_does_not_stage_boot_assets(self):
         calls = []
         def preflight(_config):
