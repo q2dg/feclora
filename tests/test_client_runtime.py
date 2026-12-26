@@ -160,7 +160,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         ))
         self.assertEqual(capture.call_args.args[3], inventory)
         self.assertEqual(capture.call_args.kwargs["compression"], "zstd")
-        self.assertIsNone(capture.call_args.kwargs["age_recipients_file"])
+        self.assertEqual(capture.call_args.kwargs["age_passphrase"], "remote capture phrase")
         disk_capture.assert_not_called()
         send.assert_called_once()
         self.assertEqual(send.call_args.kwargs["expected_image_id"], "golden-image")
