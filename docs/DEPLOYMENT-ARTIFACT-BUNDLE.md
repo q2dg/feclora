@@ -15,7 +15,7 @@ The output is a versioned bundle with integrity metadata. The ISO, image and alr
 ## Keep the artifact roles distinct
 
 - The Live ISO contains the generic Feclora runtime. It must not contain repository credentials, age identities, passphrases, private keys or per-machine target data.
-- The image is a Feclora image set with a validated manifest and all referenced artifacts. Current whole-disk capture can publish either RAW or QCOW2 directly as a normal manifest-backed disk image; both formats use the regular repository and restore workflows. Legacy standalone QCOW2 plus `.p2v.json` import/export compatibility operations have been removed. QCOW2/RAW sector capture does not repair guest boot dependencies or guarantee guest bootability.
+- The image is a Feclora image set with a validated manifest and all referenced artifacts. Current whole-disk capture can publish either RAW or QCOW2 directly as a normal manifest-backed disk image; both formats use the regular repository and restore workflows. QCOW2 images use the standard manifest-backed image workflow. QCOW2/RAW sector capture does not repair guest boot dependencies or guarantee guest bootability.
 - The answer is one schema-v1 `DeploymentJob` JSON document for every Client. It contains the managed repository/image references, operation and transport, authorized MAC addresses, stable `target_bindings`, and explicit destructive authorization. It contains no credentials, arbitrary commands or per-client answer copies.
 
 ## Target workflow
@@ -42,7 +42,7 @@ Already present in source:
 - A build-host coordinator, `build/create-deployment-bundle.py`, that runs the Live ISO build, optionally captures an offline source disk or selects an existing image, validates a supplied shared automatic answer, and invokes the atomic bundle publisher. It is intentionally a consumer: it does not invoke the answer generator or alter the answer.
 - `build/generate-shared-answer.py` generates and validates one canonical schema-v1 unattended job from explicit Client MAC-to-WWN/serial bindings and transport/boot settings. It is independent of the ISO build and can be used for USB/ISO or PXE boot.
 - Feclora disk/partition image capture, manifest validation and repository publication.
-- Legacy P2V sidecar import/export is not part of the deployment workflow; QCOW2 images use the canonical manifest-backed image pipeline.
+- QCOW2 images use the canonical manifest-backed image pipeline.
 - Shared schema-v1 unattended answer and ISO/USB/PXE Client runtime, including one-job multi-client unicast and multicast restore coordination.
 - A separate recovery-ISO builder and Live boot service that embed an existing image and a target-bound, single-machine recovery answer under `/FECLORA/RECOVERY`, discover the mounted payload at boot and dispatch the guarded restore engine after revalidating target identity. This recovery answer is not the shared schema-v1 `DeploymentJob` used for unattended fleet restore and must not be substituted for it. The coordinated bundle workflow must generate the one shared answer unchanged for every Client, with per-MAC target bindings inside that same document.
 
@@ -65,6 +65,6 @@ Intentional tool boundary:
 - The ISO is generic and contains no repository secrets or deployment-specific destructive target data.
 - Exactly one answer file is generated and all Clients receive byte-identical JSON.
 - Every authorized Client has exactly one stable WWN/serial target binding; no device path is embedded in the answer.
-- Image type and manifest are compatible with the selected restore engine. Legacy standalone P2V QCOW2 bundles are not accepted; use manifest-backed Feclora QCOW2 images.
+- Image type and manifest are compatible with the selected restore engine. Use manifest-backed Feclora QCOW2 images.
 - The answer can be delivered through the existing trusted mechanism without new PXE authentication infrastructure.
 - Unit/fault-injection tests cover all validation and publication failure paths. ISO creation, firmware boot, repository-provider behavior and real multi-host unicast/multicast remain separate maintainer-run acceptance tests.
