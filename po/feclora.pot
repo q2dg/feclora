@@ -11,8 +11,6 @@ msgstr ""
 msgid "affected_records"
 msgstr ""
 
-
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr ""
@@ -60,8 +58,6 @@ msgstr ""
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr ""
-
-
 
 msgid "cap_age_phrase_delivered"
 msgstr ""
@@ -998,7 +994,6 @@ msgstr ""
 msgid "download_home_directory_required"
 msgstr ""
 
-
 #. English source: Export directory
 msgid "export_directory"
 msgstr ""
@@ -1846,67 +1841,6 @@ msgstr ""
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr ""
-
-#. English source: . Checking progress…
-msgid "p2v_checking_progress"
-msgstr ""
-
-#. English source: Select a valid destination repository.
-msgid "p2v_destination_required"
-msgstr ""
-
-#. English source: Requesting P2V export from S3…
-msgid "p2v_export_starting"
-msgstr ""
-
-#. English source: Select a valid file repository.
-msgid "p2v_file_repository_required"
-msgstr ""
-
-#. English source: Enter valid IDs for the source QCOW2 image and the new image.
-msgid "p2v_image_ids_required"
-msgstr ""
-
-#. English source: Requesting P2V import…
-msgid "p2v_import_starting"
-msgstr ""
-
-#. English source: Enter a valid legacy QCOW2 image ID.
-msgid "p2v_legacy_image_id_required"
-msgstr ""
-
-#. English source: P2V operation accepted: 
-msgid "p2v_operation_accepted"
-msgstr ""
-
-#. English source: The returned status does not match operation 
-msgid "p2v_operation_mismatch"
-msgstr ""
-
-#. English source: P2V operation 
-msgid "p2v_operation_status_prefix"
-msgstr ""
-
-#. English source: P2V operation 
-msgid "p2v_operation_terminal_prefix"
-msgstr ""
-
-#. English source: Could not query P2V progress; retaining operation ID 
-msgid "p2v_progress_error"
-msgstr ""
-
-#. English source: ; retrying.
-msgid "p2v_retrying"
-msgstr ""
-
-#. English source: Select a writable S3 source repository.
-msgid "p2v_s3_source_required"
-msgstr ""
-
-#. English source: Could not start P2V operation: 
-msgid "p2v_start_error"
-msgstr ""
-
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr ""
@@ -2319,7 +2253,6 @@ msgstr ""
 msgid "querying"
 msgstr ""
 
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr ""
@@ -2471,11 +2404,6 @@ msgstr ""
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr ""
-
-#. English source: Refresh recipients
-msgid "refresh_recipients"
-msgstr ""
-
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr ""
@@ -2831,11 +2759,6 @@ msgstr ""
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr ""
-
-#. English source: Export legacy P2V bundle from S3
-msgid "repo_export_legacy"
-msgstr ""
-
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr ""
@@ -2863,11 +2786,6 @@ msgstr ""
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr ""
-
-#. English source: Import legacy P2V bundle
-msgid "repo_import_legacy"
-msgstr ""
-
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr ""
@@ -2891,15 +2809,6 @@ msgstr ""
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr ""
-
-#. English source: Legacy P2V compatibility
-msgid "repo_legacy_p2v"
-msgstr ""
-
-#. English source: Import legacy QCOW2 bundles from a file repository; export legacy bundles from S3.
-msgid "repo_legacy_p2v_desc"
-msgstr ""
-
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr ""
@@ -2943,11 +2852,6 @@ msgstr ""
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr ""
-
-#. English source: P2V result
-msgid "repo_p2v_result"
-msgstr ""
-
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr ""
@@ -2991,11 +2895,6 @@ msgstr ""
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr ""
-
-#. English source: Recovering P2V tracking 
-msgid "repo_recovering_p2v"
-msgstr ""
-
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr ""
@@ -3312,11 +3211,6 @@ msgstr ""
 msgid "server_admin_error"
 msgstr ""
 
-
-#. English source: Enter the protected export directory.
-msgid "server_age_directory_required"
-msgstr ""
-
 #. English source: Availability of Server and Client roles.
 msgid "server_client_roles_availability"
 msgstr ""
@@ -3340,11 +3234,6 @@ msgstr ""
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr ""
-
-#. English source: Server recipients
-msgid "server_recipients"
-msgstr ""
-
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr ""
