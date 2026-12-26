@@ -52,7 +52,7 @@ Show repository name, provider (local, SSH, NFS, SMB, S3), mount/identity state 
 
 ### Optional age encryption
 
-Image encryption is an explicit opt-in selected by the operator for each capture. When it is disabled, capture proceeds without a passphrase or key setup and the resulting artifacts remain unencrypted. When enabled, request a passphrase and apply age protection to the image payload artifacts; restore, verification, browsing and extraction request it only for encrypted artifacts. The option must not be hidden solely because the selected output is QCOW2 or Partclone + manifest; those backend paths must support the same contract before the option is exposed.
+Image encryption is an explicit opt-in selected by the operator for each capture. When it is disabled, capture proceeds without a passphrase or key setup and the resulting artifacts remain unencrypted. When enabled, apply age protection to the image payload artifacts using the explicitly selected recipient or passphrase method; restore, verification, browsing and extraction request the corresponding secret only for encrypted artifacts. The option must not be hidden solely because the selected output is QCOW2 or Partclone + manifest; those backend paths must support the same contract before the option is exposed.
 
 Compression is applied before age encryption when both are selected. Never store the passphrase in answer JSON, manifests, operation definitions, logs, command-line arguments or environment variables. Use the operation-scoped volatile handoff; clear the phrase after use on success, failure and cancellation.
 

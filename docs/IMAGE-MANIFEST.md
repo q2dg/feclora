@@ -88,7 +88,7 @@ Artifact roles include:
   `stratis_filesystem` manifests and requires Stratis pool/filesystem metadata.
 
 For monolithic whole-disk images, the disk-image format may be RAW or QCOW2. A standalone partition-image may also use RAW, QCOW2 or Partclone; QCOW2 virtual capacity must equal the selected partition capacity and never includes the parent disk or sibling partitions. A partition bundle instead contains one `partition-image` artifact for each manifest partition, plus zero or more exact-range `boot-area` artifacts. Those payloads must cover the entire source disk exactly once, with no gaps or overlaps; bundle manifests cannot mix these payloads with a monolithic `disk-image` artifact. Supported partitions use Partclone, while unsupported filesystems and partitions without a matching Partclone utility use RAW.
-QCOW2 payloads are not compressed internally by Feclora. The QCOW2 container is stored inside the standard age-encrypted artifact envelope, like every other image type. The manifest's `source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
+QCOW2 payloads are not compressed internally by Feclora. When the operator enables age encryption, the QCOW2 container is stored inside the standard age artifact envelope; when encryption is disabled, it is stored unencrypted. This opt-in rule applies to whole-disk and standalone partition QCOW2 images. The manifest's `source_size_bytes` is the QCOW2 virtual capacity, not the stored file length.
 Restore verifies the stored digest, rejects backing or external data-file
 dependencies before structural checking, checks the virtual capacity, and
 converts to a private RAW staging file before using the normal whole-disk
