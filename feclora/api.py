@@ -2024,8 +2024,11 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         encrypt = params.get("encrypt", False)
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
-        if encrypt:
-            raise APIError("age encryption is currently supported only for disk and partition images using a symmetric passphrase")
+        age_passphrase = params.get("age_passphrase")
+        if encrypt and (not isinstance(age_passphrase, str) or not age_passphrase or not shutil.which("age")):
+            raise APIError("Btrfs age encryption requires the one-time symmetric passphrase and age executable")
+        if not encrypt and age_passphrase is not None:
+            raise APIError("unexpected passphrase when Btrfs encryption is disabled")
         _require_btrfs_stream_filesystem_repository(params)
         with _operation_repository_context(
             params, write=True, create_local=True, upload_image_id=image_id,
@@ -2033,7 +2036,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             try:
                 manifest = capture_btrfs_subvolume(
                     source_path, image_id, repository, parent_path=parent_path,
-                    compression=compression,
+                    compression=compression, age_passphrase=age_passphrase if encrypt else None,
                     executables={
                         "btrfs": shutil.which("btrfs"), "age": shutil.which("age"),
                         "zstd": shutil.which("zstd"), "lz4": shutil.which("lz4"),
@@ -2061,11 +2064,18 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         with _operation_repository_context(params, write=False, image_id=image_id) as repository:
             manifest_path = _image_manifest(image_id, repository)
             manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
-            if any(item.encryption == "age" for item in manifest.artifacts):
-                raise APIError("Btrfs stream restore does not yet support symmetric age passphrases")
+            encrypted = manifest.encryption == "age"
+            decrypt_passphrase = params.get("decrypt_passphrase", False)
+            age_passphrase = params.get("age_passphrase")
+            if not isinstance(decrypt_passphrase, bool):
+                raise APIError("decrypt_passphrase must be boolean")
+            if encrypted and (not decrypt_passphrase or not isinstance(age_passphrase, str) or not age_passphrase):
+                raise APIError("encrypted Btrfs streams require their one-time symmetric passphrase")
+            if not encrypted and (decrypt_passphrase or age_passphrase is not None):
+                raise APIError("passphrase decryption was requested for an unencrypted Btrfs stream")
             destination = restore_btrfs_subvolume(
                 manifest_path, repository, target_directory,
-                parent_path=parent_path, age_identity_file=None,
+                parent_path=parent_path, age_passphrase=age_passphrase if decrypt_passphrase else None,
                 executables={
                     "btrfs": shutil.which("btrfs"), "age": shutil.which("age"),
                     "zstd": shutil.which("zstd"), "lz4": shutil.which("lz4"),
