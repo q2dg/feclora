@@ -435,6 +435,14 @@ msgstr "Frase secreta de un solo uso"
 msgid "cap_passphrase_encrypt"
 msgstr "Cifrar con frase secreta de un solo uso"
 
+#. English source: Decrypt with one-time passphrase
+msgid "cap_passphrase_decrypt"
+msgstr "Descifrar con frase secreta de un solo uso"
+
+#. English source: Passphrase decryption
+msgid "cap_passphrase_decryption"
+msgstr "Descifrado con frase secreta"
+
 #. English source: Passphrase encryption
 msgid "cap_passphrase_encryption"
 msgstr "Cifrado con frase secreta"
