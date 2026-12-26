@@ -88,7 +88,7 @@ class QCOW2DiskRestoreTests(unittest.TestCase):
             self.assertIsNone(passphrase)
             yield io.BytesIO(self.payload)
 
-        with patch("feclora.storage.disk_restore._verified_artifact_stream", side_effect=decrypted_stream), \\
+        with patch("feclora.storage.disk_restore._verified_artifact_stream", side_effect=decrypted_stream), \
              patch("feclora.storage.disk_restore.restore_disk", return_value=self.manifest) as restore:
             result = _restore_qcow2_disk(
                 self.manifest, str(self.repository), "/dev/fake",
