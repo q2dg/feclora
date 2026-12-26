@@ -11,14 +11,6 @@ msgstr "Acties"
 msgid "affected_records"
 msgstr "Getroffen records"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Serverexport, clientinventaris en aflevering van een eenmalige wachtwoordzin"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age-versleuteling en ontvangers"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age-wachtwoordzin"
@@ -66,14 +58,6 @@ msgstr "Voer een absoluut pad naar een .iso-bestand in."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Aflevering van de age-wachtwoordzin mislukt; annulering aangevraagd: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Versleutelen met age-ontvangers"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Versleuteling voor ontvangers"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS-server"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Downloads moeten binnen de persoonlijke map blijven."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "age-ontvangers exporteren"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Huidige status opnieuw opvragen"
 msgid "querying"
 msgstr "Opvragen"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "Age-verzoek opvragen…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Configuratie opvragen…"
@@ -3343,10 +3319,6 @@ msgstr "Serverbeheer, TLS, PXE, publicatie/intrekking van antwoorden en beheer v
 msgid "server_admin_error"
 msgstr "Serverbeheerfout:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Voer het pad naar de inventaris van clientontvangers in."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Voer de beveiligde exportmap in."
@@ -3886,3 +3858,11 @@ msgstr "Wayland-toetsenbord ingesteld. De grafische sessie wordt opnieuw gestart
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Een eenmalig symmetrisch wachtwoord leveren aan een geauthenticeerde PXE-herstelclient."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Controleren op een openstaand verzoek om een symmetrisch wachtwoord…"
