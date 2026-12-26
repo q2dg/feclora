@@ -11,14 +11,6 @@ msgstr "Accions"
 msgid "affected_records"
 msgstr "Registres afectats"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Exportació del servidor, inventari del client i lliurament de frases d'un sol ús"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "Xifratge age i destinataris"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "Frase age"
@@ -66,14 +58,6 @@ msgstr "Indica una ruta absoluta a un fitxer .iso."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "No s'ha pogut lliurar la frase age a l'operació; se n'ha sol·licitat la cancel·lació: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Xifra amb destinataris age"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Xifratge amb destinataris"
 
 #. English source: One-time age passphrase for this capture
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "Servidor DNS IPv4"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Les baixades han de romandre dins del directori personal."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "Exporta els destinataris age"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Torna a consultar l'estat actual"
 msgid "querying"
 msgstr "Consultant"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "S'està consultant la sol·licitud age…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "S'està consultant la configuració…"
@@ -3343,10 +3319,6 @@ msgstr "Administració del servidor, TLS, PXE, publicació/revocació de respost
 msgid "server_admin_error"
 msgstr "Error d'administració del servidor:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Indica la ruta de l'inventari de destinataris del client."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Indica el directori d'exportació protegit."
@@ -3886,3 +3858,11 @@ msgstr "Distribució Wayland configurada. Reiniciant la sessió gràfica…"
 #. English source: Multidifusió
 msgid "remote_job_form_multicast"
 msgstr "Multidifusió"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Lliura una contrasenya simètrica d’un sol ús a un client PXE autenticat."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Comprovant si hi ha una sol·licitud de contrasenya simètrica pendent…"
