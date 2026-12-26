@@ -335,6 +335,15 @@ class FecloraGTK:
         except (KeyError, AttributeError):
             self.toast_overlay.add_toast(Adw.Toast.new(self.tr("workflow_unavailable")))
 
+    def _open_p2v_workflow(self, _button: Gtk.Button) -> None:
+        """Open disk capture with QCOW2 preselected for physical-to-virtual imaging."""
+        self._open_operation_workflow(_button, "capture_disk")
+        image_format = getattr(self, "capture_format", None)
+        if isinstance(image_format, Gtk.DropDown):
+            # Capture format order is RAW, QCOW2, Feclora bundle.
+            image_format.set_selected(1)
+            self._update_capture_review_summary()
+
     def _open_remote_clone_workflow(self, _button: Gtk.Button) -> None:
         """Open the existing Live-to-Live deployment workflow as a clone."""
         self._select_page(None, "remote-jobs")
@@ -391,6 +400,11 @@ class FecloraGTK:
                 launch.add_css_class("suggested-action")
                 launch.connect("clicked", self._open_operation_workflow, operation_id)
                 overview_row(quick_group, self.tr(label_key), launch)
+
+            p2v = Gtk.Button(label=self.tr("quick_start"))
+            p2v.add_css_class("suggested-action")
+            p2v.connect("clicked", self._open_p2v_workflow)
+            overview_row(quick_group, self.tr("quick_p2v"), p2v)
 
             remote_clone = Gtk.Button(label=self.tr("quick_start"))
             remote_clone.add_css_class("suggested-action")
