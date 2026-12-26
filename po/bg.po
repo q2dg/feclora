@@ -3642,3 +3642,113 @@ msgstr "Изпращане на еднократна симетрична пар
 #. English source: Checking for a pending symmetric passphrase request…
 msgid "querying_age_passphrase"
 msgstr "Проверка за чакаща заявка за симетрична парола…"
+
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr "Отворете директория с активиране или изберете файл за изтегляне."
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
+msgstr "Файлът е избран. Използвайте „Изтегляне“, за да го запазите безопасно."
+
+#. English source: Start a workflow
+msgid "quick_workflows"
+msgstr "Start a workflow"
+
+#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
+msgid "quick_workflows_description"
+msgstr "Open a common task with its operation preselected. Review all source and destination details before execution."
+
+#. English source: Clone a disk
+msgid "quick_clone"
+msgstr "Clone a disk"
+
+#. English source: Create a disk image
+msgid "quick_create_image"
+msgstr "Create a disk image"
+
+#. English source: Restore a disk image
+msgid "quick_restore"
+msgstr "Restore a disk image"
+#. English source: Recover individual files
+msgid "quick_recover_files"
+msgstr "Recover individual files"
+
+#. English source: Recover individual files
+msgid "quick_recover_files"
+msgstr "Recover individual files"
+
+#. English source: Start
+msgid "quick_start"
+msgstr "Start"
+
+#. English source: Open
+msgid "quick_open"
+msgstr "Open"
+
+#. English source: This workflow is not available in the current operation catalogue.
+msgid "workflow_unavailable"
+msgstr "This workflow is not available in the current operation catalogue."
+
+#. English source: Workflow family
+msgid "workflow_family"
+msgstr "Workflow family"
+
+#. English source: Clone
+msgid "workflow_family_clone"
+msgstr "Clone"
+
+#. English source: Create image
+msgid "workflow_family_image"
+msgstr "Create image"
+
+#. English source: Restore
+msgid "workflow_family_restore"
+msgstr "Restore"
+#. English source: Other / advanced
+msgid "workflow_family_advanced"
+msgstr "Other / advanced"
+
+#. English source: Other / advanced
+msgid "workflow_family_advanced"
+msgstr "Other / advanced"
+
+#. English source: No operations in this category.
+msgid "workflow_no_operations"
+msgstr "No operations in this category."
+
+#. English source: Operation cancelled; no changes were made.
+msgid "cap_operation_review_cancelled"
+msgstr "Операцията е отменена; не са направени промени."
+
+#. English source: Operation
+msgid "cap_review_operation"
+msgstr "Операция"
+
+#. English source: Source
+msgid "cap_review_source"
+msgstr "Източник"
+
+#. English source: Image
+msgid "cap_review_image"
+msgstr "Образ"
+
+#. English source: Destinations
+msgid "cap_review_destinations"
+msgstr "Цели"
+
+#. English source: All destination contents will be overwritten.
+msgid "cap_review_overwrite"
+msgstr "Цялото съдържание на целите ще бъде презаписано."
+
+#. English source: Destination
+msgid "cap_review_destination"
+msgstr "Цел"
+
+#. English source: WARNING: destination data will be overwritten.
+msgid "cap_review_warning"
+msgstr "ВНИМАНИЕ: данните в целта ще бъдат презаписани."
+
+#. English source: Confirmation phrase
+msgid "cap_review_confirmation"
+msgstr "Фраза за потвърждение"
