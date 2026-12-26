@@ -30,6 +30,6 @@ A published image set must never mix encrypted and unencrypted payload artifacts
 
 ## Implementation status
 
-This document defines the intended operator-facing contract. The current implementation is not yet consistent end to end: QCOW2 capture, inspection and restore still reject age encryption; partition capture now exposes the optional passphrase flow, but partition restore/inspection consumers and some image-set metadata handling still need end-to-end alignment. These are implementation gaps, not reasons to make encryption mandatory or to hide the option for a particular output format.
+This document defines the intended operator-facing contract. Disk and partition capture now support the optional age envelope for RAW, QCOW2 and Partclone + manifest payloads. Physical restore verifies and decrypts encrypted RAW/QCOW2/Partclone artifacts before writing. The read-only browser supports encrypted artifacts when a configured age identity is available; a passphrase-entry path for browsing and some verification/extraction consumers is not yet integrated. QCOW2 does not support separate compression. These remaining consumer gaps do not change the opt-in rule: unencrypted artifacts remain usable without a passphrase or key setup.
 
 Track completion in [the operator workflow](OPERATOR-WORKFLOW.md) and [the audit findings](AUDIT-FINDINGS.md).

@@ -13,7 +13,7 @@ title: Partition capture orchestration
 
 # Partition capture orchestration
 
-`feclora.storage.partition_image_capture.capture_partition_image` creates a manifest-backed image of one existing partition. It requires a current structured storage inventory; missing or unresolved layer information fails closed. The lower-level `feclora.storage.capture` module provides the read-only source checks and Partclone/raw process runner.
+`feclora.storage.partition_image_capture.capture_partition_image` creates a manifest-backed image of one existing partition. It requires a current structured storage inventory; missing or unresolved layer information fails closed. The lower-level `feclora.storage.capture` module provides the read-only source checks and Partclone/raw process runner. The operator selects one of three output representations: RAW, QCOW2, or Partclone + manifest.
 
 ## Tool selection
 
@@ -26,6 +26,14 @@ the package release is selected by Fedora updates rather than pinned by Feclora.
 available, it uses generic `dd if=DEVICE bs=4M status=none` and labels the
 artifact as raw. It never guesses that an unsupported filesystem is safe for
 Partclone.
+
+## Output representations
+
+- **RAW** reads the complete selected partition byte range with dd, even when a Partclone executable is available. The artifact records the partition's exact byte capacity.
+- **QCOW2** converts only the selected partition block device into a self-contained QCOW2 virtual disk whose virtual capacity equals that partition. It does not include the parent disk or sibling partitions. Separate compression is disabled for QCOW2.
+- **Partclone + manifest** uses the matching Partclone utility for supported filesystems and falls back to RAW when no supported Partclone utility is available. The manifest records the selected partition identity and storage-layer metadata.
+
+Optional age encryption applies to the resulting payload after capture/conversion and before publication. It is an explicit per-capture choice; when disabled, no passphrase or key is required. Restore verifies and decrypts encrypted artifacts, converts QCOW2 to private RAW staging, and writes only the selected partition target. Read-only file browsing also prepares QCOW2 partition data as private RAW staging before opening it.
 
 ## Optional read-only pre-capture filesystem preflight
 
@@ -78,8 +86,8 @@ for capture. No passphrase or key is read. LVM logical volumes use the separate
 manifest-backed LV capture workflow documented in [the image manifest guide](IMAGE-MANIFEST.html).
 
 In GTK's **Operations** workflow, choose partition capture, select the
-source partition, enter a unique image identifier, choose compression and
-optional image protection, and review the operation summary. The source is
+source partition, enter a unique image identifier, choose RAW, QCOW2 or Partclone + manifest, compression where applicable, and
+optional age protection, and review the operation summary. The source is
 read-only. Monitor streamed progress; cancelling stops the producer and
 prevents publication. Verify that the manifest appears in image inventory
 before attempting restore.

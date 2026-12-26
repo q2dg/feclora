@@ -21,9 +21,7 @@ an `sfdisk --dump` partition-table artifact, and a validated v1 manifest.
 The GTK whole-disk capture workflow also offers QCOW2 through
 `feclora.storage.qcow2_disk_capture.capture_qcow2_disk`. It converts the source
 disk into a self-contained QCOW2 artifact and publishes the same partition-
-table metadata and manifest-backed image set. RAW remains the path with
-optional gzip/xz/zstd/lz4 compression and age encryption; QCOW2 is stored
-without separate compression or age encryption.
+table metadata and manifest-backed image set. RAW supports optional gzip/xz/zstd/lz4 compression. QCOW2 does not use separate compression; when the operator explicitly enables age encryption, the QCOW2 payload and partition-table metadata are encrypted before publication.
 
 The GTK workflow also offers a **Partclone bundle** format. The bundle is
 still one whole-disk image with one v1 manifest: each supported partition is
