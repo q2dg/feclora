@@ -2425,6 +2425,12 @@ class FecloraGTK:
         confirmation_row.add_suffix(self.remote_job_confirmation)
         confirmation_row.set_activatable_widget(self.remote_job_confirmation)
         action_group.add(confirmation_row)
+        self.remote_job_passphrase = Gtk.PasswordEntry()
+        self.remote_job_passphrase.set_placeholder_text("Required for image save/restore")
+        passphrase_row = Adw.ActionRow(title="Age symmetric passphrase")
+        passphrase_row.add_suffix(self.remote_job_passphrase)
+        passphrase_row.set_activatable_widget(self.remote_job_passphrase)
+        action_group.add(passphrase_row)
         run_action = Gtk.Button(label=self.tr('remote_job_execute_action'))
         run_action.connect("clicked", self._run_remote_job_action)
         run_row = Adw.ActionRow(title=self.tr('remote_job_execute'))
@@ -2849,7 +2855,14 @@ class FecloraGTK:
             if job.get("job_state") != "created" or confirmation != expected:
                 self.remote_job_result.set_text(self.tr("remote_job_armed_confirmation").format(expected=expected))
                 return
-            self._submit_remote_job_action("arm_deployment_job", {"job_id": job_id, "confirmation": confirmation})
+            params = {"job_id": job_id, "confirmation": confirmation}
+            if job.get("operation") in {"save", "restore"}:
+                passphrase = self.remote_job_passphrase.get_text()
+                if not passphrase:
+                    self.remote_job_result.set_text("Enter the age symmetric passphrase for this image job.")
+                    return
+                params["passphrase"] = passphrase
+            self._submit_remote_job_action("arm_deployment_job", params)
         elif action == "cancel":
             expected = f"CANCEL {job_id}"
             if confirmation != expected:
@@ -2929,6 +2942,8 @@ class FecloraGTK:
             self._remote_job_form_id = None
             self._remote_job_form_changed()
         self.remote_job_confirmation.set_text("")
+        if hasattr(self, "remote_job_passphrase"):
+            self.remote_job_passphrase.set_text("")
         self.remote_job_result.set_text(json.dumps(result, ensure_ascii=False, indent=2))
         generation = page_generation
         self.api.submit(
