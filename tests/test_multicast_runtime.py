@@ -173,7 +173,7 @@ class MulticastRuntimeTests(unittest.TestCase):
                 result = execute_multicast_restore(
                     job, tls, approval, 
                     repository=repository, 
-                    firewall=Mock(), network_interface="enp1s0", age_identity_file="/pki/client.age",
+                    firewall=Mock(), network_interface="enp1s0", age_passphrase="symmetric passphrase",
                 )
             self.assertTrue(result[0])
             restore_partition.assert_called_once()
