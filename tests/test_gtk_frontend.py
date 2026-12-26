@@ -1945,9 +1945,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.capture_passphrase_toggle.set_active(False)", toggle)
         self.assertIn("self.capture_encrypt.set_active(False)", toggle)
         self.assertIn('recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"}', mode)
-        self.assertIn('passphrase_encryption_visible = operation_id == "capture_disk"', mode)
+        self.assertIn('passphrase_encryption_visible = operation_id == "capture_partition" or (operation_id == "capture_disk" and self.capture_format.get_selected() != 1)', mode)
         self.assertIn('"encrypt": (self.capture_encrypt.get_active() or passphrase_encryption) and not qcow2', start)
-        self.assertIn('if operation_id == "capture_disk" and not qcow2 and self.capture_passphrase_toggle.get_active():', start)
+        self.assertIn('and self.capture_passphrase_toggle.get_active():', start)
+        self.assertIn('elif operation_id == "capture_partition":', start)
+        self.assertIn('"encrypt": self.capture_encrypt.get_active() or passphrase_encryption', start)
         self.assertIn('params["encrypt_passphrase"] = True', start)
         self.assertIn("capture_passphrase = self.capture_passphrase.get_text()", start)
 
