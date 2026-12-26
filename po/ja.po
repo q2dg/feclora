@@ -11,14 +11,6 @@ msgstr "操作"
 msgid "affected_records"
 msgstr "影響を受けるレコード"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "サーバーのエクスポート、クライアントのインベントリ、一時パスフレーズの受け渡し"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "age 暗号化と受信者"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "age パスフレーズ"
@@ -66,14 +58,6 @@ msgstr "ISO ファイルの絶対パスを入力してください。"
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "age パスフレーズを配信できませんでした。キャンセルが要求されました: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "age の受信者で暗号化"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "受信者暗号化"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "DNS サーバー"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "ダウンロードはホームディレクトリー内に保存する必要があります。"
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "age 受信者をエクスポート"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "現在の状態を再照会"
 msgid "querying"
 msgstr "照会中"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "age リクエストを照会中…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "設定を照会中…"
@@ -3343,10 +3319,6 @@ msgstr "サーバー管理、TLS、PXE、answer の公開/取り消し、age 受
 msgid "server_admin_error"
 msgstr "サーバー管理エラー:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "クライアント受信者インベントリーのパスを入力してください。"
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "保護されたエクスポートディレクトリを入力してください。"
@@ -3886,3 +3858,11 @@ msgstr "Wayland キーボードを設定しました。グラフィカルセッ�
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "認証済み PXE 復元クライアントに一度限りの対称パスフレーズを送信します。"
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "保留中の対称パスフレーズ要求を確認しています…"
