@@ -57,6 +57,17 @@ class KioskBootConfigurationTests(unittest.TestCase):
         self.assertIn("session    required     pam_systemd.so type=wayland", pam)
         self.assertIn('install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-wayland.pam" "$TARGET_ROOT/etc/pam.d/feclora-wayland"', kickstart)
 
+    def test_tty2_is_the_only_root_maintenance_console(self):
+        kickstart = self.read("build/kickstarts/feclora-live.ks")
+        self.assertIn('enable feclora-gtk.service getty@tty2.service', kickstart)
+        self.assertIn('mask getty@tty1.service', kickstart)
+        self.assertNotIn('mask getty@tty1.service getty@tty2.service', kickstart)
+        self.assertIn('ExecStart=-/usr/sbin/agetty --autologin root --noclear %I $TERM', kickstart)
+        for tty in range(3, 7):
+            self.assertIn(f'getty@tty{tty}.service', kickstart)
+        self.assertIn('mask getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service', kickstart)
+        self.assertIn('mask kmsconvt@tty1.service kmsconvt@tty2.service kmsconvt@tty3.service', kickstart)
+
     def test_root_password_is_locked_in_the_live_image(self):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
         self.assertIn("rootpw --lock", kickstart)
