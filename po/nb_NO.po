@@ -159,10 +159,6 @@ msgstr "Avbild logisk volum"
 msgid "cap_capture_partition"
 msgstr "Avbild partisjon"
 
-#. English source: Capture virtual QCOW2 disk (P2V)
-msgid "cap_capture_qcow2"
-msgstr "Avbild virtuell QCOW2-disk (P2V)"
-
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
 msgstr "Avbild Stratis-filsystem"
@@ -254,10 +250,6 @@ msgstr "Copies directly from source to destination; it does not create an image.
 #. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
 msgid "cap_guidance_batch"
 msgstr "Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks."
-
-#. English source: Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM.
-msgid "cap_guidance_p2v"
-msgstr "Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM."
 
 #. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
 msgid "cap_guidance_recovery"
@@ -427,10 +419,6 @@ msgstr "Operasjon "
 msgid "cap_operation_terminal_prefix"
 msgstr "Operasjon "
 
-#. English source: P2V source disks
-msgid "cap_p2v_source_disks"
-msgstr "P2V-kildedisker"
-
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
 msgstr "Valgfritt: bane til overordnet undervolum"
@@ -558,10 +546,6 @@ msgstr "Ber om destruktiv operasjon…"
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
 msgstr "Ber om pakkegenerering…"
-
-#. English source: Requesting P2V capture…
-msgid "cap_requesting_p2v"
-msgstr "Ber om P2V-avbildning…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"

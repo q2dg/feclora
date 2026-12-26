@@ -159,10 +159,6 @@ msgstr "捕获逻辑卷"
 msgid "cap_capture_partition"
 msgstr "捕获分区"
 
-#. English source: Capture virtual QCOW2 disk (P2V)
-msgid "cap_capture_qcow2"
-msgstr "捕获虚拟 QCOW2 磁盘（P2V）"
-
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
 msgstr "捕获 Stratis 文件系统"
@@ -254,10 +250,6 @@ msgstr "Copies directly from source to destination; it does not create an image.
 #. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
 msgid "cap_guidance_batch"
 msgstr "Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks."
-
-#. English source: Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM.
-msgid "cap_guidance_p2v"
-msgstr "Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM."
 
 #. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
 msgid "cap_guidance_recovery"
@@ -427,10 +419,6 @@ msgstr "操作 "
 msgid "cap_operation_terminal_prefix"
 msgstr "操作 "
 
-#. English source: P2V source disks
-msgid "cap_p2v_source_disks"
-msgstr "P2V 源磁盘"
-
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
 msgstr "可选：父子卷路径"
@@ -558,10 +546,6 @@ msgstr "正在请求破坏性操作…"
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
 msgstr "正在请求生成部署包…"
-
-#. English source: Requesting P2V capture…
-msgid "cap_requesting_p2v"
-msgstr "正在请求 P2V 捕获…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"

@@ -159,10 +159,6 @@ msgstr "논리 볼륨 캡처"
 msgid "cap_capture_partition"
 msgstr "파티션 캡처"
 
-#. English source: Capture virtual QCOW2 disk (P2V)
-msgid "cap_capture_qcow2"
-msgstr "가상 QCOW2 디스크 캡처(P2V)"
-
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
 msgstr "Stratis 파일 시스템 캡처"
@@ -254,10 +250,6 @@ msgstr "Copies directly from source to destination; it does not create an image.
 #. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
 msgid "cap_guidance_batch"
 msgstr "Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks."
-
-#. English source: Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM.
-msgid "cap_guidance_p2v"
-msgstr "Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM."
 
 #. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
 msgid "cap_guidance_recovery"
@@ -427,10 +419,6 @@ msgstr "작업 "
 msgid "cap_operation_terminal_prefix"
 msgstr "작업 "
 
-#. English source: P2V source disks
-msgid "cap_p2v_source_disks"
-msgstr "P2V 원본 디스크"
-
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
 msgstr "선택 사항: 상위 하위 볼륨 경로"
@@ -558,10 +546,6 @@ msgstr "파괴적 작업 요청 중…"
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
 msgstr "번들 생성 요청 중…"
-
-#. English source: Requesting P2V capture…
-msgid "cap_requesting_p2v"
-msgstr "P2V 캡처 요청 중…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"

@@ -159,10 +159,6 @@ msgstr "Acquisisci volume logico"
 msgid "cap_capture_partition"
 msgstr "Acquisisci partizione"
 
-#. English source: Capture virtual QCOW2 disk (P2V)
-msgid "cap_capture_qcow2"
-msgstr "Acquisisci disco virtuale QCOW2 (P2V)"
-
 #. English source: Capture Stratis filesystem
 msgid "cap_capture_stratis"
 msgstr "Acquisisci filesystem Stratis"
@@ -254,10 +250,6 @@ msgstr "Copies directly from source to destination; it does not create an image.
 #. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
 msgid "cap_guidance_batch"
 msgstr "Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks."
-
-#. English source: Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM.
-msgid "cap_guidance_p2v"
-msgstr "Converts a physical disk to a self-contained QCOW2 image. Boot and driver compatibility must be validated in an isolated VM."
 
 #. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
 msgid "cap_guidance_recovery"
@@ -427,10 +419,6 @@ msgstr "Operazione "
 msgid "cap_operation_terminal_prefix"
 msgstr "Operazione "
 
-#. English source: P2V source disks
-msgid "cap_p2v_source_disks"
-msgstr "Dischi sorgente P2V"
-
 #. English source: Optional: parent subvolume path
 msgid "cap_parent_path"
 msgstr "Facoltativo: percorso del sottovolume padre"
@@ -558,10 +546,6 @@ msgstr "Richiesta dell'operazione distruttiva…"
 #. English source: Requesting bundle generation…
 msgid "cap_requesting_generation"
 msgstr "Richiesta di generazione del pacchetto…"
-
-#. English source: Requesting P2V capture…
-msgid "cap_requesting_p2v"
-msgstr "Richiesta di acquisizione P2V…"
 
 #. English source: Requesting recovery finalization…
 msgid "cap_requesting_recovery_finalization"
