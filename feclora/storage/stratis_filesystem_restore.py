@@ -207,7 +207,7 @@ def restore_stratis_filesystem_image(
 
     staged_path = None
     try:
-        with _verified_artifact_stream(repo, artifact, None, available.get("age"), age_passphrase) as image:
+        with _verified_artifact_stream(repo, artifact, available.get("age"), age_passphrase) as image:
             staged_path, _ = _decompress_to_temp(
                 image, artifact.compression, None, tempfile.gettempdir(), available,
             )
