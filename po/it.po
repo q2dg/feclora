@@ -59,11 +59,6 @@ msgstr "Inserire un percorso assoluto a un file .iso."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Impossibile consegnare la passphrase age; è stata richiesta la cancellazione: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "Passphrase age monouso (solo disco RAW)"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Passphrase age consegnata all'operazione."
 
