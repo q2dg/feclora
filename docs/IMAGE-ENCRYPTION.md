@@ -30,6 +30,6 @@ A published image set must never mix encrypted and unencrypted payload artifacts
 
 ## Implementation status
 
-This document defines the intended operator-facing contract. Disk capture supports QCOW2 and Partclone + manifest; partition capture supports Partclone + manifest with internal RAW fallback for unsupported filesystems. All resulting payload artifacts support the optional age envelope. Physical restore verifies and decrypts encrypted artifacts when a configured age identity is available. Passphrase-based physical restore, browsing and some verification/extraction consumers are not yet integrated. QCOW2 does not support separate compression. Unencrypted artifacts remain usable without a passphrase or key setup.
+This document defines the intended operator-facing contract. Disk capture supports QCOW2 and Partclone + manifest; partition capture supports Partclone + manifest with internal RAW fallback for unsupported filesystems. All resulting payload artifacts support the optional age envelope. Physical disk and partition restore verify and decrypt encrypted artifacts using either a configured age identity or an explicitly supplied one-time passphrase through the operation-scoped volatile handoff. Passphrase-based browsing, image verification and partition extraction are not yet integrated. QCOW2 does not support separate compression. Unencrypted artifacts remain usable without a passphrase or key setup.
 
 Track completion in [the operator workflow](OPERATOR-WORKFLOW.md) and [the audit findings](AUDIT-FINDINGS.md).
