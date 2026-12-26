@@ -11,14 +11,6 @@ msgstr "Ενέργειες"
 msgid "affected_records"
 msgstr "Επηρεαζόμενες εγγραφές"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "Εξαγωγή διακομιστή, απογραφή πελατών και παράδοση εφάπαξ συνθηματικού"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "Κρυπτογράφηση age και παραλήπτες"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "Συνθηματικό age"
@@ -66,14 +58,6 @@ msgstr "Εισαγάγετε απόλυτη διαδρομή προς αρχεί
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Αδυναμία παράδοσης της φράσης πρόσβασης age· ζητήθηκε ακύρωση: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "Κρυπτογράφηση με παραλήπτες age"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "Κρυπτογράφηση παραληπτών"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "Διακομιστής DNS"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "Οι λήψεις πρέπει να παραμένουν στον αρχικό κατάλογο."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "Εξαγωγή παραληπτών age"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "Ερώτημα τρέχουσας κατάστασης ξανά"
 msgid "querying"
 msgstr "Ερώτημα"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "Ερώτημα αίτησης age…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "Ερώτημα διαμόρφωσης…"
@@ -3343,10 +3319,6 @@ msgstr "Διαχείριση διακομιστή, TLS, PXE, δημοσίευσ�
 msgid "server_admin_error"
 msgstr "Σφάλμα διαχείρισης διακομιστή:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "Εισαγάγετε τη διαδρομή απογραφής παραληπτών πελάτη."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "Εισαγάγετε τον προστατευμένο κατάλογο εξαγωγής."
@@ -3886,3 +3858,11 @@ msgstr "Το πληκτρολόγιο Wayland ρυθμίστηκε. Επανεκ
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "Παράδοση μιας συμμετρικής φράσης πρόσβασης μίας χρήσης σε πιστοποιημένο πελάτη επαναφοράς PXE."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "Έλεγχος για εκκρεμές αίτημα συμμετρικής φράσης πρόσβασης…"
