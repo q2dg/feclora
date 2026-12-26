@@ -231,13 +231,13 @@ class LocalOperationWorkerTests(unittest.TestCase):
             },
         }
         store.status.return_value = {"state": "queued"}
-        with patch("feclora.storage.local_operation_service.os.geteuid", return_value=0), \\
-             patch("feclora.storage.local_operation_service.LocalOperationStore", return_value=store), \\
-             patch("feclora.storage.local_operation_service._device_lock_fds", return_value=[]), \\
-             patch("feclora.api._storage_operation_lock", return_value=nullcontext()), \\
-             patch("feclora.api._execute_operation", return_value={"image_id": "root"}) as engine, \\
-             patch("feclora.storage.capture_passphrase.consume", return_value="one-shot secret") as consume, \\
-             patch("feclora.storage.capture_passphrase.discard") as discard, \\
+        with patch("feclora.storage.local_operation_service.os.geteuid", return_value=0), \
+             patch("feclora.storage.local_operation_service.LocalOperationStore", return_value=store), \
+             patch("feclora.storage.local_operation_service._device_lock_fds", return_value=[]), \
+             patch("feclora.api._storage_operation_lock", return_value=nullcontext()), \
+             patch("feclora.api._execute_operation", return_value={"image_id": "root"}) as engine, \
+             patch("feclora.storage.capture_passphrase.consume", return_value="one-shot secret") as consume, \
+             patch("feclora.storage.capture_passphrase.discard") as discard, \
              patch("feclora.storage.local_operation_service._safe_operation_result", return_value={"image_id": "root"}):
             self.assertEqual(execute("00000000-0000-4000-8000-000000000001"), 0)
         consume.assert_called_once_with("00000000-0000-4000-8000-000000000001")
