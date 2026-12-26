@@ -11,13 +11,17 @@ from feclora.network.pxe_answer import (
 class PXEAnswerTests(unittest.TestCase):
     def valid_answer(self):
         return {
-            "schema_version": 2,
-            "operation": "restore",
-            "image_id": "fedora-workstation",
-            "repository_id": "nas-images",
-            "target": {"wwn": "0x5000abcd1234", "serial": None},
+            "schema_version": 1, "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
+            "operation": "restore", "image_id": "fedora-workstation",
+            "target_type": "disk",
+            "authorized_clients": ["52:54:00:12:34:56"],
+            "network_interface": "enp1s0", "transport": "unicast",
+            "start_policy": "automatic", "expected_clients": None,
+            "start_deadline": None, "repository_id": "nas-images",
             "confirm_destructive": True,
-            "start": True,
+            "target_bindings": {
+                "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
+            },
         }
 
 
@@ -43,11 +47,15 @@ class PXEAnswerTests(unittest.TestCase):
     def test_accepts_valid_answer(self):
         result = validate_pxe_answer(self.valid_answer())
         self.assertEqual(result["image_id"], "fedora-workstation")
-        self.assertEqual(result["target"]["wwn"], "0x5000abcd1234")
+        self.assertEqual(result["target_bindings"]["52:54:00:12:34:56"]["wwn"], "wwn-client-1")
 
-    def test_rejects_previous_schema_version(self):
-        answer = self.valid_answer()
-        answer["schema_version"] = 1
+    def test_rejects_retired_schema_v2_answer(self):
+        answer = {
+            "schema_version": 2, "operation": "restore",
+            "image_id": "fedora-workstation", "repository_id": "nas-images",
+            "target": {"wwn": "0x5000abcd1234", "serial": None},
+            "confirm_destructive": True, "start": True,
+        }
         with self.assertRaises(PXEAnswerError):
             validate_pxe_answer(answer)
 
@@ -74,15 +82,20 @@ class PXEAnswerTests(unittest.TestCase):
 
     def test_requires_stable_target_selector(self):
         answer = self.valid_answer()
-        answer["target"] = {"wwn": None, "serial": None}
+        answer["target_bindings"] = {"52:54:00:12:34:56": {"wwn": None, "serial": None}}
         with self.assertRaises(PXEAnswerError):
             validate_pxe_answer(answer)
 
     def test_requires_explicit_destructive_confirmation_and_start(self):
-        for field in ("confirm_destructive", "start"):
-            answer = self.valid_answer()
-            answer[field] = False
-            with self.subTest(field=field), self.assertRaises(PXEAnswerError):
+        invalid_answers = []
+        answer = self.valid_answer()
+        answer["confirm_destructive"] = False
+        invalid_answers.append(answer)
+        answer = self.valid_answer()
+        answer["start_policy"] = "manual"
+        invalid_answers.append(answer)
+        for answer in invalid_answers:
+            with self.subTest(answer=answer), self.assertRaises(PXEAnswerError):
                 validate_pxe_answer(answer)
 
     def test_rejects_credential_reference(self):
