@@ -57,7 +57,7 @@ A finding is recorded as a defect only when there is a specific affected path, a
 
 The following are genuine incomplete capabilities or acceptance items, not additional confirmed runtime safety defects:
 
-- QCOW2 currently cannot use age encryption or outer compression. This remains a format/capability gap; the broader passphrase-only mismatch is tracked as AUD-2026-025.
+- Disk and partition QCOW2 capture/restore now use the optional age envelope; separate compression remains unsupported by design. Passphrase-based browsing/inspection still requires consumer integration.
 - The backend local restore-profile executor supports whole-disk and existing-partition targets, but the former GTK Restore profiles page is not routable. The standalone CLI/API remains; there is no active guided profile-management UI.
 - Materializing an existing whole-disk image as a virtual disk, with optional guest adaptation, remains an architecture item and is not implemented. whole-disk QCOW2 capture exists, but does not prepare guest drivers or prove bootability.
 - Ten catalogs contain machine-generated translations and still need native-speaker linguistic review: `ar`, `ca`, `de`, `eu`, `fr`, `gl`, `it`, `ja`, `pt` and `pt_BR`.

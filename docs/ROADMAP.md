@@ -21,7 +21,7 @@ feature inventory or a release-acceptance checklist:
   automated fault-injection tests. Remaining work is owner-run acceptance on
   disposable failing media, including an actual reboot/resume cycle on the
   shipped Live system; the engine itself is not an unimplemented feature.
-- **Whole-disk image pipeline:** whole-disk RAW, QCOW2 and Partclone/RAW images use the canonical manifest-backed image pipeline. Materializing an existing whole-disk image as a virtual disk and optional guest adaptation are not implemented. QCOW2 currently cannot use optional age encryption or outer compression, which remains a capability gap for image creation.
+- **Image pipeline:** disk and partition RAW, QCOW2 and Partclone + manifest capture/restore share the canonical manifest-backed pipeline. QCOW2 uses the optional age envelope; separate compression is intentionally unavailable for QCOW2. Materializing an existing whole-disk image as a virtual disk and optional guest adaptation are not implemented.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
 - **Repository resilience:** expand automated failure-path coverage for
   SSHFS/NFS/SMB and S3, including stale mounts, provider outages, interrupted
