@@ -2839,10 +2839,8 @@ class FecloraGTK:
             params = {"job_id": job_id, "confirmation": confirmation}
             if job.get("operation") in {"save", "restore"}:
                 passphrase = self.remote_job_passphrase.get_text()
-                if not passphrase:
-                    self.remote_job_result.set_text(self.tr("pxe_age_phrase_required"))
-                    return
-                params["passphrase"] = passphrase
+                if passphrase:
+                    params["passphrase"] = passphrase
             self._submit_remote_job_action("arm_deployment_job", params)
         elif action == "cancel":
             expected = f"CANCEL {job_id}"
