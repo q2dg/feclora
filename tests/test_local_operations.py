@@ -829,3 +829,22 @@ class RestoreProfileExecutionOperationTests(unittest.TestCase):
         del definition["params"]["repository_id"]
         with self.assertRaisesRegex(LocalOperationError, "persistent filesystem repository"):
             validate_definition(definition)
+
+
+class RestorePassphraseOperationValidationTests(unittest.TestCase):
+    def test_restore_passphrase_flag_is_optional_and_boolean(self):
+        definition = {
+            "schema_version": 1,
+            "operation_id": "00000000-0000-4000-8000-000000000094",
+            "action": "restore_disk",
+            "params": {
+                "image_id": "daily", "target": "/dev/sdb",
+                "confirmation": "ERASE /dev/sdb",
+            },
+        }
+        self.assertEqual(validate_definition(definition)["action"], "restore_disk")
+        definition["params"]["decrypt_passphrase"] = True
+        self.assertTrue(validate_definition(definition)["params"]["decrypt_passphrase"])
+        definition["params"]["decrypt_passphrase"] = "yes"
+        with self.assertRaisesRegex(LocalOperationError, "decrypt_passphrase must be boolean"):
+            validate_definition(definition)
