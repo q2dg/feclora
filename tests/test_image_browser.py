@@ -239,6 +239,36 @@ class ImageBrowserTests(unittest.TestCase):
             hashlib.sha256(b"y" * 4096).hexdigest() + "\n",
         )
 
+    def test_encrypted_qcow2_uses_distinct_staging_files_for_repeated_navigation(self):
+        from contextlib import nullcontext
+
+        artifact = SimpleNamespace(
+            role="disk-image", format="qcow2", compression="none",
+            encryption="age", filename="disk.qcow2.age", sha256="a" * 64,
+        )
+        manifest = SimpleNamespace(artifacts=[artifact], source_size_bytes=4096)
+        (self.repository / artifact.filename).write_bytes(b"ciphertext")
+        temporary = self.repository / "session"
+        temporary.mkdir(mode=0o700)
+
+        with patch(
+            "feclora.storage.disk_restore._verified_artifact_stream",
+            side_effect=lambda *args, **kwargs: nullcontext(io.BytesIO(b"decrypted qcow2")),
+        ), patch("feclora.storage.image_browser._qcow2_header_is_self_contained"), patch(
+            "feclora.storage.image_browser._qcow2_info",
+        ):
+            first, first_format = image_browser._prepare_image(
+                manifest, self.repository, temporary, self.identity if hasattr(self, "identity") else None,
+            )
+            second, second_format = image_browser._prepare_image(
+                manifest, self.repository, temporary, None,
+            )
+
+        self.assertEqual((first_format, second_format), ("qcow2", "qcow2"))
+        self.assertNotEqual(first, second)
+        self.assertEqual(first.read_bytes(), b"decrypted qcow2")
+        self.assertEqual(second.read_bytes(), b"decrypted qcow2")
+
     def test_qcow2_header_rejects_backing_file_before_qemu_inspection(self):
         header = bytearray(104)
         header[:4] = b"QFI\xfb"
