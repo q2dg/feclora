@@ -38,7 +38,6 @@ def capture_qcow2_disk(
     image_id: str,
     repository: str | os.PathLike[str],
     *,
-    age_recipients_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
     runner=subprocess.run,
 ) -> ImageManifest:
@@ -56,19 +55,13 @@ def capture_qcow2_disk(
     if any(os.path.lexists(repo / name) for name in names):
         raise QCOW2CaptureError("image identifier already exists in the selected repository")
 
-    if age_recipients_file is not None and age_passphrase is not None:
-        raise QCOW2CaptureError("choose either age recipients or a symmetric passphrase")
     if age_passphrase is not None and (not isinstance(age_passphrase, str) or not age_passphrase):
         raise QCOW2CaptureError("age passphrase must be a non-empty string")
-    if age_recipients_file is not None or age_passphrase is not None:
-        from feclora.storage.image_security import preflight_image_security
-        try:
-            if age_recipients_file is not None:
-                preflight_image_security(age_recipients_file=age_recipients_file)
-            elif not shutil.which("age"):
-                raise ImageSecurityError("age executable is required for passphrase encryption")
-        except ImageSecurityError as exc:
-            raise QCOW2CaptureError(f"image security preflight failed: {exc}") from exc
+    if age_passphrase is not None:
+        if not isinstance(age_passphrase, str) or not age_passphrase:
+            raise QCOW2CaptureError("age passphrase must be a non-empty string")
+        if not shutil.which("age"):
+            raise QCOW2CaptureError("age executable is required for passphrase encryption")
     stage = Path(tempfile.mkdtemp(prefix=".feclora-qcow2-", dir=repo))
     os.chmod(stage, 0o700)
     try:
@@ -107,15 +100,11 @@ def capture_qcow2_disk(
             role="partition-table", image_format="raw",
         )
         artifacts = [disk_artifact, table_artifact]
-        if age_recipients_file is not None or age_passphrase is not None:
-            from feclora.storage.image_security import (
-                encrypt_artifact, encrypt_artifact_with_passphrase,
-            )
-            encrypt = encrypt_artifact if age_recipients_file is not None else encrypt_artifact_with_passphrase
+        if age_passphrase is not None:
+            from feclora.storage.image_security import encrypt_artifact_with_passphrase
             artifacts = [
-                encrypt(
-                    stage / artifact.filename, artifact,
-                    age_recipients_file if age_recipients_file is not None else age_passphrase,
+                encrypt_artifact_with_passphrase(
+                    stage / artifact.filename, artifact, age_passphrase,
                 )
                 for artifact in artifacts
             ]
