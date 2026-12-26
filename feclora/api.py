@@ -3740,22 +3740,6 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
 
 
 
-def _export_server_age_recipients(params: dict[str, Any]) -> dict[str, Any]:
-    from feclora.deployment.recipient_inventory_export import export_server_age_recipients
-    try:
-        return export_server_age_recipients(params)
-    except Exception as exc:
-        raise APIError(f"age recipient export failed: {exc}") from exc
-
-
-def _refresh_client_age_recipients(params: dict[str, Any]) -> dict[str, Any]:
-    from feclora.deployment.recipient_inventory_refresh import refresh_client_age_recipients
-    try:
-        return refresh_client_age_recipients(params)
-    except Exception as exc:
-        raise APIError(f"Client age recipient refresh failed: {exc}") from exc
-
-
 def _remote_repository_manager():
     from feclora.storage.repository_manager import RemoteRepositoryManager
     return RemoteRepositoryManager()
@@ -4348,10 +4332,6 @@ def dispatch(request: Any) -> dict[str, Any]:
         return _remote_repository_action(action, params)
     if action in {"s3_repositories", "add_s3_repository", "update_s3_repository", "check_s3_repository", "remove_s3_repository", "s3_repository_images"}:
         return _remote_repository_action(action, params)
-    if action == "export_server_age_recipients":
-        return _export_server_age_recipients(params)
-    if action == "refresh_client_age_recipients":
-        return _refresh_client_age_recipients(params)
     if action == "apply_network_profile":
         return _apply_network_profile(params)
     if action == "network_connection_profiles":
