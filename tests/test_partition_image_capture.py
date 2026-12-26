@@ -74,75 +74,41 @@ class PartitionImageCaptureTests(unittest.TestCase):
                 {"backup-part_fake1.img", "backup-part.manifest.json"},
             )
 
-    def test_qcow2_partition_capture_contains_only_selected_partition(self):
-        payload = b"qcow2 partition container"
+    def test_partition_capture_rejects_raw_and_qcow2_format_overrides(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for image_format in ("raw", "qcow2"):
+                with self.subTest(image_format=image_format):
+                    with self.assertRaisesRegex(PartitionImageCaptureError, "Partclone \\+ manifest"):
+                        capture_partition_image(
+                            "/dev/fake1", "partition-format", "fake1", directory,
+                            image_format=image_format,
+                            executables={"lsblk": "lsblk", "dd": "dd"},
+                            device_validator=lambda _path: True,
+                            source_safety_check=lambda _path: None,
+                            effective_uid=lambda: 0,
+                            inventory=make_inventory("/dev/fake1", 4096, "unknown"),
+                        )
+            self.assertEqual(os.listdir(directory), [])
+
+    def test_supported_filesystem_uses_partclone_for_partition_capture(self):
+        payload = b"partclone partition stream"
         with tempfile.TemporaryDirectory() as directory:
             def runner(command, **kwargs):
-                return SimpleNamespace(stdout="4096 512 part ext4\n")
-            def convert(source, output, **kwargs):
-                self.assertEqual(source, "/dev/fake1")
-                with open(output, "wb") as stream:
-                    stream.write(payload)
-                return {"virtual_size_bytes": 4096, "logical_sector_size": 512}
-            with patch(
-                "feclora.storage.partition_image_capture.convert_block_device_to_qcow2",
-                side_effect=convert,
-            ) as converter:
-                manifest = capture_partition_image(
-                    "/dev/fake1", "partition-qcow", "fake1", directory,
-                    image_format="qcow2", compression="none",
-                    executables={"lsblk": "lsblk", "qemu-img": "qemu-img", "blockdev": "blockdev"},
-                    runner=runner, source_safety_check=lambda _path: None,
-                    inventory=make_inventory("/dev/fake1", 4096, "ext4"),
-                )
-            converter.assert_called_once()
-            artifact = manifest.artifacts[0]
-            self.assertEqual(artifact.role, "partition-image")
-            self.assertEqual(artifact.format, "qcow2")
-            self.assertEqual(artifact.partition_id, "fake1")
-            self.assertEqual(manifest.source_size_bytes, 4096)
-            self.assertEqual(set(os.listdir(directory)), {
-                "partition-qcow_fake1.qcow2", "partition-qcow.manifest.json",
-            })
-
-    def test_qcow2_partition_can_be_encrypted_with_optional_passphrase(self):
-        payload = b"qcow2 partition container"
-        with tempfile.TemporaryDirectory() as directory:
-            def runner(command, **kwargs):
-                return SimpleNamespace(stdout="4096 512 part ext4\n")
-            def convert(_source, output, **kwargs):
-                with open(output, "wb") as stream:
-                    stream.write(payload)
-                return {"virtual_size_bytes": 4096, "logical_sector_size": 512}
-            def encrypt(path, artifact, passphrase, **kwargs):
-                self.assertEqual(passphrase, "optional secret")
-                encrypted_path = str(path) + ".age"
-                os.rename(path, encrypted_path)
-                return replace(
-                    artifact, filename=os.path.basename(encrypted_path),
-                    size_bytes=os.path.getsize(encrypted_path),
-                    sha256=hashlib.sha256(Path(encrypted_path).read_bytes()).hexdigest(),
-                    encryption="age",
-                )
-            with patch(
-                "feclora.storage.partition_image_capture.convert_block_device_to_qcow2",
-                side_effect=convert,
-            ), patch(
-                "feclora.storage.partition_image_capture.encrypt_artifact_with_passphrase",
-                side_effect=encrypt,
-            ):
-                manifest = capture_partition_image(
-                    "/dev/fake1", "partition-qcow-encrypted", "fake1", directory,
-                    image_format="qcow2", compression="none", age_passphrase="optional secret",
-                    executables={"lsblk": "lsblk", "qemu-img": "qemu-img", "blockdev": "blockdev"},
-                    runner=runner, source_safety_check=lambda _path: None,
-                    inventory=make_inventory("/dev/fake1", 4096, "ext4"),
-                )
-            artifact = manifest.artifacts[0]
-            self.assertEqual(artifact.format, "qcow2")
-            self.assertEqual(artifact.encryption, "age")
-            self.assertTrue(artifact.filename.endswith(".age"))
-
+                return SimpleNamespace(stdout="4096 512 part ext4\\n")
+            manifest = capture_partition_image(
+                "/dev/fake1", "partition-partclone", "fake1", directory,
+                executables={"lsblk": "lsblk", "partclone.ext4": "partclone.ext4"},
+                runner=runner, device_validator=lambda _path: True,
+                source_safety_check=lambda _path: None, effective_uid=lambda: 0,
+                popen_factory=lambda *a, **k: FakeProcess(payload),
+                inventory=make_inventory("/dev/fake1", 4096, "ext4"),
+            )
+            self.assertEqual(manifest.artifacts[0].format, "partclone")
+            self.assertEqual(manifest.artifacts[0].filesystem, "ext4")
+            self.assertEqual(
+                set(os.listdir(directory)),
+                {"partition-partclone_fake1.img", "partition-partclone.manifest.json"},
+            )
     def test_luks2_partition_image_records_encrypted_container_provenance(self):
         payload = b"x" * 4096
         storage = {
