@@ -38,10 +38,7 @@ PXE is only an optional way to boot Live and locate the same shared answer file.
   answer URL and the Client MAC used for authorization and stable target
   lookup.
 
-For compatibility, the older schema-v2 unattended answer remains accepted
-by the Live answer downloader. New unattended jobs use the shared DeploymentJob
-schema, `start_policy: "automatic"`, explicit destructive confirmation, an
-authorized client list and a stable WWN/serial target binding for every disk client, or parent WWN/serial plus PARTUUID for every partition client.
+Only the shared schema-v1 `DeploymentJob` answer is supported. Retired standalone schema-v2 answers are rejected; there is no local legacy restore adapter or alternate answer parser. Unattended jobs use `start_policy: "automatic"`, explicit destructive confirmation, an authorized Client list and a stable WWN/serial target binding for every disk Client, or parent WWN/serial plus PARTUUID for every partition Client.
 The same JSON is downloaded by all clients; each client selects its own entry
 from `target_bindings`. The boot method does not select the data transport or
 a separate answer-file format. The ISO/Client deployment form can
@@ -162,7 +159,7 @@ PXE Server does not connect to, proxy or receive data from these repositories.
 - [x] Use one schema-v1 DeploymentJob contract for interactive and unattended jobs, independent of ISO/USB or PXE boot.
 - [x] Route unattended shared-answer unicast and interactive authenticated
       restores through the shared manifest-backed restore dispatcher.
-- [x] Preserve legacy schema-v2 PXE answer compatibility during migration.
+- [x] Reject retired standalone schema-v2 answers and use only the shared DeploymentJob contract.
 - [ ] Run physical ISO/PXE acceptance with DHCP, repository credentials,
       target ambiguity/swap, interruption and post-write verification.
 
