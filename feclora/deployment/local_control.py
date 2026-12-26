@@ -63,7 +63,7 @@ def _receive(connection: socket.socket) -> dict[str, Any]:
     if request["action"] == "arm" and set(request["params"]) not in (
         {"job_id", "confirmation"}, {"job_id", "confirmation", "passphrase"},
     ):
-        raise LocalControlError("arm requires job_id, confirmation and an optional volatile passphrase")
+        raise LocalControlError("arm requires exactly job_id and confirmation, with an optional passphrase")
     if request["action"] == "cancel" and set(request["params"]) != {"job_id", "confirmation"}:
         raise LocalControlError("cancel requires exactly job_id and confirmation")
     return request
