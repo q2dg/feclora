@@ -138,7 +138,7 @@ The Kickstart now reserves tty1 for Weston/GTK, enables tty2 as the sole root ma
 
 ## Implementation order
 
-1. Resolve the tty2 maintenance-terminal contract and add static boot configuration tests.
+1. **Done:** define tty2 as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
 2. Refactor the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper; keep the existing API actions and operation IDs.
 3. Integrate and test the age passphrase handoff end-to-end for each image type before presenting encryption as available.
 4. Complete guided remote repository checks and the GTK PXE answer publication/revocation flow.
@@ -155,5 +155,5 @@ The Kickstart now reserves tty1 for Weston/GTK, enables tty2 as the sole root ma
 - Every published image follows the project's age encryption contract; no passphrase is persisted or sent via HTTP.
 - Unattended answers are schema-validated, identity-bound, time-bounded and secret-free.
 - File extraction is read-only at source and writes only to a distinct destination.
-- tty1 is GTK, tty2 is the documented root maintenance terminal, and no tty3+ login shell is available.
+- tty1 is GTK, tty2 provides the explicitly configured root maintenance console, and no tty3+ login shell is available.
 - Automated tests pass on the exact commit; real hardware/network acceptance is recorded separately.
