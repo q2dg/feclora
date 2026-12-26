@@ -85,7 +85,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
     action, params = value["action"], value["params"]
     fields = {
         "capture_disk": {"source", "image_id", "compression", "encrypt", "image_format", "repository_id", "encrypt_passphrase"},
-        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase", "image_format"},
+        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase"},
         "capture_logical_volume": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "capture_stratis_filesystem": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "capture_btrfs_subvolume": {"source_path", "image_id", "parent_path", "repository_id", "compression", "encrypt"},
@@ -115,6 +115,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
         accepted = accepted + tuple(item - {"compression", "encrypt"} for item in accepted)
     if action in {"capture_disk", "capture_partition"}:
         accepted = accepted + tuple(item - {"encrypt_passphrase"} for item in accepted)
+    if action == "capture_disk":
         accepted = accepted + tuple(item - {"image_format"} for item in accepted)
     if set(params) not in accepted:
         raise LocalOperationError("operation parameters do not match the selected operation")
@@ -226,9 +227,9 @@ def validate_definition(value: Any) -> dict[str, Any]:
         if not isinstance(params.get("encrypt"), bool):
             raise LocalOperationError("encrypt must be boolean")
         if action == "capture_disk":
-            image_format = params.get("image_format", "raw")
-            if not isinstance(image_format, str) or image_format not in {"raw", "qcow2", "bundle"}:
-                raise LocalOperationError("whole-disk image_format must be raw, qcow2 or bundle")
+            image_format = params.get("image_format", "bundle")
+            if not isinstance(image_format, str) or image_format not in {"qcow2", "bundle"}:
+                raise LocalOperationError("whole-disk image_format must be qcow2 or bundle")
             if image_format == "qcow2" and params.get("compression") != "none":
                 raise LocalOperationError("QCOW2 capture does not support separate compression")
         if "encrypt_passphrase" in params:
