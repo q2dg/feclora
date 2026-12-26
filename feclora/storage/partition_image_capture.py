@@ -49,7 +49,7 @@ def capture_partition_image(
     if age_passphrase is not None and (
         not isinstance(age_passphrase, str) or not age_passphrase
         or len(age_passphrase.encode("utf-8")) > 1024
-        or any(char in age_passphrase for char in "\\r\\n\\x00")
+        or any(char in age_passphrase for char in "\r\n\x00")
     ):
         raise PartitionImageCaptureError("age passphrase must be 1-1024 UTF-8 bytes without line breaks")
     repo = os.path.abspath(os.fspath(repository))
