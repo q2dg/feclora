@@ -26,9 +26,9 @@ class QCOW2DiskCaptureTests(unittest.TestCase):
 
             def runner(command, **_kwargs):
                 if command[0] == "/usr/bin/lsblk":
-                    return SimpleNamespace(stdout="4096 512 gpt\\n")
+                    return SimpleNamespace(stdout="4096 512 gpt\n")
                 if command[0] == "/usr/bin/sfdisk":
-                    return SimpleNamespace(stdout="label: gpt\\nunit: sectors\\n")
+                    return SimpleNamespace(stdout="label: gpt\nunit: sectors\n")
                 self.fail(f"unexpected command: {command}")
 
             def encrypt(path, artifact, passphrase):
@@ -39,11 +39,11 @@ class QCOW2DiskCaptureTests(unittest.TestCase):
                                size_bytes=encrypted.stat().st_size,
                                sha256="b" * 64, encryption="age")
 
-            with patch("feclora.storage.qcow2_disk_capture.convert_block_device_to_qcow2", side_effect=convert), \\
+            with patch("feclora.storage.qcow2_disk_capture.convert_block_device_to_qcow2", side_effect=convert), \
                  patch("feclora.storage.qcow2_disk_capture.shutil.which",
                        side_effect=lambda name: {"lsblk": "/usr/bin/lsblk", "sfdisk": "/usr/bin/sfdisk",
-                                                 "age": "/usr/bin/age"}.get(name)), \\
-                 patch("feclora.storage.qcow2_disk_capture.privileged_argv", side_effect=lambda command: command), \\
+                                                 "age": "/usr/bin/age"}.get(name)), \
+                 patch("feclora.storage.qcow2_disk_capture.privileged_argv", side_effect=lambda command: command), \
                  patch("feclora.storage.image_security.encrypt_artifact_with_passphrase", side_effect=encrypt) as encrypt_mock:
                 manifest = capture_qcow2_disk(
                     "/dev/fake", "encrypted-qcow2", repository,
