@@ -58,10 +58,11 @@ def capture_qcow2_disk(
     if age_passphrase is not None and (not isinstance(age_passphrase, str) or not age_passphrase):
         raise QCOW2CaptureError("age passphrase must be a non-empty string")
     if age_passphrase is not None:
-        if not isinstance(age_passphrase, str) or not age_passphrase:
-            raise QCOW2CaptureError("age passphrase must be a non-empty string")
-        if not shutil.which("age"):
-            raise QCOW2CaptureError("age executable is required for passphrase encryption")
+        from feclora.storage.image_security import preflight_image_security
+        try:
+            preflight_image_security(age_passphrase=age_passphrase)
+        except ImageSecurityError as exc:
+            raise QCOW2CaptureError(f"image security preflight failed: {exc}") from exc
     stage = Path(tempfile.mkdtemp(prefix=".feclora-qcow2-", dir=repo))
     os.chmod(stage, 0o700)
     try:
