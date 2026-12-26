@@ -20,7 +20,7 @@ Whole-disk capture offers two representations: QCOW2 for a complete virtual-disk
 The GTK whole-disk capture workflow also offers QCOW2 through
 `feclora.storage.qcow2_disk_capture.capture_qcow2_disk`. It converts the source
 disk into a self-contained QCOW2 artifact and publishes the same partition-
-table metadata and manifest-backed image set. RAW supports optional gzip/xz/zstd/lz4 compression. QCOW2 does not use separate compression; when the operator explicitly enables age encryption, the QCOW2 payload and partition-table metadata are encrypted before publication.
+table metadata and manifest-backed image set. Partclone + manifest payloads support optional gzip/xz/zstd/lz4 compression. QCOW2 does not use separate compression; when the operator explicitly enables age encryption, the QCOW2 payload and partition-table metadata are encrypted before publication.
 
 The GTK workflow also offers a **Partclone bundle** format. The bundle is
 still one whole-disk image with one v1 manifest: each supported partition is
