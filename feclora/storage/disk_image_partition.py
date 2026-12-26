@@ -20,7 +20,7 @@ from .disk_restore import (
     _verify_stored_artifact,
 )
 from .image_manifest import ImageManifest, ManifestValidationError
-from .image_security import ImageSecurityError, encrypt_artifact
+from .image_security import ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase
 from .partition_range import PartitionRangeError, parse_sfdisk_dump, select_partition_range
 
 
@@ -51,6 +51,7 @@ def extract_partition_image(
     *,
     age_identity_file: str | os.PathLike[str] | None = None,
     age_recipients_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
     executables: dict[str, str | None] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
 ) -> tuple[ImageManifest, str]:
@@ -60,6 +61,10 @@ def extract_partition_image(
     the same verified streaming path as whole-disk restore. The extracted image
     is an ordinary raw partition image that can be passed to restore_partition.
     """
+    if age_passphrase is not None and (age_identity_file is not None or age_recipients_file is not None):
+        raise DiskImagePartitionError("passphrase extraction cannot be combined with identity or recipient files")
+    if age_passphrase is not None and (not isinstance(age_passphrase, str) or not age_passphrase):
+        raise DiskImagePartitionError("age passphrase must be a non-empty string")
     repo = os.path.abspath(os.fspath(repository))
     try:
         if not stat.S_ISDIR(os.lstat(repo).st_mode):
@@ -114,7 +119,7 @@ def extract_partition_image(
     directory_fd = None
     try:
         with _verified_artifact_stream(
-            repo, artifact, age_identity_file, (executables or {}).get("age")
+            repo, artifact, age_identity_file, (executables or {}).get("age"), age_passphrase
         ) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes, executables)
             decoded = _decoded_stream(stored, artifact.compression, executables)
@@ -154,7 +159,13 @@ def extract_partition_image(
                 if decoded is not stored:
                     decoded.close()
 
-        if age_recipients_file is not None:
+        if age_passphrase is not None:
+            image_artifact = encrypt_artifact_with_passphrase(
+                os.path.join(stage, artifact_name), image_artifact, age_passphrase,
+                age_executable=(executables or {}).get("age"),
+            )
+            artifact_name = image_artifact.filename
+        elif age_recipients_file is not None:
             image_artifact = encrypt_artifact(
                 os.path.join(stage, artifact_name), image_artifact, age_recipients_file,
                 age_executable=(executables or {}).get("age"),
