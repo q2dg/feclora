@@ -698,6 +698,7 @@ class ClientDeploymentService:
                 )
 
             execute_job.set_age_passphrase = set_age_passphrase
+            execute_job.requires_age_passphrase = True
             try:
                 job, success, detail = join_deployment(
                     host, control_port or config.port, context,
