@@ -5453,8 +5453,16 @@ class FecloraGTK:
         recipient_encryption_visible = operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume"}
         passphrase_encryption_visible = operation_id in {"capture_disk", "capture_partition", "restore_disk", "restore_partition"}
         decrypt_passphrase_mode = operation_id in {"restore_disk", "restore_partition"}
+        previous_mode = getattr(self, "_capture_passphrase_decrypt_mode", False)
+        if previous_mode != decrypt_passphrase_mode:
+            self.capture_passphrase_toggle.set_active(False)
+            self.capture_passphrase.set_text("")
+        self._capture_passphrase_decrypt_mode = decrypt_passphrase_mode
         self.capture_passphrase_toggle.set_label(
             self.tr("cap_passphrase_decrypt") if decrypt_passphrase_mode else self.tr("cap_passphrase_encrypt")
+        )
+        self.capture_passphrase_toggle_row.set_title(
+            self.tr("cap_passphrase_decryption") if decrypt_passphrase_mode else self.tr("cap_passphrase_encryption")
         )
         self.capture_encrypt_row.set_visible(recipient_encryption_visible)
         self.capture_passphrase_toggle_row.set_visible(passphrase_encryption_visible)
