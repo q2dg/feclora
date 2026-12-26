@@ -3,7 +3,7 @@
 ## Purpose
 
 This document defines the operator-facing workflow for cloning, image creation,
-restoration, P2V conversion and file recovery. It is an implementation contract
+restoration and file recovery. It is an implementation contract
 for the GTK4/libadwaita frontend and the existing privileged API. It does not
 claim that a workflow is available merely because it appears in this specification.
 
@@ -11,7 +11,7 @@ claim that a workflow is available merely because it appears in this specificati
 
 1. Keep the mandatory first screen: interface language and keyboard layout.
 2. Keep the existing GTK4/libadwaita application and API, but do not use a persistent left navigation sidebar in the Live environment.
-3. Present four primary task families: Clone, Create image, Restore and Recover files. P2V is a whole-disk QCOW2 representation within Create image, not a separate family.
+3. Present four primary task families: Clone, Create image, Restore and Recover files. QCOW2 is an output format within the ordinary disk-image creation flow, not a separate task.
 4. Use one progressive assistant with conditional fields, not one bespoke wizard
    per operation.
 5. Separate source, destination, transport, boot method and execution mode.
@@ -65,7 +65,7 @@ Apply keyboard button. These choices do not survive a fresh boot.
 Show four large task choices without a left sidebar:
 
 - Clone: direct device-to-device copy; no image is created. Provide local clone choices and an explicit **Live-to-Live clone** entry that opens the existing Remote Jobs builder with `operation=clone` preselected.
-- Create image: capture a disk or partition into a repository. P2V is selected here by choosing a whole disk and QCOW2.
+- Create image: capture a disk or partition into a repository, selecting RAW, QCOW2 or Partclone + manifest as the output representation.
 - Restore: write an existing image to one or more targets.
 - Recover files: browse an image and extract selected files.
 
@@ -172,7 +172,7 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 | Partition image to local partition | Create image | Partition, local repository |
 | Partition image to remote repository | Create image | Partition, SSH/NFS/etc. |
 | Disk image to remote repository | Create image | Disk, SSH/NFS/etc. |
-| Physical disk to QCOW2 | P2V | Disk, virtual image |
+| Whole-disk QCOW2 image | Disk image | Whole disk, QCOW2 output |
 | Local partition image to local partition | Restore | Partition, local |
 | Remote partition image to one node | Restore | Partition, Live or PXE |
 | Remote disk image to one node | Restore | Disk, Live or PXE |
@@ -215,12 +215,12 @@ first have an explicit backend/API schema.
 
 ## Implementation sequence
 
-1. Completed: the primary navigation exposes the four operator task families and keeps QCOW2/P2V within Create image. No administrative page is routable. The old administrative implementations remain dead code; the required PXE answer controls must be rehomed before that code can be removed safely.
+1. Completed: the primary navigation exposes the four operator task families and keeps QCOW2 within the ordinary Create image flow. No administrative page is routable. The old administrative implementations remain dead code; the required PXE answer controls must be rehomed before that code can be removed safely.
 2. Keep local disk/partition cloning and sequential disk-to-many cloning on
    the existing engines; make topology and target count explicit in the flow.
 3. Route remote disk/partition cloning through the existing Server/Client
    contracts, with local source/target approval and clear unicast limits.
-4. Completed: Create image uses the canonical manifest-backed QCOW2 path; the duplicate `capture_p2v` writer and S3 publication path are retired. Legacy sidecars are inventory-only. The passphrase-only encryption migration remains open.
+4. Completed: Create image uses the canonical manifest-backed QCOW2 path. Optional encryption remains to be made consistent across all image formats and consumers.
 5. Close the QCOW2 age-encryption gap if the selected artifact pipeline can
    support it without creating a second encryption mechanism.
 6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. Backend schema-v1 shared answers and the local profile executor both support disk and existing-partition targets; the local profile-management GTK page is not routable, and PXE answer publication is not exposed in the active Remote Jobs workflow.
