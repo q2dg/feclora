@@ -175,7 +175,7 @@ def restore_logical_volume(
 
     staged_path = None
     with _verified_artifact_stream(
-        repo, artifact, None, available.get("age"), age_passphrase,
+        repo, artifact, available.get("age"), age_passphrase,
     ) as image:
         try:
             staged_path, decoded_size = _decompress_to_temp(
