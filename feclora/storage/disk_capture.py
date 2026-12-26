@@ -15,7 +15,7 @@ from .capture import _is_block_device
 from .image_manifest import ImageManifest, ManifestValidationError
 from .sfdisk_layout import parse_sfdisk_dump
 from .image_publication import ImagePublicationError, publish_image_set
-from .image_security import ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase, preflight_image_security
+from .image_security import ImageSecurityError, encrypt_artifact_with_passphrase, preflight_image_security
 from .source_safety import SourceSafetyError, check_capture_source_safe
 from .privilege import PrivilegeError, privileged_argv
 from .process_diagnostics import process_diagnostic_category
@@ -82,7 +82,6 @@ def capture_disk(
     source_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
-    age_recipients_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
 ) -> ImageManifest:
     """Capture a complete disk as raw bytes plus sfdisk metadata.
@@ -92,8 +91,6 @@ def capture_disk(
     """
     if not isinstance(image_id, str) or not image_id or len(image_id) > 128:
         raise DiskCaptureError("image_id must be a non-empty safe identifier")
-    if age_recipients_file is not None and age_passphrase is not None:
-        raise DiskCaptureError("choose either age recipients or a symmetric passphrase, not both")
     try:
         # Reuse the manifest's identifier validator as the canonical contract.
         ImageManifest.from_dict({
@@ -122,7 +119,6 @@ def capture_disk(
     available = executables or {}
     try:
         preflight_image_security(
-            age_recipients_file=age_recipients_file,
             age_executable=available.get("age"),
         )
     except ImageSecurityError as exc:
@@ -206,13 +202,7 @@ def capture_disk(
                     compression_level=compression_level,
                     compression_executable=available.get(compression),
                 )
-                if age_recipients_file is not None:
-                    disk_artifact = encrypt_artifact(
-                        os.path.join(stage, disk_filename), disk_artifact,
-                        age_recipients_file, age_executable=available.get("age"),
-                    )
-                    disk_filename = disk_artifact.filename
-                elif age_passphrase is not None:
+                if age_passphrase is not None:
                     disk_artifact = encrypt_artifact_with_passphrase(
                         os.path.join(stage, disk_filename), disk_artifact,
                         age_passphrase, age_executable=available.get("age"),
