@@ -3344,7 +3344,13 @@ def _stop_deployment_service(params: dict[str, Any]) -> dict[str, Any]:
 
 
 def _deployment_service_command(action: str, params: dict[str, Any]) -> dict[str, Any]:
-    if set(params) != {"job_id", "confirmation"}:
+    if action == "arm_deployment_job":
+        if set(params) not in (
+            {"job_id", "confirmation"},
+            {"job_id", "confirmation", "passphrase"},
+        ):
+            raise APIError("arm_deployment_job requires job_id, confirmation and an optional passphrase")
+    elif set(params) != {"job_id", "confirmation"}:
         raise APIError(f"{action} requires exactly job_id and confirmation")
     job_id = params["job_id"]
     if not isinstance(job_id, str) or not re.fullmatch(
@@ -3355,11 +3361,19 @@ def _deployment_service_command(action: str, params: dict[str, Any]) -> dict[str
     confirmation = params["confirmation"]
     if not isinstance(confirmation, str) or len(confirmation) > 512:
         raise APIError("operator confirmation is invalid")
+    ipc_params = {"job_id": job_id, "confirmation": confirmation}
+    if "passphrase" in params:
+        passphrase = params["passphrase"]
+        if (not isinstance(passphrase, str) or not passphrase
+                or len(passphrase.encode("utf-8")) > 1024
+                or any(char in passphrase for char in "\\r\\n\\x00")):
+            raise APIError("age passphrase must be 1-1024 UTF-8 bytes without line breaks")
+        ipc_params["passphrase"] = passphrase
     from feclora.deployment.local_control import LocalControlError, local_control_request
     try:
         result = local_control_request(
             "/run/feclora/deployment.sock", "arm" if action == "arm_deployment_job" else "cancel",
-            {"job_id": job_id, "confirmation": confirmation},
+            ipc_params,
         )
     except (OSError, LocalControlError) as exc:
         raise APIError(f"deployment service rejected the command: {exc}") from exc
