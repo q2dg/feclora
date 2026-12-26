@@ -233,11 +233,11 @@ msgstr "Orientación del flujo"
 
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
-msgstr "Captura un disco completo como RAW, QCOW2 o paquete Partclone. RAW admite compresión y cifrado age; QCOW2 es autocontenido; el paquete usa Partclone para los sistemas de archivos compatibles y RAW para las particiones no compatibles y los huecos del disco."
+msgstr "Captura el disco completo como QCOW2 o Partclone + manifiesto. El conjunto Partclone registra la distribución de particiones, usa Partclone para los sistemas de archivos compatibles y aplica RAW interno solo a las particiones no compatibles y a los huecos del disco. El cifrado age es opcional."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
-msgstr "Captura una partición existente. El origen debe estar desmontado y ser seguro para lectura. El repositorio puede ser local o remoto configurado."
+msgstr "Captura una partición existente como Partclone + manifiesto. Usa Partclone cuando es compatible y, en caso contrario, RAW interno como alternativa. El origen debe estar desmontado y ser seguro para lectura. El cifrado age es opcional."
 
 #. English source: Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation.
 msgid "cap_guidance_restore"
