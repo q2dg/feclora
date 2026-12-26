@@ -235,16 +235,13 @@ def build_capture_plan(
     filesystem: str | None,
     executables: Mapping[str, str | None] | None = None,
     *,
-    force_raw: bool = False,
 ) -> CapturePlan:
-    """Prefer filesystem-aware Partclone unless the operator explicitly selects RAW."""
+    """Prefer filesystem-aware Partclone and use RAW only for unsupported sources."""
     if not isinstance(source_path, str) or not source_path.startswith("/dev/") or "\x00" in source_path:
         raise CaptureError("source must be an absolute /dev/ path")
     available = executables or {}
     fs = filesystem.lower() if isinstance(filesystem, str) and filesystem else None
-    if not isinstance(force_raw, bool):
-        raise CaptureError("force_raw must be boolean")
-    partclone_name = _FILESYSTEM_TO_PARTCLONE.get(fs) if fs and not force_raw else None
+    partclone_name = _FILESYSTEM_TO_PARTCLONE.get(fs) if fs else None
     recorded_filesystem = fs if fs in _FILESYSTEM_TO_PARTCLONE else None
     partclone_path = available.get(partclone_name) if partclone_name else None
     if partclone_path:
@@ -380,7 +377,6 @@ def capture_partition(
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
     artifact_role: str = "partition-image",
-    force_raw: bool = False,
 ) -> ImageArtifact:
     """Capture one block source into a repository without overwriting files.
 
@@ -402,7 +398,7 @@ def capture_partition(
         (source_safety_check or check_capture_source_safe)(source_path)
     except SourceSafetyError as exc:
         raise CaptureError(f"unsafe capture source: {exc}") from exc
-    plan = build_capture_plan(source_path, filesystem, executables, force_raw=force_raw)
+    plan = build_capture_plan(source_path, filesystem, executables)
     repository_path = os.fspath(repository)
     try:
         repo_info = os.lstat(repository_path)
