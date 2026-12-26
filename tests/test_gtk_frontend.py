@@ -2565,7 +2565,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"encrypt": passphrase_encryption', start)
         self.assertIn('and self.capture_passphrase_toggle.get_active():', start)
         self.assertIn('elif operation_id == "capture_partition":', start)
-        self.assertIn('params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition"} else "decrypt_passphrase"] = True', start)
+        self.assertIn('params["encrypt_passphrase" if operation_id in {"capture_disk", "capture_partition", "capture_logical_volume", "capture_stratis_filesystem"} else "decrypt_passphrase"] = True', start)
         self.assertIn("capture_passphrase = self.capture_passphrase.get_text()", start)
 
     def test_operation_catalog_covers_english_spanish_and_catalan(self):
