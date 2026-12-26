@@ -101,7 +101,7 @@ class ListenerShutdownRaceTests(unittest.TestCase):
         server.coordinator = coordinator
         listener = SimpleNamespace(accept=lambda: (FakeSocket(), ("192.0.2.20", 40000)))
         messages = [
-            {"type": "hello", "job_id": JOB_ID, "mac_address": MAC},
+            {"type": "hello", "job_id": JOB_ID, "mac_address": MAC, "image_encrypt": False},
             {"type": "ready", "job_id": JOB_ID, "target_description": "approved target",
              "locally_authorized": True},
         ]
@@ -361,6 +361,30 @@ class ClientProgressTests(unittest.TestCase):
             server._record_client_progress(MAC, {**valid, "job_id": "00000000-0000-4000-8000-000000000000"})
         with self.assertRaisesRegex(DeploymentControlError, "byte counters"):
             server._record_client_progress(MAC, {**valid, "completed_bytes": True})
+
+
+class OperationPassphraseRequirementTests(unittest.TestCase):
+    def test_save_requires_passphrase_only_when_client_selected_encryption(self):
+        coordinator = DeploymentCoordinator(make_job(operation="save"))
+        server = DeploymentControlServer(
+            coordinator, ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
+            local_identity="URI:feclora-server", require_operation_passphrase=True,
+        )
+        server._sessions = {MAC: FakeSocket()}
+        server._client_image_encryption[MAC] = False
+        self.assertFalse(server.operation_passphrase_required())
+        server._client_image_encryption[MAC] = True
+        self.assertTrue(server.operation_passphrase_required())
+
+    def test_restore_requirement_is_derived_from_validated_server_image_state(self):
+        coordinator = DeploymentCoordinator(make_job(operation="restore"))
+        server = DeploymentControlServer(
+            coordinator, ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
+            local_identity="URI:feclora-server", require_operation_passphrase=False,
+        )
+        self.assertFalse(server.operation_passphrase_required())
+        server.require_operation_passphrase = True
+        self.assertTrue(server.operation_passphrase_required())
 
 
 class TransferFailureTests(unittest.TestCase):
