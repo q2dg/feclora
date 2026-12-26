@@ -79,7 +79,7 @@ For local multi-disk cloning, show a target table with independent status (pendi
 | Disk image → remote repository | Create image → Disk → select source disk → remote repository → RAW/QCOW2 as supported → compression where supported → optional age-encryption choice → passphrase only if enabled → review virtual capacity and repository separation → create |
 | Disk image in QCOW2 format | Create image → Disk → select source disk → choose QCOW2 as the image format → select local/remote repository → choose optional age encryption → review output path and available space → create and validate with qemu-img |
 
-QCOW2 is a disk-image output format, alongside RAW. It is not a separate operation or a P2V workflow. The operator selects a physical disk as the source and QCOW2 as the output format in the ordinary disk-image creation flow. The resulting image is a normal Feclora artifact; age protection is applied only when the operator explicitly enables it.
+QCOW2 is a disk-image output format, alongside RAW and Partclone + manifest. It is not a separate operation. The operator selects a physical disk as the source and QCOW2 as the output format in the ordinary disk-image creation flow. The resulting image is a normal Feclora artifact; age protection is applied only when the operator explicitly enables it.
 
 ### Restore image
 
@@ -106,7 +106,7 @@ The current feature matrix notes that shared schema-v1 DeploymentJobs support mu
 
 ### Recover files
 
-Recover files → choose local/remote repository → choose disk image → enter age passphrase → verify manifest digest and age authentication → inspect partition table → choose a partition → mount/expose read-only → browse folders → select files/directories → choose a different local destination → copy and verify extracted files.
+Recover files → choose local/remote repository → choose disk image → verify the manifest digest → request an age passphrase only if the selected artifact is encrypted → inspect partition table → choose a partition → mount/expose read-only → browse folders → select files/directories → choose a different local destination → copy and verify extracted files.
 
 The browser must never mount an image read-write. Prevent extraction into the image repository or the source device. Preserve permissions/timestamps where safe, report unsupported metadata, and show a clear result for partial extraction. File recovery is not the same operation as restoring a partition image.
 
@@ -142,7 +142,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 2. Refactor the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper; keep the existing API actions and operation IDs.
 3. Integrate and test the age passphrase handoff end-to-end for each image type before presenting encryption as available.
 4. Complete guided remote repository checks and the GTK PXE answer publication/revocation flow.
-5. Complete P2V wizard validation and selected-file extraction UX.
+5. Complete QCOW2 format workflow validation and selected-file extraction UX.
 6. Add unattended URL validation and bind answer schema to the shared DeploymentJob.
 7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware.
 
