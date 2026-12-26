@@ -134,11 +134,11 @@ The final implementation should keep one shared stepper and reusable selectors r
 
 ## TTY access
 
-The Kickstart now reserves tty1 for Weston/GTK, enables tty2 as the sole root maintenance console using an explicit agetty root autologin override, and masks getty on tty3–tty6. The root account password remains locked; tty2 autologin is an intentional physical-console policy for this disposable Live appliance, not a general remote login mechanism. kmscon is masked on tty1–tty6. Keep these boundaries explicit and test them in the boot image: tty1 must remain the GTK seat, tty2 must reach the root maintenance shell, and tty3+ must not expose login shells.
+The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.service` as the sole maintenance console. Its kmscon configuration starts `/usr/bin/bash --login` directly on tty2; it does not install or invoke agetty. The root account password remains locked; this is an intentional local physical-console root shell for the disposable Live appliance, not a remote login mechanism. kmsconvt and getty are masked on tty3–tty6. Keep these boundaries explicit and test them in the boot image: tty1 must remain the GTK seat, tty2 must reach the root maintenance shell through kmscon, and tty3+ must not expose login shells.
 
 ## Implementation order
 
-1. **Done:** define tty2 as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
+1. **Done:** configure tty2 through Fedora's kmsconvt service as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
 2. Refactor the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper; keep the existing API actions and operation IDs.
 3. Integrate and test the age passphrase handoff end-to-end for each image type before presenting encryption as available.
 4. Complete guided remote repository checks and the GTK PXE answer publication/revocation flow.
