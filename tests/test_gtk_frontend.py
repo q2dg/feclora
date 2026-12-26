@@ -938,7 +938,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('groups["review"].set_visible(step == steps - 1)', set_step)
         review = ast.get_source_segment(self.source, self.methods["_update_capture_review_summary"])
         self.assertIn('self.capture_review_summary.set_text("\\n".join(lines))', review)
-        self.assertIn('self.tr("cap_age_encrypt")', review)
+        self.assertIn('self.tr("cap_passphrase")', review)
         self.assertIn('self._set_capture_wizard_step(self.capture_wizard_step + 1)', advance)
 
     def test_operation_form_displays_contextual_workflow_guidance(self):
