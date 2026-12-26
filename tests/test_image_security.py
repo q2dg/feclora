@@ -11,9 +11,8 @@ from types import SimpleNamespace
 
 from feclora.storage.image_manifest import ImageArtifact
 from feclora.storage.image_security import (
-    ImageSecurityError, decrypt_artifact_to_temp, decrypt_artifact_stream_to_temp,
-    decrypt_artifact_stream_with_passphrase_to_temp,
-    encrypt_artifact, encrypt_artifact_with_passphrase, preflight_image_security,
+    ImageSecurityError, decrypt_artifact_stream_with_passphrase_to_temp,
+    encrypt_artifact_with_passphrase, preflight_image_security,
 )
 
 
@@ -23,13 +22,9 @@ class ImageSecurityTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = self.temp.name
         self.source = os.path.join(self.root, "disk.raw.gz")
-        self.recipients = os.path.join(self.root, "recipients.txt")
-        self.identity = os.path.join(self.root, "identity.txt")
         self.manifest = os.path.join(self.root, "image.manifest.json")
         for path, data in (
             (self.source, b"compressed bytes"),
-            (self.recipients, ("age1" + "a" * 40 + "\n").encode("ascii")),
-            (self.identity, b"AGE-SECRET-KEY-1EXAMPLE\n"),
             (self.manifest, b'{"schema_version":1}\n'),
         ):
             with open(path, "wb") as stream:
@@ -39,58 +34,6 @@ class ImageSecurityTests(unittest.TestCase):
             compression="gzip", size_bytes=len(b"compressed bytes"),
             sha256="0" * 64,
         )
-
-    def test_encrypts_compressed_artifact_and_updates_stored_digest(self):
-        def fake_run(command, **kwargs):
-            output = command[command.index("--output") + 1]
-            with open(output, "wb") as stream:
-                stream.write(b"age ciphertext")
-            return SimpleNamespace(returncode=0, stderr="")
-        with patch("feclora.storage.image_security.subprocess.run", side_effect=fake_run):
-            encrypted = encrypt_artifact(
-                self.source, self.artifact, self.recipients, age_executable="/usr/bin/age"
-            )
-        self.assertEqual(encrypted.encryption, "age")
-        self.assertEqual(encrypted.filename, "disk.raw.gz.age")
-        self.assertEqual(encrypted.size_bytes, len(b"age ciphertext"))
-        self.assertFalse(os.path.exists(self.source))
-        self.assertTrue(os.path.isfile(os.path.join(self.root, encrypted.filename)))
-
-    def test_encrypt_failure_preserves_plaintext_stage(self):
-        with patch("feclora.storage.image_security.subprocess.run",
-                   return_value=SimpleNamespace(returncode=1, stderr="bad recipient")):
-            with self.assertRaises(ImageSecurityError):
-                encrypt_artifact(self.source, self.artifact, self.recipients, age_executable="/usr/bin/age")
-        self.assertTrue(os.path.exists(self.source))
-
-    def test_decrypts_to_private_temporary_file(self):
-        encrypted = os.path.join(self.root, "disk.raw.gz.age")
-        with open(encrypted, "wb") as stream:
-            stream.write(b"ciphertext")
-        def fake_run(command, **kwargs):
-            output = command[command.index("--output") + 1]
-            with open(output, "wb") as stream:
-                stream.write(b"compressed bytes")
-            return SimpleNamespace(returncode=0, stderr="")
-        with patch("feclora.storage.image_security.subprocess.run", side_effect=fake_run):
-            staged = decrypt_artifact_to_temp(
-                encrypted, self.identity, self.root, age_executable="/usr/bin/age"
-            )
-        self.addCleanup(lambda: os.path.exists(staged) and os.unlink(staged))
-        with open(staged, "rb") as decrypted:
-            self.assertEqual(decrypted.read(), b"compressed bytes")
-        self.assertEqual(os.stat(staged).st_mode & 0o777, 0o600)
-
-    def test_interrupted_stream_decryption_removes_plaintext_stage(self):
-        before = set(os.listdir(self.root))
-        with patch("feclora.storage.image_security.subprocess.run", side_effect=KeyboardInterrupt):
-            with self.assertRaises(KeyboardInterrupt):
-                decrypt_artifact_stream_to_temp(
-                    io.BytesIO(b"ciphertext"), self.identity, self.root,
-                    age_executable="/usr/bin/age",
-                )
-        after = set(os.listdir(self.root))
-        self.assertEqual(after, before)
 
     def test_symmetric_age_decryption_uses_private_pty_and_authenticates(self):
         encrypted = os.path.join(self.root, "disk.raw.gz.age")
@@ -236,22 +179,14 @@ class ImageSecurityTests(unittest.TestCase):
             )
         self.assertTrue(os.path.exists(self.source))
 
-    def test_preflight_checks_only_selected_optional_integrations(self):
+    def test_preflight_requires_age_only_when_encryption_is_selected(self):
         with patch("feclora.storage.image_security.shutil.which", return_value=None):
-            preflight_image_security()
             with self.assertRaisesRegex(ImageSecurityError, "age executable is required"):
-                preflight_image_security(age_recipients_file=self.recipients)
-
-
-    def test_preflight_rejects_malformed_age_recipient_before_capture(self):
-        with open(self.recipients, "w", encoding="ascii") as stream:
-            stream.write("not-an-age-recipient\n")
-        with self.assertRaisesRegex(ImageSecurityError, "malformed recipients"):
-            preflight_image_security(
-                age_recipients_file=self.recipients, age_executable="/usr/bin/age",
-            )
-
-
+                preflight_image_security()
+        with patch("feclora.storage.image_security.os.path.isfile", return_value=True), patch(
+            "feclora.storage.image_security.os.access", return_value=True
+        ):
+            preflight_image_security(age_executable="/usr/bin/age")
 
 if __name__ == "__main__":
     unittest.main()
