@@ -14,7 +14,10 @@ import zlib
 from contextlib import contextmanager
 from typing import Any, Callable
 from .image_manifest import ImageManifest, ManifestValidationError
-from .image_security import ImageSecurityError, decrypt_artifact_stream_to_temp
+from .image_security import (
+    ImageSecurityError, decrypt_artifact_stream_to_temp,
+    decrypt_artifact_stream_with_passphrase_to_temp,
+)
 from .source_safety import SourceSafetyError, check_capture_source_safe
 from .privilege import PrivilegeError, privileged_argv
 from .compression import CompressionError, ExternalDecompressionStream
@@ -77,7 +80,8 @@ def _verify_stored(stream: Any, artifact: Any) -> None:
 @contextmanager
 def _verified_artifact_stream(repository: str, artifact: Any,
                               age_identity_file: str | os.PathLike[str] | None,
-                              age_executable: str | None):
+                              age_executable: str | None,
+                              age_passphrase: str | None = None):
     with _safe_open(repository, artifact.filename) as stored:
         _verify_stored(stored, artifact)
         if artifact.encryption == "none":
@@ -85,15 +89,21 @@ def _verified_artifact_stream(repository: str, artifact: Any,
             return
         if artifact.encryption != "age":
             raise PartitionRestoreError("unsupported image encryption")
-        if not age_identity_file:
-            raise PartitionRestoreError("this image is age-encrypted; an identity file is required")
+        if (age_identity_file is None) == (age_passphrase is None):
+            raise PartitionRestoreError("age-encrypted images require exactly one symmetric passphrase")
         try:
             # The source repository may be a read-only remote mount. Keep
             # authenticated plaintext in the local temporary filesystem instead.
-            staged = decrypt_artifact_stream_to_temp(
-                stored, age_identity_file,
-                tempfile.gettempdir(), age_executable=age_executable,
-            )
+            if age_passphrase is not None:
+                staged = decrypt_artifact_stream_with_passphrase_to_temp(
+                    stored, age_passphrase, tempfile.gettempdir(),
+                    age_executable=age_executable,
+                )
+            else:
+                staged = decrypt_artifact_stream_to_temp(
+                    stored, age_identity_file,
+                    tempfile.gettempdir(), age_executable=age_executable,
+                )
         except ImageSecurityError as exc:
             raise PartitionRestoreError(f"image decryption/authentication failed: {exc}") from exc
         try:
@@ -416,6 +426,7 @@ def restore_partition(
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
     age_identity_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
     pre_write_callback: Callable[[], None] | None = None,
 ) -> ImageManifest:
     """Restore one partition image; confirmation must be ERASE /dev/partition."""
@@ -495,7 +506,9 @@ def restore_partition(
     except SourceSafetyError as exc:
         raise PartitionRestoreError(f"unsafe restore target: {exc}") from exc
 
-    with _verified_artifact_stream(repo, artifact, age_identity_file, available.get("age")) as image:
+    with _verified_artifact_stream(
+        repo, artifact, age_identity_file, available.get("age"), age_passphrase,
+    ) as image:
         staged_path, decoded_size = _decompress_to_temp(
             image, artifact.compression,
             manifest.source_size_bytes if artifact.format == "raw" else None,
