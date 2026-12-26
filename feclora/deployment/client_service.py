@@ -714,6 +714,7 @@ class ClientDeploymentService:
                     network_interface=network_interface,
                     multicast_receive_interface=multicast_receive_interface,
                     multicast_firewall=PXEFirewall(),
+                    image_encrypt=image_encrypt,
                 )
                 self._set_status(
                     "completed" if success else "failed",
