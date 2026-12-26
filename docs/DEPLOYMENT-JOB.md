@@ -8,7 +8,7 @@ each session with the MAC address reported by the Client and checks it against
 the active job's selected MAC list. Each Client performs local
 device checks, and the Server operator explicitly ARMs the complete READY set.
 
-**Encryption contract:** the operator enters the mandatory age symmetric passphrase once at the coordinator for each image operation. The coordinator delivers it transiently to each admitted Client over that Client's Server-authenticated TLS control session and requires receipt acknowledgement before START. The phrase is not part of this job document, answer JSON, PXE HTTP response or deployment journal. PXE answer delivery remains deliberately HTTP-only and carries no secret. The current implementation is not yet compliant end to end; see [Image encryption](IMAGE-ENCRYPTION.md).
+**Optional encryption:** when the operator enables age encryption for a save operation, the passphrase is entered once at the coordinator and delivered transiently to each admitted Client over that Client's Server-authenticated TLS control session; receipt is acknowledged before START. When encryption is disabled, no passphrase is required or transmitted. The phrase is never part of this job document, answer JSON, PXE HTTP response or deployment journal. PXE answer delivery remains deliberately HTTP-only and carries no secret. See [Image encryption](IMAGE-ENCRYPTION.md).
 
 ## Example: multi-Client restore with stable target bindings
 
