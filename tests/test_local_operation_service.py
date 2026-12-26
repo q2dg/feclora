@@ -245,6 +245,30 @@ class LocalOperationWorkerTests(unittest.TestCase):
         self.assertEqual(engine.call_args.args[1]["age_passphrase"], "one-shot secret")
         discard.assert_called_once_with("00000000-0000-4000-8000-000000000001")
 
+    def test_disk_restore_worker_consumes_and_forwards_passphrase(self):
+        store = Mock()
+        store.definition.return_value = {
+            "action": "restore_disk",
+            "params": {
+                "image_id": "daily", "target": "/dev/sdb",
+                "confirmation": "ERASE /dev/sdb", "decrypt_passphrase": True,
+            },
+        }
+        store.status.return_value = {"state": "queued"}
+        with patch("feclora.storage.local_operation_service.os.geteuid", return_value=0), \\
+             patch("feclora.storage.local_operation_service.LocalOperationStore", return_value=store), \\
+             patch("feclora.storage.local_operation_service._device_lock_fds", return_value=[]), \\
+             patch("feclora.api._storage_operation_lock", return_value=nullcontext()), \\
+             patch("feclora.api._execute_operation", return_value={"image_id": "daily"}) as engine, \\
+             patch("feclora.storage.capture_passphrase.consume", return_value="restore secret") as consume, \\
+             patch("feclora.storage.capture_passphrase.discard") as discard, \\
+             patch("feclora.storage.local_operation_service._safe_operation_result", return_value={"image_id": "daily"}):
+            self.assertEqual(execute("00000000-0000-4000-8000-000000000001"), 0)
+        consume.assert_called_once_with("00000000-0000-4000-8000-000000000001")
+        self.assertEqual(engine.call_args.args[0], "restore_disk")
+        self.assertEqual(engine.call_args.args[1]["age_passphrase"], "restore secret")
+        discard.assert_called_once_with("00000000-0000-4000-8000-000000000001")
+
     def test_sigterm_during_finalization_records_interrupted_not_cancelled(self):
         store = Mock()
         store.definition.return_value = {
