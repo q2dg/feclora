@@ -30,7 +30,6 @@ _OBJECT_COMPONENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.=-]{0,254}$")
 _CHUNK = 1024 * 1024
 _DEFAULT_PART_SIZE = 64 * 1024 * 1024
 _MULTIPART_THRESHOLD = 64 * 1024 * 1024
-_P2V_METADATA_MAX_BYTES = 64 * 1024
 
 
 def _unique_json_object(pairs):
