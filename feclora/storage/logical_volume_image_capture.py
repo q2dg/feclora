@@ -17,7 +17,7 @@ from .capture_plan import CapturePlanError, plan_storage_capture
 from .image_manifest import ImageManifest, ManifestValidationError
 from .image_publication import ImagePublicationError, publish_image_set
 from .image_security import (
-    ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase, preflight_image_security,
+    ImageSecurityError, encrypt_artifact_with_passphrase, preflight_image_security,
 )
 
 
@@ -39,14 +39,11 @@ def capture_logical_volume_image(
     source_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
-    age_recipients_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
 ) -> ImageManifest:
     """Capture one healthy active LV and atomically publish its manifest set."""
     if not isinstance(image_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
         raise LogicalVolumeImageCaptureError("image_id must be a safe filename-compatible identifier")
-    if age_recipients_file is not None and age_passphrase is not None:
-        raise LogicalVolumeImageCaptureError("recipient encryption is incompatible with passphrase encryption")
     if age_passphrase is not None and (
         not isinstance(age_passphrase, str) or not age_passphrase
         or len(age_passphrase.encode("utf-8")) > 1024
@@ -63,7 +60,6 @@ def capture_logical_volume_image(
     available = executables or {}
     try:
         preflight_image_security(
-            age_recipients_file=age_recipients_file,
             age_executable=available.get("age"),
         )
         plan = plan_storage_capture(dict(inventory), source_path, "logical_volume")
@@ -116,12 +112,6 @@ def capture_logical_volume_image(
         if age_passphrase is not None:
             artifact = encrypt_artifact_with_passphrase(
                 os.path.join(stage, artifact_name), artifact, age_passphrase,
-                age_executable=available.get("age"),
-            )
-            artifact_name = artifact.filename
-        elif age_recipients_file is not None:
-            artifact = encrypt_artifact(
-                os.path.join(stage, artifact_name), artifact, age_recipients_file,
                 age_executable=available.get("age"),
             )
             artifact_name = artifact.filename
