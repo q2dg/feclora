@@ -156,6 +156,8 @@ boot attempts are not wanted.
 
 ## Legacy GTK profile authoring (not currently reachable)
 
+The following describes the retired page for historical reference only. The current operator navigation has no Restore profiles page; use the documented standalone CLI/API path if this backend capability is needed.
+
 Open **Restore profiles** in GTK and select a mounted, verified,
 writable filesystem repository. The repository must be backed by a dedicated
 persistent mount; the root filesystem, Live overlay and S3 are rejected.
