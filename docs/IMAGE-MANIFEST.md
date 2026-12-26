@@ -111,8 +111,7 @@ single-device topology provenance are intentionally refused by the restore prefl
 
 ## Integrity and encryption
 
-SHA-256 covers the exact stored artifact bytes. Compression is applied before
-mandatory age symmetric passphrase encryption. Every image artifact is encrypted after compression. Restore verifies the ciphertext size/digest first, then authenticates/decrypts into private staging before decompression or target writes. Recipient-based age encryption and identity-file decryption are not supported; there is no compatibility fallback.
+SHA-256 covers the exact stored artifact bytes. Compression is applied before age encryption when the operator has explicitly enabled encryption. If encryption is disabled, artifacts remain unencrypted and are verified/decompressed directly. For encrypted artifacts, restore verifies the stored size/digest first, then authenticates/decrypts into private staging before decompression or target writes. The manifest identifies encryption per artifact.
 
 SHA-256 digests in the manifest detect artifact corruption relative to the recorded metadata. They do not authenticate the publisher. The manifest is repository metadata protected by transport authentication and repository access controls.
 
