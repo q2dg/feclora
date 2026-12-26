@@ -247,6 +247,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             self.assertEqual(resolve_target.call_count, 2)
             self.assertEqual(join.call_args.args[0], "192.0.2.10")
             self.assertEqual(join.call_args.args[1], 9555)
+            self.assertFalse(join.call_args.kwargs["image_encrypt"])
             status = json.loads(service.status_path.read_text(encoding="utf-8"))
             self.assertEqual(status["phase"], "completed")
             self.assertTrue(status["success"])
