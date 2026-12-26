@@ -11,14 +11,6 @@ msgstr "الإجراءات"
 msgid "affected_records"
 msgstr "السجلات المتأثرة"
 
-#. English source: Server export, Client inventory and one-time passphrase delivery
-msgid "age_description"
-msgstr "تصدير الخادم وجرد العملاء وتسليم عبارة مرور لمرة واحدة"
-
-#. English source: age encryption and recipients
-msgid "age_encryption_recipients"
-msgstr "تشفير age والمستلمون"
-
 #. English source: age passphrase
 msgid "age_passphrase"
 msgstr "عبارة مرور age"
@@ -66,14 +58,6 @@ msgstr "أدخل مسارًا مطلقًا لملف ISO."
 #. English source: Could not deliver the age passphrase; cancellation was requested: 
 msgid "cap_age_delivery_failed_prefix"
 msgstr "تعذّر تسليم عبارة مرور age؛ طُلب الإلغاء: "
-
-#. English source: Encrypt with age recipients
-msgid "cap_age_encrypt"
-msgstr "تشفير باستخدام مستلمي age"
-
-#. English source: Recipient encryption
-msgid "cap_age_encryption"
-msgstr "التشفير للمستلمين"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
@@ -1014,10 +998,6 @@ msgstr "خادم DNS"
 #. English source: Downloads must remain inside the home directory.
 msgid "download_home_directory_required"
 msgstr "يجب أن تبقى التنزيلات داخل المجلد الرئيسي."
-
-#. English source: Export age recipients
-msgid "export_age_recipients"
-msgstr "تصدير مستلمي age"
 
 #. English source: Export directory
 msgid "export_directory"
@@ -2347,10 +2327,6 @@ msgstr "استعلام عن الحالة الحالية مجددًا"
 msgid "querying"
 msgstr "جارٍ الاستعلام"
 
-#. English source: Querying age request…
-msgid "querying_age_request"
-msgstr "جارٍ الاستعلام عن طلب age…"
-
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr "جارٍ الاستعلام عن التكوين…"
@@ -3343,10 +3319,6 @@ msgstr "إدارة الخادم وTLS وPXE ونشر الإجابات وإلغا
 msgid "server_admin_error"
 msgstr "خطأ في إدارة الخادم:"
 
-#. English source: Enter the Client recipient inventory path.
-msgid "server_age_client_inventory_required"
-msgstr "أدخل مسار جرد مستلمي العميل."
-
 #. English source: Enter the protected export directory.
 msgid "server_age_directory_required"
 msgstr "أدخل دليل التصدير المحمي."
@@ -3886,3 +3858,11 @@ msgstr "تم إعداد لوحة مفاتيح Wayland. جارٍ إعادة تش�
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr "Multicast"
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr "إرسال عبارة مرور متماثلة لمرة واحدة إلى عميل استعادة PXE موثّق."
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr "جارٍ التحقق من وجود طلب معلّق لعبارة مرور متماثلة…"
