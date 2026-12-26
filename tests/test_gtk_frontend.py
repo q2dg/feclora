@@ -1774,7 +1774,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "preflight_no_changes", "start_pxe", "stop_pxe", "pxe_unvalidated",
             "unattended_pxe_answers", "pxe_answers_description", "answer_source",
             "deployment_job", "path_or_url", "publish_validate_pxe", "revoke_pxe_answer",
-            "age_encryption_recipients", "age_description", "export_age_recipients",
             "client_inventory", "querying_age_request", "age_passphrase",
             "deliver_passphrase_worker",
         }
