@@ -59,9 +59,9 @@ def capture_logical_volume_image(
         raise LogicalVolumeImageCaptureError("repository must be a real directory")
     available = executables or {}
     try:
-        preflight_image_security(
-            age_executable=available.get("age"),
-        )
+        if age_passphrase is not None:
+            if age_passphrase is not None:
+            preflight_image_security(age_executable=available.get("age"))
         plan = plan_storage_capture(dict(inventory), source_path, "logical_volume")
     except (ImageSecurityError, CapturePlanError) as exc:
         raise LogicalVolumeImageCaptureError(f"logical-volume capture preflight failed: {exc}") from exc
