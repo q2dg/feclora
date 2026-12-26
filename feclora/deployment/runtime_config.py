@@ -137,8 +137,6 @@ class ClientRuntimeConfig:
     server_identity: str
     mac_address: str
     ca_file: str
-    age_identity_file: str | None
-    age_recipients_file: str | None
     repository: str
 
 
@@ -146,7 +144,7 @@ def load_client_runtime_config(path: str) -> ClientRuntimeConfig:
     fields = {
         "schema_version", "host", "port", "server_identity",
         "mac_address", "ca_file",
-        "age_identity_file", "age_recipients_file", "repository",
+        "repository",
     }
     value = _read_config(path, fields)
     host = value["host"]
@@ -158,8 +156,5 @@ def load_client_runtime_config(path: str) -> ClientRuntimeConfig:
         server_identity=_identity(value["server_identity"], "Server certificate identity"),
         mac_address=_mac(value["mac_address"]),
         ca_file=_secure_file(value["ca_file"], "deployment CA certificate"),
-        # Legacy asymmetric age settings are accepted in old config files but ignored.
-        age_identity_file=None,
-        age_recipients_file=None,
         repository=_repository(value["repository"]),
     )
