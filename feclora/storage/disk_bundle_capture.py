@@ -68,9 +68,9 @@ def capture_disk_bundle(
         raise DiskBundleCaptureError("image_id must be a safe identifier")
     available = dict(executables or {})
     try:
-        preflight_image_security(
-            age_executable=available.get("age"),
-        )
+        if age_passphrase is not None:
+            if age_passphrase is not None:
+            preflight_image_security(age_executable=available.get("age"))
     except ImageSecurityError as exc:
         raise DiskBundleCaptureError(f"image security preflight failed: {exc}") from exc
     run = runner or subprocess.run
