@@ -8,7 +8,7 @@ each session with the MAC address reported by the Client and checks it against
 the active job's selected MAC list. Each Client performs local
 device checks, and the Server operator explicitly ARMs the complete READY set.
 
-**Encryption status:** modern schema-v1 Client runtime paths currently decrypt age-encrypted artifacts with locally provisioned age identity files. They do not consume the one-time passphrase used by the legacy schema-v2 whole-disk PXE adapter. This is a known mismatch with Feclora's passphrase-only operator contract; see [Image encryption](IMAGE-ENCRYPTION.md).
+**Encryption contract:** the operator enters the mandatory age symmetric passphrase once at the coordinator for each image operation. The coordinator delivers it transiently to each admitted Client over that Client's Server-authenticated TLS control session and requires receipt acknowledgement before START. The phrase is not part of this job document, answer JSON, PXE HTTP response or deployment journal. PXE answer delivery remains deliberately HTTP-only and carries no secret. The current implementation is not yet compliant end to end; see [Image encryption](IMAGE-ENCRYPTION.md).
 
 ## Example: multi-Client restore with stable target bindings
 
