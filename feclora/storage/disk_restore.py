@@ -160,7 +160,6 @@ def _restore_qcow2_disk(
     target_safety_check: Callable[[str], None] | None,
     effective_uid: Callable[[], int] | None,
     progress_callback: Callable[[int, int], None] | None,
-    age_identity_file: str | os.PathLike[str] | None,
     age_passphrase: str | None,
     pre_write_callback: Callable[[], None] | None,
 ) -> ImageManifest:
@@ -303,7 +302,6 @@ def _restore_disk_bundle(
     target_safety_check: Callable[[str], None] | None,
     effective_uid: Callable[[], int] | None,
     progress_callback: Callable[[int, int], None] | None,
-    age_identity_file: str | os.PathLike[str] | None,
     age_passphrase: str | None,
     pre_write_callback: Callable[[], None] | None,
 ) -> ImageManifest:
@@ -433,7 +431,7 @@ def _restore_disk_bundle(
                 offset = partition.start_lba * manifest.logical_sector_size
                 length = partition.size_lba * manifest.logical_sector_size
                 with _verified_artifact_stream(
-                    repository, artifact, age_identity_file, available.get("age"), age_passphrase,
+                    repository, artifact, available.get("age"), age_passphrase,
                 ) as stored:
                     decoded = _decoded_stream(stored, artifact.compression, available)
                     if artifact.format == "raw":
@@ -611,7 +609,6 @@ def restore_disk(
     target_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
-    age_identity_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
     pre_write_callback: Callable[[], None] | None = None,
 ) -> ImageManifest:
