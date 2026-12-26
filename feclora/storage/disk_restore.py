@@ -160,7 +160,7 @@ def _restore_qcow2_disk(
     target_safety_check: Callable[[str], None] | None,
     effective_uid: Callable[[], int] | None,
     progress_callback: Callable[[int, int], None] | None,
-    age_passphrase: str | None,
+    age_passphrase: str | None = None,
     pre_write_callback: Callable[[], None] | None,
 ) -> ImageManifest:
     """Convert a verified QCOW2 artifact to a private RAW staging image, then use the normal restore path."""
@@ -302,7 +302,7 @@ def _restore_disk_bundle(
     target_safety_check: Callable[[str], None] | None,
     effective_uid: Callable[[], int] | None,
     progress_callback: Callable[[int, int], None] | None,
-    age_passphrase: str | None,
+    age_passphrase: str | None = None,
     pre_write_callback: Callable[[], None] | None,
 ) -> ImageManifest:
     """Materialize a verified partition bundle as RAW before touching the target."""
