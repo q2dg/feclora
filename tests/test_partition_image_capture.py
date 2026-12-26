@@ -2,6 +2,7 @@ import hashlib
 import io
 import os
 import tempfile
+from pathlib import Path
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
