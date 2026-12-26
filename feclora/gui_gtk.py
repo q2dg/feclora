@@ -5839,7 +5839,6 @@ class FecloraGTK:
             self.capture_result.set_text(self.tr("cap_invalid_identifier"))
             return
         qcow2 = self._selected_capture_operation_id() == "capture_disk" and self.capture_format.get_selected() == 0
-        bundle = self._selected_capture_operation_id() == "capture_disk" and self.capture_format.get_selected() == 1
         compression = ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()]
         operation_id = self._selected_capture_operation_id()
         if operation_id == "capture_disk":
