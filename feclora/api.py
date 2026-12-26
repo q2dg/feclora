@@ -2258,7 +2258,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 raise APIError("proportional restore does not yet support symmetric age passphrases; use standard disk restore")
             with stage_verified_raw_disk_image(
                 manifest, repository, staging_root="/var/tmp",
-                age_identity_file=None,
             ) as staged:
                 plans = []
                 def capture_plan(value):
@@ -2326,7 +2325,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 raise APIError("age-encrypted images require their one-time symmetric passphrase")
             if not encrypted and decrypt_passphrase:
                 raise APIError("passphrase decryption was requested for an unencrypted image")
-            identity_file = None
             try:
                 if action == "restore_disk":
                     from feclora.storage.disk_restore import restore_disk
@@ -2339,7 +2337,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     from feclora.storage.partition_restore import restore_partition
                     restore_partition(
                         manifest_path, repository, target, confirmation=expected,
-                        progress_callback=_progress, age_identity_file=identity_file,
+                        progress_callback=_progress,
                         age_passphrase=age_passphrase if decrypt_passphrase else None,
                     )
                 elif action == "restore_logical_volume":
@@ -2356,7 +2354,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     restore_stratis_filesystem_image(
                         manifest_path, repository, target, confirmation=expected,
                         inventory_provider=collect_inventory,
-                        progress_callback=_progress, age_identity_file=identity_file,
+                        progress_callback=_progress,
                     )
             finally:
                 pass
