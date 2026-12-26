@@ -20,7 +20,7 @@ from .disk_restore import (
     _verify_stored_artifact,
 )
 from .image_manifest import ImageManifest, ManifestValidationError
-from .image_security import ImageSecurityError, encrypt_artifact, encrypt_artifact_with_passphrase
+from .image_security import ImageSecurityError, encrypt_artifact_with_passphrase
 from .partition_range import PartitionRangeError, parse_sfdisk_dump, select_partition_range
 
 
