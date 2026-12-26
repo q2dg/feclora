@@ -233,11 +233,11 @@ msgstr "Workflow guidance"
 
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
-msgstr "Llegeix el disc complet, incloses la taula de particions i les àrees d'arrencada. Tria RAW per a compressió opcional i xifratge age; QCOW2 és autocontingut i no es xifra amb age."
+msgstr "Captura el disc complet com a QCOW2 o Partclone + manifest. El conjunt Partclone registra la distribució de particions, utilitza Partclone per als sistemes de fitxers compatibles i aplica RAW intern només a les particions no compatibles i als espais entre particions. El xifratge age és opcional."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
-msgstr "Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository."
+msgstr "Captura una partició existent com a Partclone + manifest. Utilitza Partclone quan és compatible i, altrament, RAW intern com a alternativa. L'origen ha d'estar desmuntat i ser segur de llegir. El xifratge age és opcional."
 
 #. English source: Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation.
 msgid "cap_guidance_restore"
