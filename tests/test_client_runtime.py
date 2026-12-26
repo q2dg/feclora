@@ -215,13 +215,11 @@ class ClientImageRuntimeTests(unittest.TestCase):
             result = execute_client_image_job(
                 make_job("restore", "partition"), tls, self.approval,
                 server_identity="URI:feclora-server", repository="/repo",
-                age_identity_file="/keys/client.age",
             )
         self.assertTrue(result[0])
         restore_partition.assert_called_once()
         self.assertEqual(restore_partition.call_args.args[2], "/dev/vda")
         self.assertEqual(restore_partition.call_args.kwargs["confirmation"], "ERASE /dev/vda")
-        self.assertEqual(restore_partition.call_args.kwargs["age_identity_file"], "/keys/client.age")
         restore_disk.assert_not_called()
 
     def test_clone_uses_server_authenticated_tls_socket_and_local_target_approval(self):
