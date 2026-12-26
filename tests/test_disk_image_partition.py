@@ -64,7 +64,7 @@ class DiskImagePartitionTests(unittest.TestCase):
         self.assertEqual(progress[-1], (2048, 2048))
 
     def test_preserves_age_encryption_for_extracted_partition_artifact(self):
-        def encrypt(path, artifact, recipients_file, **kwargs):
+        def encrypt(path, artifact, passphrase, **kwargs):
             encrypted_name = artifact.filename + ".age"
             encrypted_path = os.path.join(os.path.dirname(path), encrypted_name)
             with open(encrypted_path, "wb") as stream:
@@ -74,10 +74,10 @@ class DiskImagePartitionTests(unittest.TestCase):
                 artifact, filename=encrypted_name, size_bytes=9,
                 sha256=hashlib.sha256(b"encrypted").hexdigest(), encryption="age",
             )
-        with patch("feclora.storage.disk_image_partition.encrypt_artifact", side_effect=encrypt) as encrypt_call:
+        with patch("feclora.storage.disk_image_partition.encrypt_artifact_with_passphrase", side_effect=encrypt) as encrypt_call:
             extracted, filename = extract_partition_image(
                 self.manifest, self.temp.name, "aaaa-bbbb",
-                age_recipients_file="/pki/age-recipients.txt",
+                age_passphrase="symmetric secret",
             )
         encrypt_call.assert_called_once()
         self.assertEqual(extracted.artifacts[0].encryption, "age")
