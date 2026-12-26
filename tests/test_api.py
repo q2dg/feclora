@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+from feclora.storage import disk_image_partition
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
