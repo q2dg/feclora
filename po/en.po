@@ -233,11 +233,11 @@ msgstr "Workflow guidance"
 
 #. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
 msgid "cap_guidance_capture_disk"
-msgstr "Reads a whole disk as RAW, QCOW2 or a Partclone bundle. RAW supports optional compression and age encryption; QCOW2 is self-contained; bundles use Partclone for supported filesystems and RAW for unsupported partitions and disk gaps."
+msgstr "Captures the complete disk as QCOW2 or Partclone + manifest. The Partclone image set records the partition layout, uses Partclone for supported filesystems and uses internal RAW fallback only for unsupported partitions and disk gaps. Age encryption is optional."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
-msgstr "Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository."
+msgstr "Captures one existing partition as Partclone + manifest. Partclone is used when supported; otherwise Feclora uses an internal RAW fallback. The source must be offline and safe to read. Age encryption is optional."
 
 #. English source: Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation.
 msgid "cap_guidance_restore"
