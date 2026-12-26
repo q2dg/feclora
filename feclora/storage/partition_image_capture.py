@@ -60,9 +60,9 @@ def capture_partition_image(
         raise PartitionImageCaptureError("repository directory is unavailable") from exc
     available = executables or {}
     try:
-        preflight_image_security(
-            age_executable=available.get("age"),
-        )
+        if age_passphrase is not None:
+            if age_passphrase is not None:
+            preflight_image_security(age_executable=available.get("age"))
     except ImageSecurityError as exc:
         raise PartitionImageCaptureError(f"image security preflight failed: {exc}") from exc
     lsblk = available.get("lsblk") or shutil.which("lsblk")
