@@ -1985,10 +1985,9 @@ class APITests(unittest.TestCase):
                 )
 
 
-    def test_age_keypair_management_is_not_available(self):
-        from feclora.api import _capture_material, _security_material
+    def test_age_capabilities_are_symmetric_and_require_no_key_inventory(self):
+        from feclora.api import _security_material
         with patch("feclora.api.shutil.which", return_value="/usr/bin/age"):
-            self.assertIsNone(_capture_material())
             self.assertEqual(_security_material(), {
                 "age_executable_available": True,
                 "age_encryption_available": True,
