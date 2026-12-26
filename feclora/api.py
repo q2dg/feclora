@@ -750,7 +750,6 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
                 download=download,
                 expected_partition_count=expected_partition_count,
                 expected_partition_selector=partition_selector,
-                age_identity_file=None,
                 age_passphrase=age_passphrase,
                 session_id=session_id,
             )
@@ -778,7 +777,6 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
         raise APIError("selected image manifest identifier does not match its repository name")
 
     encrypted = any(item.encryption == "age" for item in manifest.artifacts)
-    identities: list[Path] = []
     passphrase_operation_id = params.get("passphrase_operation_id")
     if passphrase_operation_id is not None and (
         not isinstance(passphrase_operation_id, str)
@@ -805,19 +803,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
     artifact_reports = []
     total_decoded = 0
     for artifact in manifest.artifacts:
-        identity_context = tempfile.TemporaryDirectory(prefix="feclora-verify-identities-") if (
-            artifact.encryption == "age" and age_passphrase is None and len(identities) > 1
-        ) else None
         try:
-            if identity_context:
-                identity_file = Path(identity_context.name) / "identities.txt"
-                identity_file.write_text(
-                    "\n".join(item.read_text(encoding="ascii").strip() for item in identities) + "\n",
-                    encoding="ascii",
-                )
-                os.chmod(identity_file, 0o600)
-            else:
-                identity_file = None
             decoded_bytes = 0
             if artifact.format == "qcow2":
                 qemu_img = shutil.which("qemu-img")
@@ -826,7 +812,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
                 with tempfile.TemporaryDirectory(prefix="feclora-verify-qcow2-") as temporary:
                     staged = Path(temporary) / "image.qcow2"
                     with _verified_artifact_stream(
-                        str(repository), artifact, identity_file, shutil.which("age"), age_passphrase,
+                        str(repository), artifact, None, shutil.which("age"), age_passphrase,
                     ) as verified_stream, staged.open("xb") as output:
                         shutil.copyfileobj(verified_stream, output, 1024 * 1024)
                     info_result = subprocess.run(
@@ -896,9 +882,7 @@ def _verify_image_from_repository(params: dict[str, Any], repository: Path) -> d
             })
         except Exception as exc:
             raise APIError(f"artifact verification failed for {artifact.filename}: {exc}") from exc
-        finally:
-            if identity_context:
-                identity_context.cleanup()
+
     return {
         "image_id": image_id, "image_type": manifest.image_type,
         "manifest": "valid",
@@ -2200,7 +2184,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
             try:
                 extracted, extracted_manifest = extract_partition_image(
                     manifest_path, repository, selector,
-                    age_identity_file=None,
                     age_passphrase=age_passphrase if decrypt_passphrase else None,
                     progress_callback=_progress,
                 )
@@ -2349,7 +2332,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     from feclora.storage.disk_restore import restore_disk
                     restore_disk(
                         manifest_path, repository, target, confirmation=expected,
-                        progress_callback=_progress, age_identity_file=identity_file,
+                        progress_callback=_progress,
                         age_passphrase=age_passphrase if decrypt_passphrase else None,
                     )
                 elif action == "restore_partition":
