@@ -1826,7 +1826,7 @@ def _revoke_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
 def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -> dict[str, Any]:
     allowed = {
         "capture_disk": {"source", "image_id", "compression", "encrypt", "repository_id", "image_format", "encrypt_passphrase", "age_passphrase"},
-        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase", "age_passphrase", "image_format"},
+        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase", "age_passphrase"},
         "capture_logical_volume": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "recover_disk": {"source", "image_id", "retry_passes", "resume", "repository_id"},
         "finalize_recovery": {"job_id", "repository_id"},
@@ -1863,13 +1863,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(
             item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params
-        )
-        accepted_params = accepted_params + tuple(item - {"image_format"} for item in accepted_params)
-        accepted_params = accepted_params + tuple(
-            item - {"image_format", "age_passphrase"} for item in accepted_params
-        )
-        accepted_params = accepted_params + tuple(
-            item - {"image_format", "age_passphrase", "encrypt_passphrase"} for item in accepted_params
         )
     if set(params) not in accepted_params:
         raise APIError("operation parameters do not match the selected operation")
@@ -1971,9 +1964,9 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         _assert_local_repository_device_separation(params, source, operation="capture_disk")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         compression = _text(params, "compression", pattern=r"(?:none|gzip|xz|zstd|lz4)")
-        image_format = params.get("image_format", "raw")
-        if not isinstance(image_format, str) or image_format not in {"raw", "qcow2", "bundle"}:
-            raise APIError("whole-disk image_format must be raw, qcow2 or bundle")
+        image_format = params.get("image_format", "bundle")
+        if not isinstance(image_format, str) or image_format not in {"qcow2", "bundle"}:
+            raise APIError("whole-disk image_format must be qcow2 or bundle")
         encrypt = params["encrypt"]
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
@@ -2012,13 +2005,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     age_recipients_file=recipients_file if encrypt and not symmetric else None,
                     age_passphrase=passphrase if symmetric else None,
                 )
-            else:
-                manifest = capture_disk(
-                    source, image_id, repository, compression=compression,
-                    progress_callback=_progress,
-                    age_recipients_file=recipients_file if encrypt and not symmetric else None,
-                    age_passphrase=passphrase if symmetric else None,
-                )
+
         result = {
             "image_id": manifest.image_id, "image_type": manifest.image_type,
             "image_format": ("bundle" if image_format == "bundle" else
@@ -2233,9 +2220,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         partition_id = _text(params, "partition_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         compression = _text(params, "compression", pattern=r"(?:none|gzip|xz|zstd|lz4)")
-        image_format = _text(params, "image_format", pattern=r"(?:raw|qcow2|bundle)") if "image_format" in params else "bundle"
-        if image_format == "qcow2" and compression != "none":
-            raise APIError("QCOW2 partition images do not support separate compression")
+        image_format = "bundle"
         encrypt = params["encrypt"]
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
@@ -2260,7 +2245,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         ) as repository:
             manifest = capture_partition_image(
                 source, image_id, partition_id, repository,
-                compression=compression, image_format=image_format,
+                compression=compression, image_format="bundle",
                 progress_callback=_progress, inventory=inventory,
                 age_recipients_file=recipients_file if encrypt and not symmetric else None,
                 age_passphrase=passphrase if symmetric else None,
