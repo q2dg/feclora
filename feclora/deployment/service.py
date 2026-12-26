@@ -437,8 +437,13 @@ class DeploymentService:
     def _handle_ipc(self, action: str, params: dict[str, Any]) -> dict[str, Any]:
         if action == "status":
             return self._status()
-        if set(params) != {"job_id", "confirmation"}:
-            raise DeploymentServiceError("mutating command requires job_id and confirmation")
+        expected_params = (
+            {"job_id", "confirmation", "passphrase"}
+            if action == "arm" and self.job.operation in {"save", "restore"}
+            else {"job_id", "confirmation"}
+        )
+        if set(params) != expected_params:
+            raise DeploymentServiceError("deployment command has missing or unknown parameters")
         if params["job_id"] != self.job.job_id:
             raise DeploymentServiceError("command job UUID does not match the active job")
         confirmation = params["confirmation"]
@@ -472,6 +477,16 @@ class DeploymentService:
                     raise DeploymentServiceError(
                         "manual start requires every selected Client to be connected and READY"
                     )
+                if self.job.operation in {"save", "restore"}:
+                    passphrase = params.get("passphrase")
+                    if (not isinstance(passphrase, str) or not passphrase
+                            or len(passphrase.encode("utf-8")) > 1024
+                            or any(char in passphrase for char in "\\r\\n\\x00")):
+                        raise DeploymentServiceError("image jobs require a 1-1024 byte age passphrase")
+                    try:
+                        self.control.set_operation_passphrase(passphrase)
+                    except Exception as exc:
+                        raise DeploymentServiceError(f"cannot set deployment age passphrase: {exc}") from exc
                 self._arm_requested = True
                 self._worker = threading.Thread(
                     target=self._run_job, name="feclora-deployment-job", daemon=True,
@@ -562,6 +577,7 @@ class DeploymentService:
             # Do not retry or reconstruct a live session. The journal remains
             # authoritative; interrupted states require operator inspection.
         finally:
+            self.control.clear_operation_passphrase()
             with self._worker_lock:
                 if self.coordinator.state is JobState.CREATED:
                     self._arm_requested = False
