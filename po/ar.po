@@ -3670,9 +3670,6 @@ msgstr "إنشاء صورة للقرص"
 #. English source: Restore a disk image
 msgid "quick_restore"
 msgstr "استعادة صورة للقرص"
-#. English source: Recover individual files
-msgid "quick_recover_files"
-msgstr "Recover individual files"
 
 #. English source: Recover individual files
 msgid "quick_recover_files"
@@ -3705,9 +3702,6 @@ msgstr "Create image"
 #. English source: Restore
 msgid "workflow_family_restore"
 msgstr "Restore"
-#. English source: Other / advanced
-msgid "workflow_family_advanced"
-msgstr "Other / advanced"
 
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
