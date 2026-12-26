@@ -1117,15 +1117,6 @@ msgstr "تعذّر حفظ الملف: "
 #. English source: (empty directory)
 msgid "image_empty_directory"
 msgstr "(مجلد فارغ)"
-
-#. English source: Activate a directory to open it, or a file to select it for download.
-msgid "image_entry_activation_hint"
-msgstr "فعّل مجلدًا لفتحه، أو ملفًا لتحديده للتنزيل."
-
-#. English source: File selected. Use Download to save it safely.
-msgid "image_file_selected"
-msgstr "تم تحديد الملف. استخدم زر التنزيل لحفظه بأمان."
-
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "استخراج قسم كصورة"
@@ -3632,101 +3623,6 @@ msgstr "Next"
 #. English source: Step {step} of {total}
 msgid "remote_job_wizard_step_counter"
 msgstr "Step {step} of {total}"
-
-#. English source: Start a workflow
-msgid "quick_workflows"
-msgstr "Start a workflow"
-
-#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
-msgid "quick_workflows_description"
-msgstr "Open a common task with its operation preselected. Review all source and destination details before execution."
-
-#. English source: Clone a disk
-msgid "quick_clone"
-msgstr "Clone a disk"
-
-#. English source: Create a disk image
-msgid "quick_create_image"
-msgstr "إنشاء صورة للقرص"
-
-#. English source: Restore a disk image
-msgid "quick_restore"
-msgstr "استعادة صورة للقرص"
-#. English source: Recover individual files
-msgid "quick_recover_files"
-msgstr "Recover individual files"
-
-#. English source: Start
-msgid "quick_start"
-msgstr "Start"
-
-#. English source: Open
-msgid "quick_open"
-msgstr "Open"
-
-#. English source: This workflow is not available in the current operation catalogue.
-msgid "workflow_unavailable"
-msgstr "This workflow is not available in the current operation catalogue."
-
-#. English source: Workflow family
-msgid "workflow_family"
-msgstr "Workflow family"
-
-#. English source: Clone
-msgid "workflow_family_clone"
-msgstr "Clone"
-
-#. English source: Create image
-msgid "workflow_family_image"
-msgstr "Create image"
-
-#. English source: Restore
-msgid "workflow_family_restore"
-msgstr "Restore"
-#. English source: Other / advanced
-msgid "workflow_family_advanced"
-msgstr "Other / advanced"
-
-#. English source: No operations in this category.
-msgid "workflow_no_operations"
-msgstr "No operations in this category."
-
-#. English source: Operation cancelled; no changes were made.
-msgid "cap_operation_review_cancelled"
-msgstr "أُلغيت العملية؛ لم تُجرَ أي تغييرات."
-
-#. English source: Operation
-msgid "cap_review_operation"
-msgstr "العملية"
-
-#. English source: Source
-msgid "cap_review_source"
-msgstr "المصدر"
-
-#. English source: Image
-msgid "cap_review_image"
-msgstr "الصورة"
-
-#. English source: Destinations
-msgid "cap_review_destinations"
-msgstr "الوجهات"
-
-#. English source: All destination contents will be overwritten.
-msgid "cap_review_overwrite"
-msgstr "ستتم الكتابة فوق جميع محتويات الوجهات."
-
-#. English source: Destination
-msgid "cap_review_destination"
-msgstr "الوجهة"
-
-#. English source: WARNING: destination data will be overwritten.
-msgid "cap_review_warning"
-msgstr "تحذير: ستتم الكتابة فوق بيانات الوجهة."
-
-#. English source: Confirmation phrase
-msgid "cap_review_confirmation"
-msgstr "عبارة التأكيد"
-
 #. English source: The graphical Wayland keyboard remains unchanged.
 msgid "keyboard_tty_only"
 msgstr "لم يتغير تخطيط لوحة المفاتيح الرسومية في Wayland."

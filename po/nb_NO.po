@@ -1117,15 +1117,6 @@ msgstr "Kunne ikke lagre filen: "
 #. English source: (empty directory)
 msgid "image_empty_directory"
 msgstr "(tom katalog)"
-
-#. English source: Activate a directory to open it, or a file to select it for download.
-msgid "image_entry_activation_hint"
-msgstr "Aktiver en mappe for å åpne den, eller en fil for å velge den for nedlasting."
-
-#. English source: File selected. Use Download to save it safely.
-msgid "image_file_selected"
-msgstr "Filen er valgt. Bruk Last ned for å lagre den trygt."
-
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr "Trekk ut partisjon som bilde"
@@ -3632,101 +3623,6 @@ msgstr "Next"
 #. English source: Step {step} of {total}
 msgid "remote_job_wizard_step_counter"
 msgstr "Step {step} of {total}"
-
-#. English source: Start a workflow
-msgid "quick_workflows"
-msgstr "Start a workflow"
-
-#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
-msgid "quick_workflows_description"
-msgstr "Open a common task with its operation preselected. Review all source and destination details before execution."
-
-#. English source: Clone a disk
-msgid "quick_clone"
-msgstr "Clone a disk"
-
-#. English source: Create a disk image
-msgid "quick_create_image"
-msgstr "Create a disk image"
-
-#. English source: Restore a disk image
-msgid "quick_restore"
-msgstr "Restore a disk image"
-#. English source: Recover individual files
-msgid "quick_recover_files"
-msgstr "Recover individual files"
-
-#. English source: Start
-msgid "quick_start"
-msgstr "Start"
-
-#. English source: Open
-msgid "quick_open"
-msgstr "Open"
-
-#. English source: This workflow is not available in the current operation catalogue.
-msgid "workflow_unavailable"
-msgstr "This workflow is not available in the current operation catalogue."
-
-#. English source: Workflow family
-msgid "workflow_family"
-msgstr "Workflow family"
-
-#. English source: Clone
-msgid "workflow_family_clone"
-msgstr "Clone"
-
-#. English source: Create image
-msgid "workflow_family_image"
-msgstr "Create image"
-
-#. English source: Restore
-msgid "workflow_family_restore"
-msgstr "Restore"
-#. English source: Other / advanced
-msgid "workflow_family_advanced"
-msgstr "Other / advanced"
-
-#. English source: No operations in this category.
-msgid "workflow_no_operations"
-msgstr "No operations in this category."
-
-#. English source: Operation cancelled; no changes were made.
-msgid "cap_operation_review_cancelled"
-msgstr "Operasjonen ble avbrutt; ingen endringer ble gjort."
-
-#. English source: Operation
-msgid "cap_review_operation"
-msgstr "Operasjon"
-
-#. English source: Source
-msgid "cap_review_source"
-msgstr "Kilde"
-
-#. English source: Image
-msgid "cap_review_image"
-msgstr "Avbildning"
-
-#. English source: Destinations
-msgid "cap_review_destinations"
-msgstr "Mål"
-
-#. English source: All destination contents will be overwritten.
-msgid "cap_review_overwrite"
-msgstr "Alt innhold på målene vil bli overskrevet."
-
-#. English source: Destination
-msgid "cap_review_destination"
-msgstr "Mål"
-
-#. English source: WARNING: destination data will be overwritten.
-msgid "cap_review_warning"
-msgstr "ADVARSEL: data på målet vil bli overskrevet."
-
-#. English source: Confirmation phrase
-msgid "cap_review_confirmation"
-msgstr "Bekreftelsesfrase"
-
 #. English source: The graphical Wayland keyboard remains unchanged.
 msgid "keyboard_tty_only"
 msgstr "Det grafiske Wayland-tastaturoppsettet er uendret."
