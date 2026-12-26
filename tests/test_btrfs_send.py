@@ -338,7 +338,7 @@ class BtrfsSendTests(unittest.TestCase):
             self.assertEqual(list(target.iterdir()), [result])
 
 
-    def test_age_encrypted_gzip_capture_and_restore_round_trip(self):
+    def test_symmetric_age_encrypted_gzip_capture_and_restore_round_trip(self):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)
             source = root / "root"
@@ -347,10 +347,7 @@ class BtrfsSendTests(unittest.TestCase):
             repository.mkdir()
             target = root / "target"
             target.mkdir()
-            recipients = root / "recipients.txt"
-            recipients.write_text("age1example\n", encoding="ascii")
-            identity = root / "identity.txt"
-            identity.write_text("AGE-SECRET-KEY-1EXAMPLE\n", encoding="ascii")
+            passphrase = "btrfs symmetric passphrase"
             payload = b"encrypted-btrfs-send-payload" * 32
             received_payload = []
 
@@ -373,7 +370,7 @@ class BtrfsSendTests(unittest.TestCase):
                     return SimpleNamespace(stdout=b"", stderr=b"")
                 raise AssertionError(argv)
 
-            def fake_encrypt(path, artifact, recipients_file, *, age_executable=None):
+            def fake_encrypt(path, artifact, passphrase, *, age_executable=None):
                 plaintext = Path(path)
                 encrypted_name = plaintext.name + ".age"
                 encrypted_bytes = b"age:" + plaintext.read_bytes()
@@ -386,11 +383,11 @@ class BtrfsSendTests(unittest.TestCase):
                     encryption="age",
                 )
 
-            with patch("feclora.storage.btrfs_send.encrypt_artifact", side_effect=fake_encrypt):
+            with patch("feclora.storage.btrfs_send.encrypt_artifact_with_passphrase", side_effect=fake_encrypt):
                 manifest = capture_btrfs_subvolume(
                     source, "encrypted-image", repository,
                     executables={"btrfs": "/usr/bin/btrfs"}, runner=runner,
-                    compression="gzip", age_recipients_file=recipients,
+                    compression="gzip", age_passphrase=passphrase,
                 )
 
             self.assertEqual(manifest.encryption, "age")
@@ -401,7 +398,7 @@ class BtrfsSendTests(unittest.TestCase):
             self.assertEqual(len(stored_bytes), manifest.stream_size_bytes)
             self.assertTrue(stored_bytes.startswith(b"age:"))
 
-            def fake_decrypt(encrypted_stream, identity_file, directory, *, age_executable=None):
+            def fake_decrypt(encrypted_stream, passphrase, directory, *, age_executable=None):
                 encrypted = encrypted_stream.read()
                 if not encrypted.startswith(b"age:"):
                     raise ImageSecurityError("unexpected encrypted test payload")
@@ -429,26 +426,24 @@ class BtrfsSendTests(unittest.TestCase):
                 raise AssertionError(argv)
 
             with patch(
-                "feclora.storage.btrfs_send.decrypt_artifact_stream_to_temp",
+                "feclora.storage.btrfs_send.decrypt_artifact_stream_with_passphrase_to_temp",
                 side_effect=fake_decrypt,
             ):
                 result = restore_btrfs_subvolume(
                     repository / "encrypted-image.manifest.json", repository, target,
                     executables={"btrfs": "/usr/bin/btrfs"}, runner=restore_runner,
-                    age_identity_file=identity,
+                    age_passphrase=passphrase,
                 )
             self.assertEqual(result, target / "root")
             self.assertEqual(received_payload, [payload])
 
-    def test_age_decryption_failure_keeps_receive_staging_quarantined(self):
+    def test_symmetric_age_decryption_failure_keeps_receive_staging_quarantined(self):
         with tempfile.TemporaryDirectory() as root:
             root = Path(root)
             repository = root / "repo"
             repository.mkdir()
             target = root / "target"
             target.mkdir()
-            identity = root / "identity.txt"
-            identity.write_text("AGE-SECRET-KEY-1EXAMPLE\n", encoding="ascii")
             stored = b"not-authenticated"
             (repository / "image.btrfs.age").write_bytes(stored)
             import json
@@ -484,7 +479,7 @@ class BtrfsSendTests(unittest.TestCase):
                     restore_btrfs_subvolume(
                         manifest_path, repository, target,
                         executables={"btrfs": "/usr/bin/btrfs"}, runner=runner,
-                        age_identity_file=identity,
+                        age_passphrase="incorrect symmetric passphrase",
                     )
             self.assertEqual(receive_calls, [])
             staging = list(target.glob(".feclora-receive-image-*"))
