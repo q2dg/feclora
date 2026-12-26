@@ -59,11 +59,6 @@ msgstr "Indica una ruta absoluta a un archivo .iso."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "No se pudo entregar la frase age a la operación; se solicitó su cancelación: "
 
-#. English source: One-time age passphrase for this capture
-msgid "cap_age_passphrase_hint"
-msgstr "Frase age de un solo uso para esta captura"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Frase age entregada a la operación."
 
