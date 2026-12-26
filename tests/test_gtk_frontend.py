@@ -1755,7 +1755,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "preflight_no_changes", "start_pxe", "stop_pxe", "pxe_unvalidated",
             "unattended_pxe_answers", "pxe_answers_description", "answer_source",
             "deployment_job", "path_or_url", "publish_validate_pxe", "revoke_pxe_answer",
-            "age_description", "querying_age_request", "age_passphrase_request", "age_passphrase",
+            "age_description", "querying_age_passphrase", "age_passphrase_request", "age_passphrase",
             "deliver_passphrase_worker",
         ):
             self.assertIn(f'self.tr("{key}")', page)
@@ -1774,7 +1774,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "preflight_no_changes", "start_pxe", "stop_pxe", "pxe_unvalidated",
             "unattended_pxe_answers", "pxe_answers_description", "answer_source",
             "deployment_job", "path_or_url", "publish_validate_pxe", "revoke_pxe_answer",
-            "client_inventory", "querying_age_request", "age_passphrase",
+            "client_inventory", "querying_age_passphrase", "age_passphrase",
             "deliver_passphrase_worker",
         }
         for language in ("en", "es", "ca"):
