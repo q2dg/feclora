@@ -15,7 +15,7 @@ from typing import Any, Callable, Mapping
 from .capture import CaptureCancelled, CaptureError, capture_partition
 from .image_manifest import ImageManifest, ManifestValidationError
 from .image_publication import ImagePublicationError, publish_image_set
-from .image_security import ImageSecurityError, encrypt_artifact, preflight_image_security
+from .image_security import ImageSecurityError, encrypt_artifact_with_passphrase, preflight_image_security
 
 
 class StratisFilesystemCaptureError(RuntimeError):
@@ -81,7 +81,7 @@ def capture_stratis_filesystem_image(
     source_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int | None], None] | None = None,
-    age_recipients_file: str | os.PathLike[str] | None = None,
+    age_passphrase: str | None = None,
 ) -> ImageManifest:
     """Capture one active Stratis XFS filesystem and publish its manifest set."""
     if not isinstance(image_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
@@ -98,7 +98,7 @@ def capture_stratis_filesystem_image(
         raise StratisFilesystemCaptureError("repository directory is unavailable") from exc
     available = executables or {}
     try:
-        preflight_image_security(age_recipients_file=age_recipients_file, age_executable=available.get("age"))
+        preflight_image_security(age_executable=available.get("age"))
         pool, filesystem_info = _stratis_source(inventory, source_path)
     except (ImageSecurityError, StratisFilesystemCaptureError) as exc:
         raise StratisFilesystemCaptureError(f"Stratis capture preflight failed: {exc}") from exc
@@ -161,9 +161,9 @@ def capture_stratis_filesystem_image(
             effective_uid=effective_uid, progress_callback=progress_callback,
             artifact_role="stratis-filesystem-image",
         )
-        if age_recipients_file is not None:
-            artifact = encrypt_artifact(
-                os.path.join(stage, artifact_name), artifact, age_recipients_file,
+        if age_passphrase is not None:
+            artifact = encrypt_artifact_with_passphrase(
+                os.path.join(stage, artifact_name), artifact, age_passphrase,
                 age_executable=available.get("age"),
             )
             artifact_name = artifact.filename
