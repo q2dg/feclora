@@ -599,8 +599,6 @@ class ClientDeploymentService:
 
             def execute_job(job, tls_socket, approval):
                 self._set_status("running", detail="Server armed the job. Client storage operation is in progress.")
-                if job.operation in {"save", "restore"} and operation_passphrase is None:
-                    raise DeploymentControlError("coordinator age passphrase was not delivered before START")
                 level = None if compression == "none" else 6
 
                 def recheck_unattended_target() -> None:
