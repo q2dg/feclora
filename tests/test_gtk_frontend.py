@@ -506,7 +506,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
             and any(isinstance(target, ast.Name) and target.id == "OPERATIONS" for target in node.targets)
         )
         operations = ast.literal_eval(operations_node.value)
-        self.assertEqual(len(operations), 19)
+        self.assertEqual(len(operations), 18)
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         for _label, action in operations:
             with self.subTest(action=action):
