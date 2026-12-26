@@ -3522,33 +3522,6 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
                 raise
             except Exception as exc:
                 raise APIError(f"restore image manifest is invalid: {exc}") from exc
-        image_is_encrypted = (
-            remote_image["encrypted"] if remote_image is not None
-            else any(item.encryption == "age" for item in manifest.artifacts)
-        )
-        if image_is_encrypted:
-            pki = Path("/etc/feclora/pki")
-            recipients_directory = pki / "age-recipients"
-            try:
-                pki_info = os.lstat(pki)
-                directory_info = os.lstat(recipients_directory)
-            except OSError as exc:
-                raise APIError("Server age-recipient registry is unavailable") from exc
-            if (not stat.S_ISDIR(pki_info.st_mode) or stat.S_ISLNK(pki_info.st_mode)
-                    or pki_info.st_uid != 0 or pki_info.st_mode & 0o077
-                    or not stat.S_ISDIR(directory_info.st_mode) or stat.S_ISLNK(directory_info.st_mode)
-                    or directory_info.st_uid != 0 or directory_info.st_mode & 0o077):
-                raise APIError("Server age-recipient registry directories are unsafe")
-            for mac in job.authorized_clients:
-                mapping = recipients_directory / f"{mac.replace(':', '')}.txt"
-                try:
-                    info = os.lstat(mapping)
-                    recipient = mapping.read_text(encoding="ascii").strip()
-                except OSError as exc:
-                    raise APIError(f"Client {mac} has no registered age recipient") from exc
-                if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0
-                        or info.st_mode & 0o077 or not re.fullmatch(r"age1[0-9a-z]{20,}", recipient)):
-                    raise APIError(f"Client {mac} age recipient mapping is unsafe")
     directory = _deployment_journal_directory(create=True)
     journal_path = directory / f"{job.job_id}.jsonl"
     with _deployment_job_creation_lock(directory):
