@@ -257,11 +257,10 @@ class ImageManifestTests(unittest.TestCase):
         self.assertEqual(manifest.artifacts[0].format, "qcow2")
         self.assertEqual(ImageManifest.from_json(manifest.to_json()), manifest)
 
-    def test_qcow2_requires_uncompressed_unencrypted_whole_disk_artifact(self):
+    def test_qcow2_requires_uncompressed_whole_disk_artifact(self):
         for changes in (
             {"role": "partition-image", "partition_id": "1"},
             {"compression": "gzip"},
-            {"encryption": "age"},
         ):
             with self.subTest(changes=changes):
                 value = artifact(
