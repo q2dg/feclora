@@ -516,7 +516,6 @@ class DeploymentControlServer:
                 or "//" in target_device or any(ord(c) < 32 for c in target_device)
             ):
                 raise DeploymentControlError("Client clone target device path is invalid")
-            self.coordinator.mark_ready(mac)
             with self._lock:
                 if self._stop_event.is_set():
                     raise DeploymentControlError("Server control service stopped during Client admission")
@@ -525,6 +524,7 @@ class DeploymentControlServer:
                 self._client_image_encryption[mac] = image_encrypt
                 if target_device is not None:
                     self._target_devices[mac] = target_device
+                self.coordinator.mark_ready(mac)
             return ReadyClient(mac, description, target_device)
         except Exception as exc:
             if registered_mac is not None:
