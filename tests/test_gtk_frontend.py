@@ -856,7 +856,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         from feclora.operation_catalog import CAPTURE_OPERATION_BY_ID
         self.assertIn("capture_disk", CAPTURE_OPERATION_BY_ID)
         self.assertNotIn("capture_p2v", CAPTURE_OPERATION_BY_ID)
-        self.assertIn('"QCOW2"', self.source)
+        self.assertIn('"QCOW2", self.tr("cap_format_bundle")', self.source)
+        self.assertIn('self.capture_format.set_selected(1)', self.source)
+        self.assertIn('self.capture_format_label.set_visible(operation_id == "capture_disk")', self.source)
+        self.assertNotIn("cap_format_raw", self.source)
         self.assertNotIn("capture_p2v", self.source)
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         self.assertNotIn('"capture_p2v"', api_source)
