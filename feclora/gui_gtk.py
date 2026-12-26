@@ -178,18 +178,14 @@ class FecloraGTK:
         header = Adw.HeaderBar()
         self.window_title = Adw.WindowTitle.new(title, subtitle)
         header.set_title_widget(self.window_title)
-        if hasattr(self, "navigation_dropdown"):
-            header.pack_start(self.navigation_dropdown)
+        self.home_button = getattr(self, "home_button", None)
+        if self.home_button is None:
+            self.home_button = Gtk.Button(label=self.tr("back_to_navigation"))
+            self.home_button.connect("clicked", lambda _button: self._select_page(None, "overview"))
+        header.pack_start(self.home_button)
         toolbar.add_top_bar(header)
         toolbar.set_content(content)
         self.toast_overlay.set_child(toolbar)
-
-    def _navigation_dropdown_changed(self, dropdown: Gtk.DropDown, _param: Any) -> None:
-        if getattr(self, "_navigation_selection_sync", False):
-            return
-        selected = dropdown.get_selected()
-        if selected < len(self.navigation_page_ids):
-            self._select_page(None, self.navigation_page_ids[selected])
 
     def _show_welcome(self) -> None:
         self._welcome_generation = getattr(self, "_welcome_generation", 0) + 1
@@ -318,12 +314,6 @@ class FecloraGTK:
         content.append(page_scroller)
 
         self.navigation_page_ids = [page_id for page_id, _label in PAGES]
-        self._navigation_selection_sync = False
-        self.navigation_dropdown = Gtk.DropDown.new_from_strings([
-            self.tr(PAGE_MESSAGE_KEYS[page_id]) for page_id in self.navigation_page_ids
-        ])
-        self.navigation_dropdown.set_selected(self.navigation_page_ids.index("overview"))
-        self.navigation_dropdown.connect("notify::selected", self._navigation_dropdown_changed)
         self._present_content(content, "Feclora", self.tr("overview"))
         self._select_page(None, "overview")
 
@@ -357,12 +347,8 @@ class FecloraGTK:
         if page_id not in self.navigation_page_ids:
             return
         self._page_generation = getattr(self, "_page_generation", 0) + 1
-        if hasattr(self, "navigation_dropdown"):
-            self._navigation_selection_sync = True
-            try:
-                self.navigation_dropdown.set_selected(self.navigation_page_ids.index(page_id))
-            finally:
-                self._navigation_selection_sync = False
+        if hasattr(self, "home_button"):
+            self.home_button.set_visible(page_id != "overview")
         self._clear_page()
         page_title = self.tr(PAGE_MESSAGE_KEYS[page_id])
         self.page_title.set_text(page_title)
@@ -371,35 +357,47 @@ class FecloraGTK:
         if page_id == "overview":
             self.page_description.set_text(self.tr("overview_description"))
 
-            def overview_row(group: Adw.PreferencesGroup, title: str, widget: Gtk.Widget, subtitle: str = "") -> Adw.ActionRow:
-                row = Adw.ActionRow(title=title, subtitle=subtitle)
-                row.add_suffix(widget)
-                group.add(row)
-                return row
+            self.page_description.set_text(self.tr("overview_description"))
+            cards = Gtk.Grid()
+            cards.set_column_spacing(16)
+            cards.set_row_spacing(16)
+            cards.set_column_homogeneous(True)
+            cards.set_row_homogeneous(True)
+            self.page_body.append(cards)
 
-            quick_group = Adw.PreferencesGroup(
-                title=self.tr("quick_workflows"),
-                description=self.tr("quick_workflows_description"),
+            workflows = (
+                ("quick_clone", "clone_disk", "drive-harddisk"),
+                ("quick_create_image", "capture_disk", "drive-removable-media"),
+                ("quick_restore", "restore_disk", "document-revert"),
+                ("quick_recover_files", None, "folder-open"),
             )
-            self.page_body.append(quick_group)
-            for label_key, operation_id in (
-                ("quick_clone", "clone_disk"),
-                ("quick_create_image", "capture_disk"),
-                ("quick_restore", "restore_disk"),
-            ):
-                launch = Gtk.Button(label=self.tr("quick_start"))
-                launch.add_css_class("suggested-action")
-                launch.connect("clicked", self._open_operation_workflow, operation_id)
-                overview_row(quick_group, self.tr(label_key), launch)
+            for index, (label_key, operation_id, icon_name) in enumerate(workflows):
+                card = Gtk.Button()
+                card.add_css_class("card")
+                card.set_hexpand(True)
+                card.set_vexpand(True)
+                card_content = self._box(Gtk.Orientation.VERTICAL, 8)
+                card_content.set_margin_top(22)
+                card_content.set_margin_bottom(22)
+                card_content.set_margin_start(18)
+                card_content.set_margin_end(18)
+                icon = Gtk.Image.new_from_icon_name(icon_name)
+                icon.set_pixel_size(40)
+                label = Gtk.Label(label=self.tr(label_key))
+                label.add_css_class("title-3")
+                card_content.append(icon)
+                card_content.append(label)
+                card.set_child(card_content)
+                if operation_id is None:
+                    card.connect("clicked", lambda _button: self._select_page(None, "images"))
+                else:
+                    card.connect("clicked", self._open_operation_workflow, operation_id)
+                cards.attach(card, index % 2, index // 2, 1, 1)
 
-            remote_clone = Gtk.Button(label=self.tr("quick_start"))
-            remote_clone.add_css_class("suggested-action")
+            remote_clone = Gtk.Button(label=self.tr("remote_job_form_clone") + " · Live a Live")
             remote_clone.connect("clicked", self._open_remote_clone_workflow)
-            overview_row(quick_group, self.tr("remote_job_form_clone") + " · Live a Live", remote_clone)
-
-            recover = Gtk.Button(label=self.tr("quick_open"))
-            recover.connect("clicked", lambda _button: self._select_page(None, "images"))
-            overview_row(quick_group, self.tr("quick_recover_files"), recover)
+            remote_clone.set_halign(Gtk.Align.CENTER)
+            self.page_body.append(remote_clone)
 
         elif page_id == "inventory":
             self.page_description.set_text(self.tr("inventory_description"))
