@@ -60,7 +60,7 @@ class QCOW2DiskRestoreTests(unittest.TestCase):
                 executables={"qemu-img": "/usr/bin/qemu-img"},
                 device_validator=None, runner=self.runner, popen_factory=None,
                 target_safety_check=None, effective_uid=None, progress_callback=None,
-                age_identity_file="/keys/client.age", age_passphrase=None, pre_write_callback=None,
+                age_passphrase="symmetric secret", pre_write_callback=None,
             )
         self.assertEqual(result.image_id, "qcow2-image")
         self.assertEqual(next(item for item in result.artifacts if item.role == "disk-image").format, "qcow2")
@@ -82,10 +82,10 @@ class QCOW2DiskRestoreTests(unittest.TestCase):
         })
 
         @contextmanager
-        def decrypted_stream(_repository, artifact, identity, age, passphrase):
+        def decrypted_stream(_repository, artifact, age, passphrase):
             self.assertEqual(artifact.encryption, "age")
-            self.assertEqual(identity, "/keys/client.age")
-            self.assertIsNone(passphrase)
+            self.assertEqual(age, "/usr/bin/age")
+            self.assertEqual(passphrase, "symmetric secret")
             yield io.BytesIO(self.payload)
 
         with patch("feclora.storage.disk_restore._verified_artifact_stream", side_effect=decrypted_stream), \
@@ -96,7 +96,7 @@ class QCOW2DiskRestoreTests(unittest.TestCase):
                 executables={"qemu-img": "/usr/bin/qemu-img", "age": "/usr/bin/age"},
                 device_validator=None, runner=self.runner, popen_factory=None,
                 target_safety_check=None, effective_uid=None, progress_callback=None,
-                age_identity_file="/keys/client.age", age_passphrase=None, pre_write_callback=None,
+                age_passphrase="symmetric secret", pre_write_callback=None,
             )
         self.assertEqual(result.image_id, "qcow2-image")
         restore.assert_called_once()
@@ -124,7 +124,7 @@ class QCOW2DiskRestoreTests(unittest.TestCase):
                     executables={"qemu-img": "/usr/bin/qemu-img"},
                     device_validator=None, runner=backing_runner, popen_factory=None,
                     target_safety_check=None, effective_uid=None, progress_callback=None,
-                    age_identity_file=None, age_passphrase=None, pre_write_callback=None,
+                    age_passphrase=None, pre_write_callback=None,
                 )
         self.assertEqual(commands, ["info"])
         restore.assert_not_called()
@@ -147,7 +147,7 @@ class QCOW2DiskRestoreTests(unittest.TestCase):
                     executables={"qemu-img": "/usr/bin/qemu-img"},
                     device_validator=None, runner=bad_runner, popen_factory=None,
                     target_safety_check=None, effective_uid=None, progress_callback=None,
-                    age_identity_file=None, age_passphrase=None, pre_write_callback=None,
+                    age_passphrase=None, pre_write_callback=None,
                 )
         restore.assert_not_called()
 
