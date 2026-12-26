@@ -113,7 +113,7 @@ class GTKFrontendAdditionalStructureTests(unittest.TestCase):
         self.assertIn('page_id == "server" and getattr(self, "_active_page", None) == "remote-jobs"', select_page)
         self.assertIn('pxe_admin.connect("clicked", lambda _button: self._select_page(None, "server"))', remote_jobs)
         self.assertLess(
-            select_page.index("if page_id not in self.navigation_page_ids:"),
+            select_page.index("if page_id not in self.navigation_page_ids"),
             select_page.index("self._clear_page()"),
         )
 
@@ -734,6 +734,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_only_operator_workflow_pages_are_routable(self):
         select_page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        remote_jobs = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         self.assertIn('page_id == "server" and getattr(self, "_active_page", None) == "remote-jobs"', select_page)
         self.assertIn('pxe_admin.connect("clicked", lambda _button: self._select_page(None, "server"))', remote_jobs)
         self.assertLess(
