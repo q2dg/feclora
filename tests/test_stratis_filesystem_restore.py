@@ -1,4 +1,6 @@
 import hashlib
+import io
+from contextlib import contextmanager
 import tempfile
 import unittest
 from pathlib import Path
@@ -100,6 +102,49 @@ class StratisFilesystemRestoreTests(unittest.TestCase):
             self.assertEqual(result, manifest)
             verify.assert_called_once()
 
+    def test_encrypted_restore_uses_one_time_symmetric_passphrase(self):
+        with tempfile.TemporaryDirectory() as repository:
+            manifest = self._image_set(repository)
+            artifact_path = Path(repository, "stratis.img")
+            ciphertext = b"encrypted stratis artifact"
+            artifact_path.write_bytes(ciphertext)
+            data = manifest.to_dict()
+            data["artifacts"][0].update(
+                encryption="age", size_bytes=len(ciphertext),
+                sha256=hashlib.sha256(ciphertext).hexdigest(),
+            )
+            manifest = ImageManifest.from_dict(data)
+            Path(repository, "stratis-image.manifest.json").write_text(manifest.to_json(), encoding="utf-8")
+            observed = {}
+            @contextmanager
+            def verified(_repository, artifact, age_executable, passphrase):
+                observed["artifact"] = artifact
+                observed["age"] = age_executable
+                observed["passphrase"] = passphrase
+                yield io.BytesIO(b"decrypted partclone image")
+            run = lambda *args, **kwargs: SimpleNamespace(
+                stdout=f"{TARGET_SIZE} dm 512 0", returncode=0, stderr=""
+            )
+            with patch(
+                "feclora.storage.stratis_filesystem_restore._verified_artifact_stream",
+                side_effect=verified,
+            ), patch(
+                "feclora.storage.stratis_filesystem_restore._verify_partclone_target"
+            ), patch("feclora.storage.stratis_filesystem_restore.stop_process"):
+                result = restore_stratis_filesystem_image(
+                    "stratis-image.manifest.json", repository, "/dev/dm-9",
+                    confirmation="ERASE /dev/dm-9", inventory_provider=lambda: target_inventory(),
+                    executables={"lsblk": "/usr/bin/lsblk", "partclone.xfs": "/usr/bin/partclone.xfs",
+                                 "xfs_repair": "/usr/sbin/xfs_repair", "age": "/usr/bin/age"},
+                    runner=run, device_validator=lambda _: True,
+                    popen_factory=lambda *args, **kwargs: FakeProcess(),
+                    target_safety_check=lambda _: None, effective_uid=lambda: 0,
+                    age_passphrase="stratis symmetric secret",
+                )
+            self.assertEqual(result, manifest)
+            self.assertEqual(observed["age"], "/usr/bin/age")
+            self.assertEqual(observed["passphrase"], "stratis symmetric secret")
+            self.assertEqual(observed["artifact"].encryption, "age")
     def test_rejects_restoring_over_source_filesystem(self):
         with tempfile.TemporaryDirectory() as repository:
             self._image_set(repository)
