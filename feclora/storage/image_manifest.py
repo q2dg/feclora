@@ -226,9 +226,9 @@ class ImageArtifact:
         if image_format == "partclone" and role not in {"partition-image", "logical-volume-image", "stratis-filesystem-image"}:
             raise ManifestValidationError("Partclone format is only valid for partition or logical-volume image artifacts")
         if image_format == "qcow2" and (
-            role != "disk-image" or compression != "none"
+            role not in {"disk-image", "partition-image"} or compression != "none"
         ):
-            raise ManifestValidationError("QCOW2 is only valid for an uncompressed whole-disk image artifact")
+            raise ManifestValidationError("QCOW2 is only valid for an uncompressed disk or partition image artifact")
         if role not in {"partition-image", "logical-volume-image", "stratis-filesystem-image"} and filesystem is not None:
             raise ManifestValidationError("filesystem is only valid for partition or logical-volume image artifacts")
         source_offset = value.get("source_offset_bytes")
@@ -386,8 +386,10 @@ class ImageManifest:
         if not isinstance(raw_artifacts, list) or not raw_artifacts:
             raise ManifestValidationError("artifacts must be a non-empty list")
         artifacts = tuple(ImageArtifact.from_dict(item) for item in raw_artifacts)
-        if image_type != "disk" and any(item.format == "qcow2" for item in artifacts):
-            raise ManifestValidationError("QCOW2 artifacts are only valid in whole-disk images")
+        if image_type in {"logical_volume", "stratis_filesystem"} and any(
+            item.format == "qcow2" for item in artifacts
+        ):
+            raise ManifestValidationError("QCOW2 artifacts are only valid in disk or partition images")
         filenames = [item.filename for item in artifacts]
         if len(set(filenames)) != len(filenames):
             raise ManifestValidationError("Artifact filenames must be unique")

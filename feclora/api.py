@@ -1826,7 +1826,7 @@ def _revoke_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
 def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -> dict[str, Any]:
     allowed = {
         "capture_disk": {"source", "image_id", "compression", "encrypt", "repository_id", "image_format", "encrypt_passphrase", "age_passphrase"},
-        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase", "age_passphrase"},
+        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase", "age_passphrase", "image_format"},
         "capture_logical_volume": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "recover_disk": {"source", "image_id", "retry_passes", "resume", "repository_id"},
         "finalize_recovery": {"job_id", "repository_id"},
@@ -2226,6 +2226,9 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         partition_id = _text(params, "partition_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         compression = _text(params, "compression", pattern=r"(?:none|gzip|xz|zstd|lz4)")
+        image_format = _text(params, "image_format", pattern=r"(?:raw|qcow2|bundle)") if "image_format" in params else "bundle"
+        if image_format == "qcow2" and compression != "none":
+            raise APIError("QCOW2 partition images do not support separate compression")
         encrypt = params["encrypt"]
         if not isinstance(encrypt, bool):
             raise APIError("encrypt must be a boolean value")
@@ -2250,7 +2253,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         ) as repository:
             manifest = capture_partition_image(
                 source, image_id, partition_id, repository,
-                compression=compression, progress_callback=_progress, inventory=inventory,
+                compression=compression, image_format=image_format,
+                progress_callback=_progress, inventory=inventory,
                 age_recipients_file=recipients_file if encrypt and not symmetric else None,
                 age_passphrase=passphrase if symmetric else None,
             )

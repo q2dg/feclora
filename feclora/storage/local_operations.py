@@ -85,7 +85,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
     action, params = value["action"], value["params"]
     fields = {
         "capture_disk": {"source", "image_id", "compression", "encrypt", "image_format", "repository_id", "encrypt_passphrase"},
-        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase"},
+        "capture_partition": {"source", "image_id", "partition_id", "compression", "encrypt", "repository_id", "encrypt_passphrase", "image_format"},
         "capture_logical_volume": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "capture_stratis_filesystem": {"source", "image_id", "compression", "encrypt", "repository_id"},
         "capture_btrfs_subvolume": {"source_path", "image_id", "parent_path", "repository_id", "compression", "encrypt"},
@@ -115,8 +115,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
         accepted = accepted + tuple(item - {"compression", "encrypt"} for item in accepted)
     if action in {"capture_disk", "capture_partition"}:
         accepted = accepted + tuple(item - {"encrypt_passphrase"} for item in accepted)
-        if action == "capture_disk":
-            accepted = accepted + tuple(item - {"image_format"} for item in accepted)
+        accepted = accepted + tuple(item - {"image_format"} for item in accepted)
     if set(params) not in accepted:
         raise LocalOperationError("operation parameters do not match the selected operation")
     if action == "recover_disk":
