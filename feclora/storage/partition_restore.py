@@ -78,7 +78,6 @@ def _verify_stored(stream: Any, artifact: Any) -> None:
 
 @contextmanager
 def _verified_artifact_stream(repository: str, artifact: Any,
-                              age_identity_file: str | os.PathLike[str] | None,
                               age_executable: str | None,
                               age_passphrase: str | None = None):
     with _safe_open(repository, artifact.filename) as stored:
@@ -88,8 +87,6 @@ def _verified_artifact_stream(repository: str, artifact: Any,
             return
         if artifact.encryption != "age":
             raise PartitionRestoreError("unsupported image encryption")
-        if age_identity_file is not None:
-            raise PartitionRestoreError("identity-based age decryption is not supported; use a symmetric passphrase")
         if age_passphrase is None:
             raise PartitionRestoreError("age-encrypted images require a symmetric passphrase")
         try:
@@ -480,7 +477,6 @@ def restore_partition(
     target_safety_check: Callable[[str], None] | None = None,
     effective_uid: Callable[[], int] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
-    age_identity_file: str | os.PathLike[str] | None = None,
     age_passphrase: str | None = None,
     pre_write_callback: Callable[[], None] | None = None,
 ) -> ImageManifest:
@@ -562,7 +558,7 @@ def restore_partition(
         raise PartitionRestoreError(f"unsafe restore target: {exc}") from exc
 
     with _verified_artifact_stream(
-        repo, artifact, age_identity_file, available.get("age"), age_passphrase,
+        repo, artifact, available.get("age"), age_passphrase,
     ) as image:
         if artifact.format == "qcow2":
             if artifact.compression != "none":
