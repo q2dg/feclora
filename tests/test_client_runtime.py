@@ -131,7 +131,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
             )
         self.assertTrue(result[0])
         capture.assert_called_once()
-        self.assertEqual(capture.call_args.kwargs["age_recipients_file"], "/keys/recipients.txt")
+        self.assertEqual(capture.call_args.kwargs["age_passphrase"], "remote capture phrase")
         send.assert_called_once()
         self.assertIn(b"transfer_ready", bytes(tls.outgoing))
 
