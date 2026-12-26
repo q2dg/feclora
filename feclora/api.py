@@ -1973,8 +1973,8 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         symmetric = params.get("encrypt_passphrase", False)
         if not isinstance(symmetric, bool) or (symmetric and not encrypt):
             raise APIError("encrypt_passphrase must be boolean and requires encrypt=true")
-        if image_format == "qcow2" and (compression != "none" or encrypt or symmetric):
-            raise APIError("QCOW2 images cannot use separate compression or age encryption")
+        if image_format == "qcow2" and compression != "none":
+            raise APIError("QCOW2 images do not support separate compression")
         security = _security_material()
         if encrypt and symmetric:
             if not shutil.which("age"):
@@ -1992,7 +1992,11 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         ) as repository:
             if image_format == "qcow2":
                 from feclora.storage.qcow2_disk_capture import capture_qcow2_disk
-                manifest = capture_qcow2_disk(source, image_id, repository)
+                manifest = capture_qcow2_disk(
+                    source, image_id, repository,
+                    age_recipients_file=recipients_file if encrypt and not symmetric else None,
+                    age_passphrase=passphrase if symmetric else None,
+                )
             elif image_format == "bundle":
                 from feclora.storage.disk_bundle_capture import capture_disk_bundle
                 manifest = capture_disk_bundle(
