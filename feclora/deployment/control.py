@@ -1493,7 +1493,9 @@ def join_deployment(
             except Exception:
                 operation_passphrase[:] = b"\x00" * len(operation_passphrase)
                 raise
-        if job.operation in {"save", "restore"} and operation_passphrase is None:
+        if (getattr(execute_job, "requires_age_passphrase", False)
+                and job.operation in {"save", "restore"}
+                and operation_passphrase is None):
             raise DeploymentControlError(
                 "Server did not deliver the mandatory coordinator age passphrase before START"
             )
