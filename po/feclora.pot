@@ -3774,3 +3774,11 @@ msgstr "Wayland keyboard configured. Restarting the graphical session…"
 #. English source: Multicast
 msgid "remote_job_form_multicast"
 msgstr ""
+
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr ""
+
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr ""
