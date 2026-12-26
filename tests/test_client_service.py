@@ -133,7 +133,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 host="192.0.2.10", port=9443, local_identity="URI:client",
                 server_identity=SERVER_IDENTITY, mac_address="52:54:00:12:34:56",
                 ca_file="/ca.crt",
-                age_identity_file=None, age_recipients_file=None, repository="/var/lib/feclora/images",
+                repository="/var/lib/feclora/images",
             )
             block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
             real_stat = os.stat
@@ -203,7 +203,6 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 host="192.0.2.10", port=9443,
                 server_identity=SERVER_IDENTITY, mac_address="52:54:00:12:34:56",
                 ca_file="/ca.crt",
-                age_identity_file=None, age_recipients_file=None,
                 repository="/var/lib/feclora/images",
             )
             selected = {
