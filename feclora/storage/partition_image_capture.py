@@ -17,7 +17,6 @@ from .image_security import (
     preflight_image_security,
 )
 from .btrfs_inventory import BtrfsInventoryError, collect_btrfs_topology
-from .p2v import P2VError, convert_block_device_to_qcow2
 
 class PartitionImageCaptureError(RuntimeError):
     """A partition image set could not be safely committed."""
@@ -47,10 +46,8 @@ def capture_partition_image(
         raise PartitionImageCaptureError("image_id must be a safe filename-compatible identifier")
     if not isinstance(partition_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,127}", partition_id):
         raise PartitionImageCaptureError("partition_id must be a safe filename-compatible identifier")
-    if image_format not in {"raw", "qcow2", "bundle"}:
-        raise PartitionImageCaptureError("image_format must be raw, qcow2 or bundle")
-    if image_format == "qcow2" and compression != "none":
-        raise PartitionImageCaptureError("QCOW2 does not support separate compression")
+    if image_format != "bundle":
+        raise PartitionImageCaptureError("partition images use Partclone + manifest with automatic RAW fallback")
     if age_recipients_file is not None and age_passphrase is not None:
         raise PartitionImageCaptureError("recipient encryption is incompatible with passphrase encryption")
     if age_passphrase is not None and (
@@ -152,40 +149,17 @@ def capture_partition_image(
     suffix = {"none": "", "gzip": ".gz", "xz": ".xz", "zstd": ".zst", "lz4": ".lz4"}.get(compression)
     if suffix is None:
         raise PartitionImageCaptureError("compression must be none, gzip, xz, zstd or lz4")
-    artifact_name = f"{stem}.qcow2" if image_format == "qcow2" else f"{stem}.img{suffix}"
+    artifact_name = f"{stem}.img{suffix}"
     manifest_name = f"{image_id}.manifest.json"
     stage = tempfile.mkdtemp(prefix=".feclora-partition-set-", dir=repo)
     try:
-        if image_format == "qcow2":
-            converted = convert_block_device_to_qcow2(
-                source_path, os.path.join(stage, artifact_name),
-                qemu_img=available.get("qemu-img"), blockdev=available.get("blockdev"),
-                runner=run, source_safety_check=source_safety_check,
-            )
-            if (converted["virtual_size_bytes"] != size
-                    or converted["logical_sector_size"] != sector):
-                raise PartitionImageCaptureError("partition geometry changed during QCOW2 capture")
-            qcow2_path = os.path.join(stage, artifact_name)
-            info = os.lstat(qcow2_path)
-            digest = hashlib.sha256()
-            with open(qcow2_path, "rb") as stream:
-                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                    digest.update(chunk)
-            artifact = ImageArtifact(
-                filename=artifact_name, role="partition-image", format="qcow2",
-                compression="none", size_bytes=info.st_size, sha256=digest.hexdigest(),
-                partition_id=partition_id,
-                filesystem=filesystem if filesystem in _FILESYSTEM_TO_PARTCLONE else None,
-            )
-        else:
-            artifact = capture_partition(
-                source_path, filesystem, stage, artifact_name, partition_id,
-                available, compression=compression, compression_level=compression_level,
-                device_validator=device_validator, popen_factory=popen_factory,
-                source_safety_check=source_safety_check, expected_size_bytes=size,
-                effective_uid=effective_uid, progress_callback=progress_callback,
-                force_raw=image_format == "raw",
-            )
+        artifact = capture_partition(
+            source_path, filesystem, stage, artifact_name, partition_id,
+            available, compression=compression, compression_level=compression_level,
+            device_validator=device_validator, popen_factory=popen_factory,
+            source_safety_check=source_safety_check, expected_size_bytes=size,
+            effective_uid=effective_uid, progress_callback=progress_callback,
+        )
         if age_passphrase is not None:
             artifact = encrypt_artifact_with_passphrase(
                 os.path.join(stage, artifact_name), artifact, age_passphrase,
@@ -220,7 +194,7 @@ def capture_partition_image(
         return manifest
     except CaptureCancelled:
         raise
-    except (CaptureError, P2VError, ImageSecurityError, ManifestValidationError, OSError) as exc:
+    except (CaptureError, ImageSecurityError, ManifestValidationError, OSError) as exc:
         raise PartitionImageCaptureError(f"partition image capture failed: {exc}") from exc
     finally:
         shutil.rmtree(stage, ignore_errors=True)
