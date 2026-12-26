@@ -5823,6 +5823,12 @@ class FecloraGTK:
                 self.capture_result.set_text(self.tr("cap_stream_destination_required"))
                 return
             params = {"image_id": image_id, "target_directory": target_directory}
+            if self.capture_passphrase_toggle.get_active():
+                capture_passphrase = self.capture_passphrase.get_text()
+                if not capture_passphrase:
+                    self.capture_result.set_text(self.tr("cap_encryption_phrase_required"))
+                    return
+                params["decrypt_passphrase"] = True
             if parent_path:
                 params["parent_path"] = parent_path
             repository_index = self.capture_repository.get_selected()
@@ -5832,7 +5838,7 @@ class FecloraGTK:
                     params["repository_id"] = selected_repository["id"]
             self.capture_start.set_sensitive(False)
             self.capture_result.set_text(self.tr("cap_requesting_btrfs_receive"))
-            self._submit_capture_operation("receive_btrfs_subvolume", params)
+            self._submit_capture_operation("receive_btrfs_subvolume", params, passphrase=capture_passphrase if self.capture_passphrase_toggle.get_active() else "")
             return
         if operation_id == "capture_btrfs_subvolume":
             source_path = self.capture_btrfs_source.get_text().strip()
@@ -5844,7 +5850,13 @@ class FecloraGTK:
             if parent_path and not parent_path.startswith("/") :
                 self.capture_result.set_text(self.tr("cap_incremental_parent_absolute"))
                 return
-            params = {"source_path": source_path, "image_id": image_id, "compression": ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()], "encrypt": False}
+            passphrase_encryption = self.capture_passphrase_toggle.get_active()
+            params = {"source_path": source_path, "image_id": image_id, "compression": ("zstd", "lz4", "gzip", "xz", "none")[self.capture_compression.get_selected()], "encrypt": passphrase_encryption}
+            if passphrase_encryption:
+                capture_passphrase = self.capture_passphrase.get_text()
+                if not capture_passphrase:
+                    self.capture_result.set_text(self.tr("cap_encryption_phrase_required"))
+                    return
             if parent_path:
                 params["parent_path"] = parent_path
             repository_index = self.capture_repository.get_selected()
@@ -5854,7 +5866,7 @@ class FecloraGTK:
                     params["repository_id"] = selected_repository["id"]
             self.capture_start.set_sensitive(False)
             self.capture_result.set_text(self.tr("cap_requesting_btrfs_capture"))
-            self._submit_capture_operation("capture_btrfs_subvolume", params)
+            self._submit_capture_operation("capture_btrfs_subvolume", params, passphrase=capture_passphrase if passphrase_encryption else "")
             return
         if index >= len(getattr(self, "capture_devices", [])):
             self.capture_result.set_text(self.tr("cap_source_disk_required"))
