@@ -2426,8 +2426,8 @@ class FecloraGTK:
         confirmation_row.set_activatable_widget(self.remote_job_confirmation)
         action_group.add(confirmation_row)
         self.remote_job_passphrase = Gtk.PasswordEntry()
-        self.remote_job_passphrase.set_placeholder_text("Required for image save/restore")
-        passphrase_row = Adw.ActionRow(title="Age symmetric passphrase")
+        self.remote_job_passphrase.set_placeholder_text(self.tr("pxe_age_phrase_required"))
+        passphrase_row = Adw.ActionRow(title=self.tr("one_time_age_passphrase"))
         passphrase_row.add_suffix(self.remote_job_passphrase)
         passphrase_row.set_activatable_widget(self.remote_job_passphrase)
         action_group.add(passphrase_row)
@@ -2859,7 +2859,7 @@ class FecloraGTK:
             if job.get("operation") in {"save", "restore"}:
                 passphrase = self.remote_job_passphrase.get_text()
                 if not passphrase:
-                    self.remote_job_result.set_text("Enter the age symmetric passphrase for this image job.")
+                    self.remote_job_result.set_text(self.tr("pxe_age_phrase_required"))
                     return
                 params["passphrase"] = passphrase
             self._submit_remote_job_action("arm_deployment_job", params)
