@@ -59,11 +59,6 @@ msgstr "请输入 .iso 文件的绝对路径。"
 msgid "cap_age_delivery_failed_prefix"
 msgstr "无法交付 age 口令；已请求取消操作： "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "一次性 age 口令（仅限 RAW 磁盘）"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "age 口令已交付给该操作。"
 
