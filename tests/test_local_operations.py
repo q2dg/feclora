@@ -717,21 +717,37 @@ class PartitionCapturePassphraseSchemaTests(unittest.TestCase):
             }
             self.assertEqual(validate_definition(definition)["params"]["encrypt"], encrypt)
 
-    def test_partition_capture_accepts_each_explicit_output_format(self):
+    def test_partition_capture_has_one_format_and_rejects_format_overrides(self):
         import uuid
+        params = {
+            "source": "/dev/sda1", "image_id": "root-partition",
+            "partition_id": "root", "compression": "none", "encrypt": False,
+        }
+        definition = {
+            "schema_version": 1, "operation_id": str(uuid.uuid4()),
+            "action": "capture_partition", "params": params,
+        }
+        self.assertEqual(validate_definition(definition)["params"], params)
         for image_format in ("raw", "qcow2", "bundle"):
-            definition = {
-                "schema_version": 1, "operation_id": str(uuid.uuid4()),
-                "action": "capture_partition",
-                "params": {
-                    "source": "/dev/sda1", "image_id": "root-partition",
-                    "partition_id": "root", "compression": "none",
-                    "encrypt": False, "image_format": image_format,
-                },
-            }
-            self.assertEqual(
-                validate_definition(definition)["params"]["image_format"], image_format,
-            )
+            invalid = dict(definition)
+            invalid["operation_id"] = str(uuid.uuid4())
+            invalid["params"] = {**params, "image_format": image_format}
+            with self.subTest(image_format=image_format):
+                with self.assertRaises(LocalOperationError):
+                    validate_definition(invalid)
+
+    def test_disk_capture_rejects_selectable_raw_format(self):
+        import uuid
+        definition = {
+            "schema_version": 1, "operation_id": str(uuid.uuid4()),
+            "action": "capture_disk",
+            "params": {
+                "source": "/dev/sda", "image_id": "disk-image",
+                "image_format": "raw", "compression": "none", "encrypt": False,
+            },
+        }
+        with self.assertRaises(LocalOperationError):
+            validate_definition(definition)
 
     def test_partition_capture_rejects_passphrase_toggle_without_encryption(self):
         import uuid
