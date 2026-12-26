@@ -47,7 +47,7 @@ def preflight_image_security(*, age_executable: str | None = None, age_passphras
     if age_passphrase is not None and (
         not isinstance(age_passphrase, str) or not age_passphrase
         or len(age_passphrase.encode("utf-8")) > 1024
-        or any(char in age_passphrase for char in "\\r\\n\\x00")
+        or any(char in age_passphrase for char in "\r\n\x00")
     ):
         raise ImageSecurityError("age passphrase must be 1-1024 UTF-8 bytes without line breaks")
     executable = age_executable or shutil.which("age")
