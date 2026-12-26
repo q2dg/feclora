@@ -269,6 +269,58 @@ class ImageBrowserTests(unittest.TestCase):
         self.assertEqual(first.read_bytes(), b"decrypted qcow2")
         self.assertEqual(second.read_bytes(), b"decrypted qcow2")
 
+    def test_encrypted_qcow2_staging_is_removed_when_validation_fails(self):
+        from contextlib import nullcontext
+        artifact = SimpleNamespace(
+            role="disk-image", format="qcow2", compression="none",
+            encryption="age", filename="disk.qcow2.age", sha256="a" * 64,
+        )
+        manifest = SimpleNamespace(artifacts=[artifact], source_size_bytes=4096)
+        (self.repository / artifact.filename).write_bytes(b"ciphertext")
+        temporary = self.repository / "failed-session"
+        temporary.mkdir(mode=0o700)
+        with patch(
+            "feclora.storage.disk_restore._verified_artifact_stream",
+            side_effect=lambda *args, **kwargs: nullcontext(io.BytesIO(b"decrypted qcow2")),
+        ), patch(
+            "feclora.storage.image_browser._qcow2_header_is_self_contained",
+            side_effect=image_browser.ImageBrowserError("invalid QCOW2"),
+        ):
+            with self.assertRaisesRegex(image_browser.ImageBrowserError, "invalid QCOW2"):
+                image_browser._prepare_image(manifest, self.repository, temporary, "secret")
+        self.assertEqual(list(temporary.glob(".disk.qcow2.*")), [])
+
+    def test_browse_removes_decrypted_partition_staging_after_guestfs_closes(self):
+        artifact = {
+            "filename": "partition.raw.age", "role": "partition-image",
+            "format": "raw", "compression": "none", "encryption": "age",
+            "size_bytes": 4096, "sha256": "a" * 64,
+            "partition_id": "sda1", "filesystem": "ext4",
+        }
+        manifest = {
+            "schema_version": 1, "image_id": "encrypted-partition",
+            "image_type": "partition", "source_size_bytes": 4096,
+            "logical_sector_size": 512, "partition_table": "none",
+            "artifacts": [artifact],
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (self.repository / artifact["filename"]).write_bytes(b"ciphertext")
+        fake = FakeGuestFS()
+        module = types.ModuleType("guestfs")
+        module.GuestFS = lambda **kwargs: fake
+        with patch.dict(sys.modules, {"guestfs": module}), patch(
+            "feclora.storage.disk_restore._verified_artifact_stream",
+            side_effect=lambda *args, **kwargs: __import__("contextlib").nullcontext(io.BytesIO(b"p" * 4096)),
+        ), patch(
+            "feclora.storage.image_browser._CACHE_PARENT", self.repository / "cache",
+        ):
+            result = image_browser.browse_image(
+                self.manifest_path, self.repository, 0, "/", age_passphrase="symmetric secret",
+            )
+        session_directory = self.repository / "cache" / "image-browser" / result["session_id"]
+        self.assertFalse((session_directory / "partition.raw").exists())
+        self.assertTrue((session_directory / "session.json").exists())
+        self.assertTrue(fake.closed)
     def test_qcow2_header_rejects_backing_file_before_qemu_inspection(self):
         header = bytearray(104)
         header[:4] = b"QFI\xfb"
