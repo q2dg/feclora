@@ -59,11 +59,6 @@ msgstr "Wprowadź bezwzględną ścieżkę do pliku .iso."
 msgid "cap_age_delivery_failed_prefix"
 msgstr "Nie udało się dostarczyć frazy hasła age; zażądano anulowania: "
 
-#. English source: One-time age passphrase (RAW disk only)
-msgid "cap_age_passphrase_hint"
-msgstr "Jednorazowa fraza hasła age (tylko dysk RAW)"
-
-#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr "Fraza hasła age została dostarczona do operacji."
 
