@@ -113,8 +113,10 @@ def validate_definition(value: Any) -> dict[str, Any]:
         accepted = accepted + tuple(item - {"parent_path"} for item in accepted)
     if action == "capture_btrfs_subvolume":
         accepted = accepted + tuple(item - {"compression", "encrypt"} for item in accepted)
-    if action in {"restore_disk", "restore_partition"}:
+    if action in {"restore_disk", "restore_partition", "extract_partition_image"}:
         accepted = accepted + tuple(item - {"decrypt_passphrase"} for item in accepted)
+        if "decrypt_passphrase" in params and not isinstance(params["decrypt_passphrase"], bool):
+            raise LocalOperationError("decrypt_passphrase must be boolean")
         if "decrypt_passphrase" in params and not isinstance(params["decrypt_passphrase"], bool):
             raise LocalOperationError("decrypt_passphrase must be boolean")
     if action in {"capture_disk", "capture_partition"}:
