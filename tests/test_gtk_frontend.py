@@ -115,16 +115,21 @@ class GTKFrontendStructureTests(unittest.TestCase):
             select_page.index("self._clear_page()"),
         )
 
-    def test_navigation_uses_compact_header_selector_without_sidebar(self):
+    def test_navigation_uses_four_workflow_cards_and_contextual_home_button(self):
         show = ast.get_source_segment(self.source, self.methods["_show_navigation"])
         present = ast.get_source_segment(self.source, self.methods["_present_content"])
         select = ast.get_source_segment(self.source, self.methods["_select_page"])
         self.assertNotIn("Adw.NavigationSplitView", self.source)
         self.assertNotIn("navigation-sidebar", self.source)
-        self.assertIn("Gtk.DropDown.new_from_strings(", show)
-        self.assertIn("self.navigation_dropdown.connect(\"notify::selected\", self._navigation_dropdown_changed)", show)
-        self.assertIn("header.pack_start(self.navigation_dropdown)", present)
-        self.assertIn("self.navigation_dropdown.set_selected(self.navigation_page_ids.index(page_id))", select)
+        self.assertNotIn("navigation_dropdown", self.source)
+        self.assertIn("Gtk.Grid()", select)
+        self.assertIn('("quick_clone", "clone_disk", "drive-harddisk")', select)
+        self.assertIn('("quick_create_image", "capture_disk", "drive-removable-media")', select)
+        self.assertIn('("quick_restore", "restore_disk", "document-revert")', select)
+        self.assertIn('("quick_recover_files", None, "folder-open")', select)
+        self.assertIn("self.home_button = Gtk.Button(", present)
+        self.assertIn('self.home_button.set_visible(hasattr(self, "navigation_page_ids")', present)
+        self.assertIn('self.home_button.set_visible(page_id != "overview")', select)
         self.assertIn("self.window_title.set_title(page_title)", select)
 
     def test_every_catalog_navigation_page_has_a_gtk_route(self):
@@ -140,14 +145,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(page_id=page_id):
                 self.assertIn(f'page_id == "{page_id}"', select)
 
-    def test_navigation_dropdown_updates_pages_without_recursive_selection(self):
-        changed = ast.get_source_segment(self.source, self.methods["_navigation_dropdown_changed"])
+    def test_home_button_returns_to_overview_without_exposing_other_pages(self):
+        present = ast.get_source_segment(self.source, self.methods["_present_content"])
         select = ast.get_source_segment(self.source, self.methods["_select_page"])
-        self.assertIn('getattr(self, "_navigation_selection_sync", False)', changed)
-        self.assertIn("self._select_page(None, self.navigation_page_ids[selected])", changed)
-        self.assertIn("self._navigation_selection_sync = True", select)
-        self.assertIn("self.navigation_dropdown.set_selected(self.navigation_page_ids.index(page_id))", select)
-        self.assertIn("finally:\n                self._navigation_selection_sync = False", select)
+        self.assertIn('self.home_button.connect("clicked", lambda _button: self._select_page(None, "overview"))', present)
+        self.assertIn('self._active_page = page_id', select)
+        self.assertIn('self.home_button.set_visible(page_id != "overview")', select)
+
     def test_continue_waits_for_saved_keyboard_layout_or_manual_choice(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
         welcome = ast.get_source_segment(self.source, self.methods["_show_welcome"])
