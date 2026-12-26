@@ -124,7 +124,7 @@ class MulticastRuntimeTests(unittest.TestCase):
                     
                     repository=repository,
                     firewall=Mock(),
-                    network_interface="enp1s0", age_identity_file="/pki/client.age",
+                    network_interface="enp1s0",
                 )
             self.assertTrue(result[0])
             restore.assert_called_once()
