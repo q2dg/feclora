@@ -406,7 +406,6 @@ def execute_unattended_restore_profile(
     *,
     consumption_ledger: str | os.PathLike[str],
     repository: str | os.PathLike[str] = "/home/feclora/images",
-    age_identity_file: str | os.PathLike[str] | None = None,
     operation_log_path: str | os.PathLike[str],
     inventory: dict[str, Any] | None = None,
     restore_function: Any | None = None,
@@ -440,8 +439,8 @@ def execute_unattended_restore_profile(
     expected_image_type = "partition" if profile.target_type == "partition" else "disk"
     if manifest.image_type != expected_image_type:
         raise RestoreProfileError(f"{profile.target_type} restore profile requires a matching {expected_image_type} image")
-    if age_identity_file is None and any(item.encryption == "age" for item in manifest.artifacts):
-        raise RestoreProfileError("this image requires an age identity supplied outside the profile")
+    if any(item.encryption == "age" for item in manifest.artifacts):
+        raise RestoreProfileError("unattended restore profiles cannot supply symmetric age passphrases")
     target_path = target["path"]
     selected_restore = restore_function or (
         restore_partition if profile.target_type == "partition" else restore_disk
@@ -464,7 +463,6 @@ def execute_unattended_restore_profile(
     ):
         restore_kwargs = {
             "confirmation": f"ERASE {target_path}",
-            "age_identity_file": age_identity_file,
             "progress_callback": progress_callback,
             "pre_write_callback": consume_before_write,
         }
@@ -495,10 +493,6 @@ def main(argv: list[str] | None = None) -> int:
         "--operation-log", default=os.environ.get("FECLORA_OPERATION_LOG"),
         help="Persistent JSONL operation journal path",
     )
-    parser.add_argument(
-        "--age-identity", default=os.environ.get("FECLORA_AGE_IDENTITY") or None,
-        help="Protected path to the age identity; never stored in the profile",
-    )
     args = parser.parse_args(argv)
     if not args.profile:
         parser.error("--profile or FECLORA_PROFILE is required")
@@ -512,7 +506,6 @@ def main(argv: list[str] | None = None) -> int:
             consumption_ledger=args.consumption_ledger,
             operation_log_path=args.operation_log,
             repository=args.repository,
-            age_identity_file=args.age_identity,
         )
     except (RestoreProfileError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"feclora-restore-profile: {exc}", file=sys.stderr)
