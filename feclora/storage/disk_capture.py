@@ -119,7 +119,6 @@ def capture_disk(
     available = executables or {}
     try:
         if age_passphrase is not None:
-            if age_passphrase is not None:
             preflight_image_security(age_executable=available.get("age"), age_passphrase=age_passphrase)
     except ImageSecurityError as exc:
         raise DiskCaptureError(f"image security preflight failed: {exc}") from exc
