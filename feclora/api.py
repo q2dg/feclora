@@ -2742,7 +2742,7 @@ def _provide_capture_passphrase(params: dict[str, Any]) -> dict[str, Any]:
             action in {"capture_disk", "capture_partition"}
             and definition["params"].get("encrypt_passphrase")
         ) or (
-            action in {"restore_disk", "restore_partition"}
+            action in {"restore_disk", "restore_partition", "extract_partition_image"}
             and definition["params"].get("decrypt_passphrase")
         )
         if not expects_passphrase or report["state"] not in {"queued", "preflight", "running"}:
