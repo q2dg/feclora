@@ -186,10 +186,8 @@ def _restore_qcow2_disk(
     if len(artifacts) != 1 or artifacts[0].format != "qcow2":
         raise DiskRestoreError("QCOW2 restore requires exactly one QCOW2 disk-image artifact")
     artifact = artifacts[0]
-    if artifact.compression != "none" or artifact.encryption != "none":
-        raise DiskRestoreError("QCOW2 disk artifacts cannot use separate compression or age encryption")
-    if age_passphrase is not None:
-        raise DiskRestoreError("QCOW2 disk artifacts do not accept an age passphrase")
+    if artifact.compression != "none":
+        raise DiskRestoreError("QCOW2 disk artifacts do not support separate compression")
     run = runner or subprocess.run
     with tempfile.TemporaryDirectory(prefix="feclora-qcow2-restore-") as temporary:
         required_bytes = artifact.size_bytes + manifest.source_size_bytes + 64 * 1024 * 1024
@@ -202,20 +200,20 @@ def _restore_qcow2_disk(
                 f"insufficient QCOW2 restore staging space: need {required_bytes} bytes, have {available_bytes}"
             )
         staged_source = os.path.join(temporary, "source.qcow2")
-        digest = hashlib.sha256()
         copied = 0
-        with _open_artifact(repository, artifact) as source, open(staged_source, "xb") as destination:
+        with _verified_artifact_stream(
+            repository, artifact, age_identity_file, (executables or {}).get("age"), age_passphrase,
+        ) as source, open(staged_source, "xb") as destination:
             while True:
                 chunk = source.read(1024 * 1024)
                 if not chunk:
                     break
                 destination.write(chunk)
-                digest.update(chunk)
                 copied += len(chunk)
             destination.flush()
             os.fsync(destination.fileno())
-        if copied != artifact.size_bytes or digest.hexdigest() != artifact.sha256:
-            raise DiskRestoreError("stored QCOW2 artifact size or SHA-256 does not match manifest")
+        if copied <= 0:
+            raise DiskRestoreError("verified QCOW2 artifact is empty")
 
         def qemu(argv: list[str]) -> Any:
             try:
