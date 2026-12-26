@@ -194,7 +194,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         )
         with patch("feclora.deployment.client_runtime.os.lstat", return_value=self.block_device), \
              patch("feclora.deployment.client_runtime.capture_disk") as capture:
-            with self.assertRaisesRegex(ClientImageRuntimeError, "passphrase is required when image encryption is enabled"):
+            with self.assertRaisesRegex(ClientImageRuntimeError, "valid coordinator age passphrase is required when image encryption is enabled"):
                 execute_client_image_job(
                     make_job("save"), tls, approval,
                     server_identity="URI:feclora-server", repository="/repo",
