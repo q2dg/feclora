@@ -77,7 +77,7 @@ msgstr "Xifratge amb destinataris"
 
 #. English source: One-time age passphrase (RAW disk only)
 msgid "cap_age_passphrase_hint"
-msgstr "Frase age d'un sol ús (només disc RAW)"
+msgstr "Frase age d'un sol ús per a aquesta captura"
 
 #. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
@@ -325,7 +325,7 @@ msgstr "Imatge de partició independent. El sistema de fitxers s'obrirà directa
 
 #. English source: Partclone bundle format.
 msgid "cap_format_bundle"
-msgstr "Paquet Partclone (RAW alternatiu)"
+msgstr "Partclone + manifest"
 
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
