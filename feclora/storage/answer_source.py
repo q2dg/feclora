@@ -147,6 +147,19 @@ def _record(token: str) -> dict[str, Any]:
     return value
 
 
+def _verify_registered_mount(record: dict[str, Any]) -> None:
+    try:
+        result = subprocess.run(
+            ["/usr/bin/findmnt", "-n", "-o", "SOURCE", "--target", record["mountpoint"]],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True, timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise AnswerSourceError(f"registered answer-source partition is no longer mounted: {exc}") from exc
+    source = result.stdout.strip().split("[", 1)[0]
+    if not source or os.path.realpath(source) != os.path.realpath(record["device"]):
+        raise AnswerSourceError("registered mountpoint no longer belongs to the selected partition")
+
+
 def join_local_answer(source_path: str, mount_token: str) -> dict[str, Any]:
     record = _record(mount_token)
     mountpoint = Path(record["mountpoint"])
@@ -158,6 +171,7 @@ def join_local_answer(source_path: str, mount_token: str) -> dict[str, Any]:
         resolved = candidate.resolve(strict=True)
         if os.path.commonpath((str(resolved_root), str(resolved))) != str(resolved_root):
             raise AnswerSourceError("selected answer file is outside the mounted partition")
+        _verify_registered_mount(record)
         info = os.lstat(candidate)
         if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode) or info.st_size > 64 * 1024:
             raise AnswerSourceError("selected answer must be a regular file no larger than 64 KiB")
