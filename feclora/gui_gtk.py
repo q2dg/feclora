@@ -360,8 +360,6 @@ class FecloraGTK:
             self.window_title.set_title(page_title)
         if page_id == "overview":
             self.page_description.set_text(self.tr("overview_description"))
-
-            self.page_description.set_text(self.tr("overview_description"))
             cards = Gtk.Grid()
             cards.set_column_spacing(16)
             cards.set_row_spacing(16)
