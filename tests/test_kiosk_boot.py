@@ -64,7 +64,7 @@ class KioskBootConfigurationTests(unittest.TestCase):
         self.assertIn('login=/usr/bin/bash --login', kickstart)
         self.assertNotIn('agetty', kickstart)
         self.assertNotIn('getty@tty2.service', kickstart)
-        self.assertIn("for vt in {3..63}:", kickstart)
+        self.assertIn("for vt in {3..63}; do", kickstart)
         self.assertIn('"kmsconvt@tty${vt}.service"', kickstart)
         self.assertIn('"getty@tty${vt}.service"', kickstart)
         self.assertIn('"autovt@tty${vt}.service"', kickstart)
