@@ -16,13 +16,22 @@ from feclora.storage.partition_layout import PartitionLayoutError, plan_proporti
 
 def valid_pxe_answer() -> dict[str, object]:
     return {
-        "schema_version": 2,
+        "schema_version": 1,
+        "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
         "operation": "restore",
         "image_id": "fedora-workstation",
+        "target_type": "disk",
+        "authorized_clients": ["52:54:00:12:34:56"],
+        "network_interface": "enp1s0",
+        "transport": "unicast",
+        "start_policy": "automatic",
+        "expected_clients": None,
+        "start_deadline": None,
         "repository_id": "nas-images",
-        "target": {"wwn": "0x5000abcd1234", "serial": None},
         "confirm_destructive": True,
-        "start": True,
+        "target_bindings": {
+            "52:54:00:12:34:56": {"wwn": "0x5000abcd1234", "serial": None},
+        },
     }
 
 
