@@ -3515,96 +3515,96 @@ msgstr ""
 msgid "workflow_unavailable"
 msgstr ""
 
-#: feclora/gui_gtk.py
+#. English source: Local answer file
 msgid "local_answer_source"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Select a partition containing the shared DeploymentJob JSON. It is mounted read-only only for this selection.
 msgid "local_answer_source_description"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: No partitions detected. Other Restore options remain available.
 msgid "local_answer_no_partitions"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Partition
 msgid "local_answer_partition"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Answer-file status
 msgid "local_answer_status"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Select a partition to browse for the shared answer file.
 msgid "local_answer_select_partition"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Browse for answer file
 msgid "local_answer_choose_file"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Choose answer file
 msgid "local_answer_action"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Mounting selected partition read-only…
 msgid "local_answer_mounting"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: The partition mount response was invalid.
 msgid "local_answer_mount_invalid"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Select shared DeploymentJob answer file
 msgid "local_answer_choose_title"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: JSON files
 msgid "local_answer_json_files"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: The selected file has no local path.
 msgid "local_answer_file_path_invalid"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Validating answer and joining shared deployment…
 msgid "local_answer_validating"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Joined shared DeploymentJob {job_id}.
 msgid "local_answer_joined"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Selection cancelled; Feclora released any mount it created.
 msgid "local_answer_cancelled"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Could not use local answer file:
 msgid "local_answer_error"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Open
 msgid "open"
 msgstr ""
 
 
-#: feclora/gui_gtk.py
+#. English source: Cancel
 msgid "cancel"
 msgstr ""
