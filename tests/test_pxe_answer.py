@@ -19,6 +19,7 @@ class PXEAnswerTests(unittest.TestCase):
             "start_policy": "automatic", "expected_clients": None,
             "start_deadline": None, "repository_id": "nas-images",
             "confirm_destructive": True,
+            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
             "target_bindings": {
                 "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
             },
@@ -35,6 +36,7 @@ class PXEAnswerTests(unittest.TestCase):
             "start_policy": "automatic", "expected_clients": None,
             "start_deadline": None, "repository_id": "nas-images",
             "confirm_destructive": True,
+            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
             "target_bindings": {
                 "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
             },
