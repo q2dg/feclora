@@ -222,7 +222,7 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 - Keep an auditable record of the answer-file identifier, digest and decision.
 - If the current backend cannot enforce a property, the UI must not claim it does.
 
-The existing schema-v1 PXE answer path covers coordinated remote restore, but it does not yet provide one common answer-file workflow for every local and remote restore case. The local restore-profile executor is not exposed by the operator wizard. Do not mark those unattended paths complete until answer-file retrieval, schema validation, target binding, one-shot/replay behavior and execution are integrated and tested.
+Unattended restoration uses an answer file hosted on the configured HTTP server. No local profile store or local profile executor exists. The HTTP answer path must validate schema, target binding and execution policy before destructive work.
 
 ## Gaps against the requested workflow set
 
