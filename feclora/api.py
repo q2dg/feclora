@@ -17,6 +17,8 @@ import ipaddress
 import os
 import platform
 import re
+import selectors
+import shlex
 import shutil
 import socket
 import stat
@@ -1259,6 +1261,51 @@ def _stop_pxe_services() -> dict[str, Any]:
 
 
 
+def _read_bounded_process_stdout(command: list[str], *, maximum: int, timeout: float = 20.0) -> bytes:
+    """Read at most maximum+1 bytes from a child process, with a hard deadline."""
+    try:
+        process = subprocess.Popen(
+            command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, close_fds=True,
+        )
+    except OSError as exc:
+        raise APIError(f"cannot start bounded remote answer download: {exc}") from exc
+    assert process.stdout is not None
+    output = bytearray()
+    deadline = time.monotonic() + timeout
+    selector = selectors.DefaultSelector()
+    try:
+        selector.register(process.stdout, selectors.EVENT_READ)
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not selector.select(remaining):
+                raise APIError("remote answer download timed out")
+            chunk = os.read(process.stdout.fileno(), min(8192, maximum + 1 - len(output)))
+            if not chunk:
+                break
+            output.extend(chunk)
+            if len(output) > maximum:
+                raise APIError(f"remote answer exceeds the {maximum}-byte size limit")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise APIError("remote answer download timed out")
+        try:
+            return_code = process.wait(timeout=remaining)
+        except subprocess.TimeoutExpired as exc:
+            raise APIError("remote answer download timed out") from exc
+        if return_code != 0:
+            raise APIError(f"remote answer download failed with SSH exit status {return_code}")
+        return bytes(output)
+    except Exception:
+        if process.poll() is None:
+            process.kill()
+        process.wait()
+        raise
+    finally:
+        selector.close()
+        process.stdout.close()
+
+
 def _read_pxe_answer_source(params: dict[str, Any]) -> bytes:
     """Read a bounded answer document from upload, HTTP(S), or a managed repository."""
     from urllib.parse import urlsplit
@@ -1360,41 +1407,34 @@ def _read_pxe_answer_source(params: dict[str, Any]) -> bytes:
                         finally:
                             os.close(fd)
 
-                    scp = shutil.which("scp")
-                    if not scp:
-                        raise APIError("OpenSSH scp is required for this source")
+                    ssh = shutil.which("ssh")
+                    if not ssh:
+                        raise APIError("OpenSSH client is required for this source")
                     key_bytes = read_ssh_material(repo.identity_file, "ssh-key", private=True)
                     known_hosts_bytes = read_ssh_material(repo.known_hosts_file, "known-hosts", private=False)
-                    with tempfile.TemporaryDirectory(prefix="feclora-pxe-scp-") as temporary:
+                    with tempfile.TemporaryDirectory(prefix="feclora-pxe-ssh-") as temporary:
                         temporary_root = Path(temporary)
                         key_path = temporary_root / "identity"
                         known_hosts_path = temporary_root / "known_hosts"
-                        output_path = temporary_root / "answer.json"
                         key_path.write_bytes(key_bytes)
                         known_hosts_path.write_bytes(known_hosts_bytes)
                         os.chmod(key_path, 0o600)
                         os.chmod(known_hosts_path, 0o600)
                         remote_file = f"{repo.remote_path.rstrip('/')}/{source_path}"
+                        remote_command = f"head -c {MAX_ANSWER_BYTES + 1} -- {shlex.quote(remote_file)}"
                         command = [
-                            scp, "-q", "-B", "-O", "-oBatchMode=yes",
+                            ssh, "-q", "-T", "-oBatchMode=yes",
                             "-oStrictHostKeyChecking=yes",
                             f"-oUserKnownHostsFile={known_hosts_path}",
                             "-oIdentitiesOnly=yes", "-oConnectTimeout=10",
-                            "-i", str(key_path), "-P", str(repo.port or 22),
-                            f"{repo.username}@{repo.host}:{remote_file}",
-                            str(output_path),
+                            "-i", str(key_path), "-p", str(repo.port or 22),
+                            f"{repo.username}@{repo.host}", remote_command,
                         ]
-                        result = subprocess.run(
-                            command, stdin=subprocess.DEVNULL, capture_output=True,
-                            check=False, timeout=20,
+                        raw = _read_bounded_process_stdout(
+                            command, maximum=MAX_ANSWER_BYTES, timeout=20.0,
                         )
-                        if result.returncode != 0:
-                            detail = result.stderr.decode("utf-8", errors="replace")[:512]
-                            raise APIError(f"SCP answer download failed: {detail or 'remote copy failed'}")
-                        info = output_path.lstat()
-                        if not stat.S_ISREG(info.st_mode) or not 1 <= info.st_size <= MAX_ANSWER_BYTES:
+                        if not raw:
                             raise APIError("SCP answer must be a regular file between 1 byte and 64 KiB")
-                        raw = output_path.read_bytes()
                 finally:
                     os.close(lease_fd)
             else:
