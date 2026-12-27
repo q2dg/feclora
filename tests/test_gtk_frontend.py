@@ -1016,7 +1016,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('refresh_row.set_activatable_widget(refresh)', history)
 
         start = self.source.index("    def _show_remote_jobs_page")
-        end = self.source.index("    def _show_restore_profiles_page", start)
+        end = self.source.index("    def _show_images_page", start)
         remote = self.source[start:end]
         for key in ("remote_job_definition", "remote_job_import_definition", "remote_job_deployment_service"):
             self.assertIn(f"self.tr('{key}')", remote)
@@ -1372,22 +1372,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("operation_id=operation_id", cancel)
 
 
-    def test_restore_profiles_use_libadwaita_preference_groups(self):
-        start = self.source.index("    def _show_restore_profiles_page")
-        end = self.source.index("    def _populate_profile_inventory", start)
-        page = self.source[start:end]
-        self.assertEqual(page.count("Adw.PreferencesGroup("), 3)
-        self.assertIn('title=self.tr("profile_source_target")', page)
-        self.assertIn('title=self.tr("profile_definition")', page)
-        self.assertIn('title=self.tr("profile_execution")', page)
-        self.assertIn("row.add_suffix(widget)", page)
-        self.assertIn("row.set_activatable_widget(widget)", page)
-        self.assertIn('self.profile_confirmation.set_placeholder_text(self.tr("profile_confirmation_hint"))', page)
-        self.assertIn("self.profile_cancel.set_sensitive(False)", page)
-        self.assertIn('"inventory"', page)
-        self.assertIn('"remote_repositories"', page)
-
-
     def test_operation_log_catalog_covers_three_locales(self):
         from feclora.ui_catalog import MESSAGES
         required = {"oplog_description", "oplog_status", "oplog_cancel_group",
@@ -1399,50 +1383,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
-
-    def test_restore_profile_callbacks_are_page_and_request_scoped(self):
-        page = self.source[self.source.index("    def _show_restore_profiles_page"):self.source.index("    def _populate_profile_inventory")]
-        load = ast.get_source_segment(self.source, self.methods["_load_restore_profiles_for_repository"])
-        create = ast.get_source_segment(self.source, self.methods["_create_restore_profile"])
-        accepted = ast.get_source_segment(self.source, self.methods["_restore_profile_operation_accepted"])
-        failed = ast.get_source_segment(self.source, self.methods["_profile_failed"])
-        self.assertIn("self._profile_page_generation = self._page_generation", page)
-        self.assertIn("page_generation == self._page_generation", page)
-        self.assertIn("page_generation == self._page_generation and generation == self._profile_repository_generation", load)
-        self.assertIn("request_generation", create)
-        self.assertIn('request_kind="create"', create)
-        execute = self.source[self.source.index("    def _execute_selected_restore_profile"):self.source.index("    def _restore_profile_operation_accepted")]
-        self.assertIn('request_kind="execute"', execute)
-        self.assertIn('request_kind == "create"', failed)
-        self.assertIn("request_is_current", accepted)
-        self.assertIn("self._latest_profile_operation_id = operation_id", accepted)
-        self.assertIn("page_generation != self._page_generation", failed)
-
-    def test_restore_profile_cancel_failure_reenables_retry(self):
-        failed = ast.get_source_segment(self.source, self.methods["_profile_failed"])
-        cancel = ast.get_source_segment(self.source, self.methods["_cancel_restore_profile_operation"])
-        self.assertIn("self.profile_cancel.set_sensitive(False)", cancel)
-        self.assertIn("operation_id is not None and hasattr(self, \"profile_cancel\")", failed)
-        self.assertIn("self.profile_cancel.set_sensitive(True)", failed)
-        self.assertIn("operation_id != getattr(self, \"profile_operation_id\", None)", failed)
-
-    def test_restore_profile_status_rejects_mismatched_operation_identity_and_retries(self):
-        status = ast.get_source_segment(self.source, self.methods["_show_restore_profile_operation_status"])
-        self.assertIn('status.get("operation_id") not in (None, operation_id)', status)
-        self.assertIn('self._profile_operation_errors[operation_id] = message', status)
-        self.assertIn('lambda: self._poll_restore_profile_operation(operation_id, page_generation)', status)
-        self.assertLess(status.index('status.get("operation_id") not in'), status.index('["status"] = status'))
-        self.assertIn('operation_id == getattr(self, "profile_operation_id", None)', status)
-
-    def test_restore_profile_status_polling_keeps_operation_identity(self):
-        poll = ast.get_source_segment(self.source, self.methods["_poll_restore_profile_operation"])
-        status = ast.get_source_segment(self.source, self.methods["_show_restore_profile_operation_status"])
-        page = self.source[self.source.index("    def _show_restore_profiles_page"):self.source.index("    def _populate_profile_inventory")]
-        self.assertIn('{"operation_id": operation_id}', poll)
-        self.assertIn("_show_restore_profile_operation_status(status, operation_id, page_generation)", poll)
-        self.assertIn("operation_id != getattr(self, \"profile_operation_id\", None)", status)
-        self.assertIn("_poll_restore_profile_operation(pending_operation_id, page_generation)", page)
-        self.assertIn('self._profile_operation_results.setdefault(operation_id, {})["status"] = status', status)
 
     def test_history_view_surfaces_inspection_errors(self):
         identifiers = ast.get_source_segment(self.source, self.methods["_inspection_error_identifiers"])
