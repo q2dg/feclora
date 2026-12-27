@@ -390,25 +390,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"status"', method)
         self.assertIn("_show_status", method)
 
-    def test_inventory_uses_real_inventory_api_and_semantic_hierarchical_rows(self):
-        method = ast.get_source_segment(self.source, self.methods["_refresh_inventory"])
-        self.assertIn('"inventory"', method)
+    def test_device_tree_flattening_is_recursive_for_active_workflows(self):
         flatten = ast.get_source_segment(self.source, self.methods["_flatten_devices"])
         self.assertIn('device.get("children")', flatten)
-        render = ast.get_source_segment(self.source, self.methods["_show_inventory"])
-        subtitle = ast.get_source_segment(self.source, self.methods["_inventory_device_subtitle"])
-        append = ast.get_source_segment(self.source, self.methods["_append_inventory_device"])
-        for field in ("type", "size_bytes", "model", "filesystem", "mountpoints"):
-            self.assertIn(field, subtitle)
-        self.assertIn("Adw.PreferencesGroup(", render)
-        self.assertIn("Adw.StatusPage(", render)
-        self.assertIn("Adw.ActionRow(", append)
-        self.assertIn("device.get(\"children\")", append)
-        self.assertIn("self._append_inventory_device(group, child, depth + 1)", append)
-        self.assertNotIn("Gtk.Grid(", render)
-        self.assertIn("_inventory_refresh_generation", method)
-        self.assertIn("page_generation == self._page_generation", method)
-        self.assertIn("generation != self._inventory_refresh_generation", render)
+        self.assertIn("FecloraGTK._flatten_devices(device.get(\"children\"))", flatten)
+        self.assertIn("return flattened", flatten)
 
     def test_disk_capture_uses_inventory_and_privileged_operation_api(self):
         populate = ast.get_source_segment(self.source, self.methods["_populate_capture_devices"])
@@ -2034,14 +2020,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
-    def test_system_and_inventory_dynamic_labels_use_translation_catalog(self):
+    def test_system_dynamic_labels_use_translation_catalog(self):
         status = self.source[self.source.index("    def _show_status"):self.source.index("    @staticmethod", self.source.index("    def _show_status"))]
-        inventory = self.source[self.source.index("    def _inventory_device_subtitle"):self.source.index("\ndef main()")]
         for key in ("sys_no_services", "sys_server_detail", "sys_client_detail",
                     "sys_no_details", "sys_no_services_or_certs"):
             self.assertIn(key, status)
-        for key in ("inv_type", "inv_size", "inv_model", "inv_filesystem", "inv_mounts"):
-            self.assertIn(key, inventory)
 
     def test_credential_removal_checks_repository_references_and_clears_confirmation(self):
         remove = ast.get_source_segment(self.source, self.methods["_remove_repository_credential"])
