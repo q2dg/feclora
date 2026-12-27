@@ -186,7 +186,6 @@ chroot "$TARGET_ROOT" /usr/sbin/restorecon -RF \
 install -m 0755 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-api" "$TARGET_ROOT/usr/libexec/feclora/feclora-api"
 chroot "$TARGET_ROOT" /usr/sbin/restorecon -F /usr/libexec/feclora/feclora-api
 install -d "$TARGET_ROOT/usr/local/libexec" "$TARGET_ROOT/etc/systemd/system"
-install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-restore-profile.service" "$TARGET_ROOT/etc/systemd/system/feclora-restore-profile.service"
 install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-pxe-answer.service" "$TARGET_ROOT/etc/systemd/system/feclora-pxe-answer.service"
 install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-recovery-boot.service" "$TARGET_ROOT/etc/systemd/system/feclora-recovery-boot.service"
 install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-deployment@.service" "$TARGET_ROOT/etc/systemd/system/feclora-deployment@.service"
