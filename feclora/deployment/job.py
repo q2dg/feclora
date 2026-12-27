@@ -66,6 +66,8 @@ _ALLOWED_FIELDS = {
     "post_action",
     "boot_method",
     "confirm_destructive",
+    "coordinator_address",
+    "coordinator_port",
 }
 
 
@@ -92,6 +94,8 @@ class DeploymentJob:
     post_action: str = "none"
     boot_method: str = "iso"
     confirm_destructive: bool = False
+    coordinator_address: str | None = None
+    coordinator_port: int | None = None
 
     @property
     def minimum_ready_clients(self) -> int:
@@ -108,7 +112,7 @@ class DeploymentJob:
             raise JobValidationError("Job document must be a JSON object")
         unknown = set(payload) - _ALLOWED_FIELDS
         missing = _ALLOWED_FIELDS - set(payload) - {
-            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive"
+            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive", "coordinator_address", "coordinator_port"
         }
         if unknown:
             raise JobValidationError(f"Unknown job fields: {', '.join(sorted(unknown))}")
@@ -129,6 +133,21 @@ class DeploymentJob:
         boot_method = payload.get("boot_method", "iso")
         if not isinstance(boot_method, str) or boot_method not in {"iso", "pxe"}:
             raise JobValidationError("boot_method must be iso or pxe")
+        coordinator_address = payload.get("coordinator_address")
+        coordinator_port = payload.get("coordinator_port")
+        if coordinator_address is not None or coordinator_port is not None:
+            if not isinstance(coordinator_address, str):
+                raise JobValidationError("coordinator_address must be an IPv4 address")
+            try:
+                coordinator_ip = ipaddress.ip_address(coordinator_address)
+            except ValueError as exc:
+                raise JobValidationError("coordinator_address must be an IPv4 address") from exc
+            if (coordinator_ip.version != 4 or coordinator_ip.is_unspecified
+                    or coordinator_ip.is_loopback or coordinator_ip.is_multicast):
+                raise JobValidationError("coordinator_address must be a usable unicast IPv4 address")
+            if (isinstance(coordinator_port, bool) or not isinstance(coordinator_port, int)
+                    or not 1024 <= coordinator_port <= 65535):
+                raise JobValidationError("coordinator_port must be between 1024 and 65535")
         confirm_destructive = payload.get("confirm_destructive", False)
         if not isinstance(confirm_destructive, bool):
             raise JobValidationError("confirm_destructive must be a boolean")
@@ -323,6 +342,8 @@ class DeploymentJob:
             post_action=post_action,
             boot_method=boot_method,
             confirm_destructive=confirm_destructive,
+            coordinator_address=coordinator_address,
+            coordinator_port=coordinator_port,
         )
 
     @classmethod
@@ -365,6 +386,9 @@ class DeploymentJob:
             document["boot_method"] = self.boot_method
         if self.confirm_destructive:
             document["confirm_destructive"] = True
+        if self.coordinator_address is not None:
+            document["coordinator_address"] = self.coordinator_address
+            document["coordinator_port"] = self.coordinator_port
         if self.target_bindings:
             document["target_bindings"] = {
                 mac: (
