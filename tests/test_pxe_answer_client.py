@@ -69,7 +69,7 @@ class PXEAnswerClientTests(unittest.TestCase):
             stable_url = "http://192.0.2.10:8080/unattended-answer.json"
             seen = []
             with patch(
-                "feclora.network.pxe_answer_client.load_client_runtime_config",
+                "feclora.deployment.runtime_config.load_client_runtime_config",
                 return_value=SimpleNamespace(mac_address="52:54:00:12:34:56"),
             ):
                 result = fetch_live_pxe_answer(
@@ -86,7 +86,7 @@ class PXEAnswerClientTests(unittest.TestCase):
             destination = Path(root) / "pxe" / "answer.json"
             seen = []
             with patch(
-                "feclora.network.pxe_answer_client.load_client_runtime_config",
+                "feclora.deployment.runtime_config.load_client_runtime_config",
                 return_value=SimpleNamespace(mac_address="52:54:00:12:34:56"),
             ):
                 result = fetch_live_pxe_answer(
