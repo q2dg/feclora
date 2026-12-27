@@ -46,6 +46,21 @@ class PXEAnswerTests(unittest.TestCase):
         self.assertEqual(result["transport"], "unicast")
         self.assertNotIn("boot_method", result)
 
+    def test_accepts_iso_boot_shared_automatic_multicast_restore_job(self):
+        answer = self.valid_answer()
+        second_mac = "52:54:00:12:34:57"
+        answer["authorized_clients"].append(second_mac)
+        answer["target_bindings"][second_mac] = {
+            "wwn": "wwn-client-2", "serial": None,
+        }
+        answer["transport"] = "multicast"
+        answer["multicast_group"] = "239.10.20.30"
+        answer["multicast_port"] = 9000
+        result = parse_pxe_answer(json.dumps(answer))
+        self.assertEqual(result["transport"], "multicast")
+        self.assertEqual(result["multicast_group"], "239.10.20.30")
+        self.assertEqual(result["multicast_port"], 9000)
+
     def test_accepts_valid_answer(self):
         result = validate_pxe_answer(self.valid_answer())
         self.assertEqual(result["image_id"], "fedora-workstation")
