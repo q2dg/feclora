@@ -69,7 +69,11 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
         if len(mountpoints) != 1:
             raise AnswerSourceError("selected partition has multiple mountpoints; choose an unambiguous partition")
         mountpoint = Path(mountpoints[0])
-        if not mountpoint.is_dir():
+        try:
+            mount_info = os.lstat(mountpoint)
+        except OSError as exc:
+            raise AnswerSourceError("existing partition mountpoint is unavailable") from exc
+        if stat.S_ISLNK(mount_info.st_mode) or not stat.S_ISDIR(mount_info.st_mode):
             raise AnswerSourceError("existing partition mountpoint is unavailable")
     else:
         _private_directory(ROOT)
