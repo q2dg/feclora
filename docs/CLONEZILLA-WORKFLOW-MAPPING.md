@@ -133,7 +133,7 @@ The retired standalone QCOW2 sidecar workflow is not part of the current
 application. Whole-disk QCOW2 images use the canonical manifest-backed image
 pipeline described in the [unified image architecture](IMAGE-ARCHITECTURE.html).
 
-Neither path currently performs guest adaptation. QCOW2 backing files,
+QCOW2 backing files,
 external data-file dependencies, outer compression and age encryption are
 rejected by the canonical QCOW2 image path.
 
