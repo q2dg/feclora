@@ -693,7 +693,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_language_selection_is_session_only_and_not_persisted(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
-        self.assertIn('self.language = session_preferences.get("language", "en")', init)
+        self.assertIn('self.language = boot_preferences.get("language", "en")', init)
         self.assertIn('Path("/run/feclora/session.json")', self.source)
         self.assertNotIn("_load_language", self.source)
         self.assertNotIn("_save_language", self.source)
@@ -798,14 +798,14 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_weston_restart_restores_live_language_and_keyboard_from_run(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
         self.assertIn('Path("/run/feclora/session.json")', self.source)
-        self.assertIn("_read_live_session_preferences()", init)
-        self.assertIn('self.language = session_preferences.get("language", "en")', init)
-        self.assertIn('self.keyboard_layout = session_preferences.get("layout", "us")', init)
+        self.assertIn("_read_boot_local_preferences()", init)
+        self.assertIn('self.language = boot_preferences.get("language", "en")', init)
+        self.assertIn('self.keyboard_layout = boot_preferences.get("layout", "us")', init)
         self.assertIn("info.st_uid != 0", self.source)
 
     def test_weston_restart_resumes_main_navigation_after_welcome_setup(self):
         init = ast.get_source_segment(self.source, self.methods["__init__"])
-        self.assertIn('if {"language", "layout"}.issubset(session_preferences):', init)
+        self.assertIn('if {"language", "layout"}.issubset(boot_preferences):', init)
         self.assertIn("self._show_navigation()", init)
         self.assertIn("self._show_welcome()", init)
         self.assertLess(init.index("self._show_navigation()"), init.index("self._show_welcome()"))
