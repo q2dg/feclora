@@ -11,7 +11,7 @@ claim that a workflow is available merely because it appears in this specificati
 
 1. Keep the mandatory first screen: interface language and keyboard layout.
 2. Keep the existing GTK4/libadwaita application and API, but do not use a persistent left navigation sidebar in the Live environment.
-3. Present three primary task families: Clone, Create image and Restore. QCOW2 is an output format within the ordinary disk-image creation flow, not a separate task.
+3. Present exactly four primary task families: Clone, Create image, Restore image and Extract files from image. QCOW2 is an output format within the ordinary disk-image creation flow, not a separate task.
 4. Use one progressive assistant with conditional fields, not one bespoke wizard
    per operation.
 5. Separate source, destination, transport, boot method and execution mode.
@@ -24,9 +24,7 @@ claim that a workflow is available merely because it appears in this specificati
 
 ## Existing integration baseline
 
-The requested workflows do not all enter through one screen yet. The current GTK integration is split across the local Operations form, the
-three-stage Remote Jobs builder and the Images browser. Administrative panels
-are not part of the operator interface.
+The four home-screen actions route into the existing local Operations form, Remote Jobs builder or Images browser. These remain task-specific views behind one navigation entry point; they are not yet one monolithic wizard. Server/PXE controls are contextual to remote deployment and are not a fifth home-screen action.
 The local Operations form now advances progressively through task selection,
 source/destination, operation-specific options and review/execution. The
 Remote Jobs builder retains its existing operation/client/review stages.
@@ -42,7 +40,7 @@ The main task screen exposes Live-to-Live clone and opens the remote clone opera
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
 | Remote disk/partition restore to one or multiple Live nodes | Implemented through one coordinated job using unicast or multicast | Per-client target selection/binding and readiness remain mandatory; multicast is UDPcast restore-only; transport is independent of ISO/PXE boot |
 | Unattended remote disk/partition restore | Backend supports schema-v1 shared HTTP answer documents and coordinated disk/partition restore | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding. PXE service lifecycle and answer publication/revocation are exposed contextually in the GTK Server/PXE controls; unattended answers use only the shared schema-v1 DeploymentJob |
-| Unattended local restore | Backend profile model/executor support single-use disk and partition restore; the HTTP answer-file import and guided Restore assistant path are not implemented | Profile management is not exposed in current GTK navigation; profiles bind parent disk WWN/serial plus PARTUUID and require an existing destination partition |
+| Local answer-file selection | Implemented from Restore: select a detected partition, mount it read-only only if needed, choose the shared DeploymentJob JSON, validate it and join the coordinated job | This is not a local restore profile and does not persist across reboot; only mounts created by this flow are released by Feclora |
 | Recover selected files from an image | Images page uses the read-only browser for current whole-disk QCOW2/Partclone images and partition Partclone/RAW images | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
 | Optional image encryption | The operator explicitly enables age encryption per capture; when disabled, artifacts remain unencrypted and no phrase is requested | Disk QCOW2 and Partclone bundles, partition Partclone/RAW, LVM, Stratis and Btrfs streams support the opt-in envelope. Every encrypted consumer uses an explicitly supplied one-time symmetric passphrase through the operation-scoped handoff. Recipient identities are not supported. See IMAGE-ENCRYPTION.md |
 
@@ -67,7 +65,7 @@ The four task families should branch as follows:
 - **Clone:** partition or disk → local or Live-to-Live → source → one or multiple local targets / one remote peer → network preflight when remote → review → copy.
 - **Create image:** partition or disk → source → local partition-backed repository or remote SSH/NFS/SMB repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify.
 - **Restore image:** local or remote source repository → partition or disk image → local target / one Live node / multiple Live nodes → Live or PXE boot for remote targets → interactive or unattended answer-file mode → network preflight when required → per-target review → restore.
-- **Extract files:** local or remote repository → image → partition → read-only browser → selected files → local extraction destination.
+- **Extract files:** local or supported remote repository → image → partition → read-only browser → selected files → local extraction destination. The browser does not expose arbitrary filesystem mounting or unsupported LVM/LUKS/multi-device Btrfs mappings.
 
 For static IPv4, use address and CIDR prefix (equivalent to a subnet mask),
 gateway and DNS. Keep DHCP as the default. Do not show the network stage for
@@ -209,7 +207,7 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 
 ## Unattended restore security contract
 
-- Accept an HTTP answer-file URL for PXE restore, not arbitrary shell commands. The PXE HTTP service deliberately does not offer HTTPS or TLS client authentication.
+- For PXE unattended restore, publish a job-scoped HTTP answer and iPXE boot entry. The default `boot.ipxe` remains interactive; a client enters unattended mode only when its PXE boot configuration explicitly chains the published `unattended-answer.ipxe` URL. The PXE HTTP service deliberately does not offer HTTPS or TLS client authentication.
 - Validate the shared schema version, job UUID, operation, repository ID,
   authorized Client MAC and stable target binding before starting.
 - Bind the answer file to the intended image, target identity and operation.
@@ -222,15 +220,16 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 - Keep an auditable record of the answer-file identifier, digest and decision.
 - If the current backend cannot enforce a property, the UI must not claim it does.
 
-Unattended restoration uses an answer file hosted on the configured HTTP server. No local profile store or local profile executor exists. The HTTP answer path must validate schema, target binding and execution policy before destructive work.
+Unattended restoration uses the shared schema-v1 DeploymentJob answer. It can be downloaded from the coordinator over HTTP or explicitly selected from a local partition/USB device; the latter does not create or store a local profile. Both paths validate the same schema, coordinator endpoint, authorized client and stable target binding before joining the coordinated job.
 
 ## Gaps against the requested workflow set
 
 The following are real integration gaps, not reasons to add a parallel engine:
 
 - The local repository manager discovers only partitions that are already mounted. The operator assistant does not yet select and mount a destination partition as a local image repository.
-- Remote unattended restore uses the shared schema-v1 DeploymentJob, but answer-file URL selection/publication and the Live/PXE choice are not integrated as one guided Restore flow. PXE publication is currently reached through contextual Server/PXE controls.
+- Remote unattended restore uses the shared schema-v1 DeploymentJob. The local partition/USB answer-file selection is integrated in Restore; HTTP answer publication and the PXE boot-entry URL remain contextual to Remote Jobs/Server/PXE controls rather than one guided end-to-end Restore flow.
 - The current shared PXE answer is HTTP-only and deliberately has no TLS client authentication. The later Client/Server control channel has its own TLS behavior; do not conflate the two.
+- HTTP/HTTPS image repositories and WebDAV/WebDAVS image repositories are not implemented. Current remote image repositories are SSHFS, NFS, SMB/CIFS and S3-compatible storage; PXE's HTTP service currently publishes boot assets and answer files, not a proxy for remote image payloads.
 - Age passphrases are collected separately and passed through an operation-scoped volatile handoff; never put them in the HTTP answer JSON.
 
 Keep each gap unavailable in the UI until its HTTP answer-file backend contract is connected and covered by tests.
@@ -262,7 +261,7 @@ first have an explicit backend/API schema.
 4. Completed: Create image uses the canonical manifest-backed QCOW2 path; optional symmetric age encryption is supported by QCOW2 capture, restore and verification through the common artifact pipeline.
 5. Keep all image representations on the same operation-scoped age passphrase path; do not introduce recipient identities or a QCOW2-specific encryption mechanism.
 6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. The HTTP answer-file path supports unattended disk restore; the PXE answer publisher is reachable through contextual Server/PXE controls rather than the Restore assistant.
-7. Do not expose image browsing or file extraction; Feclora restores images at block level.
+7. Expose read-only image browsing and selected-file extraction as the fourth task; keep it separate from block-level image restoration.
 8. Completed for the current operator paths: `network_devices` exposes non-loopback links without requiring an IPv4 address; compatible inactive/unbound profiles are selectable. The local network setup component is shown in Remote Jobs and conditionally in Operations/Images for remote or S3 repositories. Each Live configures itself; the coordinator cannot reconfigure a peer.
 9. Completed in software: automated tests cover interface/profile discovery, DHCP/static validation, rollback handling, remote readiness, multicast interface checks and receive-probe gating. Real ISO, firmware, hardware and multi-host network acceptance remains owner-run.
 
