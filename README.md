@@ -38,8 +38,10 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 - Optional image encryption uses age symmetric passphrases only. Recipient
   inventories, identity files and compatibility with older recipient-encrypted
   images are intentionally unsupported. Disk, partition, LVM, Stratis and
-  Btrfs image paths use the operation-scoped passphrase handoff; proportional
-  and unattended restore profiles reject encrypted images. See
+  Btrfs image paths use the operation-scoped passphrase handoff. Proportional
+  whole-disk restore does not yet support age-encrypted images; PXE answer JSON
+  never carries passphrases, which are delivered separately through the
+  authenticated Client/Server control channel when required. See
   [image-encryption status](docs/IMAGE-ENCRYPTION.md). Artifact integrity
   metadata uses SHA-256.
 
