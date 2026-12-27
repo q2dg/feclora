@@ -141,12 +141,13 @@ PXE Server does not connect to, proxy or receive data from these repositories.
 - [x] PXE boots the same Fedora Live kernel, initramfs and squashfs as the ISO.
 - [x] Explicit PXE/iPXE unattended handoff downloads the bounded, validated Caddy answer; generic ISO boot remains interactive.
 - [x] Explicit PXE unattended handoff uses the shared Live answer-fetch service and parser; DHCP option 224 is not an implicit ISO restore command.
+- [x] Persist the coordinator IPv4 address and control port in automatic DeploymentJobs and use those values when a Client joins.
+- [ ] Integrate the operator-selected USB/partition answer-file flow in Restore, including temporary read-only mounting and ownership-aware unmount on cancellation.
 - [x] Whole-disk restore resolves WWN/serial, rechecks the target before writing
       and uses Feclora's verified disk restore engine.
 - [x] Partition restore resolves parent WWN/serial plus PARTUUID, rejects
       ambiguous/missing partitions, rechecks both identities before writing
       and uses the existing verified partition restore engine.
-- [x] Keep generic ISO boot interactive; only an explicit PXE unattended handoff downloads an answer.
 - [ ] Validate explicit iPXE answer handoff on physical BIOS/UEFI clients and verify that generic ISO boots remain interactive.
 - [x] Resolve answer repository IDs through the normal SSHFS, NFS, SMB/CIFS
       and S3 repository managers, without adding a second credential system.
