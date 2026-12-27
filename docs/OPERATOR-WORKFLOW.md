@@ -230,6 +230,7 @@ The following are real integration gaps, not reasons to add a parallel engine:
 - Remote unattended restore uses the shared schema-v1 DeploymentJob, but answer-file URL selection/publication and the Live/PXE choice are not integrated as one guided Restore flow. PXE publication is currently reached through contextual Server/PXE controls.
 - The current shared PXE answer is HTTP-only and deliberately has no TLS client authentication. The later Client/Server control channel has its own TLS behavior; do not conflate the two.
 - Individual-file recovery is currently capped at 16 MiB per file because the GTK/API path returns a bounded payload rather than streaming to the selected destination. Do not raise the in-memory limit; implement streamed extraction with a temporary destination file, progress and atomic completion.
+- Local unattended restore profiles reject age-encrypted images. The common Restore assistant must collect the passphrase separately from the answer file and pass it through an operation-scoped volatile handoff; remote Clients may receive it only over the authenticated control channel after the HTTP-only PXE answer. Never put it in answer JSON.
 
 Keep each gap unavailable in the UI until its existing backend contract is connected and covered by tests. In particular, do not claim every restore path has unattended execution merely because one remote PXE path and a separate local profile executor exist.
 
