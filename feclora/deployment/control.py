@@ -1360,8 +1360,6 @@ def inspect_deployment_job(
         raise DeploymentControlError("client MAC address is required")
     if not isinstance(job_id, str) or not job_id or len(job_id) > 64:
         raise DeploymentControlError("deployment job UUID is required")
-    if not isinstance(image_encrypt, bool):
-        raise DeploymentControlError("image_encrypt must be a boolean")
     tls_socket = connect_tls(
         tls_context, host, port, expected_peer_identity=expected_server_identity,
         timeout=timeout, io_timeout=timeout, source_address=source_address,
@@ -1407,6 +1405,8 @@ def join_deployment(
         raise DeploymentControlError("client MAC address is required")
     if not isinstance(job_id, str) or not job_id or len(job_id) > 64:
         raise DeploymentControlError("deployment job UUID is required")
+    if not isinstance(image_encrypt, bool):
+        raise DeploymentControlError("image_encrypt must be a boolean")
     tls_socket = connect_tls(
         tls_context, host, port, expected_peer_identity=expected_server_identity,
         timeout=15, io_timeout=timeout, source_address=source_address,
