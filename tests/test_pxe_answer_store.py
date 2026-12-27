@@ -20,10 +20,16 @@ class PXEAnswerStoreTests(unittest.TestCase):
 
     def answer(self):
         return json.dumps({
-            "schema_version": 2, "operation": "restore",
-            "image_id": "fedora", "repository_id": "nas-images",
-            "target": {"wwn": "0x5000abcd", "serial": None},
-            "confirm_destructive": True, "start": True,
+            "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
+            "image_id": "fedora", "target_type": "disk",
+            "authorized_clients": ["52:54:00:12:34:56"],
+            "network_interface": "auto", "transport": "unicast",
+            "start_policy": "automatic", "expected_clients": None,
+            "start_deadline": None, "repository_id": "nas-images",
+            "boot_method": "pxe", "confirm_destructive": True,
+            "target_bindings": {
+                "52:54:00:12:34:56": {"wwn": "0x5000abcd", "serial": None},
+            },
         }).encode()
 
     def test_publishes_answer_atomically_and_revokes_it(self):
