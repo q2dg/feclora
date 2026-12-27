@@ -1,3 +1,4 @@
+import json
 import os
 import stat
 import tempfile
@@ -439,15 +440,30 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         service.control = Control()
         manager = mock.Mock()
         manager.acquire_usage_lock.return_value = lease_fd
-        manager.resolve.return_value = "/mnt/feclora/images"
 
-        with mock.patch(
-            "feclora.storage.repository_manager.RemoteRepositoryManager",
-            return_value=manager,
-        ), mock.patch(
-            "feclora.deployment.service.recover_stale_runtime_artifacts",
-        ):
-            service.run()
+        with tempfile.TemporaryDirectory() as repository:
+            manifest = {
+                "schema_version": 1, "image_id": "image-1", "image_type": "partition",
+                "source_size_bytes": 4096, "logical_sector_size": 512,
+                "partition_table": "none",
+                "artifacts": [{
+                    "filename": "partition.img", "role": "partition-image",
+                    "format": "partclone", "compression": "none",
+                    "size_bytes": 4096, "sha256": "a" * 64,
+                    "partition_id": "1", "filesystem": "ext4",
+                }],
+            }
+            Path(repository, "image-1.manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8",
+            )
+            manager.resolve.return_value = repository
+            with mock.patch(
+                "feclora.storage.repository_manager.RemoteRepositoryManager",
+                return_value=manager,
+            ), mock.patch(
+                "feclora.deployment.service.recover_stale_runtime_artifacts",
+            ):
+                service.run()
 
         manager.acquire_usage_lock.assert_called_once_with("images")
         manager.resolve.assert_called_once_with("images", write=False)
