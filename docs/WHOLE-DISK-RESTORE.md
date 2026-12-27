@@ -31,7 +31,7 @@ When age encryption was explicitly selected during capture, RAW and QCOW2 artifa
   not rely on a transient `/dev/sdX` name alone.
 - The destination must be at least as large as the source image and use the
   same logical sector size.
-- Enter the operation's secret phrase for every image. Decryption is staged in a private Live temporary directory; there is no identity-file or recipient fallback.
+- Enter the operation's symmetric age passphrase only when the manifest identifies encrypted artifacts. Unencrypted images require no passphrase. Decryption is staged in a private Live temporary directory; there is no identity-file or recipient fallback.
 - For QCOW2, ensure `qemu-img` is installed and the temporary filesystem has
   at least the stored artifact size plus the virtual disk size and 64 MiB free.
 
@@ -83,8 +83,7 @@ files, external data files and encrypted QCOW2 images, runs `qemu-img check`,
 then converts the image to a private RAW staging file with `qemu-img convert`.
 The staged RAW image is passed to the normal restore path. The QCOW2 staging
 area therefore needs room for the stored artifact, the full virtual disk and
-64 MiB of overhead. QCOW2 does not use the RAW path's separate compression or
-age-encryption handling.
+64 MiB of overhead. QCOW2 does not use separate compression. Optional age encryption is applied to the stored QCOW2 artifact through the same symmetric envelope as RAW and Partclone payloads.
 
 The image manifest records byte count and SHA-256, but is not digitally
 signed. Integrity checking detects accidental or unauthorized changes to
