@@ -65,8 +65,8 @@ class AnswerSourceMountTests(unittest.TestCase):
         with patch.object(source, "collect_inventory", return_value=self.inventory()), patch.object(
             source.subprocess, "run",
             side_effect=[
-                SimpleNamespace(stdout=" /dev/sdb1 ro,nosuid,nodev,noexec\n"),
-                SimpleNamespace(stdout="/dev/sdb1\n"),
+                SimpleNamespace(stdout=""),
+                SimpleNamespace(stdout="/dev/sdb1 ro,nosuid,nodev,noexec\n"),
                 SimpleNamespace(stdout="/dev/sdb1\n"),
                 SimpleNamespace(stdout=""),
             ],
