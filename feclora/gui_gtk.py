@@ -32,7 +32,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk, GLib
 
 from feclora.gtk_api import GtkAPIClient
-from feclora.ui_catalog import CLIENT_JOB_COMPRESSION, KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
+from feclora.ui_catalog import KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
 from feclora.operation_catalog import CAPTURE_OPERATIONS
 from feclora.operation_families import OPERATION_FAMILIES, family_for_operation, operations_for_family
 from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility, validate_restore_target_compatibility
@@ -136,10 +136,6 @@ class FecloraGTK:
         message = f"{self.tr('apply_error')} {error}"
         if hasattr(self, "status"):
             self.status.set_text(message)
-        if hasattr(self, "status_summary"):
-            self.status_summary.set_text(message)
-        if hasattr(self, "inventory_summary"):
-            self.inventory_summary.set_text(message)
         if hasattr(self, "toast_overlay"):
             self.toast_overlay.add_toast(Adw.Toast.new(message))
 
