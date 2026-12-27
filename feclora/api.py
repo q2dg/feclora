@@ -3493,6 +3493,16 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         config = load_server_runtime_config(config_path)
     except RuntimeConfigError as exc:
         raise APIError(f"configure the Feclora Server before creating jobs: {exc}") from exc
+    if job.start_policy == "automatic":
+        # Persist the coordinator endpoint in the shared answer so Clients
+        # can join from HTTP or removable media without inferring it from a URL.
+        job_data = job.to_dict()
+        job_data["coordinator_address"] = config.bind_address
+        job_data["coordinator_port"] = config.port
+        try:
+            job = DeploymentJob.from_dict(job_data)
+        except JobValidationError as exc:
+            raise APIError(f"configured Server endpoint cannot be embedded in the DeploymentJob: {exc}") from exc
     if job.boot_method == "pxe" and job.network_interface == "auto":
         # PXE Live retains DHCP on each Client; the Server interface is resolved
         # from its configured bind address by DeploymentService.
