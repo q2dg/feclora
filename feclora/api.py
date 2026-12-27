@@ -3981,6 +3981,29 @@ def dispatch(request: Any) -> dict[str, Any]:
         if params:
             raise APIError("inventory does not accept parameters")
         return collect_inventory()
+    if action in {"list_answer_partitions", "mount_answer_partition", "join_local_answer", "unmount_answer_partition"}:
+        from feclora.storage.answer_source import (
+            AnswerSourceError, list_answer_partitions, mount_answer_partition,
+            join_local_answer, unmount_answer_partition,
+        )
+        try:
+            if action == "list_answer_partitions":
+                if params:
+                    raise APIError("list_answer_partitions does not accept parameters")
+                return list_answer_partitions()
+            if action == "mount_answer_partition":
+                if set(params) != {"device_path"}:
+                    raise APIError("mount_answer_partition requires exactly device_path")
+                return mount_answer_partition(params["device_path"])
+            if action == "join_local_answer":
+                if set(params) != {"source_path", "mount_token"}:
+                    raise APIError("join_local_answer requires source_path and mount_token")
+                return join_local_answer(params["source_path"], params["mount_token"])
+            if set(params) != {"mount_token"}:
+                raise APIError("unmount_answer_partition requires exactly mount_token")
+            return unmount_answer_partition(params["mount_token"])
+        except AnswerSourceError as exc:
+            raise APIError(str(exc)) from exc
     if action == "client_target_binding":
         return _client_target_binding(params)
     if action == "images":
