@@ -224,7 +224,7 @@ def _device_lock_fds(params: dict[str, Any]) -> list[int]:
 def _safe_operation_result(action: str, result: dict[str, Any]) -> dict[str, Any]:
     """Keep only bounded, typed engine results in the durable operation journal."""
     allowed = {
-        "profile_id", "image_id", "image_type", "image_format", "source_image_id", "target",
+        "image_id", "image_type", "image_format", "source_image_id", "target",
         "source", "target_directory", "send_mode", "bytes_copied", "verified",
         "encrypted", "compression", "encryption", "artifact_count", "repository_path",
         "output_path", "restored_size_bytes", "source_size_bytes", "filesystem_plan",
