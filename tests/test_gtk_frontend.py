@@ -117,6 +117,21 @@ class GTKFrontendStructureTests(unittest.TestCase):
             select_page.index("self._clear_page()"),
         )
 
+    def test_page_dispatch_contains_only_active_workflows_and_contextual_server(self):
+        select = self.methods["_select_page"]
+        routed_ids = {
+            node.comparators[0].value
+            for node in ast.walk(select)
+            if isinstance(node, ast.Compare)
+            and isinstance(node.left, ast.Name)
+            and node.left.id == "page_id"
+            and len(node.comparators) == 1
+            and isinstance(node.comparators[0], ast.Constant)
+            and isinstance(node.comparators[0].value, str)
+        }
+        self.assertEqual(routed_ids, {"overview", "images", "remote-jobs", "operations", "server"})
+
+
     def test_navigation_uses_four_workflow_cards_and_contextual_home_button(self):
         show = ast.get_source_segment(self.source, self.methods["_show_navigation"])
         present = ast.get_source_segment(self.source, self.methods["_present_content"])
@@ -1478,7 +1493,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
     def test_overview_exposes_four_primary_workflows_and_clone_page_exposes_remote_clone(self):
-        overview = self.source[self.source.index('        if page_id == "overview":'):self.source.index('        elif page_id == "inventory":')]
+        overview = self.source[self.source.index('        if page_id == "overview":'):self.source.index('        elif page_id == "images":')]
         operations = self.source[self.source.index('        elif page_id == "operations":'):self.source.index('    def ', self.source.index('        elif page_id == "operations":'))]
         self.assertNotIn("_open_remote_clone_workflow", overview)
         self.assertIn("_open_remote_clone_workflow", self.source)
