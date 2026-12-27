@@ -4056,12 +4056,13 @@ def _execute_restore_profile_operation(params: dict[str, Any]) -> dict[str, Any]
         if profile.profile_id != profile_id:
             raise APIError("restore profile identifier does not match its filename")
         inventory = collect_inventory()
-        matches = [
-            item for item in inventory.get("devices", [])
-            if isinstance(item, dict) and item.get("type") == "disk" and profile.target.matches(item)
-        ]
-        if len(matches) != 1 or matches[0].get("path") != target_path:
-            raise APIError("selected target path does not uniquely match the profile WWN/serial authorization")
+        from feclora.storage.profile_executor import _matching_target
+        try:
+            matched_target = _matching_target(profile, inventory)
+        except RestoreProfileError as exc:
+            raise APIError(f"selected restore profile target is unavailable: {exc}") from exc
+        if matched_target.get("path") != target_path:
+            raise APIError("selected target path does not match the profile's stable device identity")
         audit = repository / ".feclora" / "restore-audit"
         try:
             audit.mkdir(mode=0o700)
