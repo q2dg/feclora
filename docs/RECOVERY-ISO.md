@@ -35,10 +35,11 @@ selected local or mounted filesystem repository. S3 object repositories are
 not supported as the output destination.
 
 The embedded answer contains no repository credentials, passwords, age
-passphrases, private keys or arbitrary commands. If the selected image is
-age-encrypted, the corresponding decryption identity must be provisioned
-separately on the recovery Live environment. Never place that identity on the
-ISO.
+passphrases, private keys or arbitrary commands. The boot-time unattended
+recovery executor deliberately rejects age-encrypted images because it has no
+interactive passphrase handoff. Use an unencrypted whole-disk image for this
+automatic recovery-ISO workflow; do not provision age identities or recipient
+keys.
 
 **Runtime implementation:** the Live image installs and enables
 `feclora-recovery-boot.service`. At boot it looks for exactly one mounted
@@ -46,10 +47,9 @@ recovery payload in the supported Live-media mount locations, validates the
 embedded answer and whole-disk manifest, resolves the destination by WWN
 and/or serial, and calls the shared restore engine. The destination identity
 is resolved again immediately before the first write. Missing media payloads
-are a no-op; ambiguous media, malformed metadata, an unmatched target, or a
-restore error fail closed. Age-encrypted images require a separately
-provisioned Live client identity in the protected client runtime configuration;
-the identity is never embedded in the ISO.
+are a no-op; ambiguous media, malformed metadata, an unmatched target, an
+age-encrypted artifact or a restore error fail closed. This unattended path
+accepts only unencrypted image artifacts.
 
 This is software integration, not proof of firmware compatibility. The
 repository must still pass automated tests and an operator must validate BIOS
@@ -196,7 +196,7 @@ virtual machines before any production use:
    destination's WWN/serial matches exactly and all capacity, sector-size and
    destructive-operation checks pass.
 6. Confirm that a mismatched identity, missing selector, corrupt artifact,
-   wrong decryption identity, insufficient target capacity or cancelled
+   an age-encrypted artifact, insufficient target capacity or cancelled
    operation fails closed without writing to a disk.
 7. On disposable media only, verify the restore result by read-back before
    allowing any configured final action.
