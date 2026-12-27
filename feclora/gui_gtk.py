@@ -728,36 +728,6 @@ class FecloraGTK:
     def _history_failed(self, error: Exception) -> None:
         self.history_summary.set_text(self.tr("history_query_failed") + " " + str(error))
 
-    def _show_system_page(self) -> None:
-        self.page_description.set_text(self.tr("system_description"))
-        system_group = Adw.PreferencesGroup(
-            title=self.tr("system_status"),
-            description=self.tr("system_read_only"),
-        )
-        self.status_summary = Gtk.Label(label=self.tr("querying_system"), xalign=0)
-        self.status_summary.set_wrap(True)
-        self.status_summary.set_selectable(True)
-        self.status_summary.set_max_width_chars(72)
-        status_row = Adw.ActionRow(title=self.tr("system_summary"))
-        status_row.set_subtitle(self.tr("host_platform_services_certificates"))
-        status_row.add_suffix(self.status_summary)
-        system_group.add(status_row)
-        refresh = Gtk.Button(label=self.tr("refresh"))
-        refresh.set_valign(Gtk.Align.CENTER)
-        refresh.connect("clicked", self._refresh_status)
-        refresh_row = Adw.ActionRow(title=self.tr("refresh_status"))
-        refresh_row.set_subtitle(self.tr("query_current_status"))
-        refresh_row.add_suffix(refresh)
-        refresh_row.set_activatable_widget(refresh)
-        system_group.add(refresh_row)
-        self.page_body.append(system_group)
-        self.system_details_group = Adw.PreferencesGroup(
-            title=self.tr("system_details"),
-            description=self.tr("system_details_description"),
-        )
-        self.page_body.append(self.system_details_group)
-        self._refresh_status(None)
-
     def _show_server_status_page(self) -> None:
         self._server_status_page_generation = getattr(self, "_server_status_page_generation", 0) + 1
         self._server_window_page_generation = self._page_generation
@@ -6157,73 +6127,6 @@ class FecloraGTK:
         self.capture_start.set_sensitive(True)
         self.capture_cancel.set_sensitive(False)
 
-    def _refresh_status(self, _button: Gtk.Button | None) -> None:
-        self._status_refresh_generation = getattr(self, "_status_refresh_generation", 0) + 1
-        generation = self._status_refresh_generation
-        page_generation = self._page_generation
-        if hasattr(self, "status_summary"):
-            self.status_summary.set_text(self.tr("sys_querying"))
-        if hasattr(self, "overview_configuration"):
-            self.overview_configuration.set_text(self.tr("sys_querying_configuration"))
-        if hasattr(self, "overview_services"):
-            self.overview_services.set_text(self.tr("sys_querying_services"))
-        self.api.submit(
-            "status",
-            on_success=lambda status: self._show_status(status, generation, page_generation)
-            if generation == self._status_refresh_generation and page_generation == self._page_generation else None,
-            on_error=lambda error: self._show_error(error)
-            if generation == self._status_refresh_generation and page_generation == self._page_generation else None,
-        )
-
-    def _show_status(
-        self, status: dict[str, Any], generation: int | None = None, page_generation: int | None = None
-    ) -> None:
-        if generation is not None and generation != self._status_refresh_generation:
-            return
-        if page_generation is not None and page_generation != self._page_generation:
-            return
-        if not hasattr(self, "status_summary"):
-            return
-        self.status_summary.set_text(
-            f"{status.get('hostname', '—')}\n{status.get('platform', '—')}"
-        )
-        if hasattr(self, "overview_configuration"):
-            self.overview_configuration.set_text(
-                f"{self.tr('sys_server_configured') if status.get('server_configured') else self.tr('sys_server_not_configured')}\n"
-                f"{self.tr('sys_client_configured') if status.get('client_configured') else self.tr('sys_client_not_configured')}"
-            )
-        if hasattr(self, "overview_services"):
-            services = status.get("services") or {}
-            self.overview_services.set_text(
-                "\n".join(f"{name}: {state}" for name, state in services.items())
-                or self.tr("sys_no_services")
-            )
-        if hasattr(self, "system_details_group"):
-            while child := self.system_details_group.get_first_child():
-                self.system_details_group.remove(child)
-            components = [
-                (self.tr("sys_server_detail"), self.tr("sys_yes") if status.get("server_configured") else self.tr("sys_no")),
-                (self.tr("sys_client_detail"), self.tr("sys_yes") if status.get("client_configured") else self.tr("sys_no")),
-            ]
-            components.extend(
-                (f"{self.tr('sys_service_prefix')} {name}", str(state or "—"))
-                for name, state in (status.get("services") or {}).items()
-            )
-            components.extend(
-                (f"{self.tr('sys_certificate_prefix')} {item.get('role', '')}", str(item.get("status") or "—"))
-                for item in status.get("certificate_status") or []
-                if isinstance(item, dict)
-            )
-            if not components:
-                self.system_details_group.add(Adw.ActionRow(
-                    title=self.tr("sys_no_details"),
-                    subtitle=self.tr("sys_no_services_or_certs"),
-                ))
-            for name, value in components:
-                row = Adw.ActionRow(title=name, subtitle=value)
-                self.system_details_group.add(row)
-
-    @staticmethod
     def _flatten_devices(devices: Any) -> list[dict[str, Any]]:
         if not isinstance(devices, list):
             return []
