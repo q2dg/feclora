@@ -52,6 +52,23 @@ class DocumentationValidatorTests(unittest.TestCase):
     def test_external_server_error_is_inconclusive_not_a_broken_link(self, _urlopen):
         self.assertEqual(check_external_url("https://example.test/unavailable")[0], "warning")
 
+    def test_external_http_error_responses_are_closed(self):
+        for status in (404, 503):
+            body = BytesIO()
+            error = HTTPError("https://example.test/error", status, "HTTP error", {}, body)
+            with patch.object(VALIDATOR, "urlopen", side_effect=error):
+                check_external_url("https://example.test/error")
+            self.assertTrue(body.closed)
+
+        head_body = BytesIO()
+        get_body = BytesIO()
+        head_error = HTTPError("https://example.test/head-disabled", 405, "Method Not Allowed", {}, head_body)
+        get_error = HTTPError("https://example.test/missing", 404, "Not Found", {}, get_body)
+        with patch.object(VALIDATOR, "urlopen", side_effect=[head_error, get_error]):
+            self.assertEqual(check_external_url("https://example.test/missing")[0], "broken")
+        self.assertTrue(head_body.closed)
+        self.assertTrue(get_body.closed)
+
     @patch.object(VALIDATOR, "urlopen", side_effect=HTTPError("https://example.test/head-disabled", 405, "Method Not Allowed", {}, BytesIO()))
     def test_external_head_method_rejection_is_not_misclassified_as_404(self, urlopen_mock):
         class Response:
