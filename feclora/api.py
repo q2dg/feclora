@@ -754,6 +754,12 @@ def _browse_image(params: dict[str, Any]) -> dict[str, Any]:
                 expected_partition_selector=partition_selector,
                 age_passphrase=age_passphrase,
                 session_id=session_id,
+                on_download_chunk=(
+                    lambda chunk: _emit({
+                        "event": "download_chunk",
+                        "data": base64.b64encode(chunk).decode("ascii"),
+                    })
+                ) if download else None,
             )
         except ImageBrowserError as exc:
             raise APIError(str(exc)) from exc
