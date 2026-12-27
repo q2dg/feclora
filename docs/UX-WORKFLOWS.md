@@ -20,7 +20,7 @@ Prefer progressive disclosure over a single very long form. A single-page form m
 Home exposes four primary tasks:
 
 1. **Clone** — local or remote, partition or disk, one or multiple destinations.
-2. **Create image** — select a disk or one partition. Disk capture offers QCOW2 or Partclone + manifest; partition capture always uses Partclone + manifest, with automatic internal RAW fallback for unsupported filesystems.
+2. **Create image** — select a disk or one partition. Disk capture offers QCOW2 or Partclone + manifest, with per-partition RAW retry and complete-disk RAW fallback when no usable partition table/bundle plan exists; partition capture uses Partclone + manifest with automatic RAW retry when needed.
 3. **Restore image** — local or remote repository, one or multiple targets, interactive or unattended.
 4. **Recover files** — browse an image read-only and extract selected files/directories.
 
@@ -142,7 +142,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 2. Replace the former page selector with the four-card home screen and contextual Home action; continue refactoring the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper, keeping existing API actions and operation IDs.
 3. Integrate and test the age passphrase handoff end-to-end for each image type before presenting encryption as available.
 4. **Partially done:** expose server/PXE administration contextually from Remote jobs. Guided remote repository checks and the GTK PXE answer publication/revocation flow remain to be completed and validated.
-5. Complete local-partition repository selection/mounting and whole-disk RAW fallback for sources without a usable partition table.
+5. Complete local-partition repository selection/mounting.
 6. Unify local restore profiles and remote DeploymentJobs behind one guided HTTP answer-file flow, with scope-specific stable target binding.
 7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware.
 
