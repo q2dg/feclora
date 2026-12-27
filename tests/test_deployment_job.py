@@ -392,6 +392,29 @@ class DeploymentJobTests(unittest.TestCase):
                     multicast_port=port,
                 ))
 
+    def test_coordinator_endpoint_is_validated_and_round_trips(self):
+        job = DeploymentJob.from_dict(valid_job(
+            coordinator_address="192.0.2.10", coordinator_port=9555,
+        ))
+        restored = DeploymentJob.from_json(job.to_json())
+        self.assertEqual(restored.coordinator_address, "192.0.2.10")
+        self.assertEqual(restored.coordinator_port, 9555)
+        self.assertEqual(restored.to_dict()["coordinator_port"], 9555)
+
+    def test_coordinator_endpoint_rejects_partial_or_unusable_values(self):
+        invalid = (
+            {"coordinator_address": "192.0.2.10"},
+            {"coordinator_port": 9555},
+            {"coordinator_address": "0.0.0.0", "coordinator_port": 9555},
+            {"coordinator_address": "127.0.0.1", "coordinator_port": 9555},
+            {"coordinator_address": "239.1.1.1", "coordinator_port": 9555},
+            {"coordinator_address": "192.0.2.10", "coordinator_port": True},
+            {"coordinator_address": "192.0.2.10", "coordinator_port": 80},
+        )
+        for fields in invalid:
+            with self.subTest(fields=fields), self.assertRaises(JobValidationError):
+                DeploymentJob.from_dict(valid_job(**fields))
+
 
 if __name__ == "__main__":
     unittest.main()
