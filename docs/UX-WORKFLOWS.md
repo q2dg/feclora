@@ -141,7 +141,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 1. **Done:** configure tty2 through Fedora's kmsconvt service as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
 2. Replace the former page selector with the four-card home screen and contextual Home action; continue refactoring the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper, keeping existing API actions and operation IDs.
 3. **Done:** integrate the symmetric age passphrase handoff across disk/partition, LVM, Stratis and Btrfs capture/restore, verification and file browsing/extraction. Keep recipient-based encryption unsupported.
-4. **Partially done:** expose server/PXE administration contextually from Remote jobs. Guided remote repository checks and the GTK PXE answer publication/revocation flow remain to be completed and validated.
+4. **Partially done:** contextual Server/PXE administration, including answer publication and revocation, is integrated from Remote jobs. Guided bounded connection/write checks for remote repositories remain to be completed and validated.
 5. Complete local-partition repository selection/mounting.
 6. Unify local restore profiles and remote DeploymentJobs behind one guided HTTP answer-file flow, with scope-specific stable target binding.
 7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware. Keep the streamed file-extraction implementation covered by automated tests; the remaining real-compositor interaction check is operator acceptance.
