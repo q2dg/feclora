@@ -1406,7 +1406,11 @@ class FecloraGTK:
         self._pxe_published_answer = result
         job_id = str(result.get("job_id") or requested_job_id)
         self.pxe_answer_revoke_id.set_text(job_id)
-        self.pxe_answer_result.set_text(str(result.get("message") or result))
+        message = str(result.get("message") or result)
+        boot_script_url = result.get("boot_script_url")
+        if isinstance(boot_script_url, str) and boot_script_url.startswith("http://"):
+            message += "\n" + self.tr("http_https_url") + ": " + boot_script_url
+        self.pxe_answer_result.set_text(message)
         self._refresh_pxe_passphrase_status()
 
     def _pxe_answer_failed(
