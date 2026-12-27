@@ -144,6 +144,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 4. **Partially done:** expose server/PXE administration contextually from Remote jobs. Guided remote repository checks and the GTK PXE answer publication/revocation flow remain to be completed and validated.
 5. Complete local-partition repository selection/mounting.
 6. Unify local restore profiles and remote DeploymentJobs behind one guided HTTP answer-file flow, with scope-specific stable target binding.
+7. Replace the 16 MiB base64 file-download path with streamed extraction to a selected local destination; preserve read-only browsing and atomic file completion.
 7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware.
 
 ## Acceptance criteria
