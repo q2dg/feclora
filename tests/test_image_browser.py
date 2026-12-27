@@ -189,7 +189,7 @@ class ImageBrowserTests(unittest.TestCase):
         with self.assertRaisesRegex(image_browser.ImageBrowserError, "size changed"):
             self._browse(
                 path="/hello.txt", download=True,
-                download_payload=b"hello", download_actual_payload=b"shorter",
+                download_payload=b"hello", download_actual_payload=b"hi",
             )
 
     def test_refuses_symlink_traversal(self):
