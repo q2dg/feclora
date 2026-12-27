@@ -34,6 +34,22 @@ class ShellValidationTests(unittest.TestCase):
         )
         self.assertNotIn("bash -n build/*.sh", source)
 
+    def test_pages_write_permissions_are_limited_to_deploy_job(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        self.assertIn("permissions:\\n  contents: read\\n\\nconcurrency:", workflow)
+        self.assertNotIn("pages: write\\n  id-token: write", workflow)
+        build = re.search(r"(?ms)^  build:\\n(.*?)(?=^  deploy:)", workflow)
+        deploy = re.search(r"(?ms)^  deploy:\\n(.*)\\Z", workflow)
+        self.assertIsNotNone(build)
+        self.assertIsNotNone(deploy)
+        self.assertIn("    permissions:\\n      contents: read\\n", build.group(1))
+        self.assertNotIn("pages: write", build.group(1))
+        self.assertNotIn("id-token: write", build.group(1))
+        self.assertIn(
+            "    permissions:\\n      contents: read\\n      pages: write\\n      id-token: write",
+            deploy.group(1),
+        )
+
     def test_graphical_runtime_uses_official_fedora_packages(self):
         kickstart = (ROOT / "build/kickstarts/feclora-live.ks").read_text(encoding="utf-8")
         for package in ("weston", "gtk4", "libadwaita", "python3-gobject", "python3-cairo"):
