@@ -136,6 +136,8 @@ def publish_pxe_answer(
             answer = parse_pxe_answer(raw_answer)
         except PXEAnswerError as exc:
             raise PXEAnswerStoreError(f"PXE answer validation failed: {exc}") from exc
+        if answer["job_id"] != canonical_job_id:
+            raise PXEAnswerStoreError("PXE answer job_id does not match its publication path")
         raw_answer = (json.dumps(answer, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
 
         answers = root / "answers"
