@@ -68,11 +68,15 @@ class PXEAnswerClientTests(unittest.TestCase):
             destination = Path(root) / "pxe" / "answer.json"
             stable_url = "http://192.0.2.10:8080/unattended-answer.json"
             seen = []
-            result = fetch_live_pxe_answer(
-                "quiet ro", destination=destination,
-                downloader=lambda url: (seen.append(url) or answer()),
-                dhcp_url_provider=lambda: stable_url,
-            )
+            with patch(
+                "feclora.network.pxe_answer_client.load_client_runtime_config",
+                return_value=SimpleNamespace(mac_address="52:54:00:12:34:56"),
+            ):
+                result = fetch_live_pxe_answer(
+                    "quiet ro", destination=destination,
+                    downloader=lambda url: (seen.append(url) or answer()),
+                    dhcp_url_provider=lambda: stable_url,
+                )
             self.assertEqual(seen, [stable_url])
             self.assertEqual(result["repository_id"], "nas-images")
             self.assertEqual(destination.read_bytes(), answer())
@@ -81,10 +85,14 @@ class PXEAnswerClientTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             destination = Path(root) / "pxe" / "answer.json"
             seen = []
-            result = fetch_live_pxe_answer(
-                f"quiet feclora.pxe_mode=unattended-answer feclora.pxe_job_id={JOB} feclora.pxe_answer_url={URL}",
-                destination=destination, downloader=lambda url: (seen.append(url) or answer()),
-            )
+            with patch(
+                "feclora.network.pxe_answer_client.load_client_runtime_config",
+                return_value=SimpleNamespace(mac_address="52:54:00:12:34:56"),
+            ):
+                result = fetch_live_pxe_answer(
+                    f"quiet feclora.pxe_mode=unattended-answer feclora.pxe_job_id={JOB} feclora.pxe_answer_url={URL}",
+                    destination=destination, downloader=lambda url: (seen.append(url) or answer()),
+                )
             self.assertEqual(seen, [URL])
             self.assertEqual(result["repository_id"], "nas-images")
             self.assertEqual(destination.read_bytes(), answer())
