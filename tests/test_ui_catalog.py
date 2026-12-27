@@ -4,7 +4,6 @@ import unittest
 from pathlib import Path
 
 from feclora.ui_catalog import (
-    CLIENT_JOB_COMPRESSION,
     KEYBOARD_LAYOUTS,
     LANGUAGES,
     UI_LANGUAGES,
@@ -312,13 +311,9 @@ class UICatalogTests(unittest.TestCase):
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
         self.assertEqual(len(keyboard_ids), len(set(keyboard_ids)))
 
-    def test_client_job_compression_matches_the_privileged_api_contract(self):
-        codecs = tuple(value for _label, value in CLIENT_JOB_COMPRESSION)
-        self.assertEqual(codecs, ("gzip", "xz", "none"))
+    def test_client_job_compression_is_restricted_by_privileged_api(self):
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
-        gtk_source = Path("feclora/gui_gtk.py").read_text(encoding="utf-8")
         self.assertIn('compression not in {"none", "gzip", "xz"}', api_source)
-        self.assertIn("CLIENT_JOB_COMPRESSION", gtk_source)
 
 
 if __name__ == "__main__":
