@@ -212,7 +212,7 @@ msgstr "Workflow guidance"
 
 #. English source: Captures the whole disk as a Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
 msgid "cap_guidance_capture_disk"
-msgstr "전체 디스크를 매니페스트가 포함된 Partclone 묶음으로 캡처합니다. 지원되지 않는 파티션과 디스크의 정확한 간격은 RAW로 저장하며, 완전한 묶음을 만들 수 없으면 Feclora가 전체 RAW 디스크 이미지를 사용합니다. QCOW2는 전체 디스크용 선택 형식입니다. 선택적 age 암호화는 QCOW2를 포함한 모든 형식에서 대칭 암호문을 사용합니다."
+msgstr "전체 디스크를 매니페스트가 포함된 Partclone 묶음으로 캡처합니다. 지원되지 않는 파티션과 디스크의 정확한 간격은 RAW로 저장하며, 완전한 묶음을 만들 수 없으면 Feclora가 전체 RAW 디스크 이미지를 사용합니다. QCOW2는 전체 디스크용 선택 형식입니다. 선택적 age 암호화는 QCOW2를 포함한 모든 형식에서 대칭 암호화를 위한 암호 문구를 사용합니다."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
