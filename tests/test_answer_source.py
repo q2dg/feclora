@@ -22,8 +22,8 @@ class AnswerSourceMountTests(unittest.TestCase):
         self.registry.chmod(0o700)
         real_lstat = os.lstat
 
-        def test_lstat(path):
-            info = real_lstat(path)
+        def test_lstat(path, *args, **kwargs):
+            info = real_lstat(path, *args, **kwargs)
             if str(path).startswith(str(self.registry) + os.sep) and str(path).endswith(".json"):
                 return SimpleNamespace(st_mode=info.st_mode, st_uid=0, st_size=info.st_size)
             return info
@@ -97,6 +97,7 @@ class AnswerSourceMountTests(unittest.TestCase):
                 "token": token, "device": "/dev/sdb1",
                 "mountpoint": str(mountpoint), "owned": False,
             }), encoding="utf-8")
+            (source.REGISTRY / f"{token}.json").chmod(0o600)
             with self.assertRaisesRegex(source.AnswerSourceError, "outside"):
                 source.join_local_answer(str(outside), token)
 
@@ -111,6 +112,7 @@ class AnswerSourceMountTests(unittest.TestCase):
                 "token": token, "device": "/dev/sdb1",
                 "mountpoint": str(mountpoint), "owned": False,
             }), encoding="utf-8")
+            (source.REGISTRY / f"{token}.json").chmod(0o600)
             mac = "52:54:00:00:00:01"
             answer = {
                 "job_id": "44444444-4444-4444-8444-444444444444",
@@ -147,6 +149,7 @@ class AnswerSourceMountTests(unittest.TestCase):
                 "token": token, "device": "/dev/sdb1",
                 "mountpoint": str(mountpoint), "owned": False,
             }), encoding="utf-8")
+            (source.REGISTRY / f"{token}.json").chmod(0o600)
             answer = {
                 "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
                 "authorized_clients": ["52:54:00:00:00:01"], "target_bindings": {},
