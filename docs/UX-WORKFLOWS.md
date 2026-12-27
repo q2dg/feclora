@@ -98,7 +98,7 @@ Every restore flow that supports unattended execution should offer an execution-
 - **Interactive** — operator confirms the destination on the Live Client.
 - **Unattended** — fetch a schema-validated answer/DeploymentJob from a configured HTTP URL. the Feclora PXE answer endpoint is HTTP-only; it does not offer HTTPS or TLS client authentication.
 
-The URL field must be explicit and testable, for example `http://deploy.example/answers/lab-a.json`. HTTP without TLS is the deliberate PXE transport contract; do not silently upgrade, require TLS, or describe the absence of TLS authentication as a defect. Validate reachability, content type, schema version, expiry/activation window, image/repository reference, target binding and expected device identity before dispatch.
+The URL field must be explicit and testable, for example `http://deploy.example/answers/lab-a.json`. HTTP without TLS is the deliberate PXE transport contract; do not silently upgrade, require TLS, or describe the absence of TLS authentication as a defect. Validate reachability, content type, schema version, job ID, explicit automatic-start/destructive-authorization policy, image/repository reference, target binding and expected device identity before dispatch. The current schema has no expiry field.
 
 Answer files must not contain passphrases, SSH private keys, age identities, or other secrets. Use WWN/serial or disk identity plus PARTUUID as appropriate; reject ambiguous bindings. For a multi-node deployment, the shared answer defines each Client's target binding and policy, while the coordinator still gates dispatch on READY/ARM and explicit authorization. A Client without the operation-scoped age phrase must not begin destructive work.
 
@@ -139,7 +139,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 ## Implementation order
 
 1. **Done:** configure tty2 through Fedora's kmsconvt service as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
-2. Replace the former page selector with the four-card home screen and contextual Home action; continue refactoring the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper, keeping existing API actions and operation IDs.
+2. **Partially done:** the four-card home screen and contextual Home action are implemented. Refactor the GTK Operations page from its current all-fields-in-one-page form into a task-oriented stepper, keeping existing API actions and operation IDs.
 3. **Done:** integrate the symmetric age passphrase handoff across disk/partition, LVM, Stratis and Btrfs capture/restore, verification and file browsing/extraction. Keep recipient-based encryption unsupported.
 4. **Partially done:** contextual Server/PXE administration, including answer publication and revocation, is integrated from Remote jobs. Guided bounded connection/write checks for remote repositories remain to be completed and validated.
 5. Complete local-partition repository selection/mounting.
