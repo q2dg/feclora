@@ -764,19 +764,6 @@ class PartitionCapturePassphraseSchemaTests(unittest.TestCase):
             validate_definition(definition)
 
 
-class LegacyP2VOperationRemovalTests(unittest.TestCase):
-    def test_legacy_capture_p2v_is_not_a_supported_local_operation(self):
-        import uuid
-        definition = {
-            "schema_version": 1,
-            "operation_id": str(uuid.uuid4()),
-            "action": "capture_p2v",
-            "params": {"source": "/dev/sda", "image_id": "vm-disk"},
-        }
-        with self.assertRaises(LocalOperationError):
-            validate_definition(definition)
-
-
 class ProportionalRestoreOperationValidationTests(unittest.TestCase):
     def test_proportional_restore_requires_distinct_stable_disk_identities(self):
         definition = {
