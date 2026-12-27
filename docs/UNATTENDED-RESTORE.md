@@ -67,10 +67,10 @@ feclora/deployment/restore_execution.py. Boot admission, target selection
 and transfer remain mode-specific; the disk/partition/logical-volume restore
 engines and their post-write verification are shared.
 
-The legacy ISO option-224 locator remains available for existing deployments.
 The PXE iPXE handoff passes its job-scoped answer URL directly to the Live
-service. If no unattended answer is supplied, the Live system remains in the
-normal interactive Feclora session.
+service. A generic ISO boot never discovers an answer from DHCP and remains in
+the normal interactive Feclora session; selecting a local answer file is an
+explicit operator action in the Restore workflow.
 
 ## Caddy answer URL
 
@@ -78,25 +78,10 @@ The job-scoped publication remains:
 
 http://<caddy-ipv4>:<port>/answers/<job-uuid>/answer.json
 
-For ISO clients, DHCP option 224 carries the stable locator:
-
-http://<caddy-ipv4>:<port>/unattended-answer.json
-
-When an answer is published, the Server atomically updates this stable Caddy
-path to reference the most recently published job answer. Revoking that job
-or starting a new PXE session removes the current alias. This lets the
-operator change the current answer without changing the ISO or its boot
-configuration. The URL is a public locator, not a client credential. It is a
-shared deployment setting: every ISO client receiving option 224 sees the
-same currently published answer, not a per-client assignment.
-
-In authoritative/isolated DHCP mode, Feclora dnsmasq sends option 224 to
-ordinary DHCP clients. In ProxyDHCP mode, dnsmasq can send it only in the
-PXE-specific proxy response; a locally booted ISO receives its lease from
-the upstream authoritative DHCP server, which must also be configured to
-send option 224 if ISO unattended discovery is required in that network.
-The PXE Server still owns its DHCP/ProxyDHCP component; this distinction is
-a consequence of ProxyDHCP not assigning the client's IP lease.
+The stable Caddy locator is used only by the explicit PXE/iPXE unattended
+handoff. DHCP option 224 may still be advertised for PXE boot discovery, but
+a generic ISO client ignores it and remains interactive. The answer URL is a
+public locator, not a client credential.
 
 The downloader rejects redirects, bounds the response to 64 KiB, and
 validates the JSON before starting any storage operation. The answer endpoint
@@ -154,18 +139,15 @@ PXE Server does not connect to, proxy or receive data from these repositories.
 ## Current implementation status
 
 - [x] PXE boots the same Fedora Live kernel, initramfs and squashfs as the ISO.
-- [x] ISO/USB DHCP discovery and optional PXE iPXE handoff download the same bounded, validated Caddy answer.
-- [x] ISO and PXE share the same Live answer-fetch service and parser;
-      ISO discovers the stable current-answer URL through DHCP option 224.
+- [x] Explicit PXE/iPXE unattended handoff downloads the bounded, validated Caddy answer; generic ISO boot remains interactive.
+- [x] Explicit PXE unattended handoff uses the shared Live answer-fetch service and parser; DHCP option 224 is not an implicit ISO restore command.
 - [x] Whole-disk restore resolves WWN/serial, rechecks the target before writing
       and uses Feclora's verified disk restore engine.
 - [x] Partition restore resolves parent WWN/serial plus PARTUUID, rejects
       ambiguous/missing partitions, rechecks both identities before writing
       and uses the existing verified partition restore engine.
-- [x] Keep the ISO generic and discover the current answer URL from DHCP;
-      no Caddy address is embedded in the ISO.
-- [ ] Validate option 224 delivery on physical clients in authoritative DHCP
-      mode and document upstream DHCP configuration for ProxyDHCP networks.
+- [x] Keep generic ISO boot interactive; only an explicit PXE unattended handoff downloads an answer.
+- [ ] Validate explicit iPXE answer handoff on physical BIOS/UEFI clients and verify that generic ISO boots remain interactive.
 - [x] Resolve answer repository IDs through the normal SSHFS, NFS, SMB/CIFS
       and S3 repository managers, without adding a second credential system.
 - [x] Use one schema-v1 DeploymentJob contract for interactive and unattended jobs, independent of ISO/USB or PXE boot.
