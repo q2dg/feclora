@@ -3138,9 +3138,6 @@ msgstr "Varasto"
 msgid "request_status"
 msgstr "Pyynnön tila"
 
-#. English source: Restore profiles
-msgid "restore_profiles"
-msgstr "Palautusprofiilit"
 
 #. English source: Result
 msgid "result"
