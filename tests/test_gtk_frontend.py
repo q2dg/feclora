@@ -1505,7 +1505,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_overview_contains_only_four_primary_workflows(self):
         start = self.source.index('        if page_id == "overview":')
-        end = self.source.index('        elif page_id == "inventory":', start)
+        end = self.source.index('        elif page_id == "images":', start)
         page = self.source[start:end]
         self.assertIn("Gtk.Grid()", page)
         self.assertIn('self.tr("overview_description")', page)
