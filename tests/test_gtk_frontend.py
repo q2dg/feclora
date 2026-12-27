@@ -754,10 +754,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for language in ("en", "es", "ca"):
             self.assertTrue(keys.issubset(MESSAGES[language]))
 
-    def test_remote_deployment_and_client_history_pages_use_persistent_api(self):
+    def test_remote_job_history_uses_persistent_api(self):
         for action in ('self.api.submit(', '"deployment_jobs"', "self._history_page(self.tr('remote_job_history_description')"):
             self.assertIn(action, self.source)
-        self.assertIn('"journals", "journals"', self.source)
         remote_page = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
         self.assertIn("_remote_jobs_page_generation", remote_page)
         self.assertIn('self._remote_import_pending_parts = {"remote", "s3"}', remote_page)
@@ -1673,7 +1672,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_capture_failure_is_page_and_request_scoped(self):
         start = self.source.index("    def _capture_failed")
-        end = self.source.index("    @staticmethod", start)
+        end = self.source.index("    def _flatten_devices", start)
         callback = self.source[start:end]
         self.assertIn("self._capture_action_errors[key] = str(error)", callback)
         self.assertIn("page_generation != self._page_generation", self.source)
