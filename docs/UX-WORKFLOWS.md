@@ -17,13 +17,14 @@ Prefer progressive disclosure over a single very long form. A single-page form m
 
 ## Primary navigation
 
-Home exposes four primary tasks:
+Home exposes exactly four primary tasks:
 
 1. **Clone** — local or remote, partition or disk, one or multiple destinations.
 2. **Create image** — select a disk or one partition. Disk capture offers QCOW2 or Partclone + manifest, with per-partition RAW retry and complete-disk RAW fallback when no usable partition table/bundle plan exists; partition capture uses Partclone + manifest with automatic RAW retry when needed.
 3. **Restore image** — local or remote repository, one or multiple targets, interactive or unattended.
+4. **Extract files from image** — select a local or supported remote repository, inspect a supported disk/partition image read-only, choose a partition and extract selected files to a local destination.
 
-The home screen has no persistent sidebar or page selector. It presents exactly three large task cards. A contextual Home button appears in the header only after entering a workflow. Clone and Restore expose the corresponding Live-to-Live route from the same operation-selection step; remote job definition, Client admission and PXE controls remain contextual to that route. The shared stepper is used by the three supported task families. Secondary inventory, repository and deployment controls do not become permanent navigation.
+The home screen has no persistent sidebar or page selector. It presents exactly four large task cards in a two-column grid. A contextual Home button appears in the header only after entering a workflow. Clone and Restore expose the corresponding Live-to-Live route from the same operation-selection step; remote job definition, Client admission and PXE controls remain contextual to deployment. All four task families use the shared `ProgressiveWizard` navigation controller while retaining task-specific stages and backend actions. Secondary inventory, repository and deployment controls do not become permanent navigation.
 
 ## Shared wizard model
 
@@ -47,7 +48,7 @@ Exclude the selected source from destination choices. Revalidate stable identity
 
 ### Repository selector
 
-Show repository name, provider (local, SSH, NFS, SMB, S3), mount/identity state and last known inventory status. Do not label a remote repository healthy merely because a mountpoint exists: current repository inspection intentionally does not prove network reachability, free space or write health. Offer an explicit bounded connection/write test where supported, and report its result separately.
+Show repository name, provider (local, SSHFS, NFS, SMB/CIFS or S3), mount/identity state and last known inventory status. HTTP/HTTPS image repositories and WebDAV/WebDAVS are not currently implemented as image-repository providers; HTTP is used for PXE boot assets and answer delivery, not as a general image repository. Do not present those providers as available until their storage and client-delivery paths exist. Do not label a remote repository healthy merely because a mountpoint exists: current repository inspection intentionally does not prove network reachability, free space or write health. Offer an explicit bounded connection/write test where supported, and report its result separately.
 
 ### Optional age encryption
 
@@ -95,13 +96,13 @@ For remote restore, ISO/USB Live and PXE are boot methods, not different restore
 Every restore flow that supports unattended execution should offer an execution-mode choice near the end of configuration:
 
 - **Interactive** — operator confirms the destination on the Live Client.
-- **Unattended** — fetch a schema-validated answer/DeploymentJob from a configured HTTP URL. the Feclora PXE answer endpoint is HTTP-only; it does not offer HTTPS or TLS client authentication.
+- **Unattended** — join a schema-validated shared `DeploymentJob` by downloading its answer over the configured HTTP endpoint or by explicitly selecting the same JSON file from a local partition/USB device. Local selection mounts only the chosen partition read-only for browsing; it does not create a local restore profile. The PXE answer endpoint is HTTP-only and does not offer HTTPS or TLS client authentication.
 
 The URL field must be explicit and testable, for example `http://deploy.example/answers/lab-a.json`. HTTP without TLS is the deliberate PXE transport contract; do not silently upgrade, require TLS, or describe the absence of TLS authentication as a defect. Validate reachability, content type, schema version, job ID, explicit automatic-start/destructive-authorization policy, image/repository reference, target binding and expected device identity before dispatch. The current schema has no expiry field.
 
 Answer files must not contain passphrases, SSH private keys, age identities, or other secrets. Use WWN/serial or disk identity plus PARTUUID as appropriate; reject ambiguous bindings. For a multi-node deployment, the shared answer defines each Client's target binding and policy, while the coordinator still gates dispatch on READY/ARM and explicit authorization. A Client without the operation-scoped age phrase must not begin destructive work.
 
-The shared schema-v1 DeploymentJob supports multi-client disk/partition restore and ISO/USB or PXE boot. Contextual Server/PXE controls can start/stop the PXE service and publish/revoke the HTTP answer, but they are not yet integrated into the Restore assistant. Unattended restoration uses only HTTP-hosted answer files; there is no local profile store.
+The shared schema-v1 DeploymentJob supports multi-client disk/partition restore and ISO/USB or PXE boot. The same answer can be fetched over HTTP or explicitly selected from a local partition/USB device; the coordinator endpoint embedded in the job is used in either case. Contextual Server/PXE controls can start/stop the PXE service and publish/revoke the HTTP answer, but publication is still reached through the contextual Remote Jobs/PXE controls rather than one end-to-end Restore assistant. There is no local profile store. For PXE, the normal DHCP/iPXE `boot.ipxe` path is interactive; unattended mode requires the client to chain the separately published `unattended-answer.ipxe` entry, which performs MAC admission and then chains the job-specific boot script.
 
 ## Review and destructive safety
 
@@ -111,16 +112,16 @@ Require a typed confirmation bound to the exact target identity for destructive 
 
 ## Main screen inventory
 
-1. Language + keyboard.
-2. Home task cards.
-3. Clone topology/scope.
-4. Source device selector.
-5. Local or remote destination selector.
-6. Multi-target/Client admission list.
-7. Image format/compression/age.
-8. Unattended answer URL and validation.
-9. Final destructive review.
-10. Execution dashboard with per-device progress.
+1. Language + keyboard (mandatory first screen).
+2. Home with four task cards: Clone, Create image, Restore image, Extract files from image.
+3. Task-specific scope/topology and source selection.
+4. Local or remote destination/repository selection.
+5. Multi-target/Client admission where applicable.
+6. Image format, compression and optional symmetric age encryption for capture.
+7. Interactive/unattended mode and answer source for restore; explicit PXE boot-entry choice for PXE clients.
+8. Read-only image browser and file-selection destination for extraction.
+9. Final review with exact source/target identities and destructive impact.
+10. Execution dashboard with per-device progress and independent results.
 
 The implementation uses one shared stepper controller with task-specific stage definitions and the existing shared device/repository/remote-node helpers. Do not create a separate navigation engine or execution backend for each itinerary.
 
