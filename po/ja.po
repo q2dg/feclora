@@ -1856,246 +1856,6 @@ msgstr "TLS ID の準備"
 msgid "privileged_api_status"
 msgstr "特権 API を通じて状態を照会しました"
 
-#. English source: available
-msgid "profile_available"
-msgstr "利用可能"
-
-#. English source: The backend did not return operation_id.
-msgid "profile_backend_missing_operation_id"
-msgstr "バックエンドから operation_id が返されませんでした。"
-
-#. English source: Cancel active operation
-msgid "profile_cancel_active"
-msgstr "アクティブな操作をキャンセル"
-
-#. English source: Request restore cancellation
-msgid "profile_cancel_restore"
-msgstr "復元のキャンセルを要求"
-
-#. English source: Exact confirmation
-msgid "profile_confirmation"
-msgstr "正確な確認"
-
-#. English source: Must match the selected destination.
-msgid "profile_confirmation_desc"
-msgstr "選択した宛先と一致する必要があります。"
-
-#. English source: ERASE /dev/…
-msgid "profile_confirmation_hint"
-msgstr "ERASE /dev/…"
-
-#. English source: consumed
-msgid "profile_consumed"
-msgstr "使用済み"
-
-#. English source: Create profile
-msgid "profile_create"
-msgstr "プロファイルを作成"
-
-#. English source: Profile definition
-msgid "profile_definition"
-msgstr "プロファイル定義"
-
-#. English source: Creating a profile does not start a restore.
-msgid "profile_definition_desc"
-msgstr "プロファイルを作成しても復元は開始されません。"
-
-#. English source: Disk
-msgid "profile_disk"
-msgstr "ディスク"
-
-#. English source: Enter a profile name and expiry.
-msgid "profile_enter_name_expiry"
-msgstr "プロファイル名と有効期限を入力してください。"
-
-#. English source: Execute restore profile
-msgid "profile_execute"
-msgstr "復元プロファイルを実行"
-
-#. English source: Requesting execution of the single-use profile…
-msgid "profile_execute_requesting"
-msgstr "使い捨てプロファイルの実行を要求中…"
-
-#. English source: Controlled execution
-msgid "profile_execution"
-msgstr "制御された実行"
-
-#. English source: Execution requires exact confirmation of the detected physical disk.
-msgid "profile_execution_desc"
-msgstr "実行には、検出された物理ディスクの正確な確認が必要です。"
-
-#. English source: Expiry
-msgid "profile_expiry"
-msgstr "有効期限"
-
-#. English source: The date must be in the future and include a timezone.
-msgid "profile_expiry_future_timezone"
-msgstr "日付は未来で、タイムゾーンを含める必要があります。"
-
-#. English source: 2027-01-31T23:59:59+01:00
-msgid "profile_expiry_hint"
-msgstr "2027-01-31T23:59:59+01:00"
-
-#. English source: Invalid ISO-8601 expiry: 
-msgid "profile_expiry_invalid_prefix"
-msgstr "無効な ISO-8601 有効期限: "
-
-#. English source: ISO-8601 date with timezone.
-msgid "profile_expiry_timezone"
-msgstr "タイムゾーン付き ISO-8601 日付。"
-
-#. English source: Loading disks…
-msgid "profile_loading_disks"
-msgstr "ディスクを読み込み中…"
-
-#. English source: Loading profiles…
-msgid "profile_loading_profiles"
-msgstr "プロファイルを読み込み中…"
-
-#. English source: Loading repositories…
-msgid "profile_loading_repositories"
-msgstr "リポジトリーを読み込み中…"
-
-#. English source: Profile name
-msgid "profile_name"
-msgstr "プロファイル名"
-
-#. English source: Descriptive profile name
-msgid "profile_name_hint"
-msgstr "説明的なプロファイル名"
-
-#. English source: No match
-msgid "profile_no_match"
-msgstr "一致なし"
-
-#. English source: No profiles available
-msgid "profile_no_profiles"
-msgstr "利用可能なプロファイルはありません"
-
-#. English source: No RAW disk images
-msgid "profile_no_raw_images"
-msgstr "RAW ディスクイメージがありません"
-
-#. English source: No disks with stable identity
-msgid "profile_no_stable_disks"
-msgstr "安定した ID を持つディスクがありません"
-
-#. English source: No valid repositories
-msgid "profile_no_valid_repositories"
-msgstr "有効なリポジトリーがありません"
-
-#. English source: Select a valid repository.
-msgid "profile_no_valid_repository"
-msgstr "有効なリポジトリーを選択してください。"
-
-#. English source: The profile must be available and the detected disk must be confirmed exactly: 
-msgid "profile_not_available_prefix"
-msgstr "プロファイルが利用可能で、検出されたディスクを正確に確認する必要があります: "
-
-#. English source: Profile operation failed: 
-msgid "profile_operation_failed_prefix"
-msgstr "プロファイル操作に失敗しました: "
-
-#. English source: Single-use restore profiles bound to physical disk identity and expiry.
-msgid "profile_page_description"
-msgstr "物理ディスク ID と有効期限に紐付けられた使い捨て復元プロファイル。"
-
-#. English source: Select the profile's persistent repository.
-msgid "profile_persist_repository_required"
-msgstr "プロファイルの永続リポジトリを選択してください。"
-
-#. English source: RAW disk image
-msgid "profile_raw_image"
-msgstr "RAW ディスクイメージ"
-
-#. English source: Recovering restore tracking 
-msgid "profile_recover_tracking_prefix"
-msgstr "復元の追跡情報を復元中 "
-
-#. English source: Persistent repository
-msgid "profile_repository"
-msgstr "永続リポジトリ"
-
-#. English source: Must be mounted, verified and writable.
-msgid "profile_repository_desc"
-msgstr "マウント済みで、検証済みかつ書き込み可能である必要があります。"
-
-#. English source: Restore accepted by the durable worker: 
-msgid "profile_restore_accepted_prefix"
-msgstr "永続ワーカーが復元を受け付けました: "
-
-#. English source: Restore 
-msgid "profile_restore_status_prefix"
-msgstr "復元 "
-
-#. English source: Restore 
-msgid "profile_restore_terminal_prefix"
-msgstr "復元が完了しました "
-
-#. English source: Result
-msgid "profile_result"
-msgstr "結果"
-
-#. English source: Save single-use profile
-msgid "profile_save_one_time"
-msgstr "ワンタイムプロファイルを保存"
-
-#. English source: Saved profile
-msgid "profile_saved"
-msgstr "プロファイルを保存しました"
-
-#. English source: Persisted profiles: {count}. They are single-use and are not executed when created.
-msgid "profile_saved_count"
-msgstr "保存済みプロファイル: {count} 件。1 回限りで、作成時には実行されません。"
-
-#. English source: Profile saved, not armed or executed: 
-msgid "profile_saved_not_armed_prefix"
-msgstr "プロファイルを保存しました。起動も実行もされていません: "
-
-#. English source: Saving profile; it is not armed or executed yet…
-msgid "profile_saving"
-msgstr "プロファイルを保存中。まだ起動も実行もされていません…"
-
-#. English source: Select a RAW disk image…
-msgid "profile_select_raw_image"
-msgstr "RAW ディスクイメージを選択…"
-
-#. English source: Select a saved profile.
-msgid "profile_select_saved"
-msgstr "保存済みプロファイルを選択してください。"
-
-#. English source: Select a repository, RAW image and disk with stable identity.
-msgid "profile_select_source_target"
-msgstr "リポジトリ、RAW イメージ、安定した識別情報を持つディスクを選択してください。"
-
-#. English source: Source and destination
-msgid "profile_source_target"
-msgstr "ソースと宛先"
-
-#. English source: Select a persisted RAW image and a disk with stable physical identity.
-msgid "profile_source_target_desc"
-msgstr "保存済みの RAW イメージと、物理的に安定した識別情報を持つディスクを選択してください。"
-
-#. English source: Start restore
-msgid "profile_start_restore"
-msgstr "復元を開始"
-
-#. English source: Returned status belongs to another operation; the query will be retried.
-msgid "profile_status_mismatch"
-msgstr "返された状態は別の操作のものです。照会を再試行します。"
-
-#. English source: Could not query status; keep the job ID: 
-msgid "profile_status_query_failed_prefix"
-msgstr "状態を照会できませんでした。ジョブ ID を保持してください: "
-
-#. English source: Destination disk
-msgid "profile_target_disk"
-msgstr "宛先ディスク"
-
-#. English source: Requires WWN or serial number.
-msgid "profile_target_identity"
-msgstr "WWN またはシリアル番号が必要です。"
-
 #. English source: Protected server export directory
 msgid "protected_server_export_directory"
 msgstr "保護されたサーバーエクスポートディレクトリ"
@@ -3138,10 +2898,6 @@ msgstr "リポジトリ"
 msgid "request_status"
 msgstr "リクエストの状態"
 
-#. English source: Restore profiles
-msgid "restore_profiles"
-msgstr "復元プロファイル"
-
 #. English source: Result
 msgid "result"
 msgstr "結果"
@@ -3675,7 +3431,6 @@ msgstr "イメージを復元"
 msgid "quick_recover_files"
 msgstr "イメージからファイルを抽出"
 
-
 #. English source: Start
 msgid "quick_start"
 msgstr "Start"
@@ -3707,7 +3462,6 @@ msgstr "Restore"
 #. English source: Other / advanced
 msgid "workflow_family_advanced"
 msgstr "Other / advanced"
-
 
 #. English source: No operations in this category.
 msgid "workflow_no_operations"
