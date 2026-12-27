@@ -122,7 +122,10 @@ class APIClientTests(unittest.TestCase):
         ) as spawn:
             result = asyncio.run(call_feclora("inventory", on_event=events.append))
         self.assertEqual(result, {"devices": []})
-        self.assertEqual(events, [\n            {"event": "progress", "bytes_done": 512},\n            {"event": "download_chunk", "data": "YQ=="},\n        ])
+        self.assertEqual(events, [
+            {"event": "progress", "bytes_done": 512},
+            {"event": "download_chunk", "data": "YQ=="},
+        ])
         self.assertEqual(
             spawn.call_args.args,
             ("/usr/bin/sudo", "-n", "/usr/libexec/feclora/feclora-api", "inventory"),
