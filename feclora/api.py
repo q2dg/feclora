@@ -3808,25 +3808,25 @@ def _persistent_repository(repository: Path) -> None:
     try:
         info = os.lstat(repository)
     except OSError as exc:
-        raise APIError("selected profile repository is unavailable") from exc
+        raise APIError("selected image repository is unavailable") from exc
     if not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode):
-        raise APIError("restore profiles require a real mounted filesystem repository")
+        raise APIError("image repository must be a real mounted filesystem repository")
     findmnt = shutil.which("findmnt")
     if not findmnt:
-        raise APIError("findmnt is required to verify persistent restore-profile storage")
+        raise APIError("findmnt is required to verify the image repository mount")
     try:
         result = subprocess.run(
             [findmnt, "--noheadings", "--output", "FSTYPE,TARGET", "--target", str(repository)],
             check=True, capture_output=True, text=True, timeout=10,
         )
     except (OSError, subprocess.SubprocessError) as exc:
-        raise APIError(f"cannot verify persistent profile storage: {exc}") from exc
+        raise APIError(f"cannot verify image repository storage: {exc}") from exc
     fields = result.stdout.split()
     if len(fields) < 2:
-        raise APIError("findmnt did not identify the restore-profile filesystem")
+        raise APIError("findmnt did not identify the image repository filesystem")
     filesystem, mountpoint = fields[0].lower(), fields[-1]
     if filesystem in {"overlay", "tmpfs", "ramfs", "rootfs", "squashfs", "devtmpfs"} or mountpoint == "/":
-        raise APIError("restore profiles require a dedicated persistent mounted filesystem, not the Live root")
+        raise APIError("image capture requires a dedicated mounted repository, not the ephemeral Live root")
 
 
 def dispatch(request: Any) -> dict[str, Any]:
