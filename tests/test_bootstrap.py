@@ -22,8 +22,14 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
                 "server_certificate": str(pki / "server.crt"),
                 "server_key": str(pki / "server.key"),
             }
+            def ensure_directory(path, mode=0o700):
+                os.makedirs(path, mode=mode, exist_ok=True)
+                os.chmod(path, mode)
+                return path
+
             with (
                 patch("feclora.deployment.bootstrap.os.geteuid", return_value=0),
+                patch("feclora.deployment.bootstrap._ensure_directory", side_effect=ensure_directory),
                 patch("feclora.deployment.bootstrap.initialize_server_pki", return_value=tls),
             ):
                 created = ensure_server_deployment_config(
