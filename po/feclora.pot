@@ -70,6 +70,14 @@ msgstr ""
 msgid "cap_base_iso_hint"
 msgstr ""
 
+#. English source: Destination disks (comma-separated)
+msgid "cap_batch_targets"
+msgstr 
+
+#. English source: /dev/sdb, /dev/sdc
+msgid "cap_batch_targets_hint"
+msgstr 
+
 #. English source: Btrfs
 msgid "cap_btrfs"
 msgstr ""
@@ -146,6 +154,10 @@ msgstr ""
 msgid "cap_clone_disk"
 msgstr ""
 
+#. English source: Clone disk to multiple targets
+msgid "cap_clone_disk_batch"
+msgstr 
+
 #. English source: Clone partition
 msgid "cap_clone_partition"
 msgstr ""
@@ -206,38 +218,6 @@ msgstr ""
 msgid "cap_description"
 msgstr ""
 
-#. English source: Workflow guidance
-msgid "cap_workflow_guidance"
-msgstr ""
-
-#. English source: Captures the whole disk as a Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
-msgid "cap_guidance_capture_disk"
-msgstr ""
-
-#. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
-msgid "cap_guidance_capture_partition"
-msgstr ""
-
-#. English source: Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation.
-msgid "cap_guidance_restore"
-msgstr ""
-
-#. English source: Copies directly from source to destination; it does not create an image. The source is read-only and the destination is overwritten.
-msgid "cap_guidance_clone"
-msgstr ""
-
-#. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
-msgid "cap_guidance_batch"
-msgstr ""
-
-#. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
-msgid "cap_guidance_recovery"
-msgstr ""
-
-#. English source: Review the selected operation's source, destination and repository fields before starting. Remote node workflows are configured under Remote jobs.
-msgid "cap_guidance_other"
-msgstr ""
-
 #. English source: Destructive confirmation
 msgid "cap_destructive_confirmation"
 msgstr ""
@@ -290,6 +270,10 @@ msgstr ""
 msgid "cap_finalize_recovery"
 msgstr ""
 
+#. English source: Partclone bundle format.
+msgid "cap_format_bundle"
+msgstr ""
+
 #. English source: Format and protection
 msgid "cap_format_protection"
 msgstr ""
@@ -298,16 +282,36 @@ msgstr ""
 msgid "cap_format_raw"
 msgstr ""
 
-#. English source: Standalone partition image. The filesystem will be opened directly.
-msgid "cap_standalone_partition_hint"
-msgstr ""
-
-#. English source: Partclone bundle format.
-msgid "cap_format_bundle"
-msgstr ""
-
 #. English source: Bundle generation requires a whole-disk image.
 msgid "cap_full_disk_image_required"
+msgstr ""
+
+#. English source: Clones one source disk to every listed destination. Each destination is destructive and must pass independent safety and geometry checks.
+msgid "cap_guidance_batch"
+msgstr ""
+
+#. English source: Captures the whole disk as a Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
+msgid "cap_guidance_capture_disk"
+msgstr ""
+
+#. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
+msgid "cap_guidance_capture_partition"
+msgstr ""
+
+#. English source: Copies directly from source to destination; it does not create an image. The source is read-only and the destination is overwritten.
+msgid "cap_guidance_clone"
+msgstr ""
+
+#. English source: Review the selected operation's source, destination and repository fields before starting. Remote node workflows are configured under Remote jobs.
+msgid "cap_guidance_other"
+msgstr ""
+
+#. English source: Recovery workflow. Inspect the selected source, persistent map and destination before starting or finalizing.
+msgid "cap_guidance_recovery"
+msgstr ""
+
+#. English source: Restores a verified image to an existing compatible target. The target is overwritten; review device identity and type the exact ERASE confirmation.
+msgid "cap_guidance_restore"
 msgstr ""
 
 #. English source: Healthy logical volumes
@@ -594,6 +598,10 @@ msgstr ""
 msgid "cap_source_target_image"
 msgstr ""
 
+#. English source: Standalone partition image. The filesystem will be opened directly.
+msgid "cap_standalone_partition_hint"
+msgstr ""
+
 #. English source: Start disk capture
 msgid "cap_start_capture"
 msgstr ""
@@ -662,6 +670,10 @@ msgstr ""
 msgid "cap_target_wwn"
 msgstr ""
 
+#. English source: Workflow guidance
+msgid "cap_workflow_guidance"
+msgstr ""
+
 #. English source: No compatible images
 msgid "capture_no_compatible_images"
 msgstr ""
@@ -676,6 +688,46 @@ msgstr ""
 
 #. English source: Authenticate and inspect the Server job first.
 msgid "client_authenticate_inspect_first"
+msgstr ""
+
+#. English source: Copy this value into the Server Remote Jobs form
+msgid "client_binding_copy_hint"
+msgstr ""
+
+#. English source: Local destination
+msgid "client_binding_device"
+msgstr ""
+
+#. English source: Could not generate target binding: 
+msgid "client_binding_error"
+msgstr ""
+
+#. English source: Generate binding
+msgid "client_binding_generate"
+msgstr ""
+
+#. English source: Checking the current local inventory…
+msgid "client_binding_generating"
+msgstr ""
+
+#. English source: Generate an unattended target binding
+msgid "client_binding_helper_title"
+msgstr ""
+
+#. English source: The Client returned an invalid binding.
+msgid "client_binding_invalid_response"
+msgstr ""
+
+#. English source: No destination with the required stable identity was found.
+msgid "client_binding_no_stable_target"
+msgstr ""
+
+#. English source: Select a destination
+msgid "client_binding_select_target"
+msgstr ""
+
+#. English source: Destination type
+msgid "client_binding_target_type"
 msgstr ""
 
 #. English source: Compression
@@ -1438,6 +1490,10 @@ msgstr ""
 msgid "keyboard_group_title"
 msgstr ""
 
+#. English source: The graphical Wayland keyboard remains unchanged.
+msgid "keyboard_tty_only"
+msgstr "The graphical Wayland keyboard remains unchanged."
+
 #. English source: Interface language
 msgid "language"
 msgstr ""
@@ -2129,6 +2185,10 @@ msgstr ""
 msgid "pxe_age_not_unattended_client"
 msgstr ""
 
+#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
+msgid "pxe_age_passphrase_description"
+msgstr ""
+
 #. English source: The passphrase has already been delivered to the PXE worker.
 msgid "pxe_age_phrase_delivered"
 msgstr ""
@@ -2253,6 +2313,10 @@ msgstr ""
 msgid "querying"
 msgstr ""
 
+#. English source: Checking for a pending symmetric passphrase request…
+msgid "querying_age_passphrase"
+msgstr ""
+
 #. English source: Querying configuration…
 msgid "querying_configuration"
 msgstr ""
@@ -2275,6 +2339,38 @@ msgstr ""
 
 #. English source: Querying system status…
 msgid "querying_system"
+msgstr ""
+
+#. English source: Clone
+msgid "quick_clone"
+msgstr ""
+
+#. English source: Create image
+msgid "quick_create_image"
+msgstr ""
+
+#. English source: Open
+msgid "quick_open"
+msgstr ""
+
+#. English source: Extract files from image
+msgid "quick_recover_files"
+msgstr ""
+
+#. English source: Restore image
+msgid "quick_restore"
+msgstr ""
+
+#. English source: Start
+msgid "quick_start"
+msgstr ""
+
+#. English source: Start a workflow
+msgid "quick_workflows"
+msgstr ""
+
+#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
+msgid "quick_workflows_description"
 msgstr ""
 
 #. English source: Readable records
@@ -2500,6 +2596,142 @@ msgstr ""
 msgid "remote_job_file_read_error"
 msgstr ""
 
+#. English source: Advanced JSON definition (import / export)
+msgid "remote_job_form_advanced_json"
+msgstr ""
+
+#. English source: Authorized Client MAC addresses
+msgid "remote_job_form_authorized_clients"
+msgstr ""
+
+#. English source: Automatic (unattended)
+msgid "remote_job_form_automatic"
+msgstr "Automatic (unattended)"
+
+#. English source: 52:54:00:12:34:56, 52:54:00:12:34:57
+msgid "remote_job_form_clients_placeholder"
+msgstr ""
+
+#. English source: Clone
+msgid "remote_job_form_clone"
+msgstr ""
+
+#. English source: /dev/sda
+msgid "remote_job_form_clone_placeholder"
+msgstr ""
+
+#. English source: Clone source device
+msgid "remote_job_form_clone_source"
+msgstr ""
+
+#. English source: Confirm destructive deployment
+msgid "remote_job_form_confirm_destructive"
+msgstr ""
+
+#. English source: Whole disk
+msgid "remote_job_form_disk"
+msgstr ""
+
+#. English source: Minimum READY Clients
+msgid "remote_job_form_expected_clients"
+msgstr ""
+
+#. English source: number of clients
+msgid "remote_job_form_expected_placeholder"
+msgstr ""
+
+#. English source: Minimum READY Clients
+msgid "remote_job_form_expected_policy"
+msgstr ""
+
+#. English source: Image identifier
+msgid "remote_job_form_image_placeholder"
+msgstr ""
+
+#. English source: auto
+msgid "remote_job_form_interface_placeholder"
+msgstr ""
+
+#. English source: Invalid visual job definition: 
+msgid "remote_job_form_invalid"
+msgstr ""
+
+#. English source: Logical volume
+msgid "remote_job_form_logical_volume"
+msgstr ""
+
+#. English source: Manual start
+msgid "remote_job_form_manual"
+msgstr ""
+
+#. English source: Multicast
+msgid "remote_job_form_multicast"
+msgstr ""
+
+#. English source: Server network interface
+msgid "remote_job_form_network_interface"
+msgstr ""
+
+#. English source: No action
+msgid "remote_job_form_none"
+msgstr ""
+
+#. English source: Partition
+msgid "remote_job_form_partition"
+msgstr ""
+
+#. English source: Client post-action
+msgid "remote_job_form_post_action"
+msgstr ""
+
+#. English source: Power off
+msgid "remote_job_form_poweroff"
+msgstr ""
+
+#. English source: Reboot
+msgid "remote_job_form_reboot"
+msgstr ""
+
+#. English source: managed repository ID (optional)
+msgid "remote_job_form_repository_placeholder"
+msgstr ""
+
+#. English source: Complete the required fields: 
+msgid "remote_job_form_required"
+msgstr ""
+
+#. English source: Restore
+msgid "remote_job_form_restore"
+msgstr ""
+
+#. English source: Capture
+msgid "remote_job_form_save"
+msgstr ""
+
+#. English source: Build and validate a schema-v1 job without starting the deployment service.
+msgid "remote_job_form_save_subtitle"
+msgstr ""
+
+#. English source: Start policy
+msgid "remote_job_form_start_policy"
+msgstr ""
+
+#. English source: Stable target bindings per Client
+msgid "remote_job_form_target_bindings"
+msgstr "Stable target bindings per Client"
+
+#. English source: One entry per Client: MAC=WWN|SERIAL|PARTUUID; leave PARTUUID empty for whole disks.
+msgid "remote_job_form_target_bindings_placeholder"
+msgstr "Enter one entry per Client: MAC=WWN|SERIAL|PARTUUID; for disk targets leave PARTUUID empty."
+
+#. English source: Unicast
+msgid "remote_job_form_unicast"
+msgstr ""
+
+#. English source: Visual job definition is valid. Saving it will not start the deployment service.
+msgid "remote_job_form_valid"
+msgstr ""
+
 #. English source: Destination
 msgid "remote_job_history_column_destination"
 msgstr ""
@@ -2638,6 +2870,30 @@ msgstr ""
 
 #. English source: Validating and saving definition; no service will be started…
 msgid "remote_job_validating_saving"
+msgstr ""
+
+#. English source: Back
+msgid "remote_job_wizard_back"
+msgstr ""
+
+#. English source: Next
+msgid "remote_job_wizard_next"
+msgstr ""
+
+#. English source: 3 · Review and confirm
+msgid "remote_job_wizard_review"
+msgstr ""
+
+#. English source: Step {step} of {total}
+msgid "remote_job_wizard_step_counter"
+msgstr ""
+
+#. English source: 1 · Operation and image
+msgid "remote_job_wizard_step1"
+msgstr ""
+
+#. English source: 2 · Clients and destinations
+msgid "remote_job_wizard_step2"
 msgstr ""
 
 #. English source: Remote jobs
@@ -3418,262 +3674,6 @@ msgstr ""
 msgid "validation_result"
 msgstr ""
 
-#. English source: Clone source device
-msgid "remote_job_form_clone_source"
-msgstr ""
-
-#. English source: Restore
-msgid "remote_job_form_restore"
-msgstr ""
-
-#. English source: Capture
-msgid "remote_job_form_save"
-msgstr ""
-
-#. English source: Clone
-msgid "remote_job_form_clone"
-msgstr ""
-
-#. English source: Whole disk
-msgid "remote_job_form_disk"
-msgstr ""
-
-#. English source: Partition
-msgid "remote_job_form_partition"
-msgstr ""
-
-#. English source: Logical volume
-msgid "remote_job_form_logical_volume"
-msgstr ""
-
-#. English source: Unicast
-msgid "remote_job_form_unicast"
-msgstr ""
-
-#. English source: Manual start
-msgid "remote_job_form_manual"
-msgstr ""
-
-#. English source: Minimum READY Clients
-msgid "remote_job_form_expected_policy"
-msgstr ""
-
-#. English source: No action
-msgid "remote_job_form_none"
-msgstr ""
-
-#. English source: Reboot
-msgid "remote_job_form_reboot"
-msgstr ""
-
-#. English source: Power off
-msgid "remote_job_form_poweroff"
-msgstr ""
-
-#. English source: Visual job definition is valid. Saving it will not start the deployment service.
-msgid "remote_job_form_valid"
-msgstr ""
-
-#. English source: Complete the required fields: 
-msgid "remote_job_form_required"
-msgstr ""
-
-#. English source: Invalid visual job definition: 
-msgid "remote_job_form_invalid"
-msgstr ""
-
-#. English source: Authorized Client MAC addresses
-msgid "remote_job_form_authorized_clients"
-msgstr ""
-
-#. English source: Stable target bindings per Client
-msgid "remote_job_form_target_bindings"
-msgstr "Stable target bindings per Client"
-
-#. English source: One entry per Client: MAC=WWN|SERIAL|PARTUUID; leave PARTUUID empty for whole disks.
-msgid "remote_job_form_target_bindings_placeholder"
-msgstr "Enter one entry per Client: MAC=WWN|SERIAL|PARTUUID; for disk targets leave PARTUUID empty."
-
-#. English source: Automatic (unattended)
-msgid "remote_job_form_automatic"
-msgstr "Automatic (unattended)"
-
-#. English source: Server network interface
-msgid "remote_job_form_network_interface"
-msgstr ""
-
-#. English source: Start policy
-msgid "remote_job_form_start_policy"
-msgstr ""
-
-#. English source: Minimum READY Clients
-msgid "remote_job_form_expected_clients"
-msgstr ""
-
-#. English source: Client post-action
-msgid "remote_job_form_post_action"
-msgstr ""
-
-#. English source: Confirm destructive deployment
-msgid "remote_job_form_confirm_destructive"
-msgstr ""
-
-#. English source: Advanced JSON definition (import / export)
-msgid "remote_job_form_advanced_json"
-msgstr ""
-
-#. English source: Build and validate a schema-v1 job without starting the deployment service.
-msgid "remote_job_form_save_subtitle"
-msgstr ""
-
-#. English source: Image identifier
-msgid "remote_job_form_image_placeholder"
-msgstr ""
-
-#. English source: /dev/sda
-msgid "remote_job_form_clone_placeholder"
-msgstr ""
-
-#. English source: managed repository ID (optional)
-msgid "remote_job_form_repository_placeholder"
-msgstr ""
-
-#. English source: 52:54:00:12:34:56, 52:54:00:12:34:57
-msgid "remote_job_form_clients_placeholder"
-msgstr ""
-
-#. English source: auto
-msgid "remote_job_form_interface_placeholder"
-msgstr ""
-
-#. English source: number of clients
-msgid "remote_job_form_expected_placeholder"
-msgstr ""
-
-#. English source: Clone disk to multiple targets
-msgid "cap_clone_disk_batch"
-msgstr 
-
-#. English source: Destination disks (comma-separated)
-msgid "cap_batch_targets"
-msgstr 
-
-#. English source: /dev/sdb, /dev/sdc
-msgid "cap_batch_targets_hint"
-msgstr 
-
-#. English source: Generate an unattended target binding
-msgid "client_binding_helper_title"
-msgstr ""
-
-#. English source: Destination type
-msgid "client_binding_target_type"
-msgstr ""
-
-#. English source: Local destination
-msgid "client_binding_device"
-msgstr ""
-
-#. English source: Generate binding
-msgid "client_binding_generate"
-msgstr ""
-
-#. English source: Copy this value into the Server Remote Jobs form
-msgid "client_binding_copy_hint"
-msgstr ""
-
-#. English source: Select a destination
-msgid "client_binding_select_target"
-msgstr ""
-
-#. English source: No destination with the required stable identity was found.
-msgid "client_binding_no_stable_target"
-msgstr ""
-
-#. English source: Checking the current local inventory…
-msgid "client_binding_generating"
-msgstr ""
-
-#. English source: The Client returned an invalid binding.
-msgid "client_binding_invalid_response"
-msgstr ""
-
-#. English source: Could not generate target binding: 
-msgid "client_binding_error"
-msgstr ""
-
-#. English source: 1 · Operation and image
-msgid "remote_job_wizard_step1"
-msgstr ""
-
-#. English source: 2 · Clients and destinations
-msgid "remote_job_wizard_step2"
-msgstr ""
-
-#. English source: 3 · Review and confirm
-msgid "remote_job_wizard_review"
-msgstr ""
-
-#. English source: Back
-msgid "remote_job_wizard_back"
-msgstr ""
-
-#. English source: Next
-msgid "remote_job_wizard_next"
-msgstr ""
-
-#. English source: Step {step} of {total}
-msgid "remote_job_wizard_step_counter"
-msgstr ""
-
-#. English source: The graphical Wayland keyboard remains unchanged.
-msgid "keyboard_tty_only"
-msgstr "The graphical Wayland keyboard remains unchanged."
-
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
 msgstr "Wayland keyboard configured. Restarting the graphical session…"
-
-#. English source: Multicast
-msgid "remote_job_form_multicast"
-msgstr ""
-
-#. English source: Deliver a one-time symmetric passphrase to an authenticated PXE restore worker.
-msgid "pxe_age_passphrase_description"
-msgstr ""
-
-#. English source: Checking for a pending symmetric passphrase request…
-msgid "querying_age_passphrase"
-msgstr ""
-
-#. English source: Clone
-msgid "quick_clone"
-msgstr ""
-
-#. English source: Create image
-msgid "quick_create_image"
-msgstr ""
-
-#. English source: Open
-msgid "quick_open"
-msgstr ""
-
-#. English source: Extract files from image
-msgid "quick_recover_files"
-msgstr ""
-
-#. English source: Restore image
-msgid "quick_restore"
-msgstr ""
-
-#. English source: Start
-msgid "quick_start"
-msgstr ""
-
-#. English source: Start a workflow
-msgid "quick_workflows"
-msgstr ""
-
-#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
-msgid "quick_workflows_description"
-msgstr ""
