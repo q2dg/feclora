@@ -39,7 +39,7 @@ class ShellValidationTests(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read\n\nconcurrency:", workflow)
         self.assertNotIn("pages: write\n  id-token: write", workflow)
         build = re.search(r"(?ms)^  build:\n(.*?)(?=^  deploy:)", workflow)
-        deploy = re.search(r"(?ms)^  deploy:\n(.*)\\Z", workflow)
+        deploy = re.search(r"(?ms)^  deploy:\n(.*)\Z", workflow)
         self.assertIsNotNone(build)
         self.assertIsNotNone(deploy)
         self.assertIn("    permissions:\n      contents: read\n", build.group(1))
