@@ -1746,7 +1746,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "receive_btrfs_subvolume": {"image_id", "target_directory", "parent_path", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_disk": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_proportional_disk": {"image_id", "source", "target", "source_major_minor", "target_major_minor", "confirmation", "repository_id"},
-        "execute_restore_profile": {"profile_id", "target", "confirmation", "repository_id"},
         "restore_partition": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase", "age_passphrase"},
@@ -2256,8 +2255,6 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 "image_type": extracted.image_type, "manifest": extracted_manifest,
                 "encrypted": any(item.encryption == "age" for item in extracted.artifacts),
             }
-    elif action == "execute_restore_profile":
-        result = _execute_restore_profile_operation(params)
     elif action == "restore_proportional_disk":
         from feclora.storage.inventory import collect_inventory
         from feclora.storage.proportional_restore_workflow import (
@@ -3832,268 +3829,6 @@ def _persistent_repository(repository: Path) -> None:
         raise APIError("restore profiles require a dedicated persistent mounted filesystem, not the Live root")
 
 
-def _restore_profile_directory(repository: Path, *, create: bool = False) -> Path:
-    _persistent_repository(repository)
-    state = repository / ".feclora"
-    directory = state / "restore-profiles"
-    if create:
-        for path in (state, directory):
-            try:
-                path.mkdir(mode=0o700)
-            except FileExistsError:
-                pass
-    for path in (state, directory):
-        try:
-            info = os.lstat(path)
-        except FileNotFoundError:
-            if not create:
-                return directory
-            raise APIError("persistent restore-profile directory is unavailable")
-        except OSError as exc:
-            raise APIError("cannot inspect persistent restore-profile directory") from exc
-        if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
-                or info.st_uid != 0 or info.st_mode & 0o077):
-            raise APIError("restore-profile directories must be root-owned and mode 0700")
-    return directory
-
-
-def _profile_repository(params: dict[str, Any], *, write: bool) -> Path:
-    if set(params) != {"repository_id"}:
-        raise APIError("restore profile action requires a mounted filesystem repository_id")
-    repository_id = _text(params, "repository_id", pattern=r"[a-z0-9][a-z0-9-]{0,47}")
-    from feclora.storage.s3_repository_manager import S3RepositoryManager
-    if any(item["id"] == repository_id for item in S3RepositoryManager().list()):
-        raise APIError("restore profiles require persistent mounted filesystem storage; S3 is not supported")
-    repository = _operation_repository({"repository_id": repository_id}, write=write)
-    _persistent_repository(repository)
-    return repository
-
-
-def _restore_profiles(params: dict[str, Any]) -> dict[str, Any]:
-    if not params:
-        return {"profiles": [], "storage_available": False}
-    repository = _profile_repository(params, write=False)
-    directory = _restore_profile_directory(repository)
-    profiles = []
-    from feclora.storage.restore_profile import load_restore_profile
-    inventory = collect_inventory()
-    consumed_ids: set[str] = set()
-    ledger = repository / ".feclora" / "restore-audit" / "consumed-profiles.jsonl"
-    try:
-        ledger_info = os.lstat(ledger)
-    except FileNotFoundError:
-        ledger_info = None
-    except OSError as exc:
-        raise APIError(f"cannot inspect restore profile consumption ledger: {exc}") from exc
-    if ledger_info is not None:
-        if (not stat.S_ISREG(ledger_info.st_mode) or stat.S_ISLNK(ledger_info.st_mode)
-                or ledger_info.st_uid != 0 or ledger_info.st_mode & 0o077
-                or ledger_info.st_size > 8 * 1024 * 1024):
-            raise APIError("restore profile consumption ledger has unsafe type, permissions or size")
-        try:
-            for line_number, line in enumerate(ledger.read_text(encoding="utf-8").splitlines(), 1):
-                event = json.loads(line, object_pairs_hook=_reject_duplicates)
-                if not isinstance(event, dict) or event.get("status") != "consumed" or not isinstance(event.get("profile_id"), str):
-                    raise APIError(f"restore profile consumption ledger is invalid at line {line_number}")
-                consumed_ids.add(event["profile_id"])
-        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-            raise APIError(f"restore profile consumption ledger is corrupt: {exc}") from exc
-    for path in sorted(directory.glob("*.json")):
-        try:
-            profile = load_restore_profile(path)
-        except Exception as exc:
-            raise APIError(f"restore profile {path.name} is invalid: {exc}") from exc
-        from feclora.storage.profile_executor import _matching_target
-        try:
-            matched_target = _matching_target(profile, inventory)
-        except Exception:
-            matched_target = None
-        profiles.append({
-            "profile_id": profile.profile_id, "name": profile.name,
-            "image_manifest": profile.image_manifest, "execution_mode": profile.execution_mode,
-            "layout_policy": profile.layout_policy, "target": profile.target.to_dict(),
-            "target_type": profile.target_type,
-            "target_path": matched_target.get("path") if matched_target else None,
-            "expires_at": profile.expires_at, "single_use": profile.single_use,
-            "consumed": profile.profile_id in consumed_ids,
-        })
-    return {"profiles": profiles, "storage_available": True}
-
-
-def _create_restore_profile(params: dict[str, Any]) -> dict[str, Any]:
-    required = {"name", "image_id", "target_wwn", "target_serial", "target_partuuid", "expires_at", "repository_id"}
-    if set(params) != required:
-        raise APIError("create_restore_profile requires name, image, stable target identity, expiry and repository_id")
-    name = _text(params, "name", maximum=80)
-    image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
-    wwn, serial, partuuid = params.get("target_wwn"), params.get("target_serial"), params.get("target_partuuid")
-    for value, field in ((wwn, "target_wwn"), (serial, "target_serial"), (partuuid, "target_partuuid")):
-        if value is not None and (not isinstance(value, str) or not value or len(value) > 256):
-            raise APIError(f"{field} must be a non-empty string or null")
-    if wwn is None and serial is None:
-        raise APIError("restore profile requires a parent-disk WWN and/or serial-number binding")
-    if partuuid is not None and not partuuid.strip():
-        raise APIError("target_partuuid must be a non-empty PARTUUID")
-    expires_at = _text(params, "expires_at", maximum=64)
-    from datetime import datetime, timezone
-    try:
-        expiry = datetime.fromisoformat(expires_at.replace("Z", "+00:00"))
-    except ValueError as exc:
-        raise APIError("expires_at must be a timezone-aware ISO-8601 timestamp") from exc
-    if expiry.tzinfo is None or expiry.utcoffset() is None or expiry.astimezone(timezone.utc) <= datetime.now(timezone.utc):
-        raise APIError("restore profile expiry must be a future timezone-aware timestamp")
-    from feclora.storage.restore_profile import (
-        RestoreProfile, RestoreTargetSelector, RestoreProfileError, save_unattended_restore_profile,
-    )
-    import uuid
-    target_type = "partition" if partuuid is not None else "disk"
-    try:
-        repository = _profile_repository({"repository_id": params["repository_id"]}, write=True)
-        selector = RestoreTargetSelector(wwn=wwn, serial=serial, partuuid=partuuid)
-        manifest_path = _image_manifest(image_id, repository)
-        manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
-        if manifest.image_id != image_id or manifest.image_type != target_type:
-            raise APIError(f"restore profile requires a matching {target_type} image")
-        expected_role = "partition-image" if target_type == "partition" else "disk-image"
-        artifacts = [item for item in manifest.artifacts if item.role == expected_role]
-        if len(artifacts) != 1 or artifacts[0].format != "raw":
-            raise APIError(f"restore profiles require exactly one RAW {target_type} artifact")
-        if any(item.encryption == "age" for item in manifest.artifacts):
-            raise APIError("unattended restore profiles do not support symmetric age passphrases; use an interactive disk restore")
-        inventory = collect_inventory()
-        matches = []
-        if target_type == "disk":
-            matches = [
-                device for device in inventory.get("devices", [])
-                if isinstance(device, dict) and device.get("type") == "disk" and selector.matches(device)
-            ]
-        else:
-            for parent in inventory.get("devices", []):
-                if not isinstance(parent, dict) or parent.get("type") != "disk":
-                    continue
-                if ((wwn is not None and str(parent.get("wwn", "")).lower() != wwn.lower())
-                        or (serial is not None and parent.get("serial") != serial)):
-                    continue
-                for partition in parent.get("children", []):
-                    if (isinstance(partition, dict) and partition.get("type") == "part"
-                            and isinstance(partition.get("partuuid"), str)
-                            and partition["partuuid"].lower() == partuuid.lower()):
-                        matches.append((parent, partition))
-        if len(matches) != 1:
-            raise APIError(f"stable target selector must match exactly one detected {target_type}")
-        if target_type == "disk":
-            target = matches[0]
-            target_path = target.get("path")
-            pending = [target]
-            while pending:
-                item = pending.pop()
-                if item.get("mountpoints"):
-                    raise APIError("restore profile target disk or one of its partitions is mounted or in use")
-                pending.extend(child for child in item.get("children", []) if isinstance(child, dict))
-        else:
-            parent, target = matches[0]
-            target_path = target.get("path")
-            if target.get("read_only") or target.get("mountpoints"):
-                raise APIError("restore profile target partition is read-only, mounted or in use")
-        from feclora.storage.source_safety import check_capture_source_safe
-        try:
-            check_capture_source_safe(target_path)
-        except Exception as exc:
-            raise APIError(f"restore profile target must be offline and unused: {exc}") from exc
-        target_size = target.get("size_bytes")
-        if isinstance(target_size, bool) or not isinstance(target_size, int) or target_size < manifest.source_size_bytes:
-            raise APIError("restore profile target capacity is unknown or smaller than the source image")
-        if target.get("logical_sector_size") != manifest.logical_sector_size:
-            raise APIError("restore profile target logical sector size differs from the image")
-        profile = RestoreProfile(
-            profile_id=str(uuid.uuid4()), name=name,
-            image_manifest=f"{image_id}.manifest.json", target=selector,
-            target_type=target_type, execution_mode="unattended", layout_policy="preserve",
-            verify_after_restore=True, on_success="none",
-            expires_at=expires_at, single_use=True,
-        )
-        path = _restore_profile_directory(repository, create=True) / f"{profile.profile_id}.json"
-        saved = save_unattended_restore_profile(profile, path)
-    except APIError:
-        raise
-    except (RestoreProfileError, ManifestValidationError, OSError, ValueError) as exc:
-        raise APIError(f"could not create restore profile: {exc}") from exc
-    return {
-        "profile_id": profile.profile_id, "name": name,
-        "path": str(saved), "image_id": image_id, "repository_id": params["repository_id"],
-        "target": selector.to_dict(), "target_type": target_type, "execution_mode": "unattended",
-        "single_use": True, "layout_policy": "preserve",
-        "message": "Profile saved on persistent storage. It is not armed or executed automatically.",
-    }
-
-
-def _execute_restore_profile_operation(params: dict[str, Any]) -> dict[str, Any]:
-    required = {"profile_id", "target", "confirmation", "repository_id"}
-    if set(params) != required:
-        raise APIError("execute_restore_profile requires profile_id, target, confirmation and repository_id")
-    import uuid
-    try:
-        profile_id = str(uuid.UUID(params["profile_id"]))
-    except (ValueError, TypeError, AttributeError) as exc:
-        raise APIError("profile_id must be a canonical UUID") from exc
-    if profile_id != params["profile_id"]:
-        raise APIError("profile_id must be a canonical UUID")
-    target_path = _device(params["target"], "target")
-    if params["confirmation"] != f"ERASE {target_path}":
-        raise APIError(f"explicit confirmation required: ERASE {target_path}")
-    repository_id = _text(params, "repository_id", pattern=r"[a-z0-9][a-z0-9-]{0,47}")
-    from feclora.storage.s3_repository_manager import S3RepositoryManager
-    if any(item["id"] == repository_id for item in S3RepositoryManager().list()):
-        raise APIError("unattended restore profiles require persistent mounted filesystem storage; S3 is not supported")
-    with _operation_repository_context({"repository_id": repository_id}, write=True) as repository:
-        _persistent_repository(repository)
-        profile_path = _restore_profile_directory(repository) / f"{profile_id}.json"
-        from feclora.storage.restore_profile import load_restore_profile, RestoreProfileError
-        try:
-            profile = load_restore_profile(profile_path)
-        except RestoreProfileError as exc:
-            raise APIError(f"selected restore profile is unavailable or invalid: {exc}") from exc
-        if profile.profile_id != profile_id:
-            raise APIError("restore profile identifier does not match its filename")
-        inventory = collect_inventory()
-        from feclora.storage.profile_executor import _matching_target
-        try:
-            matched_target = _matching_target(profile, inventory)
-        except RestoreProfileError as exc:
-            raise APIError(f"selected restore profile target is unavailable: {exc}") from exc
-        if matched_target.get("path") != target_path:
-            raise APIError("selected target path does not match the profile's stable device identity")
-        audit = repository / ".feclora" / "restore-audit"
-        try:
-            audit.mkdir(mode=0o700)
-        except FileExistsError:
-            pass
-        audit_info = os.lstat(audit)
-        if (not stat.S_ISDIR(audit_info.st_mode) or stat.S_ISLNK(audit_info.st_mode)
-                or audit_info.st_uid != 0 or audit_info.st_mode & 0o077):
-            raise APIError("restore profile audit directory must be root-owned and mode 0700")
-        manifest_path = _image_manifest(profile.image_manifest[:-len(".manifest.json")], repository)
-        manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
-        encrypted = any(item.encryption == "age" for item in manifest.artifacts)
-        if encrypted:
-            raise APIError("unattended restore profiles do not support symmetric age passphrases; use an interactive disk restore")
-        from feclora.storage.profile_executor import execute_unattended_restore_profile
-        restored = execute_unattended_restore_profile(
-            profile_path,
-            consumption_ledger=audit / "consumed-profiles.jsonl",
-            operation_log_path=audit / "operations.jsonl",
-            repository=repository,
-            progress_callback=_progress,
-            expected_target_path=target_path,
-        )
-
-    return {
-        "profile_id": profile_id, "image_id": restored.image_id,
-        "target": target_path, "verified": True,
-        "message": "Single-use restore profile executed and destination read-back verification completed.",
-    }
-
-
 def dispatch(request: Any) -> dict[str, Any]:
     if not isinstance(request, dict) or set(request) - {"action", "params"} or "action" not in request:
         raise APIError("request must contain an action and optional params object")
@@ -4228,10 +3963,6 @@ def dispatch(request: Any) -> dict[str, Any]:
         return collect_inventory()
     if action == "client_target_binding":
         return _client_target_binding(params)
-    if action == "restore_profiles":
-        return _restore_profiles(params)
-    if action == "create_restore_profile":
-        return _create_restore_profile(params)
     if action == "images":
         if params:
             raise APIError("images does not accept parameters")
@@ -4322,7 +4053,7 @@ def dispatch(request: Any) -> dict[str, Any]:
                   "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery",
                   "restore_disk", "restore_partition",
                   "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "extract_partition_image",
-                  "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "execute_restore_profile"}:
+                  "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk"}:
         return _submit_local_operation({"operation": action, "operation_params": params})
     raise APIError("unsupported API action")
 
