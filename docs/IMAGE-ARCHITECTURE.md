@@ -21,7 +21,7 @@ One assistant asks for source scope, destination repository and image options.
 | Whole disk where a faithful Partclone bundle cannot be produced | Complete RAW + manifest |
 | Whole disk, when explicitly selected | QCOW2 |
 
-**Current limitation:** the whole-disk bundle engine currently requires a usable partition table with at least one partition. It already stores unsupported partitions and exact unallocated ranges as RAW artifacts, but it does not yet fall back to one complete RAW disk artifact when the source has no usable partition table. Such a source must fail safely until that fallback is implemented; do not label it as a supported RAW capture path.
+**Fallback behavior:** unsupported partitions and exact unallocated ranges are stored as RAW artifacts inside the Partclone bundle. If Partclone fails at runtime for an individual partition, Feclora retries that partition as RAW. If the disk has no usable partition table or a complete bundle cannot be planned, the existing full-disk RAW capture engine is used. If the RAW retry also fails, capture aborts without publishing a partial image.
 
 A disk Partclone image is a bundle, not a single monolithic Partclone stream. The manifest is authoritative for partition order, source geometry, layout, artifact role, lengths, checksums, compression and encryption metadata. A standalone partition manifest describes one partition and does not invent a partition table.
 
