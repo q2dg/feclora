@@ -63,7 +63,7 @@ maximize or close controls. Closing the window is not an operator action.
 The four task families should branch as follows:
 
 - **Clone:** partition or disk → local or Live-to-Live → source → one or multiple local targets / one remote peer → network preflight when remote → review → copy.
-- **Create image:** partition or disk → source → local partition-backed repository or remote SSH/NFS/SMB repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify.
+- **Create image:** partition or disk → source → already-mounted local partition-backed repository or remote SSHFS/NFS/SMB/CIFS/S3 repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify. HTTP/HTTPS and WebDAV/WebDAVS image repositories are not implemented.
 - **Restore image:** local or remote source repository → partition or disk image → local target / one Live node / multiple Live nodes → Live or PXE boot for remote targets → interactive or unattended answer-file mode → network preflight when required → per-target review → restore.
 - **Extract files:** local or supported remote repository → image → partition → read-only browser → selected files → local extraction destination. The browser does not expose arbitrary filesystem mounting or unsupported LVM/LUKS/multi-device Btrfs mappings.
 
@@ -154,7 +154,7 @@ Only show relevant options:
 - Optional age encryption, explicitly selected by the operator. When disabled, publish unencrypted artifacts and do not request a passphrase.
 - Integrity verification.
 - Repository details and the already-verified network interface. Network addressing belongs to the shared network preflight, not to an unrelated advanced-options field.
-- Unattended answer-file URL for restore operations.
+- Unattended answer source for restore operations: HTTP URL or an explicitly selected local partition/USB file.
 - Advanced options behind an expander.
 
 Compression must happen before encryption when both are selected. The encryption choice must remain optional; do not request a phrase or block capture when it is disabled. QCOW2 payloads use the same optional symmetric age envelope as Partclone/RAW artifacts. QCOW2 has no separate compression stage; encryption remains opt-in and must never trigger a passphrase prompt when disabled.
@@ -194,15 +194,15 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 | Remote partition to partition clone | Clone | Partition, two Live nodes |
 | Remote disk to disk clone | Clone | Disk, two Live nodes |
 | Partition image to local partition | Create image | Partition, local repository |
-| Partition image to remote repository | Create image | Partition, SSH/NFS/etc. |
-| Disk image to remote repository | Create image | Disk, SSH/NFS/etc. |
+| Partition image to remote repository | Create image | Partition, SSHFS/NFS/SMB/CIFS/S3; HTTP and WebDAV unavailable |
+| Disk image to remote repository | Create image | Disk, SSHFS/NFS/SMB/CIFS/S3; HTTP and WebDAV unavailable |
 | Whole-disk QCOW2 image | Disk image | Whole disk, QCOW2 output |
 | Local partition image to local partition | Restore | Partition, local |
 | Remote partition image to one node | Restore | Partition, Live or PXE |
 | Remote disk image to one node | Restore | Disk, Live or PXE |
 | Remote partition image to multiple nodes | Restore | Partition, Live or PXE, unicast streams or shared multicast |
 | Remote disk image to multiple nodes | Restore | Disk, Live or PXE, unicast streams or shared multicast |
-| Unattended versions of the restore workflows | Restore | Answer file via HTTP |
+| Unattended versions of the restore workflows | Restore | Shared answer via HTTP or explicitly selected local partition/USB file |
 | Extract files from local/remote image | Recover files | Image browser and extraction |
 
 ## Unattended restore security contract
