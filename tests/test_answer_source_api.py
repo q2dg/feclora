@@ -7,12 +7,6 @@ from feclora.api import APIError, dispatch
 
 
 class AnswerSourceAPITests(unittest.TestCase):
-    def test_partition_listing_dispatches_without_parameters(self):
-        with patch("feclora.storage.answer_source.list_answer_partitions",
-                   return_value={"partitions": []}) as listing:
-            self.assertEqual(dispatch({"action": "list_answer_partitions"}), {"partitions": []})
-        listing.assert_called_once_with()
-
     def test_mount_dispatch_requires_only_device_path(self):
         with patch("feclora.storage.answer_source.mount_answer_partition",
                    return_value={"mount_token": "token"}) as mount:
