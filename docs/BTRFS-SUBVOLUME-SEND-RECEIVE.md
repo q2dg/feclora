@@ -20,7 +20,7 @@ The stream can be stored using one of these compression settings:
 - `zstd`
 - `lz4`
 
-The required contract is age symmetric encryption with the operation's secret phrase. Compression, when selected, is applied first; the resulting stream is then encrypted. The current capture implementation still accepts a recipient file: that is a defect to remove, not a supported alternative. The GUI must collect the phrase and pass it through the operation-scoped volatile handoff.
+The required contract is age symmetric encryption with the operation's secret phrase. Compression, when selected, is applied first; the resulting stream is then encrypted. The GUI collects the phrase and passes it through the operation-scoped volatile handoff. Recipient files and identity-based encryption are not supported.
 
 The stream is written to private repository staging. Feclora records the
 stored artifact's exact byte count and SHA-256 in the dedicated manifest, then
@@ -42,7 +42,7 @@ and received UUID must match the manifest before it is renamed into its final
 location. A failed receive or failed provenance check is not reported as a
 completed restore; partial receive data is retained in staging for inspection.
 
-The current API still resolves configured recipient/identity files. This is inconsistent with the mandatory passphrase-only contract and must be removed. Receive must use the same operation-scoped phrase handoff as other image restores. No recipient-encrypted stream compatibility is required.
+Receive uses the same operation-scoped symmetric passphrase handoff as other image restores. No recipient-encrypted stream compatibility is provided.
 
 ## Boundaries
 
