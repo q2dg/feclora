@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch, Mock
+from unittest.mock import patch
 
 from feclora.storage import answer_source as source
 
@@ -21,6 +21,7 @@ class AnswerSourceMountTests(unittest.TestCase):
         self.registry.mkdir(parents=True)
         self.registry.chmod(0o700)
         real_lstat = os.lstat
+
         def test_lstat(path):
             info = real_lstat(path)
             if str(path).startswith(str(self.registry) + os.sep) and str(path).endswith(".json"):
@@ -64,10 +65,11 @@ class AnswerSourceMountTests(unittest.TestCase):
         run.assert_not_called()
 
     def test_existing_mount_is_registered_but_never_unmounted(self):
-        with patch.object(source, "collect_inventory", return_value=self.inventory(
-            mountpoints=["/media/operator/USB"]
-        )):
-            mounted = source.mount_answer_partition("/dev/sdb1")
+        with tempfile.TemporaryDirectory() as mountpoint:
+            with patch.object(source, "collect_inventory", return_value=self.inventory(
+                mountpoints=[mountpoint]
+            )):
+                mounted = source.mount_answer_partition("/dev/sdb1")
         self.assertFalse(mounted["owned"])
         with patch.object(source.subprocess, "run") as run:
             result = source.unmount_answer_partition(mounted["mount_token"])
