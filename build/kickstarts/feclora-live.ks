@@ -227,10 +227,18 @@ cat > "$TARGET_ROOT/etc/kmscon/kmscon.conf" <<'EOF'
 # intentionally starts a root maintenance shell on its local physical console.
 login=/usr/bin/bash --login
 EOF
-# No interactive login services on tty3 and later.
-systemctl --root="$TARGET_ROOT" mask kmsconvt@tty3.service kmsconvt@tty4.service kmsconvt@tty5.service kmsconvt@tty6.service
+# No interactive login service may appear on any secondary VT. Mask the
+# full Linux VT range, not only tty3-tty6 (logind can create autovt instances).
+terminal_vt_services=()
+for vt in {3..63}; do
+  terminal_vt_services+=(
+    "kmsconvt@tty${vt}.service"
+    "getty@tty${vt}.service"
+    "autovt@tty${vt}.service"
+  )
+done
+systemctl --root="$TARGET_ROOT" mask "${terminal_vt_services[@]}"
 systemctl --root="$TARGET_ROOT" set-default multi-user.target
-systemctl --root="$TARGET_ROOT" mask getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service
 install -d -m 0700 "$TARGET_ROOT/var/lib/feclora/images"
 chown --reference="$TARGET_ROOT/home/feclora" "$TARGET_ROOT/home/feclora/profiles" "$TARGET_ROOT/home/feclora/logs"
 chown root:root "$TARGET_ROOT/var/lib/feclora/images"
