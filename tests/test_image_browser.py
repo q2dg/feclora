@@ -1,4 +1,3 @@
-import base64
 from contextlib import contextmanager
 import hashlib
 import io
@@ -22,6 +21,8 @@ class FakeGuestFS:
         self.drive_options = None
         self.mounted = None
         self.closed = False
+        self.download_payload = b"hello"
+        self.download_chunks = []
 
     def add_drive_opts(self, path, **kwargs):
         self.drive_options = (path, kwargs)
@@ -42,7 +43,7 @@ class FakeGuestFS:
         entries = {
             "/": {"mode": stat.S_IFDIR | 0o755, "size": 0},
             "/docs": {"mode": stat.S_IFDIR | 0o755, "size": 0},
-            "/hello.txt": {"mode": stat.S_IFREG | 0o644, "size": 5},
+            "/hello.txt": {"mode": stat.S_IFREG | 0o644, "size": len(self.download_payload)},
             "/link": {"mode": stat.S_IFLNK | 0o777, "size": 4},
             "/docs/nested.txt": {"mode": stat.S_IFREG | 0o644, "size": 3},
         }
@@ -52,7 +53,7 @@ class FakeGuestFS:
         return ["docs", "hello.txt", "link"] if path == "/" else ["nested.txt"]
 
     def download(self, path, destination):
-        Path(destination).write_bytes(b"hello")
+        Path(destination).write_bytes(self.download_payload)
 
     def shutdown(self):
         pass
@@ -85,8 +86,9 @@ class ImageBrowserTests(unittest.TestCase):
         self.image_path = self.repository / "prepared.raw"
         self.image_path.write_bytes(b"image")
 
-    def _browse(self, *, path="/", download=False, session_id=None, expected_partition_selector=None):
+    def _browse(self, *, path="/", download=False, session_id=None, expected_partition_selector=None, download_payload=b"hello"):
         fake = FakeGuestFS()
+        fake.download_payload = download_payload
         module = types.ModuleType("guestfs")
         module.GuestFS = lambda **kwargs: fake
         with patch.dict(sys.modules, {"guestfs": module}), patch(
@@ -96,6 +98,7 @@ class ImageBrowserTests(unittest.TestCase):
             result = image_browser.browse_image(
                 self.manifest_path, self.repository, 1, path, download=download,
                 session_id=session_id, expected_partition_selector=expected_partition_selector,
+                on_download_chunk=fake.download_chunks.append if download else None,
             )
         return result, fake
 
@@ -166,10 +169,16 @@ class ImageBrowserTests(unittest.TestCase):
         self.assertEqual(second["session_id"], first["session_id"])
         self.assertEqual(second["path"], "/docs")
 
-    def test_downloads_only_regular_files_and_returns_bounded_content(self):
-        result, _ = self._browse(path="/hello.txt", download=True)
-        self.assertEqual(base64.b64decode(result["content_base64"]), b"hello")
+    def test_streams_files_larger_than_16_mib_in_bounded_chunks(self):
+        payload = b"x" * (16 * 1024 * 1024 + 1)
+        result, guest = self._browse(
+            path="/hello.txt", download=True, download_payload=payload,
+        )
+        self.assertEqual(result["size_bytes"], len(payload))
         self.assertEqual(result["filename"], "hello.txt")
+        self.assertNotIn("content_base64", result)
+        self.assertEqual(b"".join(guest.download_chunks), payload)
+        self.assertTrue(all(0 < len(chunk) <= 64 * 1024 for chunk in guest.download_chunks))
 
     def test_refuses_symlink_traversal(self):
         with self.assertRaisesRegex(image_browser.ImageBrowserError, "symbolic links"):
