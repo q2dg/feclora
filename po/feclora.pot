@@ -1,5 +1,5 @@
 # Feclora GTK operator interface translations.
-# msgid values are stable keys; English source copy is kept in translator comments.
+# msgid values are stable keys; English source text is in extracted comments.
 msgid ""
 msgstr "Project-Id-Version: Feclora\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
@@ -35,7 +35,7 @@ msgstr ""
 msgid "apply_keyboard"
 msgstr ""
 
-#. English source: Keyboard layout applied.
+#. English source: Keyboard layout applied to text consoles.
 msgid "apply_ok"
 msgstr ""
 
@@ -59,6 +59,7 @@ msgstr ""
 msgid "cap_age_delivery_failed_prefix"
 msgstr ""
 
+#. English source: Age passphrase delivered to the operation.
 msgid "cap_age_phrase_delivered"
 msgstr ""
 
@@ -72,11 +73,11 @@ msgstr ""
 
 #. English source: Destination disks (comma-separated)
 msgid "cap_batch_targets"
-msgstr 
+msgstr ""
 
 #. English source: /dev/sdb, /dev/sdc
 msgid "cap_batch_targets_hint"
-msgstr 
+msgstr ""
 
 #. English source: Btrfs
 msgid "cap_btrfs"
@@ -156,7 +157,7 @@ msgstr ""
 
 #. English source: Clone disk to multiple targets
 msgid "cap_clone_disk_batch"
-msgstr 
+msgstr ""
 
 #. English source: Clone partition
 msgid "cap_clone_partition"
@@ -214,7 +215,7 @@ msgstr ""
 msgid "cap_deployment_job_json_object"
 msgstr ""
 
-#. English source: Local capture, restore and clone operations. Destructive writes require exact destination confirmation.
+#. English source: Local capture, restore and clone operations. For node-to-node cloning, multi-client unicast deployment and PXE clients, use Remote jobs and Deployments. Destructive writes require exact destination confirmation.
 msgid "cap_description"
 msgstr ""
 
@@ -246,7 +247,7 @@ msgstr ""
 msgid "cap_distinct_devices_required"
 msgstr ""
 
-#. English source: Enter a secret passphrase to encrypt the RAW capture.
+#. English source: Enter a passphrase to encrypt this capture.
 msgid "cap_encryption_phrase_required"
 msgstr ""
 
@@ -270,7 +271,7 @@ msgstr ""
 msgid "cap_finalize_recovery"
 msgstr ""
 
-#. English source: Partclone bundle format.
+#. English source: Partclone + manifest
 msgid "cap_format_bundle"
 msgstr ""
 
@@ -290,7 +291,7 @@ msgstr ""
 msgid "cap_guidance_batch"
 msgstr ""
 
-#. English source: Captures the whole disk as a Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
+#. English source: Creates a whole-disk Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
 msgid "cap_guidance_capture_disk"
 msgstr ""
 
@@ -392,6 +393,10 @@ msgstr ""
 
 #. English source: Operation failed: 
 msgid "cap_operation_failed_prefix"
+msgstr ""
+
+#. English source: Operation cancelled; no changes were made.
+msgid "cap_operation_review_cancelled"
 msgstr ""
 
 #. English source: Operation 
@@ -576,6 +581,38 @@ msgstr ""
 
 #. English source: Retry passes (fixed)
 msgid "cap_retry_passes"
+msgstr ""
+
+#. English source: Confirmation phrase
+msgid "cap_review_confirmation"
+msgstr ""
+
+#. English source: Destination
+msgid "cap_review_destination"
+msgstr ""
+
+#. English source: Destinations
+msgid "cap_review_destinations"
+msgstr ""
+
+#. English source: Image
+msgid "cap_review_image"
+msgstr ""
+
+#. English source: Operation
+msgid "cap_review_operation"
+msgstr ""
+
+#. English source: All destination contents will be overwritten.
+msgid "cap_review_overwrite"
+msgstr ""
+
+#. English source: Source
+msgid "cap_review_source"
+msgstr ""
+
+#. English source: WARNING: destination data will be overwritten.
+msgid "cap_review_warning"
 msgstr ""
 
 #. English source: Select a valid image and repository.
@@ -1170,6 +1207,10 @@ msgstr ""
 msgid "image_empty_directory"
 msgstr ""
 
+#. English source: Activate a directory to open it, or a file to select it for download.
+msgid "image_entry_activation_hint"
+msgstr ""
+
 #. English source: Extract partition as image
 msgid "image_extract_partition"
 msgstr ""
@@ -1208,6 +1249,10 @@ msgstr ""
 
 #. English source: File saved: 
 msgid "image_file_saved_prefix"
+msgstr ""
+
+#. English source: File selected. Use Download to save it safely.
+msgid "image_file_selected"
 msgstr ""
 
 #. English source: Inspect partition table
@@ -1492,7 +1537,7 @@ msgstr ""
 
 #. English source: The graphical Wayland keyboard remains unchanged.
 msgid "keyboard_tty_only"
-msgstr "The graphical Wayland keyboard remains unchanged."
+msgstr ""
 
 #. English source: Interface language
 msgid "language"
@@ -1897,6 +1942,7 @@ msgstr ""
 #. English source: System status, role configuration and local services.
 msgid "overview_description"
 msgstr ""
+
 #. English source: Path or URL
 msgid "path_or_url"
 msgstr ""
@@ -2500,6 +2546,7 @@ msgstr ""
 #. English source: Refresh inventory
 msgid "refresh_inventory"
 msgstr ""
+
 #. English source: Refresh status
 msgid "refresh_status"
 msgstr ""
@@ -2606,7 +2653,7 @@ msgstr ""
 
 #. English source: Automatic (unattended)
 msgid "remote_job_form_automatic"
-msgstr "Automatic (unattended)"
+msgstr ""
 
 #. English source: 52:54:00:12:34:56, 52:54:00:12:34:57
 msgid "remote_job_form_clients_placeholder"
@@ -2718,11 +2765,11 @@ msgstr ""
 
 #. English source: Stable target bindings per Client
 msgid "remote_job_form_target_bindings"
-msgstr "Stable target bindings per Client"
+msgstr ""
 
-#. English source: One entry per Client: MAC=WWN|SERIAL|PARTUUID; leave PARTUUID empty for whole disks.
+#. English source: Enter one entry per Client: MAC=WWN|SERIAL|PARTUUID; for disk targets leave PARTUUID empty.
 msgid "remote_job_form_target_bindings_placeholder"
-msgstr "Enter one entry per Client: MAC=WWN|SERIAL|PARTUUID; for disk targets leave PARTUUID empty."
+msgstr ""
 
 #. English source: Unicast
 msgid "remote_job_form_unicast"
@@ -2884,16 +2931,16 @@ msgstr ""
 msgid "remote_job_wizard_review"
 msgstr ""
 
-#. English source: Step {step} of {total}
-msgid "remote_job_wizard_step_counter"
-msgstr ""
-
 #. English source: 1 · Operation and image
 msgid "remote_job_wizard_step1"
 msgstr ""
 
 #. English source: 2 · Clients and destinations
 msgid "remote_job_wizard_step2"
+msgstr ""
+
+#. English source: Step {step} of {total}
+msgid "remote_job_wizard_step_counter"
 msgstr ""
 
 #. English source: Remote jobs
@@ -3015,6 +3062,7 @@ msgstr ""
 #. English source: QCOW2 image to export
 msgid "repo_export_image"
 msgstr ""
+
 #. English source: Source S3 repository for export
 msgid "repo_export_source"
 msgstr ""
@@ -3042,6 +3090,7 @@ msgstr ""
 #. English source: Import credential
 msgid "repo_import_credential"
 msgstr ""
+
 #. English source: Source repository for import
 msgid "repo_import_source"
 msgstr ""
@@ -3065,6 +3114,7 @@ msgstr ""
 #. English source: Select known_hosts…
 msgid "repo_known_hosts_select"
 msgstr ""
+
 #. English source: Legacy QCOW2 identifier
 msgid "repo_legacy_qcow2_id"
 msgstr ""
@@ -3108,6 +3158,7 @@ msgstr ""
 #. English source: Destination (optional; empty = local repository)
 msgid "repo_optional_local"
 msgstr ""
+
 #. English source: Permissions
 msgid "repo_permissions"
 msgstr ""
@@ -3151,6 +3202,7 @@ msgstr ""
 #. English source: Mount read-only
 msgid "repo_read_only_mount"
 msgstr ""
+
 #. English source: Refresh repositories
 msgid "repo_refresh"
 msgstr ""
@@ -3459,7 +3511,7 @@ msgstr ""
 msgid "server"
 msgstr ""
 
-#. English source: Server administration, TLS, PXE, answer publication/revocation and age recipient management.
+#. English source: Server administration, TLS, PXE and answer publication/revocation.
 msgid "server_admin_description"
 msgstr ""
 
@@ -3490,6 +3542,7 @@ msgstr ""
 #. English source: Loading interfaces…
 msgid "server_interfaces_loading"
 msgstr ""
+
 #. English source: Select an active interface/address…
 msgid "server_select_active_interface"
 msgstr ""
@@ -3676,4 +3729,32 @@ msgstr ""
 
 #. English source: Wayland keyboard configured. Restarting the graphical session…
 msgid "wayland_restart_requested"
-msgstr "Wayland keyboard configured. Restarting the graphical session…"
+msgstr ""
+
+#. English source: Workflow family
+msgid "workflow_family"
+msgstr ""
+
+#. English source: Other / advanced
+msgid "workflow_family_advanced"
+msgstr ""
+
+#. English source: Clone
+msgid "workflow_family_clone"
+msgstr ""
+
+#. English source: Create image
+msgid "workflow_family_image"
+msgstr ""
+
+#. English source: Restore
+msgid "workflow_family_restore"
+msgstr ""
+
+#. English source: No operations in this category.
+msgid "workflow_no_operations"
+msgstr ""
+
+#. English source: This workflow is not available in the current operation catalogue.
+msgid "workflow_unavailable"
+msgstr ""
