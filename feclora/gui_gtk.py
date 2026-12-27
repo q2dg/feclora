@@ -4944,6 +4944,7 @@ class FecloraGTK:
             Gtk.FileChooserAction.SAVE, "Save", "Cancel",
         )
         chooser.set_current_name(Path(path).name or "image-file")
+        chooser.set_do_overwrite_confirmation(True)
 
         def selected(dialog: Gtk.FileChooserNative, response: int) -> None:
             if response != Gtk.ResponseType.ACCEPT:
@@ -5016,7 +5017,10 @@ class FecloraGTK:
                 transfer["stream"].close()
             except OSError:
                 pass
-            transfer["temporary"].unlink(missing_ok=True)
+            try:
+                transfer["temporary"].unlink(missing_ok=True)
+            except OSError as cleanup_error:
+                error = OSError(f"{error}; cannot remove incomplete download: {cleanup_error}")
         self._image_download_errors = getattr(self, "_image_download_errors", [])
         self._image_download_errors.append(str(error))
         if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
@@ -5041,11 +5045,16 @@ class FecloraGTK:
             transfer["stream"].close()
             destination = transfer["destination"]
             os.replace(transfer["temporary"], destination)
-            directory_fd = os.open(destination.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
             try:
-                os.fsync(directory_fd)
-            finally:
-                os.close(directory_fd)
+                directory_fd = os.open(destination.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+                try:
+                    os.fsync(directory_fd)
+                finally:
+                    os.close(directory_fd)
+            except OSError:
+                # The file is already atomically published; some filesystems
+                # do not support syncing directory descriptors.
+                pass
         except (OSError, ValueError) as exc:
             self._image_download_failed(
                 exc, page_generation, window_generation, catalog_generation,
