@@ -1166,6 +1166,47 @@ class APITests(unittest.TestCase):
         self.assertEqual(report["job"]["image_id"], "lab-capture")
         self.assertEqual(report["job_state"], "created")
 
+    def test_automatic_job_persists_configured_coordinator_endpoint(self):
+        import tempfile
+        from pathlib import Path
+        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        payload = {
+            "schema_version": 1, "job_id": job_id,
+            "operation": "restore", "image_id": "golden-image",
+            "target_type": "disk",
+            "authorized_clients": ["52:54:00:12:34:56"],
+            "network_interface": "enp1s0", "transport": "unicast",
+            "start_policy": "automatic", "expected_clients": None,
+            "start_deadline": None, "repository_id": "nas-images",
+            "confirm_destructive": True,
+            "target_bindings": {
+                "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
+            },
+        }
+        server_config = SimpleNamespace(
+            bind_address="192.0.2.10", port=9555, repository="/repo",
+        )
+        with tempfile.TemporaryDirectory() as root:
+            repository = Path(root) / "repository"
+            repository.mkdir()
+            manifest_path = repository / "golden-image.manifest.json"
+            manifest_path.write_text("{}", encoding="utf-8")
+            with patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=server_config), \
+                 patch("feclora.api.socket.if_nameindex", return_value=[(2, "enp1s0")]), \
+                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager",
+                       return_value=SimpleNamespace(list=lambda: [])), \
+                 patch("feclora.api._remote_repository_manager",
+                       return_value=SimpleNamespace(resolve=lambda _id, write=False: str(repository))), \
+                 patch("feclora.api._image_manifest", return_value=manifest_path), \
+                 patch("feclora.api.ImageManifest.from_json",
+                       return_value=SimpleNamespace(image_type="disk")), \
+                 patch("feclora.api._deployment_journal_directory", return_value=Path(root)):
+                dispatch({"action": "create_deployment_job", "params": {"job": payload}})
+                from feclora.deployment.journal import DeploymentJournal
+                report = DeploymentJournal.inspect(Path(root) / f"{job_id}.jsonl").recovery_report()
+        self.assertEqual(report["job"]["coordinator_address"], "192.0.2.10")
+        self.assertEqual(report["job"]["coordinator_port"], 9555)
+
     def test_reconcile_deployment_job_requires_exact_operator_confirmation(self):
         import tempfile
         from pathlib import Path
