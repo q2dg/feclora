@@ -5097,53 +5097,6 @@ class FecloraGTK:
             and self._image_repository_id() == repository_id
         )
 
-    def _image_download_failed(
-        self, error: Exception, page_generation: int, window_generation: int,
-        catalog_generation: int, download_generation: int,
-        image_id: str | None, repository_id: str | None,
-    ) -> None:
-        self._image_download_errors = getattr(self, "_image_download_errors", [])
-        self._image_download_errors.append(str(error))
-        if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-            self.image_result.set_text(self.tr("image_download_error_prefix") + str(error))
-
-    def _save_image_download(
-        self, result: dict[str, Any], page_generation: int | None = None,
-        window_generation: int | None = None, catalog_generation: int | None = None,
-        download_generation: int | None = None, image_id: str | None = None,
-        repository_id: str | None = None,
-    ) -> None:
-        import base64
-        filename, encoded = result.get("filename"), result.get("content_base64")
-        if not isinstance(filename, str) or Path(filename).name != filename or not isinstance(encoded, str):
-            self._image_download_errors = getattr(self, "_image_download_errors", [])
-            self._image_download_errors.append(self.tr("image_download_data_invalid"))
-            if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-                self.image_result.set_text(self.tr("image_download_data_invalid"))
-            return
-        try:
-            data = base64.b64decode(encoded, validate=True)
-            download_dir = Path.home() / "Downloads"
-            download_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-            home = Path.home().resolve(strict=True)
-            destination_dir = download_dir.resolve(strict=True)
-            if not destination_dir.is_relative_to(home):
-                raise ValueError(self.tr("download_home_directory_required"))
-            destination = destination_dir / filename
-            file_descriptor = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-            with os.fdopen(file_descriptor, "wb") as stream:
-                stream.write(data)
-        except (OSError, ValueError) as exc:
-            self._image_download_errors = getattr(self, "_image_download_errors", [])
-            self._image_download_errors.append(str(exc))
-            if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-                self.image_result.set_text(self.tr("image_download_save_failed_prefix") + str(exc))
-            return
-        self._image_download_results = getattr(self, "_image_download_results", [])
-        self._image_download_results.append(str(destination))
-        if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
-            self.image_result.set_text(self.tr("image_file_saved_prefix") + str(destination))
-
     def _image_view_is_current(self, page_generation: int | None, window_generation: int | None, catalog_generation: int | None = None) -> bool:
         return (
             page_generation == self._image_page_generation
