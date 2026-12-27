@@ -88,7 +88,7 @@ syslinux
 -plymouth-plugin-two-step
 -plymouth-scripts
 
-# Physical-to-virtual conversion and QCOW2 validation
+# QCOW2 image creation and validation
 qemu-img
 xorriso
 
