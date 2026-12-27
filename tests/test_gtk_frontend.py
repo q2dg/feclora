@@ -319,11 +319,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"format": format_group', operations_page)
         self.assertIn('self._set_capture_wizard_step(0)', operations_page)
         self.assertIn('self._capture_wizard_has_options()', set_step)
-        self.assertIn('groups["review"].set_visible(step == steps - 1)', set_step)
+        self.assertIn('stages.append(("review", "execution"))', set_step)
+        self.assertIn('wizard.configure(self._capture_wizard_stages(), step=step)', set_step)
         review = ast.get_source_segment(self.source, self.methods["_update_capture_review_summary"])
         self.assertIn('self.capture_review_summary.set_text("\\n".join(lines))', review)
         self.assertIn('self.tr("cap_passphrase")', review)
-        self.assertIn('self._set_capture_wizard_step(self.capture_wizard_step + 1)', advance)
+        self.assertIn('self.capture_wizard.advance()', advance)
+        self.assertIn('ProgressiveWizard(', operations_page)
 
     def test_operation_form_displays_contextual_workflow_guidance(self):
         operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
@@ -696,9 +698,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
                     "remote_job_wizard_back", "remote_job_wizard_next"):
             self.assertIn(f'self.tr("{key}")', page)
         self.assertIn("self.remote_job_wizard_groups[field_stage[name]].add(row)", page)
-        self.assertIn("group.set_visible(index == step)", step)
+        self.assertIn("self.remote_job_wizard.configure(", step)
         self.assertIn("self._refresh_remote_job_review()", step)
         self.assertIn("self._remote_job_form_payload(review=True)", advance)
+        self.assertIn("self.remote_job_wizard.advance(validate)", advance)
+        self.assertIn("ProgressiveWizard(", page)
         self.assertIn("or review", payload)
         self.assertIn("self._remote_job_form_payload(review=True)", review)
         self.assertIn("payload[\"authorized_clients\"]", review)
@@ -1179,6 +1183,22 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for state in ('"images"', '"empty"', '"loading"', '"error"'):
             self.assertIn(state, page)
         self.assertIn('"remote_repositories"', page)
+
+    def test_image_recovery_uses_the_shared_progressive_wizard(self):
+        page = ast.get_source_segment(self.source, self.methods["_show_images_page"])
+        advance = ast.get_source_segment(self.source, self.methods["_advance_image_wizard"])
+        validate = ast.get_source_segment(self.source, self.methods["_validate_image_wizard_step"])
+        self.assertIn("ProgressiveWizard(", page)
+        self.assertIn('"catalog": catalog_group', page)
+        self.assertIn('"inspect": inspect_group', page)
+        self.assertIn('"browse": browse_group', page)
+        self.assertIn('"extract": extraction_group', page)
+        self.assertIn('("browse", "result")', self.source)
+        self.assertIn('("extract", "result")', self.source)
+        self.assertIn("self.image_wizard.advance(self._validate_image_wizard_step)", advance)
+        self.assertIn("self._selected_image_partition()", validate)
+        self.assertIn("self.image_session_id", validate)
+        self.assertIn("self.image_download_path.get_text().strip()", validate)
 
     def test_images_page_includes_verified_file_and_s3_repositories(self):
         self.assertIn('"remote_repositories"', self.source)
