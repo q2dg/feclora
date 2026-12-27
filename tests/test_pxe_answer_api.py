@@ -117,7 +117,9 @@ class PXEAnswerAPITests(unittest.TestCase):
                 "52:54:00:12:34:57": {"wwn": "wwn-2", "serial": None},
             },
         }
-        canonical = DeploymentJob.from_dict(payload).to_dict()
+        canonical = DeploymentJob.from_dict({
+            **payload, "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
+        }).to_dict()
         report = {"job": canonical, "job_state": "created", "interrupted": False}
         caddy = 'http://192.0.2.10:8080 {\n    root * "/srv/feclora/http"\n'
         real_lstat = os.lstat
@@ -133,7 +135,7 @@ class PXEAnswerAPITests(unittest.TestCase):
              patch("feclora.api.Path.read_text", return_value=caddy), \
              patch("feclora.api.os.lstat", side_effect=fake_lstat), \
              patch("feclora.api._network_interfaces", return_value=[{"interface": "enp1s0", "address": "192.0.2.10"}]), \
-             patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=SimpleNamespace(bind_address="192.0.2.10")), \
+             patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=SimpleNamespace(bind_address="192.0.2.10", port=9555)), \
              patch("feclora.api._deployment_journal_directory", return_value=Path(directory)), \
              patch("feclora.api._create_deployment_job") as create_job, \
              patch("feclora.api._start_deployment_service") as start_service, \
