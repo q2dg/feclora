@@ -78,10 +78,13 @@ purely local operations.
 ### Step 0 — Language and keyboard
 
 This remains the first screen on every fresh Live boot. There is one **Continue**
-action: it saves the selected language and keyboard layout in `/run`, writes the
-Weston XKB configuration, and requests a controlled GTK/Weston restart. The
-restarted application then opens the main task screen. There is no separate
-Apply keyboard button. These choices do not survive a fresh boot.
+action: it writes the selected language and keyboard layout to a temporary,
+boot-local marker under `/run` (volatile memory, not persistent storage), writes
+the Weston XKB configuration, and requests a controlled GTK/Weston restart. The
+restarted application consumes that marker to open the main task screen instead
+of showing the welcome screen twice during the same boot. A fresh Live boot has
+no marker and always shows this screen again. No user session or language/keyboard
+preference is saved across boots. There is no separate Apply keyboard button.
 
 ### Step 1 — Task family
 
