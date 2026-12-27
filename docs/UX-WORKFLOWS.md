@@ -5,7 +5,7 @@ title: Operator UX workflows
 
 # Operator UX workflows
 
-This document defines the GTK operator experience for the requested cloning, imaging, restore, unattended deployment and file-recovery tasks. It is a UX integration plan for the existing backend, not a claim that every workflow is already implemented or hardware-accepted.
+This document defines the GTK operator experience for the requested cloning, imaging, restore and unattended deployment tasks. It is a UX integration plan for the existing backend, not a claim that every workflow is already implemented or hardware-accepted.
 
 ## Design decision
 
@@ -22,9 +22,8 @@ Home exposes four primary tasks:
 1. **Clone** — local or remote, partition or disk, one or multiple destinations.
 2. **Create image** — select a disk or one partition. Disk capture offers QCOW2 or Partclone + manifest, with per-partition RAW retry and complete-disk RAW fallback when no usable partition table/bundle plan exists; partition capture uses Partclone + manifest with automatic RAW retry when needed.
 3. **Restore image** — local or remote repository, one or multiple targets, interactive or unattended.
-4. **Recover files** — browse an image read-only and extract selected files/directories.
 
-The home screen has no persistent sidebar or page selector. It presents exactly four large task cards. A contextual Home button appears in the header only after entering a workflow. Clone and Restore expose the corresponding Live-to-Live route from the same operation-selection step; remote job definition, Client admission and PXE controls remain contextual to that route. File recovery has its own task-specific stages but uses the same shared stepper. Secondary inventory, repository and deployment controls do not become permanent navigation.
+The home screen has no persistent sidebar or page selector. It presents exactly three large task cards. A contextual Home button appears in the header only after entering a workflow. Clone and Restore expose the corresponding Live-to-Live route from the same operation-selection step; remote job definition, Client admission and PXE controls remain contextual to that route. The shared stepper is used by the three supported task families. Secondary inventory, repository and deployment controls do not become permanent navigation.
 
 ## Shared wizard model
 
@@ -38,7 +37,7 @@ The wizard derives its steps from the selected operation. The common sequence is
 6. Review — capacity/geometry, identity, conflicts, destructive impact and confirmation.
 7. Execution — progress, verification and per-target results.
 
-Do not force all seven steps on every operation. For example, local partition clone needs only source, destination, review and execution; file recovery does not have a destructive target step.
+Do not force all seven steps on every operation. For example, local partition clone needs only source, destination, review and execution.
 
 ### Device selector
 
@@ -52,7 +51,7 @@ Show repository name, provider (local, SSH, NFS, SMB, S3), mount/identity state 
 
 ### Optional age encryption
 
-Image encryption is an explicit opt-in selected by the operator for each capture. When it is disabled, capture proceeds without a passphrase or key setup and the resulting artifacts remain unencrypted. When enabled, apply age protection to the image payload artifacts using symmetric passphrase mode only; restore, verification, browsing and extraction request that passphrase only for encrypted artifacts. Recipient inventories and identity files are not supported. The option must not be hidden solely because the selected output is QCOW2 or Partclone + manifest; those backend paths must support the same contract before the option is exposed.
+Image encryption is an explicit opt-in selected by the operator for each capture. When it is disabled, capture proceeds without a passphrase or key setup and the resulting artifacts remain unencrypted. When enabled, apply age protection to the image payload artifacts using symmetric passphrase mode only; restore and verification request that passphrase only for encrypted artifacts. Recipient inventories and identity files are not supported. The option must not be hidden solely because the selected output is QCOW2 or Partclone + manifest; those backend paths must support the same contract before the option is exposed.
 
 Compression is applied before age encryption when both are selected. Never store the passphrase in answer JSON, manifests, operation definitions, logs, command-line arguments or environment variables. Use the operation-scoped volatile handoff; clear the phrase after use on success, failure and cancellation.
 
@@ -102,13 +101,7 @@ The URL field must be explicit and testable, for example `http://deploy.example/
 
 Answer files must not contain passphrases, SSH private keys, age identities, or other secrets. Use WWN/serial or disk identity plus PARTUUID as appropriate; reject ambiguous bindings. For a multi-node deployment, the shared answer defines each Client's target binding and policy, while the coordinator still gates dispatch on READY/ARM and explicit authorization. A Client without the operation-scoped age phrase must not begin destructive work.
 
-The shared schema-v1 DeploymentJob supports multi-client disk/partition restore and ISO/USB or PXE boot. Contextual Server/PXE controls can start/stop the PXE service and publish/revoke the HTTP answer, but they are not yet integrated into the Restore assistant. Local restore profiles also remain outside the guided answer-URL flow.
-
-### Recover files
-
-Recover files → choose local/remote repository → choose disk image → verify the manifest digest → request an age passphrase only if the selected artifact is encrypted → inspect partition table → choose a partition → mount/expose read-only → browse folders → select files/directories → choose a different local destination → copy and verify extracted files.
-
-The browser must never mount an image read-write. Prevent extraction into the image repository or the source device. Preserve permissions/timestamps where safe, report unsupported metadata, and show a clear result for partial extraction. File recovery is not the same operation as restoring a partition image.
+The shared schema-v1 DeploymentJob supports multi-client disk/partition restore and ISO/USB or PXE boot. Contextual Server/PXE controls can start/stop the PXE service and publish/revoke the HTTP answer, but they are not yet integrated into the Restore assistant. Local restore profiles are not part of Feclora's Live workflow and are out of scope.
 
 ## Review and destructive safety
 
@@ -128,7 +121,6 @@ Require a typed confirmation bound to the exact target identity for destructive 
 8. Unattended answer URL and validation.
 9. Final destructive review.
 10. Execution dashboard with per-device progress.
-11. Image browser and selected-file extraction.
 
 The implementation uses one shared stepper controller with task-specific stage definitions and the existing shared device/repository/remote-node helpers. Do not create a separate navigation engine or execution backend for each itinerary.
 
@@ -139,12 +131,11 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 ## Implementation order
 
 1. **Done:** configure tty2 through Fedora's kmsconvt service as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
-2. **Done — shared progressive stepper integrated:** the GTK Operations, Remote jobs and image-recovery flows now use the same `ProgressiveWizard` controller for stage navigation and visibility. Local Clone/Create image/Restore retain their existing operation IDs and API actions; Clone and Restore can launch the appropriate Live-to-Live route; file recovery progresses through repository/image, inspection/partition, browsing/file selection and extraction. The local, remote and recovery forms remain task-specific views, not duplicate execution engines.
-3. **Done:** integrate the symmetric age passphrase handoff across disk/partition, LVM, Stratis and Btrfs capture/restore, verification and file browsing/extraction. Keep recipient-based encryption unsupported.
+2. **Done — shared progressive stepper integrated:** the GTK Operations and Remote jobs flows use the same `ProgressiveWizard` controller for stage navigation and visibility. Local Clone/Create image/Restore retain their existing operation IDs and API actions; Clone and Restore can launch the appropriate Live-to-Live route. The local and remote forms remain task-specific views, not duplicate execution engines.
+3. **Done:** integrate the symmetric age passphrase handoff across disk/partition, LVM, Stratis and Btrfs capture/restore and verification. Keep recipient-based encryption unsupported.
 4. **Partially done:** contextual Server/PXE administration, including answer publication and revocation, is integrated from Remote jobs. Guided bounded connection/write checks for remote repositories remain to be completed and validated.
-5. Add guided mounting of a selected local partition as an image repository. The current local repository manager only discovers and verifies partitions that are already mounted; repository selection in image workflows is already present.
-6. Expose the existing local restore-profile API in the local Restore GTK workflow. The backend already supports listing, creating and executing disk/partition profiles; GTK currently does not call those actions. The guided flow must review the bound target, expiry and single-use state before explicit execution. Keep this separate from remote DeploymentJobs and their HTTP answer-file protocol.
-7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware. Keep the streamed file-extraction implementation covered by automated tests; the remaining real-compositor interaction check is operator acceptance.
+5. Keep local image repositories limited to already-mounted filesystems. Do not add a generic local partition-mounting workflow: block-level capture, cloning and restore do not require mounting source or target filesystems.
+6. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware; the remaining real-compositor interaction check is operator acceptance.
 
 ## Acceptance criteria
 
@@ -154,6 +145,5 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 - Multi-target operations expose independent status and verification for every target.
 - Every published image follows the project's age encryption contract; no passphrase is persisted or sent via HTTP.
 - Unattended answers are schema-validated, bound to stable target identities and secret-free. The current schema has no expiry field; do not claim time-based expiry.
-- File extraction is read-only at source and writes only to a distinct destination.
 - tty1 is GTK, tty2 provides the explicitly configured root maintenance console, and no tty3+ login shell is available.
 - Automated tests pass on the exact commit; real hardware/network acceptance is recorded separately.
