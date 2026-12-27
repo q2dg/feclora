@@ -122,7 +122,7 @@ class DiskBundleCaptureTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, stdout=output, stderr="")
 
             expected = object()
-            with patch(
+            with patch.object(bundle, "preflight_image_security"), patch(
                 "feclora.storage.disk_capture.capture_disk", return_value=expected,
             ) as raw_capture:
                 result = bundle.capture_disk_bundle(
