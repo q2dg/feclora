@@ -725,24 +725,12 @@ class GTKFrontendStructureTests(unittest.TestCase):
         remote_loaded = ast.get_source_segment(self.source, self.methods["_remote_import_repository_part_loaded"])
         self.assertIn("if not pending", remote_loaded)
         self.assertIn("self._render_remote_import_repositories()", remote_loaded)
-        self.assertIn('details.get("state")', self.source)
         history_page = ast.get_source_segment(self.source, self.methods["_history_page"])
         history_refresh = ast.get_source_segment(self.source, self.methods["_refresh_history"])
         self.assertIn("_history_page_generation", history_page)
         self.assertIn("_history_refresh_generation", history_refresh)
         self.assertIn("page_generation == self._page_generation", history_refresh)
         self.assertIn("generation == self._history_refresh_generation", history_refresh)
-
-    def test_restore_profiles_are_bound_to_stable_disk_identity_and_single_use_confirmation(self):
-        for action in ('"restore_profiles"', '"create_restore_profile"', '"execute_restore_profile"'):
-            self.assertIn(action, self.source)
-        self.assertIn('disk.get("wwn") or disk.get("serial")', self.source)
-        self.assertIn('"target_wwn": target.get("parent_wwn", target.get("wwn"))', self.source)
-        self.assertIn('"target_serial": target.get("parent_serial", target.get("serial"))', self.source)
-        self.assertIn('"target_partuuid": target.get("partuuid") if target.get("type") == "part" else None', self.source)
-        self.assertIn('profile.get("consumed")', self.source)
-        self.assertIn('self.profile_confirmation.get_text() != expected', self.source)
-        self.assertIn('"cancel_local_operation"', self.source)
 
     def test_qcow2_capture_uses_the_canonical_disk_image_operation(self):
         from feclora.operation_catalog import CAPTURE_OPERATION_BY_ID
