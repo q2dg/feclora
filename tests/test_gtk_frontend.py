@@ -23,12 +23,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
         }
 
-    def test_history_and_system_pages_use_translation_catalog(self):
+    def test_history_page_uses_translation_catalog(self):
         history = ast.get_source_segment(self.source, self.methods["_history_page"])
         refresh_history = ast.get_source_segment(self.source, self.methods["_refresh_history"])
         show_history = ast.get_source_segment(self.source, self.methods["_show_history_rows"])
         history_failed = ast.get_source_segment(self.source, self.methods["_history_failed"])
-        system = ast.get_source_segment(self.source, self.methods["_show_system_page"])
         for key in ("history_query", "querying_records", "status", "refresh", "refresh_history",
                     "inspection_errors", "inspection_hold", "affected_records"):
             self.assertIn(f'self.tr("{key}")', history)
@@ -36,11 +35,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for key in ("readable_records", "inspection_errors_count", "records"):
             self.assertIn(f"self.tr('{key}')", show_history)
         self.assertIn('self.tr("history_query_failed")', history_failed)
-        for key in ("system_description", "system_status", "system_read_only", "querying_system",
-                    "system_summary", "host_platform_services_certificates", "refresh",
-                    "refresh_status", "query_current_status", "system_details",
-                    "system_details_description"):
-            self.assertIn(f'self.tr("{key}")', system)
 
     def test_history_and_system_catalog_entries_cover_english_spanish_and_catalan(self):
         from feclora.ui_catalog import MESSAGES
@@ -385,11 +379,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._populate_capture_devices(response)", terminal)
         self.assertIn("self._capture_repository_changed(self.capture_repository, None)", terminal)
 
-    def test_overview_uses_real_status_api(self):
-        method = ast.get_source_segment(self.source, self.methods["_refresh_status"])
-        self.assertIn('"status"', method)
-        self.assertIn("_show_status", method)
-
     def test_device_tree_flattening_is_recursive_for_active_workflows(self):
         flatten = ast.get_source_segment(self.source, self.methods["_flatten_devices"])
         self.assertIn('device.get("children")', flatten)
@@ -628,22 +617,10 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('for item in self._remote_jobs', method)
         self.assertNotIn('if item.get("job_id")', method)
 
-    def test_system_page_restores_gtk_configuration_service_and_certificate_details(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_system_page"])
-        status = ast.get_source_segment(self.source, self.methods["_show_status"])
-        self.assertIn("self.system_details_group = Adw.PreferencesGroup(", page)
-        self.assertIn('status.get("server_configured")', status)
-        self.assertIn('status.get("client_configured")', status)
-        self.assertIn('status.get("services")', status)
-        self.assertIn('status.get("certificate_status")', status)
-        self.assertIn('Adw.ActionRow(title=name, subtitle=value)', status)
-
-        remote_jobs = ast.get_source_segment(self.source, self.methods["_show_remote_jobs_page"])
-    def test_system_and_server_pages_render_service_certificate_and_pxe_status(self):
+    def test_server_page_renders_service_certificate_and_pxe_status(self):
         self.assertIn('"pxe_service_status"', self.source)
         self.assertIn('"network_interfaces"', self.source)
         self.assertIn('status.get("certificate_status")', self.source)
-        self.assertIn('def _show_system_page', self.source)
         self.assertIn('def _show_server_status_page', self.source)
         server_refresh = ast.get_source_segment(self.source, self.methods["_refresh_server_status"])
         server_part = ast.get_source_segment(self.source, self.methods["_server_status_part"])
@@ -1158,40 +1135,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
-    def test_system_refresh_retries_ignore_stale_results_and_surface_current_errors(self):
-        from types import MethodType, SimpleNamespace
-        requests = []
-        shown = []
-        errors = []
-        def submit(action, **callbacks):
-            requests.append((action, callbacks))
-        fake = SimpleNamespace(
-            _status_refresh_generation=0, _page_generation=2,
-            api=SimpleNamespace(submit=submit),
-            tr=lambda key: key,
-            status_summary=SimpleNamespace(set_text=lambda value: None),
-            _show_status=lambda status, generation, page: shown.append((status, generation, page)),
-            _show_error=lambda error: errors.append(str(error)),
-        )
-        node = self.methods["_refresh_status"]
-        namespace = {}
-        exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), node], type_ignores=[])), "<gtk-refresh-status>", "exec"), namespace)
-        refresh = MethodType(namespace["_refresh_status"], fake)
-        refresh(None)
-        refresh(None)
-        self.assertEqual([action for action, _callbacks in requests], ["status", "status"])
-        old_callbacks = requests[0][1]
-        new_callbacks = requests[1][1]
-        old_callbacks["on_success"]({"hostname": "stale"})
-        old_callbacks["on_error"](RuntimeError("stale backend failure"))
-        self.assertEqual(shown, [])
-        self.assertEqual(errors, [])
-        new_callbacks["on_success"]({"hostname": "current"})
-        self.assertEqual(len(shown), 1)
-        self.assertEqual(shown[0][0]["hostname"], "current")
-        new_callbacks["on_error"](RuntimeError("current backend failure"))
-        self.assertEqual(errors, ["current backend failure"])
-
     def test_history_refresh_discards_callbacks_after_page_replacement(self):
         from types import MethodType, SimpleNamespace
         captured = {}
@@ -1212,25 +1155,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         fake._page_generation = 5
         self.assertIsNone(captured["on_success"]({}))
         self.assertIsNone(captured["on_error"](RuntimeError("stale")))
-
-    def test_system_status_uses_libadwaita_preferences_rows(self):
-        start = self.source.index("    def _show_system_page")
-        end = self.source.index("    def _show_server_status_page", start)
-        page = self.source[start:end]
-        self.assertIn("Adw.PreferencesGroup(", page)
-        self.assertIn('title=self.tr("system_status")', page)
-        self.assertIn('status_row = Adw.ActionRow(title=self.tr("system_summary"))', page)
-        self.assertIn("status_row.add_suffix(self.status_summary)", page)
-        self.assertIn('refresh_row = Adw.ActionRow(title=self.tr("refresh_status"))', page)
-        self.assertIn("refresh_row.set_activatable_widget(refresh)", page)
-        self.assertIn("self._refresh_status(None)", page)
-        refresh_status = ast.get_source_segment(self.source, self.methods["_refresh_status"])
-        show_status = ast.get_source_segment(self.source, self.methods["_show_status"])
-        select_page = ast.get_source_segment(self.source, self.methods["_select_page"])
-        self.assertIn("_status_refresh_generation", refresh_status)
-        self.assertIn("page_generation == self._page_generation", refresh_status)
-        self.assertIn("generation != self._status_refresh_generation", show_status)
-        self.assertIn("_page_generation", select_page)
 
     def test_image_catalog_uses_libadwaita_loading_empty_and_error_states(self):
         self.assertIn("self.image_catalog_stack = Gtk.Stack()", self.source)
@@ -1749,7 +1673,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_capture_failure_is_page_and_request_scoped(self):
         start = self.source.index("    def _capture_failed")
-        end = self.source.index("    def _refresh_status", start)
+        end = self.source.index("    @staticmethod", start)
         callback = self.source[start:end]
         self.assertIn("self._capture_action_errors[key] = str(error)", callback)
         self.assertIn("page_generation != self._page_generation", self.source)
@@ -2022,12 +1946,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
-
-    def test_system_dynamic_labels_use_translation_catalog(self):
-        status = self.source[self.source.index("    def _show_status"):self.source.index("    @staticmethod", self.source.index("    def _show_status"))]
-        for key in ("sys_no_services", "sys_server_detail", "sys_client_detail",
-                    "sys_no_details", "sys_no_services_or_certs"):
-            self.assertIn(key, status)
 
     def test_credential_removal_checks_repository_references_and_clears_confirmation(self):
         remove = ast.get_source_segment(self.source, self.methods["_remove_repository_credential"])
