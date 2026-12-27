@@ -1828,6 +1828,33 @@ class APITests(unittest.TestCase):
         self.assertEqual(str(result), "/var/lib/feclora/repositories/images")
         manager.resolve.assert_called_once_with("images", write=True)
 
+    def test_bounded_remote_process_reader_accepts_at_most_the_limit(self):
+        import sys
+        from feclora.api import _read_bounded_process_stdout
+        result = _read_bounded_process_stdout(
+            [sys.executable, "-c", "import sys; sys.stdout.buffer.write(b'x' * 64)"],
+            maximum=64,
+        )
+        self.assertEqual(result, b"x" * 64)
+
+    def test_bounded_remote_process_reader_kills_an_oversized_stream(self):
+        import sys
+        from feclora.api import _read_bounded_process_stdout
+        with self.assertRaisesRegex(APIError, "exceeds the 64-byte size limit"):
+            _read_bounded_process_stdout(
+                [sys.executable, "-c", "import sys; sys.stdout.buffer.write(b'x' * 10000000)"],
+                maximum=64,
+            )
+
+    def test_bounded_remote_process_reader_enforces_a_deadline(self):
+        import sys
+        from feclora.api import _read_bounded_process_stdout
+        with self.assertRaisesRegex(APIError, "timed out"):
+            _read_bounded_process_stdout(
+                [sys.executable, "-c", "import time; time.sleep(2)"],
+                maximum=64, timeout=0.05,
+            )
+
     def test_pxe_answer_source_rejects_repository_id_shared_by_filesystem_and_s3(self):
         from feclora.api import _read_pxe_answer_source
         s3_manager = Mock()
