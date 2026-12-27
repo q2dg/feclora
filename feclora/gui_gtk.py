@@ -325,11 +325,17 @@ class FecloraGTK:
             self.toast_overlay.add_toast(Adw.Toast.new(self.tr("workflow_unavailable")))
 
     def _open_remote_clone_workflow(self, _button: Gtk.Button) -> None:
-        """Open the existing Live-to-Live deployment workflow as a clone."""
+        """Open the shared remote-node wizard for the selected clone/restore family."""
+        family_index = getattr(self, "capture_family", None)
+        family = (
+            OPERATION_FAMILIES[family_index.get_selected()].family_id
+            if family_index is not None and family_index.get_selected() < len(OPERATION_FAMILIES)
+            else "clone"
+        )
         self._select_page(None, "remote-jobs")
         operation = getattr(self, "remote_job_form", {}).get("operation")
         if isinstance(operation, Gtk.DropDown):
-            operation.set_selected(2)
+            operation.set_selected(0 if family == "restore" else 2)
             self._remote_job_form_changed()
 
     def _clear_page(self) -> None:
@@ -433,9 +439,12 @@ class FecloraGTK:
             ])
             self.capture_family.connect("notify::selected", self._capture_family_changed)
             capture_row(summary_group, self.tr("workflow_family"), self.capture_family)
-            remote_clone = Gtk.Button(label=self.tr("remote_job_form_clone") + " · Live a Live")
-            remote_clone.connect("clicked", self._open_remote_clone_workflow)
-            self.remote_clone_action = capture_row(summary_group, self.tr("remote_job_form_clone") + " · Live a Live", remote_clone)
+            self.remote_clone_button = Gtk.Button(label=self.tr("remote_job_form_clone") + " · Live a Live")
+            self.remote_clone_button.connect("clicked", self._open_remote_clone_workflow)
+            self.remote_clone_action = capture_row(
+                summary_group, self.tr("remote_job_form_clone") + " · Live a Live",
+                self.remote_clone_button,
+            )
             self.remote_clone_action.set_visible(False)
             self.capture_operation_ids = []
             self.capture_kind = Gtk.DropDown.new_from_strings([self.tr(operation.label_key) for operation in CAPTURE_OPERATIONS])
@@ -3366,7 +3375,15 @@ class FecloraGTK:
             family_index = 0
         family = OPERATION_FAMILIES[family_index]
         if hasattr(self, "remote_clone_action"):
-            self.remote_clone_action.set_visible(family.family_id == "clone")
+            remote_available = family.family_id in {"clone", "restore"}
+            remote_label = (
+                self.tr("remote_job_form_restore")
+                if family.family_id == "restore"
+                else self.tr("remote_job_form_clone")
+            ) + " · Live a Live"
+            self.remote_clone_action.set_visible(remote_available)
+            self.remote_clone_action.set_title(remote_label)
+            self.remote_clone_button.set_label(remote_label)
         operations = operations_for_family(family.family_id)
         self.capture_operation_ids = [item.operation_id for item in operations]
         self.capture_kind.set_model(Gtk.StringList.new([
