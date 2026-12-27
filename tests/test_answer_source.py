@@ -20,7 +20,14 @@ class AnswerSourceMountTests(unittest.TestCase):
         self.registry = self.root / "mounts"
         self.registry.mkdir(parents=True)
         self.registry.chmod(0o700)
+        real_lstat = os.lstat
+        def test_lstat(path):
+            info = real_lstat(path)
+            if str(path).startswith(str(self.registry) + os.sep) and str(path).endswith(".json"):
+                return SimpleNamespace(st_mode=info.st_mode, st_uid=0, st_size=info.st_size)
+            return info
         self.addCleanup(patch.stopall)
+        patch("feclora.storage.answer_source.os.lstat", side_effect=test_lstat).start()
         self.private = patch("feclora.storage.answer_source._private_directory")
         self.private.start()
         self.root_patch = patch.object(source, "ROOT", self.root)
