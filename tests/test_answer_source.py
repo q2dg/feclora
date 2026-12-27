@@ -80,6 +80,7 @@ class AnswerSourceMountTests(unittest.TestCase):
             side_effect=[
                 SimpleNamespace(stdout=" /dev/sdb1 ro,nosuid,nodev,noexec\n"),
                 SimpleNamespace(stdout="/dev/sdb1\n"),
+                SimpleNamespace(stdout="/dev/sdb1\n"),
                 SimpleNamespace(stdout=""),
             ],
         ) as run:
