@@ -89,6 +89,25 @@ class GTKFrontendStructureTests(unittest.TestCase):
                     translation = content.split(needle, 1)[1].split('"', 1)[0]
                     self.assertTrue(translation.strip())
 
+    def test_restore_workflow_offers_scoped_local_answer_file_selection(self):
+        for name in (
+            "_choose_local_answer_file", "_local_answer_partition_mounted",
+            "_show_local_answer_chooser", "_local_answer_retry",
+            "_local_answer_joined", "_local_answer_selection_cancelled",
+        ):
+            self.assertIn(name, self.methods)
+        workflow = ast.get_source_segment(self.source, self.methods["_select_page"])
+        self.assertIn('self.capture_answer_group = capture_group', workflow)
+        populate = ast.get_source_segment(self.source, self.methods["_populate_capture_devices"])
+        self.assertIn('item.get("type") == "part"', populate)
+        self.assertIn('self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))', populate)
+        mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
+        self.assertIn("self.capture_answer_group.set_visible(is_restore)", mode)
+        chooser = ast.get_source_segment(self.source, self.methods["_show_local_answer_chooser"])
+        self.assertIn("Gtk.FileChooserNative.new", chooser)
+        self.assertIn('"join_local_answer"', chooser)
+        self.assertIn('"unmount_answer_partition"', chooser)
+
     def test_frontend_uses_libadwaita_application_shell(self):
         self.assertIn('gi.require_version("Adw", "1")', self.source)
         self.assertIn("Adw.ApplicationWindow(application=application)", self.source)
