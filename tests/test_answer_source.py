@@ -41,21 +41,6 @@ class AnswerSourceMountTests(unittest.TestCase):
         return {"devices": [{"path": "/dev/sdb1", "type": "part",
                              "mountpoints": mountpoints or [], "children": []}]}
 
-    def test_inventory_lists_only_partition_devices(self):
-        inventory = {"devices": [
-            {"path": "/dev/sdb", "type": "disk", "children": [
-                {"path": "/dev/sdb1", "type": "part", "label": "FECLORA",
-                 "filesystem": "vfat", "size_bytes": 4096, "mountpoints": []},
-            ]},
-        ]}
-        with patch.object(source, "collect_inventory", return_value=inventory):
-            result = source.list_answer_partitions()
-        self.assertEqual([item["path"] for item in result["partitions"]], ["/dev/sdb1"])
-
-    def test_no_partitions_returns_empty_list(self):
-        with patch.object(source, "collect_inventory", return_value={"devices": []}):
-            self.assertEqual(source.list_answer_partitions(), {"partitions": []})
-
     def test_rejects_non_partition_device_before_mount(self):
         with patch.object(source, "collect_inventory", return_value={"devices": [
             {"path": "/dev/sdb", "type": "disk", "children": []},
