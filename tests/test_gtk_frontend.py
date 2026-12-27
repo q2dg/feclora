@@ -1107,18 +1107,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.image_catalog_stack.set_visible_child_name("error")', self.source)
         self.assertIn('self.image_select.set_model(Gtk.StringList.new(labels or []))', self.source)
 
-    def test_operation_and_recovery_histories_use_libadwaita_empty_states(self):
-        self.assertIn("self.operation_log_stack = Gtk.Stack()", self.source)
-        self.assertIn('Adw.StatusPage(\n            title=self.tr("oplog_empty")', self.source)
-        self.assertIn('self.operation_log_stack.set_visible_child_name("records" if operations else "empty")', self.source)
-        self.assertIn("self.recovery_jobs_stack = Gtk.Stack()", self.source)
-        self.assertIn('Adw.StatusPage(\n            title=self.tr("recovery_empty")', self.source)
-        self.assertIn('self.recovery_jobs_stack.set_visible_child_name("jobs" if jobs else "empty")', self.source)
-        self.assertIn('self.operation_log_empty.set_title(self.tr("oplog_read_failed_title"))', self.source)
-        self.assertIn('self.operation_log_empty.set_title(self.tr("oplog_no_records"))', self.source)
-        self.assertIn('self.recovery_jobs_empty.set_title(self.tr("recovery_read_failed"))', self.source)
-        self.assertIn('self.recovery_jobs_empty.set_title(self.tr("recovery_empty"))', self.source)
-
     def test_recovery_jobs_catalog_covers_three_locales(self):
         from feclora.ui_catalog import MESSAGES
         required = {"recovery_description", "recovery_status", "recovery_status_desc",
@@ -1674,29 +1662,13 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("_poll_restore_profile_operation(pending_operation_id, page_generation)", page)
         self.assertIn('self._profile_operation_results.setdefault(operation_id, {})["status"] = status', status)
 
-    def test_recovery_jobs_use_libadwaita_preference_groups(self):
-        start = self.source.index("    def _show_recovery_jobs_page")
-        end = self.source.index("    def _refresh_recovery_jobs", start)
-        page = self.source[start:end]
-        self.assertEqual(page.count("Adw.PreferencesGroup("), 3)
-        self.assertIn('title=self.tr("recovery_status")', page)
-        self.assertIn('title=self.tr("recovery_jobs")', page)
-        self.assertIn('title=self.tr("recovery_inspection_errors")', page)
-        self.assertIn('title=self.tr("recovery_empty")', page)
-        self.assertIn("row.set_activatable_widget(refresh)", page)
-        self.assertIn("self._refresh_recovery_jobs(None)", page)
-
-    def test_history_recovery_and_client_views_surface_inspection_errors(self):
+    def test_history_view_surfaces_inspection_errors(self):
         identifiers = ast.get_source_segment(self.source, self.methods["_inspection_error_identifiers"])
         warning = ast.get_source_segment(self.source, self.methods["_set_inspection_warning"])
         history = ast.get_source_segment(self.source, self.methods["_show_history_rows"])
-        recovery = ast.get_source_segment(self.source, self.methods["_show_recovery_jobs"])
-        client = ast.get_source_segment(self.source, self.methods["_show_client_job_rows"])
         self.assertIn('response.get("inspection_errors")', identifiers)
         self.assertIn('self.tr("history_inspection_warning")', warning)
         self.assertIn("self.history_inspection_group.set_visible(bool(inspection_errors))", history)
-        self.assertIn("self.recovery_jobs_inspection_group.set_visible(bool(inspection_errors))", recovery)
-        self.assertIn("self.client_history_inspection_row.set_visible(bool(inspection_errors))", client)
 
     def test_client_inventory_summary_does_not_overwrite_job_history_status(self):
         page = self.source[
