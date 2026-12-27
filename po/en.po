@@ -3147,9 +3147,6 @@ msgstr "Repository"
 msgid "request_status"
 msgstr "Request status"
 
-#. English source: Restore profiles
-msgid "restore_profiles"
-msgstr "Restore profiles"
 
 #. English source: Result
 msgid "result"
