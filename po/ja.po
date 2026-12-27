@@ -3502,3 +3502,97 @@ msgstr "警告：宛先のデータは上書きされます。"
 #. English source: Confirmation phrase
 msgid "cap_review_confirmation"
 msgstr "確認フレーズ"
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source"
+msgstr "Local answer file"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source_description"
+msgstr "Select a partition containing the shared DeploymentJob JSON. It is mounted read-only only for this selection."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_no_partitions"
+msgstr "No partitions detected. Other Restore options remain available."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_partition"
+msgstr "Partition"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_status"
+msgstr "Answer-file status"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_select_partition"
+msgstr "Select a partition to browse for the shared answer file."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_file"
+msgstr "Browse for answer file"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_action"
+msgstr "Choose answer file"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mounting"
+msgstr "Mounting selected partition read-only…"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mount_invalid"
+msgstr "The partition mount response was invalid."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_title"
+msgstr "Select shared DeploymentJob answer file"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_json_files"
+msgstr "JSON files"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_file_path_invalid"
+msgstr "The selected file has no local path."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_validating"
+msgstr "Validating answer and joining shared deployment…"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_joined"
+msgstr "Joined shared DeploymentJob {job_id}."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_cancelled"
+msgstr "Selection cancelled; Feclora released any mount it created."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_error"
+msgstr "Could not use local answer file:"
+
+
+#: feclora/gui_gtk.py
+msgid "open"
+msgstr "Open"
+
+
+#: feclora/gui_gtk.py
+msgid "cancel"
+msgstr "Cancel"
