@@ -110,18 +110,22 @@ def check_external_url(url: str, *, timeout: float = 10.0) -> tuple[str, str]:
         with urlopen(Request(url, headers=headers, method="HEAD"), timeout=timeout):
             return "ok", "reachable"
     except HTTPError as exc:
-        if exc.code in {404, 410}:
-            return "broken", f"HTTP {exc.code}"
-        if exc.code in {405, 501}:
+        status = exc.code
+        exc.close()
+        if status in {404, 410}:
+            return "broken", f"HTTP {status}"
+        if status in {405, 501}:
             # Some otherwise healthy documentation hosts do not implement HEAD.
             try:
                 request = Request(url, headers={**headers, "Range": "bytes=0-0"}, method="GET")
                 with urlopen(request, timeout=timeout):
                     return "ok", "reachable via GET"
             except HTTPError as get_exc:
-                if get_exc.code in {404, 410}:
-                    return "broken", f"HTTP {get_exc.code}"
-                return "warning", f"GET inconclusive (HTTP {get_exc.code})"
+                get_status = get_exc.code
+                get_exc.close()
+                if get_status in {404, 410}:
+                    return "broken", f"HTTP {get_status}"
+                return "warning", f"GET inconclusive (HTTP {get_status})"
             except (OSError, URLError, TimeoutError) as get_exc:
                 return "warning", f"GET inconclusive ({get_exc})"
         return "warning", f"inconclusive (HTTP {exc.code})"
