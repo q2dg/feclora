@@ -23,13 +23,17 @@ feature inventory or a release-acceptance checklist:
   shipped Live system; the engine itself is not an unimplemented feature.
 - **Image pipeline:** disk capture uses QCOW2 or Partclone + manifest; partition capture uses Partclone + manifest with automatic internal RAW fallback for unsupported filesystems. QCOW2 uses the optional age envelope; separate compression is intentionally unavailable for QCOW2.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
+- **Repository providers and coordinator delivery:** add the requested HTTP/HTTPS and WebDAV/WebDAVS image-origin support, plus the coordinator-side HTTP image relay so Clients need only HTTP access to Feclora. The current Caddy service serves boot assets and answer files, not image payloads; remote image repositories are currently SSHFS/NFS/SMB/CIFS and S3. Also complete a scoped local-partition repository chooser/mount flow for USB-backed image storage; the current local manager only discovers already-mounted filesystems.
 - **Repository resilience:** expand automated failure-path coverage for
   SSHFS/NFS/SMB and S3, including stale mounts, provider outages, interrupted
   publication, cleanup and service restart.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
-  contract. Interactive Live PXE and unattended multi-client unicast answer-file restore
-  remain separate workflows.
+  contract. Interactive Live PXE and unattended multi-client restore (unicast
+  or multicast) remain separate workflows. The generated Feclora dnsmasq
+  profile still lacks per-MAC boot-file assignment; unattended clients must
+  currently be selected through a client-side iPXE chain or an external
+  MAC-specific DHCP rule.
   Client-authenticated TLS remains explicitly out of
   scope by owner decision; do not treat their absence as an outstanding task.
 - **Cross-component failure tests:** keep exact-commit CI green for the
