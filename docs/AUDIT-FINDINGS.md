@@ -2,6 +2,8 @@
 
 This document records repository-audit observations that should survive beyond an individual chat or review session. It is an engineering work log, not a security certification, release approval, or claim that every execution path has been exhaustively audited.
 
+- **AUD-2026-031 — Image-file extraction is memory- and size-bounded by a 16 MiB base64 API response.** `browse_image(download=true)` materializes the extracted file in a privileged cache, reads it fully into memory, base64-encodes it into one JSON response, and GTK decodes the complete payload before writing it automatically to `~/Downloads`. This rejects larger files and causes multiple full-size copies in memory; the UI has no destination chooser. **Status: open.** Replace the payload with a bounded streaming/staging protocol, choose a local destination before extraction, and publish via a same-directory temporary file plus atomic rename. Preserve the read-only guest mount, regular-file-only policy, no-symlink traversal, size consistency checks and safe ownership/modes. Do not merely raise the 16 MiB limit.
+
 ## Current baseline
 
 - **Branch:** `main`
