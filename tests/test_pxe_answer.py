@@ -101,7 +101,7 @@ class PXEAnswerTests(unittest.TestCase):
     def test_rejects_credential_reference(self):
         answer = self.valid_answer()
         answer["credential_ref"] = "archive"
-        with self.assertRaisesRegex(PXEAnswerError, "unknown fields"):
+        with self.assertRaisesRegex(PXEAnswerError, "Unknown job fields"):
             validate_pxe_answer(answer)
 
     def test_rejects_unknown_and_missing_fields(self):
@@ -116,15 +116,15 @@ class PXEAnswerTests(unittest.TestCase):
 
     def test_rejects_duplicate_json_fields(self):
         raw = json.dumps(self.valid_answer())
-        raw = raw[:-1] + ',"start":false}'
-        with self.assertRaises(PXEAnswerError):
+        raw = raw[:-1] + ',"schema_version":1}'
+        with self.assertRaisesRegex(PXEAnswerError, "duplicate answer field: schema_version"):
             parse_pxe_answer(raw)
 
     def test_rejects_duplicate_nested_json_fields(self):
         raw = json.dumps(self.valid_answer())
         raw = raw.replace(
-            '"target": {"wwn": "0x5000abcd1234", "serial": null}',
-            '"target": {"wwn": "0x5000abcd1234", "wwn": "0x5000abcd9999", "serial": null}',
+            '"wwn": "wwn-client-1", "serial": null',
+            '"wwn": "wwn-client-1", "wwn": "wwn-client-2", "serial": null',
         )
         with self.assertRaisesRegex(PXEAnswerError, "duplicate answer field: wwn"):
             parse_pxe_answer(raw)
