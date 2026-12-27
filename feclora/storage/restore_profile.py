@@ -1,51 +1,16 @@
-"""Validated, declarative restore profiles for repeatable local deployments.
+"""Stable block-device identity selectors shared by unattended restore paths.
 
-Profiles describe choices; they never contain private key material and do not
-bypass device safety checks performed by the restore engine.
+Local restore profiles are intentionally not supported: Feclora is a
+non-persistent Live system and unattended execution is driven by HTTP answers.
 """
 from __future__ import annotations
 
-import json
-import os
-import stat
-import tempfile
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from pathlib import Path
+from dataclasses import dataclass
 from typing import Any
 
 
 class RestoreProfileError(ValueError):
-    """A restore profile is malformed, unauthorized, expired or mismatched."""
-
-
-def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    result: dict[str, Any] = {}
-    for key, value in pairs:
-        if key in result:
-            raise RestoreProfileError(f"duplicate profile field: {key}")
-        result[key] = value
-    return result
-
-
-def _text(value: Any, field: str, maximum: int = 256) -> str:
-    if not isinstance(value, str) or not value or len(value) > maximum:
-        raise RestoreProfileError(f"{field} must be a non-empty string of at most {maximum} characters")
-    if value != value.strip() or any(ord(char) < 32 for char in value):
-        raise RestoreProfileError(f"{field} contains whitespace padding or control characters")
-    return value
-
-
-def _utc_datetime(value: Any, field: str) -> datetime:
-    if not isinstance(value, str):
-        raise RestoreProfileError(f"{field} must be an ISO-8601 UTC timestamp")
-    try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError as exc:
-        raise RestoreProfileError(f"{field} is not a valid ISO-8601 timestamp") from exc
-    if parsed.tzinfo is None or parsed.utcoffset() is None:
-        raise RestoreProfileError(f"{field} must include a timezone")
-    return parsed.astimezone(timezone.utc)
+    """A restore preflight or target identity check failed."""
 
 
 @dataclass(frozen=True)
@@ -59,12 +24,13 @@ class RestoreTargetSelector:
     def __post_init__(self) -> None:
         if self.wwn is None and self.serial is None:
             raise RestoreProfileError("target selector requires a WWN, serial number, or both")
-        if self.wwn is not None:
-            _text(self.wwn, "target.wwn")
-        if self.serial is not None:
-            _text(self.serial, "target.serial")
-        if self.partuuid is not None:
-            _text(self.partuuid, "target.partuuid")
+        for field, value in (("target.wwn", self.wwn), ("target.serial", self.serial),
+                             ("target.partuuid", self.partuuid)):
+            if value is not None and (
+                not isinstance(value, str) or not value or len(value) > 256
+                or value != value.strip() or any(ord(char) < 32 for char in value)
+            ):
+                raise RestoreProfileError(f"{field} is invalid")
 
     def matches(self, device: dict[str, Any]) -> bool:
         if not isinstance(device, dict):
@@ -85,231 +51,3 @@ class RestoreTargetSelector:
 
     def to_dict(self) -> dict[str, str | None]:
         return {"wwn": self.wwn, "serial": self.serial, "partuuid": self.partuuid}
-
-
-@dataclass(frozen=True)
-class RestoreProfile:
-    profile_id: str
-    name: str
-    image_manifest: str
-    target: RestoreTargetSelector
-    target_type: str = "disk"
-    execution_mode: str = "interactive"
-    layout_policy: str = "preserve"
-    verify_after_restore: bool = True
-    on_success: str = "none"
-    expires_at: str | None = None
-    single_use: bool = False
-    schema_version: int = 1
-    authorization_verified: bool = field(default=False, init=False, repr=False, compare=False)
-
-    def __post_init__(self) -> None:
-        import uuid
-
-        try:
-            parsed = uuid.UUID(self.profile_id)
-        except (ValueError, TypeError, AttributeError) as exc:
-            raise RestoreProfileError("profile_id must be a UUID") from exc
-        if str(parsed) != self.profile_id:
-            raise RestoreProfileError("profile_id must use canonical UUID notation")
-        _text(self.name, "name", 80)
-        _text(self.image_manifest, "image_manifest", 255)
-        if (self.image_manifest in {".", ".."} or "/" in self.image_manifest
-                or "\\" in self.image_manifest or not self.image_manifest.endswith(".json")):
-            raise RestoreProfileError("image_manifest must be a JSON filename inside the configured repository")
-        if self.target_type not in {"disk", "partition"}:
-            raise RestoreProfileError("target_type must be disk or partition")
-        if (self.target_type == "partition") != (self.target.partuuid is not None):
-            raise RestoreProfileError("partition profiles require PARTUUID; disk profiles must not specify one")
-        if self.execution_mode not in {"interactive", "confirm", "unattended"}:
-            raise RestoreProfileError("execution_mode must be interactive, confirm or unattended")
-        if self.layout_policy not in {"preserve", "proportional"}:
-            raise RestoreProfileError("layout_policy must be preserve or proportional")
-        if not isinstance(self.verify_after_restore, bool) or not self.verify_after_restore:
-            raise RestoreProfileError("restore profiles must require post-write verification")
-        if self.on_success not in {"none", "reboot", "poweroff"}:
-            raise RestoreProfileError("on_success must be none, reboot or poweroff")
-        if isinstance(self.schema_version, bool) or self.schema_version != 1:
-            raise RestoreProfileError("unsupported restore profile schema version")
-        if not isinstance(self.single_use, bool):
-            raise RestoreProfileError("single_use must be boolean")
-        if self.expires_at is not None:
-            _utc_datetime(self.expires_at, "expires_at")
-        if self.execution_mode == "unattended":
-            if self.expires_at is None:
-                raise RestoreProfileError("unattended profiles require an expiry timestamp")
-            if not self.single_use:
-                raise RestoreProfileError("unattended profiles must be single-use")
-        if not isinstance(self.authorization_verified, bool):
-            raise RestoreProfileError("authorization_verified is runtime-only boolean state")
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "schema_version": self.schema_version,
-            "profile_id": self.profile_id,
-            "name": self.name,
-            "image_manifest": self.image_manifest,
-            "target": self.target.to_dict(),
-            "target_type": self.target_type,
-            "execution_mode": self.execution_mode,
-            "layout_policy": self.layout_policy,
-            "verify_after_restore": self.verify_after_restore,
-            "on_success": self.on_success,
-            "expires_at": self.expires_at,
-            "single_use": self.single_use,
-        }
-
-    def to_json(self) -> str:
-        return json.dumps(self.to_dict(), sort_keys=True, indent=2) + "\n"
-
-    @classmethod
-    def from_dict(cls, value: Any) -> "RestoreProfile":
-        required = {
-            "schema_version", "profile_id", "name", "image_manifest", "target",
-            "target_type", "execution_mode", "layout_policy", "verify_after_restore", "on_success",
-            "expires_at", "single_use",
-        }
-        if not isinstance(value, dict) or set(value) != required:
-            raise RestoreProfileError("restore profile has missing or unknown fields")
-        target = value["target"]
-        if not isinstance(target, dict) or set(target) != {"wwn", "serial", "partuuid"}:
-            raise RestoreProfileError("target selector must contain exactly wwn, serial and partuuid")
-        try:
-            selector = RestoreTargetSelector(**target)
-            fields = {key: item for key, item in value.items() if key != "target"}
-            return cls(target=selector, **fields)
-        except TypeError as exc:
-            raise RestoreProfileError(f"invalid restore profile fields: {exc}") from exc
-
-    @classmethod
-    def from_json(cls, raw: str) -> "RestoreProfile":
-        try:
-            value = json.loads(raw, object_pairs_hook=_reject_duplicate_keys)
-        except (json.JSONDecodeError, UnicodeError) as exc:
-            raise RestoreProfileError(f"invalid restore profile JSON: {exc}") from exc
-        return cls.from_dict(value)
-
-    def authorize(
-        self,
-        device: dict[str, Any],
-        *,
-        now: datetime | None = None,
-        already_consumed: bool = False,
-    ) -> None:
-        """Check target binding and unattended authorization immediately pre-write."""
-        expected_type = "part" if self.target_type == "partition" else "disk"
-        if device.get("type") != expected_type or not self.target.matches(device):
-            raise RestoreProfileError("detected target identity does not match this restore profile")
-        if self.execution_mode == "unattended":
-            if not self.authorization_verified:
-                raise RestoreProfileError("unattended profile is not authorized by root-owned local policy")
-            current = now or datetime.now(timezone.utc)
-            if current.tzinfo is None or current.utcoffset() is None:
-                raise RestoreProfileError("authorization clock must be timezone-aware")
-            current = current.astimezone(timezone.utc)
-            if _utc_datetime(self.expires_at, "expires_at") <= current:
-                raise RestoreProfileError("unattended restore profile has expired")
-            if already_consumed:
-                raise RestoreProfileError("unattended restore profile has already been consumed")
-
-
-def _regular_file(path: Path, label: str) -> None:
-    try:
-        info = os.lstat(path)
-    except OSError as exc:
-        raise RestoreProfileError(f"{label} is unavailable: {exc}") from exc
-    if not stat.S_ISREG(info.st_mode):
-        raise RestoreProfileError(f"{label} must be a regular file, not a symlink or special file")
-
-
-def load_restore_profile(path: str | os.PathLike[str]) -> RestoreProfile:
-    """Load a profile; unattended execution requires a root-owned, non-writable policy file."""
-    profile_path = Path(path)
-    _regular_file(profile_path, "restore profile")
-    try:
-        fd = os.open(profile_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
-        with os.fdopen(fd, "rb") as source:
-            info = os.fstat(source.fileno())
-            if not stat.S_ISREG(info.st_mode):
-                raise RestoreProfileError("restore profile must be a regular file")
-            if info.st_size > 1024 * 1024:
-                raise RestoreProfileError("restore profile exceeds the 1 MiB size limit")
-            raw_bytes = source.read(1024 * 1024 + 1)
-        raw = raw_bytes.decode("utf-8")
-    except (OSError, UnicodeError) as exc:
-        raise RestoreProfileError(f"cannot safely read restore profile: {exc}") from exc
-    profile = RestoreProfile.from_json(raw)
-    if profile.execution_mode != "unattended":
-        return profile
-    parent_info = os.lstat(profile_path.parent)
-    if (info.st_uid != 0 or info.st_mode & 0o077
-            or not stat.S_ISDIR(parent_info.st_mode) or parent_info.st_uid != 0
-            or parent_info.st_mode & 0o022):
-        raise RestoreProfileError(
-            "unattended profile and its directory must be root-owned; profile mode must be 0600"
-        )
-    object.__setattr__(profile, "authorization_verified", True)
-    return profile
-
-
-def save_unattended_restore_profile(
-    profile: RestoreProfile,
-    path: str | os.PathLike[str],
-) -> Path:
-    """Atomically publish a single-use unattended profile under root-only control."""
-    if profile.execution_mode != "unattended" or not profile.single_use:
-        raise RestoreProfileError("only single-use unattended profiles can be saved for unattended execution")
-    if os.geteuid() != 0:
-        raise RestoreProfileError("unattended restore profiles must be created by root")
-    destination = Path(path)
-    parent = destination.parent
-    try:
-        parent_info = os.lstat(parent)
-    except OSError as exc:
-        raise RestoreProfileError(f"profile destination directory is unavailable: {exc}") from exc
-    if (not stat.S_ISDIR(parent_info.st_mode) or parent_info.st_uid != 0
-            or parent_info.st_mode & 0o022):
-        raise RestoreProfileError("profile destination must be a root-owned, non-writable directory")
-    if os.path.lexists(destination):
-        raise RestoreProfileError("refusing to overwrite an existing profile")
-    temporary_path: str | None = None
-    published = False
-    try:
-        fd, temporary_path = tempfile.mkstemp(prefix=".feclora-profile-", dir=parent)
-        try:
-            os.fchmod(fd, 0o600)
-            payload = profile.to_json().encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                written = os.write(fd, view)
-                if written <= 0:
-                    raise RestoreProfileError("short write while saving restore profile")
-                view = view[written:]
-            os.fsync(fd)
-        finally:
-            os.close(fd)
-        os.link(temporary_path, destination, follow_symlinks=False)
-        published = True
-        os.unlink(temporary_path)
-        temporary_path = None
-        directory_fd = os.open(parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0))
-        try:
-            os.fsync(directory_fd)
-        finally:
-            os.close(directory_fd)
-        return destination
-    except (OSError, RestoreProfileError) as exc:
-        if published:
-            try:
-                os.unlink(destination)
-            except FileNotFoundError:
-                pass
-        if isinstance(exc, RestoreProfileError):
-            raise
-        raise RestoreProfileError(f"could not publish restore profile: {exc}") from exc
-    finally:
-        if temporary_path is not None:
-            try:
-                os.unlink(temporary_path)
-            except FileNotFoundError:
-                pass
