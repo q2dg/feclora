@@ -4979,6 +4979,9 @@ class FecloraGTK:
                 "destination": destination, "temporary": Path(temporary_name),
                 "stream": stream, "bytes_written": 0, "error": None,
             }
+            pending = getattr(self, "_pending_image_downloads", {})
+            pending[id(transfer)] = transfer
+            self._pending_image_downloads = pending
 
             def receive(event: dict[str, Any]) -> None:
                 if event.get("event") != "download_chunk" or transfer["error"] is not None:
@@ -5021,6 +5024,8 @@ class FecloraGTK:
                 transfer["temporary"].unlink(missing_ok=True)
             except OSError as cleanup_error:
                 error = OSError(f"{error}; cannot remove incomplete download: {cleanup_error}")
+            else:
+                getattr(self, "_pending_image_downloads", {}).pop(id(transfer), None)
         self._image_download_errors = getattr(self, "_image_download_errors", [])
         self._image_download_errors.append(str(error))
         if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
@@ -5061,10 +5066,25 @@ class FecloraGTK:
                 download_generation, image_id, repository_id, transfer,
             )
             return
+        if transfer is not None:
+            getattr(self, "_pending_image_downloads", {}).pop(id(transfer), None)
         self._image_download_results = getattr(self, "_image_download_results", [])
         self._image_download_results.append(str(destination))
         if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
             self.image_result.set_text(self.tr("image_file_saved_prefix") + str(destination))
+
+    def _cleanup_pending_image_downloads(self) -> None:
+        pending = getattr(self, "_pending_image_downloads", {})
+        for key, transfer in tuple(pending.items()):
+            try:
+                transfer["stream"].close()
+            except OSError:
+                pass
+            try:
+                transfer["temporary"].unlink(missing_ok=True)
+            except OSError:
+                continue
+            pending.pop(key, None)
 
     def _image_download_is_current(
         self, page_generation: int, window_generation: int, catalog_generation: int,
@@ -6404,6 +6424,7 @@ def main() -> None:
 
     def shutdown(_application: Gtk.Application) -> None:
         if frontend is not None:
+            frontend._cleanup_pending_image_downloads()
             frontend.api.close()
 
     app.connect("shutdown", shutdown)
