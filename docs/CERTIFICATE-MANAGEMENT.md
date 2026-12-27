@@ -65,6 +65,6 @@ The Server certificate and CA have finite validity. Monitor their expiry and ren
 - There is no trust-on-first-network-contact.
 - The CA and Server private keys are not exported or transferred to Clients.
 - No OCSP/CRL requirement or public Internet dependency is assumed.
-- TLS keys are separate from optional age-encryption identities.
+- TLS key material is separate from operation-scoped symmetric age passphrases.
 
 For the full deployment workflow, continue with the [Server and Client setup guide](./DEPLOYMENT-SETUP.html). For implementation status, see the [feature matrix](./FEATURE-MATRIX.html).
