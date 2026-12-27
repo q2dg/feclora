@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import stat
 import subprocess
 import uuid
@@ -106,6 +105,7 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
                 raise
             raise AnswerSourceError(f"cannot mount selected partition read-only: {exc}") from exc
 
+    _private_directory(ROOT)
     _private_directory(REGISTRY)
     token = str(uuid.uuid4())
     record = {"token": token, "device": device_path, "mountpoint": str(mountpoint), "owned": owned}
@@ -148,6 +148,8 @@ def join_local_answer(source_path: str, mount_token: str) -> dict[str, Any]:
     mountpoint = Path(record["mountpoint"])
     try:
         candidate = Path(source_path)
+        if not candidate.is_absolute():
+            raise AnswerSourceError("selected answer file path must be absolute")
         resolved_root = mountpoint.resolve(strict=True)
         resolved = candidate.resolve(strict=True)
         if os.path.commonpath((str(resolved_root), str(resolved))) != str(resolved_root):
@@ -155,7 +157,7 @@ def join_local_answer(source_path: str, mount_token: str) -> dict[str, Any]:
         info = os.lstat(candidate)
         if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode) or info.st_size > 64 * 1024:
             raise AnswerSourceError("selected answer must be a regular file no larger than 64 KiB")
-        fd = os.open(candidate, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0))
+        fd = os.open(resolved, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0))
         try:
             opened = os.fstat(fd)
             if not stat.S_ISREG(opened.st_mode) or opened.st_size > 64 * 1024:
