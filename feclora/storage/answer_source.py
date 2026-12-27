@@ -69,6 +69,8 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
         if len(mountpoints) != 1:
             raise AnswerSourceError("selected partition has multiple mountpoints; choose an unambiguous partition")
         mountpoint = Path(mountpoints[0])
+        if not mountpoint.is_absolute():
+            raise AnswerSourceError("existing partition mountpoint is not absolute")
         try:
             mount_info = os.lstat(mountpoint)
         except OSError as exc:
@@ -85,7 +87,7 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
                 stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True, timeout=15,
             )
             verified = subprocess.run(
-                ["/usr/bin/findmnt", "-n", "-o", "SOURCE,OPTIONS", "--target", str(mountpoint)],
+                ["/usr/bin/findmnt", "-n", "-o", "SOURCE,OPTIONS", "--mountpoint", str(mountpoint)],
                 stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True, timeout=5,
             )
             fields = verified.stdout.strip().split(None, 1)
@@ -150,7 +152,7 @@ def _record(token: str) -> dict[str, Any]:
 def _verify_registered_mount(record: dict[str, Any]) -> None:
     try:
         result = subprocess.run(
-            ["/usr/bin/findmnt", "-n", "-o", "SOURCE", "--target", record["mountpoint"]],
+            ["/usr/bin/findmnt", "-n", "-o", "SOURCE", "--mountpoint", record["mountpoint"]],
             stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True, timeout=5,
         )
     except (OSError, subprocess.SubprocessError) as exc:
@@ -175,7 +177,7 @@ def join_local_answer(source_path: str, mount_token: str) -> dict[str, Any]:
         info = os.lstat(candidate)
         if stat.S_ISLNK(info.st_mode) or not stat.S_ISREG(info.st_mode) or info.st_size > 64 * 1024:
             raise AnswerSourceError("selected answer must be a regular file no larger than 64 KiB")
-        fd = os.open(resolved, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0))
+        fd = os.open(resolved, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NONBLOCK", 0))
         try:
             opened = os.fstat(fd)
             if not stat.S_ISREG(opened.st_mode) or opened.st_size > 64 * 1024:
