@@ -8,6 +8,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from dataclasses import replace
 from feclora.storage.image_manifest import ImageArtifact
+from feclora.storage.capture import CaptureError
+from feclora.storage.artifact_writer import write_artifact
 from feclora.storage.partition_image_capture import PartitionImageCaptureError, capture_partition_image
 
 
@@ -109,6 +111,41 @@ class PartitionImageCaptureTests(unittest.TestCase):
                 set(os.listdir(directory)),
                 {"partition-partclone_fake1.img", "partition-partclone.manifest.json"},
             )
+    def test_partclone_runtime_failure_falls_back_to_raw_partition(self):
+        payload = b"raw partition bytes" * 128
+        with tempfile.TemporaryDirectory() as directory:
+            def runner(command, **kwargs):
+                return SimpleNamespace(stdout=f"{len(payload)} 512 part ext4\n")
+
+            def capture(source, filesystem, repository, filename, partition_id, executables, **kwargs):
+                if filesystem == "ext4":
+                    raise CaptureError("simulated Partclone runtime failure")
+                return write_artifact(
+                    repository, filename, io.BytesIO(payload),
+                    role="partition-image", image_format="raw",
+                    compression=kwargs.get("compression", "none"),
+                    partition_id=partition_id,
+                )
+
+            with patch(
+                "feclora.storage.partition_image_capture.capture_partition",
+                side_effect=capture,
+            ):
+                manifest = capture_partition_image(
+                    "/dev/fake1", "partition-raw-fallback", "fake1", directory,
+                    executables={"lsblk": "lsblk", "partclone.ext4": "partclone.ext4", "dd": "dd"},
+                    runner=runner, device_validator=lambda _path: True,
+                    source_safety_check=lambda _path: None, effective_uid=lambda: 0,
+                    inventory=make_inventory("/dev/fake1", len(payload), "ext4"),
+                )
+
+            self.assertEqual(manifest.artifacts[0].format, "raw")
+            self.assertEqual(manifest.artifacts[0].partition_id, "fake1")
+            self.assertEqual(
+                set(os.listdir(directory)),
+                {"partition-raw-fallback_fake1.raw", "partition-raw-fallback.manifest.json"},
+            )
+
     def test_luks2_partition_image_records_encrypted_container_provenance(self):
         payload = b"x" * 4096
         storage = {
