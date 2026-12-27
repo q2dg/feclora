@@ -21,7 +21,7 @@ feature inventory or a release-acceptance checklist:
   automated fault-injection tests. Remaining work is owner-run acceptance on
   disposable failing media, including an actual reboot/resume cycle on the
   shipped Live system; the engine itself is not an unimplemented feature.
-- **Image pipeline:** disk capture uses QCOW2 or Partclone + manifest; partition capture uses Partclone + manifest with automatic internal RAW fallback for unsupported filesystems. QCOW2 uses the optional age envelope; separate compression is intentionally unavailable for QCOW2. Materializing an existing whole-disk image remains part of the shared restore workflow.
+- **Image pipeline:** disk capture uses QCOW2 or Partclone + manifest; partition capture uses Partclone + manifest with automatic internal RAW fallback for unsupported filesystems. QCOW2 uses the optional age envelope; separate compression is intentionally unavailable for QCOW2.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
 - **Repository resilience:** expand automated failure-path coverage for
   SSHFS/NFS/SMB and S3, including stale mounts, provider outages, interrupted
