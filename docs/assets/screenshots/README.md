@@ -27,7 +27,6 @@ The current operator guides use task-specific conceptual screens under
 | `repository-setup.svg` | Repository configuration | Compare mounted filesystem and S3 providers |
 | `pxe-workflow.svg` | PXE boot modes | Separate interactive Live from unattended answer flow |
 | `recovery-workflow.svg` | Recovery media | Show artifact inputs and guarded Live boot-time restore dispatch |
-| `restore-profile.svg` | Single-use restore profile | Explain persistent profile storage, WWN/serial binding and one-time execution |
 | `proportional-restore.svg` | Proportional whole-disk restore | Explain private staging, eligible filesystem shrink and exact-size target write |
 
 These SVGs are design illustrations, not captures of the current GTK UI.
