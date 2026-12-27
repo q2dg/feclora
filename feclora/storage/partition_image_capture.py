@@ -147,13 +147,33 @@ def capture_partition_image(
     manifest_name = f"{image_id}.manifest.json"
     stage = tempfile.mkdtemp(prefix=".feclora-partition-set-", dir=repo)
     try:
-        artifact = capture_partition(
-            source_path, filesystem, stage, artifact_name, partition_id,
-            available, compression=compression, compression_level=compression_level,
-            device_validator=device_validator, popen_factory=popen_factory,
-            source_safety_check=source_safety_check, expected_size_bytes=size,
-            effective_uid=effective_uid, progress_callback=progress_callback,
-        )
+        try:
+            artifact = capture_partition(
+                source_path, filesystem, stage, artifact_name, partition_id,
+                available, compression=compression, compression_level=compression_level,
+                device_validator=device_validator, popen_factory=popen_factory,
+                source_safety_check=source_safety_check, expected_size_bytes=size,
+                effective_uid=effective_uid, progress_callback=progress_callback,
+            )
+        except CaptureError as partclone_error:
+            # Unsupported filesystems are planned as RAW by capture.py. This
+            # second path covers a Partclone executable that fails at runtime.
+            raw_artifact_name = f"{stem}.raw{suffix}"
+            try:
+                artifact = capture_partition(
+                    source_path, None, stage, raw_artifact_name, partition_id,
+                    available, compression=compression, compression_level=compression_level,
+                    device_validator=device_validator, popen_factory=popen_factory,
+                    source_safety_check=source_safety_check, expected_size_bytes=size,
+                    effective_uid=effective_uid, progress_callback=progress_callback,
+                )
+                artifact_name = artifact.filename
+            except CaptureCancelled:
+                raise
+            except CaptureError as raw_error:
+                raise PartitionImageCaptureError(
+                    f"Partclone capture failed and RAW fallback failed: {raw_error}"
+                ) from partclone_error
         if age_passphrase is not None:
             artifact = encrypt_artifact_with_passphrase(
                 os.path.join(stage, artifact_name), artifact, age_passphrase,
