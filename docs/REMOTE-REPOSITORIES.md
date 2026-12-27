@@ -58,19 +58,40 @@ Remote provider acceptance must additionally cover disconnects, stale mounts,
 permissions, partial writes, concurrent readers and cleanup. The supported
 distribution model is one publisher per image and multiple concurrent readers.
 
-## Unsupported image-repository protocols and coordinator delivery
+## Image sources and deployment data transports
 
 HTTP/HTTPS and WebDAV/WebDAVS are not currently implemented as image
-repository providers. The HTTP service used by PXE publishes kernel/initramfs/
-Live assets and the shared answer JSON; it is not a general image repository
-client and does not proxy remote image payloads.
+repository providers. The PXE HTTP service publishes kernel/initramfs/Live
+assets and shared answer JSON only; it is not an image-payload proxy.
 
-For current remote image operations, Clients need the configured direct access
-to the selected SSHFS, NFS, SMB/CIFS or S3-compatible repository, except where
-the existing Server/Client transfer protocol explicitly streams data through
-the coordinator. The requested architecture in which the coordinator mounts
-any supported origin and serves every Client exclusively over HTTP is not yet
-implemented. Do not describe PXE's Caddy service as that image relay.
+The deployment coordinator separates control traffic from image data:
+
+- HTTP is used for PXE boot assets and answer-file delivery.
+- The authenticated TLS control channel carries job state, client readiness,
+  manifests and results.
+- Unicast image payloads use the existing per-client TLS transfer.
+- Multicast image payloads use one UDPcast stream shared by the receivers.
+
+The coordinator reads mounted SSHFS, NFS or SMB/CIFS artifacts directly from
+the repository. It verifies files incrementally in bounded 1 MiB chunks before
+sending them; it does not load a complete image artifact into RAM. The UDPcast
+sender reads the source file, while each receiver writes into a private
+0600 staging file on local storage. The receiver verifies the complete size
+and SHA-256 against the manifest before the shared restore engine can write to
+the destination block device. This disk staging is intentional: it preserves
+verify-before-destroy semantics without requiring image-sized RAM.
+
+S3 restore currently downloads the committed image set into a private
+temporary directory on the coordinator's local filesystem before the
+deployment transfer starts. This consumes temporary disk space, not
+image-sized RAM. Clients also need enough local staging space for the
+largest received artifact set. The implementation checks available space
+before receiving; it does not silently fall back to buffering the image in
+memory.
+
+Do not describe PXE's Caddy service as an image relay. HTTP/HTTPS and
+WebDAV/WebDAVS image-origin support remain separate repository-provider work;
+they do not imply HTTP unicast fan-out of image payloads.
 
 ## S3-compatible object repositories
 
