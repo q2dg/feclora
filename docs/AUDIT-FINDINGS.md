@@ -7,7 +7,7 @@ This document records repository-audit observations that should survive beyond a
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed source baseline:** [`21aef26f6c4478c8554344ac8b908be6ec224557`](https://github.com/q2dg/feclora/commit/032ff1148ac0bc16ac685bade9863c56b443556a)
+- **Reviewed source baseline:** [`f09c5b0d7f22f4529c0349f0d3ec8fdb3523a57d`](https://github.com/q2dg/feclora/commit/032ff1148ac0bc16ac685bade9863c56b443556a)
 - **Review date:** 2026-12-27
 - **Prior confirmed findings:** twenty-three earlier documentation, integration, translation and GTK workflow defects have corrections committed directly to `main`. This pass added one fixed network/UI integration defect and corrected stale published documentation; two functional/UI findings and one GTK cleanup finding remain open below.
 - **Open runtime safety defects:** none confirmed in the inspected paths. The open age-encryption and PXE items are functional/UX gaps, not evidence of an unintended TLS or HTTP security regression. This is not a claim of exhaustive formal verification.
