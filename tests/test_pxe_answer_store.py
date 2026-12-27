@@ -36,7 +36,7 @@ class PXEAnswerStoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             os.chmod(tmp, 0o755)
             result = publish_pxe_answer(
-                tmp, self.JOB_ID, self.answer(job_id), address="192.0.2.10",
+                tmp, self.JOB_ID, self.answer(), address="192.0.2.10",
             )
             self.assertTrue(Path(result["directory"], "answer.json").is_file())
             self.assertEqual(Path(result["directory"], "answer.json").stat().st_mode & 0o777, 0o444)
@@ -60,7 +60,7 @@ class PXEAnswerStoreTests(unittest.TestCase):
             ):
                 with self.assertRaisesRegex(PXEAnswerStoreError, "alias update failed"):
                     publish_pxe_answer(
-                        tmp, self.JOB_ID, self.answer(newer_job), address="192.0.2.10",
+                        tmp, self.JOB_ID, self.answer(), address="192.0.2.10",
                     )
             self.assertFalse((Path(tmp) / "answers" / self.JOB_ID).exists())
             self.assertFalse((Path(tmp) / "unattended-answer.json").exists())
