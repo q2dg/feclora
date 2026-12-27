@@ -111,7 +111,6 @@ class PXEAnswerClientTests(unittest.TestCase):
             "repository_id": "nas-images", "boot_method": "pxe",
             "confirm_destructive": True,
             "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
-            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
             "target_bindings": {"52:54:00:12:34:56": {"wwn": "wwn-first", "serial": None}},
         }
         parsed = parse_pxe_answer(json.dumps(job))
