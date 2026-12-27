@@ -27,7 +27,6 @@ from feclora.storage.operation_log import operation_record, record_progress
 from feclora.network.pxe_boot_request import (
     PXEBootRequestError,
     parse_pxe_boot_request,
-    parse_dhcp_answer_url,
 )
 
 
