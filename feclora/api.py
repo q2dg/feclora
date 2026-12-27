@@ -1519,6 +1519,7 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
     job_id = _text(params, "job_id", maximum=36)
     raw_answer = _read_pxe_answer_source(params)
     from feclora.network.pxe_answer import parse_pxe_answer, PXEAnswerError
+    from feclora.deployment.job import DeploymentJob
     try:
         validated_answer = parse_pxe_answer(raw_answer)
     except PXEAnswerError as exc:
