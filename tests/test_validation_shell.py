@@ -36,17 +36,17 @@ class ShellValidationTests(unittest.TestCase):
 
     def test_pages_write_permissions_are_limited_to_deploy_job(self):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
-        self.assertIn("permissions:\\n  contents: read\\n\\nconcurrency:", workflow)
-        self.assertNotIn("pages: write\\n  id-token: write", workflow)
-        build = re.search(r"(?ms)^  build:\\n(.*?)(?=^  deploy:)", workflow)
-        deploy = re.search(r"(?ms)^  deploy:\\n(.*)\\Z", workflow)
+        self.assertIn("permissions:\n  contents: read\n\nconcurrency:", workflow)
+        self.assertNotIn("pages: write\n  id-token: write", workflow)
+        build = re.search(r"(?ms)^  build:\n(.*?)(?=^  deploy:)", workflow)
+        deploy = re.search(r"(?ms)^  deploy:\n(.*)\\Z", workflow)
         self.assertIsNotNone(build)
         self.assertIsNotNone(deploy)
-        self.assertIn("    permissions:\\n      contents: read\\n", build.group(1))
+        self.assertIn("    permissions:\n      contents: read\n", build.group(1))
         self.assertNotIn("pages: write", build.group(1))
         self.assertNotIn("id-token: write", build.group(1))
         self.assertIn(
-            "    permissions:\\n      contents: read\\n      pages: write\\n      id-token: write",
+            "    permissions:\n      contents: read\n      pages: write\n      id-token: write",
             deploy.group(1),
         )
 
