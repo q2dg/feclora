@@ -17,7 +17,8 @@ class AnswerSourceError(RuntimeError):
 
 
 ROOT = Path("/run/feclora-answer-source")
-REGISTRY = Path("/run/feclora/answer-source/mounts")
+REGISTRY_PARENT = Path("/run/feclora/answer-source")
+REGISTRY = REGISTRY_PARENT / "mounts"
 
 
 def _private_directory(path: Path, *, mode: int = 0o700) -> None:
@@ -65,6 +66,7 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
         raise AnswerSourceError("selected device is not exactly one detected partition")
     device = matches[0]
     _private_directory(ROOT, mode=0o711)
+    _private_directory(REGISTRY_PARENT)
     _private_directory(REGISTRY)
     mountpoints = [item for item in device.get("mountpoints", []) if isinstance(item, str) and item]
     owned = False
