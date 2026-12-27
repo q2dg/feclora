@@ -101,7 +101,7 @@ The URL field must be explicit and testable, for example `http://deploy.example/
 
 Answer files must not contain passphrases, SSH private keys, age identities, or other secrets. Use WWN/serial or disk identity plus PARTUUID as appropriate; reject ambiguous bindings. For a multi-node deployment, the shared answer defines each Client's target binding and policy, while the coordinator still gates dispatch on READY/ARM and explicit authorization. A Client without the operation-scoped age phrase must not begin destructive work.
 
-The shared schema-v1 DeploymentJob supports multi-client disk/partition restore and ISO/USB or PXE boot. Contextual Server/PXE controls can start/stop the PXE service and publish/revoke the HTTP answer, but they are not yet integrated into the Restore assistant. Local restore profiles are not part of Feclora's Live workflow and are out of scope.
+The shared schema-v1 DeploymentJob supports multi-client disk/partition restore and ISO/USB or PXE boot. Contextual Server/PXE controls can start/stop the PXE service and publish/revoke the HTTP answer, but they are not yet integrated into the Restore assistant. Unattended restoration uses only HTTP-hosted answer files; there is no local profile store.
 
 ## Review and destructive safety
 
