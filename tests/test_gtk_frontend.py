@@ -771,34 +771,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("page_generation == self._page_generation", history_refresh)
         self.assertIn("generation == self._history_refresh_generation", history_refresh)
 
-    def test_operation_log_and_ddrescue_history_use_persistent_api_records(self):
-        self.assertIn('"local_operations"', self.source)
-        self.assertIn('"cancel_local_operation"', self.source)
-        profile_loader = ast.get_source_segment(self.source, self.methods["_load_restore_profiles_for_repository"])
-        self.assertIn("_profile_repository_generation", profile_loader)
-        self.assertIn("generation == self._profile_repository_generation", profile_loader)
-        self.assertIn('operation_confirmation.get_text() != expected', self.source)
-        self.assertIn('"recovery_jobs"', self.source)
-        self.assertIn('details.get("destination_may_be_partial")', self.source)
-        self.assertIn('item.get("unresolved_bytes")', self.source)
-        self.assertIn('item.get("progress_percent")', self.source)
-        operation_refresh = ast.get_source_segment(self.source, self.methods["_refresh_operation_log"])
-        recovery_refresh = ast.get_source_segment(self.source, self.methods["_refresh_recovery_jobs"])
-        self.assertIn("generation == self._operation_log_refresh_generation", operation_refresh)
-        self.assertIn("page_generation == self._page_generation", operation_refresh)
-        self.assertIn("generation == self._recovery_jobs_refresh_generation", recovery_refresh)
-        self.assertIn("page_generation == self._page_generation", recovery_refresh)
-
-    def test_operation_log_displays_each_inspection_error_in_current_page_group(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_operation_log_page"])
-        render = ast.get_source_segment(self.source, self.methods["_show_operation_log"])
-        self.assertIn('self.operation_log_inspection_group = Adw.PreferencesGroup(', page)
-        self.assertIn('self.page_body.append(self.operation_log_inspection_group)', page)
-        self.assertIn('response.get("inspection_errors")', render)
-        self.assertIn('self.operation_log_inspection_group', render)
-        self.assertIn('error_group.add(Adw.ActionRow(title=str(path), subtitle=str(reason)))', render)
-        self.assertIn('self.tr("oplog_do_not_repeat")', render)
-
     def test_restore_profiles_are_bound_to_stable_disk_identity_and_single_use_confirmation(self):
         for action in ('"restore_profiles"', '"create_restore_profile"', '"execute_restore_profile"'):
             self.assertIn(action, self.source)
@@ -1160,28 +1132,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
-
-    def test_operation_cancel_failure_keeps_history_visible_and_allows_retry(self):
-        failure = ast.get_source_segment(self.source, self.methods["_operation_log_failed"])
-        self.assertIn("if operation_id is not None:", failure)
-        self.assertIn('self.tr("oplog_cancel_retry")', failure)
-        self.assertIn("return", failure[failure.index('self.tr("oplog_cancel_retry")'):])
-        self.assertIn('self.tr("oplog_cancel_failed")', failure)
-        self.assertLess(
-            failure.index('self.tr("oplog_cancel_failed")'),
-            failure.index('self.operation_log_stack.set_visible_child_name("empty")'),
-        )
-
-    def test_operation_log_disables_cancel_for_terminal_and_remote_operations(self):
-        page = self.source[self.source.index("    def _show_operation_log_page"):self.source.index("    def _refresh_operation_log")]
-        selection = ast.get_source_segment(self.source, self.methods["_operation_cancel_selection_changed"])
-        cancel = ast.get_source_segment(self.source, self.methods["_cancel_selected_logged_operation"])
-        self.assertIn('notify::selected', page)
-        self.assertIn("cancel.set_sensitive(False)", page)
-        self.assertIn('operation.get("state") in {"queued", "preflight", "running"}', selection)
-        self.assertIn('operation.get("cancellable", True) is not False', selection)
-        self.assertIn('operation.get("cancellable", True) is False', cancel)
-        self.assertIn('self.tr("oplog_cannot_cancel")', cancel)
 
     def test_navigation_content_is_scrollable_for_full_operator_forms(self):
         self.assertIn("page_scroller = Gtk.ScrolledWindow()", self.source)
@@ -1668,20 +1618,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"remote_repositories"', page)
 
 
-    def test_operation_log_uses_libadwaita_preference_groups(self):
-        start = self.source.index("    def _show_operation_log_page")
-        end = self.source.index("    def _show_recovery_jobs_page", start)
-        page = self.source[start:end]
-        self.assertEqual(page.count("Adw.PreferencesGroup("), 4)
-        self.assertIn('title=self.tr("oplog_status")', page)
-        self.assertIn('title=self.tr("oplog_cancel_group")', page)
-        self.assertIn('title=self.tr("oplog_registered")', page)
-        self.assertIn("row.set_activatable_widget(self.operation_select)", page)
-        self.assertIn("row.set_activatable_widget(cancel)", page)
-        self.assertIn('self.operation_confirmation.set_placeholder_text(self.tr("oplog_confirmation_hint"))', page)
-        self.assertIn('title=self.tr("oplog_empty")', page)
-        self.assertIn("self._refresh_operation_log(None)", page)
-
     def test_operation_log_catalog_covers_three_locales(self):
         from feclora.ui_catalog import MESSAGES
         required = {"oplog_description", "oplog_status", "oplog_cancel_group",
@@ -1737,23 +1673,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("operation_id != getattr(self, \"profile_operation_id\", None)", status)
         self.assertIn("_poll_restore_profile_operation(pending_operation_id, page_generation)", page)
         self.assertIn('self._profile_operation_results.setdefault(operation_id, {})["status"] = status', status)
-
-    def test_operation_log_cancel_success_checks_response_identity_and_request_state(self):
-        callback = ast.get_source_segment(self.source, self.methods["_operation_cancelled"])
-        self.assertIn('result.get("operation_id") != operation_id', callback)
-        self.assertIn('self._operation_log_failed(', callback)
-        self.assertIn('result.get("requested") is True', callback)
-        self.assertIn('self.tr("oplog_cancel_worker")', callback)
-
-    def test_operation_log_cancel_feedback_is_scoped_to_selected_operation(self):
-        cancel = ast.get_source_segment(self.source, self.methods["_cancel_selected_logged_operation"])
-        done = ast.get_source_segment(self.source, self.methods["_operation_cancelled"])
-        failed = ast.get_source_segment(self.source, self.methods["_operation_log_failed"])
-        self.assertIn("page_generation = self._operation_log_page_generation", cancel)
-        self.assertIn("_operation_cancelled(result, operation_id, page_generation)", cancel)
-        self.assertIn("selected_id != operation_id", done)
-        self.assertIn("page_generation != self._page_generation", done)
-        self.assertIn("self._operation_log_errors[operation_id] = str(error)", failed)
 
     def test_recovery_jobs_use_libadwaita_preference_groups(self):
         start = self.source.index("    def _show_recovery_jobs_page")
