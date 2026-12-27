@@ -94,7 +94,6 @@ def validate_definition(value: Any) -> dict[str, Any]:
         "finalize_recovery": {"job_id", "repository_id"},
         "restore_disk": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase"},
         "restore_proportional_disk": {"image_id", "source", "target", "source_major_minor", "target_major_minor", "confirmation", "repository_id"},
-        "execute_restore_profile": {"profile_id", "target", "confirmation", "repository_id"},
         "restore_partition": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase"},
         "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
         "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
@@ -183,17 +182,6 @@ def validate_definition(value: Any) -> dict[str, Any]:
             if (not isinstance(device, str) or not DEVICE_RE.fullmatch(device)
                     or ".." in device.split("/") or os.path.normpath(device) != device):
                 raise LocalOperationError(f"{key} must be a normalized /dev device path")
-    if action == "execute_restore_profile":
-        if "repository_id" not in params:
-            raise LocalOperationError("restore profile execution requires a persistent filesystem repository")
-        try:
-            profile_id = str(uuid.UUID(params.get("profile_id")))
-        except (ValueError, TypeError, AttributeError) as exc:
-            raise LocalOperationError("profile_id must be a canonical UUID") from exc
-        if profile_id != params.get("profile_id"):
-            raise LocalOperationError("profile_id must be a canonical UUID")
-        if params.get("confirmation") != f"ERASE {params.get('target')}":
-            raise LocalOperationError("restore profile confirmation does not match its target")
     if action == "restore_proportional_disk":
         for key in ("source_major_minor", "target_major_minor"):
             if not isinstance(params.get(key), str) or not re.fullmatch(r"[0-9]+:[0-9]+", params[key]):
