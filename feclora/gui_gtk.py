@@ -398,50 +398,10 @@ class FecloraGTK:
                 cards.attach(card, index % 2, index // 2, 1, 1)
 
 
-        elif page_id == "inventory":
-            self.page_description.set_text(self.tr("inventory_description"))
-
-            status_group = Adw.PreferencesGroup(title=self.tr("inventory_status"))
-            self.page_body.append(status_group)
-            self.inventory_summary = Gtk.Label(label=self.tr("reading_inventory"), xalign=0)
-            self.inventory_summary.set_wrap(True)
-            self.inventory_summary.set_selectable(True)
-            status_row = Adw.ActionRow(title=self.tr("detected_devices"))
-            status_row.add_suffix(self.inventory_summary)
-            status_group.add(status_row)
-
-            actions_group = Adw.PreferencesGroup(title=self.tr("actions"))
-            self.page_body.append(actions_group)
-            refresh = Gtk.Button(label=self.tr("refresh_inventory"))
-            refresh_row = Adw.ActionRow(title=self.tr("storage_detection"))
-            refresh_row.add_suffix(refresh)
-            refresh_row.set_activatable_widget(refresh)
-            actions_group.add(refresh_row)
-            refresh.connect("clicked", self._refresh_inventory)
-
-            self.inventory_content = self._box(Gtk.Orientation.VERTICAL, 12)
-            self.page_body.append(self.inventory_content)
-            self._refresh_inventory(None)
         elif page_id == "images":
             self._show_images_page()
-        elif page_id == "restore-profiles":
-            self._show_restore_profiles_page()
-        elif page_id == "network":
-            self._show_network_page()
-        elif page_id == "operation-log":
-            self._show_operation_log_page()
-        elif page_id == "recovery-jobs":
-            self._show_recovery_jobs_page()
         elif page_id == "remote-jobs":
             self._show_remote_jobs_page()
-        elif page_id == "deployments":
-            self._show_deployments_page()
-        elif page_id == "client-jobs":
-            self._show_client_jobs_page()
-        elif page_id == "repositories":
-            self._show_repositories_page()
-        elif page_id == "system":
-            self._show_system_page()
         elif page_id == "server":
             self._show_server_status_page()
         elif page_id == "operations":
