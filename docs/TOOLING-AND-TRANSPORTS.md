@@ -57,7 +57,7 @@ their upstream documentation or project home pages.
 | NetworkManager | Network profiles, DHCP/static configuration and link state | [networkmanager.dev](https://networkmanager.dev/) |
 | systemd / systemd-creds | Service lifecycle, durable workers and protected credentials | [systemd.io](https://systemd.io/) |
 | age | Optional image-artifact encryption | [age-encryption.org](https://age-encryption.org/) |
-| QEMU (qemu-img) | Physical-to-virtual QCOW2 conversion and ISO build virtualization | [qemu.org](https://www.qemu.org/) |
+| QEMU (qemu-img) | QCOW2 image creation/validation and ISO build virtualization | [qemu.org](https://www.qemu.org/) |
 | xorriso | Recovery ISO assembly and inspection | [gnu.org/software/xorriso](https://www.gnu.org/software/xorriso/) |
 | Lorax (livemedia-creator) | Fedora Live ISO construction | [weldr.io/lorax](https://weldr.io/lorax/) |
 
