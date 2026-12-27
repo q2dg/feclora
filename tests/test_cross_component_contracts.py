@@ -22,7 +22,7 @@ def valid_pxe_answer() -> dict[str, object]:
         "image_id": "fedora-workstation",
         "target_type": "disk",
         "authorized_clients": ["52:54:00:12:34:56"],
-        "network_interface": "enp1s0",
+        "network_interface": "auto",
         "transport": "unicast",
         "start_policy": "automatic",
         "expected_clients": None,
