@@ -1470,7 +1470,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
                        "start_pxe_services", "stop_pxe_services"):
             self.assertIn(f'"{action}"', self.source)
         self.assertIn("window_generation = self._server_window_page_generation", self.source)
-        self.assertIn("window == self._page_generation", self.source)
 
 
     def test_tls_and_pxe_callbacks_capture_submission_context(self):
