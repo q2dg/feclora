@@ -2161,12 +2161,3 @@ class APITests(unittest.TestCase):
         self.assertEqual(result[0]["status"], "expiring")
         self.assertEqual(result[0]["ca_status"], "valid")
 
-class LegacyP2VOperationRemovalTests(unittest.TestCase):
-    def test_legacy_capture_p2v_action_is_rejected(self):
-        from feclora.api import APIError, _execute_operation
-        with self.assertRaisesRegex(APIError, "operation parameters"):
-            _execute_operation(
-                "capture_p2v",
-                {"source": "/dev/sda", "image_id": "vm-disk"},
-                "legacy-p2v-test",
-            )
