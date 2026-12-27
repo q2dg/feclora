@@ -66,7 +66,6 @@ Browse images read-only. Expose partition contents only after manifest/artifact 
 
 ## Explicit non-goals
 
-- Physical-to-virtual conversion, guest adaptation or preparation of virtual-machine bootability.
 - Age recipient identities or asymmetric key distribution.
 - A separate QCOW2 capture/restore wizard.
 - Treating a partition image as a whole-disk image or vice versa.
