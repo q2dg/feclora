@@ -36,6 +36,7 @@ from feclora.ui_catalog import KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, 
 from feclora.operation_catalog import CAPTURE_OPERATIONS
 from feclora.operation_families import OPERATION_FAMILIES, family_for_operation, operations_for_family
 from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility, validate_restore_target_compatibility
+from feclora.workflow_wizard import ProgressiveWizard
 
 
 def _read_boot_local_preferences() -> dict[str, str]:
@@ -576,6 +577,10 @@ class FecloraGTK:
             self.capture_wizard_next.add_css_class("suggested-action")
             self.capture_wizard_next.connect("clicked", self._advance_capture_wizard)
             wizard_navigation.append(self.capture_wizard_next)
+            self.capture_wizard = ProgressiveWizard(
+                self.capture_wizard_groups, self.capture_wizard_status,
+                self.capture_wizard_back, self.capture_wizard_next, self.tr,
+            )
 
             self.capture_inventory_devices = []
             self.capture_inventory = {}
@@ -3336,33 +3341,33 @@ class FecloraGTK:
             "receive_btrfs_subvolume", "recover_disk", "finalize_recovery",
         }
 
-    def _set_capture_wizard_step(self, step: int) -> None:
-        if not hasattr(self, "capture_wizard_groups"):
-            return
-        steps = 4 if self._capture_wizard_has_options() else 3
-        step = max(0, min(int(step), steps - 1))
-        self.capture_wizard_step = step
+    def _capture_wizard_stages(self) -> tuple[tuple[str, ...], ...]:
         operation_id = self._selected_capture_operation_id()
-        groups = self.capture_wizard_groups
-        groups["selection"].set_visible(step == 0)
-        groups["devices"].set_visible(step == 1)
-        groups["format"].set_visible(step == 2 and self._capture_wizard_has_options())
-        groups["btrfs"].set_visible(
-            step == 2 and operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}
-        )
-        groups["recovery"].set_visible(step == 2 and operation_id == "recover_disk")
-        groups["review"].set_visible(step == steps - 1)
-        groups["execution"].set_visible(step == steps - 1)
-        self.capture_wizard_status.set_text(
-            self.tr("remote_job_wizard_step_counter").format(step=step + 1, total=steps)
-        )
-        if step == steps - 1:
+        stages: list[tuple[str, ...]] = [("selection",), ("devices",)]
+        if self._capture_wizard_has_options():
+            option_groups = ["format"]
+            if operation_id in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}:
+                option_groups.append("btrfs")
+            if operation_id == "recover_disk":
+                option_groups.append("recovery")
+            stages.append(tuple(option_groups))
+        stages.append(("review", "execution"))
+        return tuple(stages)
+
+    def _set_capture_wizard_step(self, step: int) -> None:
+        wizard = getattr(self, "capture_wizard", None)
+        if wizard is None:
+            return
+        wizard.configure(self._capture_wizard_stages(), step=step)
+        self.capture_wizard_step = wizard.step
+        if wizard.step == len(wizard.stages) - 1:
             self._update_capture_review_summary()
-        self.capture_wizard_back.set_visible(step > 0)
-        self.capture_wizard_next.set_visible(step < steps - 1)
 
     def _advance_capture_wizard(self, _button: Gtk.Button) -> None:
-        self._set_capture_wizard_step(self.capture_wizard_step + 1)
+        self.capture_wizard.advance()
+        self.capture_wizard_step = self.capture_wizard.step
+        if self.capture_wizard.step == len(self.capture_wizard.stages) - 1:
+            self._update_capture_review_summary()
 
     @staticmethod
     def _selected_dropdown_text(dropdown: Gtk.DropDown) -> str:
