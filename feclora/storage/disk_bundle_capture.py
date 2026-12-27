@@ -117,11 +117,6 @@ def capture_disk_bundle(
     if source_size <= 0 or sector_size not in {512, 4096} or source_size % sector_size:
         raise DiskBundleCaptureError("disk geometry is invalid or unsupported")
 
-    try:
-        command = privileged_argv([sfdisk, "--dump", source_path], effective_uid=effective_uid)
-    except PrivilegeError as exc:
-        raise DiskBundleCaptureError(f"cannot obtain privileges for partition metadata: {exc}") from exc
-    table_text = _run(run, command).stdout
     def capture_full_raw_fallback() -> ImageManifest:
         # A complete RAW disk image is the final fallback when no usable
         # partition bundle can be produced. Reuse the existing transactional
@@ -139,6 +134,14 @@ def capture_disk_bundle(
         except DiskCaptureError as exc:
             raise DiskBundleCaptureError(f"complete RAW disk fallback failed: {exc}") from exc
 
+    if not pttype:
+        return capture_full_raw_fallback()
+
+    try:
+        command = privileged_argv([sfdisk, "--dump", source_path], effective_uid=effective_uid)
+    except PrivilegeError as exc:
+        raise DiskBundleCaptureError(f"cannot obtain privileges for partition metadata: {exc}") from exc
+    table_text = _run(run, command).stdout
     try:
         parsed = parse_sfdisk_dump(table_text)
     except ManifestValidationError as exc:
