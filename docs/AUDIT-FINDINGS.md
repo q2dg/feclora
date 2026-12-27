@@ -59,7 +59,6 @@ The following are genuine incomplete capabilities or acceptance items, not addit
 
 - Disk and partition QCOW2 capture/restore now use the optional age envelope; separate compression remains unsupported by design. Passphrase-based browsing/inspection still requires consumer integration.
 - The backend local restore-profile executor supports whole-disk and existing-partition targets, but the former GTK Restore profiles page is not routable. The standalone CLI/API remains; there is no active guided profile-management UI.
-- Materializing an existing whole-disk image as a virtual disk, with optional guest adaptation, remains an architecture item and is not implemented. whole-disk QCOW2 capture exists, but does not prepare guest drivers or prove bootability.
 - Ten catalogs contain machine-generated translations and still need native-speaker linguistic review: `ar`, `ca`, `de`, `eu`, `fr`, `gl`, `it`, `ja`, `pt` and `pt_BR`.
 - Arabic RTL is selectable, but visual acceptance remains pending. Visual review of all 25 locales is also an owner-run task.
 - The desired single progressive assistant is not yet realized: local Operations, the three-stage Remote Jobs builder and the Images browser remain separate operator workflows.
