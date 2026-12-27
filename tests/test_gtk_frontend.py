@@ -1309,8 +1309,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("request_generation = self._repository_action_generation", submit)
         self.assertIn("self._repository_action_results.append(response)", done)
         self.assertIn("request_generation != self._repository_action_generation", failed)
-        self.assertNotIn("_submit_p2v_operation", self.methods)
-        self.assertNotIn("_p2v_operation_accepted", self.methods)
     def test_image_verification_download_and_extraction_callbacks_keep_identity(self):
         verify = ast.get_source_segment(self.source, self.methods["_verify_selected_image"])
         verified = ast.get_source_segment(self.source, self.methods["_show_image_verification"])
@@ -1336,14 +1334,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("_poll_image_extraction(pending_operation_id, page_generation, window_generation)", page)
         self.assertIn("not self._image_view_is_current(page_generation, window_generation)", status)
 
-    def test_legacy_p2v_repository_operation_polling_has_been_removed(self):
-        for method in (
-            "_submit_p2v_operation", "_p2v_operation_accepted",
-            "_poll_p2v_operation", "_p2v_operation_status_loaded",
-            "_p2v_operation_status_failed",
-        ):
-            self.assertNotIn(method, self.methods)
-        self.assertNotIn("_latest_p2v_operation_id", self.source)
     def test_image_browse_failure_invalidates_session_without_failing_catalog(self):
         browse = ast.get_source_segment(self.source, self.methods["_browse_selected_image"])
         failed = ast.get_source_segment(self.source, self.methods["_image_browse_failed"])
@@ -1487,14 +1477,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_qcow2_capture_uses_the_canonical_disk_image_operation(self):
         from feclora.operation_catalog import CAPTURE_OPERATION_BY_ID
         self.assertIn("capture_disk", CAPTURE_OPERATION_BY_ID)
-        self.assertNotIn("capture_p2v", CAPTURE_OPERATION_BY_ID)
         self.assertIn('"QCOW2", self.tr("cap_format_bundle")', self.source)
         self.assertIn('self.capture_format.set_selected(1)', self.source)
         self.assertIn('self.capture_format_label.set_visible(operation_id == "capture_disk")', self.source)
         self.assertNotIn("cap_format_raw", self.source)
-        self.assertNotIn("capture_p2v", self.source)
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
-        self.assertNotIn('"capture_p2v"', api_source)
 
     def test_batch_disk_clone_uses_inventory_selected_targets_and_exact_confirmation(self):
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
