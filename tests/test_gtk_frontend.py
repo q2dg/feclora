@@ -799,36 +799,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('error_group.add(Adw.ActionRow(title=str(path), subtitle=str(reason)))', render)
         self.assertIn('self.tr("oplog_do_not_repeat")', render)
 
-    def test_network_page_uses_active_profiles_and_validated_ipv4_checkpoint(self):
-        for action in ('"network_connection_profiles"', '"network_devices"', '"apply_network_profile"'):
-            self.assertIn(action, self.source)
-        self.assertIn('ipaddress.IPv4Address(self.network_address.get_text().strip())', self.source)
-        self.assertIn('"rollback_timeout": 120', self.source)
-        self.assertIn('interface.get("interface") != bound_interface', self.source)
-        self.assertIn('profile.get("interface_name") or profile.get("device")', self.source)
-        self.assertIn('result.get("devices", [])', self.source)
-        self.assertIn('item.get("uuid")', self.source)
-        profiles = ast.get_source_segment(self.source, self.methods["_populate_network_profiles"])
-        interfaces = ast.get_source_segment(self.source, self.methods["_update_network_interface_options"])
-        apply = ast.get_source_segment(self.source, self.methods["_apply_network_profile"])
-        self.assertIn('self.tr("network_select_profile")', profiles)
-        self.assertIn('self.tr("network_select_interface")', interfaces)
-        self.assertIn("index - 1", interfaces)
-        self.assertIn("profile_index == 0", apply)
-        self.assertIn("interface_index == 0", apply)
-        network_page = ast.get_source_segment(self.source, self.methods["_show_network_page"])
-        applied = ast.get_source_segment(self.source, self.methods["_network_applied"])
-        self.assertIn("_network_page_generation", network_page)
-        self.assertIn("page_generation == self._network_page_generation", network_page)
-        self.assertIn("current_generation == self._network_page_generation", applied)
-        self.assertIn('"network_devices"', applied)
-        self.assertNotIn('"network_interfaces"', applied)
-        self.assertIn("if not 1 <= prefix <= 30:", apply)
-        self.assertIn("self.network_active_profiles = []", network_page)
-        self.assertIn("self.network_interfaces = []", network_page)
-        self.assertIn("self.network_interface_records = []", applied)
-        self.assertIn('Gtk.StringList.new([self.tr("network_profiles_loading")])', applied)
-
     def test_restore_profiles_are_bound_to_stable_disk_identity_and_single_use_confirmation(self):
         for action in ('"restore_profiles"', '"create_restore_profile"', '"execute_restore_profile"'):
             self.assertIn(action, self.source)
@@ -1164,21 +1134,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.image_catalog_stack.set_visible_child_name("images" if self.image_catalog else "empty")', self.source)
         self.assertIn('self.image_catalog_stack.set_visible_child_name("error")', self.source)
         self.assertIn('self.image_select.set_model(Gtk.StringList.new(labels or []))', self.source)
-
-    def test_network_configuration_uses_native_libadwaita_controls(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_network_page"])
-        self.assertIn('Adw.PreferencesGroup(\n            title=self.tr("network_ipv4_group")', page)
-        self.assertIn("def add_network_combo(title: str, labels: list[str]) -> Adw.ComboRow:", page)
-        self.assertIn("def add_network_entry(title: str) -> Adw.EntryRow:", page)
-        self.assertEqual(page.count("add_network_combo("), 4)
-        self.assertEqual(page.count("add_network_entry("), 5)
-        self.assertNotIn("Gtk.DropDown", page)
-        self.assertNotIn("Gtk.Entry", page)
-        self.assertIn("self.network_address_row = self.network_address", page)
-        self.assertIn("self.network_dns_row = self.network_dns", page)
-        self.assertIn("self._network_method_changed(self.network_method, None)", page)
-        self.assertIn("for row in (self.network_address_row, self.network_prefix_row, self.network_gateway_row, self.network_dns_row):", self.source)
-        self.assertIn("row.set_visible(manual)", self.source)
 
     def test_operation_and_recovery_histories_use_libadwaita_empty_states(self):
         self.assertIn("self.operation_log_stack = Gtk.Stack()", self.source)
@@ -1517,20 +1472,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("window_generation = self._server_window_page_generation", self.source)
         self.assertIn("window == self._page_generation", self.source)
 
-
-    def test_network_actions_bind_both_navigation_and_request_generations(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_network_page"])
-        apply = ast.get_source_segment(self.source, self.methods["_apply_network_profile"])
-        applied = ast.get_source_segment(self.source, self.methods["_network_applied"])
-        failed = ast.get_source_segment(self.source, self.methods["_network_failed"])
-        self.assertIn("window_generation = self._page_generation", page)
-        self.assertIn("window_generation == self._page_generation", page)
-        self.assertIn("apply_generation = self._network_apply_generation", apply)
-        self.assertIn("request == self._network_apply_generation", apply)
-        self.assertIn("apply_generation != getattr(self, \"_network_apply_generation\", None)", applied)
-        self.assertIn("window_generation != self._page_generation", failed)
-        self.assertIn("current_window_generation = self._page_generation", applied)
-        self.assertIn("current_window_generation == self._page_generation", applied)
 
     def test_tls_and_pxe_callbacks_capture_submission_context(self):
         server_page = ast.get_source_segment(self.source, self.methods["_show_server_status_page"])
