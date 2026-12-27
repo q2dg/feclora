@@ -252,7 +252,7 @@ first have an explicit backend/API schema.
 
 ## Implementation sequence
 
-1. Completed: the primary navigation exposes the four operator task families and keeps QCOW2 within the ordinary Create image flow. No administrative page is routable. The old administrative implementations remain dead code; the required PXE answer controls must be rehomed before that code can be removed safely.
+1. Completed: the home screen exposes four task cards and keeps QCOW2 within the ordinary Create image flow. There is no standalone administrative entry in the main navigation; Server/PXE controls remain contextual to remote deployment and should be folded into the Restore assistant's boot/answer-file step.
 2. Keep local disk/partition cloning and sequential disk-to-many cloning on
    the existing engines; make topology and target count explicit in the flow.
 3. Route remote disk/partition cloning through the existing Server/Client
