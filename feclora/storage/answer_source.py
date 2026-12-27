@@ -40,20 +40,6 @@ def _devices(items: Any):
         yield from _devices(item.get("children"))
 
 
-def list_answer_partitions() -> dict[str, Any]:
-    try:
-        devices = [
-            {"path": item["path"], "label": item.get("label") or "",
-             "filesystem": item.get("filesystem") or "",
-             "size_bytes": item.get("size_bytes"), "mountpoints": item.get("mountpoints") or []}
-            for item in _devices(collect_inventory().get("devices"))
-            if item.get("type") == "part" and isinstance(item.get("path"), str)
-        ]
-    except Exception as exc:
-        raise AnswerSourceError(f"cannot inspect local partitions: {exc}") from exc
-    return {"partitions": devices}
-
-
 def mount_answer_partition(device_path: str) -> dict[str, Any]:
     if not isinstance(device_path, str) or not device_path.startswith("/dev/") or os.path.normpath(device_path) != device_path:
         raise AnswerSourceError("selected device path is invalid")
