@@ -15,7 +15,7 @@ title: PXE Live and unattended answer files
 
 ## Intended operating model
 
-For the common ISO/PXE answer-file contract and dynamic URL discovery, see
+For the common PXE answer-file contract, see
 [UNATTENDED-RESTORE.md](UNATTENDED-RESTORE.md).
 
 PXE is a network boot method for the **same Feclora Fedora Live environment**
@@ -27,7 +27,7 @@ unattended path.
 
 ## Shared unattended answer for ISO and PXE Live
 
-Unattended execution is independent of the boot method. The same schema-v1 DeploymentJob JSON can be consumed by a generic ISO/USB Live boot or by a PXE boot. `boot_method` describes how Live started; restore image delivery may use unicast or multicast. One restore job may authorize multiple Clients and carries a stable target binding for each.
+Unattended execution uses one schema-v1 DeploymentJob JSON, but boot admission is explicit: PXE unattended mode receives a job-scoped URL through the iPXE kernel handoff; generic ISO/USB boots remain interactive and never infer a restore from DHCP. A local answer-file selection from the Restore workflow is a separate explicit operator action. `boot_method` describes how Live started; restore image delivery may use unicast or multicast. One restore job may authorize multiple Clients and carries a stable target binding for each.
 
 - `boot_method: iso` is the default for USB/ISO Live; `boot_method: pxe` is used only when iPXE starts Live directly.
 - `network_interface` names the Server interface for ISO/USB workflows; PXE uses `auto` because DHCP already configured Live networking.
@@ -43,30 +43,25 @@ then independently receives the image over an authenticated TLS unicast
 session. One shared DeploymentJob coordinates the cohort; the Server bounds
 concurrent transfers and records progress and terminal outcomes per Client.
 A Client failure does not cancel the other transfers. PXE is only an optional
-Live boot transport; answer discovery also works from ISO/USB through DHCP
-option 224. The Server uses the selected restore transport: a per-Client unicast stream or one shared UDPcast multicast stream.
+Live boot transport; generic ISO/USB boot never discovers an answer from DHCP.
+The Server uses the selected restore transport: a per-Client unicast stream or one shared UDPcast multicast stream.
 
 PXE administration remains contextual to remote/deployment workflows and does not add a fifth home-screen task. The GTK Server/PXE controls expose service validation/start/stop and answer publication/revocation. The Remote Jobs workflow creates or imports the shared schema-v1 `DeploymentJob`; publication validates that exact object before exposing it as a bounded HTTP answer. There is one supported answer contract: schema-v1 `DeploymentJob`. The retired schema-v2 answer format is rejected, not migrated or accepted as a compatibility fallback. Disk bindings use WWN/serial; partition bindings use the parent disk WWN/serial plus PARTUUID. All clients fetch the same published JSON; `target_bindings` is a shared MAC-to-stable-target map, not a set of per-client answer files.
 
 The Feclora PXE Server is the single deployment component containing DHCP,
 Caddy and the services needed to distribute Live boot assets and publish
 answer files. DHCP and Caddy are internal parts of this server, not external
-dependencies. In authoritative/isolated DHCP mode, dnsmasq supplies private
-DHCP option 224 with the stable Caddy URL
-`/unattended-answer.json`; the ISO stays generic when the server address or
-port changes. In ProxyDHCP mode, dnsmasq includes the locator in its
-PXE-specific response, while a locally booted ISO also needs option 224 from
-the upstream authoritative DHCP server. PXE iPXE handoff passes the
-job-specific answer URL directly to the same Live client.
+dependencies. In authoritative/isolated DHCP mode, dnsmasq may still advertise the legacy
+option 224 locator for compatibility, but generic ISO/USB Live ignores it.
+ProxyDHCP may include the locator in its PXE-specific response. The iPXE
+unattended handoff passes the job-specific answer URL directly to Live; this
+is the only automatic answer-download path.
 
 The PXE Server publishes the Live kernel, initramfs and squashfs and the
 shared answer JSON through Caddy. It does not proxy storage access, mount remote
-repositories or execute restoration. Admitted Live clients can send bounded
-start, progress and terminal restore events back to the Server over the same
-plain-HTTP service. Both ISO and PXE enter the same Live answer-fetch service,
-validator and restore client. The Live service checks the NetworkManager
-DHCPv4 lease for option 224 on ISO boots and otherwise leaves interactive
-boots unchanged.
+repositories or execute restoration. Admitted Live clients use the explicit
+iPXE handoff to fetch and validate the answer. Generic ISO/USB boots skip
+answer discovery and enter the normal interactive session.
 
 No per-Client identity medium is required for PXE admission; the admission ledger records reported MAC addresses for operational selection and limits only. Encrypted image artifacts use the one-time symmetric age passphrase entered by the operator and delivered only over each admitted Client's authenticated TLS control session. Neither the answer JSON nor the deliberately HTTP-only PXE transport contains a passphrase, recipient, or identity.
 
@@ -89,7 +84,7 @@ answer file. PXE job participation is associated with the reported MAC address.
 
 ## Answer document: shared DeploymentJob schema version 1
 
-The answer is the same bounded, data-only `DeploymentJob` used by ISO/USB and PXE Live clients. It contains no shell commands, Python, arbitrary command-line arguments, local `/dev/...` paths, usernames, passwords, private keys, certificates or image passphrases. The retired standalone schema-v2 answer shape is unsupported.
+The answer is the same bounded, data-only `DeploymentJob` used by PXE and by an operator-selected local answer file. It includes the coordinator IPv4 address and control port so a USB-sourced answer can join the same Server without inferring the endpoint from an HTTP URL. These are connection coordinates, not credentials. It contains no shell commands, Python, arbitrary command-line arguments, local `/dev/...` paths, usernames, passwords, private keys, certificates or image passphrases. The retired standalone schema-v2 answer shape is unsupported.
 
 ```json
 {
@@ -105,6 +100,8 @@ The answer is the same bounded, data-only `DeploymentJob` used by ISO/USB and PX
   "expected_clients": null,
   "start_deadline": null,
   "repository_id": "nas-images",
+  "coordinator_address": "192.0.2.10",
+  "coordinator_port": 9555,
   "confirm_destructive": true,
   "target_bindings": {
     "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": null}
@@ -174,9 +171,7 @@ image-set download path. The PXE Server never accesses these repositories.
       runtime and create/start the matching Server job from the published
       answer. Automatic restore waits for every authorized Client to reach
       READY before the Server sends the image once.
-- [x] Advertise the stable current-answer URL as DHCP option 224 in
-      authoritative DHCP mode and the PXE-specific proxy response; discover it
-      from the Live NetworkManager lease on ISO boots.
+- [x] Use the explicit job-scoped iPXE handoff for unattended PXE answer retrieval; generic ISO/USB boots ignore DHCP option 224.
 - [x] Resolve the repository ID using the normal managed repository managers, unique WWN/serial target resolution,
       pre-write identity revalidation and existing whole-disk restore engine.
 - [x] Expose contextual PXE service and answer publication/revocation controls without adding a fifth home-screen task.
