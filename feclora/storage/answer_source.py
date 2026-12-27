@@ -16,16 +16,17 @@ class AnswerSourceError(RuntimeError):
     """A local answer-file source could not be safely accessed."""
 
 
-ROOT = Path("/run/feclora/answer-source")
-REGISTRY = ROOT / "mounts"
+ROOT = Path("/run/feclora-answer-source")
+REGISTRY = Path("/run/feclora/answer-source/mounts")
 
 
-def _private_directory(path: Path) -> None:
-    path.mkdir(mode=0o700, parents=True, exist_ok=True)
+def _private_directory(path: Path, *, mode: int = 0o700) -> None:
+    path.mkdir(mode=mode, parents=True, exist_ok=True)
     info = os.lstat(path)
-    if not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
-        raise AnswerSourceError("answer-source runtime directory is not a private root-owned directory")
-    os.chmod(path, 0o700)
+    if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
+            or info.st_uid != 0 or info.st_mode & 0o022):
+        raise AnswerSourceError("answer-source runtime directory must be root-owned and not group/world writable")
+    os.chmod(path, mode)
 
 
 def _devices(items: Any):
@@ -63,7 +64,7 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
     if len(matches) != 1:
         raise AnswerSourceError("selected device is not exactly one detected partition")
     device = matches[0]
-    _private_directory(ROOT)
+    _private_directory(ROOT, mode=0o711)
     _private_directory(REGISTRY)
     mountpoints = [item for item in device.get("mountpoints", []) if isinstance(item, str) and item]
     owned = False
@@ -81,7 +82,7 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
             raise AnswerSourceError("existing partition mountpoint is unavailable")
     else:
         mountpoint = ROOT / str(uuid.uuid4())
-        mountpoint.mkdir(mode=0o700)
+        mountpoint.mkdir(mode=0o755)
         try:
             subprocess.run(
                 ["/usr/bin/mount", "-o", "ro,nosuid,nodev,noexec", "--", device_path, str(mountpoint)],
