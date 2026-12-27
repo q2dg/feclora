@@ -161,6 +161,18 @@ class PXEAnswerStoreTests(unittest.TestCase):
             self.assertFalse((Path(tmp) / "answers" / self.JOB_ID).exists())
             self.assertFalse((Path(tmp) / "unattended-answer.json").exists())
 
+    def test_refuses_answer_for_a_different_job_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.chmod(tmp, 0o755)
+            mismatched = json.loads(self.answer())
+            mismatched["job_id"] = "f47ac10b-58cc-4372-a567-0e02b2c3d480"
+            with self.assertRaisesRegex(PXEAnswerStoreError, "does not match"):
+                publish_pxe_answer(
+                    tmp, self.JOB_ID, json.dumps(mismatched).encode(),
+                    address="192.0.2.10",
+                )
+            self.assertFalse((Path(tmp) / "answers" / self.JOB_ID).exists())
+
     def test_refuses_to_replace_existing_job_answer(self):
         with tempfile.TemporaryDirectory() as tmp:
             os.chmod(tmp, 0o755)
