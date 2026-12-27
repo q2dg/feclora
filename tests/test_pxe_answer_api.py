@@ -230,11 +230,6 @@ class PXEAnswerAPITests(unittest.TestCase):
             remote_path="/srv/answer-files", username="deploy",
             host="ssh.example.test", port=2222,
         )
-        completed = Mock(returncode=0, stderr=b"")
-        def run(command, **_kwargs):
-            Path(command[-1]).write_bytes(self.answer())
-            return completed
-
         with patch("feclora.storage.s3_repository_manager.S3RepositoryManager",
                    return_value=FakeS3Manager()), \
              patch("feclora.api._remote_repository_manager",
@@ -242,18 +237,22 @@ class PXEAnswerAPITests(unittest.TestCase):
              patch("feclora.storage.repository_manager._repository", return_value=repo), \
              patch("feclora.storage.systemd_credential_store.SystemdCredentialStore",
                    return_value=FakeCredentialStore()), \
-             patch("feclora.api.shutil.which", return_value="/usr/bin/scp"), \
-             patch("feclora.api.subprocess.run", side_effect=run) as scp_run:
+             patch("feclora.api.shutil.which", return_value="/usr/bin/ssh"), \
+             patch("feclora.api._read_bounded_process_stdout",
+                   return_value=self.answer()) as ssh_read:
             result = _read_pxe_answer_source({
                 "job_id": self.JOB_ID, "source": "scp",
                 "repository_id": "ssh-backup", "source_path": "production/answer.json",
             })
         self.assertEqual(result, self.answer())
-        command = scp_run.call_args.args[0]
+        command = ssh_read.call_args.args[0]
         self.assertIn("-oStrictHostKeyChecking=yes", command)
-        self.assertIn("-P", command)
+        self.assertIn("-p", command)
         self.assertIn("2222", command)
-        self.assertIn("deploy@ssh.example.test:/srv/answer-files/production/answer.json", command)
+        self.assertIn("deploy@ssh.example.test", command)
+        self.assertIn("head -c", command[-1])
+        self.assertIn("/srv/answer-files/production/answer.json", command[-1])
+        self.assertEqual(ssh_read.call_args.kwargs["maximum"], 64 * 1024)
 
     def test_repository_source_rejects_parent_path_components(self):
         with self.assertRaisesRegex(APIError, "safe relative path"):
