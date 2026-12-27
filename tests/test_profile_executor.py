@@ -218,3 +218,55 @@ class ProfileExecutorConfirmedTargetTests(unittest.TestCase):
                     repository="/mnt/images",
                     expected_target_path="/dev/sdb",
                 )
+
+
+class RestoreProfileAPITests(unittest.TestCase):
+    def test_partition_profile_execution_uses_shared_partition_target_matcher(self):
+        from contextlib import contextmanager
+        import stat
+        from types import SimpleNamespace
+        from feclora.api import _execute_restore_profile_operation
+
+        profile = SimpleNamespace(
+            profile_id="12f7b67b-44e0-4d0b-a0b2-58b3d02c04e7",
+            image_manifest="partition.manifest.json",
+        )
+        manifest = SimpleNamespace(artifacts=[SimpleNamespace(encryption="none")])
+        restored = SimpleNamespace(image_id="partition-image")
+
+        with tempfile.TemporaryDirectory() as directory:
+            repository = Path(directory)
+            (repository / ".feclora").mkdir()
+            manifest_path = repository / "partition.manifest.json"
+            manifest_path.write_text("{}", encoding="utf-8")
+            audit_stat = SimpleNamespace(st_mode=stat.S_IFDIR | 0o700, st_uid=0)
+
+            @contextmanager
+            def repository_context(*_args, **_kwargs):
+                yield repository
+
+            with patch("feclora.api._device", return_value="/dev/sda1"), \
+                 patch("feclora.storage.s3_repository_manager.S3RepositoryManager.list", return_value=[]), \
+                 patch("feclora.api._operation_repository_context", repository_context), \
+                 patch("feclora.api._persistent_repository"), \
+                 patch("feclora.api._restore_profile_directory", return_value=repository / "profiles"), \
+                 patch("feclora.storage.restore_profile.load_restore_profile", return_value=profile), \
+                 patch("feclora.api.collect_inventory", return_value={"devices": []}), \
+                 patch("feclora.api.os.lstat", return_value=audit_stat), \
+                 patch("feclora.api._image_manifest", return_value=manifest_path), \
+                 patch("feclora.api.ImageManifest.from_json", return_value=manifest), \
+                 patch("feclora.storage.profile_executor._matching_target",
+                       return_value={"type": "part", "path": "/dev/sda1"}) as match_target, \
+                 patch("feclora.storage.profile_executor.execute_unattended_restore_profile",
+                       return_value=restored) as execute:
+                result = _execute_restore_profile_operation({
+                    "profile_id": profile.profile_id,
+                    "target": "/dev/sda1",
+                    "confirmation": "ERASE /dev/sda1",
+                    "repository_id": "images",
+                })
+
+        match_target.assert_called_once_with(profile, {"devices": []})
+        self.assertEqual(result["target"], "/dev/sda1")
+        self.assertTrue(result["verified"])
+        self.assertEqual(execute.call_args.kwargs["expected_target_path"], "/dev/sda1")
