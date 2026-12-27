@@ -76,7 +76,7 @@ For local multi-disk cloning, show a target table with independent status (pendi
 |---|---|
 | Partition image → local partition/repository | Create image → Partition → choose source partition → choose a different local filesystem repository/partition → image ID and compression → optional age-encryption choice → passphrase only if enabled → review source/repository separation and free-space test → create |
 | Partition image → remote repository | Create image → Partition → choose source → SSH/NFS/SMB/S3 repository → select destination directory → compression → optional age-encryption choice → passphrase only if enabled → bounded repository test → create |
-| Disk image → remote repository | Create image → Disk → select source disk → remote repository → QCOW2 or Partclone + manifest → compression where supported → optional age-encryption choice → passphrase only if enabled → review virtual capacity and repository separation → create |
+| Disk image → remote repository | Create image → Disk → select source disk → remote repository → QCOW2 or Partclone + manifest → compression where supported → optional age-encryption choice → passphrase only if enabled → review source geometry, output size and repository separation → create |
 | Disk image in QCOW2 format | Create image → Disk → select source disk → choose QCOW2 as the image format → select local/remote repository → choose optional age encryption → review output path and available space → create and validate with qemu-img |
 
 QCOW2 is one of two disk-image representations, alongside Partclone + manifest. It is not a separate operation. The operator selects a physical disk as the source and QCOW2 as the output format in the ordinary disk-image creation flow. Partition capture has only the Partclone + manifest representation; RAW is an internal fallback, never a selectable format. The resulting image is a normal Feclora artifact; age protection is applied only when the operator explicitly enables it.
@@ -96,13 +96,13 @@ For remote restore, ISO/USB Live and PXE are boot methods, not different restore
 Every restore flow that supports unattended execution should offer an execution-mode choice near the end of configuration:
 
 - **Interactive** — operator confirms the destination on the Live Client.
-- **Unattended** — fetch a schema-validated answer/DeploymentJob from a configured HTTP URL. HTTPS is not required by the Feclora PXE design.
+- **Unattended** — fetch a schema-validated answer/DeploymentJob from a configured HTTP URL. the Feclora PXE answer endpoint is HTTP-only; it does not offer HTTPS or TLS client authentication.
 
 The URL field must be explicit and testable, for example `http://deploy.example/answers/lab-a.json`. HTTP without TLS is the deliberate PXE transport contract; do not silently upgrade, require TLS, or describe the absence of TLS authentication as a defect. Validate reachability, content type, schema version, expiry/activation window, image/repository reference, target binding and expected device identity before dispatch.
 
 Answer files must not contain passphrases, SSH private keys, age identities, or other secrets. Use WWN/serial or disk identity plus PARTUUID as appropriate; reject ambiguous bindings. For a multi-node deployment, the shared answer defines each Client's target binding and policy, while the coordinator still gates dispatch on READY/ARM and explicit authorization. A Client without the operation-scoped age phrase must not begin destructive work.
 
-The current feature matrix notes that shared schema-v1 DeploymentJobs support multi-client disk/partition restore and ISO/USB or PXE boot, but the active GTK Remote Jobs page cannot yet start PXE services or publish/revoke the HTTP answer. The guided publication and revocation flow remains an implementation task.
+The shared schema-v1 DeploymentJob supports multi-client disk/partition restore and ISO/USB or PXE boot. Contextual Server/PXE controls can start/stop the PXE service and publish/revoke the HTTP answer, but they are not yet integrated into the Restore assistant. Local restore profiles also remain outside the guided answer-URL flow.
 
 ### Recover files
 
@@ -142,8 +142,8 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 2. Replace the former page selector with the four-card home screen and contextual Home action; continue refactoring the GTK Operations page from the current all-fields-in-one-page form into a task-oriented stepper, keeping existing API actions and operation IDs.
 3. Integrate and test the age passphrase handoff end-to-end for each image type before presenting encryption as available.
 4. **Partially done:** expose server/PXE administration contextually from Remote jobs. Guided remote repository checks and the GTK PXE answer publication/revocation flow remain to be completed and validated.
-5. Complete QCOW2 format workflow validation and selected-file extraction UX.
-6. Add unattended URL validation and bind answer schema to the shared DeploymentJob.
+5. Complete local-partition repository selection/mounting and whole-disk RAW fallback for sources without a usable partition table.
+6. Unify local restore profiles and remote DeploymentJobs behind one guided HTTP answer-file flow, with scope-specific stable target binding.
 7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware.
 
 ## Acceptance criteria
@@ -153,7 +153,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 - Every destructive operation displays exact source/target identities and an explicit overwrite warning.
 - Multi-target operations expose independent status and verification for every target.
 - Every published image follows the project's age encryption contract; no passphrase is persisted or sent via HTTP.
-- Unattended answers are schema-validated, identity-bound, time-bounded and secret-free.
+- Unattended answers are schema-validated, bound to stable target identities and secret-free. The current schema has no expiry field; do not claim time-based expiry.
 - File extraction is read-only at source and writes only to a distinct destination.
 - tty1 is GTK, tty2 provides the explicitly configured root maintenance console, and no tty3+ login shell is available.
 - Automated tests pass on the exact commit; real hardware/network acceptance is recorded separately.
