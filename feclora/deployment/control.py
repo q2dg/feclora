@@ -525,6 +525,12 @@ class DeploymentControlServer:
                 if target_device is not None:
                     self._target_devices[mac] = target_device
                 self.coordinator.mark_ready(mac)
+                # mark_ready() may race with stop() after the pre-registration
+                # check above. Recheck while still holding the session lock so
+                # shutdown cannot leave a READY client registered after it began.
+                if self._stop_event.is_set():
+                    raise DeploymentControlError("Server control service stopped during Client admission")
+                registered_mac = mac
             return ReadyClient(mac, description, target_device)
         except Exception as exc:
             if registered_mac is not None:
