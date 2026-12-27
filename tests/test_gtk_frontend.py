@@ -102,7 +102,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('item.get("type") == "part"', populate)
         self.assertIn('self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))', populate)
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
-        self.assertIn("self.capture_answer_group.set_visible(is_restore)", mode)
+        self.assertIn("self.capture_answer_group.set_visible(is_shared_answer_restore)", mode)
         chooser = ast.get_source_segment(self.source, self.methods["_show_local_answer_chooser"])
         self.assertIn("Gtk.FileChooserNative.new", chooser)
         self.assertIn('"join_local_answer"', chooser)
