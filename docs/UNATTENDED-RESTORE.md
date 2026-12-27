@@ -4,10 +4,13 @@
 
 *Illustrative mockup — not a screenshot. It distinguishes the normal interactive Live path from the explicitly configured answer-file path.*
 
-## Scope boundary: local unattended restore
+## Shared answer sources and local selection
 
-This document describes the current shared remote DeploymentJob answer path.
-Unattended restoration is driven exclusively by an answer file served from the configured HTTP server. Feclora does not store local restore profiles.
+This document describes the shared schema-v1 DeploymentJob answer path.
+The coordinator publishes the answer over HTTP for PXE and network retrieval.
+The operator may also select a copy of that same JSON from a local partition
+or USB device; that explicit selection joins the same coordinated job and does
+not create a local restore profile. Feclora stores no local restore profiles.
 
 Restore offers two explicit ways to join a shared deployment: download its
 answer over the configured HTTP endpoint, or select the same JSON answer from
