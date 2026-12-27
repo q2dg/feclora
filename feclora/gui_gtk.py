@@ -4941,7 +4941,7 @@ class FecloraGTK:
         repository_id = self._image_repository_id()
         chooser = Gtk.FileChooserNative.new(
             self.tr("image_download"), self.application.get_active_window(),
-            Gtk.FileChooserAction.SAVE, "Save", "Cancel",
+            Gtk.FileChooserAction.SAVE, None, None,
         )
         chooser.set_current_name(Path(path).name or "image-file")
         chooser.set_do_overwrite_confirmation(True)
