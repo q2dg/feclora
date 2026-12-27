@@ -18,6 +18,7 @@ class AnswerSourceMountTests(unittest.TestCase):
         root = Path(self.temporary.name)
         self.root = root / "runtime"
         self.registry = self.root / "mounts"
+        self.registry.mkdir(parents=True)
         self.addCleanup(patch.stopall)
         self.private = patch("feclora.storage.answer_source._private_directory")
         self.private.start()
