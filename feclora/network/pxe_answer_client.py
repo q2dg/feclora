@@ -157,18 +157,9 @@ def fetch_live_pxe_answer(
     except PXEBootRequestError as exc:
         raise PXEAnswerClientError(f"invalid PXE boot handoff: {exc}") from exc
     if request.mode == "interactive":
-        # An explicit interactive PXE selection must never inherit a currently
-        # published answer. Only generic ISO boots (no PXE mode argument) use
-        # DHCP option 224 for unattended discovery.
-        if "feclora.pxe_mode=interactive" in command_line.split():
-            return None
-        dhcp_url = dhcp_url_provider()
-        if dhcp_url is None:
-            return None
-        try:
-            request = parse_dhcp_answer_url(dhcp_url)
-        except PXEBootRequestError as exc:
-            raise PXEAnswerClientError(f"invalid Feclora DHCP answer URL: {exc}") from exc
+        # A generic ISO or explicitly interactive PXE boot always enters the
+        # normal Live session. DHCP option 224 is not an implicit restore order.
+        return None
     if not request.answer_url:
         raise PXEAnswerClientError("unattended Live boot has no answer URL")
     raw = downloader(request.answer_url)
@@ -194,10 +185,16 @@ def fetch_live_pxe_answer(
             item.lower() for item in answer.get("authorized_clients", [])
         }:
             raise PXEAnswerClientError("this Live Client MAC is not authorized by the shared DeploymentJob")
-        if not request.server_address:
-            raise PXEAnswerClientError("shared answer URL does not identify its Server address")
+        coordinator_address = answer.get("coordinator_address")
+        coordinator_port = answer.get("coordinator_port")
+        if (not isinstance(coordinator_address, str)
+                or isinstance(coordinator_port, bool)
+                or not isinstance(coordinator_port, int)
+                or not 1024 <= coordinator_port <= 65535):
+            raise PXEAnswerClientError("shared DeploymentJob does not contain a valid coordinator address and port")
         answer["_client_mac"] = client_mac.lower()
-        answer["_server_address"] = request.server_address
+        answer["_server_address"] = coordinator_address
+        answer["_server_port"] = coordinator_port
     _publish_runtime_answer(raw, destination)
     return answer
 
@@ -526,6 +523,9 @@ def _start_shared_deployment_job(
     if not isinstance(job_id, str) or not isinstance(host, str) or not host:
         raise PXEAnswerClientError("shared PXE DeploymentJob is missing its job ID or Server address")
     config = load_client_runtime_config("/etc/feclora/deployment-client.json")
+    port = answer.get("_server_port", answer.get("coordinator_port"))
+    if isinstance(port, bool) or not isinstance(port, int) or not 1024 <= port <= 65535:
+        raise PXEAnswerClientError("shared DeploymentJob has no valid coordinator control port")
     request_directory = Path(request_directory)
     try:
         request_directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -538,7 +538,7 @@ def _start_shared_deployment_job(
             "schema_version": 1,
             "job_id": job_id,
             "host": host,
-            "port": config.port,
+            "port": port,
             "device_path": None,
             "confirmation": None,
             "compression": "none",
