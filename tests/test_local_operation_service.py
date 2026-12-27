@@ -10,6 +10,14 @@ from feclora.storage.local_operation_service import _ProgressForwarder, _cancel_
 
 
 class LocalOperationWorkerTests(unittest.TestCase):
+    def test_retired_profile_id_is_not_persisted_in_operation_results(self):
+        result = _safe_operation_result("restore_disk", {
+            "profile_id": "retired-local-profile",
+            "image_id": "daily",
+        })
+        self.assertNotIn("profile_id", result)
+        self.assertEqual(result["image_id"], "daily")
+
     def test_batch_clone_result_preserves_only_bounded_per_target_fields(self):
         result = _safe_operation_result("clone_disk_batch", {
             "source": "/dev/sda",
