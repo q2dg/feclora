@@ -25,6 +25,34 @@ directly in interactive mode; it does not display a menu or launch a restore.
 The answer-file handoff described below is a separate, explicitly configured
 unattended path.
 
+## Selecting interactive or unattended PXE for a client
+
+The normal DHCP/iPXE boot file is `boot.ipxe`. It starts the ordinary Live
+session with `feclora.pxe_mode=interactive`; it never discovers a job from
+DHCP option 224. Publishing an answer does not silently change that default.
+
+When a PXE DeploymentJob is published with `boot_method: "pxe"`, the backend
+also publishes the job-scoped unattended iPXE entry and returns its URL as
+`boot_script_url`. The GTK publication result displays this URL. It points to
+`unattended-answer.ipxe`, which asks the Server to admit the iPXE client's
+reported MAC and then chains the job-specific boot script. That script passes
+the job UUID, client MAC and answer URL to the Live kernel command line.
+
+To make only the intended Clients unattended, configure the DHCP boot-file
+selection (DHCP option 67 / boot filename) by MAC reservation so that those
+Clients receive the published `boot_script_url`. Keep all other Clients on
+the normal `boot.ipxe` URL. An iPXE client can alternatively chain the
+published URL from its own startup script. Do not assign the unattended entry
+globally unless every PXE client in that boot domain is meant to join this
+deployment.
+
+The generated Feclora dnsmasq profile currently advertises the same normal
+`boot.ipxe` URL to every iPXE client; it does not yet generate per-MAC
+unattended boot-file rules. Therefore per-client automatic selection requires
+a MAC-specific rule in the authoritative DHCP service or a client-side iPXE
+chain. In ProxyDHCP mode, this selection belongs to the authoritative DHCP
+service. If no such rule/chain is configured, the client remains interactive.
+
 ## Shared unattended answer for ISO and PXE Live
 
 Unattended execution uses one schema-v1 DeploymentJob JSON, but boot admission is explicit: PXE unattended mode receives a job-scoped URL through the iPXE kernel handoff; generic ISO/USB boots remain interactive and never infer a restore from DHCP. A local answer-file selection from the Restore workflow is a separate explicit operator action. `boot_method` describes how Live started; restore image delivery may use unicast or multicast. One restore job may authorize multiple Clients and carries a stable target binding for each.
