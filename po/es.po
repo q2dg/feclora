@@ -3502,3 +3502,97 @@ msgstr "Entrega una frase simétrica de un solo uso a un cliente PXE autenticado
 #. English source: Checking for a pending symmetric passphrase request…
 msgid "querying_age_passphrase"
 msgstr "Comprobando si hay una solicitud de frase simétrica pendiente…"
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source"
+msgstr "Fichero de respuestas local"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source_description"
+msgstr "Selecciona una partición que contenga el JSON DeploymentJob compartido. Solo se monta en lectura durante esta selección."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_no_partitions"
+msgstr "No se han detectado particiones. Las demás opciones de restauración siguen disponibles."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_partition"
+msgstr "Partición"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_status"
+msgstr "Estado del fichero de respuestas"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_select_partition"
+msgstr "Selecciona una partición para buscar el fichero de respuestas compartido."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_file"
+msgstr "Buscar fichero de respuestas"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_action"
+msgstr "Elegir fichero de respuestas"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mounting"
+msgstr "Montando la partición seleccionada en solo lectura…"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mount_invalid"
+msgstr "La respuesta del montaje de la partición no es válida."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_title"
+msgstr "Seleccionar fichero de respuestas DeploymentJob"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_json_files"
+msgstr "Ficheros JSON"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_file_path_invalid"
+msgstr "El fichero seleccionado no tiene una ruta local."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_validating"
+msgstr "Validando respuestas y uniéndose al despliegue compartido…"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_joined"
+msgstr "Se ha unido al DeploymentJob compartido {job_id}."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_cancelled"
+msgstr "Selección cancelada; Feclora ha liberado los montajes creados por ella."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_error"
+msgstr "No se ha podido usar el fichero de respuestas:"
+
+
+#: feclora/gui_gtk.py
+msgid "open"
+msgstr "Abrir"
+
+
+#: feclora/gui_gtk.py
+msgid "cancel"
+msgstr "Cancelar"
