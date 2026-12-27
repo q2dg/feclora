@@ -9,12 +9,16 @@
 This document describes the current shared remote DeploymentJob answer path.
 Unattended restoration is driven exclusively by an answer file served from the configured HTTP server. Feclora does not store local restore profiles.
 
-The target UX is one **Answer file URL** choice inside Restore, available for
-every restore scope. The answer contract must express either one local target
-or a MAC-to-stable-target map for remote Clients, plus image/repository,
-disk-versus-partition scope, boot method (Live/ISO or PXE) and explicit
-automatic-start authorization. Keep credentials and age passphrases out of
-the document. The PXE answer endpoint remains plain HTTP by design.
+Restore offers two explicit ways to join a shared deployment: download its
+answer over the configured HTTP endpoint, or select the same JSON answer from
+a local partition. For the local path, the operator chooses a detected
+partition, Feclora mounts it read-only with nosuid,nodev,noexec only when it
+was not already mounted, and opens a file chooser at that mountpoint. Cancelling
+releases only a mount created by this selection; a pre-existing mount is never
+unmounted. Invalid answer files do not start a Client job and can be replaced
+by another selection. No local restore profiles are stored. Keep credentials
+and age passphrases out of the document. The PXE answer endpoint remains plain
+HTTP by design.
 
 ## One Live system, one restore path
 
@@ -70,7 +74,10 @@ engines and their post-write verification are shared.
 The PXE iPXE handoff passes its job-scoped answer URL directly to the Live
 service. A generic ISO boot never discovers an answer from DHCP and remains in
 the normal interactive Feclora session; selecting a local answer file is an
-explicit operator action in the Restore workflow.
+explicit operator action in the Restore workflow. Both sources validate the
+same shared DeploymentJob contract and use the coordinator address and port
+embedded in that JSON, so the USB path does not require the operator to enter
+network coordinates.
 
 ## Caddy answer URL
 
