@@ -2460,6 +2460,33 @@ class FecloraGTK:
         self.image_listing.set_wrap(True)
         result_group.add(self.image_listing)
 
+        self.image_wizard_status = Gtk.Label(label="", xalign=0)
+        self.image_wizard_status.set_wrap(True)
+        self.page_body.append(self.image_wizard_status)
+        image_wizard_navigation = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        self.page_body.append(image_wizard_navigation)
+        self.image_wizard_back = Gtk.Button(label=self.tr("remote_job_wizard_back"))
+        self.image_wizard_back.connect(
+            "clicked", lambda _button: self._set_image_wizard_step(self.image_wizard.step - 1)
+        )
+        image_wizard_navigation.append(self.image_wizard_back)
+        self.image_wizard_next = Gtk.Button(label=self.tr("remote_job_wizard_next"))
+        self.image_wizard_next.add_css_class("suggested-action")
+        self.image_wizard_next.connect("clicked", self._advance_image_wizard)
+        image_wizard_navigation.append(self.image_wizard_next)
+        self.image_wizard = ProgressiveWizard(
+            {
+                "catalog": catalog_group,
+                "inspect": inspect_group,
+                "browse": browse_group,
+                "extract": extraction_group,
+                "result": result_group,
+            },
+            self.image_wizard_status, self.image_wizard_back,
+            self.image_wizard_next, self.tr,
+        )
+        self._set_image_wizard_step(0)
+
         self.image_select.connect("notify::selected", self._image_selection_changed)
         self.image_partition.connect("notify::selected", self._image_partition_changed)
         self._image_local_repositories = None
@@ -2492,6 +2519,30 @@ class FecloraGTK:
             self.image_cancel.set_sensitive(True)
             self.image_result.set_text(self.tr("image_recover_tracking_prefix") + pending_operation_id + "…")
             self._poll_image_extraction(pending_operation_id, page_generation, window_generation)
+
+    def _set_image_wizard_step(self, step: int) -> None:
+        self.image_wizard.configure(
+            (("catalog",), ("inspect",), ("browse", "result"), ("extract", "result")),
+            step=step,
+        )
+
+    def _validate_image_wizard_step(self) -> str | None:
+        if self.image_wizard.step == 0:
+            return None if self._selected_image() else self.tr("image_select_image")
+        if self.image_wizard.step == 1:
+            try:
+                self._selected_image_partition()
+            except ValueError as error:
+                return str(error)
+        elif self.image_wizard.step == 2:
+            if not self.image_session_id:
+                return self.tr("image_browse_directory")
+            if not self.image_download_path.get_text().strip():
+                return self.tr("image_file_path_hint")
+        return None
+
+    def _advance_image_wizard(self, _button: Gtk.Button) -> None:
+        self.image_wizard.advance(self._validate_image_wizard_step)
 
     def _populate_image_local_repositories(self, result: dict[str, Any]) -> None:
         self._image_local_repositories = [
