@@ -13,7 +13,7 @@ Keep the existing GTK4/libadwaita application on tty1 and its privileged API bou
 
 The first screen is always **Interface language and keyboard layout**. Only after both choices are applied may the operator enter the home screen. Preserve the current ephemeral session preference and controlled Weston restart behavior.
 
-Prefer progressive disclosure over a single very long form. A single-page form makes conditional fields, dangerous destinations and multi-node selections difficult to understand. Use a short stepper with Back/Continue, a persistent operation summary, and a final review. Hide irrelevant steps rather than presenting empty forms.
+Prefer progressive disclosure over a single very long form. A single-page form makes conditional fields, dangerous destinations and multi-node selections difficult to understand. All operator itineraries use the same GTK `ProgressiveWizard` controller (`feclora/workflow_wizard.py`) for stage visibility, Back/Continue state and step counters. Each task supplies only its relevant groups and retains its existing domain-specific validation and API actions. Hide irrelevant steps rather than presenting empty forms.
 
 ## Primary navigation
 
@@ -24,7 +24,7 @@ Home exposes four primary tasks:
 3. **Restore image** — local or remote repository, one or multiple targets, interactive or unattended.
 4. **Recover files** — browse an image read-only and extract selected files/directories.
 
-The home screen has no persistent sidebar or page selector. It presents exactly four large task cards. A contextual Home button appears in the header only after entering a workflow; secondary inventory, repository, remote-job and deployment controls remain inside the relevant task flow rather than becoming permanent navigation.
+The home screen has no persistent sidebar or page selector. It presents exactly four large task cards. A contextual Home button appears in the header only after entering a workflow. Clone and Restore expose the corresponding Live-to-Live route from the same operation-selection step; remote job definition, Client admission and PXE controls remain contextual to that route. File recovery has its own task-specific stages but uses the same shared stepper. Secondary inventory, repository and deployment controls do not become permanent navigation.
 
 ## Shared wizard model
 
@@ -130,7 +130,7 @@ Require a typed confirmation bound to the exact target identity for destructive 
 10. Execution dashboard with per-device progress.
 11. Image browser and selected-file extraction.
 
-The final implementation should keep one shared stepper and reusable selectors rather than adding a separate bespoke wizard for every item in the request.
+The implementation uses one shared stepper controller with task-specific stage definitions and the existing shared device/repository/remote-node helpers. Do not create a separate navigation engine or execution backend for each itinerary.
 
 ## TTY access
 
@@ -139,7 +139,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 ## Implementation order
 
 1. **Done:** configure tty2 through Fedora's kmsconvt service as the sole root maintenance console and add static boot configuration tests; validate actual tty login behavior in a booted ISO.
-2. **Partially done:** the four-card home screen and contextual Home action are implemented. Refactor the GTK Operations page from its current all-fields-in-one-page form into a task-oriented stepper, keeping existing API actions and operation IDs.
+2. **Done — shared progressive stepper integrated:** the GTK Operations, Remote jobs and image-recovery flows now use the same `ProgressiveWizard` controller for stage navigation and visibility. Local Clone/Create image/Restore retain their existing operation IDs and API actions; Clone and Restore can launch the appropriate Live-to-Live route; file recovery progresses through repository/image, inspection/partition, browsing/file selection and extraction. The local, remote and recovery forms remain task-specific views, not duplicate execution engines.
 3. **Done:** integrate the symmetric age passphrase handoff across disk/partition, LVM, Stratis and Btrfs capture/restore, verification and file browsing/extraction. Keep recipient-based encryption unsupported.
 4. **Partially done:** contextual Server/PXE administration, including answer publication and revocation, is integrated from Remote jobs. Guided bounded connection/write checks for remote repositories remain to be completed and validated.
 5. Complete local-partition repository selection/mounting.

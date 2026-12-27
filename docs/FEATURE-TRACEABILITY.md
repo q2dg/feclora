@@ -25,6 +25,7 @@ because an implementation description exists.
 | F14 | GTK server and PXE administration localization | `feclora/ui_catalog.py`, `feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_ui_catalog.py` | Review all PXE/server workflows in the 25 shipped UI locales; execute DHCP/PXE only on an isolated test network |
 | F15 | GTK stale asynchronous callback protection | `feclora/gui_gtk.py` | `tests/test_gtk_frontend.py`, `tests/test_gtk_api.py` | Interactive review under rapid page switching, API delay and cancellation on the appliance |
 | F16 | Shared PXE/DeploymentJob schema contract and generated input invariants | `feclora/network/pxe_answer.py`, `feclora/deployment/job.py`, `feclora/storage/image_manifest.py`, `feclora/storage/partition_layout.py` | `tests/test_cross_component_contracts.py` | Verify schema compatibility against the built Live client and isolated PXE network; exercise generated disk-layout cases on disposable media only |
+| F17 | Shared progressive GTK workflow navigation across local operations, remote deployment and image recovery | `feclora/workflow_wizard.py`, `feclora/gui_gtk.py` | `tests/test_workflow_wizard.py`, `tests/test_gtk_frontend.py` | Interactive review of Back/Continue, conditional stages, validation gates, asynchronous image browsing and remote Clone/Restore entry points in the Live compositor |
 
 ## Status vocabulary
 
