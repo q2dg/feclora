@@ -209,7 +209,6 @@ class PXEAnswerAPITests(unittest.TestCase):
         import os
         from pathlib import Path
         from types import SimpleNamespace
-        from unittest.mock import Mock
 
         class FakeS3Manager:
             def list(self):
