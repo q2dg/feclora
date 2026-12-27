@@ -105,7 +105,7 @@ class DiskBundleCaptureTests(unittest.TestCase):
 
             partition_artifact = next(item for item in manifest.artifacts if item.role == "partition-image")
             self.assertEqual(partition_artifact.format, "raw")
-            self.assertEqual(partition_artifact.partition_id, "p1")
+            self.assertEqual(partition_artifact.partition_id, "1")
             self.assertTrue(os.path.isfile(os.path.join(repository, "raw-fallback.manifest.json")))
 
     def test_disk_without_partition_table_falls_back_to_complete_raw_capture(self):
