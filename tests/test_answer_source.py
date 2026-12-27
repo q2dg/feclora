@@ -135,6 +135,9 @@ class AnswerSourceMountTests(unittest.TestCase):
                 "feclora.deployment.runtime_config.load_client_runtime_config",
                 return_value=SimpleNamespace(mac_address=mac),
             ), patch(
+                "feclora.storage.answer_source.subprocess.run",
+                return_value=SimpleNamespace(stdout="/dev/sdb1\\n"),
+            ), patch(
                 "feclora.network.pxe_answer_client._start_shared_deployment_job",
                 return_value="feclora-client@job.service",
             ) as start:
@@ -164,6 +167,9 @@ class AnswerSourceMountTests(unittest.TestCase):
             with patch("feclora.network.pxe_answer.parse_pxe_answer", return_value=answer), patch(
                 "feclora.deployment.runtime_config.load_client_runtime_config",
                 return_value=SimpleNamespace(mac_address="52:54:00:00:00:02"),
+            ), patch(
+                "feclora.storage.answer_source.subprocess.run",
+                return_value=SimpleNamespace(stdout="/dev/sdb1\\n"),
             ), patch("feclora.network.pxe_answer_client._start_shared_deployment_job") as start:
                 with self.assertRaisesRegex(source.AnswerSourceError, "not authorized"):
                     source.join_local_answer(str(answer_path), token)
