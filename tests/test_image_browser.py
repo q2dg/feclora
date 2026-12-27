@@ -54,7 +54,10 @@ class FakeGuestFS:
         return ["docs", "hello.txt", "link"] if path == "/" else ["nested.txt"]
 
     def download(self, path, destination):
-        Path(destination).write_bytes(\n            self.download_payload if self.download_actual_payload is None\n            else self.download_actual_payload\n        )
+        Path(destination).write_bytes(
+            self.download_payload if self.download_actual_payload is None
+            else self.download_actual_payload
+        )
 
     def shutdown(self):
         pass
