@@ -50,6 +50,29 @@ This table describes existing implementation, not hardware acceptance. A GTK
 control is enabled only where the corresponding API/backend contract exists;
 missing combinations must remain unavailable until implemented and tested.
 
+## Screen sequence and interaction model
+
+The Live application is a fullscreen, undecorated kiosk window: no minimize,
+maximize or close controls. Closing the window is not an operator action.
+
+1. **Language and keyboard:** always the first screen. One Continue action applies both choices and restarts the graphical session.
+2. **Main task chooser:** exactly four equally prominent actions: Clone, Create image, Restore image and Extract files from image.
+3. **Operation-specific assistant:** ask the minimum required choices progressively; do not expose unrelated server, repository or system administration pages.
+4. **Network preflight:** insert only when a remote node, remote repository or PXE endpoint is involved. Each Live node configures its own connection.
+5. **Review:** summarize source, destination, topology, format, encryption, boot mode and destructive effect. Require exact confirmation before writes.
+6. **Execution:** one progress/result screen, with independent per-target status for batch or multi-node operations.
+
+The four task families should branch as follows:
+
+- **Clone:** partition or disk → local or Live-to-Live → source → one or multiple local targets / one remote peer → network preflight when remote → review → copy.
+- **Create image:** partition or disk → source → local partition-backed repository or remote SSH/NFS/SMB repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify.
+- **Restore image:** local or remote source repository → partition or disk image → local target / one Live node / multiple Live nodes → Live or PXE boot for remote targets → interactive or unattended answer-file mode → network preflight when required → per-target review → restore.
+- **Extract files:** local or remote repository → image → partition → read-only browser → selected files → local extraction destination.
+
+For static IPv4, use address and CIDR prefix (equivalent to a subnet mask),
+gateway and DNS. Keep DHCP as the default. Do not show the network stage for
+purely local operations.
+
 ## Shared assistant
 
 ### Step 0 — Language and keyboard
@@ -184,10 +207,14 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 ## Unattended restore security contract
 
 - Accept an HTTP answer-file URL for PXE restore, not arbitrary shell commands. The PXE HTTP service deliberately does not offer HTTPS or TLS client authentication.
-- Validate the response schema, version, expiry and operation binding before
-  presenting the job as eligible.
+- Validate the shared schema version, job UUID, operation, repository ID,
+  authorized Client MAC and stable target binding before starting.
 - Bind the answer file to the intended image, target identity and operation.
-- The Feclora PXE answer endpoint is deliberately plain HTTP, without TLS or client authentication. Do not describe the answer download as authenticated. Treat the configured network as trusted; retain schema validation, job scoping, expiry/replay checks, explicit automatic-start policy and per-client stable target binding. The later deployment control/data path has its own documented behavior.
+- The Feclora PXE answer endpoint is deliberately plain HTTP, without TLS or
+  client authentication. Do not describe the answer download as authenticated.
+  Treat the configured network as trusted; retain job-scoped publication,
+  local duplicate-job rejection, explicit automatic-start policy and per-client
+  stable target binding. Do not claim that the current schema has an expiry field.
 - Do not embed private age identities or reusable secrets in the answer file.
 - Keep an auditable record of the answer-file identifier, digest and decision.
 - If the current backend cannot enforce a property, the UI must not claim it does.
