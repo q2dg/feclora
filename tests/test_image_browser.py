@@ -22,6 +22,7 @@ class FakeGuestFS:
         self.mounted = None
         self.closed = False
         self.download_payload = b"hello"
+        self.download_actual_payload = None
         self.download_chunks = []
 
     def add_drive_opts(self, path, **kwargs):
@@ -53,7 +54,7 @@ class FakeGuestFS:
         return ["docs", "hello.txt", "link"] if path == "/" else ["nested.txt"]
 
     def download(self, path, destination):
-        Path(destination).write_bytes(self.download_payload)
+        Path(destination).write_bytes(\n            self.download_payload if self.download_actual_payload is None\n            else self.download_actual_payload\n        )
 
     def shutdown(self):
         pass
@@ -86,9 +87,10 @@ class ImageBrowserTests(unittest.TestCase):
         self.image_path = self.repository / "prepared.raw"
         self.image_path.write_bytes(b"image")
 
-    def _browse(self, *, path="/", download=False, session_id=None, expected_partition_selector=None, download_payload=b"hello"):
+    def _browse(self, *, path="/", download=False, session_id=None, expected_partition_selector=None, download_payload=b"hello", download_actual_payload=None):
         fake = FakeGuestFS()
         fake.download_payload = download_payload
+        fake.download_actual_payload = download_actual_payload
         module = types.ModuleType("guestfs")
         module.GuestFS = lambda **kwargs: fake
         with patch.dict(sys.modules, {"guestfs": module}), patch(
@@ -179,6 +181,13 @@ class ImageBrowserTests(unittest.TestCase):
         self.assertNotIn("content_base64", result)
         self.assertEqual(b"".join(guest.download_chunks), payload)
         self.assertTrue(all(0 < len(chunk) <= 64 * 1024 for chunk in guest.download_chunks))
+
+    def test_rejects_a_download_whose_size_differs_from_guest_metadata(self):
+        with self.assertRaisesRegex(image_browser.ImageBrowserError, "size changed"):
+            self._browse(
+                path="/hello.txt", download=True,
+                download_payload=b"hello", download_actual_payload=b"shorter",
+            )
 
     def test_refuses_symlink_traversal(self):
         with self.assertRaisesRegex(image_browser.ImageBrowserError, "symbolic links"):
