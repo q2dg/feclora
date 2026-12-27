@@ -187,9 +187,9 @@ image repository. The destination writer requires the exact typed
 captured physical-device identity, immediate pre-write checks and full
 read-back SHA-256 verification.
 
-This is a local restore operation, not an unattended restore-profile mode.
-Restore profiles remain preserve-layout only. The source disk is never a
-write target and the original repository artifact is not modified. The
+This is a local, operator-confirmed restore operation. Feclora has no local
+restore-profile mechanism. The source disk is never a write target and the
+original repository artifact is not modified. The
 operation is not a dry-run preview: once the operator submits the exact
 confirmation, the durable worker proceeds to the destructive write after all
 preflight gates succeed. Unsupported or inconsistent layouts fail closed.
