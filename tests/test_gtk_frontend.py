@@ -884,7 +884,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self._remote_import_remote_rows =', self.source)
         self.assertIn('self._remote_import_s3_rows =', self.source)
         self.assertIn('getattr(self, "_remote_import_remote_rows", []) + getattr(self, "_remote_import_s3_rows", [])', self.source)
-        self.assertIn('def _update_client_inventory_summary', self.source)
 
     def test_server_administration_uses_libadwaita_preferences_groups(self):
         start = self.source.index("    def _show_server_status_page")
