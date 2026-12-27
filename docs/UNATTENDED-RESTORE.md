@@ -7,10 +7,7 @@
 ## Scope boundary: local unattended restore
 
 This document describes the current shared remote DeploymentJob answer path.
-The backend also contains a separate single-use RestoreProfile executor for
-local disk and partition restore, but it is not exposed by the GTK Restore
-assistant and is not the same HTTP answer-file workflow. Do not describe local
-unattended restore as complete in the operator UI.
+Unattended restoration is driven exclusively by an answer file served from the configured HTTP server. Feclora does not store local restore profiles.
 
 The target UX is one **Answer file URL** choice inside Restore, available for
 every restore scope. The answer contract must express either one local target
