@@ -327,6 +327,17 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.capture_wizard.advance()', advance)
         self.assertIn('ProgressiveWizard(', operations_page)
 
+    def test_local_clone_and_restore_offer_the_remote_live_workflow(self):
+        page = ast.get_source_segment(self.source, self.methods["_select_page"])
+        open_remote = ast.get_source_segment(self.source, self.methods["_open_remote_clone_workflow"])
+        family = ast.get_source_segment(self.source, self.methods["_capture_family_changed"])
+        self.assertIn('self.remote_clone_action.set_visible(remote_available)', family)
+        self.assertIn('family.family_id in {"clone", "restore"}', family)
+        self.assertIn('self.tr("remote_job_form_restore")', family)
+        self.assertIn('operation.set_selected(0 if family == "restore" else 2)', open_remote)
+        self.assertIn('self._select_page(None, "remote-jobs")', open_remote)
+        self.assertIn('self.remote_clone_button.connect("clicked", self._open_remote_clone_workflow)', page)
+
     def test_operation_form_displays_contextual_workflow_guidance(self):
         operations_page = ast.get_source_segment(self.source, self.methods["_select_page"])
         mode = ast.get_source_segment(self.source, self.methods["_capture_mode_changed"])
