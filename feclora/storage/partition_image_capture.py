@@ -155,6 +155,8 @@ def capture_partition_image(
                 source_safety_check=source_safety_check, expected_size_bytes=size,
                 effective_uid=effective_uid, progress_callback=progress_callback,
             )
+        except CaptureCancelled:
+            raise
         except CaptureError as partclone_error:
             # Unsupported filesystems are planned as RAW by capture.py. This
             # second path covers a Partclone executable that fails at runtime.
