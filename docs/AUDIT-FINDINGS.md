@@ -2,13 +2,13 @@
 
 This document records repository-audit observations that should survive beyond an individual chat or review session. It is an engineering work log, not a security certification, release approval, or claim that every execution path has been exhaustively audited.
 
-- **AUD-2026-031 — Image-file extraction is memory- and size-bounded by a 16 MiB base64 API response.** `browse_image(download=true)` materializes the extracted file in a privileged cache, reads it fully into memory, base64-encodes it into one JSON response, and GTK decodes the complete payload before writing it automatically to `~/Downloads`. This rejects larger files and causes multiple full-size copies in memory; the UI has no destination chooser. **Status: open.** Replace the payload with a bounded streaming/staging protocol, choose a local destination before extraction, and publish via a same-directory temporary file plus atomic rename. Preserve the read-only guest mount, regular-file-only policy, no-symlink traversal, size consistency checks and safe ownership/modes. Do not merely raise the 16 MiB limit.
+- **AUD-2026-031 — Image-file extraction previously used a 16 MiB base64 response.** The original path materialized the complete file in memory, encoded it into one JSON response, and saved it automatically to `~/Downloads`. The implementation is now committed to `main`: the privileged process reads its staged file in 64 KiB chunks and emits bounded download events; GTK asks for a local destination first, writes to a mode-0600 temporary file in that destination directory, verifies the final byte count, fsyncs the file, and publishes it with `os.replace`. The read-only guest mount, regular-file-only policy, and no-symlink traversal remain in place. A regression test covers a file larger than 16 MiB and another covers a size mismatch. **Status: open pending execution of the test suite and GTK runtime verification.**
 
 ## Current baseline
 
 - **Branch:** `main`
-- **Reviewed source baseline:** [`032ff1148ac0bc16ac685bade9863c56b443556a`](https://github.com/q2dg/feclora/commit/032ff1148ac0bc16ac685bade9863c56b443556a)
-- **Review date:** 2026-12-26
+- **Reviewed source baseline:** [`d07de892cbaaa17831216ea047e7b30751fa514d`](https://github.com/q2dg/feclora/commit/032ff1148ac0bc16ac685bade9863c56b443556a)
+- **Review date:** 2026-12-27
 - **Prior confirmed findings:** twenty-three earlier documentation, integration, translation and GTK workflow defects have corrections committed directly to `main`. This pass added one fixed network/UI integration defect and corrected stale published documentation; two functional/UI findings and one GTK cleanup finding remain open below.
 - **Open runtime safety defects:** none confirmed in the inspected paths. The open age-encryption and PXE items are functional/UX gaps, not evidence of an unintended TLS or HTTP security regression. This is not a claim of exhaustive formal verification.
 
