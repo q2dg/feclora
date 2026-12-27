@@ -231,10 +231,11 @@ def unmount_answer_partition(mount_token: str) -> dict[str, Any]:
     if record.get("owned") is True:
         try:
             verified = subprocess.run(
-                ["/usr/bin/findmnt", "-n", "-o", "SOURCE", "--target", str(mountpoint)],
+                ["/usr/bin/findmnt", "-n", "-o", "SOURCE", "--mountpoint", str(mountpoint)],
                 stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True, timeout=5,
             )
-            if os.path.realpath(verified.stdout.strip()) != os.path.realpath(record["device"]):
+            source = verified.stdout.strip().split("[", 1)[0]
+            if not source or os.path.realpath(source) != os.path.realpath(record["device"]):
                 raise AnswerSourceError("refusing to unmount: mount source no longer matches the registered partition")
             subprocess.run(["/usr/bin/umount", str(mountpoint)], stdin=subprocess.DEVNULL,
                            capture_output=True, text=True, check=True, timeout=15)
