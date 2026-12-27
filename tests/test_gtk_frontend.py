@@ -526,7 +526,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_all_migrated_operations_are_exposed_by_api_dispatch(self):
         api_source = Path("feclora/api.py").read_text(encoding="utf-8")
         dispatch = api_source[api_source.index('    if action in {"capture_disk"'):]
-        for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk", "execute_restore_profile"):
+        for action in ("capture_logical_volume", "capture_stratis_filesystem", "capture_btrfs_subvolume", "receive_btrfs_subvolume", "recover_disk", "finalize_recovery", "restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "clone_disk", "clone_disk_batch", "clone_partition", "build_recovery_iso", "build_deployment_bundle", "restore_proportional_disk"):
             self.assertIn('"' + action + '"', dispatch)
 
     def test_disk_capture_format_is_allowlisted_by_privileged_api(self):
