@@ -3514,3 +3514,97 @@ msgstr ""
 #. English source: This workflow is not available in the current operation catalogue.
 msgid "workflow_unavailable"
 msgstr ""
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source_description"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_no_partitions"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_partition"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_status"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_select_partition"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_file"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_action"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mounting"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mount_invalid"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_title"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_json_files"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_file_path_invalid"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_validating"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_joined"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_cancelled"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_error"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "open"
+msgstr ""
+
+
+#: feclora/gui_gtk.py
+msgid "cancel"
+msgstr ""
