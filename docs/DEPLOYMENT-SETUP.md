@@ -25,8 +25,7 @@ must remain root-owned and mode 0700. The Server creates
 configuration. Do not copy its CA private key to a Client.
 
 The JSON configuration files must be root-owned regular files with mode 0600.
-The CA certificate, Server certificate and Server private key must be root-owned regular files. The Server private key must have no group/other permissions. If optional age encryption is enabled, its identity and recipient material
-must be protected with equivalent least-privilege permissions. Symlink paths are rejected.
+The CA certificate, Server certificate and Server private key must be root-owned regular files. The Server private key must have no group/other permissions. Image encryption uses operation-scoped symmetric passphrases; age identities and recipient material are not provisioned in the deployment TLS configuration. Symlink paths are rejected.
 
 For each Client, provision the CA certificate and configure the Server address
 and expected Server certificate identity. Clients do not create, import or
