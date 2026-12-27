@@ -10,6 +10,7 @@ import gettext
 import json
 import os
 import stat
+import tempfile
 import uuid
 from pathlib import Path
 from typing import Any
@@ -4659,10 +4660,13 @@ class FecloraGTK:
         index = self.image_select.get_selected()
         return self.image_catalog[index] if index < len(getattr(self, "image_catalog", [])) else None
 
-    def _submit_image_request(self, action: str, params: dict[str, Any], *, on_success: Any, on_error: Any) -> None:
+    def _submit_image_request(
+        self, action: str, params: dict[str, Any], *, on_success: Any,
+        on_error: Any, on_event: Any = None,
+    ) -> None:
         passphrase = self.image_passphrase.get_text() if hasattr(self, "image_passphrase") else ""
         if not passphrase:
-            self.api.submit(action, params, on_success=on_success, on_error=on_error)
+            self.api.submit(action, params, on_success=on_success, on_error=on_error, on_event=on_event)
             return
         operation_id = str(uuid.uuid4())
         self.image_passphrase.set_text("")
@@ -4671,7 +4675,7 @@ class FecloraGTK:
             {"operation_id": operation_id, "passphrase": passphrase},
             on_success=lambda _result: self.api.submit(
                 action, {**params, "passphrase_operation_id": operation_id},
-                on_success=on_success, on_error=on_error,
+                on_success=on_success, on_error=on_error, on_event=on_event,
             ),
             on_error=on_error,
         )
@@ -4927,6 +4931,7 @@ class FecloraGTK:
         except ValueError as exc:
             self.image_result.set_text(str(exc))
             return
+
         self._image_download_generation = getattr(self, "_image_download_generation", 0) + 1
         download_generation = self._image_download_generation
         page_generation = self._image_page_generation
@@ -4934,11 +4939,123 @@ class FecloraGTK:
         catalog_generation = self._image_catalog_generation
         image_id = (self._selected_image() or {}).get("image_id")
         repository_id = self._image_repository_id()
-        self._submit_image_request(
-            "browse_image", params,
-            on_success=lambda result: self._save_image_download(result, page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id),
-            on_error=lambda error: self._image_download_failed(error, page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id),
+        chooser = Gtk.FileChooserNative.new(
+            self.tr("image_download"), self.application.get_active_window(),
+            Gtk.FileChooserAction.SAVE, "Save", "Cancel",
         )
+        chooser.set_current_name(Path(path).name or "image-file")
+
+        def selected(dialog: Gtk.FileChooserNative, response: int) -> None:
+            if response != Gtk.ResponseType.ACCEPT:
+                dialog.destroy()
+                return
+            file = dialog.get_file()
+            destination_text = file.get_path() if file is not None else None
+            dialog.destroy()
+            if not destination_text:
+                self._image_download_failed(
+                    OSError("the selected destination is not a local file"),
+                    page_generation, window_generation, catalog_generation,
+                    download_generation, image_id, repository_id,
+                )
+                return
+            destination = Path(destination_text)
+            try:
+                if not destination.parent.is_dir():
+                    raise OSError("the destination directory does not exist")
+                descriptor, temporary_name = tempfile.mkstemp(
+                    prefix=f".{destination.name}.", suffix=".part",
+                    dir=destination.parent,
+                )
+                stream = os.fdopen(descriptor, "wb")
+            except OSError as error:
+                self._image_download_failed(
+                    error, page_generation, window_generation, catalog_generation,
+                    download_generation, image_id, repository_id,
+                )
+                return
+            transfer = {
+                "destination": destination, "temporary": Path(temporary_name),
+                "stream": stream, "bytes_written": 0, "error": None,
+            }
+
+            def receive(event: dict[str, Any]) -> None:
+                if event.get("event") != "download_chunk" or transfer["error"] is not None:
+                    return
+                try:
+                    chunk = base64.b64decode(event.get("data", ""), validate=True)
+                    transfer["stream"].write(chunk)
+                    transfer["bytes_written"] += len(chunk)
+                except (OSError, ValueError, TypeError) as error:
+                    transfer["error"] = error
+
+            self._submit_image_request(
+                "browse_image", params,
+                on_event=receive,
+                on_success=lambda result: self._save_image_download(
+                    result, page_generation, window_generation, catalog_generation,
+                    download_generation, image_id, repository_id, transfer,
+                ),
+                on_error=lambda error: self._image_download_failed(
+                    error, page_generation, window_generation, catalog_generation,
+                    download_generation, image_id, repository_id, transfer,
+                ),
+            )
+
+        chooser.connect("response", selected)
+        chooser.show()
+
+    def _image_download_failed(
+        self, error: Exception, page_generation: int, window_generation: int,
+        catalog_generation: int, download_generation: int,
+        image_id: str | None, repository_id: str | None,
+        transfer: dict[str, Any] | None = None,
+    ) -> None:
+        if transfer is not None:
+            try:
+                transfer["stream"].close()
+            except OSError:
+                pass
+            transfer["temporary"].unlink(missing_ok=True)
+        self._image_download_errors = getattr(self, "_image_download_errors", [])
+        self._image_download_errors.append(str(error))
+        if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
+            self.image_result.set_text(self.tr("image_download_error_prefix") + str(error))
+
+    def _save_image_download(
+        self, result: dict[str, Any], page_generation: int | None = None,
+        window_generation: int | None = None, catalog_generation: int | None = None,
+        download_generation: int | None = None, image_id: str | None = None,
+        repository_id: str | None = None, transfer: dict[str, Any] | None = None,
+    ) -> None:
+        try:
+            if transfer is None or transfer["error"] is not None:
+                raise OSError(str(transfer["error"]) if transfer else self.tr("image_download_data_invalid"))
+            size = result.get("size_bytes")
+            if isinstance(size, bool) or not isinstance(size, int) or size < 0:
+                raise ValueError(self.tr("image_download_data_invalid"))
+            if transfer["bytes_written"] != size:
+                raise ValueError("downloaded file size does not match the verified source size")
+            transfer["stream"].flush()
+            os.fsync(transfer["stream"].fileno())
+            transfer["stream"].close()
+            destination = transfer["destination"]
+            os.replace(transfer["temporary"], destination)
+            directory_fd = os.open(destination.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+        except (OSError, ValueError) as exc:
+            self._image_download_failed(
+                exc, page_generation, window_generation, catalog_generation,
+                download_generation, image_id, repository_id, transfer,
+            )
+            return
+        self._image_download_results = getattr(self, "_image_download_results", [])
+        self._image_download_results.append(str(destination))
+        if self._image_download_is_current(page_generation, window_generation, catalog_generation, download_generation, image_id, repository_id):
+            self.image_result.set_text(self.tr("image_file_saved_prefix") + str(destination))
 
     def _image_download_is_current(
         self, page_generation: int, window_generation: int, catalog_generation: int,
