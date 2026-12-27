@@ -1315,16 +1315,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.window.connect("close-request"', self.source)
 
 
-    def test_remote_job_and_deployment_histories_use_libadwaita_rows(self):
-        start = self.source.index("    def _history_page")
-        end = self.source.index("    def _show_remote_jobs_page", start)
-        history = self.source[start:end]
-        self.assertIn('title=self.tr("history_query")', history)
-        self.assertIn('summary_row = Adw.ActionRow(title=self.tr("status")', history)
-        self.assertIn('refresh_row.set_activatable_widget(refresh)', history)
-
+    def test_remote_job_configuration_uses_libadwaita_rows(self):
         start = self.source.index("    def _show_remote_jobs_page")
-        end = self.source.index("    def _show_deployments_page", start)
+        end = self.source.index("    def _show_client_jobs_page", start)
         remote = self.source[start:end]
         for key in ("remote_job_definition", "remote_job_import_definition", "remote_job_deployment_service"):
             self.assertIn(f"self.tr('{key}')", remote)
