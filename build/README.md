@@ -176,10 +176,6 @@ still maintainer-run tasks.
   El Torito metadata and publishes a separate ISO to a local or mounted
   filesystem repository. BIOS/UEFI and destructive-media acceptance remain
   operator responsibilities. See [Recovery ISO operator procedure](../docs/RECOVERY-ISO.md).
-- GTK restore profiles create, list and explicitly execute single-use
-  whole-disk restore authorizations from a mounted persistent filesystem
-  repository. Execution requires a typed destructive confirmation, stable
-  WWN/serial identity and read-back verification.
 - The Kickstart and ISO pipeline are source-level build inputs, not a
   validated Live image. ISO generation and boot acceptance remain operator
   tasks.
