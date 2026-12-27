@@ -727,7 +727,7 @@ class FecloraGTK:
                 return
             selected_path = selected_file.get_path()
             if not selected_path:
-                self._local_answer_failed(RuntimeError(self.tr("local_answer_file_path_invalid")))
+                self._local_answer_failed(RuntimeError(self.tr("local_answer_file_path_invalid")), reenable=False)
                 self._show_local_answer_chooser(mountpoint, token, generation)
                 return
             self.capture_answer_status.set_text(self.tr("local_answer_validating"))
@@ -750,7 +750,7 @@ class FecloraGTK:
     def _local_answer_retry(
         self, error: Exception, mountpoint: str, token: str, generation: int,
     ) -> None:
-        self._local_answer_failed(error)
+        self._local_answer_failed(error, reenable=False)
         self._show_local_answer_chooser(mountpoint, token, generation)
 
     def _local_answer_joined(
@@ -759,9 +759,11 @@ class FecloraGTK:
         self.capture_answer_status.set_text(
             self.tr("local_answer_joined").format(job_id=result.get("job_id", ""))
         )
+        self.capture_answer_button.set_sensitive(False)
+        self.capture_start.set_sensitive(False)
         self.api.submit(
             "unmount_answer_partition", {"mount_token": token},
-            on_error=lambda error: self._local_answer_failed(error)
+            on_error=lambda error: self._local_answer_failed(error, reenable=False)
             if generation == self._page_generation else None,
         )
 
@@ -769,11 +771,12 @@ class FecloraGTK:
         self.capture_answer_status.set_text(self.tr("local_answer_cancelled"))
         self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))
 
-    def _local_answer_failed(self, error: Exception) -> None:
+    def _local_answer_failed(self, error: Exception, *, reenable: bool = True) -> None:
         self.capture_answer_status.set_text(
             self.tr("local_answer_error") + " " + str(error)
         )
-        self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))
+        if reenable:
+            self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))
         self.toast_overlay.add_toast(Adw.Toast.new(self.tr("local_answer_error")))
 
     def _inspection_error_identifiers(self, response: dict[str, Any]) -> list[str]:
