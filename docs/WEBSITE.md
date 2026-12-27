@@ -4,7 +4,7 @@ The GitHub Pages presentation source is isolated under `website/` (Jekyll
 configuration, landing page, includes and site CSS). The canonical technical
 documentation remains under `docs/`. The `Documentation site` workflow assembles
 a temporary Jekyll source from `website/` plus the Markdown references and
-shared illustration assets in `docs/`; it does not modify either source tree.
+shared illustration assets in `docs/`; it does not modify either source tree. The landing page presents four task cards: Clone, Create image, Restore image and Extract files from image.
 
 ## Project URL
 
