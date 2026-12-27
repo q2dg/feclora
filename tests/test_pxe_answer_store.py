@@ -18,9 +18,9 @@ from feclora.network.pxe_answer_store import (
 class PXEAnswerStoreTests(unittest.TestCase):
     JOB_ID = "3b241101-e2bb-4255-8caf-4136c566a962"
 
-    def answer(self):
+    def answer(self, job_id=None):
         return json.dumps({
-            "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
+            "schema_version": 1, "job_id": job_id or self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
@@ -73,7 +73,7 @@ class PXEAnswerStoreTests(unittest.TestCase):
                 tmp, self.JOB_ID, self.answer(), address="192.0.2.10",
             )
             current = publish_pxe_answer(
-                tmp, newer_job, self.answer(), address="192.0.2.10",
+                tmp, newer_job, self.answer(newer_job), address="192.0.2.10",
             )
             alias = Path(tmp) / "unattended-answer.json"
             self.assertTrue(os.path.samefile(alias, Path(current["directory"]) / "answer.json"))
@@ -113,7 +113,7 @@ class PXEAnswerStoreTests(unittest.TestCase):
             def publish_new():
                 try:
                     published.update(publish_pxe_answer(
-                        tmp, newer_job, self.answer(), address="192.0.2.10",
+                        tmp, newer_job, self.answer(newer_job), address="192.0.2.10",
                     ))
                 except Exception as exc:
                     errors.append(exc)
@@ -154,7 +154,7 @@ class PXEAnswerStoreTests(unittest.TestCase):
             os.chmod(tmp, 0o755)
             for job_id in (self.JOB_ID, "f47ac10b-58cc-4372-a567-0e02b2c3d480"):
                 publish_pxe_answer(
-                    tmp, job_id, self.answer(), address="192.0.2.10",
+                    tmp, job_id, self.answer(job_id), address="192.0.2.10",
                 )
             self.assertEqual(clear_stale_pxe_answers(tmp), 2)
             self.assertEqual(clear_stale_pxe_answers(tmp), 0)
