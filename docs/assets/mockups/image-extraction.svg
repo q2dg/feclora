@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">Feclora image file extraction mockup</title>
+<desc id="desc">Read-only image browser with partition selection, a list of files and an extraction destination.</desc>
+<rect width="900" height="560" rx="24" fill="#eef3f7"/>
+<rect x="34" y="28" width="832" height="504" rx="18" fill="#fff" stroke="#cbd5e1"/>
+<path d="M52 28h796a18 18 0 0 1 18 18v48H34V46a18 18 0 0 1 18-18z" fill="#172b3a"/>
+<text x="62" y="66" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="bold">FECLORA · EXTRACT FILES FROM IMAGE</text>
+<text x="66" y="132" fill="#172b3a" font-family="Arial,sans-serif" font-size="26" font-weight="bold">Browse image contents (read-only)</text>
+<text x="66" y="160" fill="#526273" font-family="Arial,sans-serif" font-size="16">Image: workstation-backup · Disk image · 256 GB · Verified</text>
+<rect x="66" y="184" width="236" height="250" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="86" y="216" fill="#172b3a" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Partitions</text>
+<rect x="80" y="234" width="208" height="52" rx="7" fill="#e0edff" stroke="#6b9de0"/>
+<text x="96" y="256" fill="#172b3a" font-family="Arial,sans-serif" font-size="15" font-weight="bold">p2 · Linux filesystem</text>
+<text x="96" y="275" fill="#526273" font-family="Arial,sans-serif" font-size="13">120 GB · ext4</text>
+<text x="96" y="318" fill="#172b3a" font-family="Arial,sans-serif" font-size="15">p1 · EFI System</text>
+<text x="96" y="338" fill="#526273" font-family="Arial,sans-serif" font-size="13">512 MB · FAT32</text>
+<text x="96" y="378" fill="#172b3a" font-family="Arial,sans-serif" font-size="15">p3 · Data</text>
+<text x="96" y="398" fill="#526273" font-family="Arial,sans-serif" font-size="13">135 GB · NTFS</text>
+<rect x="322" y="184" width="512" height="250" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="344" y="216" fill="#172b3a" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Files · /home/operator</text>
+<g font-family="Arial,sans-serif" font-size="15" fill="#172b3a">
+<rect x="340" y="232" width="476" height="38" rx="5" fill="#eaf3ff"/><text x="356" y="257">☑  Documents/</text><text x="690" y="257" fill="#526273">Directory</text>
+<text x="356" y="297">☐  Pictures/</text><text x="690" y="297" fill="#526273">Directory</text>
+<text x="356" y="337">☑  report.pdf</text><text x="690" y="337" fill="#526273">2.4 MB</text>
+<text x="356" y="377">☐  notes.txt</text><text x="690" y="377" fill="#526273">8 KB</text>
+</g>
+<rect x="66" y="452" width="768" height="54" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="88" y="485" fill="#172b3a" font-family="Arial,sans-serif" font-size="15">Extract selected items to:  /run/media/feclora/recovery</text>
+<rect x="684" y="460" width="132" height="38" rx="7" fill="#245b93"/>
+<text x="750" y="485" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold">Extract</text>
+</svg>
