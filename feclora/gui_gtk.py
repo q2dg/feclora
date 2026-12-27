@@ -29,7 +29,7 @@ if not os.environ.get("WAYLAND_DISPLAY"):
 import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk, GLib
+from gi.repository import Adw, Gtk, GLib, Gio
 
 from feclora.gtk_api import GtkAPIClient
 from feclora.ui_catalog import KEYBOARD_LAYOUTS, UI_LANGUAGES, MESSAGES, PAGES, PAGE_MESSAGE_KEYS
@@ -457,6 +457,37 @@ class FecloraGTK:
             capture_row(summary_group, self.tr("cap_workflow_guidance"), self.capture_workflow_hint)
 
             source_group = capture_group(self.tr("cap_source_target_image"))
+            self.capture_answer_group = capture_group(
+                self.tr("local_answer_source"),
+                self.tr("local_answer_source_description"),
+            )
+            self.capture_answer_partitions = []
+            self.capture_answer_partition = Gtk.DropDown.new_from_strings([
+                self.tr("local_answer_no_partitions")
+            ])
+            capture_row(
+                self.capture_answer_group, self.tr("local_answer_partition"),
+                self.capture_answer_partition,
+            )
+            self.capture_answer_status = Gtk.Label(
+                label=self.tr("local_answer_select_partition"), xalign=0
+            )
+            self.capture_answer_status.set_wrap(True)
+            capture_row(
+                self.capture_answer_group, self.tr("local_answer_status"),
+                self.capture_answer_status,
+            )
+            self.capture_answer_button = Gtk.Button(
+                label=self.tr("local_answer_choose_file")
+            )
+            self.capture_answer_button.set_sensitive(False)
+            self.capture_answer_button.connect("clicked", self._choose_local_answer_file)
+            capture_action(
+                self.capture_answer_group, self.tr("local_answer_action"),
+                self.capture_answer_button,
+            )
+            self.capture_answer_group.set_visible(False)
+
             self.capture_source = Gtk.DropDown.new_from_strings([self.tr("cap_loading_devices")])
             self.capture_source_label = capture_row(source_group, self.tr("cap_source"), self.capture_source)
             self.capture_target = Gtk.DropDown.new_from_strings([self.tr("cap_loading_devices")])
@@ -638,6 +669,112 @@ class FecloraGTK:
 
         else:
             self.page_description.set_text(self.tr("screen_not_migrated"))
+
+    def _choose_local_answer_file(self, _button: Gtk.Button) -> None:
+        if not self.capture_answer_partitions:
+            self.capture_answer_status.set_text(self.tr("local_answer_no_partitions"))
+            return
+        selected = self.capture_answer_partition.get_selected()
+        if selected >= len(self.capture_answer_partitions):
+            return
+        device_path = self.capture_answer_partitions[selected].get("path")
+        generation = self._page_generation
+        self.capture_answer_button.set_sensitive(False)
+        self.capture_answer_status.set_text(self.tr("local_answer_mounting"))
+        self.api.submit(
+            "mount_answer_partition", {"device_path": device_path},
+            on_success=lambda result: self._local_answer_partition_mounted(result, generation)
+            if generation == self._page_generation else self.api.submit(
+                "unmount_answer_partition", {"mount_token": result.get("mount_token")}
+            ),
+            on_error=lambda error: self._local_answer_failed(error)
+            if generation == self._page_generation else None,
+        )
+
+    def _local_answer_partition_mounted(self, result: dict[str, Any], generation: int) -> None:
+        token = result.get("mount_token")
+        mountpoint = result.get("mountpoint")
+        if not isinstance(token, str) or not isinstance(mountpoint, str):
+            self._local_answer_failed(RuntimeError(self.tr("local_answer_mount_invalid")))
+            return
+        self._show_local_answer_chooser(mountpoint, token, generation)
+
+    def _show_local_answer_chooser(self, mountpoint: str, token: str, generation: int) -> None:
+        if generation != self._page_generation:
+            self.api.submit("unmount_answer_partition", {"mount_token": token})
+            return
+        dialog = Gtk.FileChooserNative.new(
+            self.tr("local_answer_choose_title"), self.window,
+            Gtk.FileChooserAction.OPEN, self.tr("open"), self.tr("cancel"),
+        )
+        dialog.set_current_folder(Gio.File.new_for_path(mountpoint))
+        file_filter = Gtk.FileFilter()
+        file_filter.set_name(self.tr("local_answer_json_files"))
+        file_filter.add_pattern("*.json")
+        dialog.add_filter(file_filter)
+
+        def response(chooser: Gtk.NativeDialog, response_id: int) -> None:
+            selected_file = chooser.get_file() if response_id == Gtk.ResponseType.ACCEPT else None
+            chooser.destroy()
+            if selected_file is None:
+                self.api.submit(
+                    "unmount_answer_partition", {"mount_token": token},
+                    on_success=lambda _result: self._local_answer_selection_cancelled()
+                    if generation == self._page_generation else None,
+                    on_error=lambda error: self._local_answer_failed(error)
+                    if generation == self._page_generation else None,
+                )
+                return
+            selected_path = selected_file.get_path()
+            if not selected_path:
+                self._local_answer_failed(RuntimeError(self.tr("local_answer_file_path_invalid")))
+                self._show_local_answer_chooser(mountpoint, token, generation)
+                return
+            self.capture_answer_status.set_text(self.tr("local_answer_validating"))
+            self.api.submit(
+                "join_local_answer",
+                {"source_path": selected_path, "mount_token": token},
+                on_success=lambda joined: self._local_answer_joined(joined, token, generation)
+                if generation == self._page_generation else self.api.submit(
+                    "unmount_answer_partition", {"mount_token": token}
+                ),
+                on_error=lambda error: self._local_answer_retry(error, mountpoint, token, generation)
+                if generation == self._page_generation else self.api.submit(
+                    "unmount_answer_partition", {"mount_token": token}
+                ),
+            )
+
+        dialog.connect("response", response)
+        dialog.show()
+
+    def _local_answer_retry(
+        self, error: Exception, mountpoint: str, token: str, generation: int,
+    ) -> None:
+        self._local_answer_failed(error)
+        self._show_local_answer_chooser(mountpoint, token, generation)
+
+    def _local_answer_joined(
+        self, result: dict[str, Any], token: str, generation: int,
+    ) -> None:
+        self.capture_answer_status.set_text(
+            self.tr("local_answer_joined").format(job_id=result.get("job_id", ""))
+        )
+        self.api.submit(
+            "unmount_answer_partition", {"mount_token": token},
+            on_error=lambda error: self._local_answer_failed(error)
+            if generation == self._page_generation else None,
+        )
+
+    def _local_answer_selection_cancelled(self) -> None:
+        self.capture_answer_status.set_text(self.tr("local_answer_cancelled"))
+        self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))
+
+    def _local_answer_failed(self, error: Exception) -> None:
+        self.capture_answer_status.set_text(
+            self.tr("local_answer_error") + " " + str(error)
+        )
+        self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))
+        self.toast_overlay.add_toast(Adw.Toast.new(self.tr("local_answer_error")))
 
     def _inspection_error_identifiers(self, response: dict[str, Any]) -> list[str]:
         errors = response.get("inspection_errors") or []
@@ -3252,6 +3389,23 @@ class FecloraGTK:
     def _populate_capture_devices(self, inventory: dict[str, Any]) -> None:
         self.capture_inventory = inventory
         self.capture_inventory_devices = self._flatten_devices(inventory.get("devices"))
+        self.capture_answer_partitions = [
+            item for item in self.capture_inventory_devices
+            if item.get("type") == "part" and isinstance(item.get("path"), str)
+        ]
+        partition_labels = [
+            f'{item["path"]} · {item.get("label") or item.get("filesystem") or "partition"}'
+            for item in self.capture_answer_partitions
+        ]
+        self.capture_answer_partition.set_model(Gtk.StringList.new(
+            partition_labels or [self.tr("local_answer_no_partitions")]
+        ))
+        self.capture_answer_partition.set_selected(0)
+        self.capture_answer_button.set_sensitive(bool(self.capture_answer_partitions))
+        self.capture_answer_status.set_text(
+            self.tr("local_answer_select_partition") if self.capture_answer_partitions
+            else self.tr("local_answer_no_partitions")
+        )
         self._capture_mode_changed(self.capture_kind, None)
 
     def _populate_capture_images(self, result: dict[str, Any]) -> None:
@@ -3481,6 +3635,7 @@ class FecloraGTK:
         is_recovery = operation_id == "recover_disk"
         is_finalize = operation_id == "finalize_recovery"
         is_restore = operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"}
+        self.capture_answer_group.set_visible(is_restore)
         is_proportional = operation_id == "restore_proportional_disk"
         is_clone = operation_id in {"clone_disk", "clone_partition", "clone_disk_batch"}
         is_batch_clone = operation_id == "clone_disk_batch"
