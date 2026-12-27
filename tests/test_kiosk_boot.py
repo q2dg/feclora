@@ -64,8 +64,11 @@ class KioskBootConfigurationTests(unittest.TestCase):
         self.assertIn('login=/usr/bin/bash --login', kickstart)
         self.assertNotIn('agetty', kickstart)
         self.assertNotIn('getty@tty2.service', kickstart)
-        self.assertIn('mask kmsconvt@tty3.service kmsconvt@tty4.service kmsconvt@tty5.service kmsconvt@tty6.service', kickstart)
-        self.assertIn('mask getty@tty3.service getty@tty4.service getty@tty5.service getty@tty6.service', kickstart)
+        self.assertIn("for vt in {3..63}:", kickstart)
+        self.assertIn('"kmsconvt@tty${vt}.service"', kickstart)
+        self.assertIn('"getty@tty${vt}.service"', kickstart)
+        self.assertIn('"autovt@tty${vt}.service"', kickstart)
+        self.assertIn('mask "${terminal_vt_services[@]}"', kickstart)
 
     def test_root_password_is_locked_in_the_live_image(self):
         kickstart = self.read("build/kickstarts/feclora-live.ks")
