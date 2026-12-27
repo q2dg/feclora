@@ -41,7 +41,7 @@ The main task screen exposes Live-to-Live clone and opens the remote clone opera
 | Disk capture: QCOW2 or Partclone + manifest; partition capture: Partclone + manifest | `Create image → Disk/Partition` uses the common capture flow. QCOW2 is available only for a complete disk; Partclone + manifest is the only partition option and uses internal RAW fallback for unsupported filesystems | QCOW2 does not use separate compression; optional age encryption uses symmetric passphrases for disk and partition payloads, with the same model for LVM, Stratis and Btrfs streams |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
 | Remote disk/partition restore to one or multiple Live nodes | Implemented through one coordinated job using unicast or multicast | Per-client target selection/binding and readiness remain mandatory; multicast is UDPcast restore-only; transport is independent of ISO/PXE boot |
-| Unattended remote disk/partition restore | Backend supports schema-v1 shared HTTP(S) answer documents and coordinated disk/partition restore | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding. PXE service lifecycle and answer publication/revocation are exposed contextually in the GTK Server/PXE controls; unattended answers use only the shared schema-v1 DeploymentJob |
+| Unattended remote disk/partition restore | Backend supports schema-v1 shared HTTP answer documents and coordinated disk/partition restore | One answer is shared by the client group; MAC selects each node's stable WWN/serial or parent identity plus PARTUUID binding. PXE service lifecycle and answer publication/revocation are exposed contextually in the GTK Server/PXE controls; unattended answers use only the shared schema-v1 DeploymentJob |
 | Unattended local restore | Backend profile model/executor support single-use disk and partition restore; profile management is not exposed in current GTK navigation | Partition profiles bind parent disk WWN/serial plus PARTUUID and require an existing destination partition; proportional-layout restore is not supported by the profile executor |
 | Recover selected files from an image | Images page uses the read-only browser for current whole-disk QCOW2/Partclone images and partition Partclone/RAW images | LVM/LUKS mappings and multi-device Btrfs remain outside the browser |
 | Optional image encryption | The operator explicitly enables age encryption per capture; when disabled, artifacts remain unencrypted and no phrase is requested | Disk QCOW2 and Partclone bundles, partition Partclone/RAW, LVM, Stratis and Btrfs streams support the opt-in envelope. Every encrypted consumer uses an explicitly supplied one-time symmetric passphrase through the operation-scoped handoff. Recipient identities are not supported. See IMAGE-ENCRYPTION.md |
@@ -133,7 +133,7 @@ Only show relevant options:
 - Unattended answer-file URL for restore operations.
 - Advanced options behind an expander.
 
-Compression must happen before encryption when both are selected. The encryption choice must remain optional; do not request a phrase or block capture when it is disabled. QCOW2 encryption support remains an implementation gap to close across capture, inspection and restore.
+Compression must happen before encryption when both are selected. The encryption choice must remain optional; do not request a phrase or block capture when it is disabled. QCOW2 payloads use the same optional symmetric age envelope as Partclone/RAW artifacts. QCOW2 has no separate compression stage; encryption remains opt-in and must never trigger a passphrase prompt when disabled.
 
 ### Step 5 — Review and authorize
 
@@ -178,12 +178,12 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 | Remote disk image to one node | Restore | Disk, Live or PXE |
 | Remote partition image to multiple nodes | Restore | Partition, Live or PXE, unicast streams or shared multicast |
 | Remote disk image to multiple nodes | Restore | Disk, Live or PXE, unicast streams or shared multicast |
-| Unattended versions of the restore workflows | Restore | Answer file via HTTP(S) |
+| Unattended versions of the restore workflows | Restore | Answer file via HTTP |
 | Extract files from local/remote image | Recover files | Image browser and extraction |
 
 ## Unattended restore security contract
 
-- Accept an HTTP(S) answer-file URL, not arbitrary shell commands.
+- Accept an HTTP answer-file URL for PXE restore, not arbitrary shell commands. The PXE HTTP service deliberately does not offer HTTPS or TLS client authentication.
 - Validate the response schema, version, expiry and operation binding before
   presenting the job as eligible.
 - Bind the answer file to the intended image, target identity and operation.
@@ -192,9 +192,7 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 - Keep an auditable record of the answer-file identifier, digest and decision.
 - If the current backend cannot enforce a property, the UI must not claim it does.
 
-The current PXE answer publication workflow and restore-profile mechanism should
-be reused where their contracts match. Missing unattended capabilities must be
-implemented in the backend before enabling the corresponding UI choices.
+The existing schema-v1 PXE answer path covers coordinated remote restore, but it does not yet provide one common answer-file workflow for every local and remote restore case. The local restore-profile executor is not exposed by the operator wizard. Do not mark those unattended paths complete until answer-file retrieval, schema validation, target binding, one-shot/replay behavior and execution are integrated and tested.
 
 ## Existing Feclora integration points
 
@@ -220,10 +218,9 @@ first have an explicit backend/API schema.
    the existing engines; make topology and target count explicit in the flow.
 3. Route remote disk/partition cloning through the existing Server/Client
    contracts, with local source/target approval and clear unicast limits.
-4. Completed: Create image uses the canonical manifest-backed QCOW2 path. Optional encryption remains to be made consistent across all image formats and consumers.
-5. Close the QCOW2 age-encryption gap if the selected artifact pipeline can
-   support it without creating a second encryption mechanism.
-6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. Backend schema-v1 shared answers and the local profile executor both support disk and existing-partition targets; the local profile-management GTK page is not routable, and PXE answer publication is not exposed in the active Remote Jobs workflow.
+4. Completed: Create image uses the canonical manifest-backed QCOW2 path; optional symmetric age encryption is supported by QCOW2 capture, restore and verification through the common artifact pipeline.
+5. Keep all image representations on the same operation-scoped age passphrase path; do not introduce recipient identities or a QCOW2-specific encryption mechanism.
+6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. Backend schema-v1 shared answers and the local profile executor both support disk and existing-partition targets; the local profile-management GTK page is not routable, and the PXE answer publisher is only reachable through the contextual Server/PXE controls rather than the Restore assistant.
 7. Keep file recovery in the Images workflow; whole-disk and standalone
    partition-image browsing are already implemented. Add no duplicate browser.
 8. Completed for the current operator paths: `network_devices` exposes non-loopback links without requiring an IPv4 address; compatible inactive/unbound profiles are selectable. The local network setup component is shown in Remote Jobs and conditionally in Operations/Images for remote or S3 repositories. Each Live configures itself; the coordinator cannot reconfigure a peer.
