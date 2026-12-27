@@ -93,6 +93,20 @@ class GettextCatalogTests(unittest.TestCase):
             path.write_text(content, encoding="utf-8")
             self.assertEqual(EXPORTER.parse_po(path), {"sample_key": "First part second part"})
 
+    def test_pot_contains_every_source_key_and_current_english_comments(self):
+        path = ROOT / "po" / "feclora.pot"
+        entries = EXPORTER.parse_po(path)
+        english = TRANSLATION_SOURCES["en"]
+        self.assertEqual(set(entries), set(english))
+        self.assertTrue(all(not value for value in entries.values()))
+        template = path.read_text(encoding="utf-8")
+        for key, source in english.items():
+            expected = (
+                f"#. English source: {source.replace(chr(10), ' ')}\n"
+                f'msgid "{key}"\nmsgstr ""'
+            )
+            self.assertIn(expected, template)
+
     def test_all_25_po_files_contain_the_complete_template_key_set(self):
         expected = set(TRANSLATION_SOURCES["en"])
         self.assertEqual(len(LANGUAGES), 25)
