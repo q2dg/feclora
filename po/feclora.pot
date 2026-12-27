@@ -3645,3 +3645,20 @@ msgstr ""
 #. English source: Checking for a pending symmetric passphrase request…
 msgid "querying_age_passphrase"
 msgstr ""
+
+#. English source: Clone
+msgid "quick_clone"
+msgstr ""
+
+#. English source: Create image
+msgid "quick_create_image"
+msgstr ""
+
+#. English source: Restore image
+msgid "quick_restore"
+msgstr ""
+
+#. English source: Extract files from image
+msgid "quick_recover_files"
+msgstr ""
+

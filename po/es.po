@@ -3641,20 +3641,20 @@ msgstr "Iniciar un flujo de trabajo"
 msgid "quick_workflows_description"
 msgstr "Abre una tarea habitual con la operación preseleccionada. Revisa todos los orígenes y destinos antes de ejecutarla."
 
-#. English source: Clone a disk
+#. English source: Clone
 msgid "quick_clone"
-msgstr "Clonar un disco"
+msgstr "Clonar"
 
-#. English source: Create a disk image
+#. English source: Create image
 msgid "quick_create_image"
-msgstr "Crear una imagen de disco"
+msgstr "Crear imagen"
 
-#. English source: Restore a disk image
+#. English source: Restore image
 msgid "quick_restore"
-msgstr "Restaurar una imagen de disco"
-#. English source: Recover individual files
+msgstr "Restaurar imagen"
+#. English source: Extract files from image
 msgid "quick_recover_files"
-msgstr "Recuperar archivos individuales"
+msgstr "Extraer ficheros de imagen"
 
 #. English source: Start
 msgid "quick_start"

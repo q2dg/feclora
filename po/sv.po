@@ -3641,20 +3641,20 @@ msgstr "Start a workflow"
 msgid "quick_workflows_description"
 msgstr "Open a common task with its operation preselected. Review all source and destination details before execution."
 
-#. English source: Clone a disk
+#. English source: Clone
 msgid "quick_clone"
-msgstr "Clone a disk"
+msgstr "Klona"
 
-#. English source: Create a disk image
+#. English source: Create image
 msgid "quick_create_image"
-msgstr "Create a disk image"
+msgstr "Skapa avbildning"
 
-#. English source: Restore a disk image
+#. English source: Restore image
 msgid "quick_restore"
-msgstr "Restore a disk image"
-#. English source: Recover individual files
+msgstr "Återställ avbildning"
+#. English source: Extract files from image
 msgid "quick_recover_files"
-msgstr "Recover individual files"
+msgstr "Extrahera filer från avbildning"
 
 #. English source: Start
 msgid "quick_start"
