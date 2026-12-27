@@ -45,6 +45,7 @@ class PXEAnswerAPITests(unittest.TestCase):
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
+            "coordinator_address": "192.0.2.20", "coordinator_port": 9556,
         }
         with patch("feclora.api._read_pxe_answer_source",
                    return_value=json.dumps(job).encode("utf-8")) as reader:
@@ -53,6 +54,8 @@ class PXEAnswerAPITests(unittest.TestCase):
             })
         self.assertEqual(result["job"]["job_id"], self.JOB_ID)
         self.assertEqual(result["job"]["transport"], "unicast")
+        self.assertEqual(result["job"]["coordinator_address"], "192.0.2.20")
+        self.assertEqual(result["job"]["coordinator_port"], 9556)
         self.assertIn("Review", result["message"])
         self.assertEqual(reader.call_args.args[0]["source"], "url")
         self.assertIn("job_id", reader.call_args.args[0])
