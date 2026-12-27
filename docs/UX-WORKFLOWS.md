@@ -142,8 +142,8 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 2. **Done — shared progressive stepper integrated:** the GTK Operations, Remote jobs and image-recovery flows now use the same `ProgressiveWizard` controller for stage navigation and visibility. Local Clone/Create image/Restore retain their existing operation IDs and API actions; Clone and Restore can launch the appropriate Live-to-Live route; file recovery progresses through repository/image, inspection/partition, browsing/file selection and extraction. The local, remote and recovery forms remain task-specific views, not duplicate execution engines.
 3. **Done:** integrate the symmetric age passphrase handoff across disk/partition, LVM, Stratis and Btrfs capture/restore, verification and file browsing/extraction. Keep recipient-based encryption unsupported.
 4. **Partially done:** contextual Server/PXE administration, including answer publication and revocation, is integrated from Remote jobs. Guided bounded connection/write checks for remote repositories remain to be completed and validated.
-5. Complete local-partition repository selection/mounting.
-6. Unify local restore profiles and remote DeploymentJobs behind one guided HTTP answer-file flow, with scope-specific stable target binding.
+5. Add guided mounting of a selected local partition as an image repository. The current local repository manager only discovers and verifies partitions that are already mounted; repository selection in image workflows is already present.
+6. Integrate local restore profiles into the local Restore workflow, with stable target binding and authorization review. Keep this separate from remote DeploymentJobs and their HTTP answer-file protocol.
 7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware. Keep the streamed file-extraction implementation covered by automated tests; the remaining real-compositor interaction check is operator acceptance.
 
 ## Acceptance criteria
