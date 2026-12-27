@@ -185,18 +185,6 @@ chroot "$TARGET_ROOT" /usr/sbin/restorecon -RF \
   /usr/share/feclora/python/feclora
 install -m 0755 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-api" "$TARGET_ROOT/usr/libexec/feclora/feclora-api"
 chroot "$TARGET_ROOT" /usr/sbin/restorecon -F /usr/libexec/feclora/feclora-api
-cat > "$TARGET_ROOT/usr/local/bin/feclora-restore-profile" <<'EOF'
-#!/bin/sh
-set -eu
-
-# Do not import root-privileged code from the caller's working directory
-# or inherited Python environment.
-cd /
-unset PYTHONHOME PYTHONPATH
-export PYTHONPATH=/usr/share/feclora/python
-exec /usr/bin/python3 -m feclora.storage.profile_executor "$@"
-EOF
-chmod 0755 "$TARGET_ROOT/usr/local/bin/feclora-restore-profile"
 install -d "$TARGET_ROOT/usr/local/libexec" "$TARGET_ROOT/etc/systemd/system"
 install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-restore-profile.service" "$TARGET_ROOT/etc/systemd/system/feclora-restore-profile.service"
 install -m 0644 "$TARGET_ROOT/usr/share/feclora/python/feclora/data/feclora-pxe-answer.service" "$TARGET_ROOT/etc/systemd/system/feclora-pxe-answer.service"
