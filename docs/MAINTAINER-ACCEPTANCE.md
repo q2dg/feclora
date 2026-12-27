@@ -10,6 +10,10 @@ unpublished credentials.
 - [ ] Build the ISO using [the documented procedure](BUILD.md). Record the
       tested commit, Fedora build host, installer ISO checksum, build logs,
       output size and final SHA-256.
+- [ ] Build the release candidate with `FECLORA_SELINUX_PERMISSIVE=0`. On the
+      resulting Live runtime, verify SELinux is enforcing and review AVC denials
+      produced by the owner-run acceptance workflows. A permissive image is for
+      diagnostics only and must not be used as the release artifact.
 - [ ] Boot the ISO on physical hardware in BIOS and UEFI modes. Record firmware,
       hardware, kernel command line and results separately from QEMU smoke
       tests.
