@@ -21,6 +21,8 @@ One assistant asks for source scope, destination repository and image options.
 | Whole disk where a faithful Partclone bundle cannot be produced | Complete RAW + manifest |
 | Whole disk, when explicitly selected | QCOW2 |
 
+**Current limitation:** the whole-disk bundle engine currently requires a usable partition table with at least one partition. It already stores unsupported partitions and exact unallocated ranges as RAW artifacts, but it does not yet fall back to one complete RAW disk artifact when the source has no usable partition table. Such a source must fail safely until that fallback is implemented; do not label it as a supported RAW capture path.
+
 A disk Partclone image is a bundle, not a single monolithic Partclone stream. The manifest is authoritative for partition order, source geometry, layout, artifact role, lengths, checksums, compression and encryption metadata. A standalone partition manifest describes one partition and does not invent a partition table.
 
 Partclone captures filesystem-used blocks; it is not a byte-for-byte sector clone. When exact fidelity is required, preserve boot areas, partition tables, gaps, reserved sectors and other significant ranges as explicit RAW artifacts. Do not silently omit unreadable or unsupported ranges.
