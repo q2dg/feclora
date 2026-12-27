@@ -1523,6 +1523,15 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
         validated_answer = parse_pxe_answer(raw_answer)
     except PXEAnswerError as exc:
         raise APIError(f"PXE answer validation failed: {exc}") from exc
+    if validated_answer.get("start_policy") == "automatic":
+        from feclora.deployment.runtime_config import load_server_runtime_config
+        try:
+            server_config = load_server_runtime_config("/etc/feclora/deployment-server.json")
+            validated_answer["coordinator_address"] = server_config.bind_address
+            validated_answer["coordinator_port"] = server_config.port
+            validated_answer = DeploymentJob.from_dict(validated_answer).to_dict()
+        except Exception as exc:
+            raise APIError(f"cannot embed the configured coordinator endpoint in the shared answer: {exc}") from exc
     manager = _pxe_service_manager()
     status = manager.status()
     if status.get("active") is not True or not status.get("interface"):
