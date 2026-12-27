@@ -3654,11 +3654,26 @@ msgstr ""
 msgid "quick_create_image"
 msgstr ""
 
-#. English source: Restore image
-msgid "quick_restore"
+#. English source: Open
+msgid "quick_open"
 msgstr ""
 
 #. English source: Extract files from image
 msgid "quick_recover_files"
 msgstr ""
 
+#. English source: Restore image
+msgid "quick_restore"
+msgstr ""
+
+#. English source: Start
+msgid "quick_start"
+msgstr ""
+
+#. English source: Start a workflow
+msgid "quick_workflows"
+msgstr ""
+
+#. English source: Open a common task with its operation preselected. Review all source and destination details before execution.
+msgid "quick_workflows_description"
+msgstr ""
