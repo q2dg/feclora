@@ -3147,9 +3147,6 @@ msgstr "Arkiv"
 msgid "request_status"
 msgstr "Begärans status"
 
-#. English source: Restore profiles
-msgid "restore_profiles"
-msgstr "Återställningsprofiler"
 
 #. English source: Result
 msgid "result"
