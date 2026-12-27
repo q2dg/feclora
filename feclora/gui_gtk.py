@@ -654,80 +654,6 @@ class FecloraGTK:
         else:
             label.set_text("")
 
-    def _history_page(self, title: str, columns: tuple[str, ...], action: str, key: str, renderer: Any) -> None:
-        self._history_page_generation = self._page_generation
-        self.page_description.set_text(title)
-        history_group = Adw.PreferencesGroup(title=self.tr("history_query"))
-        self.page_body.append(history_group)
-        self.history_summary = Gtk.Label(label=self.tr("querying_records"), xalign=0)
-        summary_row = Adw.ActionRow(title=self.tr("status"), subtitle=title)
-        summary_row.add_suffix(self.history_summary)
-        history_group.add(summary_row)
-        refresh = Gtk.Button(label=self.tr("refresh"))
-        refresh.connect("clicked", lambda _button: self._refresh_history(action, key, renderer))
-        refresh_row = Adw.ActionRow(title=self.tr("refresh_history"))
-        refresh_row.add_suffix(refresh)
-        refresh_row.set_activatable_widget(refresh)
-        history_group.add(refresh_row)
-        self.history_inspection_group = Adw.PreferencesGroup(
-            title=self.tr("inspection_errors"),
-            description=self.tr("inspection_hold"),
-        )
-        self.history_inspection_summary = Gtk.Label(label="", xalign=0)
-        self.history_inspection_summary.set_wrap(True)
-        self.history_inspection_summary.set_selectable(True)
-        inspection_row = Adw.ActionRow(title=self.tr("affected_records"))
-        inspection_row.add_suffix(self.history_inspection_summary)
-        self.history_inspection_group.add(inspection_row)
-        self.history_inspection_group.set_visible(False)
-        self.page_body.append(self.history_inspection_group)
-        scroller = Gtk.ScrolledWindow()
-        scroller.set_vexpand(True)
-        self.history_grid = Gtk.Grid(column_spacing=14, row_spacing=8)
-        scroller.set_child(self.history_grid)
-        self.page_body.append(scroller)
-        self.history_columns = columns
-        self._refresh_history(action, key, renderer)
-
-    def _refresh_history(self, action: str, key: str, renderer: Any) -> None:
-        self._history_refresh_generation = getattr(self, "_history_refresh_generation", 0) + 1
-        generation = self._history_refresh_generation
-        page_generation = self._history_page_generation
-        self.history_summary.set_text(self.tr("querying") + " " + action + "…")
-        self.api.submit(
-            action,
-            on_success=lambda response: self._show_history_rows(response, key, renderer)
-            if page_generation == self._page_generation and generation == self._history_refresh_generation else None,
-            on_error=lambda error: self._history_failed(error)
-            if page_generation == self._page_generation and generation == self._history_refresh_generation else None,
-        )
-
-    def _show_history_rows(self, response: dict[str, Any], key: str, renderer: Any) -> None:
-        grid = self.history_grid
-        while child := grid.get_first_child():
-            grid.remove(child)
-        for column, heading in enumerate(self.history_columns):
-            label = Gtk.Label(label=heading, xalign=0)
-            label.add_css_class("heading")
-            grid.attach(label, column, 0, 1, 1)
-        rows = response.get(key) or []
-        for row, item in enumerate(rows, start=1):
-            for column, value in enumerate(renderer(item)):
-                label = Gtk.Label(label=str(value), xalign=0)
-                label.set_selectable(True)
-                label.set_wrap(True)
-                grid.attach(label, column, row, 1, 1)
-        inspection_errors = self._inspection_error_identifiers(response)
-        self._set_inspection_warning(self.history_inspection_summary, inspection_errors)
-        self.history_inspection_group.set_visible(bool(inspection_errors))
-        self.history_summary.set_text(
-            f"{self.tr('readable_records')}: {len(rows)} · {self.tr('inspection_errors_count')}: {len(inspection_errors)}"
-            if inspection_errors else f"{self.tr('records')}: {len(rows)}"
-        )
-
-    def _history_failed(self, error: Exception) -> None:
-        self.history_summary.set_text(self.tr("history_query_failed") + " " + str(error))
-
     def _show_system_page(self) -> None:
         self.page_description.set_text(self.tr("system_description"))
         system_group = Adw.PreferencesGroup(
@@ -2898,16 +2824,6 @@ class FecloraGTK:
         if not self._remote_job_context_is_current(page_generation, job_id):
             return
         self.remote_job_result.set_text(self.tr('remote_job_action_failed') + str(error))
-
-    def _show_deployments_page(self) -> None:
-        def render(item: dict[str, Any]) -> tuple[str, ...]:
-            clients = item.get("clients") or {}
-            return (
-                item.get("job_id") or "—", item.get("job_state") or "—",
-                ", ".join(f"{mac}: {state}" for mac, state in clients.items()) or "—",
-                item.get("event_count") or 0,
-            )
-        self._history_page(self.tr("deployment_history_description"), tuple(self.tr(key) for key in ("deployment_history_column_deployment", "deployment_history_column_status", "deployment_history_column_clients", "deployment_history_column_events")), "journals", "journals", render)
 
     def _show_client_jobs_page(self) -> None:
         self._client_page_generation = getattr(self, "_client_page_generation", 0) + 1
