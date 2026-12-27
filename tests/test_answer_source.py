@@ -112,6 +112,39 @@ class AnswerSourceMountTests(unittest.TestCase):
             with self.assertRaisesRegex(source.AnswerSourceError, "outside"):
                 source.join_local_answer(str(outside), token)
 
+    def test_valid_authorized_answer_joins_the_embedded_coordinator(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mountpoint = Path(directory)
+            answer_path = mountpoint / "answer.json"
+            answer_path.write_text("{}", encoding="utf-8")
+            source.REGISTRY.mkdir(parents=True, exist_ok=True)
+            token = "33333333-3333-4333-8333-333333333333"
+            (source.REGISTRY / f"{token}.json").write_text(json.dumps({
+                "token": token, "device": "/dev/sdb1",
+                "mountpoint": str(mountpoint), "owned": False,
+            }), encoding="utf-8")
+            mac = "52:54:00:00:00:01"
+            answer = {
+                "job_id": "44444444-4444-4444-8444-444444444444",
+                "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
+                "authorized_clients": [mac],
+                "target_bindings": {mac: {"wwn": "disk-wwn", "serial": None, "partuuid": None}},
+            }
+            with patch("feclora.network.pxe_answer.parse_pxe_answer", return_value=answer), patch(
+                "feclora.deployment.runtime_config.load_client_runtime_config",
+                return_value=SimpleNamespace(mac_address=mac),
+            ), patch(
+                "feclora.network.pxe_answer_client._start_shared_deployment_job",
+                return_value="feclora-client@job.service",
+            ) as start:
+                result = source.join_local_answer(str(answer_path), token)
+            self.assertTrue(result["started"])
+            self.assertEqual(result["job_id"], answer["job_id"])
+            submitted = start.call_args.args[0]
+            self.assertEqual(submitted["_client_mac"], mac)
+            self.assertEqual(submitted["_server_address"], "192.0.2.10")
+            self.assertEqual(submitted["_server_port"], 9555)
+
     def test_unauthorized_client_does_not_start_shared_job(self):
         with tempfile.TemporaryDirectory() as directory:
             mountpoint = Path(directory)
