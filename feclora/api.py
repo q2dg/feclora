@@ -1873,10 +1873,18 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                     age_passphrase=passphrase if symmetric else None,
                 )
 
+        actual_image_format = (
+            "raw"
+            if image_format == "bundle" and any(
+                item.role == "disk-image" and item.format == "raw"
+                for item in manifest.artifacts
+            )
+            else "bundle" if image_format == "bundle"
+            else next(item.format for item in manifest.artifacts if item.role == "disk-image")
+        )
         result = {
             "image_id": manifest.image_id, "image_type": manifest.image_type,
-            "image_format": ("bundle" if image_format == "bundle" else
-                             next(item.format for item in manifest.artifacts if item.role == "disk-image")),
+            "image_format": actual_image_format,
         }
     elif action == "recover_disk":
         from feclora.storage.ddrescue_recovery import recover_block_device, DdrescueRecoveryError
