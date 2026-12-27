@@ -5,7 +5,6 @@ mounts an untrusted guest filesystem or exposes a loop/NBD device.
 """
 from __future__ import annotations
 
-import base64
 import hashlib
 import json
 import os
@@ -26,7 +25,6 @@ class ImageBrowserError(RuntimeError):
 
 
 _MAX_DIRECTORY_ENTRIES = 1000
-_MAX_DOWNLOAD_BYTES = 16 * 1024 * 1024
 _SUPPORTED_FILESYSTEMS = {"btrfs", "ext2", "ext3", "ext4", "exfat", "fat", "fat12", "fat16", "fat32", "ntfs", "ntfs3", "vfat", "xfs"}
 _CACHE_PARENT = Path("/var/cache/feclora")
 
@@ -443,8 +441,9 @@ def browse_image(
     expected_partition_selector: str | None = None,
     age_passphrase: str | None = None,
     session_id: str | None = None,
+    on_download_chunk: Any | None = None,
 ) -> dict[str, Any]:
-    """Browse one directory or download one bounded regular file in a cached session."""
+    """Browse a directory or stream a regular file in bounded chunks."""
     repo = Path(repository)
     try:
         manifest = ImageManifest.from_json(Path(manifest_path).read_text(encoding="utf-8"))
@@ -548,18 +547,25 @@ def browse_image(
             if not stat.S_ISREG(mode):
                 raise ImageBrowserError("only regular files can be downloaded; directories and symbolic links are not followed")
             size = metadata.get("size")
-            if isinstance(size, bool) or not isinstance(size, int) or size < 0 or size > _MAX_DOWNLOAD_BYTES:
-                raise ImageBrowserError("file exceeds the 16 MiB per-download limit")
+            if isinstance(size, bool) or not isinstance(size, int) or size < 0:
+                raise ImageBrowserError("file has an invalid size")
+            if not callable(on_download_chunk):
+                raise ImageBrowserError("a streaming download receiver is required")
             download_path = session_directory / f".download-{uuid.uuid4().hex}"
             guestfs.download(path, str(download_path))
-            data = download_path.read_bytes()
-            if len(data) != size:
+            transferred = 0
+            with download_path.open("rb") as stream:
+                while chunk := stream.read(64 * 1024):
+                    transferred += len(chunk)
+                    if transferred > size:
+                        raise ImageBrowserError("downloaded file exceeds its inspected size")
+                    on_download_chunk(chunk)
+            if transferred != size:
                 raise ImageBrowserError("downloaded file size changed during extraction")
             return {
                 "session_id": session_id, "partition": device,
                 "filesystem": filesystem, "path": path, "size_bytes": size,
                 "filename": posixpath.basename(path) or "image-file",
-                "content_base64": base64.b64encode(data).decode("ascii"),
             }
 
         if not stat.S_ISDIR(mode):
