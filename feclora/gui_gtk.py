@@ -3638,7 +3638,8 @@ class FecloraGTK:
         is_recovery = operation_id == "recover_disk"
         is_finalize = operation_id == "finalize_recovery"
         is_restore = operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "restore_proportional_disk"}
-        self.capture_answer_group.set_visible(is_restore)
+        is_shared_answer_restore = operation_id in {"restore_disk", "restore_partition", "restore_logical_volume"}
+        self.capture_answer_group.set_visible(is_shared_answer_restore)
         is_proportional = operation_id == "restore_proportional_disk"
         is_clone = operation_id in {"clone_disk", "clone_partition", "clone_disk_batch"}
         is_batch_clone = operation_id == "clone_disk_batch"
