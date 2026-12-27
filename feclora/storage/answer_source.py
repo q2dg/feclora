@@ -63,6 +63,8 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
     if len(matches) != 1:
         raise AnswerSourceError("selected device is not exactly one detected partition")
     device = matches[0]
+    _private_directory(ROOT)
+    _private_directory(REGISTRY)
     mountpoints = [item for item in device.get("mountpoints", []) if isinstance(item, str) and item]
     owned = False
     if mountpoints:
@@ -78,7 +80,6 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
         if stat.S_ISLNK(mount_info.st_mode) or not stat.S_ISDIR(mount_info.st_mode):
             raise AnswerSourceError("existing partition mountpoint is unavailable")
     else:
-        _private_directory(ROOT)
         mountpoint = ROOT / str(uuid.uuid4())
         mountpoint.mkdir(mode=0o700)
         try:
@@ -111,8 +112,6 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
                 raise
             raise AnswerSourceError(f"cannot mount selected partition read-only: {exc}") from exc
 
-    _private_directory(ROOT)
-    _private_directory(REGISTRY)
     token = str(uuid.uuid4())
     record = {"token": token, "device": device_path, "mountpoint": str(mountpoint), "owned": owned}
     path = REGISTRY / f"{token}.json"
@@ -125,9 +124,15 @@ def mount_answer_partition(device_path: str) -> dict[str, Any]:
             os.fsync(stream.fileno())
     except OSError as exc:
         if owned:
-            subprocess.run(["/usr/bin/umount", str(mountpoint)], stdin=subprocess.DEVNULL,
-                           capture_output=True, check=False, timeout=10)
-            mountpoint.rmdir()
+            try:
+                subprocess.run(["/usr/bin/umount", str(mountpoint)], stdin=subprocess.DEVNULL,
+                               capture_output=True, check=False, timeout=10)
+            except (OSError, subprocess.SubprocessError):
+                pass
+            try:
+                mountpoint.rmdir()
+            except OSError:
+                pass
         raise AnswerSourceError(f"cannot register temporary answer-source mount: {exc}") from exc
     return {"mount_token": token, "mountpoint": str(mountpoint), "owned": owned}
 
