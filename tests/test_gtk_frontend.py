@@ -1327,6 +1327,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         revoked = ast.get_source_segment(self.source, self.methods["_pxe_answer_revoked"])
         self.assertIn("request_generation = self._pxe_answer_action_generation", publish)
         self.assertIn("requested_job_id", published)
+        self.assertIn('result.get("boot_script_url")', published)
+        self.assertIn('self.tr("http_https_url")', published)
         self.assertIn('self._pxe_answer_action_results["publish:" + requested_job_id]', published)
         self.assertIn('{"job_id": job_id}', revoke)
         self.assertIn('self._pxe_answer_action_results["revoke:" + job_id]', revoked)
