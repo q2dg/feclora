@@ -43,7 +43,6 @@ _OPERATION_DEFAULT_PHASE = {
     "finalize_recovery": "finalizing",
     "restore_disk": "restoring",
     "restore_proportional_disk": "restoring",
-    "execute_restore_profile": "restoring",
     "restore_partition": "restoring",
     "restore_logical_volume": "restoring",
     "restore_stratis_filesystem": "restoring",
@@ -332,7 +331,7 @@ def execute(operation_id: str) -> int:
             })
         elif current not in TERMINAL_STATES:
             action = definition["action"] if definition is not None else ""
-            destructive = action.startswith(("restore_", "clone_")) or action == "execute_restore_profile"
+            destructive = action.startswith(("restore_", "clone_"))
             store.append(operation_id, "cancelled", {
                 "reason": "operator requested cancellation; worker and child processes were stopped",
                 "destination_may_be_partial": bool(destructive and current == "running"),
