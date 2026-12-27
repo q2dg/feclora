@@ -210,7 +210,7 @@ msgstr ""
 msgid "cap_workflow_guidance"
 msgstr ""
 
-#. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
+#. English source: Captures the whole disk as a Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
 msgid "cap_guidance_capture_disk"
 msgstr ""
 

@@ -210,9 +210,9 @@ msgstr "Lokal avbildning, gjenoppretting og kloning. Destruktive skrivinger krev
 msgid "cap_workflow_guidance"
 msgstr "Workflow guidance"
 
-#. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
+#. English source: Captures the whole disk as a Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
 msgid "cap_guidance_capture_disk"
-msgstr "Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted."
+msgstr "Tar et bilde av hele disken som en Partclone-pakke med manifest. Partisjoner som ikke støttes, og nøyaktige mellomrom på disken lagres som RAW; hvis en komplett pakke ikke kan opprettes, bruker Feclora et fullstendig RAW-diskbilde. QCOW2 er et valgfritt format for hele disker. Valgfri age-kryptering bruker en symmetrisk passfrase for alle formater, inkludert QCOW2."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"

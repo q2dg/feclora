@@ -210,9 +210,9 @@ msgstr "Opérations locales de capture, de restauration et de clonage. Les écri
 msgid "cap_workflow_guidance"
 msgstr "Workflow guidance"
 
-#. English source: Reads the complete disk, including partition table and boot areas. Choose RAW for optional compression and age encryption; QCOW2 is self-contained and not age-encrypted.
+#. English source: Captures the whole disk as a Partclone bundle with a manifest. Unsupported partitions and exact disk gaps use RAW; if a complete bundle cannot be produced, Feclora falls back to a complete RAW disk image. QCOW2 is an optional whole-disk format. Optional age encryption uses a symmetric passphrase for every format, including QCOW2.
 msgid "cap_guidance_capture_disk"
-msgstr "Lit l'intégralité du disque, y compris la table de partitions et les zones d'amorçage. Choisissez RAW pour activer éventuellement la compression et le chiffrement age ; QCOW2 est autonome et n'est pas chiffré avec age."
+msgstr "Capture le disque entier sous forme d’un ensemble Partclone accompagné d’un manifeste. Les partitions non prises en charge et les zones exactes entre partitions utilisent RAW ; si l’ensemble complet ne peut pas être produit, Feclora utilise une image RAW complète du disque. QCOW2 est un format facultatif pour les disques entiers. Le chiffrement age facultatif utilise une phrase secrète symétrique pour tous les formats, y compris QCOW2."
 
 #. English source: Captures one existing partition. The source must be offline and safe to read. The destination repository can be local or a configured remote repository.
 msgid "cap_guidance_capture_partition"
