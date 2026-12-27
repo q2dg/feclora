@@ -3138,9 +3138,6 @@ msgstr "Depo"
 msgid "request_status"
 msgstr "İstek durumu"
 
-#. English source: Restore profiles
-msgid "restore_profiles"
-msgstr "Geri yükleme profilleri"
 
 #. English source: Result
 msgid "result"
