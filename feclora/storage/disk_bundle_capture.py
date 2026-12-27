@@ -256,7 +256,7 @@ def capture_disk_bundle(
                         compression_level=compression_level,
                         device_validator=device_validator, popen_factory=popen_factory,
                         source_safety_check=safety,
-                        expected_size_bytes=segment.length_lba * sector_size,
+                        expected_size_bytes=segment.length_bytes,
                         effective_uid=effective_uid,
                         progress_callback=progress_callback,
                     )
