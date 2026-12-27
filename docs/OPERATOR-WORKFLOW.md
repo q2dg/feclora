@@ -3,7 +3,7 @@
 ## Purpose
 
 This document defines the operator-facing workflow for cloning, image creation,
-restoration and file recovery. It is an implementation contract
+restoration. It is an implementation contract
 for the GTK4/libadwaita frontend and the existing privileged API. It does not
 claim that a workflow is available merely because it appears in this specification.
 
@@ -11,7 +11,7 @@ claim that a workflow is available merely because it appears in this specificati
 
 1. Keep the mandatory first screen: interface language and keyboard layout.
 2. Keep the existing GTK4/libadwaita application and API, but do not use a persistent left navigation sidebar in the Live environment.
-3. Present four primary task families: Clone, Create image, Restore and Recover files. QCOW2 is an output format within the ordinary disk-image creation flow, not a separate task.
+3. Present three primary task families: Clone, Create image and Restore. QCOW2 is an output format within the ordinary disk-image creation flow, not a separate task.
 4. Use one progressive assistant with conditional fields, not one bespoke wizard
    per operation.
 5. Separate source, destination, transport, boot method and execution mode.
@@ -229,11 +229,10 @@ The existing schema-v1 PXE answer path covers coordinated remote restore, but it
 The following are real integration gaps, not reasons to add a parallel engine:
 
 - The local repository manager discovers only partitions that are already mounted. The operator assistant does not yet select and mount a destination partition as a local image repository.
-- Local unattended restore has a backend profile executor, but the current GTK Restore assistant does not accept an HTTP answer-file URL or author/execute the local profile.
+- Local restore profiles are out of scope for the non-persistent Live workflow.
 - Remote unattended restore uses the shared schema-v1 DeploymentJob, but answer-file URL selection/publication and the Live/PXE choice are not integrated as one guided Restore flow. PXE publication is currently reached through contextual Server/PXE controls.
 - The current shared PXE answer is HTTP-only and deliberately has no TLS client authentication. The later Client/Server control channel has its own TLS behavior; do not conflate the two.
-- Individual-file recovery is currently capped at 16 MiB per file because the GTK/API path returns a bounded payload rather than streaming to the selected destination. Do not raise the in-memory limit; implement streamed extraction with a temporary destination file, progress and atomic completion.
-- Local unattended restore profiles reject age-encrypted images. The common Restore assistant must collect the passphrase separately from the answer file and pass it through an operation-scoped volatile handoff; remote Clients may receive it only over the authenticated control channel after the HTTP-only PXE answer. Never put it in answer JSON.
+- - Local unattended restore profiles reject age-encrypted images. The common Restore assistant must collect the passphrase separately from the answer file and pass it through an operation-scoped volatile handoff; remote Clients may receive it only over the authenticated control channel after the HTTP-only PXE answer. Never put it in answer JSON.
 
 Keep each gap unavailable in the UI until its existing backend contract is connected and covered by tests. In particular, do not claim every restore path has unattended execution merely because one remote PXE path and a separate local profile executor exist.
 
@@ -264,8 +263,7 @@ first have an explicit backend/API schema.
 4. Completed: Create image uses the canonical manifest-backed QCOW2 path; optional symmetric age encryption is supported by QCOW2 capture, restore and verification through the common artifact pipeline.
 5. Keep all image representations on the same operation-scoped age passphrase path; do not introduce recipient identities or a QCOW2-specific encryption mechanism.
 6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. Backend schema-v1 shared answers and the local profile executor both support disk and existing-partition targets; the local profile-management GTK page is not routable, and the PXE answer publisher is only reachable through the contextual Server/PXE controls rather than the Restore assistant.
-7. Keep file recovery in the Images workflow; whole-disk and standalone
-   partition-image browsing are already implemented. Add no duplicate browser.
+7. Do not expose image browsing or file extraction; Feclora restores images at block level.
 8. Completed for the current operator paths: `network_devices` exposes non-loopback links without requiring an IPv4 address; compatible inactive/unbound profiles are selectable. The local network setup component is shown in Remote Jobs and conditionally in Operations/Images for remote or S3 repositories. Each Live configures itself; the coordinator cannot reconfigure a peer.
 9. Completed in software: automated tests cover interface/profile discovery, DHCP/static validation, rollback handling, remote readiness, multicast interface checks and receive-probe gating. Real ISO, firmware, hardware and multi-host network acceptance remains owner-run.
 
