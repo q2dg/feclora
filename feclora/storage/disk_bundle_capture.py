@@ -122,12 +122,29 @@ def capture_disk_bundle(
     except PrivilegeError as exc:
         raise DiskBundleCaptureError(f"cannot obtain privileges for partition metadata: {exc}") from exc
     table_text = _run(run, command).stdout
+    def capture_full_raw_fallback() -> ImageManifest:
+        # A complete RAW disk image is the final fallback when no usable
+        # partition bundle can be produced. Reuse the existing transactional
+        # disk capture engine and its manifest/encryption/publication contract.
+        from .disk_capture import DiskCaptureError, capture_disk
+        try:
+            return capture_disk(
+                source_path, image_id, repo, compression=compression,
+                compression_level=compression_level, executables=available,
+                device_validator=device_validator, runner=run,
+                popen_factory=popen_factory, source_safety_check=safety,
+                effective_uid=effective_uid, progress_callback=progress_callback,
+                age_passphrase=age_passphrase,
+            )
+        except DiskCaptureError as exc:
+            raise DiskBundleCaptureError(f"complete RAW disk fallback failed: {exc}") from exc
+
     try:
         parsed = parse_sfdisk_dump(table_text)
     except ManifestValidationError as exc:
         raise DiskBundleCaptureError(f"invalid partition layout: {exc}") from exc
     if not parsed:
-        raise DiskBundleCaptureError("bundle capture requires a partition table with at least one partition")
+        return capture_full_raw_fallback()
 
     tree_result = _run(run, [lsblk, "--bytes", "--json", "--paths", "--output",
                              "NAME,TYPE,PARTN,FSTYPE,PARTTYPE,PARTUUID,LABEL", source_path])
@@ -181,8 +198,8 @@ def capture_disk_bundle(
     capture_executables["dd"] = dd
     try:
         plan = plan_whole_disk_bundle(source_size, sector_size, partitions, filesystems, partclone_paths)
-    except DiskBundlePlanError as exc:
-        raise DiskBundleCaptureError(f"cannot plan complete disk bundle: {exc}") from exc
+    except DiskBundlePlanError:
+        return capture_full_raw_fallback()
 
     age = available.get("age") or shutil.which("age")
     def protect(artifact):
@@ -242,8 +259,31 @@ def capture_disk_bundle(
                     )
                 except CaptureCancelled:
                     raise
-                except CaptureError as exc:
-                    raise DiskBundleCaptureError(f"partition {number} capture failed: {exc}") from exc
+                except CaptureError as partclone_error:
+                    # If Partclone cannot complete a supported partition, retry
+                    # that partition as RAW before abandoning the whole bundle.
+                    raw_suffix = {
+                        "none": "", "gzip": ".gz", "xz": ".xz",
+                        "zstd": ".zst", "lz4": ".lz4",
+                    }[compression]
+                    raw_filename = f"{image_id}.p{number}.raw{raw_suffix}"
+                    try:
+                        artifact = capture_partition(
+                            part_path, None, stage, raw_filename, f"p{number}",
+                            capture_executables, compression=compression,
+                            compression_level=compression_level,
+                            device_validator=device_validator, popen_factory=popen_factory,
+                            source_safety_check=safety,
+                            expected_size_bytes=segment.length_bytes,
+                            effective_uid=effective_uid,
+                            progress_callback=progress_callback,
+                        )
+                    except CaptureCancelled:
+                        raise
+                    except CaptureError as raw_error:
+                        raise DiskBundleCaptureError(
+                            f"partition {number} Partclone capture failed and RAW fallback failed: {raw_error}"
+                        ) from partclone_error
             artifact = protect(artifact)
             artifacts.append(artifact)
             names.append(artifact.filename)
