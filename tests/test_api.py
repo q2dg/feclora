@@ -741,6 +741,45 @@ class APITests(unittest.TestCase):
         self.assertEqual(report["artifacts"][0]["stored_digest"], "verified")
         self.assertEqual(report["artifacts"][0]["decoded_bytes"], 4)
 
+    def test_verify_image_consumes_one_time_passphrase_for_age_artifacts(self):
+        import io
+        from contextlib import nullcontext
+        from pathlib import Path
+        operation_id = "123e4567-e89b-12d3-a456-426614174000"
+        artifact = SimpleNamespace(
+            filename="disk.raw.age", role="disk-image", size_bytes=4,
+            sha256="c" * 64, encryption="age", compression="none", format="raw",
+        )
+        manifest = SimpleNamespace(
+            image_id="encrypted", image_type="disk", source_size_bytes=4,
+            artifacts=[artifact],
+        )
+        with patch("feclora.api._image_manifest", return_value=Path("/repo/encrypted.manifest.json")), patch(
+            "pathlib.Path.read_text", return_value="{}"
+        ), patch("feclora.api.ImageManifest.from_json", return_value=manifest), patch(
+            "feclora.api.os.path.isfile", return_value=False
+        ), patch("feclora.api._security_material", return_value={
+            "age_decryption_available": True,
+        }), patch("feclora.api._client_runtime_config", return_value=None), patch(
+            "feclora.api._repository", return_value=Path("/repo")
+        ), patch(
+            "feclora.storage.capture_passphrase.consume", return_value="one-time-secret",
+        ) as consume, patch(
+            "feclora.storage.disk_restore._verified_artifact_stream",
+            return_value=nullcontext(io.BytesIO(b"data")),
+        ) as verified_stream, patch(
+            "feclora.storage.disk_restore._decoded_stream",
+            side_effect=lambda stream, _compression: stream,
+        ):
+            report = __import__("feclora.api", fromlist=["_verify_image"])._verify_image({
+                "image_id": "encrypted", "passphrase_operation_id": operation_id,
+            })
+
+        consume.assert_called_once_with(operation_id, timeout=1.0, poll_interval=0.05)
+        self.assertEqual(verified_stream.call_args.args[3], "one-time-secret")
+        self.assertTrue(report["verified"])
+        self.assertEqual(report["artifacts"][0]["decoded_bytes"], 4)
+
     def test_verify_image_rejects_decoded_disk_size_mismatch(self):
         import io
         from contextlib import nullcontext
