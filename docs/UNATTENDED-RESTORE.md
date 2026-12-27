@@ -4,6 +4,21 @@
 
 *Illustrative mockup — not a screenshot. It distinguishes the normal interactive Live path from the explicitly configured answer-file path.*
 
+## Scope boundary: local unattended restore
+
+This document describes the current shared remote DeploymentJob answer path.
+The backend also contains a separate single-use RestoreProfile executor for
+local disk and partition restore, but it is not exposed by the GTK Restore
+assistant and is not the same HTTP answer-file workflow. Do not describe local
+unattended restore as complete in the operator UI.
+
+The target UX is one **Answer file URL** choice inside Restore, available for
+every restore scope. The answer contract must express either one local target
+or a MAC-to-stable-target map for remote Clients, plus image/repository,
+disk-versus-partition scope, boot method (Live/ISO or PXE) and explicit
+automatic-start authorization. Keep credentials and age passphrases out of
+the document. The PXE answer endpoint remains plain HTTP by design.
+
 ## One Live system, one restore path
 
 Feclora ISO and PXE boot the same Fedora Live image. The Feclora PXE
