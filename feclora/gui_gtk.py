@@ -1733,6 +1733,11 @@ class FecloraGTK:
         self.remote_job_wizard_next.add_css_class("suggested-action")
         self.remote_job_wizard_next.connect("clicked", self._advance_remote_job_wizard)
         wizard_nav.append(self.remote_job_wizard_next)
+        self.remote_job_wizard = ProgressiveWizard(
+            {f"step{index}": group for index, group in enumerate(self.remote_job_wizard_groups)},
+            self.remote_job_wizard_status, self.remote_job_wizard_back,
+            self.remote_job_wizard_next, self.tr,
+        )
         create = Gtk.Button(label=self.tr("remote_job_save_definition"))
         create.connect("clicked", self._create_remote_job_from_form)
         create_row = Adw.ActionRow(title=self.tr("remote_job_save_definition"), subtitle=self.tr("remote_job_form_save_subtitle"))
@@ -2003,30 +2008,30 @@ class FecloraGTK:
         )
 
     def _advance_remote_job_wizard(self, _button: Gtk.Button) -> None:
-        if self._remote_job_wizard_step == 1:
+        def validate_clients_and_bindings() -> str | None:
             try:
                 self._remote_job_form_payload(review=True)
             except Exception as error:
-                self.remote_job_wizard_status.set_text(
-                    self.tr("remote_job_form_required") + str(error)
-                )
-                return
-        self._set_remote_job_wizard_step(self._remote_job_wizard_step + 1)
+                return self.tr("remote_job_form_required") + str(error)
+            return None
+
+        validate = validate_clients_and_bindings if self._remote_job_wizard_step == 1 else None
+        self.remote_job_wizard.advance(validate)
+        self._remote_job_wizard_step = self.remote_job_wizard.step
+        if self._remote_job_wizard_step == 2:
+            self._refresh_remote_job_review()
 
     def _set_remote_job_wizard_step(self, step: int) -> None:
-        step = max(0, min(2, step))
-        self._remote_job_wizard_step = step
-        for index, group in enumerate(self.remote_job_wizard_groups):
-            group.set_visible(index == step)
-        self.remote_job_wizard_back.set_sensitive(step > 0)
-        self.remote_job_wizard_next.set_visible(step < 2)
+        self.remote_job_wizard.configure(
+            (("step0",), ("step1",), ("step2",)), step=step
+        )
+        self._remote_job_wizard_step = self.remote_job_wizard.step
         self.remote_job_wizard_next.set_label(
-            self.tr("remote_job_wizard_review") if step == 1 else self.tr("remote_job_wizard_next")
+            self.tr("remote_job_wizard_review")
+            if self._remote_job_wizard_step == 1
+            else self.tr("remote_job_wizard_next")
         )
-        self.remote_job_wizard_status.set_text(
-            self.tr("remote_job_wizard_step_counter").format(step=step + 1, total=3)
-        )
-        if step == 2:
+        if self._remote_job_wizard_step == 2:
             self._refresh_remote_job_review()
 
     def _refresh_remote_job_review(self) -> None:
