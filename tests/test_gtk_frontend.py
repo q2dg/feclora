@@ -1356,8 +1356,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("Gtk.FileChooserNative.new", download)
         self.assertIn("tempfile.mkstemp", download)
         self.assertIn("on_event=receive", download)
+        self.assertIn("self._pending_image_downloads", download)
         self.assertIn("transfer[\"bytes_written\"] != size", saved)
         self.assertIn("os.replace(transfer[\"temporary\"], destination)", saved)
+        self.assertIn("def _cleanup_pending_image_downloads", self.source)
+        self.assertIn("frontend._cleanup_pending_image_downloads()", self.source)
         self.assertIn("self._image_repository_id() == repository_id", current)
         self.assertIn("(self._selected_image() or {}).get(\"image_id\") == image_id", current)
 
