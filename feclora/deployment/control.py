@@ -533,15 +533,19 @@ class DeploymentControlServer:
                 registered_mac = mac
             return ReadyClient(mac, description, target_device)
         except Exception as exc:
+            with self._lock:
+                self._pending_sockets.discard(accepted)
+                if tls_socket is not None:
+                    self._pending_sockets.discard(tls_socket)
+                if registered_mac is not None and self._sessions.get(registered_mac) is tls_socket:
+                    self._sessions.pop(registered_mac, None)
+                    self._client_image_encryption.pop(registered_mac, None)
+                    self._target_devices.pop(registered_mac, None)
             if registered_mac is not None:
                 try:
                     self.coordinator.disconnect_client(registered_mac, f"control handshake failed: {exc}")
                 except CoordinatorError:
                     pass
-            with self._lock:
-                self._pending_sockets.discard(accepted)
-                if tls_socket is not None:
-                    self._pending_sockets.discard(tls_socket)
             if tls_socket is not None:
                 try:
                     tls_socket.close()
