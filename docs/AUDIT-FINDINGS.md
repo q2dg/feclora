@@ -66,7 +66,7 @@ A finding is recorded as a defect only when there is a specific affected path, a
 The following are genuine incomplete capabilities or acceptance items, not additional confirmed runtime safety defects:
 
 - Disk and partition QCOW2 capture/restore use the optional age envelope; separate compression remains unsupported by design. Image browsing and verification use the one-time `provide_image_passphrase` handoff; whole-disk partition-table inspection intentionally reads the separately stored unencrypted metadata artifact.
-- Unattended restoration is configured only through HTTP-hosted answer files; local restore profiles and their standalone executor have been retired.
+- Unattended restoration uses the shared schema-v1 DeploymentJob answer, retrieved over HTTP or explicitly selected from a local partition/USB; local restore profiles and their standalone executor have been retired.
 - Ten catalogs contain machine-generated translations and still need native-speaker linguistic review: `ar`, `ca`, `de`, `eu`, `fr`, `gl`, `it`, `ja`, `pt` and `pt_BR`.
 - Arabic RTL is selectable, but visual acceptance remains pending. Visual review of all 25 locales is also an owner-run task.
 - The desired single progressive assistant is not yet realized: local Operations, the three-stage Remote Jobs builder and the Images browser remain separate operator workflows.
