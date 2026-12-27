@@ -3981,16 +3981,12 @@ def dispatch(request: Any) -> dict[str, Any]:
         if params:
             raise APIError("inventory does not accept parameters")
         return collect_inventory()
-    if action in {"list_answer_partitions", "mount_answer_partition", "join_local_answer", "unmount_answer_partition"}:
+    if action in {"mount_answer_partition", "join_local_answer", "unmount_answer_partition"}:
         from feclora.storage.answer_source import (
-            AnswerSourceError, list_answer_partitions, mount_answer_partition,
+            AnswerSourceError, mount_answer_partition,
             join_local_answer, unmount_answer_partition,
         )
         try:
-            if action == "list_answer_partitions":
-                if params:
-                    raise APIError("list_answer_partitions does not accept parameters")
-                return list_answer_partitions()
             if action == "mount_answer_partition":
                 if set(params) != {"device_path"}:
                     raise APIError("mount_answer_partition requires exactly device_path")
