@@ -519,7 +519,7 @@ def _start_shared_deployment_job(
     from feclora.deployment.runtime_config import load_client_runtime_config
 
     job_id = answer.get("job_id")
-    host = answer.get("_server_address")
+    host = answer.get("_server_address", answer.get("coordinator_address"))
     if not isinstance(job_id, str) or not isinstance(host, str) or not host:
         raise PXEAnswerClientError("shared PXE DeploymentJob is missing its job ID or Server address")
     config = load_client_runtime_config("/etc/feclora/deployment-client.json")
