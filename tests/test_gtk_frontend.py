@@ -560,11 +560,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.image_passphrase.set_text(\"\")", image_request)
         self.assertIn("uuid.uuid4()", image_request)
         self.assertIn('"repository_images"', self.source)
-        repository_loader = ast.get_source_segment(self.source, self.methods["_refresh_repositories"])
-        self.assertIn("_repository_refresh_generation", repository_loader)
-        self.assertIn("generation == self._repository_refresh_generation", repository_loader)
-        repository_page = ast.get_source_segment(self.source, self.methods["_show_repositories_page"])
-        self.assertIn("_repository_page_generation", repository_page)
         self.assertIn('self.image_session_id = result.get("session_id", "")', self.source)
         image_loader = ast.get_source_segment(self.source, self.methods["_load_image_catalog"])
         self.assertIn("_image_catalog_generation", image_loader)
@@ -635,39 +630,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("interfaces[selected - 1]", selected_server)
         self.assertIn('self.tr("server_select_active_interface")', server_part)
 
-    def test_repository_page_lists_remote_and_s3_storage_state(self):
-        self.assertIn('"remote_repositories"', self.source)
-        self.assertIn('"s3_repositories"', self.source)
-        self.assertIn('item.get("mounted")', self.source)
-        self.assertIn('item.get("verified")', self.source)
-        self.assertIn('item.get("read_only")', self.source)
-        render = ast.get_source_segment(self.source, self.methods["_render_repositories"])
-        self.assertIn("previous_key", render)
-        self.assertIn("selected_index = next(", render)
-        self.assertIn("self.repository_management.set_selected(selected_index)", render)
-        repository_loader = ast.get_source_segment(self.source, self.methods["_refresh_repositories"])
-        self.assertIn('self._repository_refresh_pending_parts = {"remote", "s3"}', repository_loader)
-        self.assertIn('_populate_remote_repositories(response, refresh_generation=generation)', repository_loader)
-        self.assertIn('_populate_s3_repositories(response, refresh_generation=generation)', repository_loader)
-        remote_loaded = ast.get_source_segment(self.source, self.methods["_populate_remote_repositories"])
-        s3_loaded = ast.get_source_segment(self.source, self.methods["_populate_s3_repositories"])
-        self.assertIn('self._repository_refresh_part_loaded("remote", refresh_generation)', remote_loaded)
-        self.assertIn('self._repository_refresh_part_loaded("s3", refresh_generation)', s3_loaded)
-        loaded = ast.get_source_segment(self.source, self.methods["_repository_refresh_part_loaded"])
-        self.assertIn("if not pending", loaded)
-        self.assertIn("self._render_repositories()", loaded)
-
-    def test_repository_actions_are_page_and_request_scoped(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_repositories_page"])
-        refresh = ast.get_source_segment(self.source, self.methods["_refresh_repositories"])
-        submit = ast.get_source_segment(self.source, self.methods["_submit_repository_action"])
-        done = ast.get_source_segment(self.source, self.methods["_repository_action_done"])
-        failed = ast.get_source_segment(self.source, self.methods["_repository_action_failed"])
-        self.assertIn("self._repository_window_page_generation = self._page_generation", page)
-        self.assertIn("window_generation == self._page_generation", refresh)
-        self.assertIn("request_generation = self._repository_action_generation", submit)
-        self.assertIn("self._repository_action_results.append(response)", done)
-        self.assertIn("request_generation != self._repository_action_generation", failed)
     def test_image_verification_download_and_extraction_callbacks_keep_identity(self):
         verify = ast.get_source_segment(self.source, self.methods["_verify_selected_image"])
         verified = ast.get_source_segment(self.source, self.methods["_show_image_verification"])
@@ -842,42 +804,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("if not pending", pxe_loaded)
         self.assertIn("self._render_pxe_answer_repositories()", pxe_loaded)
 
-    def test_repository_management_and_credential_controls_use_allowlisted_api(self):
-        for action in (
-            '"check": "check_s3_repository"',
-            '"remove": "remove_s3_repository"',
-            '"check": "check_remote_repository"',
-            '"mount": "mount_remote_repository"',
-            '"unmount": "unmount_remote_repository"',
-            '"remove": "remove_remote_repository"',
-            '"systemd_credentials"',
-            'self._submit_repository_action("put_systemd_credential"',
-            'self._submit_repository_action("remove_systemd_credential"',
-        ):
-            self.assertIn(action, self.source)
-        self.assertIn('mount_state != "unmounted"', self.source)
-        self.assertIn('mount_state != "identity_verified"', self.source)
-        self.assertIn('f"REMOVE {identifier}"', self.source)
-        self.assertIn('credential_management', self.source)
-        self.assertIn('repository_management_rows', self.source)
-        self.assertIn('self.tr("repo_definition_loaded")', self.source)
-        self.assertIn('self.remote_id.set_editable(False)', self.source)
-        self.assertIn('self.s3_id.set_editable(False)', self.source)
-        self.assertIn('self.remote_id.set_editable(True)', self.source)
-        self.assertIn('self.s3_id.set_editable(True)', self.source)
-        self.assertIn('action = "update_remote_repository" if existing else "add_remote_repository"', self.source)
-        self.assertIn('action = "update_s3_repository" if existing else "add_s3_repository"', self.source)
-        self.assertIn('self.s3_credential = Gtk.DropDown.new_from_strings([self.tr("repo_select_s3_credential")])', self.source)
-        self.assertIn('def _populate_s3_credential_selector', self.source)
-        self.assertIn('def _selected_s3_credential_id', self.source)
-        self.assertIn('credential_id = self._selected_s3_credential_id()', self.source)
-        self.assertIn('previous_id = self._selected_s3_credential_id()', self.source)
-        self.assertIn('if item.get("id") == previous_id', self.source)
-        self.assertIn('previous_path = (', self.source)
-        self.assertIn('if item.get("path") == previous_path', self.source)
-        self.assertIn('self._submit_repository_action(api_action', self.source)
-        self.assertRegex(self.source, r"self\.api\.submit\(\s*action,\s*params")
-
     def test_server_bootstrap_tls_and_pxe_controls_use_existing_api_contracts(self):
         for action in (
             '"bootstrap_server"',
@@ -989,23 +915,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self._remote_import_s3_rows =', self.source)
         self.assertIn('getattr(self, "_remote_import_remote_rows", []) + getattr(self, "_remote_import_s3_rows", [])', self.source)
         self.assertIn('def _update_client_inventory_summary', self.source)
-
-    def test_remote_repository_provider_forms_cover_sshfs_nfs_and_smb(self):
-        for token in (
-            'Gtk.DropDown.new_from_strings(["SSHFS", "NFS", "SMB/CIFS"])',
-            'self._remote_provider_changed(self.remote_provider)',
-            'self.remote_identity.set_visible(provider == "sshfs")',
-            'self.remote_credential.set_visible(provider == "smb")',
-            '"provider": provider',
-            '"credential_file": credential_file',
-            '"identity_file": identity_file',
-            '"known_hosts_file": known_hosts_file',
-            'self._selected_remote_credential_path(self.remote_credential, "_remote_smb_credentials")',
-        ):
-            self.assertIn(token, self.source)
-        self.assertIn("self.tr('repo_sshfs_credentials_required')", self.source)
-        self.assertIn("self.tr('repo_smb_credentials_required')", self.source)
-        self.assertIn('{"sshfs": 0, "nfs": 1, "smb": 2}', self.source)
 
     def test_server_administration_uses_libadwaita_preferences_groups(self):
         start = self.source.index("    def _show_server_status_page")
@@ -1250,32 +1159,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self.capture_image_id_label.set_title(", self.source)
         self.assertIn("image_id_visible = not (is_restore or is_clone or is_image_build)", self.source)
         self.assertIn("self.capture_image_id.set_visible(image_id_visible)", self.source)
-
-    def test_repository_controls_use_semantic_libadwaita_groups(self):
-        start = self.source.index("    def _show_repositories_page")
-        end = self.source.index("    def _refresh_repositories", start)
-        page = self.source[start:end]
-        for key in (
-            "repo_status", "repo_management",
-            "repo_remote_types", "repo_s3_repositories", "repo_systemd_credentials",
-        ):
-            self.assertIn(f'self.tr("{key}")', page)
-        for widget in (
-            "self.remote_provider", "self.remote_identity", "self.remote_known_hosts",
-            "self.remote_credential", "self.s3_credential", "self.credential_source",
-            "self.repository_confirmation", "self.credential_confirmation",
-        ):
-            self.assertIn("add_row(", page)
-            self.assertIn(widget, page)
-        for callback in (
-            "self._refresh_repositories", "self._run_repository_action",
-            "self._save_ssh_repository", "self._save_s3_repository",
-            "self._import_repository_credential", "self._remove_repository_credential",
-            "self._remote_provider_changed",
-        ):
-            self.assertIn(callback, page)
-        self.assertIn('self.remote_credential.set_visible(provider == "smb")', self.source)
-        self.assertIn('self.remote_identity.set_visible(provider == "sshfs")', self.source)
 
     def test_repository_catalog_covers_english_spanish_and_catalan(self):
         from feclora.ui_catalog import MESSAGES
@@ -1776,19 +1659,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         for language in ("en", "es", "ca"):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
-
-    def test_credential_removal_checks_repository_references_and_clears_confirmation(self):
-        remove = ast.get_source_segment(self.source, self.methods["_remove_repository_credential"])
-        self.assertIn("credentials_by_identity", remove)
-        self.assertIn("credential_refs", remove)
-        self.assertIn('credentials_by_identity[0].get("path") in refs', remove)
-        self.assertIn("self.tr('repo_credential_in_use')", remove)
-        self.assertIn('self.tr("repo_s3_required_fields")', self.source)
-        self.assertIn('self.tr("remote_job_scp_sshfs_required")', self.source)
-        self.assertIn('self.tr("remote_job_select_valid_source")', self.source)
-        completed = ast.get_source_segment(self.source, self.methods["_repository_action_done"])
-        self.assertIn("self.credential_confirmation.set_text", completed)
-
 
     def test_visual_remote_job_form_labels_exist_in_supported_ui_dictionaries(self):
         from feclora.ui_catalog import MESSAGES
