@@ -3502,3 +3502,97 @@ msgstr "Lliura una contrasenya simètrica d’un sol ús a un client PXE autenti
 #. English source: Checking for a pending symmetric passphrase request…
 msgid "querying_age_passphrase"
 msgstr "Comprovant si hi ha una sol·licitud de contrasenya simètrica pendent…"
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source"
+msgstr "Fitxer de respostes local"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_source_description"
+msgstr "Selecciona una partició que contingui el JSON DeploymentJob compartit. Només es munta en mode de lectura durant aquesta selecció."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_no_partitions"
+msgstr "No s'han detectat particions. La resta d'opcions de restauració continuen disponibles."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_partition"
+msgstr "Partició"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_status"
+msgstr "Estat del fitxer de respostes"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_select_partition"
+msgstr "Selecciona una partició per cercar el fitxer de respostes compartit."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_file"
+msgstr "Cerca el fitxer de respostes"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_action"
+msgstr "Tria el fitxer de respostes"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mounting"
+msgstr "Muntant la partició seleccionada en mode de lectura…"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_mount_invalid"
+msgstr "La resposta del muntatge de la partició no és vàlida."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_choose_title"
+msgstr "Selecciona el fitxer de respostes DeploymentJob"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_json_files"
+msgstr "Fitxers JSON"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_file_path_invalid"
+msgstr "El fitxer seleccionat no té una ruta local."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_validating"
+msgstr "Validant les respostes i unint-se al desplegament compartit…"
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_joined"
+msgstr "S'ha unit al DeploymentJob compartit {job_id}."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_cancelled"
+msgstr "Selecció cancel·lada; Feclora ha alliberat els muntatges que havia creat."
+
+
+#: feclora/gui_gtk.py
+msgid "local_answer_error"
+msgstr "No s'ha pogut utilitzar el fitxer de respostes:"
+
+
+#: feclora/gui_gtk.py
+msgid "open"
+msgstr "Obre"
+
+
+#: feclora/gui_gtk.py
+msgid "cancel"
+msgstr "Cancel·la"
