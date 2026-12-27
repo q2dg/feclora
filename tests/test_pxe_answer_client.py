@@ -30,6 +30,7 @@ def answer() -> bytes:
         "start_policy": "automatic", "expected_clients": None,
         "start_deadline": None, "repository_id": "nas-images",
         "boot_method": "pxe", "confirm_destructive": True,
+        "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
         "target_bindings": {
             "52:54:00:12:34:56": {"wwn": "0x5000c50012345678", "serial": None},
         },
@@ -63,7 +64,7 @@ class PXEAnswerClientTests(unittest.TestCase):
             with self.assertRaisesRegex(PXEAnswerClientError, "conflicting"):
                 _discover_dhcp_answer_url()
 
-    def test_iso_boot_discovers_current_answer_url_from_dhcp(self):
+    def test_generic_iso_boot_ignores_dhcp_answer_option(self):
         with tempfile.TemporaryDirectory() as root:
             destination = Path(root) / "pxe" / "answer.json"
             stable_url = "http://192.0.2.10:8080/unattended-answer.json"
@@ -75,11 +76,11 @@ class PXEAnswerClientTests(unittest.TestCase):
                 result = fetch_live_pxe_answer(
                     "quiet ro", destination=destination,
                     downloader=lambda url: (seen.append(url) or answer()),
-                    dhcp_url_provider=lambda: stable_url,
+                    dhcp_url_provider=lambda: self.fail("generic ISO boot must not inspect DHCP"),
                 )
-            self.assertEqual(seen, [stable_url])
-            self.assertEqual(result["repository_id"], "nas-images")
-            self.assertEqual(destination.read_bytes(), answer())
+            self.assertIsNone(result)
+            self.assertEqual(seen, [])
+            self.assertFalse(destination.exists())
 
     def test_unattended_boot_downloads_validates_and_publishes_answer(self):
         with tempfile.TemporaryDirectory() as root:
@@ -151,6 +152,7 @@ class PXEAnswerClientTests(unittest.TestCase):
                 )
             self.assertEqual(result["_client_mac"], mac)
             self.assertEqual(result["_server_address"], "192.0.2.10")
+            self.assertEqual(result["_server_port"], 9555)
             self.assertEqual(result["target_bindings"], shared_job["target_bindings"])
 
     def test_shared_unicast_answer_starts_authenticated_client_job(self):
