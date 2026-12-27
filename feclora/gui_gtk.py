@@ -37,7 +37,7 @@ from feclora.operation_families import OPERATION_FAMILIES, family_for_operation,
 from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility, validate_restore_target_compatibility
 
 
-def _read_live_session_preferences() -> dict[str, str]:
+def _read_boot_local_preferences() -> dict[str, str]:
     path = Path("/run/feclora/session.json")
     try:
         info = path.lstat()
@@ -62,13 +62,13 @@ def _read_live_session_preferences() -> dict[str, str]:
 class FecloraGTK:
     def __init__(self, application: Adw.Application) -> None:
         self.application = application
-        # Session selections live only in /run. After the operator confirms
-        # them, the controlled Weston restart must resume at the main interface
-        # rather than returning to the welcome screen.
-        session_preferences = _read_live_session_preferences()
-        self.language = session_preferences.get("language", "en")
+        # These boot-local selections exist only in volatile /run. They bridge
+        # the controlled Weston restart after Continue; a fresh Live boot has
+        # no marker and must always show the language/keyboard welcome screen.
+        boot_preferences = _read_boot_local_preferences()
+        self.language = boot_preferences.get("language", "en")
         self._gettext = self._load_gettext(self.language)
-        self.keyboard_layout = session_preferences.get("layout", "us")
+        self.keyboard_layout = boot_preferences.get("layout", "us")
         self.keyboard_selection = self.keyboard_layout
         self._keyboard_selection_touched = False
         self._keyboard_preferences_loaded = False
@@ -88,7 +88,7 @@ class FecloraGTK:
         self._boot_frame_clock_handler: int | None = None
         self.window.connect("map", self._on_window_map)
         self.window.connect("close-request", self._on_close_request)
-        if {"language", "layout"}.issubset(session_preferences):
+        if {"language", "layout"}.issubset(boot_preferences):
             self._show_navigation()
         else:
             self._show_welcome()
