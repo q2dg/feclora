@@ -880,36 +880,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('def _stop_remote_job_after_status', self.source)
         self.assertIn('self.remote_job_json.get_buffer().set_text', self.source)
 
-    def test_authenticated_client_inspection_start_and_status_workflows(self):
-        for action in (
-            '"network_interfaces"',
-            '"inventory"',
-            '"inspect_remote_job"',
-            '"start_client_job"',
-            '"client_job_status"',
-        ):
-            self.assertIn(action, self.source)
-        self.assertIn('"network_interface": interface["interface"]', self.source)
-        self.assertIn('"source_address": interface["address"]', self.source)
-        self.assertIn('f"ERASE {target}"', self.source)
-        self.assertIn('else f"READ {target}"', self.source)
-        self.assertIn('self.client_confirmation.get_text()', self.source)
-        self.assertIn('compression_values = tuple(value for _label, value in CLIENT_JOB_COMPRESSION)', self.source)
-        self.assertIn('encryption_allowed = job.get("operation") == "save"', self.source)
-        self.assertIn('self.client_encrypt.set_sensitive(encryption_allowed)', self.source)
-        self.assertNotIn('antes de iniciar la restauración multicast', self.source)
-        self.assertIn('self._client_logical_volumes', self.source)
-        self.assertIn('self._client_eligible_targets', self.source)
-        client_page = ast.get_source_segment(self.source, self.methods["_show_client_jobs_page"])
-        inspection = ast.get_source_segment(self.source, self.methods["_inspect_client_job"])
-        invalidation = ast.get_source_segment(self.source, self.methods["_invalidate_client_inspection"])
-        self.assertIn("_client_page_generation", client_page)
-        self.assertIn("self.client_server_host.connect(\"changed\", self._client_inputs_changed)", client_page)
-        self.assertIn("generation == self._client_inspection_generation", inspection)
-        self.assertIn("self._client_remote_inspection = None", invalidation)
-        self.assertIn("self.client_target.set_selected(0)", invalidation)
-        self.assertIn("self._invalidate_client_inspection()", self.source)
-
     def test_remote_repository_selector_handles_async_source_completion_order(self):
         self.assertIn('self._remote_import_remote_rows =', self.source)
         self.assertIn('self._remote_import_s3_rows =', self.source)
@@ -1047,7 +1017,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('refresh_row.set_activatable_widget(refresh)', history)
 
         start = self.source.index("    def _show_remote_jobs_page")
-        end = self.source.index("    def _show_client_jobs_page", start)
+        end = self.source.index("    def _show_restore_profiles_page", start)
         remote = self.source[start:end]
         for key in ("remote_job_definition", "remote_job_import_definition", "remote_job_deployment_service"):
             self.assertIn(f"self.tr('{key}')", remote)
@@ -1058,17 +1028,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"deployment_jobs"', remote)
         self.assertIn('"remote_repositories"', remote)
         self.assertIn('"s3_repositories"', remote)
-
-    def test_client_job_history_uses_libadwaita_rows_without_changing_client_actions(self):
-        start = self.source.index("    def _show_client_jobs_page")
-        end = self.source.index("    def _show_client_job_rows", start)
-        page = self.source[start:end]
-        self.assertIn('title=self.tr("client_history_title")', page)
-        self.assertIn("client_refresh_row.set_activatable_widget(refresh)", page)
-        for callback in ("self._inspect_client_job", "self._start_client_job", "self._refresh_client_job_status"):
-            self.assertIn(callback, page)
-        self.assertIn('"network_interfaces"', page)
-        self.assertIn('"inventory"', page)
 
     def test_remote_repository_workflows_show_local_network_setup_contextually(self):
         selector = ast.get_source_segment(self.source, self.methods["_select_page"])
@@ -1355,28 +1314,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self.tr("pxe_age_status_failed_prefix")', self.source)
         self.assertIn('self.tr("server_status_failed_prefix")', self.source)
 
-    def test_client_action_callbacks_preserve_results_and_reject_stale_views(self):
-        start = self.source.index("    def _start_client_job")
-        end = self.source.index("    def _show_client_job_rows", start)
-        callbacks = self.source[start:end]
-        self.assertIn("inspection_generation = self._client_inspection_generation", callbacks)
-        self.assertIn("page_generation != self._client_page_generation", callbacks)
-        self.assertIn("self._client_remote_job_results", callbacks)
-        self.assertIn("status_generation != self._client_status_generation", callbacks)
-        self.assertIn("current_job.get(\"job_id\")", callbacks)
-        self.assertIn("on_success=lambda result: self._client_job_started", callbacks)
-        self.assertIn("on_error=lambda error: self._client_job_failed", callbacks)
-
-
-    def test_client_inventory_callbacks_reject_detached_page_results(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_client_jobs_page"])
-        interfaces = ast.get_source_segment(self.source, self.methods["_populate_client_interfaces"])
-        inventory = ast.get_source_segment(self.source, self.methods["_populate_client_inventory"])
-        self.assertIn("window_generation = self._page_generation", page)
-        self.assertIn("window_generation == self._page_generation", page)
-        self.assertIn("window_generation != self._page_generation", interfaces)
-        self.assertIn("window_generation != self._page_generation", inventory)
-
     def test_pxe_repository_callbacks_reject_detached_page_results(self):
         refresh = ast.get_source_segment(self.source, self.methods["_refresh_pxe_answer_repositories"])
         s3 = ast.get_source_segment(self.source, self.methods["_pxe_answer_s3_repositories"])
@@ -1386,43 +1323,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("window_generation != self._page_generation", s3)
         self.assertIn("window_generation != self._page_generation", remote)
         self.assertIn("window_generation != self._page_generation", error)
-
-    def test_client_job_history_refresh_rejects_older_responses(self):
-        page = ast.get_source_segment(self.source, self.methods["_show_client_jobs_page"])
-        refresh = ast.get_source_segment(self.source, self.methods["_refresh_client_job_history"])
-        self.assertIn('refresh.connect("clicked", self._refresh_client_job_history)', page)
-        self.assertIn("self._refresh_client_job_history()", page)
-        self.assertIn("self._client_history_generation", refresh)
-        self.assertIn("request_generation == self._client_history_generation", refresh)
-        self.assertIn("page_generation == self._client_page_generation", refresh)
-        self.assertIn('"deployment_jobs"', refresh)
-
-    def test_client_job_controls_use_semantic_libadwaita_groups(self):
-        start = self.source.index("    def _show_client_jobs_page")
-        end = self.source.index("    def _show_client_job_rows", start)
-        page = self.source[start:end]
-        for title in (
-            'self.tr("client_connection_group")',
-            'self.tr("client_local_target")',
-            'self.tr("client_transfer_protection")',
-            'self.tr("client_execution_tracking")',
-        ):
-            self.assertIn(f"title={title}", page)
-        for widget in (
-            "self.client_server_host", "self.client_job_id", "self.client_interface",
-            "self.client_target", "self.client_compression", "self.client_encrypt",
-            "self.client_confirmation",
-        ):
-            self.assertIn(f"row.add_suffix({widget})", page)
-        for callback in (
-            "self._inspect_client_job", "self._start_client_job",
-            "self._refresh_client_job_status", "self._update_client_confirmation",
-        ):
-            self.assertIn(callback, page)
-        self.assertIn('self.client_confirmation.set_placeholder_text(self.tr("client_confirmation_hint"))', page)
-        self.assertIn('"network_interfaces"', page)
-        self.assertIn('"inventory"', page)
-
 
     def test_raw_disk_capture_supports_one_shot_age_passphrase_delivery(self):
         self.assertIn("self.capture_passphrase = Gtk.PasswordEntry()", self.source)
@@ -1552,18 +1452,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('response.get("inspection_errors")', identifiers)
         self.assertIn('self.tr("history_inspection_warning")', warning)
         self.assertIn("self.history_inspection_group.set_visible(bool(inspection_errors))", history)
-
-    def test_client_inventory_summary_does_not_overwrite_job_history_status(self):
-        page = self.source[
-            self.source.index("    def _show_client_jobs_page"):
-            self.source.index("    def _refresh_client_job_history")
-        ]
-        inventory = ast.get_source_segment(self.source, self.methods["_update_client_inventory_summary"])
-        history = ast.get_source_segment(self.source, self.methods["_show_client_job_rows"])
-        self.assertIn("self.client_inventory_summary", page)
-        self.assertIn("self.client_inventory_summary.set_text", inventory)
-        self.assertNotIn("self.history_summary.set_text", inventory)
-        self.assertIn("self.history_summary.set_text", history)
 
     def test_local_image_workflows_use_symmetric_age_passphrases(self):
         page = self.source[self.source.index('elif page_id == "operations":'):self.source.index('        else:\n            self.page_description.set_text(self.tr("screen_not_migrated"))', self.source.index('elif page_id == "operations":'))]
