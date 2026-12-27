@@ -58,6 +58,20 @@ Remote provider acceptance must additionally cover disconnects, stale mounts,
 permissions, partial writes, concurrent readers and cleanup. The supported
 distribution model is one publisher per image and multiple concurrent readers.
 
+## Unsupported image-repository protocols and coordinator delivery
+
+HTTP/HTTPS and WebDAV/WebDAVS are not currently implemented as image
+repository providers. The HTTP service used by PXE publishes kernel/initramfs/
+Live assets and the shared answer JSON; it is not a general image repository
+client and does not proxy remote image payloads.
+
+For current remote image operations, Clients need the configured direct access
+to the selected SSHFS, NFS, SMB/CIFS or S3-compatible repository, except where
+the existing Server/Client transfer protocol explicitly streams data through
+the coordinator. The requested architecture in which the coordinator mounts
+any supported origin and serves every Client exclusively over HTTP is not yet
+implemented. Do not describe PXE's Caddy service as that image relay.
+
 ## S3-compatible object repositories
 
 S3 is an object-store integration, not a filesystem mount. The object adapter, separate root-managed repository registry, encrypted credentials, API and GTK configuration are implemented. Local capture, inventory, verified download, inspection, verification, extraction and restore use private temporary staging; the adapter uses
