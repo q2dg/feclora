@@ -143,7 +143,7 @@ The Kickstart reserves tty1 for Weston/GTK and enables Fedora's `kmsconvt@tty2.s
 3. **Done:** integrate the symmetric age passphrase handoff across disk/partition, LVM, Stratis and Btrfs capture/restore, verification and file browsing/extraction. Keep recipient-based encryption unsupported.
 4. **Partially done:** contextual Server/PXE administration, including answer publication and revocation, is integrated from Remote jobs. Guided bounded connection/write checks for remote repositories remain to be completed and validated.
 5. Add guided mounting of a selected local partition as an image repository. The current local repository manager only discovers and verifies partitions that are already mounted; repository selection in image workflows is already present.
-6. Integrate local restore profiles into the local Restore workflow, with stable target binding and authorization review. Keep this separate from remote DeploymentJobs and their HTTP answer-file protocol.
+6. Expose the existing local restore-profile API in the local Restore GTK workflow. The backend already supports listing, creating and executing disk/partition profiles; GTK currently does not call those actions. The guided flow must review the bound target, expiry and single-use state before explicit execution. Keep this separate from remote DeploymentJobs and their HTTP answer-file protocol.
 7. Run the existing automated suite, then BIOS/UEFI, USB/ISO, PXE, two-node, multi-node and destructive-media acceptance on disposable hardware. Keep the streamed file-extraction implementation covered by automated tests; the remaining real-compositor interaction check is operator acceptance.
 
 ## Acceptance criteria
