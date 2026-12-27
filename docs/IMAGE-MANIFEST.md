@@ -93,8 +93,7 @@ Restore verifies the stored digest, rejects backing or external data-file
 dependencies before structural checking, checks the virtual capacity, and
 converts to a private RAW staging file before using the normal whole-disk
 or partition writer as appropriate. The temporary filesystem needs free space for the stored QCOW2 file,
-the full RAW virtual capacity and a small safety margin. No guest driver,
-initramfs or firmware repair is performed.
+the full RAW virtual capacity and a small safety margin.
 
 Each artifact records a safe basename, role, encoding, compression,
 encryption, stored byte length and SHA-256 digest. Partition-image and
