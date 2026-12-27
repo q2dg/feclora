@@ -1,5 +1,6 @@
 """Verified partition restore using Partclone or raw dd."""
 from __future__ import annotations
+import json
 import gzip
 import hashlib
 import lzma
