@@ -79,6 +79,7 @@ class FecloraGTK:
         self.api = GtkAPIClient()
         self._pxe_handoff = self._read_interactive_pxe_handoff()
         self._pxe_enrollment_started = False
+        self._pxe_handoff_wait_attempts = 0
         self.window = Adw.ApplicationWindow(application=application)
         self.toast_overlay = Adw.ToastOverlay()
         self.window.set_content(self.toast_overlay)
@@ -355,16 +356,44 @@ class FecloraGTK:
                 "Interactive PXE handoff is invalid: " + str(handoff["error"])
             ))
             return False
-        self.toast_overlay.add_toast(Adw.Toast.new(
-            "PXE deployment detected. Inspecting the Server job and local targets…"
-        ))
+        if self._pxe_handoff_wait_attempts == 0:
+            self.toast_overlay.add_toast(Adw.Toast.new(
+                "PXE deployment detected. Waiting for the secure boot handoff…"
+            ))
+        self.api.submit(
+            "pxe_client_enrollment_status", {},
+            on_success=self._accept_interactive_pxe_marker,
+            on_error=self._show_error,
+        )
+        return False
+
+    def _accept_interactive_pxe_marker(self, status: dict[str, Any]) -> None:
+        handoff = self._pxe_handoff
+        if not isinstance(status, dict) or not status.get("job_id"):
+            self._pxe_handoff_wait_attempts += 1
+            if self._pxe_handoff_wait_attempts <= 30:
+                GLib.timeout_add_seconds(1, self._begin_interactive_pxe_enrollment)
+                return
+            self._show_error(RuntimeError("The interactive PXE handoff marker was not published by the Live boot service"))
+            return
+        if status.get("job_id") != handoff["job_id"]:
+            self._show_error(RuntimeError("The published PXE handoff does not match this booted job"))
+            return
+        if not status.get("pending"):
+            self.toast_overlay.add_toast(Adw.Toast.new(
+                "PXE Client job is already terminal: " + str(status.get("phase", "unknown"))
+            ))
+            return
+        handoff.update({
+            "host": status["host"], "port": status["port"],
+            "client_mac": status["client_mac"],
+        })
         self.api.submit(
             "inspect_remote_job",
             {"host": handoff["host"], "job_id": handoff["job_id"], "port": handoff["port"]},
             on_success=lambda result: self._load_interactive_pxe_choices(handoff, result),
             on_error=self._show_error,
         )
-        return False
 
     def _load_interactive_pxe_choices(
         self, handoff: dict[str, Any], inspection: dict[str, Any],
@@ -372,8 +401,10 @@ class FecloraGTK:
         job = inspection.get("job") if isinstance(inspection, dict) else None
         if (not isinstance(job, dict) or job.get("job_id") != handoff["job_id"]
                 or inspection.get("client_mac") != handoff["client_mac"]
-                or job.get("operation") not in {"save", "restore", "clone"}
-                or job.get("target_type") not in {"disk", "partition", "logical_volume"}):
+                or job.get("boot_method") != "pxe"
+                or job.get("admission_mode") != "interactive"
+                or job.get("operation") != "restore"
+                or job.get("target_type") not in {"disk", "partition"}):
             self._show_error(RuntimeError("Server returned an unsupported or mismatched PXE deployment job"))
             return
         collected: dict[str, Any] = {}
@@ -438,7 +469,7 @@ class FecloraGTK:
         devices: list[dict[str, Any]], interfaces: list[dict[str, Any]],
     ) -> None:
         operation = job["operation"]
-        verb = "READ" if operation == "save" else "ERASE"
+        verb = "ERASE"
         device_labels = [
             " · ".join(str(value) for value in (
                 item.get("path"), item.get("model"), item.get("size_bytes"),
