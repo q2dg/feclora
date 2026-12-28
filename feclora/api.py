@@ -1741,10 +1741,12 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image", "receive_btrfs_subvolume"}:
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(item - {"age_passphrase", "decrypt_passphrase"} for item in accepted_params)
-    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image"}:
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}:
         accepted_params = accepted_params + tuple(
             (item - {"repository_id"}) | {"image_url"} for item in accepted_params
         )
+    if action == "extract_partition_image":
+        accepted_params = accepted_params + tuple(item | {"image_url"} for item in accepted_params)
     if action in {"capture_logical_volume", "capture_stratis_filesystem"}:
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params)
