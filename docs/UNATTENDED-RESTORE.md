@@ -103,9 +103,11 @@ The answer is one declarative schema-v2 DeploymentJob JSON document shared by
 the entire client group. It describes the restore operation, image ID, managed
 repository ID, authorized client MAC list, a per-client stable target identity
 (WWN and/or serial for disks; parent WWN/serial plus PARTUUID for partitions)
-in `target_bindings`, and explicit destructive-start flags. It must not contain shell commands, arbitrary
-executable arguments, device paths, passwords, private keys, bearer tokens or
-per-client identity material.
+in `target_bindings`, and explicit destructive-start flags. The current job
+schema does not yet bind the answer to the selected manifest's SHA-256 digest;
+that and same-origin sidecar discovery remain engineering gaps. It must not
+contain shell commands, arbitrary executable arguments, device paths,
+passwords, private keys, bearer tokens or per-client identity material.
 
 The target is resolved against the current block-device inventory. Exactly
 one whole disk must match for disk restore; for partition restore exactly one
