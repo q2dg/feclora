@@ -68,6 +68,9 @@ _ALLOWED_FIELDS = {
     "confirm_destructive",
     "coordinator_address",
     "coordinator_port",
+    "admission_mode",
+    "max_clients",
+    "max_duration_seconds",
 }
 
 
@@ -96,10 +99,15 @@ class DeploymentJob:
     confirm_destructive: bool = False
     coordinator_address: str | None = None
     coordinator_port: int | None = None
+    admission_mode: str | None = None
+    max_clients: int | None = None
+    max_duration_seconds: int | None = None
 
     @property
     def minimum_ready_clients(self) -> int:
         """Minimum READY peers required before the explicit Server arm action."""
+        if self.boot_method == "pxe":
+            return 1
         if self.start_policy == "expected_clients":
             return int(self.expected_clients or 0)
         if self.start_policy == "deadline":
@@ -119,7 +127,7 @@ class DeploymentJob:
         if missing:
             raise JobValidationError(f"Missing job fields: {', '.join(sorted(missing))}")
 
-        if isinstance(payload.get("schema_version"), bool) or payload.get("schema_version") != 1:
+        if isinstance(payload.get("schema_version"), bool) or payload.get("schema_version") != 2:
             raise JobValidationError("Unsupported deployment job schema_version")
 
         job_id = payload.get("job_id")
@@ -148,11 +156,27 @@ class DeploymentJob:
             if (isinstance(coordinator_port, bool) or not isinstance(coordinator_port, int)
                     or not 1024 <= coordinator_port <= 65535):
                 raise JobValidationError("coordinator_port must be between 1024 and 65535")
+        admission_mode = payload.get("admission_mode")
+        max_clients = payload.get("max_clients")
+        max_duration_seconds = payload.get("max_duration_seconds")
         confirm_destructive = payload.get("confirm_destructive", False)
         if not isinstance(confirm_destructive, bool):
             raise JobValidationError("confirm_destructive must be a boolean")
-        if boot_method == "pxe" and confirm_destructive is not True:
-            raise JobValidationError("PXE jobs require explicit confirm_destructive=true")
+        if boot_method == "pxe":
+            if confirm_destructive is not True:
+                raise JobValidationError("PXE jobs require explicit confirm_destructive=true")
+            if admission_mode not in {"interactive", "unattended"}:
+                raise JobValidationError("PXE jobs require admission_mode interactive or unattended")
+            for value, label in ((max_clients, "max_clients"), (max_duration_seconds, "max_duration_seconds")):
+                if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+                    raise JobValidationError(f"{label} must be a positive integer or null")
+            if max_clients is None and max_duration_seconds is None:
+                raise JobValidationError("PXE admission requires a client limit, a time limit, or both")
+            expected_policy = "automatic" if admission_mode == "unattended" else "manual"
+            if payload.get("start_policy") != expected_policy:
+                raise JobValidationError(f"PXE {admission_mode} admission requires start_policy={expected_policy}")
+        elif admission_mode is not None or max_clients is not None or max_duration_seconds is not None:
+            raise JobValidationError("PXE admission settings are valid only for PXE jobs")
 
         operation = payload.get("operation")
         if not isinstance(operation, str) or operation not in {"save", "restore", "clone"}:
@@ -197,8 +221,8 @@ class DeploymentJob:
             raise JobValidationError("remote clone supports whole disks or partitions only")
 
         clients = payload.get("authorized_clients")
-        if not isinstance(clients, list) or not clients:
-            raise JobValidationError("authorized_clients must be a non-empty list of MAC addresses")
+        if not isinstance(clients, list) or (not clients and boot_method != "pxe"):
+            raise JobValidationError("authorized_clients must be a non-empty list for non-PXE jobs; PXE jobs use dynamic admission")
         normalized_clients: list[str] = []
         for mac in clients:
             if not isinstance(mac, str) or not _MAC_RE.fullmatch(mac):
@@ -260,8 +284,8 @@ class DeploymentJob:
                 raise JobValidationError("PXE boot jobs must use network_interface=auto; the Live client already has DHCP networking")
             if repository_id is None:
                 raise JobValidationError("PXE boot restore jobs require repository_id")
-            if not bindings or len(bindings) != len(normalized_clients):
-                raise JobValidationError("PXE boot restore jobs require a stable target binding for every authorized Client")
+            if bindings or normalized_clients:
+                raise JobValidationError("PXE jobs must not contain MAC allowlists or per-client target bindings")
         elif not isinstance(interface, str) or not _INTERFACE_RE.fullmatch(interface):
             raise JobValidationError("network_interface must be a valid Linux interface name")
 
@@ -294,11 +318,10 @@ class DeploymentJob:
             raise JobValidationError("PXE boot jobs must use automatic start_policy")
         if policy == "automatic":
             if (operation != "restore" or confirm_destructive is not True
-                    or repository_id is None or not bindings
-                    or len(bindings) != len(normalized_clients)):
+                    or repository_id is None or (boot_method != "pxe" and not bindings)):
                 raise JobValidationError(
-                    "automatic unattended restores require explicit destructive confirmation, "
-                    "a managed repository and stable target bindings for every authorized Client"
+                    "automatic unattended restores require explicit destructive confirmation "
+                    "and a managed repository; non-PXE jobs also require stable target bindings"
                 )
 
         expected = payload.get("expected_clients")
@@ -344,6 +367,9 @@ class DeploymentJob:
             confirm_destructive=confirm_destructive,
             coordinator_address=coordinator_address,
             coordinator_port=coordinator_port,
+            admission_mode=admission_mode,
+            max_clients=max_clients,
+            max_duration_seconds=max_duration_seconds,
         )
 
     @classmethod
@@ -358,7 +384,7 @@ class DeploymentJob:
         return cls.from_dict(payload)
 
     def to_dict(self) -> dict[str, Any]:
-        """Return the canonical schema-v1 representation."""
+        """Return the canonical schema-v2 representation."""
         document = {
             "schema_version": self.schema_version,
             "job_id": self.job_id,
@@ -389,6 +415,10 @@ class DeploymentJob:
         if self.coordinator_address is not None:
             document["coordinator_address"] = self.coordinator_address
             document["coordinator_port"] = self.coordinator_port
+        if self.admission_mode is not None:
+            document["admission_mode"] = self.admission_mode
+            document["max_clients"] = self.max_clients
+            document["max_duration_seconds"] = self.max_duration_seconds
         if self.target_bindings:
             document["target_bindings"] = {
                 mac: (
@@ -406,6 +436,8 @@ class DeploymentJob:
         """Check membership only; this is not cryptographic authentication."""
         if not isinstance(mac_address, str) or not _MAC_RE.fullmatch(mac_address):
             return False
+        if self.boot_method == "pxe":
+            return True
         return mac_address.lower() in self.authorized_clients
 
     def authorizes_target(self, mac_address: str, device: dict[str, Any]) -> bool:
