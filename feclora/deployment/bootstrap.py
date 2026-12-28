@@ -1,4 +1,4 @@
-"""First-run Server deployment PKI and configuration bootstrap."""
+"""First-run plain-TCP Server deployment configuration bootstrap."""
 from __future__ import annotations
 
 import ipaddress
@@ -6,10 +6,7 @@ import json
 import os
 import stat
 import tempfile
-from pathlib import Path
-from typing import Any, Callable
-
-from feclora.deployment.managed_pki import initialize_server_pki
+from typing import Any
 
 
 class BootstrapError(RuntimeError):
@@ -53,12 +50,9 @@ def ensure_server_deployment_config(
     bind_address: str,
     *,
     config_path: str = "/etc/feclora/deployment-server.json",
-    pki_directory: str = "/etc/feclora/pki",
     repository: str = "/var/lib/feclora/images",
-    runner: Callable[..., Any] | None = None,
-    openssl: str = "/usr/bin/openssl",
 ) -> bool:
-    """Create TLS configuration and repository directories.
+    """Create the plain-TCP Server configuration and repository directories.
 
     Existing operator-managed configuration is never rewritten.
     """
@@ -76,16 +70,11 @@ def ensure_server_deployment_config(
         if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
             raise BootstrapError("existing Server deployment config must be root-owned mode 0600")
         return False
-    pki = initialize_server_pki(pki_directory, runner=runner, openssl=openssl)
     _ensure_directory(repository, 0o700)
     config = {
-        "schema_version": 1,
+        "schema_version": 2,
         "bind_address": str(address),
         "port": 9443,
-        "local_identity": "URI:feclora-server",
-        "ca_file": pki["ca_file"],
-        "certificate_file": pki["server_certificate"],
-        "private_key_file": pki["server_key"],
         "repository": repository,
     }
     _write_json(config_path, config)
