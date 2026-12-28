@@ -42,12 +42,12 @@ use this same contract. The schema keeps boot method and
 data transport as separate concepts: `boot_method` describes how the Live
 system started, while `transport` describes how image data is delivered.
 The shared schema-v1 answer path submits each Client to the same persistent
-authenticated DeploymentJob runtime, regardless of whether Live started from
+DeploymentJob runtime over plain TCP, regardless of whether Live started from
 USB/ISO or PXE. It supports whole-disk and partition image restore over unicast or multicast. One restore job can target multiple Clients; the selected transport is part of the shared DeploymentJob.
 Disk targets bind WWN/serial; partition targets bind the parent disk WWN
 and/or serial plus the partition-table PARTUUID. A partition must already
 exist on the selected parent disk; unattended restore never creates or
-resizes partitions. With unicast, each Client receives an independent TLS payload stream. With multicast, all Clients receive the same UDPcast artifact stream.
+resizes partitions. With unicast, each Client receives an independent plain TCP payload stream. With multicast, all Clients receive the same UDPcast artifact stream.
 PXE is only an optional way to boot Live and locate the same shared answer file.
 
 - ISO/Live: the operator selects the Server network interface and configures
@@ -118,8 +118,8 @@ restore engine performs its configured post-write verification.
 
 For unattended multi-client restore, the Server publishes **one answer document for the
 whole Client cohort**. Every Client consumes the same JSON, resolves its own
-stable target binding by MAC, and joins the same authenticated DeploymentJob.
-After the readiness policy is met, the Server sends an independent TLS unicast
+stable target binding by MAC, and joins the same DeploymentJob over plain TCP.
+After the readiness policy is met, the Server sends an independent plain TCP unicast
 stream to each Client. Concurrency is bounded, and one receiver failure does
 not cancel transfers to its peers. Each Client reports its own terminal result.
 
@@ -129,7 +129,7 @@ restore dispatcher writes to the bound disk.
 Because the answer authorizes destructive writes, only publish it after
 reviewing the target and image. The current answer transport is plain HTTP:
 the deployment explicitly trusts its configured Caddy network and does not
-provide cryptographic authentication or TLS for this endpoint. Do not
+provide cryptographic authentication or encryption for this endpoint. Do not
 expose the answer endpoint to untrusted networks.
 
 ## Repository access
@@ -162,7 +162,7 @@ PXE Server does not connect to, proxy or receive data from these repositories.
 - [x] Resolve answer repository IDs through the normal SSHFS, NFS, SMB/CIFS
       and S3 repository managers, without adding a second credential system.
 - [x] Use one schema-v1 DeploymentJob contract for interactive and unattended jobs, independent of ISO/USB or PXE boot.
-- [x] Route unattended shared-answer unicast and interactive authenticated
+- [x] Route unattended shared-answer unicast and interactive plain TCP
       restores through the shared manifest-backed restore dispatcher.
 - [x] Reject retired standalone schema-v2 answers and use only the shared DeploymentJob contract.
 - [ ] Run physical ISO/PXE acceptance with DHCP, repository credentials,
