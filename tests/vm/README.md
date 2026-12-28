@@ -34,24 +34,24 @@ In the Server guest:
 - [ ] UEFI iPXE chainloads and boots Feclora Live.
 - [ ] HTTP boot assets are served from the selected Server interface only.
 - [ ] Stop restores the original firewalld interface zone and stops transient units.
-- [ ] Server-authenticated TLS control-plane test passes in CI.
+- [ ] Plain-TCP deployment control-protocol tests pass in CI.
 - [ ] A disposable client target is selected and authorized locally before any write.
 - [ ] End-to-end image transfer, restore, read-back and per-client result are verified.
 
-Do not mark the TLS/artifact-transfer, disposable-disk restore or read-back items complete until those operations have actually run and the results have been recorded. VM PXE boot success alone does not prove a deployment or restore succeeded.
+Do not mark the artifact-transfer, disposable-disk restore or read-back items complete until those operations have actually run and the results have been recorded. VM PXE boot success alone does not prove a deployment or restore succeeded.
 
 ## Multi-client unicast and multicast restore acceptance
 
 This acceptance is operator-driven and uses disposable targets only.
 
-1. Boot the Server Live ISO and configure the repository and authenticated
+1. Boot the Server Live ISO and configure the repository and plain-TCP
    deployment service.
 2. Boot both Client VMs through PXE or Live ISO and confirm that each can
-   authenticate to the Server.
+   join the Server over plain TCP.
 3. Create one restore job with both Client MACs and distinct stable target
    bindings. Each Client independently approves its local target.
 4. Wait for the Server readiness barrier, then arm the job once.
-5. Confirm that the Server opens one independent TLS unicast payload stream
+5. Confirm that the Server opens one independent plain-TCP unicast payload stream
    per READY Client. The Server bounds concurrent transfers. For multicast,
    verify the auto-allocated group/port and UDPcast receiver path instead.
 6. Verify each Client's manifest/artifact checks, destination read-back and
@@ -84,8 +84,8 @@ runs the real unicast `execute_client_image_job` runtime with a locally
 approved partition target and a job-bound transfer offer. A local stream
 socket pair connects Feclora's actual framed control-message and
 `send_image_set`/`receive_image_set` transfer protocol; the socket pair
-stands in for an already-authenticated TLS stream and does not exercise TLS
-certificate negotiation or network routing. The actual `restore_partition`
+uses the same plain-TCP stream framing as deployment; it does not exercise
+physical network routing. The actual `restore_partition`
 engine performs the destructive write, safety checks, raw read-back and
 LUKS2 header verification against the second loop partition. The harness
 confirms an incorrect key is rejected, opens the restored container using

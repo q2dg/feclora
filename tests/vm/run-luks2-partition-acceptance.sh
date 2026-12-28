@@ -185,7 +185,7 @@ def safe_target(path):
 
 # Use a real local stream socket pair and Feclora's framed control/artifact
 # transfer protocol. The socket pair stands in for the already-authenticated
-# TLS stream; it does not exercise certificate negotiation or network routing.
+# plain-TCP stream; it does not exercise physical network routing.
 server_socket, client_socket = socket.socketpair()
 sender_errors = []
 
