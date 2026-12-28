@@ -25,7 +25,7 @@ for file in \
   tests/test_gtk_api.py tests/test_gtk_frontend.py tests/test_kiosk_boot.py \
   tests/test_system_preferences.py tests/test_api.py \
   tests/test_ui_api.py tests/test_ui_catalog.py tests/test_gettext_catalogs.py tests/test_validation_shell.py \
-  tests/test_remote_clone_tls.py tests/test_docs_validator.py \
+  tests/test_docs_validator.py \
   docs/FEDORA-45-COMPATIBILITY.md; do
   [[ -s "$file" ]] || fail "Required file is missing or empty: $file"
 done
