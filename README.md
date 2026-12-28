@@ -21,7 +21,6 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 ## What it does
 
 - Capture whole disks as QCOW2 or Partclone + manifest, and supported partitions as Partclone + manifest with automatic internal RAW fallback.
-  manifest-backed images.
 - Restore verified images to compatible disks or existing partitions, with
   explicit destructive confirmation.
 - Clone local disks and partitions, or deploy images to multiple remote
