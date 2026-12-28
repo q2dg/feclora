@@ -23,35 +23,34 @@ class RuntimeConfigTests(unittest.TestCase):
 
     def server_config(self):
         return {
-            "schema_version": 1, "bind_address": "192.0.2.2", "port": 9443,
-            "local_identity": "URI:feclora-server", "ca_file": "/pki/ca.crt",
-            "certificate_file": "/pki/server.crt", "private_key_file": "/pki/server.key",
-            "repository": "/repo",
+            "schema_version": 2, "bind_address": "192.0.2.2",
+            "port": 9443, "repository": "/repo",
         }
 
     def client_config(self):
         return {
-            "schema_version": 1, "host": "192.0.2.2", "port": 9443,
-            "server_identity": "URI:feclora-server",
-            "mac_address": "52:54:00:12:34:56", "ca_file": "/pki/ca.crt",
-            "repository": "/repo",
+            "schema_version": 2, "host": "192.0.2.2", "port": 9443,
+            "mac_address": "52:54:00:12:34:56", "repository": "/repo",
         }
 
-    def test_loads_server_configuration_without_client_enrollment_state(self):
+    def test_loads_server_configuration_without_certificate_material(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_config(directory, self.server_config())
             with patch("feclora.deployment.runtime_config.os.lstat", side_effect=fake_lstat):
                 config = load_server_runtime_config(path)
         self.assertEqual(config.bind_address, "192.0.2.2")
-        self.assertEqual(config.local_identity, "URI:feclora-server")
+        self.assertEqual(config.port, 9443)
+        self.assertEqual(config.repository, "/repo")
+        self.assertFalse(hasattr(config, "ca_file"))
 
-    def test_loads_client_server_trust_without_age_key_configuration(self):
+    def test_loads_client_configuration_without_server_trust_material(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self.write_config(directory, self.client_config())
             with patch("feclora.deployment.runtime_config.os.lstat", side_effect=fake_lstat):
                 config = load_client_runtime_config(path)
-        self.assertEqual(config.server_identity, "URI:feclora-server")
+        self.assertEqual(config.host, "192.0.2.2")
         self.assertEqual(config.mac_address, "52:54:00:12:34:56")
+        self.assertFalse(hasattr(config, "server_identity"))
 
     def test_rejects_non_ipv4_or_unspecified_server_bind(self):
         payload = self.server_config()
@@ -60,6 +59,19 @@ class RuntimeConfigTests(unittest.TestCase):
             path = self.write_config(directory, payload)
             with patch("feclora.deployment.runtime_config.os.lstat", side_effect=fake_lstat):
                 with self.assertRaisesRegex(RuntimeConfigError, "concrete unicast"):
+                    load_server_runtime_config(path)
+
+    def test_rejects_legacy_tls_configuration_instead_of_silently_accepting_it(self):
+        payload = self.server_config()
+        payload.update({
+            "schema_version": 1, "local_identity": "URI:feclora-server",
+            "ca_file": "/pki/ca.crt", "certificate_file": "/pki/server.crt",
+            "private_key_file": "/pki/server.key",
+        })
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_config(directory, payload)
+            with patch("feclora.deployment.runtime_config.os.lstat", side_effect=fake_lstat):
+                with self.assertRaisesRegex(RuntimeConfigError, "without TLS fields"):
                     load_server_runtime_config(path)
 
     def test_rejects_world_accessible_configuration(self):
