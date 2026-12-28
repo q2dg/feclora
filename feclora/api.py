@@ -1003,7 +1003,7 @@ def _bootstrap_server(params: dict[str, Any]) -> dict[str, Any]:
         "created": created,
         "configured": True,
         "bind_address": config.bind_address,
-        "port": port,
+        "port": config.port,
         "message": (
             "Plain-TCP Server configuration initialized."
             if created else
