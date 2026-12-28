@@ -2807,12 +2807,31 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
         job_id,
     ):
         raise APIError("job_id must be a canonical UUID")
-    from feclora.deployment.runtime_config import load_client_runtime_config
+    from feclora.deployment.runtime_config import ClientRuntimeConfig, load_client_runtime_config
     from feclora.deployment.control import DeploymentControlError, inspect_deployment_job
-    try:
-        config = load_client_runtime_config("/etc/feclora/deployment-client.json")
-    except Exception as exc:
-        raise APIError(f"Client deployment identity is not configured: {exc}") from exc
+    handoff = _pxe_client_enrollment_status({})
+    pxe_handoff = handoff.get("pending") and handoff.get("job_id") == job_id
+    if pxe_handoff:
+        if (host != handoff.get("host") or port != handoff.get("port")):
+            raise APIError("interactive PXE inspection endpoint does not match the boot handoff")
+        cache_repository = Path("/var/lib/feclora/client-cache")
+        try:
+            cache_repository.mkdir(mode=0o700, parents=True, exist_ok=True)
+            cache_info = os.lstat(cache_repository)
+        except OSError as exc:
+            raise APIError(f"cannot prepare private PXE Client cache: {exc}") from exc
+        if (not stat.S_ISDIR(cache_info.st_mode) or stat.S_ISLNK(cache_info.st_mode)
+                or cache_info.st_uid != 0 or cache_info.st_mode & 0o022):
+            raise APIError("interactive PXE Client cache directory is unsafe")
+        config = ClientRuntimeConfig(
+            host=handoff["host"], port=handoff["port"],
+            mac_address=handoff["client_mac"], repository=str(cache_repository),
+        )
+    else:
+        try:
+            config = load_client_runtime_config("/etc/feclora/deployment-client.json")
+        except Exception as exc:
+            raise APIError(f"Client deployment identity is not configured: {exc}") from exc
     if port is None:
         port = config.port
     if isinstance(port, bool) or not isinstance(port, int) or not 1024 <= port <= 65535:
@@ -3030,6 +3049,19 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
         inspection_params.update(network_interface=network_interface, source_address=source_address)
     inspection = _inspect_remote_job(inspection_params)
     job = inspection["job"]
+    pxe_handoff = _pxe_client_enrollment_status({})
+    pxe_interactive = bool(
+        pxe_handoff.get("pending") and pxe_handoff.get("job_id") == params["job_id"]
+    )
+    if pxe_interactive:
+        if (inspection["host"] != pxe_handoff.get("host")
+                or inspection["port"] != pxe_handoff.get("port")
+                or inspection["client_mac"] != pxe_handoff.get("client_mac")
+                or job.get("boot_method") != "pxe"
+                or job.get("admission_mode") != "interactive"
+                or job.get("operation") != "restore"
+                or job.get("target_type") not in {"disk", "partition"}):
+            raise APIError("interactive PXE job does not match the admitted Live Client handoff")
     if job["operation"] != "save" and image_encrypt:
         raise APIError("per-image encryption choice is valid only for Client save jobs")
     if image_encrypt and not shutil.which("age"):
@@ -3123,6 +3155,8 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
         "source_address": source_address,
         "image_encrypt": image_encrypt,
         "port": inspection.get("port"),
+        "pxe_interactive": pxe_interactive,
+        **({"client_mac": inspection["client_mac"]} if pxe_interactive else {}),
     })
     unit = "feclora-client@" + params["job_id"] + ".service"
     try:
