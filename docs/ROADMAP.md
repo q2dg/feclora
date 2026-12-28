@@ -62,8 +62,12 @@ feature inventory or a release-acceptance checklist:
   on service start, the coordinator fetches and validates its sidecar and
   publishes the answer before enabling DHCP, so a client cannot race the
   publication. This configured-origin automation currently supports HTTP(S)
-  manifests only; generic repository-provider sidecar lookup and autonomous
-  origin scanning without an explicitly configured image remain outstanding.
+  manifests only; selected-repository sidecar lookup is now available for managed WebDAV(S), SSHFS,
+  NFS, SMB/CIFS and S3 repositories. The coordinator uses its own managed
+  credentials and reads only the manifest and sidecar, then verifies the exact
+  manifest digest before publication. PXE-profile startup automation remains
+  configured by an HTTP(S) manifest URL; autonomous repository scanning without
+  an explicitly selected image remains outstanding.
   Existing DHCP option 224 discovery then lets PXE Live clients retrieve the
   validated shared answer. Missing, unreachable or invalid DHCP-discovered
   answers now leave the Live session interactive; explicit job-scoped
