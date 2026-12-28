@@ -7,20 +7,26 @@ uses plain TCP; image multicast uses UDPcast.
 
 ## Normal boot and active admission
 
-The ordinary `boot.ipxe` entry boots the same interactive Fedora Live system
-as the ISO. With no active deployment job, clients remain in normal Live mode.
-The PXE admission daemon starts inactive and does not open a deployment window
-just because PXE services have been enabled.
+The generated `boot.ipxe` entry sends every PXE client through the
+job-scoped admission endpoint `/pxe/admit/<mac>`. The endpoint selects the
+correct path from the coordinator's current state:
 
-The unattended answer wrapper sends the iPXE MAC to `/pxe/admit/<mac>`.
-When a matching unattended job is active, the Server records the MAC in its
-admission ledger and returns the job-scoped boot script. If no job is active,
-the endpoint chains to the normal interactive Live boot. The job-scoped
-window opens when DeploymentService starts and is bounded by the configured
-client count, elapsed time, or both. Whichever limit is reached first closes
-admission. Previously admitted MACs remain valid for retries and delayed
-connections; new MACs are rejected. The ledger is not an authentication
-mechanism.
+- No active deployment: chain to the ordinary interactive Feclora Live boot.
+- Active interactive deployment: record the client in the admission ledger,
+  then boot the normal Live interface so the operator can review and arm the
+  job.
+- Active unattended deployment: admit the client and chain to the shared
+  answer's job-specific boot script; the client downloads the same answer as
+  every other member of the cohort.
+
+The admission window opens only when the operator starts the PXE deployment.
+It is bounded by the configured client count, elapsed time, or both. Whichever
+limit is reached first closes admission to new clients; previously admitted
+clients remain valid for retries and delayed control connections. MAC addresses
+are used for identity and deduplication, not as an allowlist or credential.
+The ledger is an operational admission limit, not an authentication mechanism.
+There is no per-MAC DHCP boot-file assignment and no separate iPXE chain step
+that the operator must configure for each client.
 
 ## Shared answer contract
 
@@ -36,8 +42,8 @@ An unattended PXE answer is one schema-v2 `DeploymentJob`:
   shared answer, so clients do not infer them from the answer URL.
 
 The same JSON is published once and used by every admitted Client. It is data,
-not shell code. A generic ISO boot does not auto-discover it from DHCP; the
-operator must explicitly select an answer file in the ISO/USB workflow.
+not shell code. A generic ISO/USB boot does not auto-discover it from DHCP;
+the operator must explicitly select an answer file in the Restore workflow.
 
 ## Automatic target selection
 
@@ -58,11 +64,11 @@ loaded into RAM.
 ## Interactive PXE mode
 
 Interactive PXE jobs use `admission_mode: "interactive"` and
-`start_policy: "manual"`. They do not consume an unattended answer or start
-a restore automatically. The operator must review and arm the job after the
-required Clients are ready. The interactive PXE enrollment handoff to the
-persistent Client control session is not yet complete; do not treat the
-admission ledger alone as proof that a Client has joined the control session.
+`start_policy: "manual"`. Every PXE client that boots during the active
+admission window is enrolled dynamically and then opens the normal Live
+interface. The coordinator tracks the admitted clients and their READY state;
+the operator reviews the cohort and explicitly arms the job. No restore starts
+automatically in interactive mode.
 
 ## Network security
 

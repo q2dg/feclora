@@ -111,9 +111,7 @@ python3 build/generate-shared-answer.py \
   --output /secure/path/shared-deployment-job.json
 ```
 
-Save and clone use unicast. Restore supports unicast or optional UDPcast multicast; each selected Client receives the shared job manifest.
-independent TLS stream; the Server bounds concurrent transfers and records
-results per Client. For PXE boot, set `--boot-method pxe`; the job uses
+Save and clone use unicast. Restore supports unicast or optional UDPcast multicast; each selected Client receives the shared job manifest. Unicast uses an independent plain-TCP stream per Client; the Server bounds concurrent transfers and records results per Client. For PXE boot, set `--boot-method pxe`; the job uses
 `network_interface=auto`. The generator writes mode 0600 and refuses to
 overwrite an existing answer. The answer contains no credentials.
 
@@ -179,12 +177,11 @@ still maintainer-run tasks.
 - The Kickstart and ISO pipeline are source-level build inputs, not a
   validated Live image. ISO generation and boot acceptance remain operator
   tasks.
-- The Live root filesystem is ephemeral by design. The local CA/private key and
-  temporary session configuration are regenerated on every fresh boot; no
-  user password is created or requested. No Live-session persistence is
-  required.
+- The Live root filesystem is ephemeral by design. Feclora creates no CA,
+  private key or TLS identity. No user password is created or requested, and
+  no Live-session persistence is required.
 - PXE boot, remote deployment, unicast network throughput and concurrent receiver behavior
-  require validation on the actual network. TLS unicast payloads are encrypted in transit; UDPcast multicast payloads are not encrypted and require age encryption when confidentiality is needed.
+  require validation on the actual network. Plain-TCP unicast payloads and UDPcast multicast payloads are not encrypted in transit. Use only an isolated, trusted deployment network; optional age encryption protects image artifacts, not the TCP channel or passphrase delivery.
 
 ## Troubleshooting
 

@@ -29,13 +29,13 @@ feature inventory or a release-acceptance checklist:
   publication, cleanup and service restart.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
-  contract. Interactive Live PXE and unattended multi-client restore (unicast
-  or multicast) remain separate workflows. The generated Feclora dnsmasq
-  profile still lacks per-MAC boot-file assignment; unattended clients must
-  currently be selected through a client-side iPXE chain or an external
-  MAC-specific DHCP rule.
-  TLS and certificate management are explicitly out of
-  scope by owner decision; do not treat their absence as an outstanding task.
+  contract. The generated `boot.ipxe` entry already routes every PXE client
+  through the active coordinator admission window: no active job boots normal
+  Live, interactive jobs admit clients into the normal Live interface, and
+  unattended jobs deliver the shared answer automatically. Admission is
+  bounded by the configured client count and/or timeout; no per-MAC DHCP
+  assignment or client-specific chain configuration is required. Plain HTTP
+  and TCP without TLS are deliberate transport decisions, not outstanding work.
 - **Cross-component failure tests:** keep exact-commit CI green for the
   regression suite; perform live service-restart and real two-host
   receiver-loss acceptance separately.
