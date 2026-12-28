@@ -5,7 +5,6 @@ import os
 import os
 import shutil
 import socket
-import ssl
 import struct
 import subprocess
 import tempfile
@@ -495,9 +494,6 @@ class ControlListenerLifecycleTests(unittest.TestCase):
             def close(self, interface):
                 raise RuntimeError("firewalld unavailable")
 
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         firewall = Firewall()
         callbacks = []
         server = DeploymentControlServer(
@@ -667,9 +663,6 @@ class ControlListenerLifecycleTests(unittest.TestCase):
             def close(self, interface):
                 self.opened = False
 
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         firewall = Firewall()
         callbacks = []
         server = DeploymentControlServer(
@@ -734,9 +727,6 @@ class ControlFramingTests(unittest.TestCase):
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
         }))
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             inspected = inspect_deployment_job(
                 "192.0.2.10", 9443,
@@ -781,9 +771,6 @@ class ClientJoinTests(unittest.TestCase):
             "operation": "restore", "image_id": "golden-image",
         })
         fake = FakeSocket(incoming)
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             received, success, detail = join_deployment(
                 "192.0.2.10", 9443,
@@ -813,9 +800,6 @@ class ClientJoinTests(unittest.TestCase):
             "type": "start", "job_id": JOB_ID,
             "operation": "save", "image_id": "golden-image",
         }))
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             join_deployment(
                 "192.0.2.10", 9443,
@@ -842,9 +826,6 @@ class ClientJoinTests(unittest.TestCase):
             "type": "start", "job_id": JOB_ID,
             "operation": "restore", "image_id": "golden-image",
         }))
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         approval = LocalTargetApproval(
             "/dev/vda", "Virtual disk 1",
             "ERASE /dev/vda",
@@ -878,9 +859,6 @@ class ClientJoinTests(unittest.TestCase):
             "type": "start", "job_id": JOB_ID,
             "operation": "clone", "image_id": None,
         }))
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         approval = LocalTargetApproval(
             "/dev/vdb", "Destination disk",
             "ERASE /dev/vdb",
@@ -905,9 +883,6 @@ class ClientJoinTests(unittest.TestCase):
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
         }))
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             with self.assertRaisesRegex(DeploymentControlError, "typed target confirmation"):
                 join_deployment(
@@ -927,9 +902,6 @@ class ClientJoinTests(unittest.TestCase):
             "type": "start", "job_id": "wrong",
             "operation": "restore", "image_id": "golden-image",
         }))
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             with self.assertRaisesRegex(DeploymentControlError, "did not arm"):
                 join_deployment(
@@ -950,9 +922,6 @@ class CoordinatorControlTests(unittest.TestCase):
         coordinator.mark_ready(MAC)
         coordinator.arm()
         coordinator.mark_running(MAC)
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
             coordinator,
         )
@@ -987,9 +956,6 @@ class CoordinatorControlTests(unittest.TestCase):
         coordinator = DeploymentCoordinator(job)
         coordinator.register_client(MAC)
         coordinator.mark_ready(MAC)
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
             coordinator,
         )
@@ -1059,9 +1025,6 @@ class CoordinatorControlTests(unittest.TestCase):
         coordinator = DeploymentCoordinator(job)
         coordinator.register_client(MAC)
         coordinator.mark_ready(MAC)
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
             coordinator,
         )
@@ -1191,9 +1154,6 @@ class CoordinatorControlTests(unittest.TestCase):
         self.assertEqual(server.collect_results(), {MAC: "failed"})
 
     def test_control_listener_scopes_port_and_restores_firewall(self):
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         firewall = Mock()
         firewall.is_open.return_value = False
         server = DeploymentControlServer(
@@ -1208,9 +1168,6 @@ class CoordinatorControlTests(unittest.TestCase):
         firewall.close.assert_called_once_with("enp1s0")
 
     def test_control_listener_adds_only_its_port_to_existing_pxe_zone(self):
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         firewall = unittest.mock.Mock()
         firewall.is_open.return_value = True
         firewall.add_ports.side_effect = lambda interface, ports: tuple(ports)
@@ -1241,9 +1198,6 @@ class CoordinatorControlTests(unittest.TestCase):
         coordinator = DeploymentCoordinator(job)
         coordinator.register_client(MAC)
         coordinator.mark_ready(MAC)
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
             coordinator,
         )
@@ -1255,9 +1209,6 @@ class CoordinatorControlTests(unittest.TestCase):
         coordinator = DeploymentCoordinator(make_job())
         coordinator.register_client(MAC)
         coordinator.mark_ready(MAC)
-        context.minimum_version = ssl.TLSVersion.TLSv1_3
-        context.maximum_version = ssl.TLSVersion.TLSv1_3
-        context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
             coordinator,
         )
