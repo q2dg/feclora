@@ -95,7 +95,7 @@ the complete result directory before treating the build as successful.
 
 ## Generate the one shared unattended answer
 
-Generate the canonical schema-v1 `DeploymentJob` before running the bundle
+Generate the canonical schema-v2 `DeploymentJob` before running the bundle
 coordinator. Supply one `--client` argument per machine; the binding syntax is
 `MAC=WWN|SERIAL|PARTUUID`. For disk targets, leave PARTUUID empty; for partition targets, provide the partition-table PARTUUID and the parent disk WWN and/or serial. The generated
 file is a single fleet-wide answer, not a set of per-client files.
@@ -142,7 +142,7 @@ offline physical source before building the ISO and bundle, add
 `--capture-source /dev/disk/by-id/...` and use a new image ID. The capture
 engine performs its normal source-safety checks and never writes to the source.
 
-The answer file is one schema-v1 automatic whole-disk `DeploymentJob` for the
+The answer file is one schema-v2 automatic whole-disk `DeploymentJob` for the
 entire Client group. Its repository/image IDs must match the command, and it
 must contain all authorized MAC addresses and their stable target bindings.
 The coordinator validates and packages this supplied shared answer; it does
