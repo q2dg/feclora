@@ -23,7 +23,7 @@ URL = f"http://192.0.2.10:8080/answers/{JOB}/answer.json"
 
 def answer() -> bytes:
     return json.dumps({
-        "schema_version": 1, "job_id": JOB, "operation": "restore",
+        "schema_version": 2, "job_id": JOB, "operation": "restore",
         "image_id": "golden", "target_type": "disk",
         "authorized_clients": ["52:54:00:12:34:56"],
         "network_interface": "auto", "transport": "unicast",
@@ -103,7 +103,7 @@ class PXEAnswerClientTests(unittest.TestCase):
     def test_shared_deployment_job_is_validated_and_client_bound(self):
         from feclora.network.pxe_answer import parse_pxe_answer
         job = {
-            "schema_version": 1, "job_id": JOB, "operation": "restore",
+            "schema_version": 2, "job_id": JOB, "operation": "restore",
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
@@ -129,7 +129,7 @@ class PXEAnswerClientTests(unittest.TestCase):
 
     def test_http_answer_uses_embedded_coordinator_not_download_url(self):
         shared_job = {
-            "schema_version": 1, "job_id": JOB, "operation": "restore",
+            "schema_version": 2, "job_id": JOB, "operation": "restore",
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -160,7 +160,7 @@ class PXEAnswerClientTests(unittest.TestCase):
 
     def test_shared_unicast_answer_starts_authenticated_client_job(self):
         job = {
-            "schema_version": 1, "job_id": JOB, "operation": "restore",
+            "schema_version": 2, "job_id": JOB, "operation": "restore",
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "auto", "transport": "unicast",
@@ -196,7 +196,7 @@ class PXEAnswerClientTests(unittest.TestCase):
     def test_shared_unicast_deployment_job_uses_one_shared_answer(self):
         from feclora.network.pxe_answer import parse_pxe_answer
         shared_job = {
-            "schema_version": 1, "job_id": JOB, "operation": "restore",
+            "schema_version": 2, "job_id": JOB, "operation": "restore",
             "image_id": "golden", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "auto", "transport": "unicast",
@@ -230,7 +230,7 @@ class PXEAnswerClientTests(unittest.TestCase):
 
     def test_main_dispatches_iso_shared_answer_to_persistent_client_runtime(self):
         answer = {
-            "schema_version": 1, "start_policy": "automatic",
+            "schema_version": 2, "start_policy": "automatic",
             "job_id": JOB, "transport": "unicast",
         }
         with patch("feclora.network.pxe_answer_client._clear_stale_age_passphrase_files"), \
