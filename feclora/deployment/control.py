@@ -1621,12 +1621,22 @@ def join_deployment(
                 operation_passphrase[:] = b"\x00" * len(operation_passphrase)
             raise DeploymentControlError("server cancelled the deployment before start")
         expected_start_fields = {"type", "job_id", "operation", "image_id"}
+        if job.transport == "auto":
+            expected_start_fields.add("transport")
         if set(start) != expected_start_fields:
             raise DeploymentControlError("server start command contains missing or unknown fields")
         if start.get("type") != "start" or start.get("job_id") != job.job_id:
             raise DeploymentControlError("server did not arm this deployment job")
         if start.get("operation") != job.operation or start.get("image_id") != job.image_id:
             raise DeploymentControlError("server start command does not match the active job")
+        effective_job = job
+        if job.transport == "auto":
+            selected_transport = start.get("transport")
+            if selected_transport not in {"unicast", "multicast"}:
+                raise DeploymentControlError("Server did not select a supported transport before START")
+            effective_job = replace(job, transport=selected_transport)
+        elif "transport" in start:
+            raise DeploymentControlError("Server must not override a statically selected transport")
         try:
             if operation_passphrase is not None:
                 passphrase_callback = getattr(execute_job, "set_age_passphrase", None)
@@ -1635,7 +1645,7 @@ def join_deployment(
                         "Client runtime does not accept the required operation age passphrase"
                     )
                 passphrase_callback(operation_passphrase)
-            success, detail = execute_job(job, connection, approval)
+            success, detail = execute_job(effective_job, connection, approval)
         except Exception as exc:
             success, detail = False, str(exc)
         finally:
@@ -1648,4 +1658,4 @@ def join_deployment(
             "type": "result", "job_id": job.job_id,
             "success": success, "detail": detail,
         })
-        return job, success, detail
+        return effective_job, success, detail
