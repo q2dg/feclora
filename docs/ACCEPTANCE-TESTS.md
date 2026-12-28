@@ -63,7 +63,7 @@ confirm that Feclora rejects the target before writing.
 **Purpose:** verify the partition-specific protocol-v2 path independently of
 whole-disk GPT handling.
 
-Prerequisites: the same two-host TLS/READY/ARM setup as the disk-clone test,
+Prerequisites: the same two-host plain-TCP/READY/ARM setup as the disk-clone test,
 a disposable read-only source partition and a distinct disposable destination
 partition at least as large as the source, with matching logical sector size.
 
@@ -108,7 +108,7 @@ whole-disk clone.
 3. Boot both Clients through the required Live/PXE path, inspect the offered
    job and approve each local target independently.
 4. Confirm that the Server arms only after the configured readiness condition
-   is satisfied. It must create one independent authenticated TLS transfer
+   is satisfied. It must create one independent plain-TCP transfer
    per READY Client, bounded by the Server's transfer concurrency limit.
 5. Verify the manifest and artifact digests, destination read-back and final
    result independently on every Client.
@@ -146,7 +146,7 @@ The multicast restore path is covered separately below; group and UDPcast port a
    is honored and peer outcomes remain independently reported.
 
 UDPcast does not authenticate receivers and does not encrypt the data plane.
-The Server-authenticated TLS control channel supplies the expected manifest;
+The plain-TCP control channel supplies the expected manifest;
 each Client checks received artifact bytes against its manifest hashes before
 writing. Use age-encrypted image artifacts when multicast confidentiality is
 required. Do not treat multicast group membership as authorization to write a
