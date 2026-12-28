@@ -3597,23 +3597,9 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
     if job.transport == "multicast" and job.boot_method != "pxe" and len(job.authorized_clients) < 2:
         raise APIError("multicast restore jobs require at least two selected Clients")
     if job.operation == "save":
-        if job.repository_id is None:
-            existing_ids = {item["image_id"] for item in _images()}
-        else:
-            from feclora.storage.s3_repository_manager import S3RepositoryManager
-            s3_manager = S3RepositoryManager()
-            definition = next((item for item in s3_manager.list() if item["id"] == job.repository_id), None)
-            if definition is None:
-                raise APIError("selected S3 repository does not exist")
-            _assert_unambiguous_repository_id(job.repository_id)
-            if definition["read_only"]:
-                raise APIError("selected S3 repository is read-only and cannot receive Client captures")
-            try:
-                existing_ids = {item["image_id"] for item in s3_manager.repository(job.repository_id).list_images()}
-            except Exception as exc:
-                raise APIError(f"cannot inspect selected S3 repository: {exc}") from exc
-        if job.image_id in existing_ids:
-            raise APIError("capture image identifier already exists in the selected repository")
+        # The Server validates only the repository identifier. The capturing
+        # Client owns the repository credentials, duplicate check and payload.
+        pass
     elif job.operation == "clone":
         source = _device(job.source_device, "source_device")
         inventory = collect_inventory()
