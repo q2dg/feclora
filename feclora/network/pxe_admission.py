@@ -53,6 +53,7 @@ class PXEAdmission:
         clock: Callable[[], float] = time.monotonic,
         http_root: str = "/srv/feclora/http",
         report_log_path: str = "/var/lib/feclora/pxe/remote-reports.jsonl",
+        active: bool = True,
     ) -> None:
         self.state_path = Path(state_path)
         self.lock_path = self.state_path.with_suffix(".lock")
@@ -63,6 +64,7 @@ class PXEAdmission:
         self.clock = clock
         self.http_root = Path(http_root)
         self.report_log_path = Path(report_log_path)
+        self.initially_active = bool(active)
         self.state_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         try:
             directory_info = self.state_path.parent.lstat()
@@ -120,7 +122,7 @@ class PXEAdmission:
             try:
                 self.state_path.lstat()
             except FileNotFoundError:
-                self._write({"schema_version": 1, "started_at": self.clock(), "macs": []})
+                self._write({"schema_version": 2, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended"})
             else:
                 self._read()
         finally:
@@ -134,7 +136,7 @@ class PXEAdmission:
                 os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0),
             )
         except FileNotFoundError:
-            return {"schema_version": 1, "started_at": self.clock(), "macs": []}
+            return {"schema_version": 2, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended"}
         except OSError as exc:
             raise PXEAdmissionError("PXE admission state file is unavailable or unsafe") from exc
         try:
@@ -157,15 +159,19 @@ class PXEAdmission:
                                parse_constant=_reject_json_constant)
         except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
             raise PXEAdmissionError("PXE admission state file is unreadable") from exc
-        if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs"}
-                or state["schema_version"] != 1 or isinstance(state["schema_version"], bool)
+        if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs", "active", "job_id", "admission_mode"}
+                or state["schema_version"] != 2 or isinstance(state["schema_version"], bool)
                 or isinstance(state["started_at"], bool)
                 or not isinstance(state["started_at"], (int, float))
                 or not math.isfinite(state["started_at"])
                 or not isinstance(state["macs"], list) or len(state["macs"]) > 4096
                 or any(not isinstance(mac, str) or not _MAC_RE.fullmatch(mac)
                        or mac != mac.lower() for mac in state["macs"])
-                or len(set(state["macs"])) != len(state["macs"])):
+                or len(set(state["macs"])) != len(state["macs"])
+                or not isinstance(state["active"], bool)
+                or (state["job_id"] is not None and (not isinstance(state["job_id"], str)
+                    or str(uuid.UUID(state["job_id"])) != state["job_id"]))
+                or state["admission_mode"] not in {"interactive", "unattended"}):
             raise PXEAdmissionError("PXE admission state file has an invalid schema")
         return state
 
@@ -208,6 +214,8 @@ class PXEAdmission:
             # Only a previously unseen MAC is subject to the time and count limits.
             if known:
                 return True, "already registered"
+            if not state["active"]:
+                return False, "no active deployment is accepting PXE clients"
             if not self._within_time_limit(state):
                 return False, "PXE serving time limit has elapsed"
             if self.max_clients is not None and len(state["macs"]) >= self.max_clients:
@@ -215,6 +223,45 @@ class PXEAdmission:
             state["macs"].append(normalized)
             self._write(state)
             return True, "registered"
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+
+    def start_job(self, job_id: str, admission_mode: str) -> None:
+        """Open a fresh PXE admission window for one validated DeploymentJob."""
+        try:
+            canonical = str(uuid.UUID(job_id))
+        except (ValueError, TypeError, AttributeError) as exc:
+            raise PXEAdmissionError("PXE admission job ID must be a UUID") from exc
+        if canonical != job_id or admission_mode not in {"interactive", "unattended"}:
+            raise PXEAdmissionError("PXE admission job identity or mode is invalid")
+        fd = self._locked()
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            state = self._read()
+            if state["active"] and state["job_id"] == canonical:
+                return
+            if state["macs"]:
+                raise PXEAdmissionError("cannot replace a PXE admission window after Clients have enrolled")
+            state.update({
+                "started_at": self.clock(), "macs": [], "active": True,
+                "job_id": canonical, "admission_mode": admission_mode,
+            })
+            self._write(state)
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+
+    def stop_job(self, job_id: str) -> None:
+        """Stop new PXE admissions without invalidating already enrolled Clients."""
+        fd = self._locked()
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            state = self._read()
+            if state["job_id"] != job_id:
+                return
+            state["active"] = False
+            self._write(state)
         finally:
             fcntl.flock(fd, fcntl.LOCK_UN)
             os.close(fd)
@@ -454,9 +501,12 @@ class PXEAdmission:
                 "max_clients": self.max_clients,
                 "elapsed_seconds": int(elapsed),
                 "max_duration_seconds": self.max_duration_seconds,
-                "accepting": self._within_time_limit(state) and (
+                "accepting": state["active"] and self._within_time_limit(state) and (
                     self.max_clients is None or len(state["macs"]) < self.max_clients
                 ),
+                "active": state["active"],
+                "job_id": state["job_id"],
+                "admission_mode": state["admission_mode"],
             }
         finally:
             fcntl.flock(fd, fcntl.LOCK_UN)
@@ -514,6 +564,10 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             return
         prefix, _, mac = path.rpartition("/")
         if prefix == "/pxe/admit":
+            if not self.admission.status()["active"]:
+                interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/boot.ipxe")
+                self._reply(200, ("#!ipxe\\nchain " + interactive_url + "\\n").encode())
+                return
             allowed, reason = self.admission.admit(mac)
             if not allowed:
                 body = ("#!ipxe\necho PXE admission denied: " + reason.replace("\n", " ") + "\n").encode()
@@ -548,6 +602,7 @@ def main() -> int:
     parser.add_argument("--boot-script", required=True)
     parser.add_argument("--max-clients", type=int)
     parser.add_argument("--max-duration-seconds", type=int)
+    parser.add_argument("--inactive", action="store_true")
     args = parser.parse_args()
     if args.bind != "127.0.0.1" or not 1 <= args.port <= 65535:
         parser.error("admission service must bind to loopback and a valid TCP port")
@@ -556,6 +611,7 @@ def main() -> int:
         boot_script_path=args.boot_script,
         max_clients=args.max_clients,
         max_duration_seconds=args.max_duration_seconds,
+        active=not args.inactive,
     )
     handler = type("PXEAdmissionHandler", (_Handler,), {"admission": admission})
     server = http.server.ThreadingHTTPServer((args.bind, args.port), handler)
