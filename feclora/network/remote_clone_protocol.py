@@ -1,9 +1,8 @@
 """Bounded framing and integrity primitives for one-to-one remote block-device cloning.
 
-TLS setup and local device authorization are deliberately separate concerns.
-Clients validate the Server certificate. Deployment job membership is checked
-against the MAC address reported by the Client; local target approval and
-validated streams/devices remain required.
+Transport encryption is deliberately not provided. Deployment runs on a
+trusted isolated network; local target approval and validated streams/devices
+remain required.
 """
 from __future__ import annotations
 
