@@ -113,7 +113,7 @@ class ListenerShutdownRaceTests(unittest.TestCase):
 
     def test_plain_tcp_socket_created_during_shutdown_is_not_readded_as_pending(self):
         accepted = FakeSocket()
-        tls_socket = FakeSocket()
+        connection = FakeSocket()
         server = object.__new__(DeploymentControlServer)
         server._lock = threading.RLock()
         server._pending_sockets = set()
@@ -121,12 +121,12 @@ class ListenerShutdownRaceTests(unittest.TestCase):
         server._pending_sockets.add(accepted)
         listener = SimpleNamespace(accept=lambda: (accepted, ("192.0.2.20", 40000)))
         with patch("feclora.deployment.control.accept_tcp", side_effect=lambda sock, **_kwargs: (
-            server._stop_event.set() or tls_socket
+            server._stop_event.set() or connection
         )):
             self.assertIsNone(server.accept_ready_client(listener))
-        self.assertTrue(tls_socket.closed)
+        self.assertTrue(connection.closed)
         self.assertNotIn(accepted, server._pending_sockets)
-        self.assertNotIn(tls_socket, server._pending_sockets)
+        self.assertNotIn(connection, server._pending_sockets)
 
     def test_socket_accepted_after_shutdown_begins_is_closed_immediately(self):
         fake = FakeSocket()
@@ -385,11 +385,11 @@ class TransferFailureTests(unittest.TestCase):
         coordinator = DeploymentCoordinator(make_job())
         coordinator.register_client(MAC)
         coordinator.mark_ready(MAC)
-        tls_socket = FakeSocket()
+        connection = FakeSocket()
         server = DeploymentControlServer.__new__(DeploymentControlServer)
         server.coordinator = coordinator
         server._lock = threading.RLock()
-        server._sessions = {MAC: tls_socket}
+        server._sessions = {MAC: connection}
         server._progress = {}
         server._last_persisted_progress = {}
         server._progress_event_sink = None
@@ -402,8 +402,8 @@ class TransferFailureTests(unittest.TestCase):
                     MAC, "/repository", "/repository/golden-image.manifest.json",
                 )
 
-        self.assertEqual(tls_socket.timeout, 300)
-        self.assertTrue(tls_socket.closed)
+        self.assertEqual(connection.timeout, 300)
+        self.assertTrue(connection.closed)
         self.assertEqual(server.collect_results(), {MAC: "failed"})
         self.assertEqual(coordinator.state, JobState.FAILED)
 
@@ -412,11 +412,11 @@ class TransferFailureTests(unittest.TestCase):
         coordinator = DeploymentCoordinator(make_job(operation="save"))
         coordinator.register_client(MAC)
         coordinator.mark_ready(MAC)
-        tls_socket = FakeSocket()
+        connection = FakeSocket()
         server = DeploymentControlServer.__new__(DeploymentControlServer)
         server.coordinator = coordinator
         server._lock = threading.RLock()
-        server._sessions = {MAC: tls_socket}
+        server._sessions = {MAC: connection}
         server._progress = {}
         server._last_persisted_progress = {}
         server._progress_event_sink = None
@@ -429,7 +429,7 @@ class TransferFailureTests(unittest.TestCase):
                     MAC, "/repository",
                 )
 
-        self.assertTrue(tls_socket.closed)
+        self.assertTrue(connection.closed)
         self.assertEqual(server.collect_results(), {MAC: "failed"})
         self.assertEqual(coordinator.state, JobState.FAILED)
 
@@ -747,7 +747,6 @@ class ControlFramingTests(unittest.TestCase):
         server._pending_sockets = set()
         server._stop_event = threading.Event()
         server._sessions = {}
-        server.local_identity = "URI:feclora-server"
         server.coordinator = coordinator
         with patch("feclora.deployment.control.receive_control_message", return_value={
             "type": "inspect", "job_id": JOB_ID, "mac_address": MAC,
@@ -777,7 +776,7 @@ class ClientJoinTests(unittest.TestCase):
                 prepare_local_target=lambda offered: LocalTargetApproval(
                     "/dev/vda", "Samsung SSD 1 TB", "ERASE /dev/vda",
                 ),
-                execute_job=lambda offered, tls, approval: (True, "restore verified"),
+                execute_job=lambda offered, connection, approval: (True, "restore verified"),
             )
         self.assertEqual(received.job_id, JOB_ID)
         self.assertTrue(success)
@@ -791,7 +790,7 @@ class ClientJoinTests(unittest.TestCase):
         self.assertNotIn("/dev/", ready["target_description"])
         self.assertTrue(result["success"])
 
-    def test_save_client_announces_symmetric_encryption_choice_in_tls_hello(self):
+    def test_save_client_announces_symmetric_encryption_choice_in_plain_tcp_hello(self):
         job = make_job(operation="save")
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
@@ -806,7 +805,7 @@ class ClientJoinTests(unittest.TestCase):
                 prepare_local_target=lambda offered: LocalTargetApproval(
                     "/dev/vda", "Source disk", "READ /dev/vda",
                 ),
-                execute_job=lambda offered, tls, approval: (True, "save verified"),
+                execute_job=lambda offered, connection, approval: (True, "save verified"),
                 image_encrypt=True,
             )
         outgoing = FakeSocket(bytes(fake.outgoing))
@@ -835,7 +834,7 @@ class ClientJoinTests(unittest.TestCase):
                 "192.0.2.10", 9443,
                                                 mac_address=MAC, job_id=JOB_ID,
                 prepare_local_target=lambda offered: approval,
-                execute_job=lambda offered, tls, local: (
+                execute_job=lambda offered, connection, local: (
                     observed.append(local.device_path) or True, "simulated",
                 ),
             )
@@ -867,7 +866,7 @@ class ClientJoinTests(unittest.TestCase):
                 "192.0.2.10", 9443,
                                                 mac_address=MAC, job_id=JOB_ID,
                 prepare_local_target=lambda offered: approval,
-                execute_job=lambda offered, tls, local: (True, "clone verified"),
+                execute_job=lambda offered, connection, local: (True, "clone verified"),
             )
         outgoing = FakeSocket(bytes(fake.outgoing))
         receive_control_message(outgoing, expected_type="hello")
@@ -890,7 +889,7 @@ class ClientJoinTests(unittest.TestCase):
                     prepare_local_target=lambda offered: LocalTargetApproval(
                         "/dev/vda", "Virtual disk 1", "ERASE /dev/vdb",
                     ),
-                    execute_job=lambda offered, tls, approval: (True, "unexpected"),
+                    execute_job=lambda offered, connection, approval: (True, "unexpected"),
                 )
 
     def test_client_refuses_unarmed_or_mismatched_start(self):
@@ -910,7 +909,7 @@ class ClientJoinTests(unittest.TestCase):
                         "/dev/vda", "Local virtual disk",
                         "ERASE /dev/vda",
                     ),
-                    execute_job=lambda offered, tls, approval: (True, "unexpected"),
+                    execute_job=lambda offered, connection, approval: (True, "unexpected"),
                 )
 
 
@@ -948,7 +947,7 @@ class CoordinatorControlTests(unittest.TestCase):
         self.assertEqual(journal_events[-1]["client_state"], "failed")
         self.assertNotIn("client_disconnected", [event["event"] for event in journal_events])
 
-    def test_remote_clone_job_binds_ready_target_and_uses_existing_tls_session(self):
+    def test_remote_clone_job_binds_ready_target_and_uses_existing_tcp_session(self):
         job = make_job(
             operation="clone", image_id=None, source_device="/dev/sda",
         )
@@ -1053,7 +1052,7 @@ class CoordinatorControlTests(unittest.TestCase):
         self.assertEqual(offer["image_id"], "golden")
         self.assertEqual(send.call_args.kwargs["expected_image_id"], "golden")
 
-    def test_restore_transfer_progress_is_persisted_by_server_without_tls_frames(self):
+    def test_restore_transfer_progress_is_persisted_by_server_without_transport_wrapping(self):
         coordinator, server, _fake = self._server(make_job(image_id="golden"))
         server._progress_event_sink = Mock()
         server._last_persisted_progress = {}
