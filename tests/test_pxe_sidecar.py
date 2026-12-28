@@ -30,7 +30,7 @@ class PXEImageSidecarTests(unittest.TestCase):
             "artifacts": [{
                 "filename": "fedora.raw", "role": "partition-image",
                 "format": "raw", "compression": "none", "size_bytes": 1,
-                "sha256": "0" * 64,
+                "sha256": "0" * 64, "partition_id": "p1",
             }],
         }, sort_keys=True, separators=(",", ":")).encode()
 
@@ -48,7 +48,7 @@ class PXEImageSidecarTests(unittest.TestCase):
         self.assertEqual(result["image_id"], "fedora")
 
     def test_rejects_changed_manifest(self):
-        manifest = b'{"image_id":"fedora","artifacts":[]}'
+        manifest = self.manifest()
         with self.assertRaisesRegex(PXEImageSidecarError, "manifest digest"):
             parse_pxe_image_sidecar(self.sidecar(manifest), manifest + b" ", "fedora")
 
@@ -58,7 +58,7 @@ class PXEImageSidecarTests(unittest.TestCase):
             parse_pxe_image_sidecar(self.sidecar(manifest), manifest, "other")
 
     def test_rejects_invalid_schema_and_duplicate_keys(self):
-        manifest = b"manifest"
+        manifest = self.manifest()
         for raw in (
             b'{"schema_version":2,"manifest_sha256":"x","job":{}}',
             b'{"schema_version":1,"schema_version":1,"manifest_sha256":"x","job":{}}',
@@ -67,12 +67,12 @@ class PXEImageSidecarTests(unittest.TestCase):
                 parse_pxe_image_sidecar(raw, manifest, "fedora")
 
     def test_rejects_sidecar_over_shared_answer_size_limit(self):
-        manifest = b"manifest"
+        manifest = self.manifest()
         with self.assertRaisesRegex(PXEImageSidecarError, "invalid size"):
             parse_pxe_image_sidecar(b" " * (64 * 1024 + 1), manifest, "fedora")
 
     def test_rejects_non_unattended_or_non_restore_jobs(self):
-        manifest = b"manifest"
+        manifest = self.manifest()
         job = self.job()
         job["operation"] = "save"
         raw = json.dumps({
