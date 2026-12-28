@@ -112,6 +112,32 @@ class PXEAnswerClientTests(unittest.TestCase):
             )
         self.assertIsNone(result)
 
+    def test_interactive_pxe_invalid_discovered_answer_falls_back_to_live(self):
+        with tempfile.TemporaryDirectory() as root:
+            destination = Path(root) / "answer.json"
+            result = fetch_live_pxe_answer(
+                "quiet feclora.pxe_mode=interactive",
+                destination=destination,
+                downloader=lambda _url: b'{"schema_version":2,"operation":"delete"}',
+                dhcp_url_provider=lambda: "http://192.0.2.10:8080/unattended-answer.json",
+            )
+            self.assertIsNone(result)
+            self.assertFalse(destination.exists())
+
+    def test_interactive_pxe_invalid_discovered_coordinator_falls_back_to_live(self):
+        invalid = json.loads(answer())
+        invalid["coordinator_port"] = 80
+        with tempfile.TemporaryDirectory() as root:
+            destination = Path(root) / "answer.json"
+            result = fetch_live_pxe_answer(
+                "quiet feclora.pxe_mode=interactive",
+                destination=destination,
+                downloader=lambda _url: json.dumps(invalid).encode("utf-8"),
+                dhcp_url_provider=lambda: "http://192.0.2.10:8080/unattended-answer.json",
+            )
+            self.assertIsNone(result)
+            self.assertFalse(destination.exists())
+
     def test_interactive_pxe_boot_returns_explicit_job_context_without_downloading_answer(self):
         command = (
             f"quiet feclora.pxe_mode=interactive feclora.pxe_job_id={JOB} "
