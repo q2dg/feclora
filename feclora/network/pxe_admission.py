@@ -223,7 +223,9 @@ class PXEAdmission:
         try:
             fcntl.flock(fd, fcntl.LOCK_SH)
             state = self._read()
-            return self._within_time_limit(state) and mac.lower() in state["macs"]
+            # Admission closure applies only to new clients. A client already
+            # registered remains authorized to report and finish its restore.
+            return mac.lower() in state["macs"]
         finally:
             fcntl.flock(fd, fcntl.LOCK_UN)
             os.close(fd)
