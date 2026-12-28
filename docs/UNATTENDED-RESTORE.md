@@ -159,7 +159,6 @@ control messages only.
 - [ ] Implement job-bound answer-file discovery at the same origin as the
       selected image. Current Caddy publication and DHCP option 224 discovery
       are separate coordinator-side mechanisms, not same-origin discovery.
-- [ ] Implement same-origin answer-file discovery for the selected image source.
 - [ ] Validate explicit iPXE answer handoff on physical BIOS/UEFI clients and verify that generic ISO boots remain interactive.
 - [x] Resolve and verify the selected image repository on the coordinator
       through the SSHFS, NFS, SMB/CIFS, WebDAV/WebDAVS and S3 managers; Clients
