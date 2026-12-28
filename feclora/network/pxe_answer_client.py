@@ -1,8 +1,9 @@
-"""Fetch a shared HTTP answer and restore through Feclora repository managers.
+"""Fetch a shared HTTP answer and submit it to the persistent Client runtime.
 
 The JSON is treated as operator-authorized because this deployment explicitly
-trusts its configured PXE HTTP server. Repository credentials remain in the
-Live client's normal protected configuration.
+trusts its configured PXE HTTP server. For coordinated restore, the coordinator
+resolves the image repository; the Client does not access the restore origin
+or receive its credentials.
 """
 from __future__ import annotations
 
