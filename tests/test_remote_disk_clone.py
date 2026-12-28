@@ -572,7 +572,7 @@ class RemoteCloneListenerCancellationTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(RemoteDiskCloneCancelled, "waiting for receiver"):
             serve_remote_clone_once(
-                listener, object(), header,
+                listener, header,
                 confirmation="READ /dev/source",
                 cancel_check=cancelled,
                 accept_poll_interval=0.05,
@@ -615,7 +615,7 @@ class RemoteCloneListenerCancellationTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(RemoteDiskCloneCancelled, "waiting for receiver"):
             serve_remote_clone_once(
-                listener, object(), header,
+                listener, header,
                 confirmation="READ /dev/source",
                 cancel_check=cancelled,
                 accept_poll_interval=0.05,
@@ -639,7 +639,7 @@ class RemoteCloneListenerCancellationTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(RemoteDiskCloneError, "polling interval"):
             serve_remote_clone_once(
-                listener, object(), header,
+                listener, header,
                 confirmation="READ /dev/source",
                 accept_poll_interval=0,
             )
