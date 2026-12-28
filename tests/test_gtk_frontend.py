@@ -944,10 +944,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "preflight_no_changes", "start_pxe", "stop_pxe", "pxe_unvalidated",
             "unattended_pxe_answers", "pxe_answers_description", "answer_source",
             "deployment_job", "path_or_url", "publish_validate_pxe", "revoke_pxe_answer",
-            "pxe_age_passphrase_description", "querying_age_passphrase", "age_passphrase_request", "age_passphrase",
+            "querying_age_passphrase", "age_passphrase_request", "age_passphrase",
             "deliver_passphrase_worker",
         ):
             self.assertIn(f'self.tr("{key}")', page)
+        self.assertNotIn("pxe_age_passphrase_description", page)
 
     def test_server_and_pxe_catalog_entries_cover_english_spanish_and_catalan(self):
         from feclora.ui_catalog import MESSAGES
