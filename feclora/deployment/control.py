@@ -804,11 +804,19 @@ class DeploymentControlServer:
                     mac_address, success=transfer["success"], detail=transfer["detail"],
                 )
                 return ""
-            if (set(transfer) != {"type", "job_id", "image_id"}
+            direct_repository = self.coordinator.job.repository_id is not None
+            expected_transfer_fields = (
+                {"type", "job_id", "image_id", "direct_repository"}
+                if direct_repository else {"type", "job_id", "image_id"}
+            )
+            if (set(transfer) != expected_transfer_fields
                     or transfer.get("type") != "transfer_ready"
                     or transfer.get("job_id") != self.coordinator.job.job_id
-                    or transfer.get("image_id") != self.coordinator.job.image_id):
+                    or transfer.get("image_id") != self.coordinator.job.image_id
+                    or (direct_repository and transfer.get("direct_repository") is not True)):
                 raise DeploymentControlError("client image-transfer readiness is not bound to this job")
+            if direct_repository:
+                return ""
             expected_type = {"disk": "disk", "partition": "partition", "logical_volume": "logical_volume"}[self.coordinator.job.target_type]
             manifest_path = receive_image_set(
                 connection, repository,
