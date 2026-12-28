@@ -13,6 +13,7 @@ import ipaddress
 import math
 import os
 import re
+from urllib.parse import urlsplit
 from typing import Any
 from uuid import UUID
 
@@ -62,6 +63,7 @@ _ALLOWED_FIELDS = {
     "start_deadline",
     "source_device",
     "repository_id",
+    "image_url",
     "target_bindings",
     "post_action",
     "boot_method",
@@ -95,6 +97,7 @@ class DeploymentJob:
     schema_version: int = 2
     source_device: str | None = None
     repository_id: str | None = None
+    image_url: str | None = None
     target_bindings: tuple[tuple[str, str | None, str | None, str | None], ...] = ()
     post_action: str = "none"
     boot_method: str = "iso"
@@ -124,7 +127,7 @@ class DeploymentJob:
             raise JobValidationError("Job document must be a JSON object")
         unknown = set(payload) - _ALLOWED_FIELDS
         missing = _ALLOWED_FIELDS - set(payload) - {
-            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive", "coordinator_address", "coordinator_port", "admission_mode", "max_clients", "max_duration_seconds", "source_size_bytes", "logical_sector_size"
+            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive", "coordinator_address", "coordinator_port", "admission_mode", "max_clients", "max_duration_seconds", "source_size_bytes", "logical_sector_size", "image_url"
         }
         if unknown:
             raise JobValidationError(f"Unknown job fields: {', '.join(sorted(unknown))}")
@@ -211,6 +214,20 @@ class DeploymentJob:
             if (operation not in {"restore", "save"} or not isinstance(repository_id, str)
                     or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", repository_id)):
                 raise JobValidationError("repository_id is valid only for save or restore jobs and must be a simple repository ID")
+        image_url = payload.get("image_url")
+        if image_url is not None:
+            if operation != "restore" or repository_id is not None:
+                raise JobValidationError("image_url is a coordinator-side restore source and cannot be combined with repository_id")
+            if (not isinstance(image_url, str) or not 1 <= len(image_url) <= 4096
+                    or any(ord(char) < 0x21 for char in image_url)):
+                raise JobValidationError("image_url must be a valid HTTP(S) manifest URL")
+            try:
+                parsed_image_url = urlsplit(image_url)
+            except ValueError as exc:
+                raise JobValidationError("image_url must be a valid HTTP(S) manifest URL") from exc
+            if (parsed_image_url.scheme not in {"http", "https"} or not parsed_image_url.hostname
+                    or parsed_image_url.username is not None or parsed_image_url.password is not None):
+                raise JobValidationError("image_url must be a valid HTTP(S) manifest URL")
         source_device = payload.get("source_device")
         if operation == "clone":
             if (not isinstance(source_device, str)
@@ -301,8 +318,8 @@ class DeploymentJob:
                 raise JobValidationError("PXE boot currently requires an image restore")
             if interface != "auto":
                 raise JobValidationError("PXE boot jobs must use network_interface=auto; the Live client already has DHCP networking")
-            if repository_id is None:
-                raise JobValidationError("PXE boot restore jobs require repository_id")
+            if repository_id is None and image_url is None:
+                raise JobValidationError("PXE boot restore jobs require repository_id or a coordinator-side image_url")
             if bindings or normalized_clients:
                 raise JobValidationError("PXE jobs must not contain MAC allowlists or per-client target bindings")
         elif not isinstance(interface, str) or not _INTERFACE_RE.fullmatch(interface):
@@ -382,6 +399,7 @@ class DeploymentJob:
             target_type=target_type,
             source_device=source_device,
             repository_id=repository_id,
+            image_url=image_url,
             target_bindings=tuple(sorted(bindings)),
             post_action=post_action,
             boot_method=boot_method,
@@ -429,6 +447,8 @@ class DeploymentJob:
             document["source_device"] = self.source_device
         if self.repository_id is not None:
             document["repository_id"] = self.repository_id
+        if self.image_url is not None:
+            document["image_url"] = self.image_url
         if self.post_action != "none":
             document["post_action"] = self.post_action
         if self.boot_method != "iso":
