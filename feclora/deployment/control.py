@@ -474,7 +474,7 @@ class DeploymentControlServer:
             if not self.coordinator.job.authorizes_client(mac):
                 raise DeploymentControlError("Client MAC address is invalid for this deployment job")
             admitted_before_close = False
-            if self.coordinator.job.boot_method == "pxe":
+            if getattr(self.coordinator.job, "boot_method", "iso") == "pxe":
                 if self.pxe_admission_check is None:
                     raise DeploymentControlError("PXE Client admission ledger is unavailable")
                 try:
@@ -495,7 +495,7 @@ class DeploymentControlServer:
                 return None
             if hello["type"] != "hello":
                 raise DeploymentControlError("client message must be hello or inspect")
-            if self.coordinator.job.boot_method == "pxe":
+            if getattr(self.coordinator.job, "boot_method", "iso") == "pxe":
                 self.coordinator.register_client(mac, admitted_before_close=admitted_before_close)
             else:
                 self.coordinator.register_client(mac)
