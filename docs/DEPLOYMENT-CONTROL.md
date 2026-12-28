@@ -1,51 +1,60 @@
 # Deployment control protocol
 
-The Server/Client control plane uses TLS, the deployment coordinator and the
-existing image-transfer and storage engines. TLS authenticates the Server to
-each Client. Clients do not present certificates and the Server does not
-authenticate individual Clients.
+Feclora's Server/Client deployment control plane uses plain TCP. It does not
+use TLS, certificates, a private CA, or transport-level peer authentication.
+The same plain TCP connection carries control frames and, for unicast jobs,
+the image or clone stream. Multicast image payloads use UDPcast.
 
-## Trust and job selection
-
-The managed CA/Server certificate setup is described in
-[Certificate management](CERTIFICATE-MANAGEMENT.md). Never place the CA
-private key or Server private key in PXE/TFTP/HTTP boot assets.
+**Network requirement:** run deployment only on an isolated, trusted deployment
+network (preferably a dedicated VLAN). Anyone able to reach or intercept that
+network can observe or alter control traffic, spoof a reported MAC address, or
+interfere with a deployment. Do not expose the control port to an untrusted or
+shared network.
 
 ## Framing and lifecycle
 
 Control messages are length-prefixed JSON with a 16 KiB maximum frame, strict
-message types, duplicate-key rejection and exact field-set validation.
+message types, duplicate-key rejection and exact field-set validation. These
+checks constrain message structure; they do not authenticate the sender or
+provide confidentiality.
 
-For multi-Client restore, every selected Client completes the same
-Server-authenticated TLS HELLO/JOB/READY exchange and independently approves
-its local target. The Server arms the coordinated job only when the configured
-readiness policy is satisfied. It then sends image data using the job's selected restore transport: unicast uses one independent TLS payload stream per Client with bounded concurrency; multicast sends each verified artifact once using UDPcast. Each Client
-validates the manifest and artifact digests before writing and verifies its
-destination by read-back. A failed transfer is recorded for that Client and
-does not cancel peer transfers.
+Each Client reports its MAC address for operational identification, deduplication
+and status tracking. A MAC address is not a credential and can be spoofed. The
+Server arms the coordinated job only when its configured readiness policy is
+satisfied. It then sends image data using the selected restore transport:
+unicast uses independent plain TCP streams per Client with bounded concurrency;
+multicast sends each verified artifact once using UDPcast. Each Client validates
+the manifest and artifact digests before writing and verifies its destination
+by read-back. A failed transfer is recorded for that Client and does not cancel
+peer transfers.
+
+Optional age image encryption remains an artifact-level feature. Its
+operation-scoped passphrase is delivered over the same plain TCP control
+connection; it is not protected in transit. Use it only on the isolated,
+trusted deployment network. The passphrase is not stored in the answer JSON
+or deployment journal.
 
 ## Remote disk clone
 
-Remote clone reuses the same Server-authenticated TLS control session. The
-Server is the source; the Client is the receiver. Both operators make local
-device choices and confirmations. The receiver is associated with its reported MAC address for job selection
-and status tracking. The receiver revalidates its block device, streams
-bounded chunks, checks SHA-256 and reads back the written range before
-reporting success. See [Remote disk clone](REMOTE-DISK-CLONE.md).
+Remote clone reuses the same plain TCP control connection. The Server is the
+source; the Client is the receiver. Both operators make local device choices
+and confirmations. The receiver is associated with its reported MAC address
+for operational selection and status tracking. The receiver revalidates its
+block device, streams bounded chunks, checks SHA-256 and reads back the written
+range before reporting success. See [Remote disk clone](REMOTE-DISK-CLONE.md).
 
 ## Persistent service and recovery
 
-The persistent Server service uses the existing coordinator, control listener,
+The persistent Server service uses the coordinator, plain TCP listener,
 storage engines, local root-only IPC and hash-chained job journal. It is not
-enabled at boot and runs one job per Server. It never resumes a TLS session or
+enabled at boot and runs one job per Server. It never resumes a TCP session or
 storage operation after a process crash.
 
-A clean unarmed stop can be restarted only when no Client session was
-recorded. An interrupted job requires manual inspection of every affected
-device and explicit operator reconciliation. Reconciliation records an
-operator assertion; it does not roll back, resume or verify storage writes.
-Automated tests do not establish real-network or destructive-storage
-acceptance.
+A clean unarmed stop can be restarted only when no Client session was recorded.
+An interrupted job requires manual inspection of every affected device and
+explicit operator reconciliation. Reconciliation records an operator assertion;
+it does not roll back, resume or verify storage writes. Automated tests do not
+establish real-network or destructive-storage acceptance.
 
 ## Status and acceptance
 
