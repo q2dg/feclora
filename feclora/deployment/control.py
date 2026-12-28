@@ -1116,18 +1116,26 @@ class DeploymentControlServer:
         return self.collect_results(timeout=result_timeout)
 
 
-    def _verify_multicast_receivers(self, config: UDPcastConfig) -> tuple[str, ...]:
-        """Prove each admitted Client receives a real UDP multicast datagram before arming."""
+    def _verify_multicast_receivers(
+        self, config: UDPcastConfig, *, allow_fallback: bool = False,
+    ) -> tuple[str, ...]:
+        """Prove every READY Client receives a real multicast datagram before arming."""
         job = self.coordinator.job
         if not self.interface or config.interface != self.interface or self.firewall is None:
+            if allow_fallback:
+                return ()
             raise DeploymentControlError("multicast probe requires the Server's selected interface-scoped firewall")
         try:
             addresses = discover_interface_addresses(config.interface)
             local_address = next((item.address for item in addresses
                                   if ipaddress.ip_address(item.address).version == 4), None)
         except Exception as exc:
+            if allow_fallback:
+                return ()
             raise DeploymentControlError(f"cannot resolve Server IPv4 address for multicast probe: {exc}") from exc
         if not local_address:
+            if allow_fallback:
+                return ()
             raise DeploymentControlError("Server multicast interface has no IPv4 address")
         probe_port = config.portbase + 2 if config.portbase <= 65533 else config.portbase - 2
         with self._lock:
@@ -1142,64 +1150,54 @@ class DeploymentControlServer:
         verified: list[str] = []
         try:
             if not self.firewall.is_open(self.interface):
+                if allow_fallback:
+                    return ()
                 raise DeploymentControlError("Server firewall zone is not active for the selected multicast interface")
-            added_ports = self.firewall.add_ports(self.interface, [f"{probe_port}/udp"])
-            for mac, connection in sessions:
-                try:
-                    connection.settimeout(min(30, config.max_wait_seconds))
-                    send_control_message(connection, {
-                        "type": "multicast_probe", "job_id": job.job_id,
-                        "group": job.multicast_group, "port": probe_port, "nonce": nonce,
-                    })
-                    response = receive_control_message(connection, expected_type="multicast_listening")
-                    if (set(response) != {"type", "job_id", "nonce"}
-                            or response.get("job_id") != job.job_id
-                            or response.get("nonce") != nonce):
-                        raise DeploymentControlError("Client multicast listener acknowledgement is invalid")
-                    listening.append((mac, connection))
-                except Exception as exc:
-                    try:
-                        self.coordinator.disconnect_client(mac, f"multicast listener setup failed: {exc}")
-                    except CoordinatorError:
-                        pass
-                    with self._lock:
-                        self._sessions.pop(mac, None)
-                        self._client_multicast_capability.pop(mac, None)
-                    try:
-                        connection.close()
-                    except OSError:
-                        pass
-            if len(listening) < job.minimum_ready_clients:
-                raise DeploymentControlError(
-                    f"only {len(listening)} Client(s) joined the multicast probe; "
-                    f"{job.minimum_ready_clients} are required"
-                )
-            sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
             try:
-                sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(local_address))
-                sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, config.ttl)
-                sender.sendto(nonce.encode("ascii"), (job.multicast_group, probe_port))
-            finally:
-                sender.close()
-            for mac, connection in listening:
+                added_ports = self.firewall.add_ports(self.interface, [f"{probe_port}/udp"])
+            except Exception:
+                if allow_fallback:
+                    return ()
+                raise
+            for mac, connection in sessions:
+                connection.settimeout(min(30, max(2, config.max_wait_seconds)))
+                send_control_message(connection, {
+                    "type": "multicast_probe", "job_id": job.job_id,
+                    "group": job.multicast_group, "port": probe_port, "nonce": nonce,
+                })
+                response = receive_control_message(connection, expected_type="multicast_listening")
+                if (set(response) != {"type", "job_id", "nonce", "ready"}
+                        or response.get("job_id") != job.job_id
+                        or response.get("nonce") != nonce
+                        or not isinstance(response.get("ready"), bool)):
+                    raise DeploymentControlError("Client multicast listener acknowledgement is invalid")
+                if response["ready"]:
+                    listening.append((mac, connection))
+                elif not allow_fallback:
+                    raise DeploymentControlError(f"Client {mac} could not join the multicast probe")
+            if listening:
+                sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
                 try:
-                    response = receive_control_message(connection, expected_type="multicast_received")
-                    if (set(response) != {"type", "job_id", "nonce"}
-                            or response.get("job_id") != job.job_id
-                            or response.get("nonce") != nonce):
-                        raise DeploymentControlError("Client multicast reception acknowledgement is invalid")
+                    sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(local_address))
+                    sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, config.ttl)
+                    sender.sendto(nonce.encode("ascii"), (job.multicast_group, probe_port))
+                finally:
+                    sender.close()
+            listening_macs = {mac for mac, _connection in listening}
+            for mac, connection in sessions:
+                response = receive_control_message(connection, expected_type="multicast_received")
+                if (set(response) != {"type", "job_id", "nonce", "received"}
+                        or response.get("job_id") != job.job_id
+                        or response.get("nonce") != nonce
+                        or not isinstance(response.get("received"), bool)):
+                    raise DeploymentControlError("Client multicast reception acknowledgement is invalid")
+                if response["received"] and mac in listening_macs:
                     verified.append(mac)
-                except Exception as exc:
-                    try:
-                        self.coordinator.disconnect_client(mac, f"multicast datagram was not received: {exc}")
-                    except CoordinatorError:
-                        pass
-                    with self._lock:
-                        self._sessions.pop(mac, None)
-                    try:
-                        connection.close()
-                    except OSError:
-                        pass
+                elif not allow_fallback:
+                    raise DeploymentControlError(f"Client {mac} did not receive the multicast probe")
+            if allow_fallback and len(verified) != len(sessions):
+                # Explicit negative acknowledgements leave every TCP session READY.
+                return ()
             if len(verified) < job.minimum_ready_clients:
                 raise DeploymentControlError(
                     f"only {len(verified)} Client(s) received the multicast probe; "
