@@ -152,7 +152,7 @@ identity and must not be treated as proof that a particular physical machine
 performed the operation. Use them for operational correlation only, on a
 trusted isolated provisioning network. A missing or contradictory report
 does not prove failure or success; inspect the Client's local operation log
-and target device before accepting the outcome. Shared schema-v1 DeploymentJob
+and target device before accepting the outcome. Shared schema-v2 DeploymentJob
 PXE handoff uses the persistent authenticated Server/Client deployment
 lifecycle instead of this legacy report channel.
 
