@@ -65,6 +65,7 @@ class DeploymentCoordinator:
         self._lock = RLock()
         self._state = JobState.CREATED
         self._clients: dict[str, ClientRecord] = {}
+        self._admission_closed = job.boot_method != "pxe"
         self._event_sink = event_sink
         self._record_event(
             "job_created", job_state=JobState.CREATED, job_document=self.job.to_dict(),
@@ -102,13 +103,14 @@ class DeploymentCoordinator:
         except (KeyError, TypeError, ValueError) as exc:
             raise CoordinatorError(f"deployment journal contains invalid coordinator state: {exc}") from exc
         if any(not job.authorizes_client(mac) for mac in clients):
-            raise CoordinatorError("deployment journal contains a Client outside the job allowlist")
+            raise CoordinatorError("deployment journal contains an invalid Client identity")
         coordinator = cls.__new__(cls)
         coordinator.job = job
         coordinator._clock = lambda: datetime.now(timezone.utc)
         coordinator._lock = RLock()
         coordinator._state = state
         coordinator._clients = clients
+        coordinator._admission_closed = job.boot_method != "pxe"
         coordinator._event_sink = journal
         return coordinator
 
@@ -153,11 +155,29 @@ class DeploymentCoordinator:
         with self._lock:
             return tuple(self._clients[key] for key in sorted(self._clients))
 
-    def register_client(self, mac_address: str) -> ClientRecord:
-        """Register a connected peer selected by the deployment job."""
+    @property
+    def admission_closed(self) -> bool:
+        with self._lock:
+            return self._admission_closed
+
+    def close_admission(self) -> bool:
+        """Close PXE admission once; already enrolled Clients remain valid."""
+        with self._lock:
+            if self.job.boot_method != "pxe":
+                raise CoordinatorError("admission windows apply only to PXE jobs")
+            if self._admission_closed:
+                return False
+            self._record_event("pxe_admission_closed", detail="client/time admission limit reached")
+            self._admission_closed = True
+            return True
+
+    def register_client(self, mac_address: str, *, admitted_before_close: bool = False) -> ClientRecord:
+        """Register a selected ISO peer or a dynamically admitted PXE peer."""
         with self._lock:
             if not self.job.authorizes_client(mac_address):
-                raise CoordinatorError("Client is not in the job allowlist")
+                raise CoordinatorError("Client identity is invalid for this job")
+            if self.job.boot_method == "pxe" and self._admission_closed and not admitted_before_close:
+                raise CoordinatorError("PXE admission is closed for new Clients")
             if self._state in {JobState.COMPLETED, JobState.FAILED, JobState.CANCELLED}:
                 raise CoordinatorError("Cannot join a terminal deployment job")
             mac = mac_address.lower()
@@ -194,6 +214,8 @@ class DeploymentCoordinator:
             # writing until every explicitly selected Client has completed
             # local target approval and reached READY. A threshold or deadline
             # must never weaken this all-clients barrier.
+            if self.job.boot_method == "pxe":
+                return self._admission_closed
             if self.job.operation == "clone":
                 selected = {mac.lower() for mac in self.job.authorized_clients}
                 ready_clients = {
