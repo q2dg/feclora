@@ -203,15 +203,18 @@ class PXEAdmission:
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
             state = self._read()
+            known = normalized in state["macs"]
+            # Retries from an enrolled client remain valid after admission closes.
+            # Only a previously unseen MAC is subject to the time and count limits.
+            if known:
+                return True, "already registered"
             if not self._within_time_limit(state):
                 return False, "PXE serving time limit has elapsed"
-            known = normalized in state["macs"]
-            if not known and self.max_clients is not None and len(state["macs"]) >= self.max_clients:
+            if self.max_clients is not None and len(state["macs"]) >= self.max_clients:
                 return False, "PXE client limit has been reached"
-            if not known:
-                state["macs"].append(normalized)
-                self._write(state)
-            return True, "already registered" if known else "registered"
+            state["macs"].append(normalized)
+            self._write(state)
+            return True, "registered"
         finally:
             fcntl.flock(fd, fcntl.LOCK_UN)
             os.close(fd)
