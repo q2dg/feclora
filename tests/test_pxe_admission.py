@@ -380,6 +380,30 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertFalse(second.admit("aa:bb:cc:dd:ee:02")[0])
             self.assertTrue(second.admit("aa:bb:cc:dd:ee:01")[0])
 
+    def test_running_admission_daemon_uses_limits_from_active_deployment_job(self):
+        import uuid
+        with tempfile.TemporaryDirectory() as tmp:
+            path = str(Path(tmp) / "state.json")
+            daemon = PXEAdmission(
+                path,
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(Path(tmp) / "boot.ipxe"),
+                max_clients=20, max_duration_seconds=600,
+                active=False, clock=lambda: 111,
+            )
+            job_owner = PXEAdmission(
+                path,
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(Path(tmp) / "boot.ipxe"),
+                max_clients=1, max_duration_seconds=10,
+                active=False, clock=lambda: 100,
+            )
+            job_owner.start_job(str(uuid.uuid4()), "unattended")
+            self.assertEqual(daemon.status()["max_clients"], 1)
+            self.assertEqual(daemon.status()["max_duration_seconds"], 10)
+            self.assertFalse(daemon.admit("aa:bb:cc:dd:ee:01")[0])
+            self.assertFalse(daemon.admit("aa:bb:cc:dd:ee:02")[0])
+
     def test_admission_is_inactive_until_deployment_job_starts_and_stops(self):
         import uuid
         with tempfile.TemporaryDirectory() as tmp:
