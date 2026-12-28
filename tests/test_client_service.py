@@ -120,7 +120,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             request = root / (JOB_ID + ".request.json")
             request.write_text(json.dumps({
-                "schema_version": 2, "job_id": JOB_ID, "host": "192.0.2.10",
+                "schema_version": 1, "job_id": JOB_ID, "host: "192.0.2.10",
                 "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0",
                 "confirmation": f"ERASE {DEVICE}",
             }), encoding="utf-8")
@@ -154,7 +154,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                  mock.patch("feclora.deployment.client_service._write_private_json",
                             side_effect=lambda path, value: Path(path).write_text(json.dumps(value), encoding="utf-8")), \
                  mock.patch("feclora.deployment.client_service._read_private_json", return_value={
-                     "schema_version": 2, "job_id": JOB_ID, "host": "192.0.2.10",
+                     "schema_version": 1, "job_id": JOB_ID, "host: "192.0.2.10",
                      "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0",
                      "confirmation": f"ERASE {DEVICE}",
                  }), \
@@ -192,7 +192,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             service.status_path = root / (JOB_ID + ".status.json")
             service.lock_path = root / (JOB_ID + ".lock")
             request = {
-                "schema_version": 2, "job_id": JOB_ID, "host": "192.0.2.10",
+                "schema_version": 1, "job_id": JOB_ID, "host: "192.0.2.10",
                 "port": 9555, "device_path": None, "confirmation": None,
                 "compression": "none", "network_interface": None,
                 "image_sign": False, "unattended": True,
@@ -363,7 +363,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             request_path = root / f"{JOB_ID}.request.json"
-            request_path.write_text(json.dumps({"schema_version": 2, "job_id": JOB_ID}), encoding="utf-8")
+            request_path.write_text(json.dumps({"schema_version": 1, "job_id": JOB_ID}), encoding="utf-8")
             request_path.chmod(0o600)
             info = os.stat(request_path, follow_symlinks=False)
             root_owned_info = SimpleNamespace(
@@ -393,7 +393,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             request_path = root / f"{JOB_ID}.request.json"
             status_path = root / f"{JOB_ID}.status.json"
-            request_path.write_text(json.dumps({"schema_version": 2, "job_id": JOB_ID}), encoding="utf-8")
+            request_path.write_text(json.dumps({"schema_version": 1, "job_id": JOB_ID}), encoding="utf-8")
             request_path.chmod(0o600)
             status_path.write_text(json.dumps({
                 "schema_version": 2, "job_id": JOB_ID,
