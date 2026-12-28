@@ -1,8 +1,9 @@
 """Validate declarative PXE answer documents.
 
-Answer documents contain only an existing Feclora repository ID. Repository
-credentials and connection details remain in the Live client's normal,
-root-managed repository configuration.
+Answer documents contain a repository ID, never credentials. For coordinated
+restore the coordinator resolves and reads that repository; Clients receive
+the verified image through the deployment data plane and do not access the
+restore origin.
 """
 from __future__ import annotations
 
