@@ -3565,6 +3565,8 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         job = DeploymentJob.from_dict(params["job"])
     except JobValidationError as exc:
         raise APIError(str(exc)) from exc
+    if job.operation == "save" and job.repository_id is None:
+        raise APIError("remote save jobs require a Client-side repository_id")
     if job.operation == "save" and len(job.authorized_clients) != 1:
         raise APIError("unicast save jobs require exactly one Client; restore and clone support multi-Client fan-out")
     config_path = "/etc/feclora/deployment-server.json"
