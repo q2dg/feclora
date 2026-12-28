@@ -33,6 +33,35 @@ class PXEBootRequestTests(unittest.TestCase):
         self.assertIsNone(request.job_id)
         self.assertIsNone(request.answer_url)
 
+    def test_interactive_pxe_handoff_carries_job_endpoint_and_client_mac(self):
+        request = parse_pxe_boot_request(
+            f"feclora.pxe_mode=interactive feclora.pxe_job_id={JOB_ID} "
+            "feclora.pxe_coordinator_address=192.0.2.10 "
+            "feclora.pxe_coordinator_port=9443 "
+            "feclora.pxe_client_mac=52:54:00:12:34:56"
+        )
+        self.assertEqual(request.mode, "interactive")
+        self.assertEqual(request.job_id, JOB_ID)
+        self.assertEqual(request.server_address, "192.0.2.10")
+        self.assertEqual(request.coordinator_port, 9443)
+        self.assertEqual(request.client_mac, "52:54:00:12:34:56")
+
+    def test_interactive_pxe_handoff_rejects_missing_endpoint_fields(self):
+        with self.assertRaisesRegex(PXEBootRequestError, "requires job ID"):
+            parse_pxe_boot_request(
+                f"feclora.pxe_mode=interactive feclora.pxe_job_id={JOB_ID}"
+            )
+
+    def test_interactive_pxe_handoff_rejects_invalid_coordinator_endpoint(self):
+        for address, port in (("127.0.0.1", "9443"), ("192.0.2.10", "80"), ("192.0.2.10", "abc")):
+            with self.subTest(address=address, port=port), self.assertRaises(PXEBootRequestError):
+                parse_pxe_boot_request(
+                    f"feclora.pxe_mode=interactive feclora.pxe_job_id={JOB_ID} "
+                    f"feclora.pxe_coordinator_address={address} "
+                    f"feclora.pxe_coordinator_port={port} "
+                    "feclora.pxe_client_mac=52:54:00:12:34:56"
+                )
+
     def test_unattended_answer_handoff_requires_job_and_answer_url(self):
         request = parse_pxe_boot_request(
             f"ro feclora.pxe_mode=unattended-answer feclora.pxe_job_id={JOB_ID} "

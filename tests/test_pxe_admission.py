@@ -416,7 +416,10 @@ class PXEAdmissionTests(unittest.TestCase):
             )
             first_job = str(uuid.uuid4())
             second_job = str(uuid.uuid4())
-            admission.start_job(first_job, "interactive")
+            admission.start_job(
+                first_job, "interactive",
+                coordinator_address="192.0.2.10", coordinator_port=9443,
+            )
             admission.admit("aa:bb:cc:dd:ee:01")
             admission.stop_job(first_job)
             admission.start_job(second_job, "unattended")
@@ -432,7 +435,10 @@ class PXEAdmissionTests(unittest.TestCase):
                 boot_script_path=str(Path(tmp) / "unattended.ipxe"),
                 max_clients=4, max_duration_seconds=120,
             )
-            admission.start_job(str(uuid.uuid4()), "interactive")
+            admission.start_job(
+                str(uuid.uuid4()), "interactive",
+                coordinator_address="192.0.2.10", coordinator_port=9443,
+            )
             handler = type("InteractiveHandler", (_Handler,), {"admission": admission})
             server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
             thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -440,7 +446,13 @@ class PXEAdmissionTests(unittest.TestCase):
             try:
                 with urlopen(f"http://127.0.0.1:{server.server_port}/pxe/admit/aa:bb:cc:dd:ee:01") as response:
                     body = response.read().decode("utf-8")
-                self.assertIn("chain http://192.0.2.1:8080/interactive.ipxe", body)
+                self.assertIn(
+                    "feclora.pxe_mode=interactive", body,
+                )
+                self.assertIn("feclora.pxe_job_id=", body)
+                self.assertIn("feclora.pxe_coordinator_address=192.0.2.10", body)
+                self.assertIn("feclora.pxe_coordinator_port=9443", body)
+                self.assertIn("feclora.pxe_client_mac=aa:bb:cc:dd:ee:01", body)
                 self.assertTrue(admission.is_admitted("aa:bb:cc:dd:ee:01"))
             finally:
                 server.shutdown()
