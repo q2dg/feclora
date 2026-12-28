@@ -21,7 +21,7 @@ class PXEAdmissionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             state = root / "state.json"
-            state.write_text('{"schema_version":1,"started_at":1,"macs":[],"macs":[]}', encoding="utf-8")
+            state.write_text('{"schema_version":2,"started_at":1,"macs":[],"active":false,"job_id":null,"admission_mode":"unattended","macs":[]}', encoding="utf-8")
             state.chmod(0o600)
             admission = PXEAdmission.__new__(PXEAdmission)
             admission.state_path = state
@@ -29,7 +29,7 @@ class PXEAdmissionTests(unittest.TestCase):
                 admission._read()
             state.unlink()
             target = root / "target.json"
-            target.write_text('{"schema_version":1,"started_at":1,"macs":[]}', encoding="utf-8")
+            target.write_text('{"schema_version":2,"started_at":1,"macs":[],"active":false,"job_id":null,"admission_mode":"unattended"}', encoding="utf-8")
             state.symlink_to(target)
             with self.assertRaisesRegex(PXEAdmissionError, "unavailable or unsafe"):
                 admission._read()
@@ -61,7 +61,7 @@ class PXEAdmissionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             state = root / "state.json"
-            state.write_text('{"schema_version":1,"started_at":NaN,"macs":[]}', encoding="utf-8")
+            state.write_text('{"schema_version":2,"started_at":NaN,"macs":[],"active":false,"job_id":null,"admission_mode":"unattended"}', encoding="utf-8")
             state.chmod(0o600)
             admission = PXEAdmission.__new__(PXEAdmission)
             admission.state_path = state
