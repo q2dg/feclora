@@ -40,8 +40,10 @@ a wired network path between the hosts.
    capacity and logical sector size are compatible with the source.
 4. In GTK, create a unicast clone deployment, select the source disk and
    authorize exactly the enrolled receiver.
-5. On the receiver, inspect the authenticated job, select the local target and
-   enter the exact destructive confirmation displayed by Feclora.
+5. On the receiver, retrieve and inspect the job over the plain-TCP control
+   connection, select the local target and enter the exact destructive
+   confirmation displayed by Feclora. The connection does not authenticate
+   either endpoint.
 6. On the Server, verify the READY receiver identity and enter the exact
    job-specific ARM phrase. Do not substitute a generic confirmation.
 7. Wait for transfer, receiver read-back and terminal verification to finish.
