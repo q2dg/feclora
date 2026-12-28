@@ -542,9 +542,10 @@ class ClientDeploymentService:
             self.request_path.unlink()
 
             multicast_receive_interface: str | None = None
+            unattended_target_identity: tuple[str | None, str | None] | None = None
 
             def prepare_local_target(job):
-                nonlocal device_path, confirmation, multicast_receive_interface
+                nonlocal device_path, confirmation, multicast_receive_interface, unattended_target_identity
                 if unattended:
                     if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
                         raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
@@ -553,6 +554,11 @@ class ClientDeploymentService:
                     except ClientJobServiceError as exc:
                         raise DeploymentControlError(str(exc)) from exc
                     device_path = resolved["path"]
+                    if job.boot_method == "pxe":
+                        wwn, serial = resolved.get("wwn"), resolved.get("serial")
+                        if not (isinstance(wwn, str) and wwn.strip()) and not (isinstance(serial, str) and serial.strip()):
+                            raise DeploymentControlError("automatic PXE target lacks a stable WWN/serial identity for immediate revalidation")
+                        unattended_target_identity = (wwn, serial)
                     confirmation = f"ERASE {device_path}"
                 if job.operation != "save" and (image_encrypt or image_sign):
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
@@ -627,7 +633,10 @@ class ClientDeploymentService:
                     except ClientJobServiceError as exc:
                         raise DeploymentControlError(f"unattended target recheck failed: {exc}") from exc
                     if (current.get("path") != approval.device_path
-                            or not job.authorizes_target(config.mac_address, current)):
+                            or not job.authorizes_target(config.mac_address, current)
+                            or (job.boot_method == "pxe" and unattended_target_identity != (
+                                current.get("wwn"), current.get("serial")
+                            )))::
                         raise DeploymentControlError(
                             "unattended target identity changed after READY; refusing to write"
                         )
