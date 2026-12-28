@@ -1068,7 +1068,7 @@ def _validate_pxe_profile(params: dict[str, Any]) -> dict[str, Any]:
         if (parsed_manifest_url.scheme not in {"http", "https"} or not parsed_manifest_url.hostname
                 or parsed_manifest_url.username is not None or parsed_manifest_url.password is not None
                 or parsed_manifest_url.query or parsed_manifest_url.fragment
-                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\\.manifest\\.json", manifest_name)):
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\.manifest\.json", manifest_name)):
             raise APIError("unattended manifest must be a credential-free HTTP(S) <image_id>.manifest.json URL")
 
     from feclora.network.pxe_config import PXENetworkConfig
