@@ -1439,6 +1439,52 @@ class APITests(unittest.TestCase):
             "/usr/bin/systemctl", "start", "feclora-client@" + job_id + ".service",
         ])
 
+    def test_interactive_pxe_start_persists_admitted_handoff_identity(self):
+        import stat
+        import tempfile
+        from pathlib import Path
+        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        client_mac = "52:54:00:12:34:56"
+        handoff = {
+            "pending": True, "job_id": job_id, "host": "192.0.2.10",
+            "port": 9555, "client_mac": client_mac,
+        }
+        inspection = {
+            "host": "192.0.2.10", "port": 9555, "client_mac": client_mac,
+            "server_identity": "URI:server",
+            "job": {
+                "job_id": job_id, "operation": "restore", "target_type": "disk",
+                "transport": "unicast", "boot_method": "pxe",
+                "admission_mode": "interactive",
+            },
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
+            real_stat = os.stat
+            with patch("feclora.api._inspect_remote_job", return_value=inspection), \\
+                 patch("feclora.api._pxe_client_enrollment_status", return_value=handoff), \\
+                 patch("feclora.api._client_job_directory", return_value=root), \\
+                 patch("feclora.storage.inventory.collect_inventory", return_value={
+                     "devices": [{"type": "disk", "path": "/dev/sda", "children": []}],
+                 }), patch("feclora.api.os.stat", side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == "/dev/sda" else real_stat(path, *args, **kwargs)), \\
+                 patch("feclora.api.subprocess.run", return_value=SimpleNamespace(
+                     returncode=0, stdout="", stderr="",
+                 )), patch("feclora.api._client_job_status", return_value={
+                     "job_id": job_id, "phase": "connecting",
+                 }):
+                result = dispatch({"action": "start_client_job", "params": {
+                    "host": "192.0.2.10", "port": 9555, "job_id": job_id,
+                    "device_path": "/dev/sda", "confirmation": "ERASE /dev/sda",
+                    "compression": "none", "network_interface": "enp1s0",
+                    "source_address": "192.0.2.20",
+                }})
+            request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
+        self.assertEqual(result["phase"], "connecting")
+        self.assertTrue(request["pxe_interactive"])
+        self.assertEqual(request["client_mac"], client_mac)
+        self.assertEqual(request["port"], 9555)
+
     def test_start_client_clone_uses_erase_confirmation(self):
         import stat
         import tempfile
