@@ -1003,7 +1003,7 @@ def _bootstrap_server(params: dict[str, Any]) -> dict[str, Any]:
         "created": created,
         "configured": True,
         "bind_address": config.bind_address,
-        "port": config.port,
+        "port": port,
         "message": (
             "Plain-TCP Server configuration initialized."
             if created else
@@ -2779,9 +2779,11 @@ def _deployment_journal_directory(*, create: bool = False) -> Path:
 
 
 def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
-    allowed = ({"host", "job_id"}, {"host", "job_id", "network_interface", "source_address"})
+    base = {"host", "job_id"}
+    network = {"network_interface", "source_address"}
+    allowed = (set(base), set(base | network), set(base | {"port"}), set(base | network | {"port"}))
     if set(params) not in allowed:
-        raise APIError("remote job inspection requires host/job_id and an optional local interface/source address pair")
+        raise APIError("remote job inspection requires host/job_id and optional control port and local interface/source address pair")
     network_interface = params.get("network_interface")
     source_address = params.get("source_address")
     if (network_interface is None) != (source_address is None):
@@ -2799,6 +2801,7 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
             raise APIError(f"cannot validate selected Client interface/address: {exc}") from exc
     host = params["host"]
     job_id = params["job_id"]
+    port = params.get("port")
     if not isinstance(job_id, str) or not re.fullmatch(
         r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",
         job_id,
@@ -2810,6 +2813,10 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
         config = load_client_runtime_config("/etc/feclora/deployment-client.json")
     except Exception as exc:
         raise APIError(f"Client deployment identity is not configured: {exc}") from exc
+    if port is None:
+        port = config.port
+    if isinstance(port, bool) or not isinstance(port, int) or not 1024 <= port <= 65535:
+        raise APIError("Server control port must be between 1024 and 65535")
     if host == "":
         host = config.host
     if (not isinstance(host, str) or not host or len(host) > 253
@@ -2817,7 +2824,7 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError("Server host must be a hostname or address without whitespace")
     try:
         job = inspect_deployment_job(
-            host, config.port,
+            host, port,
             mac_address=config.mac_address,
             job_id=job_id, source_address=source_address,
             network_interface=network_interface,
@@ -2921,9 +2928,9 @@ def _read_client_job_status(job_id: str) -> dict[str, Any]:
 
 def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     required = {"host", "job_id", "device_path", "confirmation", "compression"}
-    optional = {"network_interface", "source_address", "image_encrypt"}
+    optional = {"network_interface", "source_address", "image_encrypt", "port"}
     if not required.issubset(params) or set(params) - required - optional:
-        raise APIError("start_client_job requires host, job_id, device_path, confirmation and compression, with optional network and per-image security choices")
+        raise APIError("start_client_job requires host, job_id, device_path, confirmation and compression, with optional control port, network and per-image security choices")
     image_encrypt = params.get("image_encrypt", False)
     if not isinstance(image_encrypt, bool):
         raise APIError("per-image encryption choice must be boolean")
@@ -2932,6 +2939,8 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     if source_address is not None and network_interface is None:
         raise APIError("source_address requires a selected network_interface")
     inspection_params = {"host": params["host"], "job_id": params["job_id"]}
+    if "port" in params:
+        inspection_params["port"] = params["port"]
     if network_interface is not None and source_address is not None:
         inspection_params.update(network_interface=network_interface, source_address=source_address)
     inspection = _inspect_remote_job(inspection_params)
@@ -3028,6 +3037,7 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
         "compression": compression, "network_interface": network_interface,
         "source_address": source_address,
         "image_encrypt": image_encrypt,
+        "port": inspection["port"],
     })
     unit = "feclora-client@" + params["job_id"] + ".service"
     try:
