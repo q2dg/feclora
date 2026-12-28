@@ -18,9 +18,8 @@ source and the Client is the receiver. No second daemon, listener, IPC
 protocol or job journal is created.
 
 The clone stream reuses the existing plain TCP control socket
-after START. The protocol does not encrypt or authenticate peers. The reported MAC is an operational identifier only and can be spoofed
-by the Server. The job UUID correlates the session; the selected Client MAC
-scopes it to the job but is not a credential.
+after START. The protocol does not encrypt or authenticate peers. The reported MAC is an operational identifier only and can be spoofed by another host on the deployment network. The job UUID
+correlates the session; the selected Client MAC scopes it to the job but is not a credential.
 
 ## Network preparation
 
@@ -28,8 +27,7 @@ On both machines, configure an active IPv4 interface/address using GTK's
 Network tab. The Server job stores the selected Linux interface. The Client
 operator selects a local IPv4 interface/address and uses Test connectivity
 and inspect job. Feclora checks the route and binds the TCP connection to the
-selected source address. The Client connects over the trusted deployment network
-chain and configured Server identity before displaying the job.
+selected source address. The Client connects to the Server over the trusted deployment network before displaying the job.
 
 This preflight verifies the kernel's current route decision; it does not pin a
 route against later network changes. A saved job definition does not prove
