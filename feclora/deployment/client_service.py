@@ -463,32 +463,6 @@ class ClientDeploymentService:
             raise ClientJobServiceError("resolved unattended target has an invalid device path")
         return selected
 
-    def _wait_for_interactive_target_approval(self, job) -> tuple[str, str]:
-        """Wait for an explicit local GTK target choice before reporting READY."""
-        approval_path = CLIENT_JOB_DIRECTORY / f"{self.job_id}.approval.json"
-        self._set_status(
-            "awaiting_target",
-            detail="Choose a local destination and confirm the exact ERASE phrase in Feclora.",
-            target_type=job.target_type,
-        )
-        deadline = time.monotonic() + 86400
-        while time.monotonic() < deadline:
-            if os.path.lexists(approval_path):
-                approval = _read_private_json(approval_path, limit=4096)
-                if (set(approval) != {"schema_version", "job_id", "device_path", "confirmation"}
-                        or approval.get("schema_version") != 1
-                        or isinstance(approval.get("schema_version"), bool)
-                        or approval.get("job_id") != self.job_id
-                        or not isinstance(approval.get("device_path"), str)
-                        or not isinstance(approval.get("confirmation"), str)):
-                    raise ClientJobServiceError("interactive PXE target approval has an invalid schema")
-                device_path = approval["device_path"]
-                confirmation = approval["confirmation"]
-                _remove_pending_request(approval_path, self.job_id)
-                return device_path, confirmation
-            time.sleep(0.25)
-        raise ClientJobServiceError("timed out waiting for local interactive PXE target approval")
-
     def _handle_signal(self, _signum: int, _frame: Any) -> None:
         if self._phase == "running":
             # Do not interrupt a block-device operation during orderly shutdown.
@@ -502,7 +476,7 @@ class ClientDeploymentService:
             recover_stale_runtime_artifacts(lock_held=True)
             request = _read_private_json(self.request_path)
             expected = {"schema_version", "job_id", "host", "device_path", "confirmation", "compression", "network_interface"}
-            optional = {"source_address", "image_encrypt", "image_sign", "unattended", "port"}
+            optional = {"source_address", "image_encrypt", "image_sign", "unattended", "port", "pxe_interactive", "client_mac"}
             schema_version = request.get("schema_version")
             if (not expected.issubset(request) or set(request) - expected - optional
                     or isinstance(schema_version, bool) or schema_version != 1
@@ -528,17 +502,24 @@ class ClientDeploymentService:
             if (not isinstance(host, str) or not host or len(host) > 253
                     or any(ord(char) < 33 for char in host)):
                 raise ClientJobServiceError("Server host is invalid")
-            if unattended or pxe_interactive:
+            if unattended:
                 if (device_path is not None or confirmation is not None
                         or network_interface is not None or source_address is not None
                         or image_encrypt or image_sign or compression != "none"):
-                    raise ClientJobServiceError("automatic PXE request contains interactive or save-only options")
+                    raise ClientJobServiceError("unattended shared-answer request contains interactive or save-only options")
                 if isinstance(control_port, bool) or not isinstance(control_port, int) or not 1024 <= control_port <= 65535:
-                    raise ClientJobServiceError("PXE Client control port is invalid")
-                if pxe_interactive and (
-                    not isinstance(client_mac, str)
-                    or not re.fullmatch(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", client_mac)
-                ):
+                    raise ClientJobServiceError("unattended Client control port is invalid")
+            elif pxe_interactive:
+                if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
+                        or len(device_path) > 256 or os.path.normpath(device_path) != device_path
+                        or not isinstance(confirmation, str) or len(confirmation) > 512
+                        or not isinstance(network_interface, str) or not isinstance(source_address, str)
+                        or image_encrypt or image_sign or compression != "none"):
+                    raise ClientJobServiceError("interactive PXE request requires an approved local target and control network")
+                if isinstance(control_port, bool) or not isinstance(control_port, int) or not 1024 <= control_port <= 65535:
+                    raise ClientJobServiceError("interactive PXE Client control port is invalid")
+                if (not isinstance(client_mac, str)
+                        or not re.fullmatch(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", client_mac)):
                     raise ClientJobServiceError("interactive PXE request has an invalid client MAC")
             else:
                 if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
@@ -594,11 +575,11 @@ class ClientDeploymentService:
 
             def prepare_local_target(job):
                 nonlocal device_path, confirmation, multicast_receive_interface, unattended_target_identity
-                if pxe_interactive:
-                    if (job.boot_method != "pxe" or job.admission_mode != "interactive"
-                            or job.operation != "restore" or job.target_type not in {"disk", "partition"}):
-                        raise DeploymentControlError("interactive PXE Client can join only an interactive disk/partition restore job")
-                    device_path, confirmation = self._wait_for_interactive_target_approval(job)
+                if pxe_interactive and (
+                    job.boot_method != "pxe" or job.admission_mode != "interactive"
+                    or job.operation != "restore" or job.target_type not in {"disk", "partition"}
+                ):
+                    raise DeploymentControlError("interactive PXE Client can join only an interactive disk/partition restore job")
                 if unattended:
                     if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
                         raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
