@@ -1633,7 +1633,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
 
     def test_remote_restore_form_exposes_unicast_and_multicast_without_manual_group_fields(self):
         self.assertIn('add_form_dropdown("transport"', self.source)
-        self.assertIn('"transport": ("unicast", "multicast")', self.source)
+        self.assertIn('"transport": ("auto", "unicast", "multicast")', self.source)
         self.assertIn('self.remote_job_form_rows["transport"].set_visible(operation == "restore")', self.source)
         payload_method = ast.get_source_segment(self.source, self.methods["_remote_job_form_payload"])
         self.assertIn('"transport"', payload_method)
