@@ -16,7 +16,7 @@ from feclora.storage.partition_layout import PartitionLayoutError, plan_proporti
 
 def valid_pxe_answer() -> dict[str, object]:
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
         "operation": "restore",
         "image_id": "fedora-workstation",
@@ -37,7 +37,7 @@ def valid_pxe_answer() -> dict[str, object]:
 
 def valid_partition_manifest(size_bytes: int, digest: str = "a" * 64) -> dict[str, object]:
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "image_id": "generated-image",
         "image_type": "partition",
         "source_size_bytes": max(size_bytes, 4096),
@@ -146,7 +146,7 @@ class GeneratedInvariantTests(unittest.TestCase):
 class CrossComponentContractTests(unittest.TestCase):
     def test_shared_deployment_job_round_trips_through_pxe_answer_parser(self):
         document = {
-            "schema_version": 1,
+            "schema_version": 2,
             "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
             "operation": "restore",
             "image_id": "fedora-workstation",
@@ -170,7 +170,7 @@ class CrossComponentContractTests(unittest.TestCase):
 
     def test_pxe_parser_rejects_shared_job_that_violates_restore_policy(self):
         document = {
-            "schema_version": 1,
+            "schema_version": 2,
             "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
             "operation": "restore",
             "image_id": "fedora-workstation",
