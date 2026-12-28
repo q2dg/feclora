@@ -70,6 +70,36 @@ class PXEOperationHistoryTests(unittest.TestCase):
 
 
 class APITests(unittest.TestCase):
+    def test_pxe_start_failure_cleans_published_answer_and_deployment_service(self):
+        from feclora.api import _start_pxe_services
+
+        class Manager:
+            def start(self, config, *, before_dhcp_start=None):
+                before_dhcp_start()
+                raise RuntimeError("dnsmasq failed after answer publication")
+
+        params = {
+            "interface": "enp1s0", "address": "192.0.2.10",
+            "prefix_length": 24, "mode": "proxy", "http_port": 8080,
+            "pool_start": "192.0.2.100", "pool_end": "192.0.2.150",
+            "lease_time": "1h", "gateway": None, "dns_server": None,
+            "authoritative_confirmed": False, "max_clients": 8,
+            "max_duration_seconds": 300,
+            "unattended_manifest_url": "https://images.example/fedora.manifest.json",
+        }
+        with (
+            patch("feclora.api._validate_pxe_profile"),
+            patch("feclora.api._active_deployment_service_status", return_value=None),
+            patch("feclora.api._pxe_service_manager", return_value=Manager()),
+            patch("feclora.api._publish_pxe_answer", return_value={"job_id": "00000000-0000-4000-8000-000000000001"}) as publish,
+            patch("feclora.api._stop_deployment_service") as stop,
+            patch("feclora.api._revoke_pxe_answer") as revoke,
+        ):
+            with self.assertRaisesRegex(APIError, "dnsmasq failed"):
+                _start_pxe_services(params)
+        publish.assert_called_once()
+        stop.assert_called_once_with({"job_id": "00000000-0000-4000-8000-000000000001"})
+        revoke.assert_called_once_with({"job_id": "00000000-0000-4000-8000-000000000001"})
     def test_stratis_capture_has_only_one_dispatch_implementation(self):
         source = Path("feclora/api.py").read_text(encoding="utf-8")
         start = source.index("def _execute_operation(")
