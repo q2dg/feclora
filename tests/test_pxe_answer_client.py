@@ -13,7 +13,7 @@ from unittest.mock import patch
 from feclora.network.pxe_answer_client import (
     PXEAnswerClientError, _discover_dhcp_answer_url, _managed_repository,
     _wait_for_age_passphrase, _pxe_report_callback, execute_live_pxe_restore, fetch_live_pxe_answer,
-    _start_shared_deployment_job, main as pxe_answer_main,
+    _start_shared_deployment_job, _resolve_target, _revalidate_target, main as pxe_answer_main,
 )
 
 
@@ -656,6 +656,50 @@ class PXEAnswerClientTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 os.fstat(lease_fd)
             self.assertEqual(events, [("unmount", "nas-images")])
+
+
+    def test_pxe_target_uses_only_the_unique_compatible_internal_disk(self):
+        source = {
+            "type": "disk", "path": "/dev/feclora-image-source",
+            "size_bytes": 1000, "logical_sector_size": 512, "mountpoints": [],
+        }
+        internal = {
+            "type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000,
+            "logical_sector_size": 512, "mountpoints": [], "read_only": False,
+            "transport": "nvme", "hotplug": False, "wwn": "disk-wwn", "serial": "disk-serial",
+        }
+        usb = {**internal, "path": "/dev/sda", "transport": "usb", "wwn": "usb-wwn"}
+        answer_doc = {"boot_method": "pxe", "target_bindings": {}}
+        inventory = {"devices": [internal, usb]}
+        with patch("feclora.network.pxe_answer_client.collect_inventory", return_value=inventory):
+            self.assertEqual(
+                _resolve_target(answer_doc, "52:54:00:12:34:56", source=source),
+                internal,
+            )
+        with patch("feclora.network.pxe_answer_client.collect_inventory", return_value={"devices": [usb]}):
+            with self.assertRaisesRegex(PXEAnswerClientError, "found 0"):
+                _resolve_target(answer_doc, "52:54:00:12:34:56", source=source)
+        second = {**internal, "path": "/dev/sda", "transport": "sata", "wwn": "second-wwn"}
+        with patch("feclora.network.pxe_answer_client.collect_inventory", return_value={"devices": [internal, second]}):
+            with self.assertRaisesRegex(PXEAnswerClientError, "found 2"):
+                _resolve_target(answer_doc, "52:54:00:12:34:56", source=source)
+
+    def test_pxe_target_revalidation_rejects_changed_internal_disk_set(self):
+        from feclora.storage.restore_profile import RestoreTargetSelector
+        source = {
+            "type": "disk", "path": "/dev/feclora-image-source",
+            "size_bytes": 1000, "logical_sector_size": 512, "mountpoints": [],
+        }
+        target = {
+            "type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000,
+            "logical_sector_size": 512, "mountpoints": [], "read_only": False,
+            "transport": "nvme", "hotplug": False, "wwn": "disk-wwn", "serial": "disk-serial",
+        }
+        selector = RestoreTargetSelector(wwn="disk-wwn", serial="disk-serial")
+        second = {**target, "path": "/dev/sda", "transport": "sata", "wwn": "second-wwn"}
+        with patch("feclora.network.pxe_answer_client.collect_inventory", return_value={"devices": [target, second]}):
+            with self.assertRaisesRegex(PXEAnswerClientError, "found 2"):
+                _revalidate_target(selector, "/dev/nvme0n1", source=source)
 
 
 if __name__ == "__main__":
