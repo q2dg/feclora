@@ -910,13 +910,13 @@ class FecloraGTK:
         add_row(status_group, self.tr("refresh_status"), refresh)
 
         server_group = Adw.PreferencesGroup(
-            title=self.tr("server_deployment"),
-            description=self.tr("server_deployment_description"),
+            title=self.tr("server"),
+            description=self.tr("server_admin_description"),
         )
         self.page_body.append(server_group)
         self.server_interface = Gtk.DropDown.new_from_strings([self.tr("server_interfaces_loading")])
         add_row(server_group, self.tr("server_interface"), self.server_interface)
-        bootstrap = Gtk.Button(label=self.tr("initialize_server"))
+        bootstrap = Gtk.Button(label=self.tr("initial_setup"))
         bootstrap.connect("clicked", self._bootstrap_server)
         add_row(server_group, self.tr("initial_setup"), bootstrap)
 
