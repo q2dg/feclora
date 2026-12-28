@@ -3596,3 +3596,79 @@ msgstr "Abrir"
 #: feclora/gui_gtk.py
 msgid "cancel"
 msgstr "Cancelar"
+
+#. English source: Local target
+msgid "pxe_local_target"
+msgstr "Local target"
+
+#. English source: Control network
+msgid "pxe_control_network"
+msgstr "Control network"
+
+#. English source: Typed approval
+msgid "pxe_typed_approval"
+msgstr "Typed approval"
+
+#. English source: Type {verb} /dev/… to approve the selected local target
+msgid "pxe_target_approval_placeholder"
+msgstr "Type {verb} /dev/… to approve the selected local target"
+
+#. English source: The Client reports READY only after rechecking the selected device. The Server must separately arm the job before any write begins.
+msgid "pxe_ready_warning"
+msgstr "The Client reports READY only after rechecking the selected device. The Server must separately arm the job before any write begins."
+
+#. English source: Join interactive PXE deployment
+msgid "pxe_enrollment_heading"
+msgstr "Join interactive PXE deployment"
+
+#. English source: Job {job_id} · {operation} · {target_type}. Select the local device and network path, then approve the exact target.
+msgid "pxe_enrollment_description"
+msgstr "Job {job_id} · {operation} · {target_type}. Select the local device and network path, then approve the exact target."
+
+#. English source: Not now
+msgid "pxe_not_now"
+msgstr "Not now"
+
+#. English source: Join deployment
+msgid "pxe_join_deployment"
+msgstr "Join deployment"
+
+#. English source: PXE deployment detected. Waiting for the secure boot handoff…
+msgid "pxe_waiting_marker"
+msgstr "PXE deployment detected. Waiting for the secure boot handoff…"
+
+#. English source: Interactive PXE handoff is invalid: {error}
+msgid "pxe_handoff_invalid_prefix"
+msgstr "Interactive PXE handoff is invalid: {error}"
+
+#. English source: The interactive PXE handoff marker was not published by the Live boot service.
+msgid "pxe_handoff_marker_missing"
+msgstr "The interactive PXE handoff marker was not published by the Live boot service."
+
+#. English source: The published PXE handoff does not match this booted job.
+msgid "pxe_handoff_job_mismatch"
+msgstr "The published PXE handoff does not match this booted job."
+
+#. English source: PXE Client job is already terminal: {phase}
+msgid "pxe_handoff_terminal"
+msgstr "PXE Client job is already terminal: {phase}"
+
+#. English source: Server returned an unsupported or mismatched PXE deployment job.
+msgid "pxe_inspection_invalid"
+msgstr "Server returned an unsupported or mismatched PXE deployment job."
+
+#. English source: No local {target_type} target is available for this PXE job.
+msgid "pxe_no_local_target_prefix"
+msgstr "No local {target_type} target is available for this PXE job."
+
+#. English source: No configured IPv4 interface is available for the PXE control session.
+msgid "pxe_no_control_interface"
+msgstr "No configured IPv4 interface is available for the PXE control session."
+
+#. English source: PXE target or network selection is no longer valid.
+msgid "pxe_target_selection_invalid"
+msgstr "PXE target or network selection is no longer valid."
+
+#. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
+msgid "pxe_client_session_phase"
+msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
