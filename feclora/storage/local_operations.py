@@ -108,8 +108,9 @@ def validate_definition(value: Any) -> dict[str, Any]:
         raise LocalOperationError("unsupported local storage operation")
     allowed = fields[action]
     accepted = (allowed, allowed - {"repository_id"}, allowed - {"image_url"}, allowed - {"repository_id", "image_url"})
-    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image"}:
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}:
         accepted = tuple(item for item in accepted if not {"repository_id", "image_url"}.issubset(item))
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image"}:
         if "image_url" in params:
             url = params["image_url"]
             if (not isinstance(url, str) or not 1 <= len(url) <= 4096
