@@ -4154,10 +4154,10 @@ class FecloraGTK:
         if not hasattr(self, "capture_image_id_label"):
             return
         operation_id = self._selected_capture_operation_id()
-        self.capture_image_id_label.set_visible(
-            operation_id in {"restore_disk", "restore_partition"}
-            and bool(self.capture_image_url.get_text().strip())
-        )
+        has_url = bool(self.capture_image_url.get_text().strip())
+        is_restore = operation_id in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}
+        self.capture_image_id_label.set_visible(is_restore and has_url)
+        self.capture_image_select_label.set_visible((is_restore and not has_url) or operation_id in {"build_recovery_iso", "build_deployment_bundle"})
 
     def _capture_mode_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
         operation_id = self._selected_capture_operation_id()
@@ -4210,7 +4210,7 @@ class FecloraGTK:
         self.capture_target_serial_row.set_visible(is_recovery_iso)
         self.capture_bundle_name_label.set_visible(is_bundle)
         self.capture_deployment_job_label.set_visible(is_bundle)
-        self.capture_image_select_label.set_visible(is_restore or is_image_build)
+        self.capture_image_select_label.set_visible((is_restore and not bool(self.capture_image_url.get_text().strip())) or is_image_build)
         self.capture_image_select.set_visible(is_restore or is_image_build)
         self.capture_btrfs_source_row.set_visible(is_btrfs_capture)
         self.capture_btrfs_parent_row.set_visible(is_btrfs_capture)
