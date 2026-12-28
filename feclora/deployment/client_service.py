@@ -136,7 +136,7 @@ def _ensure_runtime_directory() -> None:
     except OSError as exc:
         raise ClientJobServiceError(f"cannot prepare deployment runtime directory: {exc}") from exc
     if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
-            or info.st_uid != 0 or info.st_mode & 0o022):
+            or info.st_uid != 0 or info.st_mode & 0o077):
         raise ClientJobServiceError("deployment runtime directory is unsafe")
 
 
