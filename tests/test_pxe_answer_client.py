@@ -127,9 +127,9 @@ class PXEAnswerClientTests(unittest.TestCase):
             "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
             "_client_mac": "52:54:00:12:34:56", "_interactive_pxe": True,
         }
-        with patch("feclora.network.pxe_answer_client._clear_stale_age_passphrase_files"), \\
-             patch("feclora.network.pxe_answer_client.fetch_live_pxe_answer", return_value=handoff), \\
-             patch("feclora.network.pxe_answer_client._publish_interactive_pxe_handoff", return_value="/run/feclora/pxe/interactive-job.json") as publish, \\
+        with patch("feclora.network.pxe_answer_client._clear_stale_age_passphrase_files"), \
+             patch("feclora.network.pxe_answer_client.fetch_live_pxe_answer", return_value=handoff), \
+             patch("feclora.network.pxe_answer_client._publish_interactive_pxe_handoff", return_value="/run/feclora/pxe/interactive-job.json") as publish, \
              patch("feclora.network.pxe_answer_client.subprocess.run") as run:
             self.assertEqual(pxe_answer_main(), 0)
         publish.assert_called_once_with(handoff)
