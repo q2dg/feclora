@@ -181,6 +181,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             join_options = {}
             def fake_join(host, port, **kwargs):
                 join_options.update(kwargs)
+                join_options["port"] = port
                 job = self._job(target_bindings={
                     "52:54:00:12:34:56": {"wwn": "wwn-test-1", "serial": "SN-1"},
                 })
@@ -221,7 +222,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             execute.assert_called_once()
             self.assertEqual(join_options["source_address"], "192.0.2.20")
             self.assertEqual(join_options["network_interface"], "enp1s0")
-            self.assertEqual(join_options["control_port"] if "control_port" in join_options else 9555, 9555)
+            self.assertEqual(join_options["port"], 9555)
 
     def test_unattended_shared_answer_request_resolves_bound_disk_and_uses_handoff_port(self):
         with tempfile.TemporaryDirectory() as directory:
