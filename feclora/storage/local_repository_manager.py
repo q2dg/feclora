@@ -262,6 +262,11 @@ class LocalRepositoryManager:
             raise LocalRepositoryError("refusing to unmount a filesystem outside Feclora's managed mount directory")
         lock_root = Path("/run/feclora-local-repository-locks")
         lock_root.mkdir(mode=0o700, exist_ok=True)
+        root_info = os.lstat(lock_root)
+        if (not stat.S_ISDIR(root_info.st_mode) or stat.S_ISLNK(root_info.st_mode)
+                or root_info.st_uid != 0 or root_info.st_mode & 0o077):
+            raise LocalRepositoryError("local repository lock directory is unsafe")
+        os.chmod(lock_root, 0o700)
         lock_path = lock_root / f"{identifier}.lock"
         flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
         fd = os.open(lock_path, flags, 0o600)
