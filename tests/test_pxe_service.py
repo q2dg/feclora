@@ -80,6 +80,24 @@ class PxeServiceTests(unittest.TestCase):
             manager.start(config())
             self.assertEqual(calls, ["preflight", "stage"])
             manager.stop()
+    def test_publishes_answer_before_dhcp_starts(self):
+        calls = []
+        def runner(argv, **kwargs):
+            if argv[0].endswith("systemd-run"):
+                unit = next((arg for arg in argv if arg.startswith("--unit=")), "")
+                calls.append(unit)
+            return subprocess.CompletedProcess(argv, 0, "", "")
+        with tempfile.TemporaryDirectory() as tmp:
+            manager = PXEServiceManager(
+                tmp, runner=runner, preflight=lambda _config: None,
+                firewall=FakeFirewall(), boot_stager=lambda _config: None,
+            )
+            manager.start(config(), before_dhcp_start=lambda: calls.append("publish-answer"))
+            self.assertLess(calls.index("publish-answer"), next(
+                index for index, value in enumerate(calls) if value.startswith("--unit=feclora-dnsmasq-")
+            ))
+            manager.stop()
+
     def test_starts_transient_dnsmasq_admission_and_caddy_units(self):
         calls = []
         def runner(argv, **kwargs):
@@ -91,13 +109,13 @@ class PxeServiceTests(unittest.TestCase):
             manager.start(config())
             starts = [call for call in calls if call[0].endswith("systemd-run")]
             self.assertEqual(len(starts), 3)
-            self.assertTrue(any(arg.startswith("--unit=feclora-dnsmasq-") for arg in starts[0]))
-            self.assertTrue(any(arg.startswith("--unit=feclora-pxe-admission-") for arg in starts[1]))
+            self.assertTrue(any(arg.startswith("--unit=feclora-pxe-admission-") for arg in starts[0]))
             self.assertIn("--setenv=PYTHONPATH=/usr/share/feclora/python", starts[1])
             self.assertIn("/usr/bin/python3", starts[1])
             self.assertIn("feclora.network.pxe_admission", starts[1])
             self.assertIn("--inactive", starts[1])
-            self.assertTrue(any(arg.startswith("--unit=feclora-caddy-") for arg in starts[2]))
+            self.assertTrue(any(arg.startswith("--unit=feclora-caddy-") for arg in starts[1]))
+            self.assertTrue(any(arg.startswith("--unit=feclora-dnsmasq-") for arg in starts[2]))
             self.assertEqual((Path(tmp) / "dnsmasq.conf").stat().st_mode & 0o777, 0o600)
             self.assertEqual((Path(tmp) / "Caddyfile").stat().st_mode & 0o777, 0o644)
             self.assertNotIn("enable", " ".join(calls[0]))
