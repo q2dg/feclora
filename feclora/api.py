@@ -3435,8 +3435,8 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         pass
     elif job.network_interface not in {name for _, name in socket.if_nameindex()}:
         raise APIError("selected network interface does not exist")
-    if job.transport == "multicast" and len(job.authorized_clients) < 2:
-        raise APIError("multicast restore jobs require at least two authorized Clients")
+    if job.transport == "multicast" and job.boot_method != "pxe" and len(job.authorized_clients) < 2:
+        raise APIError("multicast restore jobs require at least two selected Clients")
     if job.operation == "save":
         if job.repository_id is None:
             existing_ids = {item["image_id"] for item in _images()}
