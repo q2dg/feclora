@@ -646,10 +646,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('for item in self._remote_jobs', method)
         self.assertNotIn('if item.get("job_id")', method)
 
-    def test_server_page_renders_service_certificate_and_pxe_status(self):
+    def test_server_page_renders_service_and_pxe_status(self):
         self.assertIn('"pxe_service_status"', self.source)
         self.assertIn('"network_interfaces"', self.source)
-        self.assertIn('status.get("certificate_status")', self.source)
         self.assertIn('def _show_server_status_page', self.source)
         server_refresh = ast.get_source_segment(self.source, self.methods["_refresh_server_status"])
         server_part = ast.get_source_segment(self.source, self.methods["_server_status_part"])
@@ -828,11 +827,9 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("if not pending", pxe_loaded)
         self.assertIn("self._render_pxe_answer_repositories()", pxe_loaded)
 
-    def test_server_bootstrap_tls_and_pxe_controls_use_existing_api_contracts(self):
+    def test_server_bootstrap_and_pxe_controls_use_existing_api_contracts(self):
         for action in (
             '"bootstrap_server"',
-            '"renew_server_certificate"',
-            '"rotate_server_keypair"',
             '"validate_pxe_profile"',
             '"start_pxe_services"',
             '"stop_pxe_services"',
@@ -840,8 +837,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
             self.assertIn(action, self.source)
         self.assertIn('"interface": selected.get("interface")', self.source)
         self.assertIn('"prefix_length": selected.get("prefix_length")', self.source)
-        self.assertIn('"RENEW SERVER CERTIFICATE"', self.source)
-        self.assertIn('"ROTATE SERVER TLS KEYPAIR"', self.source)
         self.assertIn('"authoritative_confirmed": self.pxe_authoritative.get_active()', self.source)
         self.assertIn('self.pxe_mode.connect("notify::selected", self._pxe_mode_changed)', self.source)
         self.assertIn('def _pxe_mode_changed(self, _widget: Gtk.DropDown', self.source)
@@ -915,7 +910,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         page = self.source[start:end]
         self.assertGreaterEqual(page.count("Adw.PreferencesGroup("), 4)
         for key in (
-            "server_status", "server_identity_tls", "pxe_services",
+            "server_status", "server", "pxe_services",
             "unattended_pxe_answers", "age_passphrase_request",
         ):
             self.assertIn(f'self.tr("{key}")', page)
@@ -927,8 +922,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('self._refresh_server_status(None)', page)
         for action in (
             'self._bootstrap_server',
-            'self._renew_server_certificate',
-            'self._rotate_server_keypair',
             'self._validate_pxe_profile',
             'self._start_pxe_services',
             'self._stop_pxe_services',
@@ -942,9 +935,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         page = ast.get_source_segment(self.source, self.methods["_show_server_status_page"])
         for key in (
             "server_admin_description", "server_status", "server_health", "querying_server",
-            "summary", "privileged_api_status", "refresh", "server_identity_tls",
-            "server_identity_description", "server_interface", "prepare_tls_identity",
-            "renew_confirmation", "renew_certificate", "rotate_confirmation", "rotate_tls_key",
+            "summary", "privileged_api_status", "refresh", "server",
+            "server_interface", "initial_setup",
             "pxe_services", "pxe_description", "proxy_dhcp", "isolated_network", "network_mode",
             "dhcp_range_start", "dhcp_range_end", "lease_duration", "ipv4_gateway",
             "dns_server", "http_port", "client_limit", "max_duration",
@@ -961,9 +953,8 @@ class GTKFrontendStructureTests(unittest.TestCase):
         from feclora.ui_catalog import MESSAGES
         required = {
             "server_admin_description", "server_status", "server_health", "querying_server",
-            "summary", "privileged_api_status", "refresh", "server_identity_tls",
-            "server_identity_description", "server_interface", "prepare_tls_identity",
-            "renew_confirmation", "renew_certificate", "rotate_confirmation", "rotate_tls_key",
+            "summary", "privileged_api_status", "refresh", "server",
+            "server_interface", "initial_setup",
             "pxe_services", "pxe_description", "proxy_dhcp", "isolated_network", "network_mode",
             "dhcp_range_start", "dhcp_range_end", "lease_duration", "ipv4_gateway",
             "dns_server", "http_port", "client_limit", "max_duration",
@@ -1293,27 +1284,6 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("window_generation = self._server_window_page_generation", self.source)
 
 
-    def test_tls_and_pxe_callbacks_capture_submission_context(self):
-        server_page = ast.get_source_segment(self.source, self.methods["_show_server_status_page"])
-        refresh = ast.get_source_segment(self.source, self.methods["_refresh_server_status"])
-        renew = ast.get_source_segment(self.source, self.methods["_renew_server_certificate"])
-        rotate = ast.get_source_segment(self.source, self.methods["_rotate_server_keypair"])
-        validate = ast.get_source_segment(self.source, self.methods["_validate_pxe_profile"])
-        validated = ast.get_source_segment(self.source, self.methods["_pxe_profile_validated"])
-        start = ast.get_source_segment(self.source, self.methods["_start_pxe_services"])
-        stop = ast.get_source_segment(self.source, self.methods["_stop_pxe_services"])
-        self.assertIn("self._server_window_page_generation = self._page_generation", server_page)
-        self.assertIn("window_generation == self._page_generation", refresh)
-        self.assertIn("window_generation = self._server_window_page_generation", renew)
-        self.assertIn("window_generation = self._server_window_page_generation", rotate)
-        self.assertIn("snapshot=dict(profile)", validate)
-        self.assertIn("self._pxe_profile = profile", validated)
-        self.assertIn("window_generation != self._page_generation", validated)
-        self.assertIn("profile = dict(self._pxe_profile)", start)
-        self.assertIn("window_generation = self._server_window_page_generation", stop)
-        self.assertIn("self._pxe_action_done(result, page, window)", stop)
-        self.assertIn("window_generation = self._server_window_page_generation", stop)
-
     def test_server_and_pxe_refresh_callbacks_reject_navigation_staleness(self):
         refresh = ast.get_source_segment(self.source, self.methods["_refresh_server_status"])
         pxe_repositories = ast.get_source_segment(self.source, self.methods["_refresh_pxe_answer_repositories"])
@@ -1503,7 +1473,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("window_generation != self._page_generation", server_failed)
         self.assertIn("window_generation != self._page_generation", pxe_done)
         self.assertIn("window_generation != self._page_generation", pxe_failed)
-        for action in ("_bootstrap_server", "_renew_server_certificate", "_rotate_server_keypair"):
+        for action in ("_bootstrap_server",):
             method = ast.get_source_segment(self.source, self.methods[action])
             self.assertIn("window_generation = self._server_window_page_generation", method)
             self.assertIn("window=window_generation", method)
