@@ -231,7 +231,7 @@ The following are real integration gaps, not reasons to add a parallel engine:
 - HTTP/HTTPS image repositories and WebDAV/WebDAVS image repositories are not implemented. Current remote image repositories are SSHFS, NFS, SMB/CIFS and S3-compatible storage; PXE's HTTP service currently publishes boot assets and answer files, not a proxy for remote image payloads.
 - Age passphrases are collected separately and passed through an operation-scoped volatile handoff; never put them in the HTTP answer JSON.
 
-Keep each gap unavailable in the UI until its HTTP answer-file backend contract is connected and covered by tests.
+Keep each gap unavailable in the UI until its matching backend/API contract is connected and covered by tests. In particular, keep image-origin access, coordinator HTTP payload delivery, PXE boot assets and PXE answer-file delivery as distinct contracts.
 
 ## Target UX for the remaining requested workflows
 
