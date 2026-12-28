@@ -1075,7 +1075,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('"network_interfaces"', remote_page)
         self.assertIn('if item.get("up") and ipv4_by_interface.get(item.get("interface"))', remote_devices)
         self.assertIn('if name == "network_interface":', remote_value)
-        self.assertIn('self.remote_job_form_rows["network_interface"].set_visible(operation == "restore")', remote_changed)
+        self.assertIn('self.remote_job_form_rows["network_interface"].set_visible(operation == "restore" and not pxe)', remote_changed)
         self.assertIn('values["transport"] == "multicast" and not interface.get("multicast")', remote_payload)
         update_devices = ast.get_source_segment(self.source, self.methods["_update_local_network_devices"])
         self.assertIn('profile.get("interface_name") or profile.get("device")', update_devices)
