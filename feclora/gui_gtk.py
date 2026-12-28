@@ -1223,7 +1223,7 @@ class FecloraGTK:
             description=self.tr("pxe_answers_description"),
         )
         self.page_body.append(answer_group)
-        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs"), "Same-origin image sidecar"])
+        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs"), "Same-origin image sidecar", self.tr("repository")])
         add_row(answer_group, self.tr("answer_source"), self.pxe_answer_source)
         self.pxe_answer_job_id = Gtk.Entry()
         self.pxe_answer_job_id.set_placeholder_text(self.tr("deployment_job_optional"))
@@ -1549,7 +1549,7 @@ class FecloraGTK:
     def _publish_pxe_answer(self, _button: Gtk.Button) -> None:
         import uuid as uuid_module
         source_index = self.pxe_answer_source.get_selected()
-        source = ("upload", "url", "repository", "scp", "image_url")[source_index] if source_index < 5 else ""
+        source = ("upload", "url", "repository", "scp", "image_url", "repository_sidecar")[source_index] if source_index < 6 else ""
         value = self.pxe_answer_path.get_text().strip()
         job_id = self.pxe_answer_job_id.get_text().strip()
         request: dict[str, Any] = {"source": source}
@@ -1583,6 +1583,17 @@ class FecloraGTK:
                     raise ValueError(self.tr("remote_job_url_required"))
                 request["image_id"] = image_id
                 job_id = ""
+            elif source == "repository_sidecar":
+                selected = self.pxe_answer_repository.get_selected()
+                rows = getattr(self, "_pxe_answer_repository_rows", [])
+                if selected == 0 or selected - 1 >= len(rows) or not value:
+                    raise ValueError(self.tr("pxe_answer_repository_fields_required"))
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", value):
+                    raise ValueError(self.tr("remote_job_url_required"))
+                repository = rows[selected - 1]
+                request["repository_id"] = repository.get("id")
+                request["image_id"] = value
+                job_id = ""
             elif source in {"repository", "scp"}:
                 selected = self.pxe_answer_repository.get_selected()
                 rows = getattr(self, "_pxe_answer_repository_rows", [])
@@ -1598,7 +1609,7 @@ class FecloraGTK:
         except (OSError, ValueError) as error:
             self.pxe_answer_result.set_text(self.tr("pxe_answer_publish_error") + str(error))
             return
-        if source != "image_url":
+        if source not in {"image_url", "repository_sidecar"}:
             request["job_id"] = job_id
         self.pxe_answer_result.set_text(self.tr("pxe_answer_publish_wait"))
         self._pxe_answer_action_generation = getattr(self, "_pxe_answer_action_generation", 0) + 1
