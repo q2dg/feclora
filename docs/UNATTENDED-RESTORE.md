@@ -161,9 +161,11 @@ control messages only.
 - [x] Partition restore resolves parent WWN/serial plus PARTUUID, rejects
       ambiguous/missing partitions, rechecks both identities before writing
       and uses the existing verified partition restore engine.
-- [ ] Implement job-bound answer-file discovery at the same origin as the
-      selected image. Current Caddy publication and DHCP option 224 discovery
-      are separate coordinator-side mechanisms, not same-origin discovery.
+- [x] Discover a unique image answer sidecar automatically at PXE Server
+      startup by scanning configured managed filesystem and S3 repositories.
+      The coordinator validates its exact manifest SHA-256 and repository
+      binding, then publishes before DHCP starts. Zero or multiple candidates
+      leave PXE interactive; partial scans and invalid sidecars fail startup.
 - [ ] Validate explicit iPXE answer handoff on physical BIOS/UEFI clients and verify that generic ISO boots remain interactive.
 - [x] Resolve and verify the selected image repository on the coordinator
       through the SSHFS, NFS, SMB/CIFS, WebDAV/WebDAVS and S3 managers; Clients
