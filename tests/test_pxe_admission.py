@@ -118,7 +118,7 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertEqual(admission.admit("aa:bb:cc:dd:ee:03"), (False, "PXE client limit has been reached"))
             self.assertEqual(admission.status()["clients_served"], 2)
 
-    def test_time_limit_stops_even_registered_clients(self):
+    def test_time_limit_closes_admission_but_preserves_existing_clients(self):
         now = [1000.0]
         with tempfile.TemporaryDirectory() as tmp:
             admission = PXEAdmission(
@@ -126,11 +126,14 @@ class PXEAdmissionTests(unittest.TestCase):
                 boot_url_prefix="http://192.0.2.1:8080/pxe/boot/", boot_script_path=str(Path(tmp) / "boot.ipxe"),
                 max_clients=None, max_duration_seconds=60, clock=lambda: now[0],
             )
-            self.assertTrue(admission.admit("aa:bb:cc:dd:ee:01")[0])
-            self.assertTrue(admission.is_admitted("aa:bb:cc:dd:ee:01"))
+            mac = "aa:bb:cc:dd:ee:01"
+            self.assertTrue(admission.admit(mac)[0])
+            self.assertTrue(admission.is_admitted(mac))
             now[0] = 1060.0
-            self.assertFalse(admission.admit("aa:bb:cc:dd:ee:01")[0])
+            self.assertFalse(admission.admit("aa:bb:cc:dd:ee:02")[0])
             self.assertFalse(admission.status()["accepting"])
+            self.assertTrue(admission.is_admitted(mac))
+            self.assertFalse(admission.is_admitted("aa:bb:cc:dd:ee:02"))
 
     def test_unlimited_admission_registers_macs_and_report_is_idempotent(self):
         import uuid
