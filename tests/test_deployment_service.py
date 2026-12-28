@@ -443,7 +443,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as repository:
             manifest = {
-                "schema_version": 2, "image_id": "image-1", "image_type": "partition",
+                "schema_version": 1, "image_id": "image-1", "image_type": "partition",
                 "source_size_bytes": 4096, "logical_sector_size": 512,
                 "partition_table": "none",
                 "artifacts": [{
