@@ -308,6 +308,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                      }), \
                      mock.patch("feclora.deployment.client_service.check_capture_source_safe"), \
                      mock.patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=[SimpleNamespace(address="127.0.0.1")]), \
+                     mock.patch("feclora.network.connection.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="127.0.0.1 dev lo src 127.0.0.1")), \
                      mock.patch("feclora.deployment.client_service.os.stat", side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == DEVICE else real_stat(path, *args, **kwargs)), \
                      mock.patch("feclora.deployment.client_service.execute_client_image_job", return_value=(True, "restore completed")):
                     worker.start()
