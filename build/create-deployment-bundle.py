@@ -175,7 +175,7 @@ def main() -> int:
     parser.add_argument("--repository", required=True, help="Existing mounted filesystem image repository")
     parser.add_argument("--repository-id", required=True, help="Managed Feclora repository ID used in the shared answer")
     parser.add_argument("--image-id", required=True, help="Existing Feclora disk image ID, or ID to create with --capture-source")
-    parser.add_argument("--answer-file", required=True, help="One shared schema-v1 automatic DeploymentJob JSON")
+    parser.add_argument("--answer-file", required=True, help="One shared schema-v2 automatic DeploymentJob JSON")
     parser.add_argument("--output", required=True, help="New bundle directory; it must not already exist")
     parser.add_argument("--capture-source", help="Optional offline source block device to capture before building the bundle")
     parser.add_argument("--releasever", default="45", help="Fedora release version (default: 45)")
