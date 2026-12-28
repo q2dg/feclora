@@ -50,14 +50,18 @@ feature inventory or a release-acceptance checklist:
   the capturing Client writes directly to its configured repository; the
   coordinator must not relay or store the image payload. PXE HTTP remains for
   boot assets and answer files.
-- **PXE answer discovery and image binding:** define and implement a
-  job-scoped answer sidecar lookup at the same origin as the selected image.
-  Bind the answer to the exact image manifest digest as well as image ID and
-  job ID; the current DeploymentJob answer has no manifest-digest field.
-  A valid matching answer selects unattended PXE restore; absence or invalidity
-  must fall back to ordinary interactive Live boot without starting a
-  destructive operation. Existing coordinator-side PXE answer publication
-  and DHCP option 224 discovery are not same-origin sidecar discovery.
+- **PXE answer discovery and image binding:** implement the
+  `<image_id>.answer.json` sidecar lookup at the same origin as
+  `<image_id>.manifest.json`. The sidecar envelope is schema version 1 and
+  contains `manifest_sha256` plus the shared DeploymentJob under `job`;
+  `feclora.network.pxe_sidecar` now validates the envelope, exact manifest
+  bytes, image ID and unattended restore job. The coordinator-side source
+  resolution, automatic publication and interactive fallback are still
+  outstanding. A valid matching answer selects unattended PXE restore;
+  absence or invalidity must fall back to ordinary interactive Live boot
+  without starting a destructive operation. Existing coordinator-side PXE
+  answer publication and DHCP option 224 discovery are not same-origin
+  sidecar discovery.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
   contract. The interactive PXE handoff carries the job UUID, coordinator
