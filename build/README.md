@@ -111,7 +111,13 @@ python3 build/generate-shared-answer.py \
   --output /secure/path/shared-deployment-job.json
 ```
 
-Save and clone use unicast. Restore supports unicast or optional UDPcast multicast; each selected Client receives the shared job manifest. Unicast uses an independent plain-TCP stream per Client; the Server bounds concurrent transfers and records results per Client. For PXE boot, set `--boot-method pxe`; the job uses
+Save and clone use unicast. Restore defaults to automatic transport: one
+Client uses bounded TCP; multiple multicast-capable Clients use UDPcast only
+after every receiver passes a live multicast probe, otherwise the Server falls
+back to bounded independent TCP streams before START. Explicit unicast and
+multicast remain selectable. Each selected Client receives the shared job
+manifest; the Server bounds concurrent transfers and records results per
+Client. For PXE boot, set `--boot-method pxe`; the job uses
 `network_interface=auto`. The generator writes mode 0600 and refuses to
 overwrite an existing answer. The answer contains no credentials.
 
