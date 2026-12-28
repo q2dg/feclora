@@ -43,7 +43,9 @@ class PlainTCPBootstrapTests(unittest.TestCase):
             config.parent.mkdir(mode=0o700)
             config.write_text('{"operator":"managed"}', encoding="utf-8")
             os.chmod(config, 0o600)
-            with patch("feclora.deployment.bootstrap.os.geteuid", return_value=0):
+            with patch("feclora.deployment.bootstrap.os.geteuid", return_value=0), patch(
+                "feclora.deployment.bootstrap._ensure_directory", side_effect=lambda path, _mode=0o700: path,
+            ):
                 self.assertFalse(ensure_server_deployment_config(
                     "192.0.2.10", config_path=str(config),
                     repository=str(root / "images"),
