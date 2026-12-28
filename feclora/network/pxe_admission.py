@@ -132,7 +132,7 @@ class PXEAdmission:
             try:
                 self.state_path.lstat()
             except FileNotFoundError:
-                self._write({"schema_version": 3, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended", "coordinator_address": None, "coordinator_port": None})
+                self._write({"schema_version": 4, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended", "coordinator_address": None, "coordinator_port": None, "max_clients": self.max_clients, "max_duration_seconds": self.max_duration_seconds})
             else:
                 self._read()
         finally:
@@ -146,7 +146,7 @@ class PXEAdmission:
                 os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0),
             )
         except FileNotFoundError:
-            return {"schema_version": 3, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended", "coordinator_address": None, "coordinator_port": None}
+            return {"schema_version": 4, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended", "coordinator_address": None, "coordinator_port": None, "max_clients": self.max_clients, "max_duration_seconds": self.max_duration_seconds}
         except OSError as exc:
             raise PXEAdmissionError("PXE admission state file is unavailable or unsafe") from exc
         try:
@@ -178,8 +178,8 @@ class PXEAdmission:
                 )
             except (ValueError, TypeError, AttributeError):
                 valid_job_id = False
-        if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs", "active", "job_id", "admission_mode", "coordinator_address", "coordinator_port"}
-                or state["schema_version"] != 3 or isinstance(state["schema_version"], bool)
+        if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs", "active", "job_id", "admission_mode", "coordinator_address", "coordinator_port", "max_clients", "max_duration_seconds"}
+                or state["schema_version"] != 4 or isinstance(state["schema_version"], bool)
                 or isinstance(state["started_at"], bool)
                 or not isinstance(state["started_at"], (int, float))
                 or not math.isfinite(state["started_at"])
@@ -199,7 +199,17 @@ class PXEAdmission:
                     or not isinstance(state["coordinator_port"], int)
                     or not 1024 <= state["coordinator_port"] <= 65535
                 ))
-                or ((state["coordinator_address"] is None) != (state["coordinator_port"] is None))):
+                or ((state["coordinator_address"] is None) != (state["coordinator_port"] is None))
+                or (state["max_clients"] is not None and (
+                    isinstance(state["max_clients"], bool)
+                    or not isinstance(state["max_clients"], int)
+                    or state["max_clients"] < 1
+                ))
+                or (state["max_duration_seconds"] is not None and (
+                    isinstance(state["max_duration_seconds"], bool)
+                    or not isinstance(state["max_duration_seconds"], int)
+                    or state["max_duration_seconds"] < 1
+                ))):
             raise PXEAdmissionError("PXE admission state file has an invalid schema")
         return state
 
@@ -227,7 +237,8 @@ class PXEAdmission:
 
     def _within_time_limit(self, state: dict) -> bool:
         elapsed = max(0.0, self.clock() - float(state["started_at"]))
-        return self.max_duration_seconds is None or elapsed < self.max_duration_seconds
+        limit = state["max_duration_seconds"]
+        return limit is None or elapsed < limit
 
     def admit(self, mac: str) -> tuple[bool, str]:
         if not isinstance(mac, str) or not _MAC_RE.fullmatch(mac):
@@ -246,7 +257,7 @@ class PXEAdmission:
                 return False, "no active deployment is accepting PXE clients"
             if not self._within_time_limit(state):
                 return False, "PXE serving time limit has elapsed"
-            if self.max_clients is not None and len(state["macs"]) >= self.max_clients:
+            if state["max_clients"] is not None and len(state["macs"]) >= state["max_clients"]:
                 return False, "PXE client limit has been reached"
             state["macs"].append(normalized)
             self._write(state)
@@ -288,6 +299,8 @@ class PXEAdmission:
                 "job_id": canonical, "admission_mode": admission_mode,
                 "coordinator_address": coordinator_address,
                 "coordinator_port": coordinator_port,
+                "max_clients": self.max_clients,
+                "max_duration_seconds": self.max_duration_seconds,
             })
             self._write(state)
         finally:
@@ -567,11 +580,11 @@ class PXEAdmission:
             elapsed = max(0.0, self.clock() - float(state["started_at"]))
             return {
                 "clients_served": len(state["macs"]),
-                "max_clients": self.max_clients,
+                "max_clients": state["max_clients"],
                 "elapsed_seconds": int(elapsed),
-                "max_duration_seconds": self.max_duration_seconds,
+                "max_duration_seconds": state["max_duration_seconds"],
                 "accepting": state["active"] and self._within_time_limit(state) and (
-                    self.max_clients is None or len(state["macs"]) < self.max_clients
+                    state["max_clients"] is None or len(state["macs"]) < state["max_clients"]
                 ),
                 "active": state["active"],
                 "job_id": state["job_id"],
