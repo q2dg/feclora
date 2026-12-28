@@ -23,7 +23,7 @@ feature inventory or a release-acceptance checklist:
   shipped Live system; the engine itself is not an unimplemented feature.
 - **Image pipeline:** disk capture uses QCOW2 or Partclone + manifest; partition capture uses Partclone + manifest with automatic internal RAW fallback for unsupported filesystems. QCOW2 uses the optional age envelope; separate compression is intentionally unavailable for QCOW2.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
-- **Repository providers and image delivery:** add HTTP/HTTPS and WebDAV/WebDAVS as image-origin providers, without introducing an HTTP image-payload relay. Keep deployment control on the authenticated TLS channel, unicast image data on per-client TLS streams, and multi-client image distribution on the existing UDPcast multicast data plane. Preserve bounded-memory I/O: stream mounted repository files in bounded chunks and keep the current private disk staging where complete-artifact verification must precede destructive writes. S3 currently stages downloads on coordinator disk, not RAM. Also complete a scoped local-partition repository chooser/mount flow for USB-backed image storage; the current local manager only discovers already-mounted filesystems.
+- **Repository providers and image delivery:** add HTTP/HTTPS and WebDAV/WebDAVS as image-origin providers, without introducing an HTTP image-payload relay. Keep deployment control and unicast image data on plain TCP within an isolated deployment network, and multi-client image distribution on the existing UDPcast multicast data plane. Preserve bounded-memory I/O: stream mounted repository files in bounded chunks and keep the current private disk staging where complete-artifact verification must precede destructive writes. S3 currently stages downloads on coordinator disk, not RAM. Also complete a scoped local-partition repository chooser/mount flow for USB-backed image storage; the current local manager only discovers already-mounted filesystems.
 - **Repository resilience:** expand automated failure-path coverage for
   SSHFS/NFS/SMB and S3, including stale mounts, provider outages, interrupted
   publication, cleanup and service restart.
@@ -34,7 +34,7 @@ feature inventory or a release-acceptance checklist:
   profile still lacks per-MAC boot-file assignment; unattended clients must
   currently be selected through a client-side iPXE chain or an external
   MAC-specific DHCP rule.
-  Client-authenticated TLS remains explicitly out of
+  TLS and certificate management are explicitly out of
   scope by owner decision; do not treat their absence as an outstanding task.
 - **Cross-component failure tests:** keep exact-commit CI green for the
   regression suite; perform live service-restart and real two-host
