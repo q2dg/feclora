@@ -6,9 +6,26 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from feclora.api import _execute_operation
+from feclora.storage.local_operations import SCHEMA_VERSION, LocalOperationError, validate_definition
 
 
 class HTTPRestoreSourceTests(unittest.TestCase):
+    def test_durable_restore_definition_accepts_url_without_repository(self):
+        definition = {
+            "schema_version": SCHEMA_VERSION,
+            "operation_id": "00000000-0000-4000-8000-000000000001",
+            "action": "restore_disk",
+            "params": {
+                "image_id": "golden", "target": "/dev/sdz",
+                "confirmation": "ERASE /dev/sdz",
+                "image_url": "https://images.example/golden.manifest.json",
+            },
+        }
+        self.assertEqual(validate_definition(definition)["params"], definition["params"])
+        definition["params"]["repository_id"] = "primary"
+        with self.assertRaises(LocalOperationError):
+            validate_definition(definition)
+
     def test_restore_accepts_http_manifest_source_without_repository_id(self):
         image = SimpleNamespace(
             image_id="golden", image_type="disk",
