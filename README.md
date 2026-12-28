@@ -25,7 +25,7 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 - Restore verified images to compatible disks or existing partitions, with
   explicit destructive confirmation.
 - Clone local disks and partitions, or deploy images to multiple remote
-  Clients through independent TLS unicast streams or one shared UDPcast
+  Clients through independent plain TCP unicast streams or one shared UDPcast
   multicast restore stream. A single coordinated restore job tracks each
   destination independently and bounds concurrent transfers. Real multi-host
   throughput and disposable-media acceptance remain operator validation.
@@ -47,7 +47,7 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
 
 The GTK language selector offers all 25 supported locales. Translation completeness and review status are tracked separately; see [gettext catalog status and workflow](po/README.md).
 
-The Live session is ephemeral. Credentials, certificates and temporary
+The Live session is ephemeral. Credentials and temporary
 configuration are regenerated at boot; durable images belong in repositories
 selected by the operator.
 
