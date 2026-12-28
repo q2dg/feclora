@@ -26,7 +26,7 @@ def build_job_definition(
     *,
     operation: str,
     target_type: str,
-    authorized_clients: str,
+    authorized_clients: str = "",
     transport: str = "unicast",
     image_id: str = "",
     source_device: str = "",
@@ -37,6 +37,10 @@ def build_job_definition(
     post_action: str = "none",
     confirm_destructive: bool = False,
     target_bindings: str = "",
+    boot_method: str = "iso",
+    admission_mode: str | None = None,
+    max_clients: int | None = None,
+    max_duration_seconds: int | None = None,
     job_id: str | None = None,
 ) -> dict[str, Any]:
     """Build and validate a canonical schema-v2 job from operator form values.
@@ -44,7 +48,22 @@ def build_job_definition(
     This is configuration validation, not authorization. The privileged API and
     Server still perform their own identity, readiness and destructive checks.
     """
-    clients = [value.strip().lower() for value in authorized_clients.split(",") if value.strip()]
+    if boot_method not in {"iso", "pxe"}:
+        raise ValueError("boot method must be ISO or PXE")
+    if boot_method == "pxe":
+        if operation != "restore" or admission_mode not in {"interactive", "unattended"}:
+            raise ValueError("PXE jobs require restore and an interactive or unattended admission mode")
+        if target_bindings.strip() or authorized_clients.strip():
+            raise ValueError("PXE jobs use dynamic admission and do not accept MAC allowlists or target bindings")
+        if max_clients is None and max_duration_seconds is None:
+            raise ValueError("PXE jobs require a client limit, a time limit, or both")
+        start_policy = "automatic" if admission_mode == "unattended" else "manual"
+        network_interface = "auto"
+    else:
+        admission_mode = None
+        max_clients = None
+        max_duration_seconds = None
+    clients = [] if boot_method == "pxe" else [value.strip().lower() for value in authorized_clients.split(",") if value.strip()]
     payload: dict[str, Any] = {
         "schema_version": 2,
         "job_id": job_id or str(uuid4()),
@@ -57,7 +76,14 @@ def build_job_definition(
         "start_policy": start_policy,
         "post_action": post_action,
         "confirm_destructive": bool(confirm_destructive),
+        "boot_method": boot_method,
     }
+    if boot_method == "pxe":
+        payload.update({
+            "admission_mode": admission_mode,
+            "max_clients": max_clients,
+            "max_duration_seconds": max_duration_seconds,
+        })
     if operation == "clone":
         payload["source_device"] = source_device.strip()
     if transport == "multicast":
@@ -70,7 +96,7 @@ def build_job_definition(
             payload["expected_clients"] = int(expected_clients)
         except (TypeError, ValueError) as exc:
             raise ValueError("expected client count must be an integer") from exc
-    if target_bindings.strip():
+    if target_bindings.strip() and boot_method != "pxe":
         bindings: dict[str, dict[str, str | None]] = {}
         for entry in target_bindings.split(","):
             if "=" not in entry:
