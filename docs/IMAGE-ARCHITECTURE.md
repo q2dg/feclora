@@ -38,7 +38,7 @@ Use the current versioned ImageManifest model. It records:
 
 The manifest is descriptive data, never an executable script or authorization to write. Reject unsafe paths, duplicate artifact references, invalid geometry, missing payloads, size mismatches and digest failures before restore or extraction.
 
-Publish payloads first and the manifest last. Use atomic publication so an interrupted capture cannot appear as a complete image. Keep the source image immutable.
+Publish payloads first and the manifest last. Use atomic publication so an interrupted capture cannot appear as a complete image. Keep the source image immutable. S3-compatible repositories group each image under `<repository-prefix>/<image_id>/`, with `<image_id>.manifest.json`, the optional `<image_id>.answer.json` PXE sidecar, and all referenced artifacts as siblings.
 
 ## Restore
 
