@@ -44,6 +44,8 @@ def execute_client_image_job(
     transfer_progress_callback: Callable[[int, int], None] | None = None,
     pre_write_callback: Callable[[], None] | None = None,
     executables: dict[str, str | None] | None = None,
+    direct_save: bool = False,
+    save_image_callback: Callable[[str], None] | None = None,
 ) -> tuple[bool, str]:
     """Run one whole-disk image job over the deployment TCP connection after local approval."""
     local_device_path = approval.device_path
@@ -146,6 +148,14 @@ def execute_client_image_job(
                     executables=executables,
                 )
             manifest_path = os.path.join(os.fspath(repository), job.image_id + ".manifest.json")
+            if direct_save:
+                if save_image_callback is not None:
+                    save_image_callback(manifest_path)
+                send_control_message(connection, {
+                    "type": "transfer_ready", "job_id": job.job_id,
+                    "image_id": job.image_id, "direct_repository": True,
+                })
+                return True, (f"image {job.image_id} captured and encrypted with age, then committed directly to the Client repository" if encrypt_image else f"image {job.image_id} captured and committed directly to the Client repository")
             send_control_message(connection, {
                 "type": "transfer_ready", "job_id": job.job_id,
                 "image_id": job.image_id,
