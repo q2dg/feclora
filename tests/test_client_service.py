@@ -99,6 +99,22 @@ class ClientDeploymentServiceTests(unittest.TestCase):
         temporary.cleanup()
         os.close(acquired)
 
+    def test_client_s3_save_releases_repository_lease_when_staging_creation_fails(self):
+        job = SimpleNamespace(repository_id="s3-images", image_id="golden")
+        lock_fd = os.open(os.devnull, os.O_RDONLY)
+        remote = mock.Mock()
+        remote.list.return_value = []
+        s3 = mock.Mock()
+        s3.list.return_value = [{"id": "s3-images", "read_only": False}]
+        s3.acquire_usage_lock.return_value = lock_fd
+        with mock.patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=remote), \\
+             mock.patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3), \\
+             mock.patch("feclora.deployment.client_service.tempfile.TemporaryDirectory", side_effect=OSError("no space")):
+            with self.assertRaisesRegex(OSError, "no space"):
+                _prepare_client_save_repository(job)
+        with self.assertRaises(OSError):
+            os.fstat(lock_fd)
+
     def test_unattended_pxe_selects_the_only_compatible_internal_disk(self):
         job = self._pxe_unattended_job()
         internal = {
