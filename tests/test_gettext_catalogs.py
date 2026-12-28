@@ -72,7 +72,7 @@ class GettextCatalogTests(unittest.TestCase):
                 "fr", path, {"sample_key": "Seed value", "new_key": "New seed"}
             )
         self.assertEqual(values["sample_key"], "Traduction existante")
-        self.assertNotIn("new_key", values)
+        self.assertEqual(values["new_key"], "New seed")
 
     def test_po_export_round_trips_quotes_and_newlines(self):
         source = {"sample_key": 'A "quoted" value\nwith a second line'}
