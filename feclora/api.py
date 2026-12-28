@@ -1031,7 +1031,7 @@ def _validate_pxe_profile(params: dict[str, Any]) -> dict[str, Any]:
         "pool_end", "lease_time", "gateway", "dns_server", "http_port",
         "authoritative_confirmed", "max_clients", "max_duration_seconds",
     }
-    if set(params) != required:
+    if set(params) not in (required, required | {"unattended_manifest_url"}):
         raise APIError("validate_pxe_profile requires the complete PXE profile field set")
     interface = _text(params, "interface", pattern=r"[A-Za-z0-9_.:-]{1,15}", maximum=15)
     address = _text(params, "address", maximum=45)
@@ -1058,6 +1058,18 @@ def _validate_pxe_profile(params: dict[str, Any]) -> dict[str, Any]:
             raise APIError(f"{key} must be an IPv4 address or null")
         optional[key] = value
     lease = _text(params, "lease_time", pattern=r"[1-9][0-9]*(?:s|m|h|d|w)", maximum=16)
+    unattended_manifest_url = params.get("unattended_manifest_url")
+    if unattended_manifest_url is not None:
+        if not isinstance(unattended_manifest_url, str) or not unattended_manifest_url.strip():
+            raise APIError("unattended_manifest_url must be a non-empty HTTP(S) manifest URL or null")
+        from urllib.parse import urlsplit
+        parsed_manifest_url = urlsplit(unattended_manifest_url.strip())
+        manifest_name = parsed_manifest_url.path.rsplit("/", 1)[-1]
+        if (parsed_manifest_url.scheme not in {"http", "https"} or not parsed_manifest_url.hostname
+                or parsed_manifest_url.username is not None or parsed_manifest_url.password is not None
+                or parsed_manifest_url.query or parsed_manifest_url.fragment
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\\.manifest\\.json", manifest_name)):
+            raise APIError("unattended manifest must be a credential-free HTTP(S) <image_id>.manifest.json URL")
 
     from feclora.network.pxe_config import PXENetworkConfig
     from feclora.network.pxe_preflight import validate_pxe_configuration
@@ -1151,7 +1163,18 @@ def _start_pxe_services(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError("stop the active deployment service before activating PXE on the same interface")
     try:
         manager = _pxe_service_manager()
-        manager.start(config)
+        manifest_url = params.get("unattended_manifest_url")
+        if manifest_url:
+            from urllib.parse import urlsplit
+            image_id = urlsplit(manifest_url.strip()).path.rsplit("/", 1)[-1][:-len(".manifest.json")]
+            def publish_before_dhcp() -> None:
+                _publish_pxe_answer({
+                    "source": "image_url", "image_id": image_id,
+                    "manifest_url": manifest_url.strip(),
+                }, during_startup=True)
+            manager.start(config, before_dhcp_start=publish_before_dhcp)
+        else:
+            manager.start(config)
         status = manager.status()
     except Exception as exc:
         raise APIError(f"PXE service activation failed: {exc}") from exc
@@ -1433,7 +1456,9 @@ def _import_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError(f"DeploymentJob import validation failed: {exc}") from exc
     return {"job": job.to_dict(), "message": "DeploymentJob downloaded and validated. Review all fields before creating the job."}
 
-def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
+def _publish_pxe_answer(
+    params: dict[str, Any], *, during_startup: bool = False,
+) -> dict[str, Any]:
     if not isinstance(params, dict) or "source" not in params:
         raise APIError("publish_pxe_answer requires a source")
     if params.get("source") == "image_url":
@@ -1509,7 +1534,15 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
             raise APIError(f"cannot embed the configured coordinator endpoint in the shared answer: {exc}") from exc
     manager = _pxe_service_manager()
     status = manager.status()
-    if status.get("active") is not True or not status.get("interface"):
+    if not status.get("interface"):
+        raise APIError("start and verify the PXE services before publishing an unattended answer")
+    if during_startup:
+        active_units = status.get("services", {})
+        if (not any("caddy" in unit and state == "active" for unit, state in active_units.items())
+                or not any("admission" in unit and state == "active" for unit, state in active_units.items())
+                or any("dnsmasq" in unit and state == "active" for unit, state in active_units.items())):
+            raise APIError("pre-DHCP publication requires active Caddy and admission services with DHCP still stopped")
+    elif status.get("active") is not True:
         raise APIError("start and verify the PXE services before publishing an unattended answer")
     if validated_answer.get("boot_method") == "pxe":
         import urllib.request
@@ -1607,7 +1640,7 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
                 http_root, address, job_id,
                 published["answer_url"], port,
             )
-        if validated_answer.get("start_policy") == "automatic":
+        if validated_answer.get("start_policy") == "automatic" and not during_startup:
             _start_deployment_service({"job_id": job_id})
     except Exception as exc:
         if answer_published:
