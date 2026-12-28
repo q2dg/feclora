@@ -421,7 +421,7 @@ def _initialize_security() -> dict[str, Any]:
     age_available = bool(shutil.which("age"))
     message = "Deployment transport uses plain TCP; no CA or TLS identity is created."
     if not age_available:
-        message += " Optional age passphrase encryption is unavailable because age is not installed."
+        message += " Optional age passphrase encryption is unavailable because age is not installed. Ordinary imaging remains available."
     return {
         "created": False,
         "age_executable_available": age_available,
