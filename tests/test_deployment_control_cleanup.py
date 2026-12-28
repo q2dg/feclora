@@ -29,7 +29,7 @@ class TCPConnectionCleanupTests(unittest.TestCase):
         server._lock = threading.RLock()
         server._pending_sockets = set()
         server._stop_event = threading.Event()
-                listener = type(
+        listener = type(
             "Listener", (),
             {"accept": lambda _self: (accepted, ("192.0.2.10", 40000))},
         )()
@@ -60,7 +60,7 @@ class TCPConnectionCleanupTests(unittest.TestCase):
         server._lock = threading.RLock()
         server._pending_sockets = set()
         server._stop_event = threading.Event()
-                listener = type(
+        listener = type(
             "Listener", (),
             {"accept": lambda _self: (accepted, ("192.0.2.10", 40000))},
         )()
