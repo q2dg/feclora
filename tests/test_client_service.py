@@ -107,8 +107,8 @@ class ClientDeploymentServiceTests(unittest.TestCase):
         s3 = mock.Mock()
         s3.list.return_value = [{"id": "s3-images", "read_only": False}]
         s3.acquire_usage_lock.return_value = lock_fd
-        with mock.patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=remote), \\
-             mock.patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3), \\
+        with mock.patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=remote), \
+             mock.patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3), \
              mock.patch("feclora.deployment.client_service.tempfile.TemporaryDirectory", side_effect=OSError("no space")):
             with self.assertRaisesRegex(OSError, "no space"):
                 _prepare_client_save_repository(job)
