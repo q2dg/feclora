@@ -445,10 +445,10 @@ class DeploymentService:
             "worker_active": bool(self._worker and self._worker.is_alive()),
             "last_error": self._last_error,
             "automatic_resume": False,
-            "admission_closed": self.coordinator.admission_closed,
-            "admission_mode": self.job.admission_mode,
-            "max_clients": self.job.max_clients,
-            "max_duration_seconds": self.job.max_duration_seconds,
+            "admission_closed": getattr(self.coordinator, "admission_closed", True),
+            "admission_mode": getattr(self.job, "admission_mode", None),
+            "max_clients": getattr(self.job, "max_clients", None),
+            "max_duration_seconds": getattr(self.job, "max_duration_seconds", None),
         }
         return result
 
@@ -488,7 +488,7 @@ class DeploymentService:
                         f"start condition is not met: {ready_count} READY Client(s); "
                         f"{self.job.minimum_ready_clients} required"
                     )
-                if self.job.start_policy == "manual" and self.job.boot_method != "pxe" and (
+                if self.job.start_policy == "manual" and getattr(self.job, "boot_method", "iso") != "pxe" and (
                     len(clients) != len(self.job.authorized_clients)
                     or ready_count != len(self.job.authorized_clients)
                 ):
@@ -548,7 +548,7 @@ class DeploymentService:
 
     def _update_pxe_admission(self) -> None:
         """Mirror the live HTTP admission window into the deployment coordinator."""
-        if self._pxe_admission is None:
+        if getattr(self, "_pxe_admission", None) is None:
             return
         try:
             with urllib.request.urlopen("http://127.0.0.1:8765/pxe/status", timeout=3) as response:
