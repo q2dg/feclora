@@ -70,6 +70,76 @@ class PXEOperationHistoryTests(unittest.TestCase):
 
 
 class APITests(unittest.TestCase):
+
+    def test_pxe_start_autonomously_publishes_one_unique_repository_sidecar(self):
+        from feclora.api import _start_pxe_services
+
+        class Manager:
+            def start(self, config, *, before_dhcp_start=None):
+                self.callback = before_dhcp_start
+                self.callback()
+            def status(self):
+                return {"active": True, "interface": "enp1s0"}
+
+        manager = Manager()
+        params = {
+            "interface": "enp1s0", "address": "192.0.2.10",
+            "prefix_length": 24, "mode": "proxy", "http_port": 8080,
+            "pool_start": None, "pool_end": None, "lease_time": "1h",
+            "gateway": None, "dns_server": None, "authoritative_confirmed": False,
+            "max_clients": 8, "max_duration_seconds": 300,
+        }
+        candidate = ("nas", "golden", b"manifest", b"sidecar")
+        with (
+            patch("feclora.api._validate_pxe_profile"),
+            patch("feclora.api._active_deployment_service_status", return_value=None),
+            patch("feclora.api._pxe_service_manager", return_value=manager),
+            patch("feclora.storage.repository_manager.RemoteRepositoryManager.list", return_value=[{"id": "nas"}]),
+            patch("feclora.storage.pxe_sidecar_reader.discover_repository_pxe_sidecars", return_value=[candidate]),
+            patch("feclora.network.pxe_sidecar.parse_pxe_image_sidecar", return_value={"repository_id": "nas"}),
+            patch("feclora.api._publish_pxe_answer", return_value={"job_id": "00000000-0000-4000-8000-000000000001"}) as publish,
+        ):
+            result = _start_pxe_services(params)
+        publish.assert_called_once_with({
+            "source": "repository_sidecar", "repository_id": "nas", "image_id": "golden",
+        }, during_startup=True)
+        self.assertTrue(result["active"])
+
+    def test_pxe_start_keeps_boot_interactive_when_repository_sidecars_are_ambiguous(self):
+        from feclora.api import _start_pxe_services
+
+        class Manager:
+            def start(self, config, *, before_dhcp_start=None):
+                before_dhcp_start()
+            def status(self):
+                return {"active": True, "interface": "enp1s0"}
+
+        params = {
+            "interface": "enp1s0", "address": "192.0.2.10",
+            "prefix_length": 24, "mode": "proxy", "http_port": 8080,
+            "pool_start": None, "pool_end": None, "lease_time": "1h",
+            "gateway": None, "dns_server": None, "authoritative_confirmed": False,
+            "max_clients": 8, "max_duration_seconds": 300,
+        }
+        candidates = [
+            ("nas", "golden-a", b"manifest-a", b"sidecar-a"),
+            ("archive", "golden-b", b"manifest-b", b"sidecar-b"),
+        ]
+        with (
+            patch("feclora.api._validate_pxe_profile"),
+            patch("feclora.api._active_deployment_service_status", return_value=None),
+            patch("feclora.api._pxe_service_manager", return_value=Manager()),
+            patch("feclora.storage.repository_manager.RemoteRepositoryManager.list", return_value=[]),
+            patch("feclora.storage.pxe_sidecar_reader.discover_repository_pxe_sidecars", return_value=candidates),
+            patch("feclora.network.pxe_sidecar.parse_pxe_image_sidecar", side_effect=[
+                {"repository_id": "nas"}, {"repository_id": "archive"},
+            ]),
+            patch("feclora.api._publish_pxe_answer") as publish,
+        ):
+            result = _start_pxe_services(params)
+        publish.assert_not_called()
+        self.assertTrue(result["active"])
+
     def test_pxe_start_failure_cleans_published_answer_and_deployment_service(self):
         from feclora.api import _start_pxe_services
 
