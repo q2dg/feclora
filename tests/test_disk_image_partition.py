@@ -72,8 +72,8 @@ class DiskImagePartitionTests(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(destination, filename)))
         self.assertTrue(os.path.isfile(os.path.join(destination, extracted.artifacts[0].filename)))
         self.assertEqual(
-            os.listdir(self.temp.name),
-            ["source.disk.gz", "source.sfdisk", self.manifest, os.path.basename(destination)],
+            set(os.listdir(self.temp.name)),
+            {"source.disk.gz", "source.sfdisk", self.manifest, os.path.basename(destination)},
         )
 
     def test_preserves_age_encryption_for_extracted_partition_artifact(self):
