@@ -30,13 +30,25 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
         self.assertEqual(answer["target_type"], "partition")
         self.assertEqual(answer["target_bindings"]["02:00:00:00:00:01"]["partuuid"], "part-uuid-1")
 
-    def test_pxe_changes_only_boot_transport_interface(self):
+    def test_pxe_uses_dynamic_admission_and_no_per_client_target_map(self):
         answer = json.loads(GENERATOR.build_shared_answer(
             image_id="fleet-image", repository_id="primary",
-            clients=CLIENTS, network_interface="ignored0", boot_method="pxe",
+            boot_method="pxe", max_clients=24, max_duration_seconds=900,
         ))
         self.assertEqual(answer["network_interface"], "auto")
         self.assertEqual(answer["boot_method"], "pxe")
+        self.assertEqual(answer["authorized_clients"], [])
+        self.assertNotIn("target_bindings", answer)
+        self.assertEqual(answer["admission_mode"], "unattended")
+        self.assertEqual(answer["max_clients"], 24)
+        self.assertEqual(answer["max_duration_seconds"], 900)
+
+    def test_pxe_rejects_client_allowlists(self):
+        with self.assertRaisesRegex(GENERATOR.AnswerGenerationError, "do not accept"):
+            GENERATOR.build_shared_answer(
+                image_id="fleet-image", repository_id="primary",
+                clients=CLIENTS, boot_method="pxe", max_clients=24,
+            )
 
     def test_generates_multicast_answer_without_operator_group_or_port(self):
         answer = json.loads(GENERATOR.build_shared_answer(
