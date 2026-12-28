@@ -153,8 +153,9 @@ performed the operation. Use them for operational correlation only, on a
 trusted isolated provisioning network. A missing or contradictory report
 does not prove failure or success; inspect the Client's local operation log
 and target device before accepting the outcome. Shared schema-v2 DeploymentJob
-PXE handoff uses the persistent authenticated Server/Client deployment
-lifecycle instead of this legacy report channel.
+PXE handoff uses the persistent Server/Client deployment lifecycle
+instead of this legacy report channel. Its control channel is plain TCP and
+does not authenticate either endpoint.
 
 ## Rollback and interrupted operations
 
