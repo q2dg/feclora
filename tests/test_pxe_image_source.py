@@ -38,6 +38,18 @@ class _Opener:
 
 
 class PXEImageSourceTests(unittest.TestCase):
+    def manifest(self):
+        return json.dumps({
+            "schema_version": 1, "image_id": "fedora", "image_type": "partition",
+            "source_size_bytes": 1, "logical_sector_size": 512,
+            "partition_table": "none",
+            "artifacts": [{
+                "filename": "fedora.raw", "role": "partition-image",
+                "format": "raw", "compression": "none", "size_bytes": 1,
+                "sha256": "0" * 64, "partition_id": "p1",
+            }],
+        }, sort_keys=True, separators=(",", ":")).encode()
+
     def job(self):
         return {
             "schema_version": 2,
@@ -53,7 +65,7 @@ class PXEImageSourceTests(unittest.TestCase):
         }
 
     def test_fetches_sibling_files_and_validates_manifest_digest(self):
-        manifest = b'{"image_id":"fedora","artifacts":[]}'
+        manifest = self.manifest()
         sidecar = json.dumps({
             "schema_version": 1,
             "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
@@ -81,7 +93,7 @@ class PXEImageSourceTests(unittest.TestCase):
                 load_pxe_image_sidecar(url, "fedora")
 
     def test_rejects_mismatched_sidecar(self):
-        manifest = b"manifest"
+        manifest = self.manifest()
         sidecar = json.dumps({
             "schema_version": 1, "manifest_sha256": "0" * 64,
             "job": self.job(),
