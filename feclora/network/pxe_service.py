@@ -165,8 +165,10 @@ class PXEServiceManager:
                 raise PXEServiceError("persisted PXE systemd unit name is invalid")
         return value
 
-    def start(self, config: PXENetworkConfig) -> None:
-        """Start PXE services and persist enough state for a later API process to stop them."""
+    def start(
+        self, config: PXENetworkConfig, *, before_dhcp_start: Callable[[], Any] | None = None,
+    ) -> None:
+        """Start PXE services, publishing any answer before DHCP can admit clients."""
         config.validated()
         self._prepare_runtime()
         if self._read_state() is not None:
@@ -196,12 +198,9 @@ class PXEServiceManager:
                 "admission_unit": self._admission_unit, "firewall": firewall_state,
             })
             self._started_units.update({self._dnsmasq_unit + ".service", self._caddy_unit + ".service", self._admission_unit + ".service"})
-            self._run([
-                self.systemd_run, f"--unit={self._dnsmasq_unit}", "--collect",
-                "--property=Restart=no", "--property=KillMode=mixed", "--",
-                self.dnsmasq, "--keep-in-foreground", f"--conf-file={dnsmasq_config}",
-            ], "starting dnsmasq")
-            self._assert_active(self._dnsmasq_unit + ".service")
+            # Bring up HTTP and the inactive admission endpoint first. DHCP is
+            # deliberately last so an unattended answer can be published before
+            # any PXE client can discover the coordinator.
             admission_argv = [
                 self.systemd_run, f"--unit={self._admission_unit}", "--collect",
                 "--property=Restart=no", "--property=KillMode=mixed", "--",
@@ -225,6 +224,17 @@ class PXEServiceManager:
                 self.caddy, "run", "--config", caddy_config, "--adapter", "caddyfile",
             ], "starting Caddy")
             self._assert_active(self._caddy_unit + ".service")
+            if before_dhcp_start is not None:
+                try:
+                    before_dhcp_start()
+                except Exception as exc:
+                    raise PXEServiceError(f"pre-DHCP unattended answer publication failed: {exc}") from exc
+            self._run([
+                self.systemd_run, f"--unit={self._dnsmasq_unit}", "--collect",
+                "--property=Restart=no", "--property=KillMode=mixed", "--",
+                self.dnsmasq, "--keep-in-foreground", f"--conf-file={dnsmasq_config}",
+            ], "starting dnsmasq")
+            self._assert_active(self._dnsmasq_unit + ".service")
         except Exception as start_error:
             try:
                 self.stop()
