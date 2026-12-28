@@ -225,10 +225,10 @@ Unattended restoration uses the shared schema-v2 DeploymentJob answer. It can be
 
 The following are real integration gaps, not reasons to add a parallel engine:
 
-- The local repository manager now exposes explicit mount/unmount actions for supported UUID-identified partitions, with a GTK chooser in Create image and Images. The lifecycle is manually controlled; automatic unmount at operation completion and end-to-end busy/failure acceptance remain to be completed.
+- Local repositories use explicit operator-controlled mount/unmount of selected UUID-identified partitions. Image operations acquire a usage lease and release it at operation completion; they do not automatically unmount a repository that the operator may intend to reuse.
 - Remote unattended restore uses the shared schema-v2 DeploymentJob. The local partition/USB answer-file selection is integrated in Restore; HTTP answer publication and the PXE boot-entry URL remain contextual to Remote Jobs/Server/PXE controls rather than one guided end-to-end Restore flow.
 - The shared PXE answer is HTTP-only. The subsequent Client/Server control channel also uses plain TCP without TLS; neither channel authenticates peers.
-- HTTP/HTTPS image repositories and WebDAV/WebDAVS image repositories are not implemented. Current remote image repositories are SSHFS, NFS, SMB/CIFS and S3-compatible storage; PXE's HTTP service currently publishes boot assets and answer files, not a proxy for remote image payloads.
+- HTTP(S) image origins are supported for restore and extraction; WebDAV/WebDAVS, SSHFS, NFS and SMB/CIFS filesystem repositories and S3 object repositories are supported. For distributed restore, only the coordinator reads/verifies the origin and serves clients over bounded TCP or UDPcast. PXE HTTP publishes boot assets and answer files, not image payloads.
 - Age passphrases are collected separately and passed through an operation-scoped volatile handoff; never put them in the HTTP answer JSON.
 
 Keep each remaining gap unavailable in the UI until its matching backend/API contract is connected and covered by tests. Image payload delivery is UDPcast for multicast restore (and the existing bounded TCP stream for unicast); do not introduce a coordinator HTTP image relay. PXE boot assets and answer-file delivery remain separate HTTP services.
@@ -260,11 +260,13 @@ image workflow.
 
 1. Choose **Partition** or **Whole disk**, then select the source.
 2. Choose the destination repository:
-   - **Local USB/disk:** select a partition, inspect filesystem and free space,
-     mount it for this operation, then choose/create the image directory.
-   - **Remote:** choose SSHFS, NFS, SMB/CIFS, S3, HTTP/HTTPS or WebDAV/WebDAVS
-     only when that provider is implemented and its credentials/endpoint have
-     been validated.
+   - **Local USB/disk:** select a supported partition, inspect filesystem and
+     free space, explicitly mount it, then choose/create the image directory.
+     The mount remains available until the operator unmounts it; an active
+     operation lease prevents unmount while it is in use.
+   - **Remote:** choose WebDAV/WebDAVS, SSHFS, NFS, SMB/CIFS or S3. HTTP(S) is
+     an image-origin protocol for restore/extraction, not a writable capture
+     repository.
 3. Choose a format appropriate to the object:
    - Partition: Partclone; transparently retry as RAW when Partclone cannot
      represent the filesystem.
@@ -278,9 +280,10 @@ image workflow.
 5. Review source, repository, free space, format, compression and encryption;
    capture, verify and publish the manifest last.
 
-A local partition mount is operation-scoped and must be released on cancel,
-failure or completion. The Live session itself remains disposable: only the
-image written to the selected repository survives reboot.
+The local partition mount is explicitly managed by the operator and remains
+mounted for reuse until unmounted. Operation leases are released on every exit
+path and prevent concurrent unmount. The Live session itself remains
+disposable: only the image written to the selected repository survives reboot.
 
 ### Restore image
 
@@ -291,13 +294,12 @@ image written to the selected repository survives reboot.
 2. Choose **Restore on this computer** or **Send to Live/PXE computers**.
 3. For local restore, select the image and target partition/disk, then review
    and confirm the exact target.
-4. For remote restore, the coordinator opens the image from the selected
-   origin and serves the payload to clients over **plain HTTP only**. Clients
-   need only reach the coordinator; they do not receive remote repository
-   credentials and do not mount the origin. Show a persistent warning that
-   this HTTP data path has no TLS and must be restricted to a trusted,
-   isolated network. Do not confuse this payload endpoint with the separate
-   PXE boot/answer endpoint.
+4. For remote restore, the coordinator alone opens and verifies the image
+   origin, then serves clients through UDPcast multicast or bounded TCP
+   unicast streams. Clients need only reach the coordinator; they do not
+   receive remote repository credentials and do not mount the origin. This is
+   not an HTTP image-payload relay. PXE boot assets and answer-file delivery
+   remain separate HTTP services.
 5. Select Live or PXE as the client boot method. For ISO/Live clients, choose
    interactive restore or select an answer file from the same repository as
    the image. For PXE, the boot service checks for the job-bound answer file:
@@ -325,22 +327,25 @@ unavailable until a separate passphrase-delivery contract is defined.
 The answer file must bind the image identifier/digest, image type, target
 selection policy and job identity. It must be discoverable from the same
 repository as the image, but secrets (including age passphrases) must never be
-stored in it. The PXE boot decision and image payload delivery are separate:
-PXE starts Live; HTTP from the coordinator supplies the image. A fresh Live
-boot with no valid PXE answer always remains interactive.
+stored in it. Same-origin answer-file discovery is still pending; current
+job-scoped PXE answer publication and DHCP discovery do not satisfy that
+requirement. The PXE boot decision and image payload delivery are separate:
+PXE starts Live; the coordinator distributes the image using the selected
+TCP/UDPcast transport. A fresh Live boot with no valid PXE answer always
+remains interactive.
 
 The existing implementation does **not** yet provide job-bound automatic PXE
-answer discovery from the configured image origin, or operation-scoped
-mount/unmount cleanup for selected local image repositories. HTTP(S) image
-origins and WebDAV/WebDAVS repositories are implemented. For distributed
-restore, the coordinator reads and verifies the remote image origin and serves
-Clients over bounded TCP or UDPcast; it is not an HTTP payload relay, and
-Clients do not receive remote-origin credentials. For remote image creation,
-the capturing Client writes directly to its configured repository. Current
-unattended PXE answer publication/handoff is not the same as generic
-same-origin answer discovery. Do not label the remaining discovery and mount
-lifecycle work complete merely because the existing TCP/UDPcast deployment
-engine or HTTP PXE answer service works.
+answer discovery from the configured image origin. HTTP(S) image origins and
+WebDAV/WebDAVS repositories are implemented. For distributed restore, the
+coordinator reads and verifies the remote image origin and serves Clients
+over bounded TCP or UDPcast; it is not an HTTP payload relay, and Clients do
+not receive remote-origin credentials. For remote image creation, the
+capturing Client writes directly to its configured repository. Current
+unattended PXE answer publication/handoff and DHCP option 224 discovery are
+not the same as generic same-origin answer discovery. Local repository mounts
+are explicitly managed by the operator and protected by operation leases.
+Do not label same-origin answer discovery complete merely because the
+existing TCP/UDPcast deployment engine or HTTP PXE answer service works.
 
 ### Extract files from image
 
