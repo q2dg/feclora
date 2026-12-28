@@ -163,7 +163,7 @@ class AnswerSourceMountTests(unittest.TestCase):
                 return_value=SimpleNamespace(mac_address=mac),
             ), patch(
                 "feclora.storage.answer_source.subprocess.run",
-                return_value=SimpleNamespace(stdout="/dev/sdb1\\n"),
+                return_value=SimpleNamespace(stdout="/dev/sdb1\n"),
             ), patch(
                 "feclora.network.pxe_answer_client._start_shared_deployment_job",
                 return_value="feclora-client@job.service",
