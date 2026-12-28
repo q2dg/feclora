@@ -18,7 +18,7 @@ SPEC.loader.exec_module(WORKFLOW)
 
 def _job(image_id="fleet-image"):
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "job_id": "00000000-0000-4000-8000-000000000030",
         "operation": "restore",
         "image_id": image_id,
@@ -43,7 +43,7 @@ def _write_image(repository):
     (repository / "fleet-image.disk.raw").write_bytes(disk)
     (repository / "fleet-image.sfdisk").write_bytes(table)
     manifest = ImageManifest.from_dict({
-        "schema_version": 1, "image_id": "fleet-image", "image_type": "disk",
+        "schema_version": 2, "image_id": "fleet-image", "image_type": "disk",
         "source_size_bytes": 4096, "logical_sector_size": 512,
         "partition_table": "unknown",
         "artifacts": [
