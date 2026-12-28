@@ -153,6 +153,7 @@ class DeploymentCoordinatorTests(unittest.TestCase):
         mac = "52:54:00:12:34:99"
         coordinator.register_client(mac)
         coordinator.mark_ready(mac)
+        coordinator.set_admitted_client_count(1)
         self.assertFalse(coordinator.can_start())
         self.assertTrue(coordinator.close_admission())
         self.assertFalse(coordinator.close_admission())
@@ -168,12 +169,14 @@ class DeploymentCoordinatorTests(unittest.TestCase):
             coordinator.register_client(late)
         coordinator.register_client(late, admitted_before_close=True)
         coordinator.mark_ready(late)
+        coordinator.set_admitted_client_count(1)
         self.assertTrue(coordinator.can_start())
 
     def test_interactive_pxe_waits_for_operator_after_admission_closes(self):
         coordinator = DeploymentCoordinator(self._pxe_job("interactive"))
         coordinator.register_client("52:54:00:12:34:99")
         coordinator.mark_ready("52:54:00:12:34:99")
+        coordinator.set_admitted_client_count(1)
         self.assertFalse(coordinator.can_start())
         coordinator.close_admission()
         self.assertTrue(coordinator.can_start())
