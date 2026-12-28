@@ -51,7 +51,12 @@ def _prepare_client_save_repository(job):
         lock_fd = s3_manager.acquire_usage_lock(job.repository_id)
         temporary = tempfile.TemporaryDirectory(prefix="feclora-client-s3-save-")
         os.chmod(temporary.name, 0o700)
-        repository = s3_manager.repository(job.repository_id)
+        try:
+            repository = s3_manager.repository(job.repository_id)
+        except Exception:
+            os.close(lock_fd)
+            temporary.cleanup()
+            raise
         callback = lambda _manifest_path: repository.upload_image_set(temporary.name, job.image_id)
         return temporary.name, lock_fd, temporary, callback
     try:
@@ -633,6 +638,8 @@ class ClientDeploymentService:
 
             def prepare_local_target(job):
                 nonlocal device_path, confirmation, multicast_receive_interface, unattended_target_identity
+                nonlocal save_repository_path, save_repository_lock_fd
+                nonlocal save_repository_temporary, save_image_callback
                 if pxe_interactive and (
                     job.boot_method != "pxe" or job.admission_mode != "interactive"
                     or job.operation != "restore" or job.target_type not in {"disk", "partition"}
