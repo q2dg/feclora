@@ -711,6 +711,11 @@ class FecloraGTK:
             self.capture_batch_targets.connect("changed", self._update_capture_confirmation_hint)
             self.capture_image_select = Gtk.DropDown.new_from_strings([self.tr("cap_loading_images")])
             self.capture_image_select_label = capture_row(source_group, self.tr("cap_existing_image"), self.capture_image_select)
+            self.capture_image_url = Gtk.Entry()
+            self.capture_image_url.set_placeholder_text(self.tr("http_https_url"))
+            self.capture_image_url_row = capture_row(source_group, self.tr("http_https_url"), self.capture_image_url)
+            self.capture_image_url_row.set_visible(False)
+            self.capture_image_url.connect("changed", self._capture_image_url_changed)
             self.capture_source.connect("notify::selected", self._update_capture_confirmation_hint)
             self.capture_target.connect("notify::selected", self._update_capture_confirmation_hint)
             self.capture_image_select.connect("notify::selected", self._update_capture_confirmation_hint)
@@ -4017,6 +4022,15 @@ class FecloraGTK:
             lines.append(self.tr("cap_review_overwrite"))
         self.capture_review_summary.set_text("\n".join(lines))
 
+    def _capture_image_url_changed(self, *_args: Any) -> None:
+        if not hasattr(self, "capture_image_id_label"):
+            return
+        operation_id = self._selected_capture_operation_id()
+        self.capture_image_id_label.set_visible(
+            operation_id in {"restore_disk", "restore_partition"}
+            and bool(self.capture_image_url.get_text().strip())
+        )
+
     def _capture_mode_changed(self, _dropdown: Gtk.DropDown, _pspec: Any) -> None:
         operation_id = self._selected_capture_operation_id()
         self._update_capture_image_options()
@@ -4058,8 +4072,9 @@ class FecloraGTK:
         self.capture_image_select.set_visible(is_restore)
         self.capture_confirmation_label.set_visible(is_restore or is_clone or is_recovery_iso)
         self.capture_confirmation.set_visible(is_restore or is_clone or is_recovery_iso)
-        image_id_visible = not (is_restore or is_clone or is_image_build)
+        image_id_visible = not (is_restore or is_clone or is_image_build) or (is_restore and bool(self.capture_image_url.get_text().strip()))
         self.capture_image_id_label.set_visible(image_id_visible)
+        self.capture_image_url_row.set_visible(is_restore and not is_proportional)
         self.capture_image_id.set_visible(image_id_visible)
         self.capture_repository_label.set_visible(not is_clone)
         self.capture_base_iso_label.set_visible(is_image_build)
@@ -4354,16 +4369,27 @@ class FecloraGTK:
                     self.capture_result.set_text(self.tr("cap_operation_failed_prefix") + str(exc))
                     return
             else:
-                image_index = self.capture_image_select.get_selected()
-                if image_index >= len(getattr(self, "capture_selectable_images", [])):
-                    self.capture_result.set_text(self.tr("cap_compatible_image_required"))
-                    return
-                image = self.capture_selectable_images[image_index]
+                image_url = self.capture_image_url.get_text().strip() if hasattr(self, "capture_image_url") else ""
+                if image_url:
+                    if operation_id not in {"restore_disk", "restore_partition"}:
+                        self.capture_result.set_text(self.tr("cap_compatible_image_required"))
+                        return
+                    image_id = self.capture_image_id.get_text().strip()
+                    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
+                        self.capture_result.set_text(self.tr("cap_image_id"))
+                        return
+                    image = {"image_id": image_id, "image_type": "disk" if operation_id == "restore_disk" else "partition"}
+                else:
+                    image_index = self.capture_image_select.get_selected()
+                    if image_index >= len(getattr(self, "capture_selectable_images", [])):
+                        self.capture_result.set_text(self.tr("cap_compatible_image_required"))
+                        return
+                    image = self.capture_selectable_images[image_index]
                 expected_type = {"restore_disk": "disk", "restore_partition": "partition", "restore_logical_volume": "logical_volume", "restore_stratis_filesystem": "stratis_filesystem", "restore_proportional_disk": "disk"}[operation_id]
                 if image.get("image_type") != expected_type:
                     self.capture_result.set_text(self.tr("cap_image_type_mismatch"))
                     return
-                if operation_id in {"restore_disk", "restore_partition"}:
+                if operation_id in {"restore_disk", "restore_partition"} and not image_url:
                     try:
                         validate_restore_target_compatibility(image, self.capture_target_devices[target_index])
                     except OperationPlanError as exc:
@@ -4372,6 +4398,8 @@ class FecloraGTK:
                 expected = "ERASE " + target
                 action = operation_id
                 params = {"image_id": image["image_id"], "target": target, "confirmation": confirmation}
+                if image_url:
+                    params["image_url"] = image_url
                 if operation_id == "restore_proportional_disk":
                     if index >= len(getattr(self, "capture_devices", [])):
                         self.capture_result.set_text(self.tr("cap_reference_source_required"))
