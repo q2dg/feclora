@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import unittest
+
+from feclora.network.pxe_sidecar import PXEImageSidecarError, parse_pxe_image_sidecar
+
+
+class PXEImageSidecarTests(unittest.TestCase):
+    JOB_ID = "3b241101-e2bb-4255-8caf-4136c566a962"
+
+    def job(self):
+        return {
+            "schema_version": 2, "job_id": self.JOB_ID, "operation": "restore",
+            "image_id": "fedora", "target_type": "disk",
+            "authorized_clients": [], "network_interface": "auto",
+            "transport": "unicast", "start_policy": "automatic",
+            "expected_clients": None, "start_deadline": None,
+            "repository_id": "nas-images", "boot_method": "pxe",
+            "confirm_destructive": True, "admission_mode": "unattended",
+            "max_clients": 12, "max_duration_seconds": 300,
+        }
+
+    def sidecar(self, manifest):
+        return json.dumps({
+            "schema_version": 1,
+            "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+            "job": self.job(),
+        }).encode()
+
+    def test_accepts_answer_bound_to_exact_manifest_bytes(self):
+        manifest = b'{"image_id":"fedora","artifacts":[]}'
+        result = parse_pxe_image_sidecar(self.sidecar(manifest), manifest, "fedora")
+        self.assertEqual(result["job_id"], self.JOB_ID)
+        self.assertEqual(result["image_id"], "fedora")
+
+    def test_rejects_changed_manifest(self):
+        manifest = b'{"image_id":"fedora","artifacts":[]}'
+        with self.assertRaisesRegex(PXEImageSidecarError, "manifest digest"):
+            parse_pxe_image_sidecar(self.sidecar(manifest), manifest + b" ", "fedora")
+
+    def test_rejects_wrong_image_id(self):
+        manifest = b"manifest"
+        with self.assertRaisesRegex(PXEImageSidecarError, "image_id"):
+            parse_pxe_image_sidecar(self.sidecar(manifest), manifest, "other")
+
+    def test_rejects_invalid_schema_and_duplicate_keys(self):
+        manifest = b"manifest"
+        for raw in (
+            b'{"schema_version":2,"manifest_sha256":"x","job":{}}',
+            b'{"schema_version":1,"schema_version":1,"manifest_sha256":"x","job":{}}',
+        ):
+            with self.subTest(raw=raw), self.assertRaises(PXEImageSidecarError):
+                parse_pxe_image_sidecar(raw, manifest, "fedora")
+
+    def test_rejects_non_unattended_or_non_restore_jobs(self):
+        manifest = b"manifest"
+        job = self.job()
+        job["operation"] = "save"
+        raw = json.dumps({
+            "schema_version": 1, "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+            "job": job,
+        }).encode()
+        with self.assertRaisesRegex(PXEImageSidecarError, "invalid"):
+            parse_pxe_image_sidecar(raw, manifest, "fedora")
