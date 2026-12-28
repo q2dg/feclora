@@ -3436,7 +3436,7 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         config = load_server_runtime_config(config_path)
     except RuntimeConfigError as exc:
         raise APIError(f"configure the Feclora Server before creating jobs: {exc}") from exc
-    if job.start_policy == "automatic":
+    if job.start_policy == "automatic" or job.boot_method == "pxe":
         # Persist the coordinator endpoint in the shared answer so Clients
         # can join from HTTP or removable media without inferring it from a URL.
         job_data = job.to_dict()
@@ -3539,6 +3539,19 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
                 raise
             except Exception as exc:
                 raise APIError(f"restore image manifest is invalid: {exc}") from exc
+    if job.boot_method == "pxe" and job.admission_mode == "unattended":
+        source_size = remote_image.get("source_size_bytes") if remote_image is not None else manifest.source_size_bytes
+        sector_size = remote_image.get("logical_sector_size") if remote_image is not None else manifest.logical_sector_size
+        if (isinstance(source_size, bool) or not isinstance(source_size, int) or source_size <= 0
+                or isinstance(sector_size, bool) or sector_size not in {512, 4096}):
+            raise APIError("selected PXE image manifest has incomplete or unsupported source geometry")
+        job_data = job.to_dict()
+        job_data["source_size_bytes"] = source_size
+        job_data["logical_sector_size"] = sector_size
+        try:
+            job = DeploymentJob.from_dict(job_data)
+        except JobValidationError as exc:
+            raise APIError(f"PXE source geometry does not match the DeploymentJob schema: {exc}") from exc
     directory = _deployment_journal_directory(create=True)
     journal_path = directory / f"{job.job_id}.jsonl"
     with _deployment_job_creation_lock(directory):
@@ -3559,6 +3572,10 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         "job_id": job.job_id,
         "job_state": coordinator.state.value,
         "authorized_clients": list(job.authorized_clients),
+        "dynamic_admission": job.boot_method == "pxe",
+        "admission_mode": job.admission_mode,
+        "max_clients": job.max_clients,
+        "max_duration_seconds": job.max_duration_seconds,
         "journal": str(journal_path),
         "started": False,
         "message": "Job definition persisted. No Client was contacted and no storage operation was started.",
