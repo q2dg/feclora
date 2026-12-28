@@ -6,7 +6,7 @@
 
 ## Shared answer sources and local selection
 
-This document describes the shared schema-v1 DeploymentJob answer path.
+This document describes the shared schema-v2 DeploymentJob answer path.
 The coordinator publishes the answer over HTTP for PXE and network retrieval.
 The operator may also select a copy of that same JSON from a local partition
 or USB device; that explicit selection joins the same coordinated job and does
@@ -36,12 +36,12 @@ image data or execute restoration. The Live Client retains its local operation
 journal and may send best-effort operational telemetry to the Server; those
 reports are not authenticated proof of a restore result.
 
-The canonical remote deployment definition is a schema-v1 DeploymentJob
+The canonical remote deployment definition is a schema-v2 DeploymentJob
 JSON document. Interactive ISO/Live jobs and unattended shared-answer jobs
 use this same contract. The schema keeps boot method and
 data transport as separate concepts: `boot_method` describes how the Live
 system started, while `transport` describes how image data is delivered.
-The shared schema-v1 answer path submits each Client to the same persistent
+The shared schema-v2 answer path submits each Client to the same persistent
 DeploymentJob runtime over plain TCP, regardless of whether Live started from
 USB/ISO or PXE. It supports whole-disk and partition image restore over unicast or multicast. One restore job can target multiple Clients; the selected transport is part of the shared DeploymentJob.
 Disk targets bind WWN/serial; partition targets bind the parent disk WWN
@@ -57,7 +57,7 @@ PXE is only an optional way to boot Live and locate the same shared answer file.
   answer URL and the Client MAC used for authorization and stable target
   lookup.
 
-Only the shared schema-v1 `DeploymentJob` answer is supported. Retired standalone schema-v2 answers are rejected; there is no local legacy restore adapter or alternate answer parser. Unattended jobs use `start_policy: "automatic"`, explicit destructive confirmation, an authorized Client list and a stable WWN/serial target binding for every disk Client, or parent WWN/serial plus PARTUUID for every partition Client.
+Only the shared schema-v2 `DeploymentJob` answer is supported. Schema-v1 job documents are rejected; there is no legacy restore adapter or alternate answer parser. Unattended jobs use `start_policy: "automatic"`, explicit destructive confirmation, non-PXE jobs use an explicit Client list and stable target bindings; unattended PXE jobs use dynamic admission and select exactly one compatible internal whole disk locally.
 The same JSON is downloaded by all clients; each client selects its own entry
 from `target_bindings`. The boot method does not select the data transport or
 a separate answer-file format. The ISO/Client deployment form can
@@ -99,7 +99,7 @@ must be reachable from the Live environment over the configured network.
 
 ## Answer contents and destructive authorization
 
-The answer is one declarative schema-v1 DeploymentJob JSON document shared by
+The answer is one declarative schema-v2 DeploymentJob JSON document shared by
 the entire client group. It describes the restore operation, image ID, managed
 repository ID, authorized client MAC list, a per-client stable target identity
 (WWN and/or serial for disks; parent WWN/serial plus PARTUUID for partitions)
@@ -161,7 +161,7 @@ PXE Server does not connect to, proxy or receive data from these repositories.
 - [ ] Validate explicit iPXE answer handoff on physical BIOS/UEFI clients and verify that generic ISO boots remain interactive.
 - [x] Resolve answer repository IDs through the normal SSHFS, NFS, SMB/CIFS
       and S3 repository managers, without adding a second credential system.
-- [x] Use one schema-v1 DeploymentJob contract for interactive and unattended jobs, independent of ISO/USB or PXE boot.
+- [x] Use one schema-v2 DeploymentJob contract for interactive and unattended jobs, independent of ISO/USB or PXE boot.
 - [x] Route unattended shared-answer unicast and interactive plain TCP
       restores through the shared manifest-backed restore dispatcher.
 - [x] Reject retired standalone schema-v2 answers and use only the shared DeploymentJob contract.
