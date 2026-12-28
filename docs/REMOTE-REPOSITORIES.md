@@ -36,14 +36,16 @@ Do not store access keys in the Live image or ordinary documentation.
 
 ## Supported filesystem repositories
 
-SSHFS, NFS and SMB/CIFS are implemented as mounted filesystem providers. Local USB/disk repositories use the local repository manager: the GTK Create image and Images views can explicitly mount a supported UUID-identified partition under `/run/feclora-local-repositories/` and later unmount it. Mounts are session-local and disappear on reboot; the current UI lifecycle is manual rather than automatically scoped to one operation.
-Their lifecycle is managed by the Server and exposed through GTK.
+SSHFS, NFS, SMB/CIFS, WebDAV and WebDAVS are implemented in the root-managed filesystem repository model and mount manager. WebDAV uses `davfs2`; HTTPS uses the system TLS trust configuration. WebDAV credentials are supplied through systemd encrypted credentials and exposed to `mount.davfs` only as a private runtime secrets-file path. Local USB/disk repositories use the local repository manager: the GTK Create image and Images views can explicitly mount a supported UUID-identified partition under `/run/feclora-local-repositories/` and later unmount it. Mounts are session-local and disappear on reboot; the current UI lifecycle is manual rather than automatically scoped to one operation.
+Remote filesystem repository lifecycle is exposed through the privileged API. The GTK configuration and end-to-end capture/restore workflows for WebDAV are not yet integrated; provider-level mount support must not be mistaken for completed user-facing support.
 
 | Provider | Client mechanism | Authentication |
 |---|---|---|
 | SSHFS | `sshfs` | Dedicated SSH key and pinned host keys |
 | NFS | `mount.nfs`, NFSv4.2 | Server export policy |
 | SMB/CIFS | `mount.cifs`, SMB 3.1.1 | Protected credentials file |
+| WebDAV | `mount.davfs` | Protected davfs secrets file via systemd credentials |
+| WebDAVS | `mount.davfs` over HTTPS | Protected davfs secrets file; system TLS trust |
 
 All managed mounts request `nosuid,nodev,noexec`. The manager verifies the
 mounted source, filesystem type and access mode before returning a repository
@@ -60,9 +62,7 @@ distribution model is one publisher per image and multiple concurrent readers.
 
 ## Image sources and deployment data transports
 
-HTTP/HTTPS and WebDAV/WebDAVS are not currently implemented as image
-repository providers. The PXE HTTP service publishes kernel/initramfs/Live
-assets and shared answer JSON only; it is not an image-payload proxy.
+HTTP/HTTPS image URLs are supported as coordinator-side restore sources by the API, with manifest, size and SHA-256 verification before restore. GTK URL selection and URL-based extraction remain pending. WebDAV/WebDAVS currently have provider-level mount and privileged-API support, but GTK configuration and end-to-end image workflows remain pending. The PXE HTTP service publishes kernel/initramfs/Live assets and shared answer JSON only; it is not an image-payload proxy.
 
 The deployment coordinator separates control traffic from image data:
 
@@ -90,9 +90,9 @@ largest received artifact set. The implementation checks available space
 before receiving; it does not silently fall back to buffering the image in
 memory.
 
-Do not describe PXE's Caddy service as an image relay. HTTP/HTTPS and
-WebDAV/WebDAVS image-origin support remain separate repository-provider work;
-they do not imply HTTP unicast fan-out of image payloads.
+Do not describe PXE's Caddy service as an image relay. HTTP(S) URL restore is
+a coordinator-side source, while WebDAV(S) is a mounted filesystem provider;
+neither implies HTTP unicast fan-out of image payloads.
 
 ## S3-compatible object repositories
 
