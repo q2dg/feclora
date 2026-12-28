@@ -28,71 +28,56 @@ class DeploymentJobTests(unittest.TestCase):
         self.assertTrue(job.authorizes_client("52:54:00:12:34:AB"))
         self.assertFalse(job.authorizes_client("52:54:00:12:34:AC"))
 
-    def test_pxe_boot_job_requires_explicit_destructive_confirmation(self):
-        payload = valid_job(
-            transport="unicast", network_interface="auto", repository_id="nas-images",
-            boot_method="pxe", start_policy="automatic",
-            target_bindings={
-                "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
-                "52:54:00:12:34:57": {"wwn": "wwn-client-2", "serial": None},
-            },
+    def _pxe_job(self, **changes):
+        return valid_job(
+            authorized_clients=[], transport="unicast", network_interface="auto",
+            repository_id="nas-images", boot_method="pxe",
+            confirm_destructive=True, start_policy="automatic",
+            admission_mode="unattended", max_clients=12,
+            max_duration_seconds=300, **changes,
         )
+
+    def test_pxe_job_requires_explicit_destructive_confirmation(self):
+        payload = self._pxe_job(confirm_destructive=False)
         with self.assertRaisesRegex(JobValidationError, "confirm_destructive=true"):
             DeploymentJob.from_dict(payload)
-        payload["confirm_destructive"] = True
-        job = DeploymentJob.from_dict(payload)
-        self.assertTrue(job.confirm_destructive)
-        self.assertTrue(DeploymentJob.from_json(job.to_json()).confirm_destructive)
 
-    def test_pxe_boot_job_uses_auto_network_and_per_client_stable_targets(self):
-        payload = valid_job(
-            transport="unicast",
-            network_interface="auto",
-            repository_id="nas-images",
-            boot_method="pxe",
-            confirm_destructive=True,
-            start_policy="automatic",
-            target_bindings={
-                "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
-                "52:54:00:12:34:57": {"wwn": None, "serial": "client-2-disk"},
-            },
-        )
-        job = DeploymentJob.from_dict(payload)
+    def test_pxe_job_uses_dynamic_admission_without_mac_or_target_allowlists(self):
+        job = DeploymentJob.from_dict(self._pxe_job())
         self.assertEqual(job.boot_method, "pxe")
-        self.assertEqual(job.network_interface, "auto")
+        self.assertEqual(job.authorized_clients, ())
+        self.assertEqual(job.target_bindings, ())
+        self.assertTrue(job.authorizes_client("52:54:00:12:34:99"))
+        self.assertEqual(job.admission_mode, "unattended")
+        self.assertEqual(job.max_clients, 12)
+        self.assertEqual(job.max_duration_seconds, 300)
         self.assertEqual(DeploymentJob.from_json(job.to_json()), job)
-        self.assertEqual(DeploymentJob.from_json(job.to_json()).to_dict()["boot_method"], "pxe")
 
-    def test_pxe_boot_job_rejects_missing_client_binding_or_nonautomatic_start(self):
-        base = valid_job(
-            transport="unicast",
-            network_interface="auto",
-            repository_id="nas-images",
-            boot_method="pxe",
-            confirm_destructive=True,
-            start_policy="automatic",
-            target_bindings={
-                "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None},
-                "52:54:00:12:34:57": {"wwn": "wwn-client-2", "serial": None},
-            },
-        )
-        missing_binding = dict(base)
-        missing_binding["target_bindings"] = {
-            "52:54:00:12:34:56": {"wwn": "wwn-client-1", "serial": None}
-        }
-        with self.assertRaisesRegex(JobValidationError, "every selected Client"):
-            DeploymentJob.from_dict(missing_binding)
-        manual = dict(base)
-        manual["start_policy"] = "manual"
-        with self.assertRaisesRegex(JobValidationError, "PXE boot jobs must use automatic start_policy"):
-            DeploymentJob.from_dict(manual)
+    def test_pxe_job_rejects_mac_allowlists_and_per_client_target_bindings(self):
+        with self.assertRaisesRegex(JobValidationError, "must not contain MAC allowlists"):
+            DeploymentJob.from_dict(self._pxe_job(
+                authorized_clients=["52:54:00:12:34:56"],
+            ))
+        with self.assertRaisesRegex(JobValidationError, "Unknown job fields"):
+            DeploymentJob.from_dict(self._pxe_job(
+                target_bindings={"52:54:00:12:34:56": {"wwn": "disk-1", "serial": None}},
+            ))
 
+    def test_pxe_admission_requires_at_least_one_limit_and_matching_mode(self):
+        with self.assertRaisesRegex(JobValidationError, "requires a client limit"):
+            DeploymentJob.from_dict(self._pxe_job(max_clients=None, max_duration_seconds=None))
+        with self.assertRaisesRegex(JobValidationError, "start_policy"):
+            DeploymentJob.from_dict(self._pxe_job(admission_mode="interactive"))
+        interactive = DeploymentJob.from_dict(self._pxe_job(
+            admission_mode="interactive", start_policy="manual",
+        ))
+        self.assertEqual(interactive.admission_mode, "interactive")
 
     def test_json_round_trip_is_canonical(self):
         job = DeploymentJob.from_dict(valid_job())
         decoded = DeploymentJob.from_json(job.to_json())
         self.assertEqual(decoded, job)
-        self.assertEqual(json.loads(job.to_json())["schema_version"], 1)
+        self.assertEqual(json.loads(job.to_json())["schema_version"], 2)
 
     def test_partition_target_type_is_preserved_and_validated(self):
         job = DeploymentJob.from_dict(valid_job(target_type="partition"))
