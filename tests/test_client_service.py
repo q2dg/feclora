@@ -314,7 +314,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             status_path = root / f"{JOB_ID}.status.json"
             status_path.write_text(json.dumps({
-                "schema_version": 2, "job_id": JOB_ID,
+                "schema_version": 1, "job_id": JOB_ID,
                 "phase": "running", "success": None,
                 "detail": "restoring", "progress": {"completed_bytes": 4096},
             }), encoding="utf-8")
@@ -377,7 +377,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             status_path = root / f"{JOB_ID}.status.json"
             original = {
-                "schema_version": 2, "job_id": JOB_ID,
+                "schema_version": 1, "job_id": JOB_ID,
                 "phase": "completed", "success": True,
                 "detail": "verified", "progress": {"completed_bytes": 8192},
             }
@@ -437,7 +437,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             request_path.write_text(json.dumps({"schema_version": 1, "job_id": JOB_ID}), encoding="utf-8")
             request_path.chmod(0o600)
             status_path.write_text(json.dumps({
-                "schema_version": 2, "job_id": JOB_ID,
+                "schema_version": 1, "job_id": JOB_ID,
                 "phase": "connecting", "success": None, "detail": "connecting",
             }), encoding="utf-8")
             status_path.chmod(0o600)
