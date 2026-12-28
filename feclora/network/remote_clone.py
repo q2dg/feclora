@@ -1,10 +1,8 @@
-"""One-to-one remote disk or partition cloning over a pre-established TLS socket.
+"""One-to-one remote disk or partition cloning over plain TCP.
 
-The caller is responsible for creating the TLS socket with
-create_tls_context(), completing the handshake, and supplying the
-expected identities. This module owns local device validation, explicit
-per-endpoint authorization, bounded dd streaming, and receiver read-back.
-"""
+Use only on an isolated deployment network. This module owns local device
+validation, explicit endpoint authorization, bounded streaming, and
+read-back verification.
 from __future__ import annotations
 
 import hashlib
@@ -219,7 +217,7 @@ def _readback_digest(
 
 
 def _send_remote_disk_impl(
-    tls_socket: Any,
+    connection: Any,
     header: CloneSessionHeader,
     *,
     source_path: str,
@@ -259,9 +257,9 @@ def _send_remote_disk_impl(
         )
         _revalidate_device(header.source_device, identity, validator)
         _check_safe(header.source_device, safety)
-        send_session_header(tls_socket, header)
+        send_session_header(connection, header)
         receive_session_ready(
-            tls_socket, session_id=header.session_id,
+            connection, session_id=header.session_id,
             expected_target_device=header.receiver_target_device,
         )
         # READY may take time while the receiver operator checks the target.
@@ -287,7 +285,7 @@ def _send_remote_disk_impl(
             if process.stdout is None:
                 raise RemoteDiskCloneError("source dd did not provide stdout")
             stream_result = send_disk_stream(
-                tls_socket, process.stdout, header.source_size_bytes,
+                connection, process.stdout, header.source_size_bytes,
                 session_id=header.session_id, chunk_size=header.chunk_size_bytes,
                 cancel_check=cancel_check,
                 progress_callback=progress_callback,
@@ -297,7 +295,7 @@ def _send_remote_disk_impl(
             code = process.wait()
             if code != 0:
                 raise RemoteDiskCloneError(f"source dd exited with status {code}")
-            send_terminal_result(tls_socket, stream_result)
+            send_terminal_result(connection, stream_result)
         finally:
             if process.poll() is None:
                 process.terminate()
@@ -306,7 +304,7 @@ def _send_remote_disk_impl(
             if output is not None and not getattr(output, "closed", False):
                 output.close()
         return receive_verification_result(
-            tls_socket, session_id=header.session_id,
+            connection, session_id=header.session_id,
             expected_bytes=header.source_size_bytes,
             expected_stream_sha256=stream_result.sha256,
         )
@@ -317,7 +315,7 @@ def _send_remote_disk_impl(
 
 
 def _receive_remote_disk_impl(
-    tls_socket: Any,
+    connection: Any,
     *,
     target_path: str,
     confirmation: str,
@@ -337,7 +335,7 @@ def _receive_remote_disk_impl(
     safety = safety_check or check_capture_source_safe
     lsblk = _resolve(available, "lsblk")
     dd = _resolve(available, "dd")
-    header = header or receive_session_header(tls_socket)
+    header = header or receive_session_header(connection)
     if target_path != header.receiver_target_device:
         raise RemoteDiskCloneError("locally selected target device differs from the session header")
     try:
@@ -360,7 +358,7 @@ def _receive_remote_disk_impl(
         _revalidate_device(target, identity, validator)
         _check_safe(target, safety)
         send_session_ready(
-            tls_socket,
+            connection,
             CloneSessionReady(
                 session_id=header.session_id,
                 target_device=header.receiver_target_device,
@@ -398,7 +396,7 @@ def _receive_remote_disk_impl(
             if process.stdin is None:
                 raise RemoteDiskCloneError("receiver dd did not provide stdin")
             stream_result = receive_disk_stream(
-                tls_socket, process.stdin, header.source_size_bytes,
+                connection, process.stdin, header.source_size_bytes,
                 session_id=header.session_id, chunk_size=header.chunk_size_bytes,
                 cancel_check=cancel_check,
                 progress_callback=transfer_progress,
@@ -501,7 +499,7 @@ def _receive_remote_disk_impl(
 
 
 def send_remote_disk(
-    tls_socket: Any,
+    connection: Any,
     header: CloneSessionHeader,
     *,
     operation_log_path: str = str(DEFAULT_LOG_PATH),
@@ -514,35 +512,35 @@ def send_remote_disk(
             "remote-disk-send", target, image_id=header.session_id,
             log_path=operation_log_path,
         ):
-            return _send_remote_disk_impl(tls_socket, header, **kwargs)
+            return _send_remote_disk_impl(connection, header, **kwargs)
     except BaseException:
-        _shutdown_tls(tls_socket)
+        _shutdown_connection(connection)
         raise
 
 
 def receive_remote_disk(
-    tls_socket: Any,
+    connection: Any,
     *,
     operation_log_path: str = str(DEFAULT_LOG_PATH),
     **kwargs: Any,
 ) -> CloneVerificationResult:
     """Journal the receiver operation before writing and acknowledge after durable completion."""
     try:
-        header = receive_session_header(tls_socket)
+        header = receive_session_header(connection)
         target = header.receiver_target_device
         with operation_record(
             "remote-disk-receive", target, image_id=header.session_id,
             log_path=operation_log_path,
         ):
             result = _receive_remote_disk_impl(
-                tls_socket, header=header, **kwargs,
+                connection, header=header, **kwargs,
             )
         # The receiver journal's completed event is durable before the sender
         # is told that the destructive operation succeeded.
-        send_verification_result(tls_socket, result)
+        send_verification_result(connection, result)
         return result
     except BaseException:
-        _shutdown_tls(tls_socket)
+        _shutdown_connection(connection)
         raise
 
 
