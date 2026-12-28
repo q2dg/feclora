@@ -22,6 +22,18 @@ class PXEImageSidecarTests(unittest.TestCase):
             "max_clients": 12, "max_duration_seconds": 300,
         }
 
+    def manifest(self, image_id="fedora"):
+        return json.dumps({
+            "schema_version": 1, "image_id": image_id, "image_type": "partition",
+            "source_size_bytes": 1, "logical_sector_size": 512,
+            "partition_table": "none",
+            "artifacts": [{
+                "filename": "fedora.raw", "role": "partition-image",
+                "format": "raw", "compression": "none", "size_bytes": 1,
+                "sha256": "0" * 64,
+            }],
+        }, sort_keys=True, separators=(",", ":")).encode()
+
     def sidecar(self, manifest):
         return json.dumps({
             "schema_version": 1,
@@ -30,7 +42,7 @@ class PXEImageSidecarTests(unittest.TestCase):
         }).encode()
 
     def test_accepts_answer_bound_to_exact_manifest_bytes(self):
-        manifest = b'{"image_id":"fedora","artifacts":[]}'
+        manifest = self.manifest()
         result = parse_pxe_image_sidecar(self.sidecar(manifest), manifest, "fedora")
         self.assertEqual(result["job_id"], self.JOB_ID)
         self.assertEqual(result["image_id"], "fedora")
@@ -41,7 +53,7 @@ class PXEImageSidecarTests(unittest.TestCase):
             parse_pxe_image_sidecar(self.sidecar(manifest), manifest + b" ", "fedora")
 
     def test_rejects_wrong_image_id(self):
-        manifest = b"manifest"
+        manifest = self.manifest()
         with self.assertRaisesRegex(PXEImageSidecarError, "image_id"):
             parse_pxe_image_sidecar(self.sidecar(manifest), manifest, "other")
 
