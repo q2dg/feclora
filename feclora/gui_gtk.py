@@ -2759,10 +2759,10 @@ class FecloraGTK:
         self.webdav_repository_id.set_placeholder_text(self.tr("repo_identifier"))
         add_image_row(webdav_group, self.tr("repo_identifier"), self.webdav_repository_id)
         self.webdav_provider = Gtk.DropDown.new_from_strings(["WebDAV (HTTP)", "WebDAVS (HTTPS)"])
-        add_image_row(webdav_group, self.tr("remote_job_form_transport"), self.webdav_provider)
+        add_image_row(webdav_group, "Provider", self.webdav_provider)
         self.webdav_host = Gtk.Entry()
         self.webdav_host.set_placeholder_text("dav.example.net")
-        add_image_row(webdav_group, self.tr("remote_job_form_server"), self.webdav_host)
+        add_image_row(webdav_group, "Host", self.webdav_host)
         self.webdav_path = Gtk.Entry()
         self.webdav_path.set_placeholder_text("/images")
         add_image_row(webdav_group, self.tr("image_path_inside_fs"), self.webdav_path)
@@ -2777,13 +2777,15 @@ class FecloraGTK:
         add_image_row(webdav_group, self.tr("cap_passphrase"), self.webdav_credential_source)
         self.webdav_credential_file = Gtk.Entry()
         self.webdav_credential_file.set_placeholder_text("/etc/credstore.encrypted/feclora/...")
-        add_image_row(webdav_group, self.tr("image_integrity"), self.webdav_credential_file)
+        add_image_row(webdav_group, "Encrypted credential file", self.webdav_credential_file)
         self.webdav_read_only = Gtk.CheckButton(label=self.tr("image_read_only_suffix"))
         webdav_group.add(self.webdav_read_only)
         webdav_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         for label, callback in (
-            (self.tr("cap_store_credential"), self._store_webdav_credential),
-            (self.tr("cap_save"), self._save_webdav_repository),
+            ( "Store credential", self._store_webdav_credential),
+            ("Add repository", self._save_webdav_repository),
+            ("Update repository", self._update_webdav_repository),
+            ("Remove repository", lambda _button: self._webdav_repository_action("remove_remote_repository")),
             (self.tr("local_repo_mount"), lambda _button: self._webdav_repository_action("mount_remote_repository")),
             (self.tr("local_repo_unmount"), lambda _button: self._webdav_repository_action("unmount_remote_repository")),
             (self.tr("image_verify_integrity"), lambda _button: self._webdav_repository_action("check_remote_repository")),
@@ -3103,6 +3105,29 @@ class FecloraGTK:
         self.api.submit(
             "add_remote_repository", params,
             on_success=lambda result: self._webdav_repository_saved(result),
+            on_error=lambda error: self.webdav_status.set_text(self.tr("image_operation_failed_prefix") + str(error)),
+        )
+
+    def _update_webdav_repository(self, _button: Gtk.Button) -> None:
+        identifier = self.webdav_repository_id.get_text().strip()
+        provider_index = self.webdav_provider.get_selected()
+        provider = ("webdav", "webdavs")[provider_index] if provider_index < 2 else "webdavs"
+        credential_file = self.webdav_credential_file.get_text().strip()
+        params = {
+            "id": identifier, "provider": provider,
+            "host": self.webdav_host.get_text().strip(),
+            "remote_path": self.webdav_path.get_text().strip(),
+            "username": self.webdav_username.get_text().strip(),
+            "credential_file": credential_file or None,
+            "identity_file": None, "known_hosts_file": None, "port": None,
+            "read_only": self.webdav_read_only.get_active(),
+        }
+        if not identifier or not params["host"] or not params["remote_path"] or not params["username"] or not credential_file:
+            self.webdav_status.set_text(self.tr("remote_job_form_required"))
+            return
+        self.api.submit(
+            "update_remote_repository", params,
+            on_success=self._webdav_repository_saved,
             on_error=lambda error: self.webdav_status.set_text(self.tr("image_operation_failed_prefix") + str(error)),
         )
 
