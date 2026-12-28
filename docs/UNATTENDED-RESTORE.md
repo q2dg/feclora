@@ -134,17 +134,15 @@ expose the answer endpoint to untrusted networks.
 
 ## Repository access
 
-After boot, the Live client accesses image storage directly. The PXE Server is
-not a repository proxy. ISO and PXE must use the same Feclora repository
-configuration and protected credential handling; no repository secrets are
-placed in the answer file.
-
-The answer contains only a repository ID. The Live client resolves it
-through Feclora's existing RemoteRepositoryManager for SSHFS, NFS and SMB/CIFS,
-including mount verification, usage leases and protected credentials. S3 is
-resolved through S3RepositoryManager and its encrypted credential store; image
-sets are staged locally through the existing object repository adapter. The
-PXE Server does not connect to, proxy or receive data from these repositories.
+For coordinated restore, the coordinator alone accesses the image repository
+or HTTP(S) origin. It verifies/stages the image and distributes it to Clients
+over UDPcast or bounded TCP. Clients never mount the restore origin and never
+receive its credentials. The answer contains the job's image/repository
+reference, not repository credentials. The PXE HTTP service publishes boot
+assets and the shared answer only; it is not an image-payload relay. For
+remote image creation the architecture is different: the capturing Client
+writes directly to its configured repository, while the coordinator carries
+control messages only.
 
 ## Current implementation status
 
@@ -152,15 +150,19 @@ PXE Server does not connect to, proxy or receive data from these repositories.
 - [x] Explicit PXE/iPXE unattended handoff downloads the bounded, validated Caddy answer; generic ISO boot remains interactive.
 - [x] Explicit PXE unattended handoff uses the shared Live answer-fetch service and parser; DHCP option 224 is not an implicit ISO restore command.
 - [x] Persist the coordinator IPv4 address and control port in automatic DeploymentJobs and use those values when a Client joins.
-- [ ] Integrate the operator-selected USB/partition answer-file flow in Restore, including temporary read-only mounting and ownership-aware unmount on cancellation.
+- [x] Integrate the operator-selected USB/partition answer-file flow in Restore, including temporary read-only mounting and ownership-aware unmount on cancellation.
 - [x] Whole-disk restore resolves WWN/serial, rechecks the target before writing
       and uses Feclora's verified disk restore engine.
 - [x] Partition restore resolves parent WWN/serial plus PARTUUID, rejects
       ambiguous/missing partitions, rechecks both identities before writing
       and uses the existing verified partition restore engine.
+- [ ] Implement job-bound answer-file discovery at the same origin as the
+      selected image. Current Caddy publication and DHCP option 224 discovery
+      are separate coordinator-side mechanisms, not same-origin discovery.
 - [ ] Validate explicit iPXE answer handoff on physical BIOS/UEFI clients and verify that generic ISO boots remain interactive.
-- [x] Resolve answer repository IDs through the normal SSHFS, NFS, SMB/CIFS
-      and S3 repository managers, without adding a second credential system.
+- [x] Resolve and verify the selected image repository on the coordinator
+      through the SSHFS, NFS, SMB/CIFS, WebDAV/WebDAVS and S3 managers; Clients
+      do not access restore-origin repositories.
 - [x] Use one schema-v2 DeploymentJob contract for interactive and unattended jobs, independent of ISO/USB or PXE boot.
 - [x] Route unattended shared-answer unicast and interactive plain TCP
       restores through the shared manifest-backed restore dispatcher.
