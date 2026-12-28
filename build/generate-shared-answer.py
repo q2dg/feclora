@@ -99,7 +99,7 @@ def build_shared_answer(
     except JobValidationError as exc:
         raise AnswerGenerationError(str(exc)) from exc
     answer = job.to_dict()
-    return json.dumps(answer, sort_keys=True, separators=(",", ":")) + "\\n"
+    return json.dumps(answer, sort_keys=True, separators=(",", ":")) + "\n"
 
 
 def write_shared_answer(document: str, output: str) -> None:
@@ -152,7 +152,7 @@ def main() -> int:
             image_id=args.image_id, repository_id=args.repository_id,
             clients=args.client, network_interface=args.network_interface,
             boot_method=args.boot_method, target_type=args.target_type,
-            transport=args.transport, clients=args.client,
+            transport=args.transport,
             max_clients=args.max_clients, max_duration_seconds=args.max_duration_seconds,
         )
         write_shared_answer(document, args.output)
