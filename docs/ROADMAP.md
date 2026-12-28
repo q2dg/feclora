@@ -65,9 +65,13 @@ feature inventory or a release-acceptance checklist:
   manifests only; selected-repository sidecar lookup is now available for managed WebDAV(S), SSHFS,
   NFS, SMB/CIFS and S3 repositories. The coordinator uses its own managed
   credentials and reads only the manifest and sidecar, then verifies the exact
-  manifest digest before publication. PXE-profile startup automation remains
-  configured by an HTTP(S) manifest URL; autonomous repository scanning without
-  an explicitly selected image remains outstanding.
+  manifest digest before publication. PXE-profile startup also scans all
+  configured managed filesystem and S3 repositories without requiring an image
+  ID. It publishes only when exactly one sidecar candidate exists globally and
+  validates its manifest digest and repository binding before DHCP starts.
+  Zero or multiple candidates leave PXE interactive; an incomplete repository
+  scan or invalid candidate aborts startup rather than risking a partial or
+  arbitrary selection.
   Existing DHCP option 224 discovery then lets PXE Live clients retrieve the
   validated shared answer. Missing, unreachable or invalid DHCP-discovered
   answers now leave the Live session interactive; explicit job-scoped
