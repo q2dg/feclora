@@ -15,8 +15,7 @@ from the official Fedora 45 repositories; no custom RPM rebuild is part of the
 project. GTK is enabled as the Live image operator interface; VM,
 BIOS/UEFI and physical-hardware acceptance are tracked separately from
 source-level validation.
-See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
-[build and acceptance runbook](docs/BUILD.md).
+See [build and validation](docs/BUILD.md) for the supported Fedora baseline and acceptance procedure.
 
 ## What it does
 
@@ -69,16 +68,10 @@ the supported combinations.
 
 Start with the [step-by-step operator guides](https://q2dg.github.io/feclora/GETTING-STARTED.html)
 or browse the [complete guide index](https://q2dg.github.io/feclora/GUIDES.html).
-Technical references:
 
-- [Operator UX workflows and screen design](docs/UX-WORKFLOWS.md)
-- [Clonezilla workflow mapping to Feclora](docs/CLONEZILLA-WORKFLOW-MAPPING.md)
-- [Feature and compatibility matrix](docs/FEATURE-MATRIX.md)
-- [Btrfs subvolume send/receive](docs/BTRFS-SUBVOLUME-SEND-RECEIVE.md)
-- [Btrfs stream manifest contract](docs/BTRFS-SEND-MANIFEST.md)
-- [Operational lifecycle runbook](docs/OPERATIONS.md)
-- [Build and software validation](docs/BUILD.md)
-- [Engineering roadmap](docs/ROADMAP.md)
+For supported scope and limitations, see the [feature reference](docs/FEATURE-MATRIX.md).
+Maintainers and contributors should use the [technical documentation index](docs/index.md),
+[build and validation guide](docs/BUILD.md), and [feature traceability](docs/FEATURE-TRACEABILITY.md).
 
 ## Build and test
 
