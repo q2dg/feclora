@@ -2920,10 +2920,95 @@ def _read_client_job_status(job_id: str) -> dict[str, Any]:
         raise APIError(f"cannot read Client job status: {exc}") from exc
     if (not isinstance(value, dict) or value.get("job_id") != job_id
             or value.get("schema_version") != 1
-            or value.get("phase") not in {"connecting", "ready", "running", "completed", "failed", "cancelled", "interrupted"}
+            or value.get("phase") not in {"connecting", "awaiting_target", "ready", "running", "completed", "failed", "cancelled", "interrupted"}
             or not isinstance(value.get("detail", ""), str)):
         raise APIError("Client job status has an invalid schema or does not match the requested UUID")
     return value
+
+
+def _pxe_client_enrollment_status(params: dict[str, Any]) -> dict[str, Any]:
+    """Expose the current interactive PXE handoff to the local GTK session."""
+    if params:
+        raise APIError("pxe_client_enrollment_status takes no parameters")
+    marker = Path("/run/feclora/pxe/interactive-job.json")
+    try:
+        info = os.lstat(marker)
+    except FileNotFoundError:
+        return {"pending": False}
+    if (not stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)
+            or info.st_uid != 0 or info.st_mode & 0o077
+            or info.st_nlink != 1 or info.st_size > 4096):
+        raise APIError("interactive PXE marker is unsafe")
+    try:
+        fd = os.open(marker, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+        try:
+            opened = os.fstat(fd)
+            if (not stat.S_ISREG(opened.st_mode) or opened.st_uid != 0
+                    or opened.st_mode & 0o077 or opened.st_nlink != 1
+                    or (opened.st_dev, opened.st_ino) != (info.st_dev, info.st_ino)):
+                raise APIError("interactive PXE marker changed during inspection")
+            value = json.loads(os.read(fd, 4097).decode("utf-8"))
+        finally:
+            os.close(fd)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise APIError(f"cannot read interactive PXE marker: {exc}") from exc
+    job_id = value.get("job_id") if isinstance(value, dict) else None
+    if (not isinstance(value, dict)
+            or set(value) != {"schema_version", "job_id", "host", "port", "client_mac"}
+            or value.get("schema_version") != 1 or isinstance(value.get("schema_version"), bool)
+            or not isinstance(job_id, str)
+            or not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", job_id)
+            or not isinstance(value.get("host"), str)
+            or isinstance(value.get("port"), bool) or not isinstance(value.get("port"), int)
+            or not 1024 <= value["port"] <= 65535
+            or not isinstance(value.get("client_mac"), str)
+            or not re.fullmatch(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}", value["client_mac"])):
+        raise APIError("interactive PXE marker has an invalid schema")
+    try:
+        status = _read_client_job_status(job_id)
+    except APIError:
+        status = {"job_id": job_id, "phase": "connecting", "detail": "Starting the interactive PXE Client session."}
+    return {
+        "pending": status.get("phase") not in {"completed", "failed", "cancelled", "interrupted"},
+        "job_id": job_id, "host": value["host"], "port": value["port"],
+        "client_mac": value["client_mac"], **status,
+    }
+
+
+def _approve_pxe_client_target(params: dict[str, Any]) -> dict[str, Any]:
+    if set(params) != {"job_id", "device_path", "confirmation"}:
+        raise APIError("approve_pxe_client_target requires job_id, device_path and confirmation")
+    job_id = params["job_id"]
+    status = _pxe_client_enrollment_status({})
+    if not status.get("pending") or status.get("job_id") != job_id or status.get("phase") != "awaiting_target":
+        raise APIError("there is no interactive PXE Client waiting for target approval")
+    target_type = status.get("target_type")
+    device_path = params["device_path"]
+    confirmation = params["confirmation"]
+    if target_type not in {"disk", "partition"}:
+        raise APIError("interactive PXE job has an unsupported target type")
+    if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
+            or len(device_path) > 256 or os.path.normpath(device_path) != device_path
+            or any(ord(char) < 32 for char in device_path)):
+        raise APIError("selected local target path is invalid")
+    if confirmation != f"ERASE {device_path}":
+        raise APIError("typed confirmation must exactly match the selected target")
+    matches = _find_inventory_device(collect_inventory(), device_path, target_type)
+    if len(matches) != 1:
+        raise APIError("selected target is not uniquely present in the current block-device inventory")
+    try:
+        info = os.stat(device_path)
+    except OSError as exc:
+        raise APIError(f"cannot inspect selected local target: {exc}") from exc
+    if not stat.S_ISBLK(info.st_mode):
+        raise APIError("selected local target is no longer a block device")
+    directory = _client_job_directory()
+    approval_path = directory / f"{job_id}.approval.json"
+    _write_client_job_request(approval_path, {
+        "schema_version": 1, "job_id": job_id,
+        "device_path": device_path, "confirmation": confirmation,
+    })
+    return {"job_id": job_id, "approved": True, "message": "Local target approval submitted; waiting for the Client service to validate it."}
 
 
 def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
@@ -4013,6 +4098,10 @@ def dispatch(request: Any) -> dict[str, Any]:
         return _inspect_remote_job(params)
     if action == "start_client_job":
         return _start_client_job(params)
+    if action == "pxe_client_enrollment_status":
+        return _pxe_client_enrollment_status(params)
+    if action == "approve_pxe_client_target":
+        return _approve_pxe_client_target(params)
     if action == "client_job_status":
         return _client_job_status(params)
     if action == "create_deployment_job":
