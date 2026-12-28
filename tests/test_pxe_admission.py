@@ -24,7 +24,7 @@ class PXEAdmissionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             state = root / "state.json"
-            state.write_text('{"schema_version":2,"started_at":1,"macs":[],"active":false,"job_id":null,"admission_mode":"unattended"}', encoding="utf-8")
+            state.write_text('{"schema_version":2,"schema_version":2,"started_at":1,"macs":[],"active":false,"job_id":null,"admission_mode":"unattended"}', encoding="utf-8")
             state.chmod(0o600)
             admission = PXEAdmission.__new__(PXEAdmission)
             admission.state_path = state
@@ -457,7 +457,7 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertTrue(admission.admit("aa:bb:cc:dd:ee:01")[0])
             self.assertTrue(admission.admit("aa:bb:cc:dd:ee:02")[0])
             self.assertFalse(admission.is_admitted("aa:bb:cc:dd:ee:ff"))
-            self.assertIsNone(admission.status()["clients_served"])
+            self.assertEqual(admission.status()["clients_served"], 2)
             self.assertFalse(admission.admit("not-a-mac")[0])
 
 
