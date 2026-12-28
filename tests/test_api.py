@@ -1046,6 +1046,7 @@ class APITests(unittest.TestCase):
             "schema_version": 2, "job_id": "not-a-uuid",
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
             "repository_id": "client-images",
+            "repository_id": "client-images",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
