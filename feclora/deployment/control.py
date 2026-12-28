@@ -1535,7 +1535,7 @@ def join_deployment(
             if start.get("type") != "multicast_probe":
                 break
             expected_probe = {"type", "job_id", "group", "port", "nonce"}
-            if (job.transport != "multicast" or set(start) != expected_probe
+            if (job.transport not in {"multicast", "auto"} or set(start) != expected_probe
                     or start.get("job_id") != job.job_id
                     or start.get("group") != job.multicast_group
                     or isinstance(start.get("port"), bool)
@@ -1546,6 +1546,8 @@ def join_deployment(
                     or not multicast_receive_interface):
                 raise DeploymentControlError("Server multicast probe is invalid or this Client has no selected multicast interface")
             probe_socket = None
+            listening_sent = False
+            received = False
             try:
                 addresses = discover_interface_addresses(multicast_receive_interface)
                 local_address = next((item.address for item in addresses
@@ -1559,30 +1561,35 @@ def join_deployment(
                     extra_udp_ports=(start["port"],),
                 ):
                     probe_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
-                    try:
-                        probe_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-                        probe_socket.bind(("", start["port"]))
-                        membership = socket.inet_aton(start["group"]) + socket.inet_aton(local_address)
-                        probe_socket.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, membership)
-                        send_control_message(connection, {
-                            "type": "multicast_listening", "job_id": job.job_id,
-                            "nonce": start["nonce"],
-                        })
-                        probe_socket.settimeout(30)
-                        datagram, _sender = probe_socket.recvfrom(256)
-                        if datagram != start["nonce"].encode("ascii"):
-                            raise DeploymentControlError("received multicast probe did not match the Server nonce")
-                        send_control_message(connection, {
-                            "type": "multicast_received", "job_id": job.job_id,
-                            "nonce": start["nonce"],
-                        })
-                    finally:
-                        probe_socket.close()
-            except (OSError, ValueError) as exc:
-                raise DeploymentControlError(f"multicast receive probe failed: {exc}") from exc
+                    probe_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                    probe_socket.bind(("", start["port"]))
+                    membership = socket.inet_aton(start["group"]) + socket.inet_aton(local_address)
+                    probe_socket.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, membership)
+                    send_control_message(connection, {
+                        "type": "multicast_listening", "job_id": job.job_id,
+                        "nonce": start["nonce"], "ready": True,
+                    })
+                    listening_sent = True
+                    probe_socket.settimeout(min(10, max(2, timeout)))
+                    datagram, _sender = probe_socket.recvfrom(256)
+                    received = datagram == start["nonce"].encode("ascii")
+            except (OSError, ValueError, DeploymentControlError) as exc:
+                if job.transport != "auto":
+                    raise DeploymentControlError(f"multicast receive probe failed: {exc}") from exc
             finally:
                 if probe_socket is not None:
                     probe_socket.close()
+            if not listening_sent:
+                send_control_message(connection, {
+                    "type": "multicast_listening", "job_id": job.job_id,
+                    "nonce": start["nonce"], "ready": False,
+                })
+            send_control_message(connection, {
+                "type": "multicast_received", "job_id": job.job_id,
+                "nonce": start["nonce"], "received": received,
+            })
+            if not received and job.transport != "auto":
+                raise DeploymentControlError("multicast receive probe did not receive the Server datagram")
         operation_passphrase: bytearray | None = None
         if start.get("type") == "age_passphrase":
             expected_phrase_fields = {"type", "job_id", "passphrase"}
