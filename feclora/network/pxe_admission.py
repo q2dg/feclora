@@ -503,7 +503,7 @@ class PXEAdmission:
             state = self._read()
             elapsed = max(0.0, self.clock() - float(state["started_at"]))
             return {
-                "clients_served": len(state["macs"]) if self.max_clients is not None else None,
+                "clients_served": len(state["macs"]),
                 "max_clients": self.max_clients,
                 "elapsed_seconds": int(elapsed),
                 "max_duration_seconds": self.max_duration_seconds,
