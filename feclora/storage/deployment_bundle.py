@@ -137,9 +137,9 @@ def build_deployment_bundle(
 ) -> dict[str, Any]:
     """Build a versioned bundle from existing inputs and publish it atomically.
 
-    The shared answer is parsed as one schema-v1 DeploymentJob and serialized
-    canonically exactly once. Every authorized Client receives this same file;
-    its MAC-specific target selection remains inside target_bindings.
+    The shared answer is parsed as one schema-v2 DeploymentJob and serialized
+    canonically exactly once. Non-PXE cohorts use explicit MAC/target selection;
+    PXE cohorts use dynamic admission and local unique-internal-disk selection.
     """
     iso = Path(base_iso)
     image_dir = Path(image_directory)
@@ -178,12 +178,30 @@ def build_deployment_bundle(
         job = DeploymentJob.from_dict(answer_value)
     except (OSError, UnicodeError, json.JSONDecodeError, JobValidationError) as exc:
         raise DeploymentBundleError(f"shared answer is invalid: {exc}") from exc
-    if (job.operation != "restore" or job.target_type != manifest.image_type
-            or job.target_type not in {"disk", "partition"}
-            or job.start_policy != "automatic" or job.image_id != manifest.image_id
-            or job.repository_id is None or not job.confirm_destructive
-            or len(job.target_bindings) != len(job.authorized_clients)):
-        raise DeploymentBundleError("answer must be an automatic, destructive-confirmed disk/partition restore matching this image with a repository and one target binding per Client")
+    common_valid = (
+        job.operation == "restore" and job.target_type == manifest.image_type
+        and job.target_type in {"disk", "partition"}
+        and job.start_policy == "automatic" and job.image_id == manifest.image_id
+        and job.repository_id is not None and job.confirm_destructive
+    )
+    if job.boot_method == "pxe":
+        cohort_valid = (
+            job.admission_mode == "unattended" and job.target_type == "disk"
+            and not job.authorized_clients and not job.target_bindings
+            and job.source_size_bytes == manifest.source_size_bytes
+            and job.logical_sector_size == manifest.logical_sector_size
+        )
+    else:
+        cohort_valid = (
+            bool(job.authorized_clients)
+            and len(job.target_bindings) == len(job.authorized_clients)
+        )
+    if not common_valid or not cohort_valid:
+        raise DeploymentBundleError(
+            "answer must be an automatic, destructive-confirmed disk/partition restore matching this image; "
+            "non-PXE jobs require one stable target binding per Client, while PXE jobs require dynamic admission "
+            "and matching source geometry"
+        )
     canonical_answer = (job.to_json() + "\n").encode("utf-8")
 
     if source_revision is not None and (
@@ -274,6 +292,9 @@ def build_deployment_bundle(
             "boot_method": job.boot_method,
             "transport": job.transport,
             "authorized_clients": list(job.authorized_clients),
+            "admission_mode": job.admission_mode,
+            "max_clients": job.max_clients,
+            "max_duration_seconds": job.max_duration_seconds,
             "source_revision": source_revision,
             "files": files,
         }
@@ -299,7 +320,8 @@ def build_deployment_bundle(
         return {
             "bundle_id": job.job_id, "output_directory": str(output),
             "image_id": manifest.image_id, "job_id": job.job_id,
-            "client_count": len(job.authorized_clients), "transport": job.transport,
+            "client_count": None if job.boot_method == "pxe" else len(job.authorized_clients),
+            "dynamic_admission": job.boot_method == "pxe", "transport": job.transport,
             "file_count": len(files), "bundle_manifest": str(output / "bundle-manifest.json"),
             "published": True,
         }
