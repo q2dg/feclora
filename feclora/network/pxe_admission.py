@@ -571,7 +571,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
         prefix, _, mac = path.rpartition("/")
         if prefix == "/pxe/admit":
             if not self.admission.status()["active"]:
-                interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/boot.ipxe")
+                interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/interactive.ipxe")
                 self._reply(200, ("#!ipxe\\nchain " + interactive_url + "\\n").encode())
                 return
             allowed, reason = self.admission.admit(mac)
@@ -580,7 +580,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
                 self._reply(403, body)
                 return
             if self.admission.status()["admission_mode"] == "interactive":
-                interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/boot.ipxe")
+                interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/interactive.ipxe")
                 body = ("#!ipxe\nchain " + interactive_url + "\n").encode()
             else:
                 body = ("#!ipxe\nchain " + self.admission.boot_url_prefix + mac.lower() + "\n").encode()
