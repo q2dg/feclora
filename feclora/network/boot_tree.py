@@ -359,31 +359,40 @@ def stage_live_boot_assets(
         destination = target_root / "live" / name
         _publish_readonly(source, destination)
         staged[name] = str(destination)
-    script = render_ipxe_script(address, http_port)
-    script_path = target_root / "boot.ipxe"
-    if script_path.exists() or script_path.is_symlink():
-        try:
-            info = script_path.lstat()
-        except OSError as exc:
-            raise LiveBootAssetError(f"cannot inspect existing iPXE script: {exc}") from exc
-        if not stat.S_ISREG(info.st_mode) or script_path.read_text(encoding="utf-8") != script:
-            raise LiveBootAssetError("refusing to replace a different or non-regular boot.ipxe")
-        os.chmod(script_path, 0o444)
-    else:
-        fd, temporary = tempfile.mkstemp(prefix=".boot.ipxe.", dir=target_root)
+    interactive_script = render_ipxe_script(address, http_port)
+    wrapper_script = render_unattended_answer_admission_ipxe_script(address, http_port)
+
+    def publish_script(name: str, content: str, legacy_content: str | None = None) -> Path:
+        destination = target_root / name
+        if os.path.lexists(destination):
+            info = destination.lstat()
+            if (not stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)
+                    or info.st_uid != os.geteuid() or info.st_mode & 0o022):
+                raise LiveBootAssetError(f"refusing to replace an unsafe {name}")
+            existing = destination.read_text(encoding="utf-8")
+            if existing == content:
+                os.chmod(destination, 0o444)
+                return destination
+            if legacy_content is None or existing != legacy_content:
+                raise LiveBootAssetError(f"refusing to replace a different or non-regular {name}")
+        fd, temporary = tempfile.mkstemp(prefix=f".{name}.", dir=target_root)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as output:
-                output.write(script)
+                output.write(content)
                 output.flush()
                 os.fsync(output.fileno())
             os.chmod(temporary, 0o444)
-            os.link(temporary, script_path)
-            os.unlink(temporary)
+            os.replace(temporary, destination)
         except OSError as exc:
             try:
                 os.unlink(temporary)
             except OSError:
                 pass
-            raise LiveBootAssetError(f"cannot stage iPXE boot script: {exc}") from exc
+            raise LiveBootAssetError(f"cannot stage iPXE script {name}: {exc}") from exc
+        return destination
+
+    interactive_path = publish_script("interactive.ipxe", interactive_script)
+    script_path = publish_script("boot.ipxe", wrapper_script, legacy_content=interactive_script)
+    staged["interactive.ipxe"] = str(interactive_path)
     staged["boot.ipxe"] = str(script_path)
     return staged
