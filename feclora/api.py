@@ -1449,7 +1449,7 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
         job_id = _text(validated_sidecar_job, "job_id", maximum=36)
         raw_answer = (json.dumps(
             validated_sidecar_job, sort_keys=True, separators=(",", ":"),
-        ) + "\\n").encode("utf-8")
+        ) + "\n").encode("utf-8")
     else:
         if "job_id" not in params:
             raise APIError("publish_pxe_answer requires job_id for uploaded or separately stored answers")
