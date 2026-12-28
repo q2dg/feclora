@@ -1622,6 +1622,55 @@ class MulticastRestoreControlTests(unittest.TestCase):
         arm.assert_not_called()
         send_data.assert_not_called()
 
+    def test_negative_multicast_ack_keeps_every_ready_control_session(self):
+        second_mac = "52:54:00:12:34:57"
+        job = make_job(
+            transport="auto", authorized_clients=[MAC, second_mac],
+            multicast_group="239.192.12.20", multicast_port=12000,
+        )
+        coordinator = Mock()
+        coordinator.job = job
+        coordinator.clients.return_value = [
+            SimpleNamespace(mac_address=MAC, state=ClientState.READY),
+            SimpleNamespace(mac_address=second_mac, state=ClientState.READY),
+        ]
+        server = DeploymentControlServer.__new__(DeploymentControlServer)
+        server.coordinator = coordinator
+        server._lock = threading.RLock()
+        first, second = FakeSocket(), FakeSocket()
+        server._sessions = {MAC: first, second_mac: second}
+        server.firewall = Mock()
+        server.firewall.is_open.return_value = True
+        server.firewall.add_ports.return_value = ("12002/udp",)
+        server.interface = "enp1s0"
+        config = UDPcastConfig(
+            "enp1s0", job.multicast_group, "239.192.12.21",
+            portbase=job.multicast_port, min_receivers=2,
+        )
+        responses = [
+            {"type": "multicast_listening", "job_id": JOB_ID, "nonce": "b" * 48, "ready": True},
+            {"type": "multicast_listening", "job_id": JOB_ID, "nonce": "b" * 48, "ready": True},
+            {"type": "multicast_received", "job_id": JOB_ID, "nonce": "b" * 48, "received": True},
+            {"type": "multicast_received", "job_id": JOB_ID, "nonce": "b" * 48, "received": False},
+        ]
+        sender = Mock()
+        with (
+            patch("feclora.deployment.control.secrets.token_hex", return_value="b" * 48),
+            patch("feclora.deployment.control.discover_interface_addresses",
+                  return_value=[SimpleNamespace(address="192.0.2.1")]),
+            patch("feclora.deployment.control.socket.socket", return_value=sender),
+            patch("feclora.deployment.control.send_control_message"),
+            patch("feclora.deployment.control.receive_control_message", side_effect=responses),
+        ):
+            verified = server._verify_multicast_receivers(config, allow_fallback=True)
+        self.assertEqual(verified, ())
+        self.assertEqual(server._sessions, {MAC: first, second_mac: second})
+        coordinator.disconnect_client.assert_not_called()
+        first.close()
+        second.close()
+        server.firewall.remove_ports.assert_called_once_with("enp1s0", ("12002/udp",))
+
+
     def test_automatic_multicast_probe_failure_falls_back_without_dropping_sessions(self):
         second_mac = "52:54:00:12:34:57"
         job = make_job(
