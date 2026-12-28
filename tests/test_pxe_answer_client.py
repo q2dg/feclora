@@ -25,17 +25,15 @@ def answer() -> bytes:
     return json.dumps({
         "schema_version": 2, "job_id": JOB, "operation": "restore",
         "image_id": "golden", "target_type": "disk",
-        "authorized_clients": ["52:54:00:12:34:56"],
+        "authorized_clients": [],
         "network_interface": "auto", "transport": "unicast",
         "start_policy": "automatic", "expected_clients": None,
         "start_deadline": None, "repository_id": "nas-images",
         "boot_method": "pxe", "confirm_destructive": True,
+        "admission_mode": "unattended", "max_clients": 12,
+        "max_duration_seconds": 300,
         "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
-        "target_bindings": {
-            "52:54:00:12:34:56": {"wwn": "0x5000c50012345678", "serial": None},
-        },
     }).encode("utf-8")
-
 
 class PXEAnswerClientTests(unittest.TestCase):
     def test_interactive_boot_does_not_download_or_publish(self):
@@ -100,50 +98,26 @@ class PXEAnswerClientTests(unittest.TestCase):
             self.assertEqual(destination.stat().st_mode & 0o777, 0o600)
             self.assertEqual(destination.parent.stat().st_mode & 0o777, 0o700)
 
-    def test_shared_deployment_job_is_validated_and_client_bound(self):
+    def test_shared_deployment_job_is_validated_without_client_allowlist(self):
         from feclora.network.pxe_answer import parse_pxe_answer
-        job = {
-            "schema_version": 2, "job_id": JOB, "operation": "restore",
-            "image_id": "golden", "target_type": "disk",
-            "authorized_clients": ["52:54:00:12:34:56"],
-            "network_interface": "auto", "transport": "unicast",
-            "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
-            "repository_id": "nas-images", "boot_method": "pxe",
-            "confirm_destructive": True,
-            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
-            "target_bindings": {"52:54:00:12:34:56": {"wwn": "wwn-first", "serial": None}},
-        }
-        parsed = parse_pxe_answer(json.dumps(job))
+        job = json.loads(answer())
+        parsed = parse_pxe_answer(answer())
         self.assertEqual(parsed["job_id"], JOB)
-        self.assertEqual(parsed["target_bindings"]["52:54:00:12:34:56"]["wwn"], "wwn-first")
+        self.assertEqual(parsed["authorized_clients"], [])
+        self.assertEqual(parsed["target_bindings"], None) if "target_bindings" in parsed else None
         with tempfile.TemporaryDirectory() as root:
-            with self.assertRaisesRegex(PXEAnswerClientError, "not authorized"):
-                fetch_live_pxe_answer(
-                    f"feclora.pxe_mode=unattended-answer feclora.pxe_job_id={JOB} "
-                    f"feclora.pxe_answer_url={URL} feclora.pxe_client_mac=52:54:00:12:34:99",
-                    destination=Path(root) / "answer.json",
-                    downloader=lambda _url: json.dumps(job).encode(),
-                )
-
-
+            result = fetch_live_pxe_answer(
+                f"feclora.pxe_mode=unattended-answer feclora.pxe_job_id={JOB} "
+                "feclora.pxe_answer_url=" + URL + " feclora.pxe_client_mac=52:54:00:12:34:99",
+                destination=Path(root) / "answer.json",
+                downloader=lambda _url: json.dumps(job).encode(),
+            )
+        self.assertEqual(result["_client_mac"], "52:54:00:12:34:99")
 
     def test_http_answer_uses_embedded_coordinator_not_download_url(self):
-        shared_job = {
-            "schema_version": 2, "job_id": JOB, "operation": "restore",
-            "image_id": "golden", "target_type": "disk",
-            "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "enp1s0", "transport": "unicast",
-            "start_policy": "automatic", "expected_clients": None,
-            "start_deadline": None, "repository_id": "nas-images",
-            "confirm_destructive": True,
-            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
-            "target_bindings": {
-                "52:54:00:12:34:56": {"wwn": "wwn-first", "serial": None},
-                "52:54:00:12:34:57": {"wwn": "wwn-second", "serial": None},
-            },
-        }
+        shared_job = json.loads(answer())
         encoded = json.dumps(shared_job).encode()
-        for mac in shared_job["authorized_clients"]:
+        for mac in ("52:54:00:12:34:56", "52:54:00:12:34:57"):
             config = SimpleNamespace(mac_address=mac)
             with tempfile.TemporaryDirectory() as root, \
                  patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config):
@@ -156,23 +130,9 @@ class PXEAnswerClientTests(unittest.TestCase):
             self.assertEqual(result["_client_mac"], mac)
             self.assertEqual(result["_server_address"], "192.0.2.10")
             self.assertEqual(result["_server_port"], 9555)
-            self.assertEqual(result["target_bindings"], shared_job["target_bindings"])
 
-    def test_shared_unicast_answer_starts_authenticated_client_job(self):
-        job = {
-            "schema_version": 2, "job_id": JOB, "operation": "restore",
-            "image_id": "golden", "target_type": "disk",
-            "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "auto", "transport": "unicast",
-            "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
-            "repository_id": "nas-images", "boot_method": "pxe",
-            "confirm_destructive": True,
-            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
-            "target_bindings": {
-                "52:54:00:12:34:56": {"wwn": "wwn-first", "serial": None},
-                "52:54:00:12:34:57": {"wwn": "wwn-second", "serial": None},
-            },
-        }
+    def test_shared_unicast_answer_starts_unattended_client_job(self):
+        job = json.loads(answer())
         with tempfile.TemporaryDirectory() as root:
             request_dir = Path(root) / "client-jobs"
             config = SimpleNamespace(port=12345)
@@ -192,29 +152,14 @@ class PXEAnswerClientTests(unittest.TestCase):
                 text=True, check=False, timeout=10,
             )
 
-
-    def test_shared_unicast_deployment_job_uses_one_shared_answer(self):
+    def test_shared_unicast_deployment_job_uses_one_shared_dynamic_answer(self):
         from feclora.network.pxe_answer import parse_pxe_answer
-        shared_job = {
-            "schema_version": 2, "job_id": JOB, "operation": "restore",
-            "image_id": "golden", "target_type": "disk",
-            "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-            "network_interface": "auto", "transport": "unicast",
-            "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
-            "repository_id": "nas-images", "boot_method": "pxe",
-            "confirm_destructive": True,
-            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
-            "target_bindings": {
-                "52:54:00:12:34:56": {"wwn": "wwn-first", "serial": None},
-                "52:54:00:12:34:57": {"wwn": "wwn-second", "serial": None},
-            },
-        }
-        encoded = json.dumps(shared_job).encode()
+        encoded = answer()
         parsed = parse_pxe_answer(encoded)
-        self.assertEqual(parsed["authorized_clients"], shared_job["authorized_clients"])
-        self.assertEqual(parsed["target_bindings"], shared_job["target_bindings"])
+        self.assertEqual(parsed["authorized_clients"], [])
+        self.assertEqual(parsed["admission_mode"], "unattended")
         self.assertEqual(parsed["transport"], "unicast")
-        for mac in shared_job["authorized_clients"]:
+        for mac in ("52:54:00:12:34:56", "52:54:00:12:34:57"):
             with tempfile.TemporaryDirectory() as root:
                 command = (
                     f"feclora.pxe_mode=unattended-answer feclora.pxe_job_id={JOB} "
@@ -224,9 +169,8 @@ class PXEAnswerClientTests(unittest.TestCase):
                     command, destination=Path(root) / "answer.json",
                     downloader=lambda _url: encoded,
                 )
-                self.assertEqual(result["target_bindings"], shared_job["target_bindings"])
+                self.assertEqual(result["admission_mode"], "unattended")
                 self.assertEqual(result["_client_mac"], mac)
-
 
     def test_main_dispatches_iso_shared_answer_to_persistent_client_runtime(self):
         answer = {
