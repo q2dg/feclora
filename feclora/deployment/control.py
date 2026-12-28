@@ -979,8 +979,8 @@ class DeploymentControlServer:
                 f"automatic restore requires at least {job.minimum_ready_clients} READY Client(s)"
             )
         with self._lock:
-            capable = all(self._client_multicast_capability.get(item.mac_address, False)
-                          for item in clients)
+            capabilities = getattr(self, "_client_multicast_capability", {})
+            capable = all(capabilities.get(item.mac_address, False) for item in clients)
         if len(clients) == 1 or not capable:
             return self.run_unicast_restore_job(
                 repository, manifest_path, result_timeout=result_timeout,
@@ -1183,6 +1183,9 @@ class DeploymentControlServer:
                     sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(local_address))
                     sender.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, config.ttl)
                     sender.sendto(nonce.encode("ascii"), (job.multicast_group, probe_port))
+                except OSError:
+                    if not allow_fallback:
+                        raise
                 finally:
                     sender.close()
             listening_macs = {mac for mac, _connection in listening}
@@ -1542,8 +1545,7 @@ def join_deployment(
                     or not isinstance(start.get("port"), int)
                     or not 1024 <= start["port"] <= 65535
                     or not isinstance(start.get("nonce"), str)
-                    or len(start["nonce"]) != 48
-                    or not multicast_receive_interface):
+                    or len(start["nonce"]) != 48):
                 raise DeploymentControlError("Server multicast probe is invalid or this Client has no selected multicast interface")
             probe_socket = None
             listening_sent = False
