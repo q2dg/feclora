@@ -1468,6 +1468,8 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
                 admission_status = json.loads(response.read(8192).decode("utf-8"))
         except Exception as exc:
             raise APIError(f"cannot inspect active PXE admission configuration: {exc}") from exc
+        if admission_status.get("active") is True:
+            raise APIError("another PXE DeploymentJob is still active; stop or reconcile it before publishing another answer")
         if (admission_status.get("max_clients") != validated_answer.get("max_clients")
                 or admission_status.get("max_duration_seconds") != validated_answer.get("max_duration_seconds")):
             raise APIError(
@@ -1539,6 +1541,7 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
             raise APIError(f"cannot reload canonical shared DeploymentJob for publication: {exc}") from exc
     from feclora.network.pxe_answer_store import publish_pxe_answer, revoke_pxe_answer
     from feclora.network.boot_tree import (
+        clear_stale_unattended_ipxe_script,
         publish_unattended_answer_ipxe_script, revoke_unattended_answer_ipxe_script,
     )
 
@@ -1549,6 +1552,7 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
         )
         answer_published = True
         if validated_answer.get("boot_method") == "pxe":
+            clear_stale_unattended_ipxe_script(http_root)
             publish_unattended_answer_ipxe_script(
                 http_root, address, job_id,
                 published["answer_url"], port,
