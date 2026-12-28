@@ -1115,6 +1115,20 @@ class CoordinatorControlTests(unittest.TestCase):
         self.assertEqual(receive.call_args.kwargs["expected_image_id"], "golden")
         self.assertEqual(receive.call_args.kwargs["expected_image_type"], "disk")
 
+    def test_direct_repository_save_does_not_receive_or_relay_image_payload(self):
+        coordinator, server, fake = self._server(make_job(
+            operation="save", image_id="golden", repository_id="client-archive",
+        ))
+        fake.incoming.extend(frame({
+            "type": "transfer_ready", "job_id": JOB_ID, "image_id": "golden",
+            "direct_repository": True,
+        }))
+        with patch("feclora.deployment.control.receive_image_set") as receive:
+            result = server.receive_saved_image(MAC, "/unused-coordinator-repository")
+        self.assertEqual(result, "")
+        receive.assert_not_called()
+        self.assertEqual(coordinator.state, JobState.RUNNING)
+
     def test_save_server_requires_logical_volume_manifest_for_lv_job(self):
         coordinator, server, fake = self._server(make_job(
             operation="save", image_id="golden", target_type="logical_volume",
