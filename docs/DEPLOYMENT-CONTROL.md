@@ -21,9 +21,12 @@ provide confidentiality.
 Each Client reports its MAC address for operational identification, deduplication
 and status tracking. A MAC address is not a credential and can be spoofed. The
 Server arms the coordinated job only when its configured readiness policy is
-satisfied. It then sends image data using the selected restore transport:
-unicast uses independent plain TCP streams per Client with bounded concurrency;
-multicast sends each verified artifact once using UDPcast. Each Client validates
+satisfied. Automatic restore transport selects TCP for one Client, or for any
+cohort where a Client lacks multicast capability. For multiple multicast-capable
+Clients, the Server probes the live multicast path before START; UDPcast is used
+only when every Client confirms reception. Any explicit probe failure keeps the
+control sessions READY and selects bounded independent TCP streams instead.
+Static unicast and multicast selections remain available. Each Client validates
 the manifest and artifact digests before writing and verifies its destination
 by read-back. A failed transfer is recorded for that Client and does not cancel
 peer transfers.
