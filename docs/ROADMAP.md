@@ -29,13 +29,15 @@ feature inventory or a release-acceptance checklist:
   publication, cleanup and service restart.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
-  contract. The generated `boot.ipxe` entry already routes every PXE client
-  through the active coordinator admission window: no active job boots normal
-  Live, interactive jobs admit clients into the normal Live interface, and
-  unattended jobs deliver the shared answer automatically. Admission is
-  bounded by the configured client count and/or timeout; no per-MAC DHCP
-  assignment or client-specific chain configuration is required. Plain HTTP
-  and TCP without TLS are deliberate transport decisions, not outstanding work.
+  contract. The generated `boot.ipxe` entry routes every PXE client through the
+  active admission window. No active job boots normal Live; unattended jobs
+  deliver the shared answer automatically. Interactive jobs currently record
+  the MAC and boot normal Live, but do not pass the job ID/coordinator endpoint
+  to the Live Client or establish its persistent control session/READY state.
+  Complete that interactive handoff and local target-selection flow. Admission
+  remains bounded by the configured client count and/or timeout; no per-MAC
+  DHCP assignment or client-specific chain configuration is required. Plain
+  HTTP and TCP without TLS are deliberate transport decisions, not outstanding work.
 - **Cross-component failure tests:** keep exact-commit CI green for the
   regression suite; perform live service-restart and real two-host
   receiver-loss acceptance separately.

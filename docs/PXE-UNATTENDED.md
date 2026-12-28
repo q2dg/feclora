@@ -12,9 +12,10 @@ job-scoped admission endpoint `/pxe/admit/<mac>`. The endpoint selects the
 correct path from the coordinator's current state:
 
 - No active deployment: chain to the ordinary interactive Feclora Live boot.
-- Active interactive deployment: record the client in the admission ledger,
-  then boot the normal Live interface so the operator can review and arm the
-  job.
+- Active interactive deployment: record the client's MAC in the admission
+  ledger, then boot the normal Live interface. The current handoff does not yet
+  pass the job ID or coordinator endpoint to the Live Client, so it does not
+  automatically establish the persistent control session or register READY.
 - Active unattended deployment: admit the client and chain to the shared
   answer's job-specific boot script; the client downloads the same answer as
   every other member of the cohort.
@@ -64,11 +65,14 @@ loaded into RAM.
 ## Interactive PXE mode
 
 Interactive PXE jobs use `admission_mode: "interactive"` and
-`start_policy: "manual"`. Every PXE client that boots during the active
-admission window is enrolled dynamically and then opens the normal Live
-interface. The coordinator tracks the admitted clients and their READY state;
-the operator reviews the cohort and explicitly arms the job. No restore starts
-automatically in interactive mode.
+`start_policy: "manual"`. The admission endpoint records each booting client's
+MAC and starts the normal Live interface, but the current interactive kernel
+handoff carries only `feclora.pxe_mode=interactive`. It does not carry the
+active job ID or coordinator address/port, and the Live client therefore does
+not automatically join the persistent control session or become READY.
+Admission-ledger membership alone is not a joined Client. Completing this
+interactive handoff is still required before the coordinator can review the
+full cohort and arm the job. No restore starts automatically in this mode.
 
 ## Network security
 
