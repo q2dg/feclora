@@ -9,11 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import ipaddress
 import json
 import posixpath
 import re
-import ssl
 import struct
 import uuid
 from dataclasses import dataclass
@@ -480,63 +478,3 @@ def receive_disk_stream(
     return local
 
 
-def verify_peer_identity(tls_socket: Any, expected_identity: str) -> None:
-    """Require an exact SAN identity or a SHA-256 pin after TLS handshake."""
-    _bounded_string(expected_identity, "expected_identity")
-    certificate_der = tls_socket.getpeercert(binary_form=True)
-    if not certificate_der:
-        raise RemoteCloneProtocolError("TLS peer did not present a certificate")
-    if expected_identity.startswith("sha256:"):
-        expected = expected_identity[7:].lower()
-        if not _HEX_SHA256.fullmatch(expected):
-            raise RemoteCloneProtocolError("expected SHA-256 certificate pin is malformed")
-        actual = hashlib.sha256(certificate_der).hexdigest()
-        if not hmac.compare_digest(actual, expected):
-            raise RemoteCloneProtocolError("TLS peer certificate fingerprint does not match the approved pin")
-        return
-    certificate = tls_socket.getpeercert()
-    if not isinstance(certificate, dict):
-        raise RemoteCloneProtocolError("TLS peer certificate details are unavailable")
-    kind, separator, value = expected_identity.partition(":")
-    if not separator or kind not in {"DNS", "IP", "URI", "EMAIL"} or not value:
-        raise RemoteCloneProtocolError("peer identity must use DNS:, IP:, URI:, EMAIL: or sha256: notation")
-    if kind == "IP":
-        try:
-            value = str(ipaddress.ip_address(value))
-        except ValueError as exc:
-            raise RemoteCloneProtocolError("expected IP peer identity is invalid") from exc
-    subject_alt_names = certificate.get("subjectAltName", ())
-    matched = any(
-        san_kind == {"DNS": "DNS", "IP": "IP Address", "URI": "URI", "EMAIL": "email"}[kind]
-        and san_value.lower() == value.lower()
-        for san_kind, san_value in subject_alt_names
-    )
-    if not matched:
-        raise RemoteCloneProtocolError("TLS peer certificate does not contain the approved exact SAN identity")
-
-
-def create_tls_context(
-    role: str, *, ca_file: str | None = None,
-    server_certificate_file: str | None = None, server_private_key_file: str | None = None,
-) -> ssl.SSLContext:
-    """Create a Client trust context or a Server TLS listener context."""
-    if role == "client":
-        if server_certificate_file is not None or server_private_key_file is not None:
-            raise RemoteCloneProtocolError("Client TLS context accepts only the Server CA trust anchor")
-        if not ca_file:
-            raise RemoteCloneProtocolError("client TLS requires the Server CA certificate")
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-        context.load_verify_locations(cafile=ca_file)
-        context.verify_mode = ssl.CERT_REQUIRED
-        context.check_hostname = False
-    elif role == "server":
-        if not server_certificate_file or not server_private_key_file:
-            raise RemoteCloneProtocolError("server TLS requires its certificate and private key")
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        context.verify_mode = ssl.CERT_NONE
-    else:
-        raise RemoteCloneProtocolError("TLS role must be 'client' or 'server'")
-    context.minimum_version = ssl.TLSVersion.TLSv1_2
-    if role == "server":
-        context.load_cert_chain(certfile=server_certificate_file, keyfile=server_private_key_file)
-    return context
