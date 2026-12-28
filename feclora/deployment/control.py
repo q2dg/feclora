@@ -1151,7 +1151,13 @@ class DeploymentControlServer:
         listening: list[tuple[str, Any]] = []
         verified: list[str] = []
         try:
-            if not self.firewall.is_open(self.interface):
+            try:
+                firewall_open = self.firewall.is_open(self.interface)
+            except Exception:
+                if allow_fallback:
+                    return ()
+                raise
+            if not firewall_open:
                 if allow_fallback:
                     return ()
                 raise DeploymentControlError("Server firewall zone is not active for the selected multicast interface")
@@ -1577,7 +1583,7 @@ def join_deployment(
                     probe_socket.settimeout(min(10, max(2, timeout)))
                     datagram, _sender = probe_socket.recvfrom(256)
                     received = datagram == start["nonce"].encode("ascii")
-            except (OSError, ValueError, DeploymentControlError) as exc:
+            except Exception as exc:
                 if job.transport != "auto":
                     raise DeploymentControlError(f"multicast receive probe failed: {exc}") from exc
             finally:
