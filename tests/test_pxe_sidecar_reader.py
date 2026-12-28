@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from feclora.storage.pxe_sidecar_reader import read_repository_pxe_sidecar
+from feclora.storage.pxe_sidecar_reader import (
+    discover_repository_pxe_sidecars, read_repository_pxe_sidecar,
+)
 
 
 class PXESidecarRepositoryReaderTests(unittest.TestCase):
@@ -67,6 +69,29 @@ class PXESidecarRepositoryReaderTests(unittest.TestCase):
             "image/image.manifest.json", "image/image.answer.json",
         ])
         self.assertTrue(all(item[1] > 0 for item in calls))
+
+    def test_discovers_filesystem_sidecar_without_an_image_id(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "image-a.manifest.json").write_bytes(b"manifest-a")
+            (root / "image-a.answer.json").write_bytes(b"answer-a")
+            (root / "image-b.manifest.json").write_bytes(b"manifest-b")
+
+            class EmptyS3:
+                def list(self):
+                    return []
+
+            from contextlib import nullcontext
+            def reader(path, *, maximum, description):
+                return path.read_bytes()
+
+            result = discover_repository_pxe_sidecars(
+                ["nas"],
+                filesystem_context=lambda *args, **kwargs: nullcontext(root),
+                s3_manager_factory=EmptyS3,
+                file_reader=reader,
+            )
+        self.assertEqual(result, [("nas", "image-a", b"manifest-a", b"answer-a")])
 
     def test_does_not_follow_repository_control_file_symlinks(self):
         with tempfile.TemporaryDirectory() as temporary:
