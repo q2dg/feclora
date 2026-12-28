@@ -106,14 +106,25 @@ prefix and a dedicated access-key pair. Access is scoped to the bucket/prefix;
 credentials are stored using the host's encrypted credential mechanism and
 are never returned to GTK.
 
-The object layout preserves the image engine's manifest model:
+The object layout groups every image under its own key prefix, matching the
+visual structure used by filesystem repositories:
 
-- Each artifact is uploaded to a unique immutable object key.
+```text
+<repository-prefix>/
+  <image_id>/
+    <image_id>.manifest.json
+    <image_id>.answer.json       # optional PXE unattended sidecar
+    <artifact filenames from the manifest>
+```
+
+The manifest and optional PXE sidecar are siblings of the image artifacts.
+Each artifact is uploaded to a unique immutable object key.
 - Uploads use bounded multipart transfer for large artifacts.
 - Feclora verifies object size and SHA-256 before committing an image.
 - Failed multipart uploads are aborted where supported.
 - The manifest is uploaded last and is the visibility/commit marker for the
-  complete image set.
+  complete image set; the optional PXE sidecar is published separately and
+  binds to the exact manifest SHA-256.
 - Inventory lists only valid committed manifests; orphaned staging objects
   are not treated as images.
 - Restore downloads and verifies every referenced artifact before writing to
