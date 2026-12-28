@@ -329,12 +329,18 @@ stored in it. The PXE boot decision and image payload delivery are separate:
 PXE starts Live; HTTP from the coordinator supplies the image. A fresh Live
 boot with no valid PXE answer always remains interactive.
 
-The existing implementation does **not** yet provide the requested coordinator
-HTTP image-payload relay, automatic PXE answer discovery, HTTP/HTTPS or WebDAV
-image-origin providers, or operation-scoped mounting of a selected local image
-repository. Current unattended PXE restore is narrower than the target
-contract (whole-disk only). Do not label those paths complete merely because
-the existing TCP/UDPcast deployment engine or HTTP PXE answer service works.
+The existing implementation does **not** yet provide job-bound automatic PXE
+answer discovery from the configured image origin, or operation-scoped
+mount/unmount cleanup for selected local image repositories. HTTP(S) image
+origins and WebDAV/WebDAVS repositories are implemented. For distributed
+restore, the coordinator reads and verifies the remote image origin and serves
+Clients over bounded TCP or UDPcast; it is not an HTTP payload relay, and
+Clients do not receive remote-origin credentials. For remote image creation,
+the capturing Client writes directly to its configured repository. Current
+unattended PXE answer publication/handoff is not the same as generic
+same-origin answer discovery. Do not label the remaining discovery and mount
+lifecycle work complete merely because the existing TCP/UDPcast deployment
+engine or HTTP PXE answer service works.
 
 ### Extract files from image
 
