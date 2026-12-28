@@ -477,8 +477,8 @@ def execute_live_pxe_restore(
         raise PXEAnswerClientError("PXE answer has no managed repository ID")
     if client_mac is None:
         client_mac = answer.get("_client_mac")
-    if answer.get("boot_method") == "pxe" and client_mac not in answer.get("authorized_clients", []):
-        raise PXEAnswerClientError("PXE client is not authorized by the DeploymentJob")
+    if answer.get("boot_method") == "pxe" and not isinstance(client_mac, str):
+        raise PXEAnswerClientError("PXE client MAC identity is unavailable")
     automatic_target = answer.get("boot_method") == "pxe" and not answer.get("target_bindings")
     selector_data = None if automatic_target else (
         answer.get("target_bindings", {}).get(client_mac)
