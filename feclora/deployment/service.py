@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import ipaddress
 import os
 import re
 import signal
@@ -18,6 +19,7 @@ import tempfile
 import threading
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -40,6 +42,37 @@ LOCK_FILE = RUNTIME_DIRECTORY / "deployment.lock"
 FIREWALL_STATE = RUNTIME_DIRECTORY / "deployment-firewall.json"
 JOURNAL_DIRECTORY = Path("/var/lib/feclora/deployments")
 CONFIG_FILE = "/etc/feclora/deployment-server.json"
+
+
+def _pxe_boot_url_prefix() -> str:
+    """Read the actual Caddy boot endpoint from the active dnsmasq profile."""
+    path = RUNTIME_DIRECTORY / "pxe" / "dnsmasq.conf"
+    try:
+        info = os.lstat(path)
+        if not stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
+            raise DeploymentServiceError("active PXE dnsmasq configuration is unsafe")
+        content = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise DeploymentServiceError(f"cannot read active PXE boot endpoint: {exc}") from exc
+    matches = []
+    for line in content.splitlines():
+        if line.startswith("dhcp-boot=tag:ipxe,"):
+            candidate = line.partition(",")[2]
+            parsed = urlsplit(candidate)
+            try:
+                address = ipaddress.ip_address(parsed.hostname or "")
+                port = parsed.port
+            except ValueError as exc:
+                raise DeploymentServiceError("active PXE HTTP boot endpoint is invalid") from exc
+            if (parsed.scheme != "http" or address.version != 4 or address.is_unspecified
+                    or address.is_loopback or address.is_multicast or port is None
+                    or not 1 <= port <= 65535 or parsed.path != "/boot.ipxe"
+                    or parsed.query or parsed.fragment or parsed.username or parsed.password):
+                raise DeploymentServiceError("active PXE HTTP boot endpoint is invalid")
+            matches.append(f"http://{address}:{port}/pxe/boot/")
+    if len(matches) != 1:
+        raise DeploymentServiceError("active PXE profile does not expose exactly one iPXE HTTP endpoint")
+    return matches[0]
 
 
 def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -318,7 +351,7 @@ class DeploymentService:
             try:
                 self._pxe_admission = PXEAdmission(
                     str(RUNTIME_DIRECTORY / "pxe" / "admission.json"),
-                    boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                    boot_url_prefix=_pxe_boot_url_prefix(),
                     boot_script_path="/srv/feclora/http/unattended-answer-boot.ipxe",
                     max_clients=self.job.max_clients,
                     max_duration_seconds=self.job.max_duration_seconds,
@@ -712,7 +745,11 @@ class DeploymentService:
             service_start_recorded = True
             self.firewall.on_change = self._firewall_changed
             if getattr(self, "_pxe_admission", None) is not None:
-                self._pxe_admission.start_job(self.job.job_id, self.job.admission_mode)
+                self._pxe_admission.start_job(
+                    self.job.job_id, self.job.admission_mode,
+                    coordinator_address=self.job.coordinator_address,
+                    coordinator_port=self.job.coordinator_port,
+                )
             self.control.start(
                 self.config.bind_address, self.config.port,
                 firewall_state_callback=self._write_firewall_state,

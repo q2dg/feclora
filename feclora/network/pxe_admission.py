@@ -37,6 +37,16 @@ def _unique_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
+def _valid_coordinator_address(value: str) -> bool:
+    try:
+        address = ipaddress.ip_address(value)
+    except ValueError:
+        return False
+    return address.version == 4 and not (
+        address.is_unspecified or address.is_loopback or address.is_multicast
+    )
+
+
 class PXEAdmissionError(RuntimeError):
     """The PXE admission ledger is invalid or unavailable."""
 
@@ -122,7 +132,7 @@ class PXEAdmission:
             try:
                 self.state_path.lstat()
             except FileNotFoundError:
-                self._write({"schema_version": 2, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended"})
+                self._write({"schema_version": 3, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended", "coordinator_address": None, "coordinator_port": None})
             else:
                 self._read()
         finally:
@@ -136,7 +146,7 @@ class PXEAdmission:
                 os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0),
             )
         except FileNotFoundError:
-            return {"schema_version": 2, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended"}
+            return {"schema_version": 3, "started_at": self.clock(), "macs": [], "active": self.initially_active, "job_id": None, "admission_mode": "unattended", "coordinator_address": None, "coordinator_port": None}
         except OSError as exc:
             raise PXEAdmissionError("PXE admission state file is unavailable or unsafe") from exc
         try:
@@ -168,8 +178,8 @@ class PXEAdmission:
                 )
             except (ValueError, TypeError, AttributeError):
                 valid_job_id = False
-        if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs", "active", "job_id", "admission_mode"}
-                or state["schema_version"] != 2 or isinstance(state["schema_version"], bool)
+        if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs", "active", "job_id", "admission_mode", "coordinator_address", "coordinator_port"}
+                or state["schema_version"] != 3 or isinstance(state["schema_version"], bool)
                 or isinstance(state["started_at"], bool)
                 or not isinstance(state["started_at"], (int, float))
                 or not math.isfinite(state["started_at"])
@@ -179,7 +189,17 @@ class PXEAdmission:
                 or len(set(state["macs"])) != len(state["macs"])
                 or not isinstance(state["active"], bool)
                 or not valid_job_id
-                or state["admission_mode"] not in {"interactive", "unattended"}):
+                or state["admission_mode"] not in {"interactive", "unattended"}
+                or (state["coordinator_address"] is not None and (
+                    not isinstance(state["coordinator_address"], str)
+                    or not _valid_coordinator_address(state["coordinator_address"])
+                ))
+                or (state["coordinator_port"] is not None and (
+                    isinstance(state["coordinator_port"], bool)
+                    or not isinstance(state["coordinator_port"], int)
+                    or not 1024 <= state["coordinator_port"] <= 65535
+                ))
+                or ((state["coordinator_address"] is None) != (state["coordinator_port"] is None))):
             raise PXEAdmissionError("PXE admission state file has an invalid schema")
         return state
 
@@ -235,7 +255,10 @@ class PXEAdmission:
             fcntl.flock(fd, fcntl.LOCK_UN)
             os.close(fd)
 
-    def start_job(self, job_id: str, admission_mode: str) -> None:
+    def start_job(
+        self, job_id: str, admission_mode: str, *,
+        coordinator_address: str | None = None, coordinator_port: int | None = None,
+    ) -> None:
         """Open a fresh PXE admission window for one validated DeploymentJob."""
         try:
             canonical = str(uuid.UUID(job_id))
@@ -243,6 +266,17 @@ class PXEAdmission:
             raise PXEAdmissionError("PXE admission job ID must be a UUID") from exc
         if canonical != job_id or admission_mode not in {"interactive", "unattended"}:
             raise PXEAdmissionError("PXE admission job identity or mode is invalid")
+        if coordinator_address is not None and not _valid_coordinator_address(coordinator_address):
+            raise PXEAdmissionError("PXE coordinator address must be usable unicast IPv4")
+        if coordinator_port is not None and (
+            isinstance(coordinator_port, bool) or not isinstance(coordinator_port, int)
+            or not 1024 <= coordinator_port <= 65535
+        ):
+            raise PXEAdmissionError("PXE coordinator port must be between 1024 and 65535")
+        if admission_mode == "interactive" and (coordinator_address is None or coordinator_port is None):
+            raise PXEAdmissionError("interactive PXE admission requires the coordinator address and port")
+        if (coordinator_address is None) != (coordinator_port is None):
+            raise PXEAdmissionError("PXE coordinator address and port must be supplied together")
         fd = self._locked()
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
@@ -252,11 +286,40 @@ class PXEAdmission:
             state.update({
                 "started_at": self.clock(), "macs": [], "active": True,
                 "job_id": canonical, "admission_mode": admission_mode,
+                "coordinator_address": coordinator_address,
+                "coordinator_port": coordinator_port,
             })
             self._write(state)
         finally:
             fcntl.flock(fd, fcntl.LOCK_UN)
             os.close(fd)
+
+    def interactive_boot_script(self) -> bytes:
+        """Render the active interactive job's explicit Live kernel handoff."""
+        fd = self._locked()
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH)
+            state = self._read()
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+        if (state["job_id"] is None or state["admission_mode"] != "interactive"
+                or not state["coordinator_address"] or not state["coordinator_port"]):
+            raise PXEAdmissionError("there is no active interactive PXE job endpoint")
+        parsed = urlsplit(self.boot_url_prefix)
+        live_base = f"http://{parsed.hostname}:{parsed.port}/live"
+        job_id = state["job_id"]
+        address = state["coordinator_address"]
+        port = state["coordinator_port"]
+        script = (
+            "#!ipxe\n"
+            f"kernel {live_base}/vmlinuz root=live:{live_base}/squashfs.img ro rd.live.image "
+            "ip=dhcp rd.neednet=1 feclora.pxe_mode=interactive "
+            f"feclora.pxe_job_id={job_id} feclora.pxe_coordinator_address={address} "
+            f"feclora.pxe_coordinator_port={port} feclora.pxe_client_mac=" + "$" + "{net0/mac}\n"
+            f"initrd {live_base}/initrd.img\nboot\n"
+        )
+        return script.encode("ascii")
 
     def stop_job(self, job_id: str) -> None:
         """Stop new PXE admissions without invalidating already enrolled Clients."""
@@ -513,6 +576,8 @@ class PXEAdmission:
                 "active": state["active"],
                 "job_id": state["job_id"],
                 "admission_mode": state["admission_mode"],
+                "coordinator_address": state["coordinator_address"],
+                "coordinator_port": state["coordinator_port"],
             }
         finally:
             fcntl.flock(fd, fcntl.LOCK_UN)
@@ -570,25 +635,29 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             return
         prefix, _, mac = path.rpartition("/")
         if prefix == "/pxe/admit":
-            if not self.admission.status()["active"]:
+            status = self.admission.status()
+            if not status["active"] and not self.admission.is_admitted(mac):
                 interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/interactive.ipxe")
-                self._reply(200, ("#!ipxe\\nchain " + interactive_url + "\\n").encode())
+                self._reply(200, ("#!ipxe\nchain " + interactive_url + "\n").encode())
                 return
             allowed, reason = self.admission.admit(mac)
             if not allowed:
                 body = ("#!ipxe\necho PXE admission denied: " + reason.replace("\n", " ") + "\n").encode()
                 self._reply(403, body)
                 return
-            if self.admission.status()["admission_mode"] == "interactive":
-                interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/interactive.ipxe")
-                body = ("#!ipxe\nchain " + interactive_url + "\n").encode()
+            if status["admission_mode"] == "interactive":
+                try:
+                    body = self.admission.interactive_boot_script()
+                except PXEAdmissionError:
+                    self._reply(503, b"interactive PXE job endpoint is unavailable\n")
+                    return
             else:
                 body = ("#!ipxe\nchain " + self.admission.boot_url_prefix + mac.lower() + "\n").encode()
             self._reply(200, body)
             return
         if prefix == "/pxe/boot":
-            if not self.admission.status()["active"] or not self.admission.is_admitted(mac):
-                self._reply(403, b"PXE client has no active admitted deployment job\n")
+            if not self.admission.is_admitted(mac):
+                self._reply(403, b"PXE client has not been admitted for this deployment job\n")
                 return
             try:
                 body = self.admission.boot_script()

@@ -25,6 +25,7 @@ class PXEBootRequest:
     http_port: int | None = None
     answer_url: str | None = None
     client_mac: str | None = None
+    coordinator_port: int | None = None
 
 
 def _answer_endpoint(value: str, job_id: str) -> tuple[str, int]:
@@ -75,6 +76,7 @@ def parse_pxe_boot_request(command_line: str) -> PXEBootRequest:
     keys = {
         "feclora.pxe_mode", "feclora.pxe_job_id", "feclora.pxe_answer_url",
         "feclora.unattended_url", "feclora.pxe_client_mac",
+        "feclora.pxe_coordinator_address", "feclora.pxe_coordinator_port",
     }
     values: dict[str, str] = {}
     for argument in arguments:
@@ -122,9 +124,36 @@ def parse_pxe_boot_request(command_line: str) -> PXEBootRequest:
 
     mode = values.get("feclora.pxe_mode", "interactive")
     if mode == "interactive":
-        if any(key in values for key in keys - {"feclora.pxe_mode"}):
-            raise PXEBootRequestError("interactive PXE boot must not carry unattended answer parameters")
-        return PXEBootRequest(mode="interactive")
+        interactive_fields = {
+            "feclora.pxe_job_id", "feclora.pxe_coordinator_address",
+            "feclora.pxe_coordinator_port", "feclora.pxe_client_mac",
+        }
+        if not interactive_fields.intersection(values):
+            if any(key in values for key in keys - {"feclora.pxe_mode"}):
+                raise PXEBootRequestError("interactive PXE boot must not carry unattended answer parameters")
+            return PXEBootRequest(mode="interactive")
+        if set(values) != {"feclora.pxe_mode", *interactive_fields}:
+            raise PXEBootRequestError("interactive PXE job handoff requires job ID, coordinator endpoint and client MAC")
+        job_id = values["feclora.pxe_job_id"]
+        try:
+            canonical = str(uuid.UUID(job_id))
+        except (ValueError, TypeError, AttributeError) as exc:
+            raise PXEBootRequestError("interactive PXE job ID must be a UUID") from exc
+        if canonical != job_id:
+            raise PXEBootRequestError("interactive PXE job ID must use canonical UUID notation")
+        try:
+            address = ipaddress.ip_address(values["feclora.pxe_coordinator_address"])
+            port = int(values["feclora.pxe_coordinator_port"])
+        except (ValueError, TypeError) as exc:
+            raise PXEBootRequestError("interactive PXE coordinator endpoint is invalid") from exc
+        if (address.version != 4 or address.is_unspecified or address.is_loopback
+                or address.is_multicast or not 1024 <= port <= 65535
+                or str(port) != values["feclora.pxe_coordinator_port"]):
+            raise PXEBootRequestError("interactive PXE coordinator endpoint is invalid")
+        return PXEBootRequest(
+            mode="interactive", job_id=job_id, server_address=str(address),
+            coordinator_port=port, client_mac=client_mac,
+        )
     if mode != "unattended-answer":
         raise PXEBootRequestError("PXE mode must be interactive or unattended-answer")
     required = {"feclora.pxe_mode", "feclora.pxe_job_id", "feclora.pxe_answer_url"}
