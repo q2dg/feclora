@@ -15,7 +15,7 @@ class RepositoryError(ValueError):
     """A remote repository definition is invalid or unsupported."""
 
 
-_PROVIDERS = {"sshfs", "nfs", "smb"}
+_PROVIDERS = {"sshfs", "nfs", "smb", "webdav", "webdavs"}
 _HOST_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]{0,252}$")
 _REMOTE_PATH_RE = re.compile(r"^/[A-Za-z0-9._/@+,-]*(?:/[A-Za-z0-9._/@+,-]*)*$")
 _SAFE_USER_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
@@ -96,6 +96,11 @@ class RemoteRepository:
             # options even though subprocess is invoked without a shell.
             if any("," in part for part in parts[1:]):
                 raise RepositoryError("SMB remote_path components must not contain mount-option separators")
+        elif self.provider in {"webdav", "webdavs"}:
+            if self.username is None or self.credential_file is None:
+                raise RepositoryError("WebDAV requires a username and protected credentials file")
+            if self.identity_file is not None or self.known_hosts_file is not None or self.port is not None:
+                raise RepositoryError("WebDAV does not accept SSH identity, known_hosts or custom port fields")
         elif self.provider == "nfs" and (self.username or self.credential_file or self.identity_file):
             raise RepositoryError("NFS does not accept username or credential-file fields")
 
@@ -132,6 +137,11 @@ class RemoteRepository:
             if self.port is not None:
                 options.append(f"port={self.port}")
             return [exe("mount"), "-t", "cifs", "-o", ",".join(options), source, self.mountpoint]
+        if self.provider in {"webdav", "webdavs"}:
+            scheme = "https" if self.provider == "webdavs" else "http"
+            source = f"{scheme}://{self.host}{self.remote_path}"
+            options += ["uid=0", "gid=0", "file_mode=0600", "dir_mode=0700", "conf=/dev/null", f"secrets={self.credential_file}"]
+            return [exe("mount"), "-t", "davfs", "-o", ",".join(options), source, self.mountpoint]
         raise RepositoryError(f"unsupported repository provider: {self.provider}")
 
 
@@ -140,6 +150,7 @@ def required_tools(provider: str) -> tuple[str, ...]:
     mapping = {
         "sshfs": ("sshfs",), "nfs": ("mount", "mount.nfs"),
         "smb": ("mount", "mount.cifs"),
+        "webdav": ("mount", "mount.davfs"), "webdavs": ("mount", "mount.davfs"),
     }
     try:
         return mapping[provider]
