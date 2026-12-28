@@ -31,25 +31,24 @@ title: Step-by-step operator guides
 <article class="guide-card"><img src="{{ '/assets/mockups/proportional-restore.svg' | relative_url }}" alt="Mockup of staged proportional restore"><div class="guide-card-body"><h3>Restore to a smaller disk</h3><p>Use the guarded GPT workflow for supported final ext2/3/4 or NTFS partitions.</p><a href="./STAGED-PROPORTIONAL-SHRINK.html">Proportional restore →</a></div></article>
 </div></section>
 <div class="guide-note"><strong>How to read the illustrations:</strong> all visuals are explicitly labeled mockups, not screenshots of a running system. They explain the sequence and safety concepts; they are not evidence of runtime acceptance. For exact support boundaries, use the <a href="./FEATURE-MATRIX.html">feature and compatibility matrix</a>.</div>
-<section class="section"><section class="section"><h2>5. Clonezilla task mapping</h2><p>Map local and remote clone, image capture, multi-client restore, PXE/unattended deployment, QCOW2 image creation and file recovery tasks to Feclora operator workflows.</p><p><a href="./CLONEZILLA-WORKFLOW-MAPPING.html">Open the complete Clonezilla workflow mapping →</a></p></section>
-<h2>6. Start here and keep the system healthy</h2><ul>
+<section class="section"><h2>5. Start here and keep the system healthy</h2><ul>
 <li><a href="./GETTING-STARTED.html">Getting started: first safe steps</a></li>
 <li><a href="./OPERATIONS.html">Operational lifecycle, backup, upgrade and rollback</a></li>
 <li><a href="./BUILD.html">Build and validate the Live ISO (maintainer procedure)</a></li>
 <li><a href="./MAINTAINER-ACCEPTANCE.html">Maintainer acceptance checklist</a></li>
-<li><a href="./FEATURE-MATRIX.html">Feature and compatibility matrix</a></li>
-<li><a href="./ROADMAP.html">Remaining engineering work and project boundaries</a></li>
+<li><a href="./FEATURE-MATRIX.html">Feature scope and compatibility</a></li>
+<li><a href="./ROADMAP.html">Remaining engineering work</a></li>
 </ul></section>
 <details class="section" id="engineering-references"><summary><strong>Engineering references (for maintainers and contributors)</strong></summary>
 <p>These pages describe implementation contracts and safety boundaries. They are not required for routine operation.</p>
 <h3>Storage, artifacts and safety</h3><ul>
 <li><a href="./BTRFS-SUBVOLUME-SEND-RECEIVE.html">Btrfs subvolume send/receive</a></li><li><a href="./BTRFS-SEND-MANIFEST.html">Btrfs send-stream manifest contract</a></li>
-<li><a href="./STORAGE-INVENTORY.html">Read-only storage inventory</a></li><li><a href="./CAPTURE-SOURCE-SAFETY.html">Capture and restore source safety</a></li><li><a href="./SAFE-STORAGE-SELECTION.html">Safe storage selection</a></li><li><a href="./ARTIFACT-WRITER.html">Image artifact writer and atomic publication</a></li><li><a href="./IMAGE-MANIFEST.html">Image manifest contract</a></li><li><a href="./IMAGE-ENCRYPTION.html">Image encryption</a></li><li><a href="./TOOLING-AND-TRANSPORTS.html">External tools and transport boundaries</a></li><li><a href="./FILESYSTEM-SHRINK-RESEARCH.html">Filesystem shrink research checkpoint</a></li>
+<li><a href="./STORAGE-INVENTORY.html">Read-only storage inventory</a></li><li><a href="./CAPTURE-SOURCE-SAFETY.html">Capture and restore source safety</a></li><li><a href="./SAFE-STORAGE-SELECTION.html">Safe storage selection</a></li><li><a href="./ARTIFACT-WRITER.html">Image artifact writer and atomic publication</a></li><li><a href="./IMAGE-MANIFEST.html">Image manifest contract</a></li><li><a href="./IMAGE-ENCRYPTION.html">Image encryption</a></li><li><a href="./TOOLING-AND-TRANSPORTS.html">External tools and transport boundaries</a></li>
 </ul>
 <h3>Deployment and local operations</h3><ul>
 <li><a href="./DEPLOYMENT-JOB.html">Deployment job schema</a></li><li><a href="./DEPLOYMENT-CONTROL.html">Server/Client control protocol</a></li><li><a href="./DEPLOYMENT-COORDINATOR.html">Deployment coordinator state machine</a></li><li><a href="./DURABLE-LOCAL-OPERATIONS.html">Durable local operation lifecycle</a></li><li><a href="./DEPLOYMENT-ARTIFACT-BUNDLE.html">Deployment artifact bundle format</a></li>
 </ul>
 <h3>Build and site maintenance</h3><ul>
-<li><a href="./FEDORA-45-COMPATIBILITY.html">Fedora 45 compatibility baseline</a></li><li><a href="./ACCEPTANCE-TESTS.html">Physical and remote-environment acceptance runbook</a></li><li><a href="./WEBSITE.html">GitHub Pages publishing and maintenance</a></li>
+<li><a href="./ACCEPTANCE-TESTS.html">Physical and remote-environment acceptance runbook</a></li><li><a href="./WEBSITE.html">GitHub Pages publishing and maintenance</a></li>
 </ul></details>
 </main>
