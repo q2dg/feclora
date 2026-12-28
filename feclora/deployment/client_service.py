@@ -229,6 +229,12 @@ def _remove_pending_request(path: Path, job_id: str) -> None:
     path.unlink()
 
 
+def _cleanup_interactive_pxe_marker(job_id: str) -> None:
+    marker = Path("/run/feclora/pxe/interactive-job.json")
+    if os.path.lexists(marker):
+        _remove_pending_request(marker, job_id)
+
+
 def mark_client_job_interrupted(job_id: str) -> None:
     """Mark a nonterminal Client record after its systemd process has exited."""
     _ensure_directory()
@@ -240,6 +246,7 @@ def mark_client_job_interrupted(job_id: str) -> None:
         try:
             request_info = os.lstat(request_path)
         except FileNotFoundError:
+            _cleanup_interactive_pxe_marker(job_id)
             return
         if (not stat.S_ISREG(request_info.st_mode) or stat.S_ISLNK(request_info.st_mode)
                 or request_info.st_uid != 0 or request_info.st_mode & 0o077
@@ -254,6 +261,7 @@ def mark_client_job_interrupted(job_id: str) -> None:
         }
         _write_private_json(status_path, status)
         _remove_pending_request(request_path, job_id)
+        _cleanup_interactive_pxe_marker(job_id)
         return
     status = _read_private_json(status_path, limit=16384)
     schema_version = status.get("schema_version")
@@ -275,6 +283,7 @@ def mark_client_job_interrupted(job_id: str) -> None:
     # before run() unlinks the durable request. Reconcile that window too,
     # including when the status was already terminal.
     _remove_pending_request(request_path, job_id)
+    _cleanup_interactive_pxe_marker(job_id)
 
 
 
