@@ -1775,7 +1775,8 @@ class FecloraGTK:
         for wizard_group in self.remote_job_wizard_groups:
             self.page_body.append(wizard_group)
         field_stage = {
-            "operation": 0, "target_type": 0, "transport": 0, "image_id": 0,
+            "operation": 0, "target_type": 0, "transport": 0, "boot_method": 0,
+            "admission_mode": 0, "image_id": 0,
             "source_device": 0, "repository_id": 0,
             "authorized_clients": 1, "target_bindings": 1, "network_interface": 1,
             "start_policy": 1, "expected_clients": 1,
@@ -1808,6 +1809,8 @@ class FecloraGTK:
         add_form_dropdown("operation", self.tr("remote_job_history_column_operation"), [self.tr("remote_job_form_restore"), self.tr("remote_job_form_save"), self.tr("remote_job_form_clone")])
         add_form_dropdown("target_type", self.tr("remote_job_history_column_destination"), [self.tr("remote_job_form_disk"), self.tr("remote_job_form_partition"), self.tr("remote_job_form_logical_volume")])
         add_form_dropdown("transport", self.tr("remote_job_history_column_transport"), [self.tr("remote_job_form_unicast"), self.tr("remote_job_form_multicast")])
+        add_form_dropdown("boot_method", "Live boot method", ["ISO / USB", "PXE"])
+        add_form_dropdown("admission_mode", "PXE deployment mode", ["Interactive", "Unattended"])
         add_form_entry("image_id", self.tr("remote_job_history_column_image_source"), self.tr("remote_job_form_image_placeholder"))
         add_form_entry("source_device", self.tr("remote_job_form_clone_source"), self.tr("remote_job_form_clone_placeholder"))
         add_form_entry("repository_id", self.tr("remote_job_repository"), self.tr("remote_job_form_repository_placeholder"))
@@ -2087,6 +2090,8 @@ class FecloraGTK:
                 "operation": ("restore", "save", "clone"),
                 "target_type": ("disk", "partition", "logical_volume"),
                 "transport": ("unicast", "multicast"),
+                "boot_method": ("iso", "pxe"),
+                "admission_mode": ("interactive", "unattended"),
                 "start_policy": ("manual", "expected_clients", "automatic"),
                 "post_action": ("none", "reboot", "poweroff"),
             }
@@ -2102,12 +2107,28 @@ class FecloraGTK:
             from uuid import uuid4
             self._remote_job_form_id = str(uuid4())
         values = {name: self._remote_job_form_value(name) for name in (
-            "operation", "target_type", "transport", "image_id", "source_device",
-            "repository_id", "authorized_clients", "target_bindings", "network_interface", "start_policy",
+            "operation", "target_type", "transport", "boot_method", "admission_mode",
+            "image_id", "source_device", "repository_id", "authorized_clients",
+            "target_bindings", "network_interface", "start_policy",
             "expected_clients", "post_action",
         )}
         if values["operation"] != "restore":
             values["transport"] = "unicast"
+        if values["boot_method"] == "pxe":
+            def optional_limit(widget_name):
+                widget = getattr(self, widget_name, None)
+                raw = widget.get_text().strip() if widget is not None else ""
+                if not raw:
+                    return None
+                try:
+                    return int(raw)
+                except ValueError as exc:
+                    raise ValueError(f"{widget_name} must be an integer") from exc
+            values["max_clients"] = optional_limit("pxe_max_clients")
+            values["max_duration_seconds"] = optional_limit("pxe_max_duration")
+            values["network_interface"] = "auto"
+            values["authorized_clients"] = ""
+            values["target_bindings"] = ""
         else:
             selected = self.remote_job_form["network_interface"].get_selected()
             if not 0 < selected <= len(self.remote_network_interface_records):
@@ -2163,6 +2184,7 @@ class FecloraGTK:
                 f"Operation: {payload['operation']} · Target: {payload['target_type']}",
                 f"Image: {payload.get('image_id') or '—'} · Repository: {payload.get('repository_id') or '—'}",
                 f"Transport: {payload['transport'].title()} · Start policy: {payload['start_policy']}",
+                f"Boot method: {payload['boot_method']} · Admission: {payload.get('admission_mode') or 'cohort'}",
                 f"Network interface: {payload.get('network_interface') or '—'}",
                 f"Post-action: {payload.get('post_action') or 'none'}",
                 f"Authorized Clients: {len(clients)}",
@@ -2180,8 +2202,13 @@ class FecloraGTK:
                     lines.append(f"• {mac} → interactive local target selection")
             if payload["operation"] in {"restore", "clone"}:
                 lines.append("DESTRUCTIVE: destination data will be overwritten; each Client must pass local preflight and READY confirmation.")
-            if payload["start_policy"] == "automatic":
-                lines.append("AUTOMATIC: starts when every authorized Client is READY; no manual ARM.")
+            if payload["boot_method"] == "pxe":
+                lines.append(f"PXE admission limits: {payload.get('max_clients')} Clients / {payload.get('max_duration_seconds')} seconds")
+                lines.append("PXE uses dynamic admission; MAC addresses are not pre-authorized.")
+                if payload["admission_mode"] == "unattended":
+                    lines.append("UNATTENDED: each Client must find exactly one compatible internal whole disk.")
+            elif payload["start_policy"] == "automatic":
+                lines.append("AUTOMATIC: starts when every selected Client is READY; no manual ARM.")
             self.remote_job_review.set_text("\n".join(lines))
         except Exception as error:
             self.remote_job_review.set_text(self.tr("remote_job_form_required") + str(error))
@@ -2192,25 +2219,36 @@ class FecloraGTK:
         operation = self._remote_job_form_value("operation")
         transport = self._remote_job_form_value("transport")
         policy = self._remote_job_form_value("start_policy")
+        boot_method = self._remote_job_form_value("boot_method")
+        admission_mode = self._remote_job_form_value("admission_mode")
+        pxe = boot_method == "pxe"
+        self.remote_job_form_rows["boot_method"].set_visible(operation == "restore")
+        self.remote_job_form_rows["admission_mode"].set_visible(pxe)
         self.remote_job_form_rows["transport"].set_visible(operation == "restore")
         self.remote_job_form["transport"].set_sensitive(operation == "restore")
-        self.remote_job_form_rows["network_interface"].set_visible(operation == "restore")
+        self.remote_job_form_rows["network_interface"].set_visible(operation == "restore" and not pxe)
+        self.remote_job_form_rows["authorized_clients"].set_visible(not pxe)
+        self.remote_job_form_rows["start_policy"].set_visible(not pxe)
         self.remote_job_form_rows["image_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["source_device"].set_visible(operation == "clone")
         self.remote_job_form_rows["repository_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["expected_clients"].set_visible(policy == "expected_clients")
         self.remote_job_form_rows["target_bindings"].set_visible(
-            operation == "restore" and (policy == "automatic" or self._remote_job_form_value("target_type") == "partition")
+            operation == "restore" and not pxe and (policy == "automatic" or self._remote_job_form_value("target_type") == "partition")
         )
+        self.remote_job_form_rows["expected_clients"].set_visible(not pxe and policy == "expected_clients")
         try:
             payload = self._remote_job_form_payload()
             self.remote_job_json.get_buffer().set_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
             summary = (
-                f"{payload['target_type']} · {len(payload['authorized_clients'])} Clients · "
+                f"{payload['target_type']} · "
+                f"{'dynamic PXE' if payload['boot_method'] == 'pxe' else str(len(payload['authorized_clients'])) + ' Clients'} · "
                 f"{payload['transport']} · {payload['start_policy']}"
             )
-            if policy == "automatic":
-                summary += " · starts when every authorized Client is READY"
+            if payload["boot_method"] == "pxe":
+                summary += f" · {payload['admission_mode']} admission"
+            elif policy == "automatic":
+                summary += " · starts when every selected Client is READY"
             self.remote_job_result.set_text(self.tr("remote_job_form_valid") + " " + summary)
         except Exception as error:
             self.remote_job_result.set_text(self.tr("remote_job_form_required") + str(error))
