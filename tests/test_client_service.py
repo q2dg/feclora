@@ -9,7 +9,7 @@ from unittest import mock
 
 from feclora.deployment.client_service import (
     ClientDeploymentService, ClientJobServiceError, mark_client_job_interrupted,
-    _select_multicast_interface,
+    _select_multicast_interface, _prepare_client_save_repository,
 )
 
 
