@@ -31,6 +31,7 @@ def build_job_definition(
     image_id: str = "",
     source_device: str = "",
     repository_id: str = "",
+    image_url: str = "",
     network_interface: str = "auto",
     start_policy: str = "manual",
     expected_clients: str = "",
@@ -91,6 +92,8 @@ def build_job_definition(
         payload.update(multicast_network_settings(payload["job_id"]))
     if repository_id.strip():
         payload["repository_id"] = repository_id.strip()
+    if image_url.strip():
+        payload["image_url"] = image_url.strip()
     if start_policy == "expected_clients":
         try:
             payload["expected_clients"] = int(expected_clients)
