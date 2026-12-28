@@ -79,7 +79,7 @@ class APITests(unittest.TestCase):
                 self.callback = before_dhcp_start
                 self.callback()
             def status(self):
-                return {"active": True, "interface": "enp1s0"}
+                return {"active": True, "interface": "enp1s0", "services": {}}
 
         manager = Manager()
         params = {
@@ -112,7 +112,7 @@ class APITests(unittest.TestCase):
             def start(self, config, *, before_dhcp_start=None):
                 before_dhcp_start()
             def status(self):
-                return {"active": True, "interface": "enp1s0"}
+                return {"active": True, "interface": "enp1s0", "services": {}}
 
         params = {
             "interface": "enp1s0", "address": "192.0.2.10",
