@@ -63,7 +63,7 @@ maximize or close controls. Closing the window is not an operator action.
 The four task families should branch as follows:
 
 - **Clone:** partition or disk → local or Live-to-Live → source → one or multiple local targets / one remote peer → network preflight when remote → review → copy.
-- **Create image:** partition or disk → source → already-mounted local partition-backed repository or remote SSHFS/NFS/SMB/CIFS/S3 repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify. HTTP/HTTPS and WebDAV/WebDAVS image repositories are not implemented.
+- **Create image:** partition or disk → source → mounted local partition-backed repository (the operator can mount/unmount a selected supported partition) or remote SSHFS/NFS/SMB/CIFS/S3 repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify. HTTP/HTTPS and WebDAV/WebDAVS image repositories are not implemented.
 - **Restore image:** local or remote source repository → partition or disk image → local target / one Live node / multiple Live nodes → Live or PXE boot for remote targets → interactive or unattended answer-file mode → network preflight when required → per-target review → restore.
 - **Extract files:** local or supported remote repository → image → partition → read-only browser → selected files → local extraction destination. The browser does not expose arbitrary filesystem mounting or unsupported LVM/LUKS/multi-device Btrfs mappings.
 
@@ -225,13 +225,13 @@ Unattended restoration uses the shared schema-v2 DeploymentJob answer. It can be
 
 The following are real integration gaps, not reasons to add a parallel engine:
 
-- The local repository manager discovers only partitions that are already mounted. The operator assistant does not yet select and mount a destination partition as a local image repository.
+- The local repository manager now exposes explicit mount/unmount actions for supported UUID-identified partitions, with a GTK chooser in Create image and Images. The lifecycle is manually controlled; automatic unmount at operation completion and end-to-end busy/failure acceptance remain to be completed.
 - Remote unattended restore uses the shared schema-v2 DeploymentJob. The local partition/USB answer-file selection is integrated in Restore; HTTP answer publication and the PXE boot-entry URL remain contextual to Remote Jobs/Server/PXE controls rather than one guided end-to-end Restore flow.
 - The shared PXE answer is HTTP-only. The subsequent Client/Server control channel also uses plain TCP without TLS; neither channel authenticates peers.
 - HTTP/HTTPS image repositories and WebDAV/WebDAVS image repositories are not implemented. Current remote image repositories are SSHFS, NFS, SMB/CIFS and S3-compatible storage; PXE's HTTP service currently publishes boot assets and answer files, not a proxy for remote image payloads.
 - Age passphrases are collected separately and passed through an operation-scoped volatile handoff; never put them in the HTTP answer JSON.
 
-Keep each gap unavailable in the UI until its matching backend/API contract is connected and covered by tests. In particular, keep image-origin access, coordinator HTTP payload delivery, PXE boot assets and PXE answer-file delivery as distinct contracts.
+Keep each remaining gap unavailable in the UI until its matching backend/API contract is connected and covered by tests. Image payload delivery is UDPcast for multicast restore (and the existing bounded TCP stream for unicast); do not introduce a coordinator HTTP image relay. PXE boot assets and answer-file delivery remain separate HTTP services.
 
 ## Target UX for the remaining requested workflows
 
