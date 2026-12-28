@@ -1431,6 +1431,23 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
         validated_answer = parse_pxe_answer(raw_answer)
     except PXEAnswerError as exc:
         raise APIError(f"PXE answer validation failed: {exc}") from exc
+    if validated_answer.get("boot_method") == "pxe":
+        images = _images(validated_answer.get("repository_id"))
+        image = next((item for item in images if item.get("image_id") == validated_answer.get("image_id")), None)
+        if image is None:
+            raise APIError("PXE answer image is not present in the selected managed repository")
+        source_size = image.get("source_size_bytes")
+        sector_size = image.get("logical_sector_size")
+        if (isinstance(source_size, bool) or not isinstance(source_size, int) or source_size <= 0
+                or isinstance(sector_size, bool) or sector_size not in {512, 4096}):
+            raise APIError("selected PXE image manifest has incomplete or unsupported source geometry")
+        validated_answer["source_size_bytes"] = source_size
+        validated_answer["logical_sector_size"] = sector_size
+        try:
+            validated_answer = DeploymentJob.from_dict(validated_answer).to_dict()
+        except Exception as exc:
+            raise APIError(f"PXE DeploymentJob geometry validation failed: {exc}") from exc
+        raw_answer = (json.dumps(validated_answer, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
     if validated_answer.get("start_policy") == "automatic":
         from feclora.deployment.runtime_config import load_server_runtime_config
         try:
@@ -3429,6 +3446,10 @@ def _create_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
             job = DeploymentJob.from_dict(job_data)
         except JobValidationError as exc:
             raise APIError(f"configured Server endpoint cannot be embedded in the DeploymentJob: {exc}") from exc
+    if job.boot_method == "pxe" and job.admission_mode == "unattended":
+        if (job.source_size_bytes is None or job.logical_sector_size not in {512, 4096}
+                or job.target_type != "disk"):
+            raise APIError("unattended PXE jobs require verified image geometry and whole-disk target selection")
     if job.boot_method == "pxe" and job.network_interface == "auto":
         # PXE Live retains DHCP on each Client; the Server interface is resolved
         # from its configured bind address by DeploymentService.
