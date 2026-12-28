@@ -109,5 +109,37 @@ class RemoteRepositoryTests(unittest.TestCase):
             )
 
 
+    def test_webdav_mount_uses_davfs_and_protected_secrets_file(self):
+        for provider, scheme in (("webdav", "http"), ("webdavs", "https")):
+            with self.subTest(provider=provider):
+                repo = RemoteRepository(
+                    provider=provider, host="images.example.net",
+                    remote_path="/feclora/images", mountpoint="/mnt/images",
+                    username="backup", credential_file="/etc/credstore.encrypted/feclora/webdav.cred",
+                )
+                argv = repo.mount_argv()
+                self.assertEqual(argv[:4], ["mount", "-t", "davfs", "-o"])
+                self.assertIn(f"{scheme}://images.example.net/feclora/images", argv)
+                self.assertIn("secrets=/etc/credstore.encrypted/feclora/webdav.cred", argv[4])
+                for option in ("nosuid", "nodev", "noexec", "uid=0", "gid=0"):
+                    self.assertIn(option, argv[4])
+
+    def test_webdav_requires_username_and_credentials(self):
+        with self.assertRaisesRegex(RepositoryError, "username and protected credentials"):
+            RemoteRepository(
+                provider="webdavs", host="images.example.net",
+                remote_path="/images", mountpoint="/mnt/images",
+            )
+
+    def test_webdav_rejects_ssh_specific_options(self):
+        with self.assertRaisesRegex(RepositoryError, "does not accept SSH"):
+            RemoteRepository(
+                provider="webdav", host="images.example.net",
+                remote_path="/images", mountpoint="/mnt/images",
+                username="backup", credential_file="/etc/davfs2/secrets",
+                identity_file="/etc/ssh/id_ed25519",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
