@@ -382,6 +382,7 @@ class DeploymentControlServer:
         with self._lock:
             sessions = tuple(self._sessions.items())
             self._sessions.clear()
+            self._client_multicast_capability.clear()
         for mac, connection in sessions:
             try:
                 record = next((item for item in self.coordinator.clients() if item.mac_address == mac), None)
@@ -604,6 +605,7 @@ class DeploymentControlServer:
             with self._lock:
                 failed_sessions = tuple(self._sessions.items())
                 self._sessions.clear()
+                self._client_multicast_capability.clear()
             for failed_mac, failed_socket in failed_sessions:
                 try:
                     self.coordinator.disconnect_client(
@@ -1123,6 +1125,7 @@ class DeploymentControlServer:
                         pass
                     with self._lock:
                         self._sessions.pop(mac, None)
+                        self._client_multicast_capability.pop(mac, None)
                     try:
                         connection.close()
                     except OSError:
@@ -1349,6 +1352,7 @@ class DeploymentControlServer:
         with self._lock:
             sessions = tuple(self._sessions.items())
             self._sessions.clear()
+            self._client_multicast_capability.clear()
             self._target_devices.clear()
         for mac, connection in sessions:
             try:
