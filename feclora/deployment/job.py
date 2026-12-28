@@ -168,7 +168,9 @@ class DeploymentJob:
             if admission_mode not in {"interactive", "unattended"}:
                 raise JobValidationError("PXE jobs require admission_mode interactive or unattended")
             for value, label in ((max_clients, "max_clients"), (max_duration_seconds, "max_duration_seconds")):
-                if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+                if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1
+                        or (label == "max_clients" and value > 4096)
+                        or (label == "max_duration_seconds" and value > 604800)):
                     raise JobValidationError(f"{label} must be a positive integer or null")
             if max_clients is None and max_duration_seconds is None:
                 raise JobValidationError("PXE admission requires a client limit, a time limit, or both")
