@@ -66,6 +66,7 @@ class DeploymentCoordinator:
         self._state = JobState.CREATED
         self._clients: dict[str, ClientRecord] = {}
         self._admission_closed = job.boot_method != "pxe"
+        self._admitted_client_count = 0
         self._event_sink = event_sink
         self._record_event(
             "job_created", job_state=JobState.CREATED, job_document=self.job.to_dict(),
@@ -111,6 +112,7 @@ class DeploymentCoordinator:
         coordinator._state = state
         coordinator._clients = clients
         coordinator._admission_closed = job.boot_method != "pxe"
+        coordinator._admitted_client_count = 0
         coordinator._event_sink = journal
         return coordinator
 
@@ -159,6 +161,20 @@ class DeploymentCoordinator:
     def admission_closed(self) -> bool:
         with self._lock:
             return self._admission_closed
+
+    def set_admitted_client_count(self, count: int) -> None:
+        """Synchronize the unique MAC count from the authoritative PXE ledger."""
+        if isinstance(count, bool) or not isinstance(count, int) or not 0 <= count <= 4096:
+            raise CoordinatorError("PXE admitted Client count must be between 0 and 4096")
+        with self._lock:
+            if self.job.boot_method != "pxe":
+                raise CoordinatorError("PXE admission counts apply only to PXE jobs")
+            if count < self._admitted_client_count or count < len(self._clients):
+                raise CoordinatorError("PXE admitted Client count cannot decrease below known Clients")
+            if count == self._admitted_client_count:
+                return
+            self._record_event("pxe_admitted_client_count", detail=str(count))
+            self._admitted_client_count = count
 
     def close_admission(self) -> bool:
         """Close PXE admission once; already enrolled Clients remain valid."""
@@ -215,7 +231,11 @@ class DeploymentCoordinator:
             # local target approval and reached READY. A threshold or deadline
             # must never weaken this all-clients barrier.
             if self.job.boot_method == "pxe":
-                return self._admission_closed
+                return (
+                    self._admission_closed
+                    and self._admitted_client_count > 0
+                    and ready_count == self._admitted_client_count
+                )
             if self.job.operation == "clone":
                 selected = {mac.lower() for mac in self.job.authorized_clients}
                 ready_clients = {
