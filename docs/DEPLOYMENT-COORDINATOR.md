@@ -2,7 +2,7 @@
 
 `feclora.deployment.coordinator.DeploymentCoordinator` is the in-process
 state machine used by the persistent Server deployment service and its
-Server-authenticated control protocol.
+plain TCP control protocol.
 
 ## Lifecycle
 
@@ -23,7 +23,7 @@ Server-authenticated control protocol.
 ## Security and scope
 
 The coordinator does not authenticate Clients. It associates each connected
-session with the MAC address reported in the job handshake. TLS authenticates
+session with the MAC address reported in the job handshake. The TCP connection is not authenticated or encrypted.
 the Server to the Client; it does not establish the Client's identity.
 
 The coordinator is thread-safe and keeps the active state in memory. When
