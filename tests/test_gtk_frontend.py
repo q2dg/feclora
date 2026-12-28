@@ -1556,6 +1556,11 @@ class GTKFrontendStructureTests(unittest.TestCase):
             "_begin_interactive_pxe_enrollment", "inspect_remote_job",
             "_interactive_pxe_targets", "network_interfaces",
             "_show_interactive_pxe_enrollment_dialog", "start_client_job",
+            "pxe_client_enrollment_status", "_accept_interactive_pxe_marker",
+            "GLib.timeout_add_seconds(1, self._begin_interactive_pxe_enrollment)",
+            'job.get("boot_method") != "pxe"',
+            'job.get("admission_mode") != "interactive"',
+            'job.get("operation") != "restore"',
             "device_picker.connect(\"notify::selected\", update_approval)",
             'dialog.set_response_enabled("join", bool(expected)',
             '"port": handoff["port"]',
@@ -1569,8 +1574,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
     def test_interactive_pxe_target_inventory_is_limited_to_job_target_type(self):
         targets = ast.get_source_segment(self.source, self.methods["_interactive_pxe_targets"])
         self.assertIn('expected = "disk" if target_type == "disk" else "part"', targets)
-        self.assertIn('item.get("segment_type") in {"linear", "thin"}', targets)
-        self.assertIn('not item.get("snapshot") and not item.get("hidden")', targets)
+        self.assertIn('target_type not in {"disk", "partition"}', targets)
 
     def test_remote_restore_form_exposes_unicast_and_multicast_without_manual_group_fields(self):
         self.assertIn('add_form_dropdown("transport"', self.source)
