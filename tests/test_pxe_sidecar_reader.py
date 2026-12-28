@@ -62,9 +62,9 @@ class PXESidecarRepositoryReaderTests(unittest.TestCase):
             "bucket", "image", filesystem_context=Mock(),
             s3_manager_factory=S3Manager, file_reader=Mock(),
         )
-        self.assertEqual(result, (b"image.manifest.json", b"image.answer.json"))
+        self.assertEqual(result, (b"image/image.manifest.json", b"image/image.answer.json"))
         self.assertEqual([item[0] for item in calls], [
-            "image.manifest.json", "image.answer.json",
+            "image/image.manifest.json", "image/image.answer.json",
         ])
         self.assertTrue(all(item[1] > 0 for item in calls))
 
