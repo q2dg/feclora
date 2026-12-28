@@ -448,7 +448,7 @@ class PXEAdmission:
                         or document.get("boot_method") != "pxe"
                         or document.get("admission_mode") != "unattended"
                         or document.get("authorized_clients") != []
-                        or document.get("target_bindings") not in (None, {})):
+                        or "target_bindings" in document):
                     raise PXEAdmissionError("published PXE answer has an invalid dynamic-admission schema or boot method")
             elif not known_started:
                 raise PXEAdmissionError("PXE restore report has no previously received start event")
@@ -579,7 +579,11 @@ class _Handler(http.server.BaseHTTPRequestHandler):
                 body = ("#!ipxe\necho PXE admission denied: " + reason.replace("\n", " ") + "\n").encode()
                 self._reply(403, body)
                 return
-            body = ("#!ipxe\nchain " + self.admission.boot_url_prefix + mac.lower() + "\n").encode()
+            if self.admission.status()["admission_mode"] == "interactive":
+                interactive_url = self.admission.boot_url_prefix.replace("/pxe/boot/", "/boot.ipxe")
+                body = ("#!ipxe\nchain " + interactive_url + "\n").encode()
+            else:
+                body = ("#!ipxe\nchain " + self.admission.boot_url_prefix + mac.lower() + "\n").encode()
             self._reply(200, body)
             return
         if prefix == "/pxe/boot":
