@@ -139,6 +139,46 @@ class DeploymentCoordinatorTests(unittest.TestCase):
         with self.assertRaisesRegex(CoordinatorError, "start condition"):
             coordinator.arm()
 
+    def _pxe_job(self, admission_mode="unattended"):
+        return make_job(
+            authorized_clients=[], boot_method="pxe", network_interface="auto",
+            repository_id="nas-images", confirm_destructive=True,
+            admission_mode=admission_mode,
+            start_policy="automatic" if admission_mode == "unattended" else "manual",
+            max_clients=4, max_duration_seconds=120,
+        )
+
+    def test_pxe_clients_join_dynamically_and_wait_until_admission_closes(self):
+        coordinator = DeploymentCoordinator(self._pxe_job())
+        mac = "52:54:00:12:34:99"
+        coordinator.register_client(mac)
+        coordinator.mark_ready(mac)
+        self.assertFalse(coordinator.can_start())
+        self.assertTrue(coordinator.close_admission())
+        self.assertFalse(coordinator.close_admission())
+        self.assertTrue(coordinator.can_start())
+        coordinator.arm()
+        self.assertEqual(coordinator.state, JobState.ARMED)
+
+    def test_pxe_admitted_client_can_connect_after_window_closes_but_new_client_cannot(self):
+        coordinator = DeploymentCoordinator(self._pxe_job())
+        coordinator.close_admission()
+        late = "52:54:00:12:34:99"
+        with self.assertRaisesRegex(CoordinatorError, "admission is closed"):
+            coordinator.register_client(late)
+        coordinator.register_client(late, admitted_before_close=True)
+        coordinator.mark_ready(late)
+        self.assertTrue(coordinator.can_start())
+
+    def test_interactive_pxe_waits_for_operator_after_admission_closes(self):
+        coordinator = DeploymentCoordinator(self._pxe_job("interactive"))
+        coordinator.register_client("52:54:00:12:34:99")
+        coordinator.mark_ready("52:54:00:12:34:99")
+        self.assertFalse(coordinator.can_start())
+        coordinator.close_admission()
+        self.assertTrue(coordinator.can_start())
+        self.assertEqual(coordinator.state, JobState.CREATED)
+
     def test_deadline_policy_uses_injected_clock(self):
         coordinator = DeploymentCoordinator(
             make_job(
