@@ -377,6 +377,49 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertFalse(second.admit("aa:bb:cc:dd:ee:02")[0])
             self.assertTrue(second.admit("aa:bb:cc:dd:ee:01")[0])
 
+    def test_admission_is_inactive_until_deployment_job_starts_and_stops(self):
+        import uuid
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            admission = PXEAdmission(
+                str(root / "state.json"),
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(root / "boot.ipxe"),
+                max_clients=2, max_duration_seconds=60, active=False,
+            )
+            first = "aa:bb:cc:dd:ee:01"
+            second = "aa:bb:cc:dd:ee:02"
+            self.assertFalse(admission.admit(first)[0])
+            self.assertFalse(admission.status()["active"])
+            job_id = str(uuid.uuid4())
+            admission.start_job(job_id, "unattended")
+            self.assertTrue(admission.status()["active"])
+            self.assertEqual(admission.status()["job_id"], job_id)
+            self.assertTrue(admission.admit(first)[0])
+            admission.stop_job(job_id)
+            self.assertFalse(admission.status()["active"])
+            self.assertTrue(admission.is_admitted(first))
+            self.assertEqual(admission.admit(first), (True, "already registered"))
+            self.assertFalse(admission.admit(second)[0])
+
+    def test_admission_window_can_be_reopened_for_a_new_job_after_stop(self):
+        import uuid
+        with tempfile.TemporaryDirectory() as tmp:
+            admission = PXEAdmission(
+                str(Path(tmp) / "state.json"),
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(Path(tmp) / "boot.ipxe"),
+                max_clients=2, max_duration_seconds=None, active=False,
+            )
+            first_job = str(uuid.uuid4())
+            second_job = str(uuid.uuid4())
+            admission.start_job(first_job, "interactive")
+            admission.admit("aa:bb:cc:dd:ee:01")
+            admission.stop_job(first_job)
+            admission.start_job(second_job, "unattended")
+            self.assertEqual(admission.status()["job_id"], second_job)
+            self.assertEqual(admission.status()["clients_served"], 0)
+
     def test_unlimited_profile_admits_any_valid_mac_without_counting(self):
         with tempfile.TemporaryDirectory() as tmp:
             admission = PXEAdmission(
