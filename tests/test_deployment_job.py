@@ -70,7 +70,9 @@ class DeploymentJobTests(unittest.TestCase):
         with self.assertRaisesRegex(JobValidationError, "requires a client limit"):
             DeploymentJob.from_dict(self._pxe_job(max_clients=None, max_duration_seconds=None))
         with self.assertRaisesRegex(JobValidationError, "start_policy"):
-            DeploymentJob.from_dict(self._pxe_job(admission_mode="interactive"))
+            DeploymentJob.from_dict(self._pxe_job(
+                admission_mode="interactive", source_size_bytes=None, logical_sector_size=None,
+            ))
         interactive = DeploymentJob.from_dict(self._pxe_job(
             admission_mode="interactive", start_policy="manual",
         ))
