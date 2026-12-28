@@ -588,7 +588,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             return
         if prefix == "/pxe/boot":
             if not self.admission.status()["active"] or not self.admission.is_admitted(mac):
-                self._reply(403, b"PXE client has no active admitted deployment job\\n")
+                self._reply(403, b"PXE client has no active admitted deployment job\n")
                 return
             try:
                 body = self.admission.boot_script()
