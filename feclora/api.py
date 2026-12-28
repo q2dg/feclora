@@ -1640,7 +1640,7 @@ def _publish_pxe_answer(
                 http_root, address, job_id,
                 published["answer_url"], port,
             )
-        if validated_answer.get("start_policy") == "automatic" and not during_startup:
+        if validated_answer.get("start_policy") == "automatic":
             _start_deployment_service({"job_id": job_id})
     except Exception as exc:
         if answer_published:
