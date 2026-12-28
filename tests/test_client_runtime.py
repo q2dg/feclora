@@ -167,6 +167,23 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertEqual(send.call_args.kwargs["expected_image_id"], "golden-image")
         self.assertIn(b"transfer_ready", bytes(connection.outgoing))
 
+    def test_direct_repository_save_commits_without_sending_payload_to_server(self):
+        connection = FakeSocket()
+        approval = LocalTargetApproval("/dev/vda", "Virtual disk 1", "READ /dev/vda")
+        committed = []
+        with patch("feclora.deployment.client_runtime.os.lstat", return_value=self.block_device), \
+             patch("feclora.deployment.client_runtime.capture_disk"), \
+             patch("feclora.deployment.client_runtime.send_image_set") as send:
+            result = execute_client_image_job(
+                make_job("save"), connection, approval,
+                repository="/client/remote-images", direct_save=True,
+                save_image_callback=lambda manifest: committed.append(manifest),
+            )
+        self.assertTrue(result[0])
+        self.assertEqual(committed, ["/client/remote-images/golden-image.manifest.json"])
+        send.assert_not_called()
+        self.assertIn(b'"direct_repository":true', bytes(connection.outgoing))
+
     def test_save_without_encryption_does_not_require_a_passphrase(self):
         connection = FakeSocket()
         approval = LocalTargetApproval(
