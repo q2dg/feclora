@@ -1223,7 +1223,6 @@ class CoordinatorControlTests(unittest.TestCase):
 
 
 
-@unittest.skipUnless(shutil.which("openssl"), "openssl is required for loopback TLS integration")
 class UnicastCloneControlTests(unittest.TestCase):
     def test_remote_clone_streams_to_each_ready_client_with_independent_target(self):
         mac2 = "52:54:00:12:34:57"
