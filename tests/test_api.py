@@ -1046,8 +1046,6 @@ class APITests(unittest.TestCase):
             "schema_version": 2, "job_id": "not-a-uuid",
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
             "repository_id": "client-images",
-            "repository_id": "client-images",
-            "repository_id": "client-images",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
@@ -1073,6 +1071,7 @@ class APITests(unittest.TestCase):
         payload = {
             "schema_version": 2, "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
+            "repository_id": "client-images",
             "authorized_clients": ["52:54:00:12:34:56"], "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
         }
@@ -1330,6 +1329,7 @@ class APITests(unittest.TestCase):
         job = {
             "schema_version": 2, "job_id": job_id, "operation": "save",
             "image_id": "capture-1", "target_type": "disk",
+            "repository_id": "client-images",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
