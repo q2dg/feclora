@@ -8,43 +8,10 @@ from unittest.mock import patch
 from feclora.deployment.bootstrap import ensure_server_deployment_config
 
 
-class OptionalImageSecurityBootstrapTests(unittest.TestCase):
-
-    def test_bootstrap_never_generates_age_identities_or_recipient_inventories(self):
+class PlainTCPBootstrapTests(unittest.TestCase):
+    def test_bootstrap_creates_server_config_without_generating_any_pki(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            pki = root / "pki"
-            pki.mkdir()
-            config = root / "etc" / "deployment-server.json"
-            repository = root / "images"
-            tls = {
-                "ca_file": str(pki / "ca.crt"),
-                "server_certificate": str(pki / "server.crt"),
-                "server_key": str(pki / "server.key"),
-            }
-            def ensure_directory(path, mode=0o700):
-                os.makedirs(path, mode=mode, exist_ok=True)
-                os.chmod(path, mode)
-                return path
-
-            with (
-                patch("feclora.deployment.bootstrap.os.geteuid", return_value=0),
-                patch("feclora.deployment.bootstrap._ensure_directory", side_effect=ensure_directory),
-                patch("feclora.deployment.bootstrap.initialize_server_pki", return_value=tls),
-            ):
-                created = ensure_server_deployment_config(
-                    "192.0.2.10", config_path=str(config), pki_directory=str(pki),
-                    repository=str(repository),
-                )
-            self.assertTrue(created)
-            self.assertTrue(config.is_file())
-            self.assertFalse((pki / "server.age").exists())
-            self.assertFalse((pki / "age-recipients.txt").exists())
-    def test_tls_bootstrap_succeeds_without_age_encryption(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            pki = root / "pki"
-            pki.mkdir()
             config = root / "etc" / "deployment-server.json"
             repository = root / "images"
 
@@ -53,28 +20,35 @@ class OptionalImageSecurityBootstrapTests(unittest.TestCase):
                 os.chmod(path, mode)
                 return path
 
-            tls = {
-                "ca_file": str(pki / "ca.crt"),
-                "server_certificate": str(pki / "server.crt"),
-                "server_key": str(pki / "server.key"),
-            }
             with (
                 patch("feclora.deployment.bootstrap.os.geteuid", return_value=0),
                 patch("feclora.deployment.bootstrap._ensure_directory", side_effect=ensure_directory),
-                patch("feclora.deployment.bootstrap.initialize_server_pki", return_value=tls),
             ):
                 created = ensure_server_deployment_config(
-                    "192.0.2.10",
-                    config_path=str(config),
-                    pki_directory=str(pki),
-                    repository=str(repository),
-                    runner=lambda *args, **kwargs: self.fail("optional tools must not be invoked"),
+                    "192.0.2.10", config_path=str(config), repository=str(repository),
                 )
 
             self.assertTrue(created)
-            json.loads(config.read_text(encoding="utf-8"))
-            self.assertFalse((pki / "server.age").exists())
-            self.assertFalse((pki / "age-recipients.txt").exists())
+            value = json.loads(config.read_text(encoding="utf-8"))
+            self.assertEqual(value, {
+                "schema_version": 2, "bind_address": "192.0.2.10",
+                "port": 9443, "repository": str(repository),
+            })
+            self.assertFalse((root / "pki").exists())
+
+    def test_existing_configuration_is_not_rewritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = root / "etc" / "deployment-server.json"
+            config.parent.mkdir(mode=0o700)
+            config.write_text('{"operator":"managed"}', encoding="utf-8")
+            os.chmod(config, 0o600)
+            with patch("feclora.deployment.bootstrap.os.geteuid", return_value=0):
+                self.assertFalse(ensure_server_deployment_config(
+                    "192.0.2.10", config_path=str(config),
+                    repository=str(root / "images"),
+                ))
+            self.assertEqual(config.read_text(encoding="utf-8"), '{"operator":"managed"}')
 
 
 if __name__ == "__main__":
