@@ -379,7 +379,7 @@ class LocalOperationStoreTests(unittest.TestCase):
 
     def test_shared_deployment_bundle_rejects_job_for_another_repository(self):
         job = {
-            "schema_version": 1, "job_id": "00000000-0000-4000-8000-000000000012",
+            "schema_version": 2, "job_id": "00000000-0000-4000-8000-000000000012",
             "operation": "restore", "image_id": "fleet-image", "target_type": "disk",
             "authorized_clients": ["02:00:00:00:00:01", "02:00:00:00:00:02"],
             "network_interface": "enp2s0", "transport": "unicast",
