@@ -1,7 +1,9 @@
 import json
 import os
+import stat
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -45,6 +47,9 @@ class PlainTCPBootstrapTests(unittest.TestCase):
             os.chmod(config, 0o600)
             with patch("feclora.deployment.bootstrap.os.geteuid", return_value=0), patch(
                 "feclora.deployment.bootstrap._ensure_directory", side_effect=lambda path, _mode=0o700: path,
+            ), patch(
+                "feclora.deployment.bootstrap.os.lstat",
+                return_value=SimpleNamespace(st_mode=stat.S_IFREG | 0o600, st_uid=0),
             ):
                 self.assertFalse(ensure_server_deployment_config(
                     "192.0.2.10", config_path=str(config),
