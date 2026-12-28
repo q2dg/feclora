@@ -196,6 +196,8 @@ class DeploymentJob:
         operation = payload.get("operation")
         if not isinstance(operation, str) or operation not in {"save", "restore", "clone"}:
             raise JobValidationError("operation must be 'save', 'restore', or 'clone'")
+        if boot_method == "pxe" and operation != "restore":
+            raise JobValidationError("PXE deployment jobs support restore operations only")
 
         image_id = payload.get("image_id")
         if operation == "clone":
