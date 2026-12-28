@@ -117,10 +117,13 @@ def translation_values(language: str, path: Path, english: dict[str, str]) -> di
     """Merge existing PO translations over dictionary seeds without overwriting translators."""
     if language == "en":
         return dict(english)
-    values = dict(TRANSLATION_SOURCES.get(language, {}))
+    # New UI keys use the English source until a locale translation is authored.
+    # Locale seeds and existing PO entries always take precedence.
+    values = dict(english)
+    values.update(TRANSLATION_SOURCES.get(language, {}))
     if path.is_file():
-        # Existing PO entries are authoritative, including intentionally empty
-        # values. New template keys are seeded from the legacy authored map.
+        # Existing PO entries remain authoritative, including intentionally empty
+        # values; only keys absent from the PO use the English source fallback.
         values.update(parse_po(path))
     return values
 
