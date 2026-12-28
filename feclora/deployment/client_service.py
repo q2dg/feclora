@@ -21,7 +21,7 @@ from feclora.deployment.multicast_runtime import execute_multicast_restore
 from feclora.deployment.control import (
     DeploymentControlError, LocalTargetApproval, join_deployment, send_control_message,
 )
-from feclora.deployment.runtime_config import load_client_runtime_config
+from feclora.deployment.runtime_config import ClientRuntimeConfig, load_client_runtime_config
 from feclora.network.firewall import PXEFirewall
 from feclora.storage.inventory import collect_inventory
 from feclora.storage.source_safety import SourceSafetyError, check_capture_source_safe
@@ -318,7 +318,8 @@ class ClientDeploymentService:
     def _set_status(self, phase: str, *, detail: str | None = None,
                     success: bool | None = None, target_description: str | None = None,
                     progress: dict[str, int | None] | None = None,
-                    network_interface: str | None = None) -> None:
+                    network_interface: str | None = None,
+                    target_type: str | None = None) -> None:
         with self._status_lock:
             self._phase = phase
             self._status.update({
@@ -335,6 +336,8 @@ class ClientDeploymentService:
                 self._status["progress"] = progress
             if network_interface is not None:
                 self._status["network_interface"] = network_interface
+            if target_type is not None:
+                self._status["target_type"] = target_type
             _write_private_json(self.status_path, self._status)
 
     @staticmethod
@@ -460,6 +463,32 @@ class ClientDeploymentService:
             raise ClientJobServiceError("resolved unattended target has an invalid device path")
         return selected
 
+    def _wait_for_interactive_target_approval(self, job) -> tuple[str, str]:
+        """Wait for an explicit local GTK target choice before reporting READY."""
+        approval_path = CLIENT_JOB_DIRECTORY / f"{self.job_id}.approval.json"
+        self._set_status(
+            "awaiting_target",
+            detail="Choose a local destination and confirm the exact ERASE phrase in Feclora.",
+            target_type=job.target_type,
+        )
+        deadline = time.monotonic() + 86400
+        while time.monotonic() < deadline:
+            if os.path.lexists(approval_path):
+                approval = _read_private_json(approval_path, limit=4096)
+                if (set(approval) != {"schema_version", "job_id", "device_path", "confirmation"}
+                        or approval.get("schema_version") != 1
+                        or isinstance(approval.get("schema_version"), bool)
+                        or approval.get("job_id") != self.job_id
+                        or not isinstance(approval.get("device_path"), str)
+                        or not isinstance(approval.get("confirmation"), str)):
+                    raise ClientJobServiceError("interactive PXE target approval has an invalid schema")
+                device_path = approval["device_path"]
+                confirmation = approval["confirmation"]
+                _remove_pending_request(approval_path, self.job_id)
+                return device_path, confirmation
+            time.sleep(0.25)
+        raise ClientJobServiceError("timed out waiting for local interactive PXE target approval")
+
     def _handle_signal(self, _signum: int, _frame: Any) -> None:
         if self._phase == "running":
             # Do not interrupt a block-device operation during orderly shutdown.
@@ -480,8 +509,10 @@ class ClientDeploymentService:
                     or request.get("job_id") != self.job_id):
                 raise ClientJobServiceError("Client job request has an invalid schema or job identifier")
             unattended = request.get("unattended", False)
-            if not isinstance(unattended, bool):
-                raise ClientJobServiceError("unattended request flag must be boolean")
+            pxe_interactive = request.get("pxe_interactive", False)
+            if (not isinstance(unattended, bool) or not isinstance(pxe_interactive, bool)
+                    or (unattended and pxe_interactive)):
+                raise ClientJobServiceError("Client request mode flags are invalid")
             host = request["host"]
             device_path = request["device_path"]
             confirmation = request["confirmation"]
@@ -491,30 +522,31 @@ class ClientDeploymentService:
             image_encrypt = request.get("image_encrypt", False)
             image_sign = request.get("image_sign", False)
             control_port = request.get("port", 9443 if unattended else None)
+            client_mac = request.get("client_mac")
             if not isinstance(image_encrypt, bool) or not isinstance(image_sign, bool):
                 raise ClientJobServiceError("per-image encryption/signing choices must be boolean")
             if (not isinstance(host, str) or not host or len(host) > 253
                     or any(ord(char) < 33 for char in host)):
                 raise ClientJobServiceError("Server host is invalid")
-            if unattended:
+            if unattended or pxe_interactive:
                 if (device_path is not None or confirmation is not None
                         or network_interface is not None or source_address is not None
-                        or image_encrypt or image_sign
-                        or compression != "none"):
-                    raise ClientJobServiceError("unattended shared-answer request contains interactive or save-only options")
+                        or image_encrypt or image_sign or compression != "none"):
+                    raise ClientJobServiceError("automatic PXE request contains interactive or save-only options")
                 if isinstance(control_port, bool) or not isinstance(control_port, int) or not 1024 <= control_port <= 65535:
-                    raise ClientJobServiceError("unattended Client control port is invalid")
+                    raise ClientJobServiceError("PXE Client control port is invalid")
+                if pxe_interactive and (
+                    not isinstance(client_mac, str)
+                    or not re.fullmatch(r"(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}", client_mac)
+                ):
+                    raise ClientJobServiceError("interactive PXE request has an invalid client MAC")
             else:
                 if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
                         or len(device_path) > 256 or os.path.normpath(device_path) != device_path):
                     raise ClientJobServiceError("selected local device path is invalid")
                 if not isinstance(confirmation, str) or len(confirmation) > 512:
                     raise ClientJobServiceError("local target confirmation is invalid")
-                if control_port is not None and (
-                    isinstance(control_port, bool) or not isinstance(control_port, int)
-                    or not 1024 <= control_port <= 65535
-                ):
-                    raise ClientJobServiceError("interactive Client control port is invalid")
+                control_port = None
             if not isinstance(compression, str) or compression not in {"none", "gzip", "xz"}:
                 raise ClientJobServiceError("capture compression must be none, gzip or xz")
             if source_address is not None and network_interface is None:
@@ -538,8 +570,20 @@ class ClientDeploymentService:
                     source_address = next(iter(available_addresses))
                 elif source_address not in available_addresses:
                     raise ClientJobServiceError("selected Client source address is no longer assigned to its interface")
-            config_path = os.environ.get("FECLORA_CLIENT_CONFIG", "/etc/feclora/deployment-client.json")
-            config = load_client_runtime_config(config_path)
+            if pxe_interactive:
+                cache_repository = Path("/var/lib/feclora/client-cache")
+                cache_repository.mkdir(mode=0o700, parents=True, exist_ok=True)
+                cache_info = os.lstat(cache_repository)
+                if (not stat.S_ISDIR(cache_info.st_mode) or stat.S_ISLNK(cache_info.st_mode)
+                        or cache_info.st_uid != 0 or cache_info.st_mode & 0o022):
+                    raise ClientJobServiceError("interactive PXE Client cache directory is unsafe")
+                config = ClientRuntimeConfig(
+                    host=host, port=control_port, mac_address=client_mac.lower(),
+                    repository=str(cache_repository),
+                )
+            else:
+                config_path = os.environ.get("FECLORA_CLIENT_CONFIG", "/etc/feclora/deployment-client.json")
+                config = load_client_runtime_config(config_path)
             self._set_status("connecting", detail="Connecting to the Server over the deployment network; no local disk operation has started.")
             # Keep the durable request until a first status is safely published.
             # ExecStopPost can then reconcile failures that occur during startup.
@@ -550,6 +594,11 @@ class ClientDeploymentService:
 
             def prepare_local_target(job):
                 nonlocal device_path, confirmation, multicast_receive_interface, unattended_target_identity
+                if pxe_interactive:
+                    if (job.boot_method != "pxe" or job.admission_mode != "interactive"
+                            or job.operation != "restore" or job.target_type not in {"disk", "partition"}):
+                        raise DeploymentControlError("interactive PXE Client can join only an interactive disk/partition restore job")
+                    device_path, confirmation = self._wait_for_interactive_target_approval(job)
                 if unattended:
                     if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
                         raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
