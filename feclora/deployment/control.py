@@ -1443,6 +1443,8 @@ def join_deployment(
         if job.job_id != job_id or not job.authorizes_client(mac_address):
             raise DeploymentControlError("job does not authorize this Client MAC")
         approval = prepare_local_target(job)
+        if callable(multicast_receive_interface):
+            multicast_receive_interface = multicast_receive_interface()
         if not isinstance(approval, LocalTargetApproval):
             raise DeploymentControlError("local target callback must return a LocalTargetApproval")
         device_path = approval.device_path
