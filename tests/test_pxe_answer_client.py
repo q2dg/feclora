@@ -83,6 +83,35 @@ class PXEAnswerClientTests(unittest.TestCase):
             self.assertFalse(destination.exists())
 
 
+    def test_interactive_pxe_discovers_shared_unattended_answer_from_dhcp(self):
+        stable_url = "http://192.0.2.10:8080/unattended-answer.json"
+        seen = []
+        with tempfile.TemporaryDirectory() as root, patch(
+            "feclora.deployment.runtime_config.load_client_runtime_config",
+            return_value=SimpleNamespace(mac_address="52:54:00:12:34:56"),
+        ):
+            result = fetch_live_pxe_answer(
+                "quiet feclora.pxe_mode=interactive",
+                destination=Path(root) / "answer.json",
+                downloader=lambda url: (seen.append(url) or answer()),
+                dhcp_url_provider=lambda: stable_url,
+            )
+        self.assertEqual(seen, [stable_url])
+        self.assertEqual(result["job_id"], JOB)
+        self.assertEqual(result["_client_mac"], "52:54:00:12:34:56")
+        self.assertEqual(result["_server_address"], "192.0.2.10")
+        self.assertEqual(result["_server_port"], 9555)
+
+    def test_interactive_pxe_without_dhcp_answer_falls_back_to_live(self):
+        with tempfile.TemporaryDirectory() as root:
+            result = fetch_live_pxe_answer(
+                "quiet feclora.pxe_mode=interactive",
+                destination=Path(root) / "answer.json",
+                downloader=lambda _url: self.fail("no answer URL should be downloaded"),
+                dhcp_url_provider=lambda: None,
+            )
+        self.assertIsNone(result)
+
     def test_interactive_pxe_boot_returns_explicit_job_context_without_downloading_answer(self):
         command = (
             f"quiet feclora.pxe_mode=interactive feclora.pxe_job_id={JOB} "
