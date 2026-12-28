@@ -22,7 +22,6 @@ from feclora.deployment.control import (
     DeploymentControlError, LocalTargetApproval, join_deployment, send_control_message,
 )
 from feclora.deployment.runtime_config import load_client_runtime_config
-from feclora.network.remote_clone_protocol import create_tls_context
 from feclora.network.firewall import PXEFirewall
 from feclora.storage.inventory import collect_inventory
 from feclora.storage.source_safety import SourceSafetyError, check_capture_source_safe
@@ -518,8 +517,7 @@ class ClientDeploymentService:
                     raise ClientJobServiceError("selected Client source address is no longer assigned to its interface")
             config_path = os.environ.get("FECLORA_CLIENT_CONFIG", "/etc/feclora/deployment-client.json")
             config = load_client_runtime_config(config_path)
-            context = create_tls_context("client", ca_file=config.ca_file)
-            self._set_status("connecting", detail="Connecting to the Server and verifying its TLS certificate; no local disk operation has started.")
+            self._set_status("connecting", detail="Connecting to the Server over the deployment network; no local disk operation has started.")
             # Keep the durable request until a first status is safely published.
             # ExecStopPost can then reconcile failures that occur during startup.
             self.request_path.unlink()
@@ -597,7 +595,7 @@ class ClientDeploymentService:
                     raise DeploymentControlError("Server supplied an invalid volatile age passphrase")
                 operation_passphrase = bytearray(value)
 
-            def execute_job(job, tls_socket, approval):
+            def execute_job(job, connection, approval):
                 self._set_status("running", detail="Server armed the job. Client storage operation is in progress.")
                 level = None if compression == "none" else 6
 
@@ -704,8 +702,7 @@ class ClientDeploymentService:
             execute_job.requires_age_passphrase = bool(image_encrypt)
             try:
                 job, success, detail = join_deployment(
-                    host, control_port or config.port, context,
-                    expected_server_identity=config.server_identity,
+                    host, control_port or config.port,
                     mac_address=config.mac_address,
                     job_id=self.job_id,
                     prepare_local_target=prepare_local_target,
