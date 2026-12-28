@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from feclora.network.pxe_image_source import (
-    PXEImageSourceError, load_pxe_image_sidecar,
+    PXEImageSourceError, load_pxe_image_sidecar, load_pxe_image_sidecar_details,
 )
 
 
@@ -82,6 +82,21 @@ class PXEImageSourceTests(unittest.TestCase):
             "https://images.example/release/fedora.manifest.json",
             "https://images.example/release/fedora.answer.json",
         ])
+
+    def test_returns_exact_manifest_digest_for_repository_binding(self):
+        manifest = self.manifest()
+        sidecar = json.dumps({
+            "schema_version": 1,
+            "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+            "job": self.job(),
+        }).encode()
+        opener = _Opener([manifest, sidecar])
+        with patch("feclora.network.pxe_image_source.build_opener", return_value=opener):
+            job, digest = load_pxe_image_sidecar_details(
+                "https://images.example/fedora.manifest.json", "fedora",
+            )
+        self.assertEqual(job["image_id"], "fedora")
+        self.assertEqual(digest, hashlib.sha256(manifest).hexdigest())
 
     def test_rejects_non_sibling_or_unsafe_manifest_urls(self):
         for url in (
