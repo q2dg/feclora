@@ -636,7 +636,7 @@ class ClientDeploymentService:
                             or not job.authorizes_target(config.mac_address, current)
                             or (job.boot_method == "pxe" and unattended_target_identity != (
                                 current.get("wwn"), current.get("serial")
-                            )):
+                            ))):
                         raise DeploymentControlError(
                             "unattended target identity changed after READY; refusing to write"
                         )
