@@ -79,6 +79,25 @@ class DeploymentBundleTests(unittest.TestCase):
         args.update(overrides)
         return build_deployment_bundle(**args)
 
+    def test_builds_dynamic_pxe_bundle_without_mac_or_target_bindings(self):
+        self.answer.write_text(json.dumps({
+            "schema_version": 2, "job_id": str(uuid.uuid4()),
+            "operation": "restore", "image_id": "fleet-image", "target_type": "disk",
+            "authorized_clients": [], "network_interface": "auto",
+            "transport": "unicast", "start_policy": "automatic",
+            "repository_id": "primary", "confirm_destructive": True,
+            "boot_method": "pxe", "admission_mode": "unattended",
+            "max_clients": 20, "max_duration_seconds": 600,
+            "source_size_bytes": 1024 * 1024, "logical_sector_size": 512,
+        }))
+        result = self.build()
+        self.assertIsNone(result["client_count"])
+        self.assertTrue(result["dynamic_admission"])
+        bundle = json.loads((self.output / "bundle-manifest.json").read_text())
+        self.assertEqual(bundle["authorized_clients"], [])
+        self.assertEqual(bundle["admission_mode"], "unattended")
+        self.assertEqual(bundle["max_clients"], 20)
+
     def test_builds_atomic_bundle_with_one_canonical_shared_answer(self):
         result = self.build()
         self.assertTrue(result["published"])
