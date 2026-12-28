@@ -416,6 +416,8 @@ class PXEAdmissionTests(unittest.TestCase):
             )
             first_job = str(uuid.uuid4())
             second_job = str(uuid.uuid4())
+            with self.assertRaisesRegex(PXEAdmissionError, "requires the coordinator address and port"):
+                admission.start_job(first_job, "interactive")
             admission.start_job(
                 first_job, "interactive",
                 coordinator_address="192.0.2.10", coordinator_port=9443,
