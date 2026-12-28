@@ -100,7 +100,7 @@ class ListenerShutdownRaceTests(unittest.TestCase):
         messages = [
             {"type": "hello", "job_id": JOB_ID, "mac_address": MAC, "image_encrypt": False},
             {"type": "ready", "job_id": JOB_ID, "target_description": "approved target",
-             "locally_authorized": True},
+             "locally_authorized": True, "multicast_capable": False},
         ]
         with patch("feclora.deployment.control.receive_control_message", side_effect=messages), \
              patch("feclora.deployment.control.send_control_message"):
