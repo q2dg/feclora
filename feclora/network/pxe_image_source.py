@@ -52,7 +52,7 @@ def load_pxe_image_sidecar(manifest_url: str, image_id: str) -> dict[str, object
     expected_name = image_id + ".manifest.json"
     if (parsed.scheme not in {"http", "https"} or not parsed.hostname
             or parsed.username is not None or parsed.password is not None
-            or parsed.query or parsed.fragment or parsed.params
+            or parsed.query or parsed.fragment
             or any(ord(char) < 32 for char in manifest_url)
             or parsed.path.rsplit("/", 1)[-1] != expected_name):
         raise PXEImageSourceError(
