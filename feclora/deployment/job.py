@@ -327,13 +327,15 @@ class DeploymentJob:
             raise JobValidationError("network_interface must be a valid Linux interface name")
 
         transport = payload.get("transport")
-        if transport not in {"unicast", "multicast"}:
-            raise JobValidationError("transport must be 'unicast' or 'multicast'")
+        if transport not in {"unicast", "multicast", "auto"}:
+            raise JobValidationError("transport must be unicast, multicast or auto")
+        if transport == "auto" and operation != "restore":
+            raise JobValidationError("automatic transport is supported for remote restore jobs only")
         multicast_group = payload.get("multicast_group")
         multicast_port = payload.get("multicast_port")
-        if transport == "multicast":
+        if transport in {"multicast", "auto"}:
             if operation != "restore":
-                raise JobValidationError("multicast transport is supported for remote restore jobs only")
+                raise JobValidationError("multicast/automatic transport is supported for remote restore jobs only")
             if not isinstance(multicast_group, str):
                 raise JobValidationError("multicast_group must be an IPv4 address in 239.0.0.0/8")
             try:
@@ -346,7 +348,7 @@ class DeploymentJob:
                     or not 1024 <= multicast_port <= 65534 or multicast_port % 2):
                 raise JobValidationError("multicast_port must be an even UDPcast portbase between 1024 and 65534")
         elif multicast_group is not None or multicast_port is not None:
-            raise JobValidationError("multicast_group/port are only valid for multicast transport")
+            raise JobValidationError("multicast_group/port are only valid for multicast or automatic transport")
 
         policy = payload.get("start_policy")
         if not isinstance(policy, str) or policy not in {"manual", "expected_clients", "deadline", "automatic"}:
