@@ -1573,7 +1573,7 @@ class FecloraGTK:
                 request["manifest_url"] = value
                 image_id = value.rsplit("/", 1)[-1].removesuffix(".manifest.json")
                 if not image_id or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
-                    raise ValueError(self.tr("pxe_answer_image_manifest_url_required"))
+                    raise ValueError(self.tr("remote_job_url_required"))
                 request["image_id"] = image_id
                 job_id = ""
             elif source in {"repository", "scp"}:
