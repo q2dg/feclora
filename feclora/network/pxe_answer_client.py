@@ -644,12 +644,11 @@ def _start_shared_deployment_job(
     return unit
 
 
-def _start_interactive_pxe_client_job(
-    handoff: dict[str, Any], *,
-    request_directory: str | os.PathLike[str] = "/var/lib/feclora/client-jobs",
+def _publish_interactive_pxe_handoff(
+    handoff: dict[str, Any],
     marker_path: str | os.PathLike[str] = "/run/feclora/pxe/interactive-job.json",
 ) -> str:
-    """Start a persistent interactive Client session and publish its local UI handoff."""
+    """Publish a validated boot handoff for the local GTK operator to inspect and join."""
     import ipaddress
     job_id = handoff.get("job_id")
     host = handoff.get("coordinator_address")
@@ -667,83 +666,45 @@ def _start_interactive_pxe_client_job(
             or not 1024 <= port <= 65535
             or not isinstance(mac, str) or not re.fullmatch(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}", mac)):
         raise PXEAnswerClientError("interactive PXE handoff is missing its coordinator or client identity")
-    request_root = Path(request_directory)
     marker = Path(marker_path)
-    request_path = request_root / f"{job_id}.request.json"
     try:
-        request_root.mkdir(mode=0o700, parents=True, exist_ok=True)
         marker.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        for directory in (request_root, marker.parent):
-            info = os.lstat(directory)
-            if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
-                    or info.st_uid != os.geteuid() or info.st_mode & 0o077):
-                raise PXEAnswerClientError("interactive PXE runtime directories must be private and root-owned")
-        request = {
-            "schema_version": 1, "job_id": job_id, "host": str(address),
-            "port": port, "client_mac": mac, "device_path": None,
-            "confirmation": None, "compression": "none",
-            "network_interface": None, "source_address": None,
-            "image_encrypt": False, "image_sign": False,
-            "unattended": False, "pxe_interactive": True,
-        }
+        directory_info = os.lstat(marker.parent)
+        if (not stat.S_ISDIR(directory_info.st_mode) or stat.S_ISLNK(directory_info.st_mode)
+                or directory_info.st_uid != os.geteuid() or directory_info.st_mode & 0o077):
+            raise PXEAnswerClientError("interactive PXE marker directory must be private and root-owned")
         marker_data = {
             "schema_version": 1, "job_id": job_id, "host": str(address),
             "port": port, "client_mac": mac,
         }
-        created = []
+        fd, temporary = tempfile.mkstemp(prefix=".pxe-handoff-", dir=marker.parent)
         try:
-            for path, value in ((request_path, request), (marker, marker_data)):
-                fd, temporary = tempfile.mkstemp(prefix=".pxe-client-", dir=path.parent)
-                try:
-                    os.fchmod(fd, 0o600)
-                    with os.fdopen(fd, "w", encoding="utf-8") as stream:
-                        import json
-                        json.dump(value, stream, sort_keys=True, separators=(",", ":"))
-                        stream.write("\n")
-                        stream.flush()
-                        os.fsync(stream.fileno())
-                    os.link(temporary, path, follow_symlinks=False)
-                    os.unlink(temporary)
-                    created.append(path)
-                except Exception:
-                    try:
-                        os.unlink(temporary)
-                    except OSError:
-                        pass
-                    raise
-            for directory in (request_root, marker.parent):
-                directory_fd = os.open(directory, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
-                try:
-                    os.fsync(directory_fd)
-                finally:
-                    os.close(directory_fd)
+            os.fchmod(fd, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                import json
+                json.dump(marker_data, stream, sort_keys=True, separators=(",", ":"))
+                stream.write("\n")
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.link(temporary, marker, follow_symlinks=False)
+            os.unlink(temporary)
+            directory_fd = os.open(marker.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
         except Exception:
-            for path in created:
-                path.unlink(missing_ok=True)
+            try:
+                os.unlink(temporary)
+            except OSError:
+                pass
             raise
-    except PXEAnswerClientError:
-        raise
     except FileExistsError as exc:
-        raise PXEAnswerClientError("interactive PXE Client request or marker already exists") from exc
+        raise PXEAnswerClientError("an interactive PXE handoff is already pending in this Live session") from exc
     except OSError as exc:
-        raise PXEAnswerClientError(f"cannot persist interactive PXE Client handoff: {exc}") from exc
-    unit = f"feclora-client@{job_id}.service"
-    try:
-        result = subprocess.run(
-            ["/usr/bin/systemctl", "start", "--no-block", unit],
-            stdin=subprocess.DEVNULL, capture_output=True, text=True,
-            check=False, timeout=10,
-        )
-    except (OSError, subprocess.SubprocessError) as exc:
-        request_path.unlink(missing_ok=True)
-        marker.unlink(missing_ok=True)
-        raise PXEAnswerClientError(f"cannot start interactive Client service: {exc}") from exc
-    if result.returncode != 0:
-        request_path.unlink(missing_ok=True)
-        marker.unlink(missing_ok=True)
-        detail = (result.stderr or result.stdout or "systemd rejected the Client job").strip()[:256]
-        raise PXEAnswerClientError(f"cannot start interactive Client service: {detail}")
-    return unit
+        raise PXEAnswerClientError(f"cannot publish interactive PXE handoff for GTK: {exc}") from exc
+    return str(marker)
+
 
 
 def main() -> int:
@@ -757,8 +718,8 @@ def main() -> int:
         return 0
     try:
         if answer.get("_interactive_pxe") is True:
-            unit = _start_interactive_pxe_client_job(answer)
-            print(f"Interactive PXE Client session started and waiting for local target approval: {unit}")
+            marker = _publish_interactive_pxe_handoff(answer)
+            print(f"Interactive PXE job context published for local operator approval: {marker}")
             return 0
         if answer.get("schema_version") == 2 and answer.get("start_policy") == "automatic":
             unit = _start_shared_deployment_job(answer)
