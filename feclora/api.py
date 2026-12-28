@@ -2865,7 +2865,6 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError("job_id must be a canonical UUID")
     from feclora.deployment.runtime_config import load_client_runtime_config
     from feclora.deployment.control import DeploymentControlError, inspect_deployment_job
-    from feclora.network.remote_clone_protocol import create_tls_context
     try:
         config = load_client_runtime_config("/etc/feclora/deployment-client.json")
     except Exception as exc:
@@ -2876,10 +2875,8 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
             or any(ord(char) < 33 for char in host)):
         raise APIError("Server host must be a hostname or address without whitespace")
     try:
-        context = create_tls_context("client", ca_file=config.ca_file)
         job = inspect_deployment_job(
-            host, config.port, context,
-            expected_server_identity=config.server_identity,
+            host, config.port,
             mac_address=config.mac_address,
             job_id=job_id, source_address=source_address,
             network_interface=network_interface,
@@ -2892,7 +2889,6 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
         "client_mac": config.mac_address,
         "client_network_interface": network_interface,
         "client_source_address": source_address,
-        "server_identity": config.server_identity,
         "image_security": {
             "age_encryption_available": bool(shutil.which("age")),
         },
