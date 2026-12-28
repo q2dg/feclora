@@ -29,13 +29,13 @@ The local Operations form now advances progressively through task selection,
 source/destination, operation-specific options and review/execution. The
 Remote Jobs builder retains its existing operation/client/review stages.
 
-The main task screen exposes Live-to-Live clone and opens the remote clone operation preselected. Remote clone and save use unicast. Restore offers a Unicast/Multicast selector: unicast opens one independent plain TCP payload stream per READY Client; multicast sends each image artifact once with UDPcast to all selected receivers. The application allocates the multicast group/port and each Client selects its receive interface from its routing table. A restore job can target multiple Clients in one coordinated job.
+The main task screen exposes Live-to-Live clone and opens the remote clone operation preselected. Remote clone and save use unicast. Restore defaults to Automatic transport: one Client receives a bounded TCP stream; multiple multicast-capable Clients use UDPcast only after every receiver passes a live multicast probe, otherwise the coordinator falls back to bounded TCP streams before START. Explicit Unicast and Multicast remain available. The application allocates the multicast group/port and each Client selects its receive interface from its routing table. A restore job can target multiple Clients in one coordinated job.
 
 | Requested action | Existing backend and GTK entry point | Boundary to preserve |
 |---|---|---|
 | Local partition/disk clone; local disk to multiple disks | Implemented in Operations; batch targets run sequentially with independent results | No partition-to-multiple batch workflow is implied |
 | Remote disk/partition clone between Live nodes | Implemented through Remote Jobs and the Server/Client clone stream; the main task screen now exposes a direct Live-to-Live entry with clone preselected | Both endpoints need the Live environment and local device approval; transport choice remains an internal execution detail |
-| Partition/disk image to local or remote repository | Implemented for registered repositories | Remote repositories include SSHFS, NFS and SMB/CIFS; the local repository manager discovers already-mounted UUID-identified partitions but does not mount a selected partition itself; S3 support is provider/operation-specific |
+| Partition/disk image to local or remote repository | Implemented for registered repositories | Remote repositories include WebDAV/WebDAVS, SSHFS, NFS and SMB/CIFS, plus S3. Local repositories support explicit mount/unmount of selected UUID-identified partitions |
 | Disk capture: QCOW2 or Partclone + manifest; partition capture: Partclone + manifest | `Create image → Disk/Partition` uses the common capture flow. QCOW2 is available only for a complete disk; Partclone bundles use internal RAW fallback for unsupported partitions and exact disk ranges | QCOW2 has no separate compression; optional age encryption uses symmetric passphrases. Partclone failures retry the affected partition as RAW; if no usable partition table or complete bundle plan exists, capture falls back to a complete RAW disk image |
 | Local disk/partition restore | Implemented in Operations | Destination must already exist and pass the relevant target checks |
 | Remote disk/partition restore to one or multiple Live nodes | Implemented through one coordinated job using unicast or multicast | Per-client target selection/binding and readiness remain mandatory; multicast is UDPcast restore-only; transport is independent of ISO/PXE boot |
@@ -63,7 +63,7 @@ maximize or close controls. Closing the window is not an operator action.
 The four task families should branch as follows:
 
 - **Clone:** partition or disk → local or Live-to-Live → source → one or multiple local targets / one remote peer → network preflight when remote → review → copy.
-- **Create image:** partition or disk → source → mounted local partition-backed repository (the operator can mount/unmount a selected supported partition) or remote SSHFS/NFS/SMB/CIFS/S3 repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify. HTTP/HTTPS and WebDAV/WebDAVS image repositories are not implemented.
+- **Create image:** partition or disk → source → mounted local partition-backed repository (the operator can mount/unmount a selected supported partition) or remote SSHFS/NFS/SMB/CIFS/S3 repository → Partclone (RAW fallback when required), or QCOW2 for whole disks → optional symmetric age passphrase → review → capture and verify. Remote image creation is written directly by the capturing Client; the coordinator does not relay or store the image payload.
 - **Restore image:** local or remote source repository → partition or disk image → local target / one Live node / multiple Live nodes → Live or PXE boot for remote targets → interactive or unattended answer-file mode → network preflight when required → per-target review → restore.
 - **Extract files:** local or supported remote repository → image → partition → read-only browser → selected files → local extraction destination. The browser does not expose arbitrary filesystem mounting or unsupported LVM/LUKS/multi-device Btrfs mappings.
 
@@ -104,7 +104,7 @@ Ask only the dimensions relevant to the selected family:
 - Execution: interactive or unattended (restore only).
 - Boot: every remote destination must explicitly select an already-running Live environment or PXE. This is a required choice, not an optional checkbox.
 
-PXE is a boot method, not a data transport. Remote save and clone use unicast. Restore may use either unicast (one independent plain TCP payload stream per Client) or multicast (one UDPcast stream shared by all READY receivers). The group/port are generated by the application; the Client chooses its receive interface automatically.
+PXE is a boot method, not a data transport. Remote save and clone use unicast. Restore defaults to automatic transport negotiation: one Client uses bounded TCP; multiple Clients use UDPcast only after all receivers pass a live multicast probe, otherwise they fall back to bounded TCP streams before START. Explicit unicast and multicast remain selectable. The group/port are generated by the application; the Client chooses its receive interface automatically.
 
 ### Shared network preflight — conditional stage
 
@@ -194,8 +194,8 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 | Remote partition to partition clone | Clone | Partition, two Live nodes |
 | Remote disk to disk clone | Clone | Disk, two Live nodes |
 | Partition image to local partition | Create image | Partition, local repository |
-| Partition image to remote repository | Create image | Partition, SSHFS/NFS/SMB/CIFS/S3; HTTP and WebDAV unavailable |
-| Disk image to remote repository | Create image | Disk, SSHFS/NFS/SMB/CIFS/S3; HTTP and WebDAV unavailable |
+| Partition image to remote repository | Create image | Partition, WebDAV/WebDAVS/SSHFS/NFS/SMB/CIFS/S3 |
+| Disk image to remote repository | Create image | Disk, WebDAV/WebDAVS/SSHFS/NFS/SMB/CIFS/S3 |
 | Whole-disk QCOW2 image | Disk image | Whole disk, QCOW2 output |
 | Local partition image to local partition | Restore | Partition, local |
 | Remote partition image to one node | Restore | Partition, Live or PXE |
