@@ -439,24 +439,8 @@ class FecloraGTK:
 
     @staticmethod
     def _interactive_pxe_targets(inventory: Any, target_type: str) -> list[dict[str, Any]]:
-        if not isinstance(inventory, dict):
+        if not isinstance(inventory, dict) or target_type not in {"disk", "partition"}:
             return []
-        if target_type == "logical_volume":
-            topology = inventory.get("volume_topology", {})
-            if not isinstance(topology, dict) or topology.get("status") != "available":
-                return []
-            result = []
-            for group in topology.get("volume_groups", []):
-                if not isinstance(group, dict) or group.get("status") != "healthy":
-                    continue
-                for item in group.get("logical_volumes", []):
-                    if (isinstance(item, dict) and isinstance(item.get("path"), str)
-                            and item.get("segment_type") in {"linear", "thin"}
-                            and not item.get("snapshot") and not item.get("hidden")
-                            and item.get("health") in (None, "", "-", "ok", "healthy")
-                            and item.get("major_minor")):
-                        result.append(item)
-            return result
         expected = "disk" if target_type == "disk" else "part"
         return [
             item for item in FecloraGTK._flatten_devices(inventory.get("devices"))
