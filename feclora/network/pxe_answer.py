@@ -37,6 +37,10 @@ def validate_pxe_answer(value: object) -> dict[str, object]:
     if (job.operation != "restore"
             or job.transport not in {"unicast", "multicast"}
             or job.start_policy != "automatic"
+            or job.boot_method != "pxe"
+            or job.admission_mode != "unattended"
+            or job.authorized_clients
+            or job.target_bindings
             or job.confirm_destructive is not True):
         raise PXEAnswerError(
             "shared answer requires an explicitly confirmed automatic image restore "
