@@ -30,7 +30,8 @@ def valid_pxe_answer() -> dict[str, object]:
         "repository_id": "nas-images",
         "confirm_destructive": True, "boot_method": "pxe",
         "admission_mode": "unattended", "max_clients": 10,
-        "max_duration_seconds": 300,
+        "max_duration_seconds": 300, "source_size_bytes": 1000000,
+        "logical_sector_size": 512,
     }
 
 
