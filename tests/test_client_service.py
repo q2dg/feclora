@@ -262,7 +262,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 "schema_version": 1, "job_id": JOB_ID, "host": host,
                 "port": port, "device_path": DEVICE,
                 "confirmation": f"ERASE {DEVICE}", "compression": "none",
-                "network_interface": "enp1s0", "source_address": "127.0.0.1",
+                "network_interface": "lo", "source_address": "127.0.0.1",
                 "image_encrypt": False, "pxe_interactive": True,
                 "client_mac": "52:54:00:12:34:56",
             }
