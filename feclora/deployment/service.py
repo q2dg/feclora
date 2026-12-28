@@ -711,14 +711,14 @@ class DeploymentService:
             })
             service_start_recorded = True
             self.firewall.on_change = self._firewall_changed
-            if self._pxe_admission is not None:
+            if getattr(self, "_pxe_admission", None) is not None:
                 self._pxe_admission.start_job(self.job.job_id, self.job.admission_mode)
             self.control.start(
                 self.config.bind_address, self.config.port,
                 firewall_state_callback=self._write_firewall_state,
             )
             self.ipc.start()
-            if self._pxe_admission is not None:
+            if getattr(self, "_pxe_admission", None) is not None:
                 self._update_pxe_admission()
             while not self._stop_event.wait(0.5):
                 self._update_pxe_admission()
@@ -734,7 +734,7 @@ class DeploymentService:
             finally:
                 try:
                     self.control.stop()
-                    if self._pxe_admission is not None:
+                    if getattr(self, "_pxe_admission", None) is not None:
                         self._pxe_admission.stop_job(self.job.job_id)
                     if (service_start_recorded and self.coordinator.state is JobState.CREATED
                             and not self.coordinator.clients()):
