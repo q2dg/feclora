@@ -63,6 +63,19 @@ class DiskImagePartitionTests(unittest.TestCase):
         self.assertTrue(progress)
         self.assertEqual(progress[-1], (2048, 2048))
 
+    def test_extracts_from_read_only_source_into_separate_destination(self):
+        destination = tempfile.mkdtemp(dir=self.temp.name)
+        extracted, filename = extract_partition_image(
+            self.manifest, destination, "aaaa-bbbb",
+            source_repository=self.temp.name,
+        )
+        self.assertTrue(os.path.isfile(os.path.join(destination, filename)))
+        self.assertTrue(os.path.isfile(os.path.join(destination, extracted.artifacts[0].filename)))
+        self.assertEqual(
+            os.listdir(self.temp.name),
+            ["source.disk.gz", "source.sfdisk", self.manifest, os.path.basename(destination)],
+        )
+
     def test_preserves_age_encryption_for_extracted_partition_artifact(self):
         def encrypt(path, artifact, passphrase, **kwargs):
             encrypted_name = artifact.filename + ".age"
