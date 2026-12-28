@@ -127,6 +127,11 @@ Each artifact is uploaded to a unique immutable object key.
   binds to the exact manifest SHA-256.
 - Inventory lists only valid committed manifests; orphaned staging objects
   are not treated as images.
+- The per-image prefix is the canonical S3 layout. Repositories created with
+  the earlier root-level manifest layout must move each manifest (and any PXE
+  sidecar) into its `<image_id>/` prefix before Feclora can inventory or use
+  those images; payload objects already use that prefix. No legacy-layout
+  auto-detection is performed.
 - Restore downloads and verifies every referenced artifact before writing to
   a block device. Destructive restore never resumes automatically after an
   interrupted transfer.
