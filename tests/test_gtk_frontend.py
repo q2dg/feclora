@@ -1621,6 +1621,16 @@ class GTKFrontendStructureTests(unittest.TestCase):
             self.assertIn(token, self.source)
         self.assertIn('self.webdav_provider = Gtk.DropDown.new_from_strings(["WebDAV (HTTP)", "WebDAVS (HTTPS)"])', self.source)
 
+    def test_remote_restore_form_supports_coordinator_http_manifest_source(self):
+        self.assertIn('add_form_entry("image_url", self.tr("http_https_url")', self.source)
+        payload = ast.get_source_segment(self.source, self.methods["_remote_job_form_payload"])
+        self.assertIn('"image_id", "image_url", "source_device", "repository_id"', payload)
+        self.assertIn('if values["image_url"]:', payload)
+        self.assertIn('values["repository_id"] = ""', payload)
+        changed = ast.get_source_segment(self.source, self.methods["_remote_job_form_changed"])
+        self.assertIn('self.remote_job_form_rows["image_url"].set_visible(operation == "restore")', changed)
+        self.assertIn('self.remote_job_form_rows["repository_id"].set_visible(operation != "clone" and not bool(image_url))', changed)
+
     def test_remote_restore_form_exposes_unicast_and_multicast_without_manual_group_fields(self):
         self.assertIn('add_form_dropdown("transport"', self.source)
         self.assertIn('"transport": ("unicast", "multicast")', self.source)
