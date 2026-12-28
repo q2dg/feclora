@@ -426,7 +426,7 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertEqual(admission.status()["job_id"], second_job)
             self.assertEqual(admission.status()["clients_served"], 0)
 
-    def test_interactive_admission_chains_to_normal_live_script_not_unattended_answer(self):
+    def test_interactive_admission_returns_job_scoped_live_boot_script(self):
         import uuid
         with tempfile.TemporaryDirectory() as tmp:
             admission = PXEAdmission(
