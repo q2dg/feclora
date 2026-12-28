@@ -140,7 +140,7 @@ class S3ObjectRepository:
     def _manifest_key(self, image_id: str) -> str:
         if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
             raise S3RepositoryError("image identifier is invalid")
-        return self._key(f"{image_id}.manifest.json")
+        return self._key(f"{image_id}/{image_id}.manifest.json")
 
     def _artifact_key(self, image_id: str, filename: str) -> str:
         if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
