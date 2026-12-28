@@ -505,16 +505,27 @@ def execute_live_pxe_restore(
             raise PXEAnswerClientError(f"cannot load managed repository image manifest: {exc}") from exc
         if manifest.image_id != answer["image_id"] or manifest.image_type != "disk":
             raise PXEAnswerClientError("PXE answer requires a matching whole-disk image manifest")
-        source_geometry = {
-            "type": "disk",
-            "path": "/dev/feclora-image-source",
-            "size_bytes": manifest.source_size_bytes,
-            "logical_sector_size": manifest.logical_sector_size,
-            "mountpoints": [],
-        }
+        source_geometry = None
+        if automatic_target:
+            source_size = getattr(manifest, "source_size_bytes", None)
+            logical_sector_size = getattr(manifest, "logical_sector_size", None)
+            if (isinstance(source_size, bool) or not isinstance(source_size, int)
+                    or source_size <= 0
+                    or isinstance(logical_sector_size, bool)
+                    or not isinstance(logical_sector_size, int)
+                    or logical_sector_size <= 0):
+                raise PXEAnswerClientError(
+                    "PXE image manifest lacks valid source disk geometry for automatic target selection"
+                )
+            source_geometry = {
+                "type": "disk",
+                "path": "/dev/feclora-image-source",
+                "size_bytes": source_size,
+                "logical_sector_size": logical_sector_size,
+                "mountpoints": [],
+            }
         target = _resolve_target(
-            answer, client_mac=client_mac,
-            source=source_geometry if automatic_target else None,
+            answer, client_mac=client_mac, source=source_geometry,
         )
         target_path = target["path"]
         if selector is None:
