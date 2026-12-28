@@ -18,7 +18,7 @@ JOB_ID = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
 
 def make_job(operation, target_type="disk"):
     return DeploymentJob.from_dict({
-        "schema_version": 2, "job_id: JOB_ID, "operation": operation,
+        "schema_version": 2, "job_id": JOB_ID, "operation": operation,
         "image_id": "golden-image", "target_type": target_type, "authorized_clients": ["52:54:00:12:34:56"],
         "network_interface": "enp1s0", "transport": "unicast",
         "start_policy": "manual", "expected_clients": None, "start_deadline": None,
@@ -224,7 +224,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
 
     def test_clone_uses_server_authenticated_tls_socket_and_local_target_approval(self):
         job = DeploymentJob.from_dict({
-            "schema_version": 2, "job_id: JOB_ID, "operation": "clone",
+            "schema_version": 2, "job_id": JOB_ID, "operation": "clone",
             "image_id": None, "source_device": "/dev/sda", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -250,7 +250,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
 
     def test_partition_clone_uses_client_local_partition_approval(self):
         job = DeploymentJob.from_dict({
-            "schema_version": 2, "job_id: JOB_ID, "operation": "clone",
+            "schema_version": 2, "job_id": JOB_ID, "operation": "clone",
             "image_id": None, "source_device": "/dev/sda1", "target_type": "partition",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
