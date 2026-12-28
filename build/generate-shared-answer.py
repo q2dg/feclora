@@ -99,7 +99,7 @@ def build_shared_answer(
         })
     if bindings:
         payload["target_bindings"] = bindings
-    if transport == "multicast":
+    if transport in {"multicast", "auto"}:
         payload.update(multicast_network_settings(payload["job_id"]))
     try:
         job = DeploymentJob.from_dict(payload)
@@ -155,7 +155,7 @@ def main() -> int:
                         help="Server/Live interface for ISO or USB boot (default: enp2s0)")
     parser.add_argument("--boot-method", choices=("iso", "pxe"), default="iso")
     parser.add_argument("--target-type", choices=("disk", "partition"), default="disk")
-    parser.add_argument("--transport", choices=("unicast", "multicast"), default="unicast")
+    parser.add_argument("--transport", choices=("auto", "unicast", "multicast"), default="unicast")
     parser.add_argument("--output", required=True, help="new shared answer JSON path; never overwritten")
     args = parser.parse_args()
     try:
