@@ -49,11 +49,13 @@ class PXESidecarRepositoryReaderTests(unittest.TestCase):
                 return [{"id": "bucket"}]
 
             def acquire_usage_lock(self, identifier):
-                self.assertEqual(identifier, "bucket")
+                if identifier != "bucket":
+                    raise AssertionError("unexpected S3 repository ID")
                 return os.open(os.devnull, os.O_RDONLY)
 
             def repository(self, identifier):
-                self.assertEqual(identifier, "bucket")
+                if identifier != "bucket":
+                    raise AssertionError("unexpected S3 repository ID")
                 return S3Repository()
 
         result = read_repository_pxe_sidecar(
