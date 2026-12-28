@@ -172,6 +172,19 @@ class DeploymentCoordinatorTests(unittest.TestCase):
         coordinator.set_admitted_client_count(1)
         self.assertTrue(coordinator.can_start())
 
+    def test_unattended_pxe_waits_until_every_admitted_client_is_ready(self):
+        coordinator = DeploymentCoordinator(self._pxe_job())
+        first = "52:54:00:12:34:91"
+        second = "52:54:00:12:34:92"
+        coordinator.register_client(first)
+        coordinator.register_client(second)
+        coordinator.mark_ready(first)
+        coordinator.set_admitted_client_count(2)
+        coordinator.close_admission()
+        self.assertFalse(coordinator.can_start())
+        coordinator.mark_ready(second)
+        self.assertTrue(coordinator.can_start())
+
     def test_interactive_pxe_waits_for_operator_after_admission_closes(self):
         coordinator = DeploymentCoordinator(self._pxe_job("interactive"))
         coordinator.register_client("52:54:00:12:34:99")
