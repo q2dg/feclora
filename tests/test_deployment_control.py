@@ -737,6 +737,19 @@ class ControlFramingTests(unittest.TestCase):
         self.assertEqual(request["type"], "inspect")
         self.assertEqual(request["job_id"], JOB_ID)
 
+    def test_plain_tcp_inspection_round_trip_uses_no_tls_or_certificate(self):
+        coordinator = DeploymentCoordinator(make_job())
+        server = DeploymentControlServer(coordinator)
+        host, port = server.start("127.0.0.1", 0)
+        try:
+            inspected = inspect_deployment_job(
+                host, port, mac_address=MAC, job_id=JOB_ID,
+            )
+            self.assertEqual(inspected.job_id, JOB_ID)
+            self.assertEqual(coordinator.clients(), ())
+        finally:
+            server.stop()
+
     def test_server_inspection_does_not_register_or_mark_client_ready(self):
         job = make_job()
         coordinator = DeploymentCoordinator(job)
