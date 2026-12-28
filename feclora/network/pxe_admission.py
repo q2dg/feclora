@@ -159,6 +159,15 @@ class PXEAdmission:
                                parse_constant=_reject_json_constant)
         except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
             raise PXEAdmissionError("PXE admission state file is unreadable") from exc
+        valid_job_id = state.get("job_id") is None if isinstance(state, dict) else False
+        if isinstance(state, dict) and state.get("job_id") is not None:
+            try:
+                valid_job_id = (
+                    isinstance(state["job_id"], str)
+                    and str(uuid.UUID(state["job_id"])) == state["job_id"]
+                )
+            except (ValueError, TypeError, AttributeError):
+                valid_job_id = False
         if (not isinstance(state, dict) or set(state) != {"schema_version", "started_at", "macs", "active", "job_id", "admission_mode"}
                 or state["schema_version"] != 2 or isinstance(state["schema_version"], bool)
                 or isinstance(state["started_at"], bool)
@@ -169,8 +178,7 @@ class PXEAdmission:
                        or mac != mac.lower() for mac in state["macs"])
                 or len(set(state["macs"])) != len(state["macs"])
                 or not isinstance(state["active"], bool)
-                or (state["job_id"] is not None and (not isinstance(state["job_id"], str)
-                    or str(uuid.UUID(state["job_id"])) != state["job_id"]))
+                or not valid_job_id
                 or state["admission_mode"] not in {"interactive", "unattended"}):
             raise PXEAdmissionError("PXE admission state file has an invalid schema")
         return state
@@ -241,8 +249,6 @@ class PXEAdmission:
             state = self._read()
             if state["active"] and state["job_id"] == canonical:
                 return
-            if state["macs"]:
-                raise PXEAdmissionError("cannot replace a PXE admission window after Clients have enrolled")
             state.update({
                 "started_at": self.clock(), "macs": [], "active": True,
                 "job_id": canonical, "admission_mode": admission_mode,
