@@ -126,17 +126,21 @@ The multicast restore path is covered separately below; group and UDPcast port a
 1. Prepare one Server and a representative fleet of Live Clients on the same
    multicast-capable L2/VLAN. For the intended deployment, repeat with up to
    50 Clients.
-2. Create one restore DeploymentJob, select **Multicast**, and authorize each
-   Client with its own stable target binding. Do not enter a multicast group
-   or port; the form derives them from the job UUID.
-3. Boot the Clients through Live/PXE. Each Client validates the Server's
-   certificate on the control channel, checks its local target, and selects
-   its multicast receive interface from the kernel route to the allocated
-   group. No client certificate or IGMP confirmation is requested.
+2. Create one restore DeploymentJob and select **Multicast**. For non-PXE
+   cohorts, authorize each Client with its own stable target binding; for
+   unattended PXE, configure admission limits and verified source geometry
+   without per-client bindings. Do not enter a multicast group or port; the
+   form derives them from the job UUID.
+3. Boot the Clients through Live ISO/USB or PXE. Non-PXE Clients approve
+   their own bound local targets; unattended PXE Clients must resolve exactly
+   one compatible internal whole disk without a per-MAC target binding. Each
+   Client selects its multicast receive interface from the kernel route to
+   the allocated group. The control channel is plain TCP and authenticates
+   neither endpoint.
 4. Satisfy the configured READY barrier and arm the job. The Server sends the
-   manifest over the Server-authenticated control channel, then sends each
-   artifact once through UDPcast. Confirm that receiver loss does not prevent
-   the remaining receivers from completing.
+   manifest over the plain-TCP control channel, then sends each artifact once
+   through UDPcast. Confirm that receiver loss does not prevent the remaining
+   receivers from completing.
 5. On every Client, verify artifact size/SHA-256, restore result, destination
    read-back and final job status. Record aggregate sender throughput,
    per-Client throughput, packet loss/retransmission behavior and elapsed
