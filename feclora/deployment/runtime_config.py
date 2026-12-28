@@ -52,10 +52,11 @@ def _read_config(path: str, expected_fields: set[str]) -> dict[str, Any]:
             value = json.load(stream, object_pairs_hook=_reject_duplicates)
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise RuntimeConfigError(f"cannot read deployment configuration: {exc}") from exc
-    if not isinstance(value, dict) or set(value) != expected_fields:
-        raise RuntimeConfigError("deployment configuration has missing or unknown fields")
-    if value.get("schema_version") != 2 or isinstance(value.get("schema_version"), bool):
+    if (not isinstance(value, dict) or value.get("schema_version") != 2
+            or isinstance(value.get("schema_version"), bool)):
         raise RuntimeConfigError("unsupported deployment configuration schema; recreate it without TLS fields")
+    if set(value) != expected_fields:
+        raise RuntimeConfigError("deployment configuration has missing or unknown fields")
     return value
 
 
