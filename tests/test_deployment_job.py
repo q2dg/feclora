@@ -79,6 +79,19 @@ class DeploymentJobTests(unittest.TestCase):
         ))
         self.assertEqual(interactive.admission_mode, "interactive")
 
+    def test_automatic_transport_is_restore_only_and_round_trips(self):
+        job = DeploymentJob.from_dict(valid_job(
+            transport="auto", multicast_group="239.192.12.20", multicast_port=12000,
+        ))
+        self.assertEqual(job.transport, "auto")
+        self.assertEqual(DeploymentJob.from_json(job.to_json()), job)
+        with self.assertRaisesRegex(JobValidationError, "restore jobs only"):
+            DeploymentJob.from_dict(valid_job(
+                operation="save", transport="auto",
+                authorized_clients=["52:54:00:12:34:56"],
+                multicast_group="239.192.12.20", multicast_port=12000,
+            ))
+
     def test_json_round_trip_is_canonical(self):
         job = DeploymentJob.from_dict(valid_job())
         decoded = DeploymentJob.from_json(job.to_json())
