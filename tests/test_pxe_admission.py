@@ -440,7 +440,7 @@ class PXEAdmissionTests(unittest.TestCase):
             try:
                 with urlopen(f"http://127.0.0.1:{server.server_port}/pxe/admit/aa:bb:cc:dd:ee:01") as response:
                     body = response.read().decode("utf-8")
-                self.assertIn("chain http://192.0.2.1:8080/boot.ipxe", body)
+                self.assertIn("chain http://192.0.2.1:8080/interactive.ipxe", body)
                 self.assertTrue(admission.is_admitted("aa:bb:cc:dd:ee:01"))
             finally:
                 server.shutdown()
