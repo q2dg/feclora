@@ -33,8 +33,9 @@ See [build and validation](docs/BUILD.md) for the supported Fedora baseline and 
 - Boot the same Live environment through PXE. Shared schema-v2 unattended
   restore supports whole disks and existing partitions for ordinary Live
   Clients; unattended PXE currently supports whole disks only and selects a
-  compatible internal disk per Client. Same-origin answer-file discovery is
-  still pending; PXE currently uses job-scoped coordinator publication.
+  compatible internal disk per Client. The coordinator automatically scans configured managed filesystem and S3
+  repositories for one unique manifest-bound answer sidecar before enabling
+  DHCP; ambiguous or missing candidates leave PXE interactive.
 - Capture Btrfs subvolume streams with full or incremental `btrfs send`,
   optional gzip/xz/zstd/lz4 compression.
 - Optional image encryption uses age symmetric passphrases only. Recipient
