@@ -60,7 +60,7 @@ class DeploymentJobTests(unittest.TestCase):
             DeploymentJob.from_dict(self._pxe_job(
                 authorized_clients=["52:54:00:12:34:56"],
             ))
-        with self.assertRaisesRegex(JobValidationError, "Unknown job fields"):
+        with self.assertRaisesRegex(JobValidationError, "target_bindings"):
             DeploymentJob.from_dict(self._pxe_job(
                 target_bindings={"52:54:00:12:34:56": {"wwn": "disk-1", "serial": None}},
             ))
@@ -353,7 +353,7 @@ class DeploymentJobTests(unittest.TestCase):
         with self.assertRaisesRegex(JobValidationError, "valid JSON"):
             DeploymentJob.from_json("{")
         with self.assertRaisesRegex(JobValidationError, "schema_version"):
-            DeploymentJob.from_dict(valid_job(schema_version=2))
+            DeploymentJob.from_dict(valid_job(schema_version=1))
 
     def test_multicast_restore_accepts_scoped_group_and_even_udpcast_port(self):
         job = DeploymentJob.from_dict(valid_job(
