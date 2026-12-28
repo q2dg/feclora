@@ -54,6 +54,11 @@ class PXEImageSidecarTests(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(PXEImageSidecarError):
                 parse_pxe_image_sidecar(raw, manifest, "fedora")
 
+    def test_rejects_sidecar_over_shared_answer_size_limit(self):
+        manifest = b"manifest"
+        with self.assertRaisesRegex(PXEImageSidecarError, "invalid size"):
+            parse_pxe_image_sidecar(b" " * (64 * 1024 + 1), manifest, "fedora")
+
     def test_rejects_non_unattended_or_non_restore_jobs(self):
         manifest = b"manifest"
         job = self.job()
