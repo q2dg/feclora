@@ -1402,7 +1402,7 @@ class APITests(unittest.TestCase):
             block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
             real_stat = os.stat
             with patch("feclora.api._inspect_remote_job", return_value={
-                "host": "192.0.2.10", "server_identity": "URI:server",
+                "host": "192.0.2.10", "port": 9555, "server_identity": "URI:server",
                 "job": {"job_id": job_id, "operation": "restore", "target_type": "disk", "transport": "unicast"},
             }), patch("feclora.api._client_job_directory", return_value=root), \
                  patch("feclora.storage.inventory.collect_inventory", return_value={
@@ -1416,13 +1416,14 @@ class APITests(unittest.TestCase):
                 result = dispatch({"action": "start_client_job", "params": {
                     "host": "192.0.2.10", "job_id": job_id, "device_path": "/dev/sda",
                     "confirmation": "ERASE /dev/sda", "compression": "gzip",
-                    "network_interface": "enp1s0", "source_address": "192.0.2.20",
+                    "network_interface": "enp1s0", "source_address": "192.0.2.20", "port": 9555,
                 }})
             request = json.loads((root / (job_id + ".request.json")).read_text(encoding="utf-8"))
         self.assertEqual(result["phase"], "connecting")
         self.assertEqual(request["device_path"], "/dev/sda")
         self.assertEqual(request["network_interface"], "enp1s0")
         self.assertEqual(request["source_address"], "192.0.2.20")
+        self.assertEqual(request["port"], 9555)
         self.assertEqual(runner.call_args.args[0], [
             "/usr/bin/systemctl", "start", "feclora-client@" + job_id + ".service",
         ])
