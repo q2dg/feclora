@@ -403,9 +403,28 @@ class ClientDeploymentService:
         """Resolve one disk or pre-existing partition using stable parent identity."""
         if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
             raise ClientJobServiceError("unattended deployment supports unicast or multicast disk/partition restore only")
+        if job.boot_method == "pxe":
+            if job.target_type != "disk" or job.source_size_bytes is None or job.logical_sector_size not in {512, 4096}:
+                raise ClientJobServiceError("unattended PXE job lacks verified whole-disk image geometry")
+            from feclora.storage.inventory import InventoryError, select_unique_internal_disk
+            try:
+                inventory = collect_inventory()
+                source = {
+                    "type": "disk", "path": "/dev/feclora-image-source",
+                    "size_bytes": job.source_size_bytes,
+                    "logical_sector_size": job.logical_sector_size,
+                    "mountpoints": [],
+                }
+                selected = select_unique_internal_disk(inventory.get("devices", []), source)
+            except InventoryError as exc:
+                raise ClientJobServiceError(f"automatic PXE target selection failed: {exc}") from exc
+            path = selected.get("path")
+            if not isinstance(path, str) or not path.startswith("/dev/") or os.path.normpath(path) != path:
+                raise ClientJobServiceError("resolved automatic PXE target has an invalid device path")
+            return selected
         selector = next(((wwn, serial, partuuid) for mac, wwn, serial, partuuid in job.target_bindings if mac == mac_address.lower()), None)
         if selector is None:
-            raise ClientJobServiceError("unattended job must bind this Client to a stable target identity")
+            raise ClientJobServiceError("unattended non-PXE job must bind this Client to a stable target identity")
         wwn, serial, partuuid = selector
         inventory = collect_inventory()
         parents: list[dict[str, Any]] = []
