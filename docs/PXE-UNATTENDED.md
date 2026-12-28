@@ -67,7 +67,7 @@ Unattended execution uses one schema-v1 DeploymentJob JSON, but boot admission i
 The Live answer downloader submits schema-v1 jobs to the persistent authenticated
 Client runtime rather than restoring directly. Each Client resolves its own
 local disk WWN/serial binding or parent-disk WWN/serial plus partition PARTUUID,
-then independently receives the image over an authenticated TLS unicast
+then independently receives the image over an plain TCP unicast
 session. One shared DeploymentJob coordinates the cohort; the Server bounds
 concurrent transfers and records progress and terminal outcomes per Client.
 A Client failure does not cancel the other transfers. PXE is only an optional
@@ -91,7 +91,7 @@ repositories or execute restoration. Admitted Live clients use the explicit
 iPXE handoff to fetch and validate the answer. Generic ISO/USB boots skip
 answer discovery and enter the normal interactive session.
 
-No per-Client identity medium is required for PXE admission; the admission ledger records reported MAC addresses for operational selection and limits only. Encrypted image artifacts use the one-time symmetric age passphrase entered by the operator and delivered only over each admitted Client's authenticated TLS control session. Neither the answer JSON nor the deliberately HTTP-only PXE transport contains a passphrase, recipient, or identity.
+No per-Client identity medium is required for PXE admission; the admission ledger records reported MAC addresses for operational selection and limits only. Encrypted image artifacts use the one-time symmetric age passphrase entered by the operator and delivered over the admitted Client's plain TCP control connection; it is not encrypted in transit. Neither the answer JSON nor the deliberately HTTP-only PXE transport contains a passphrase, recipient, or identity.
 
 ## Deployment preparation
 
@@ -142,7 +142,7 @@ The target is selected by stable hardware identity (WWN and/or serial), never by
 
 ## Security boundary
 
-The answer can authorize a destructive operation, so it must not be treated as harmless configuration. It is published only through the privileged `publish_pxe_answer` backend action, is scoped to one generated job UUID, and can be revoked through `revoke_pxe_answer`. The GTK exposes publication and revocation as contextual PXE controls. A new PXE session clears stale published answer directories. Successful explicit DeploymentJob cancellation revokes its answer. Answers do not expire automatically and can be reused until revoked or cleared by a new PXE session. Clients validate the shared schema and repository integrity metadata before any write. The answer is deliberately served over HTTP without cryptographic authenticity or transport-confidentiality protection; an attacker able to modify HTTP traffic or the Server's published file can alter the instructions. The workflow does not cryptographically identify individual Clients; its admission ledger records reported MAC addresses for operational limits only. The one-time image passphrase is delivered separately through the admitted Client's authenticated TLS control session. It is never embedded in the HTTP answer or sent over the deliberately HTTP-only PXE transport. Age protects image artifacts, not the answer JSON or the HTTP transport.
+The answer can authorize a destructive operation, so it must not be treated as harmless configuration. It is published only through the privileged `publish_pxe_answer` backend action, is scoped to one generated job UUID, and can be revoked through `revoke_pxe_answer`. The GTK exposes publication and revocation as contextual PXE controls. A new PXE session clears stale published answer directories. Successful explicit DeploymentJob cancellation revokes its answer. Answers do not expire automatically and can be reused until revoked or cleared by a new PXE session. Clients validate the shared schema and repository integrity metadata before any write. The answer is deliberately served over HTTP without cryptographic authenticity or transport-confidentiality protection; an attacker able to modify HTTP traffic or the Server's published file can alter the instructions. The workflow does not cryptographically identify individual Clients; its admission ledger records reported MAC addresses for operational limits only. The one-time image passphrase is delivered separately through the admitted Client's plain TCP control connection and is not encrypted in transit. It is never embedded in the HTTP answer or sent over the deliberately HTTP-only PXE transport. Age protects image artifacts, not the answer JSON or the HTTP transport.
 
 The PXE Server can register the MAC address supplied by iPXE on the first
 unattended boot request. The backend accepts a maximum number of distinct MAC addresses, a serving-time deadline, or both; the current operator GTK navigation does not expose those PXE admission controls. Both fields
@@ -173,7 +173,7 @@ mount lifecycle and protected credentials; S3 uses the normal encrypted
 credential store and object repository adapter. The PXE answer never contains
 a URL, credential reference or secret.
 
-PXE is only a boot transport. After Live starts, storage access and restoration are performed by the Client itself. The single schema-v1 shared `DeploymentJob` path runs through the persistent Client/Server runtime and uses its authenticated TLS control channel and durable deployment journal for job state and progress. The Client also retains its local operation records. There is no legacy schema-v2 answer executor or HTTP restore-report protocol.
+PXE is only a boot transport. After Live starts, storage access and restoration are performed by the Client itself. The single schema-v1 shared `DeploymentJob` path runs through the persistent Client/Server runtime and uses its plain TCP control channel and durable deployment journal for job state and progress. The Client also retains its local operation records. There is no legacy schema-v2 answer executor or HTTP restore-report protocol.
 
 ## Provider support status
 
@@ -208,7 +208,7 @@ image-set download path. The PXE Server never accesses these repositories.
 - [x] Clear stale answer files and handoff scripts when a new PXE session starts.
 - [x] Keep answer files reusable; explicit revocation and stale-session cleanup remain available. Successful deployment-job cancellation revokes its published answer.
 - [x] Connect the normal SSHFS, NFS, SMB/CIFS and S3 repository managers to the shared whole-disk restore engine.
-- [x] Use the operation-scoped symmetric passphrase handoff for encrypted Client restores over the authenticated TLS control session; keep the answer and PXE HTTP transport secret-free.
+- [x] Use the operation-scoped symmetric passphrase handoff for encrypted Client restores over the plain TCP control connection; keep the answer and PXE HTTP transport secret-free.
 - [x] Apply age symmetric passphrase encryption/decryption across disk, partition, LVM, Stratis and Btrfs image paths. Recipient inventories and identity-file encryption are not supported.
 - [x] Implement exact whole-disk target resolution, pre-write revalidation and
       execution through the existing verified whole-disk restore engine.
@@ -216,4 +216,4 @@ image-set download path. The PXE Server never accesses these repositories.
 - [x] Use the operator-selected HTTP trust assumption; no cryptographic integrity mechanism is provided.
 - [ ] Run the automated tests and add coverage for tampered answers, repository errors, ambiguous targets, target swaps and interrupted restore. BIOS/UEFI boot, Caddy on real networks and physical restore are mandatory maintainer-run release acceptance, separate from software completion gates.
 
-PXE and ISO clients use the same persistent `DeploymentJob` execution model. Each Client reports READY, progress and terminal status through its authenticated TLS control session; the Server records events in the deployment journal and the Client records its local result. No legacy schema-v2 answer adapter, HTTP restore-report path, age recipient inventory or locally provisioned age identity is retained. Automated Project validation and CodeQL gate software changes, but they do not establish physical PXE boot or restore behavior. BIOS/UEFI PXE boot, DHCP behavior, repository access and destructive restore on disposable targets remain mandatory maintainer-run release acceptance; record them in [MAINTAINER-ACCEPTANCE.md](MAINTAINER-ACCEPTANCE.md).
+PXE and ISO clients use the same persistent `DeploymentJob` execution model. Each Client reports READY, progress and terminal status through its plain TCP control connection; the Server records events in the deployment journal and the Client records its local result. No legacy schema-v2 answer adapter, HTTP restore-report path, age recipient inventory or locally provisioned age identity is retained. Automated Project validation and CodeQL gate software changes, but they do not establish physical PXE boot or restore behavior. BIOS/UEFI PXE boot, DHCP behavior, repository access and destructive restore on disposable targets remain mandatory maintainer-run release acceptance; record them in [MAINTAINER-ACCEPTANCE.md](MAINTAINER-ACCEPTANCE.md).
