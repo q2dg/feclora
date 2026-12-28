@@ -45,6 +45,20 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             "source_size_bytes": 1000, "logical_sector_size": 512,
         })
 
+
+    def _pxe_interactive_job(self):
+        from feclora.deployment.job import DeploymentJob
+        return DeploymentJob.from_dict({
+            "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
+            "image_id": "golden-image", "target_type": "disk",
+            "authorized_clients": [], "network_interface": "auto",
+            "transport": "unicast", "start_policy": "manual",
+            "repository_id": "primary", "confirm_destructive": True,
+            "boot_method": "pxe", "admission_mode": "interactive",
+            "max_clients": 4, "max_duration_seconds": 120,
+            "source_size_bytes": None, "logical_sector_size": None,
+        })
+
     def test_unattended_pxe_selects_the_only_compatible_internal_disk(self):
         job = self._pxe_unattended_job()
         internal = {
@@ -223,6 +237,77 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             self.assertEqual(join_options["source_address"], "192.0.2.20")
             self.assertEqual(join_options["network_interface"], "enp1s0")
             self.assertEqual(join_options["port"], 9555)
+
+
+    def test_interactive_pxe_client_uses_handoff_identity_port_and_reports_ready_after_approval(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "client-cache"
+            request_path = root / (JOB_ID + ".request.json")
+            request = {
+                "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
+                "port": 9555, "device_path": DEVICE,
+                "confirmation": f"ERASE {DEVICE}", "compression": "none",
+                "network_interface": "enp1s0", "source_address": "192.0.2.20",
+                "image_encrypt": False, "pxe_interactive": True,
+                "client_mac": "52:54:00:12:34:56",
+            }
+            request_path.write_text(json.dumps(request), encoding="utf-8")
+            request_path.chmod(0o600)
+            service = ClientDeploymentService(JOB_ID)
+            service.request_path = request_path
+            service.status_path = root / (JOB_ID + ".status.json")
+            service.lock_path = root / (JOB_ID + ".lock")
+            real_path = Path
+            real_lstat = os.lstat
+            real_stat = os.stat
+            block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
+            join_args = {}
+            phases = []
+            original_set_status = service._set_status
+
+            def fake_join(host, port, **kwargs):
+                join_args.update(host=host, port=port, **kwargs)
+                approval = kwargs["prepare_local_target"](self._pxe_interactive_job())
+                self.assertEqual(approval.device_path, DEVICE)
+                return self._pxe_interactive_job(), True, "Client reached READY"
+
+            def capture_status(phase, **kwargs):
+                phases.append(phase)
+                original_set_status(phase, **kwargs)
+
+            def resolve_path(value):
+                return cache if os.fspath(value) == "/var/lib/feclora/client-cache" else real_path(value)
+
+            def fake_lstat(path):
+                if os.fspath(path) == str(cache):
+                    return SimpleNamespace(st_mode=stat.S_IFDIR | 0o700, st_uid=0)
+                return real_lstat(path)
+
+            service._set_status = capture_status
+            with mock.patch.object(service, "_acquire_lock"), \\
+                 mock.patch("feclora.deployment.service.recover_stale_runtime_artifacts"), \\
+                 mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \\
+                 mock.patch("feclora.deployment.client_service._ensure_directory"), \\
+                 mock.patch("feclora.deployment.client_service.Path", side_effect=resolve_path), \\
+                 mock.patch("feclora.deployment.client_service._read_private_json", return_value=request), \\
+                 mock.patch("feclora.deployment.client_service._write_private_json", side_effect=lambda path, value: real_path(path).write_text(json.dumps(value), encoding="utf-8")), \\
+                 mock.patch("feclora.deployment.client_service.load_client_runtime_config", side_effect=AssertionError("PXE must use the boot handoff identity")), \\
+                 mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat), \\
+                 mock.patch.object(ClientDeploymentService, "_find_device", return_value={
+                     "type": "disk", "path": DEVICE, "model": "PXE target", "size_bytes": 1024,
+                 }), \\
+                 mock.patch("feclora.deployment.client_service.check_capture_source_safe"), \\
+                 mock.patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=[SimpleNamespace(address="192.0.2.20")]), \\
+                 mock.patch("feclora.deployment.client_service.os.stat", side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == DEVICE else real_stat(path, *args, **kwargs)), \\
+                 mock.patch("feclora.deployment.client_service.join_deployment", side_effect=fake_join):
+                service.run()
+
+            self.assertEqual(join_args["host"], "192.0.2.10")
+            self.assertEqual(join_args["port"], 9555)
+            self.assertIn("ready", phases)
+            self.assertEqual(json.loads(service.status_path.read_text(encoding="utf-8"))["phase"], "completed")
+            self.assertFalse(request_path.exists())
 
     def test_unattended_shared_answer_request_resolves_bound_disk_and_uses_handoff_port(self):
         with tempfile.TemporaryDirectory() as directory:
