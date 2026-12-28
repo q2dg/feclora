@@ -3667,23 +3667,30 @@ msgstr ""
 msgid "pxe_client_session_phase"
 msgstr ""
 
+#. English source: Local partition to mount
 msgid "local_repo_mount_device"
 msgstr ""
 
+#. English source: Mount selected partition
 msgid "local_repo_mount"
 msgstr ""
 
+#. English source: Unmount selected repository
 msgid "local_repo_unmount"
 msgstr ""
 
+#. English source: No unmounted supported partitions
 msgid "local_repo_no_devices"
 msgstr ""
 
+#. English source: Select an unmounted supported partition first.
 msgid "local_repo_select_device"
 msgstr ""
 
+#. English source: Select a mounted local repository first.
 msgid "local_repo_select_repository"
 msgstr ""
 
+#. English source: Only a Feclora-managed local mount can be unmounted here.
 msgid "local_repo_managed_only"
 msgstr ""
