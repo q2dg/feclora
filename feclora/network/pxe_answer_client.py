@@ -574,7 +574,7 @@ def _start_shared_deployment_job(
     answer: dict[str, Any], *,
     request_directory: str | os.PathLike[str] = "/var/lib/feclora/client-jobs",
 ) -> str:
-    """Hand the shared answer to the authenticated persistent Client runtime."""
+    """Hand the shared answer to the persistent local Client runtime."""
     from feclora.deployment.runtime_config import load_client_runtime_config
 
     job_id = answer.get("job_id")
