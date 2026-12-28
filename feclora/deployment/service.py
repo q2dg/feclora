@@ -646,15 +646,21 @@ class DeploymentService:
                 self.control.run_remote_clone_job(
                     operation_log_path="/var/lib/feclora/operations.jsonl",
                 )
-            elif self.job.operation == "restore" and self.job.transport == "multicast":
+            elif self.job.operation == "restore" and self.job.transport in {"multicast", "auto"}:
                 udpcast = udpcast_config_for_job(
                     self.job, min_receivers=self.job.minimum_ready_clients,
                     network_interface=self.server_interface,
                 )
-                self.control.run_multicast_restore_job(
-                    self.repository_path, self.manifest_path,
-                    udpcast_config=udpcast,
-                )
+                if self.job.transport == "auto":
+                    self.control.run_auto_restore_job(
+                        self.repository_path, self.manifest_path,
+                        udpcast_config=udpcast,
+                    )
+                else:
+                    self.control.run_multicast_restore_job(
+                        self.repository_path, self.manifest_path,
+                        udpcast_config=udpcast,
+                    )
             elif self.job.operation == "restore":
                 self.control.run_unicast_restore_job(
                     self.repository_path, self.manifest_path,
