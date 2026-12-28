@@ -510,7 +510,11 @@ class ClientDeploymentService:
                     raise ClientJobServiceError("selected local device path is invalid")
                 if not isinstance(confirmation, str) or len(confirmation) > 512:
                     raise ClientJobServiceError("local target confirmation is invalid")
-                control_port = None
+                if control_port is not None and (
+                    isinstance(control_port, bool) or not isinstance(control_port, int)
+                    or not 1024 <= control_port <= 65535
+                ):
+                    raise ClientJobServiceError("interactive Client control port is invalid")
             if not isinstance(compression, str) or compression not in {"none", "gzip", "xz"}:
                 raise ClientJobServiceError("capture compression must be none, gzip or xz")
             if source_address is not None and network_interface is None:
