@@ -44,7 +44,7 @@ class DeploymentBundleTests(unittest.TestCase):
                 "sha256": hashlib.sha256(raw).hexdigest(),
             })
         self.manifest.write_text(json.dumps({
-            "schema_version": 2, "image_id": "fleet-image",
+            "schema_version": 1, "image_id": "fleet-image",
             "image_type": "disk", "source_size_bytes": 1024 * 1024,
             "logical_sector_size": 512, "partition_table": "gpt",
             "artifacts": artifacts,
