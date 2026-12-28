@@ -49,6 +49,8 @@ def build_shared_answer(
     transport: str = "unicast",
     max_clients: int | None = None,
     max_duration_seconds: int | None = None,
+    source_size_bytes: int | None = None,
+    logical_sector_size: int | None = None,
     job_id: str | None = None,
 ) -> str:
     """Build the shared unattended answer; PXE clients are admitted dynamically."""
@@ -61,6 +63,9 @@ def build_shared_answer(
             raise AnswerGenerationError("PXE answers do not accept a client MAC allowlist")
         if max_clients is None and max_duration_seconds is None:
             raise AnswerGenerationError("PXE admission requires a client limit, a time limit, or both")
+        if (isinstance(source_size_bytes, bool) or not isinstance(source_size_bytes, int) or source_size_bytes <= 0
+                or isinstance(logical_sector_size, bool) or logical_sector_size not in {512, 4096}):
+            raise AnswerGenerationError("PXE answer requires source size and logical sector size from the image manifest")
         admission_mode = "unattended"
         interface = "auto"
     else:
@@ -89,6 +94,8 @@ def build_shared_answer(
             "admission_mode": admission_mode,
             "max_clients": max_clients,
             "max_duration_seconds": max_duration_seconds,
+            "source_size_bytes": source_size_bytes,
+            "logical_sector_size": logical_sector_size,
         })
     if bindings:
         payload["target_bindings"] = bindings
@@ -140,6 +147,10 @@ def main() -> int:
                         help="PXE admission cap; optional when a time limit is set")
     parser.add_argument("--max-duration-seconds", type=int,
                         help="PXE admission window in seconds; optional when a client cap is set")
+    parser.add_argument("--source-size-bytes", type=int,
+                        help="PXE image source size from its manifest")
+    parser.add_argument("--logical-sector-size", type=int, choices=(512, 4096),
+                        help="PXE image logical sector size from its manifest")
     parser.add_argument("--network-interface", default="enp2s0",
                         help="Server/Live interface for ISO or USB boot (default: enp2s0)")
     parser.add_argument("--boot-method", choices=("iso", "pxe"), default="iso")
@@ -154,6 +165,7 @@ def main() -> int:
             boot_method=args.boot_method, target_type=args.target_type,
             transport=args.transport,
             max_clients=args.max_clients, max_duration_seconds=args.max_duration_seconds,
+            source_size_bytes=args.source_size_bytes, logical_sector_size=args.logical_sector_size,
         )
         write_shared_answer(document, args.output)
     except (AnswerGenerationError, OSError) as exc:
@@ -165,6 +177,8 @@ def main() -> int:
         "admission_mode": job.get("admission_mode", "cohort"),
         "max_clients": job.get("max_clients"),
         "max_duration_seconds": job.get("max_duration_seconds"),
+        "source_size_bytes": job.get("source_size_bytes"),
+        "logical_sector_size": job.get("logical_sector_size"),
         "transport": job["transport"], "boot_method": args.boot_method,
     }, sort_keys=True, indent=2))
     return 0
