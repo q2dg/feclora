@@ -150,6 +150,7 @@ class DeploymentControlServer:
         self._sessions: dict[str, Any] = {}
         self._target_devices: dict[str, str] = {}
         self._client_image_encryption: dict[str, bool] = {}
+        self._client_multicast_capability: dict[str, bool] = {}
         self._progress: dict[str, dict[str, Any]] = {}
         self._progress_event_sink = progress_event_sink
         self._last_persisted_progress: dict[str, dict[str, Any]] = {}
@@ -504,7 +505,7 @@ class DeploymentControlServer:
                 "type": "job", "job": self.coordinator.job.to_dict(),
             })
             ready = receive_control_message(connection, expected_type="ready")
-            expected_fields = {"type", "job_id", "target_description", "locally_authorized"}
+            expected_fields = {"type", "job_id", "target_description", "locally_authorized", "multicast_capable"}
             if self.coordinator.job.operation == "clone":
                 expected_fields.add("target_device")
             if set(ready) != expected_fields:
@@ -513,6 +514,9 @@ class DeploymentControlServer:
             target_device = ready.get("target_device")
             if (ready["job_id"] != self.coordinator.job.job_id
                     or ready["locally_authorized"] is not True
+                    or not isinstance(ready["multicast_capable"], bool)
+                    or (self.coordinator.job.transport == "multicast"
+                        and ready["multicast_capable"] is not True)
                     or not isinstance(description, str) or not description
                     or len(description) > 256 or "/dev/" in description or any(ord(c) < 32 for c in description)):
                 raise DeploymentControlError("client has not supplied valid local target authorization")
@@ -528,6 +532,7 @@ class DeploymentControlServer:
                 self._pending_sockets.discard(connection)
                 self._sessions[mac] = connection
                 self._client_image_encryption[mac] = image_encrypt
+                self._client_multicast_capability[mac] = ready["multicast_capable"]
                 if target_device is not None:
                     self._target_devices[mac] = target_device
                 self.coordinator.mark_ready(mac)
@@ -546,6 +551,7 @@ class DeploymentControlServer:
                 if registered_mac is not None and self._sessions.get(registered_mac) is connection:
                     self._sessions.pop(registered_mac, None)
                     self._client_image_encryption.pop(registered_mac, None)
+                    self._client_multicast_capability.pop(registered_mac, None)
                     self._target_devices.pop(registered_mac, None)
             if registered_mac is not None:
                 try:
@@ -1467,6 +1473,7 @@ def join_deployment(
         ready_message = {
             "type": "ready", "job_id": job.job_id,
             "target_description": description, "locally_authorized": True,
+            "multicast_capable": bool(multicast_receive_interface),
         }
         if job.operation == "clone":
             ready_message["target_device"] = device_path
