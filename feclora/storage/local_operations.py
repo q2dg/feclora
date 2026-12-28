@@ -100,7 +100,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
         "clone_disk": {"source", "target", "confirmation"},
         "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
-        "extract_partition_image": {"image_id", "selector", "repository_id", "decrypt_passphrase"},
+        "extract_partition_image": {"image_id", "selector", "repository_id", "image_url", "decrypt_passphrase"},
         "build_recovery_iso": {"base_iso_path", "image_id", "target_wwn", "target_serial", "confirm_build", "repository_id"},
         "build_deployment_bundle": {"base_iso_path", "image_id", "deployment_job", "bundle_name", "repository_id"},
     }
@@ -108,7 +108,7 @@ def validate_definition(value: Any) -> dict[str, Any]:
         raise LocalOperationError("unsupported local storage operation")
     allowed = fields[action]
     accepted = (allowed, allowed - {"repository_id"}, allowed - {"image_url"}, allowed - {"repository_id", "image_url"})
-    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}:
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image"}:
         accepted = tuple(item for item in accepted if not {"repository_id", "image_url"}.issubset(item))
         if "image_url" in params:
             url = params["image_url"]
