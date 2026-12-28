@@ -180,11 +180,11 @@ class DeploymentJob:
                     raise JobValidationError(f"{label} must be a positive integer or null")
             if max_clients is None and max_duration_seconds is None:
                 raise JobValidationError("PXE admission requires a client limit, a time limit, or both")
-            if admission_mode == "unattended":
-                 if (isinstance(source_size_bytes, bool) or not isinstance(source_size_bytes, int) or source_size_bytes <= 0
+            if admission_mode == "unattended" and (source_size_bytes is not None or logical_sector_size is not None):
+                if (isinstance(source_size_bytes, bool) or not isinstance(source_size_bytes, int) or source_size_bytes <= 0
                         or isinstance(logical_sector_size, bool) or logical_sector_size not in {512, 4096}):
-                    raise JobValidationError("unattended PXE jobs require verified source_size_bytes and logical_sector_size")
-            elif source_size_bytes is not None or logical_sector_size is not None:
+                    raise JobValidationError("unattended PXE source geometry must contain a positive size and supported logical sector size")
+            elif admission_mode != "unattended" and (source_size_bytes is not None or logical_sector_size is not None):
                 raise JobValidationError("source geometry is valid only for unattended PXE jobs")
             expected_policy = "automatic" if admission_mode == "unattended" else "manual"
             if payload.get("start_policy") != expected_policy:
