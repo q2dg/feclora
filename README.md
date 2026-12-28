@@ -28,9 +28,10 @@ See [build and validation](docs/BUILD.md) for the supported Fedora baseline and 
   destination independently and bounds concurrent transfers. Real multi-host
   throughput and disposable-media acceptance remain operator validation.
 - Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
-- Boot the same Live environment through PXE; unattended schema-v2 restore
-  supports whole disks and existing partitions through the same shared
-  DeploymentJob, using WWN/serial or parent-disk identity plus PARTUUID.
+- Boot the same Live environment through PXE. Shared schema-v2 unattended
+  restore supports whole disks and existing partitions for ordinary Live
+  Clients; unattended PXE currently supports whole disks only and selects a
+  compatible internal disk per Client.
 - Capture Btrfs subvolume streams with full or incremental `btrfs send`,
   optional gzip/xz/zstd/lz4 compression.
 - Optional image encryption uses age symmetric passphrases only. Recipient
