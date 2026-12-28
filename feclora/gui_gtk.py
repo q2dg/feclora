@@ -1591,7 +1591,8 @@ class FecloraGTK:
         except (OSError, ValueError) as error:
             self.pxe_answer_result.set_text(self.tr("pxe_answer_publish_error") + str(error))
             return
-        request["job_id"] = job_id
+        if source != "image_url":
+            request["job_id"] = job_id
         self.pxe_answer_result.set_text(self.tr("pxe_answer_publish_wait"))
         self._pxe_answer_action_generation = getattr(self, "_pxe_answer_action_generation", 0) + 1
         request_generation = self._pxe_answer_action_generation
