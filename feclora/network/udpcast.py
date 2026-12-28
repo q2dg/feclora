@@ -264,7 +264,7 @@ def send_multicast_artifact(
         and bool(config.interface)
     ):
         interface_matches = True
-    if job.transport != "multicast" or not interface_matches:
+    if job.transport not in {"multicast", "auto"} or not interface_matches:
         raise UDPcastError("UDPcast configuration does not match the deployment job interface")
     if job.multicast_group != config.data_group or job.multicast_port != config.portbase:
         raise UDPcastError("UDPcast group/port do not match the deployment job")
