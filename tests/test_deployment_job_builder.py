@@ -126,5 +126,17 @@ class DeploymentJobBuilderTests(unittest.TestCase):
         self.assertEqual(payload["multicast_port"], again["multicast_port"])
 
 
+    def test_automatic_restore_allocates_multicast_settings_for_negotiation(self):
+        payload = build_job_definition(
+            operation="restore", target_type="disk", transport="auto",
+            authorized_clients=f"{CLIENT},52:54:00:12:34:57",
+            image_id="golden",
+        )
+        self.assertEqual(payload["transport"], "auto")
+        self.assertTrue(payload["multicast_group"].startswith("239."))
+        self.assertEqual(payload["multicast_port"] % 2, 0)
+        self.assertEqual(DeploymentJob.from_dict(payload).transport, "auto")
+
+
 if __name__ == "__main__":
     unittest.main()
