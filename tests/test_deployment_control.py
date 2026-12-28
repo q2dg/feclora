@@ -1523,6 +1523,42 @@ class AutomaticTransportNegotiationTests(unittest.TestCase):
         self.assertTrue(result[1])
 
 
+    def test_client_reports_negative_probe_and_remains_ready_for_unicast_start(self):
+        job = make_job(
+            transport="auto", multicast_group="239.192.12.20", multicast_port=12000,
+        )
+        connection = FakeSocket()
+        messages = [
+            {"type": "job", "job": job.to_dict()},
+            {"type": "multicast_probe", "job_id": JOB_ID,
+             "group": job.multicast_group, "port": 12002, "nonce": "a" * 48},
+            {"type": "start", "job_id": JOB_ID, "operation": "restore",
+             "image_id": "golden-image", "transport": "unicast"},
+        ]
+        sent = []
+        executed = []
+        with (
+            patch("feclora.deployment.control.connect_tcp", return_value=connection),
+            patch("feclora.deployment.control.receive_control_message", side_effect=messages),
+            patch("feclora.deployment.control.send_control_message", side_effect=lambda _sock, message: sent.append(message)),
+        ):
+            result = join_deployment(
+                "192.0.2.1", 9000, mac_address=MAC, job_id=JOB_ID,
+                prepare_local_target=lambda _job: LocalTargetApproval(
+                    "/dev/sda", "approved disk", "ERASE /dev/sda",
+                ),
+                execute_job=lambda selected, _connection, _approval: (
+                    executed.append(selected.transport) or True, "ok",
+                ),
+            )
+        self.assertEqual(executed, ["unicast"])
+        self.assertEqual(result[0].transport, "unicast")
+        self.assertTrue(any(message.get("type") == "multicast_listening"
+                            and message.get("ready") is False for message in sent))
+        self.assertTrue(any(message.get("type") == "multicast_received"
+                            and message.get("received") is False for message in sent))
+
+
     def test_all_capable_clients_attempt_multicast_probe(self):
         second = "52:54:00:12:34:57"
         server = self._server([MAC, second], [True, True])
