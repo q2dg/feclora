@@ -24,14 +24,15 @@ class PXEImageSidecarTests(unittest.TestCase):
 
     def manifest(self, image_id="fedora"):
         return json.dumps({
-            "schema_version": 1, "image_id": image_id, "image_type": "partition",
-            "source_size_bytes": 1, "logical_sector_size": 512,
+            "schema_version": 1, "image_id": image_id, "image_type": "disk",
+            "source_size_bytes": 512, "logical_sector_size": 512,
             "partition_table": "none",
-            "artifacts": [{
-                "filename": "fedora.raw", "role": "partition-image",
-                "format": "raw", "compression": "none", "size_bytes": 1,
-                "sha256": "0" * 64, "partition_id": "p1",
-            }],
+            "artifacts": [
+                {"filename": "fedora.ptable", "role": "partition-table", "format": "raw",
+                 "compression": "none", "size_bytes": 1, "sha256": "0" * 64},
+                {"filename": "fedora.raw", "role": "disk-image", "format": "raw",
+                 "compression": "none", "size_bytes": 512, "sha256": "0" * 64},
+            ],
         }, sort_keys=True, separators=(",", ":")).encode()
 
     def sidecar(self, manifest):
