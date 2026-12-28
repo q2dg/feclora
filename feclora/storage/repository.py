@@ -140,7 +140,7 @@ class RemoteRepository:
         if self.provider in {"webdav", "webdavs"}:
             scheme = "https" if self.provider == "webdavs" else "http"
             source = f"{scheme}://{self.host}{self.remote_path}"
-            options += ["uid=0", "gid=0", "file_mode=0600", "dir_mode=0700", "conf=/dev/null", f"secrets={self.credential_file}"]
+            options += ["uid=0", "gid=0", "file_mode=0600", "dir_mode=0700", f"secrets={self.credential_file}"]
             return [exe("mount"), "-t", "davfs", "-o", ",".join(options), source, self.mountpoint]
         raise RepositoryError(f"unsupported repository provider: {self.provider}")
 
