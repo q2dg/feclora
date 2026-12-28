@@ -2587,6 +2587,7 @@ GTK_MESSAGES = {
         "pxe_answer_revoke_id_required": "Enter the UUID of the answer to revoke.",
         "pxe_answer_revoking": "Revoking PXE answer and iPXE script…",
         "pxe_answer_size_invalid": "The file must be between 1 byte and 64 KiB.",
+        "pxe_answer_image_manifest_url_required": "Enter a valid HTTP(S) URL ending in <image_id>.manifest.json.",
         "pxe_answer_url_and_job_required": "Specify an HTTP/HTTPS URL and job UUID.",
         "pxe_answers_description": "Validate, publish and revoke installation answers",
         "pxe_description": "Define and validate the network profile before starting services",
