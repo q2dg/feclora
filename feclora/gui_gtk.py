@@ -353,12 +353,12 @@ class FecloraGTK:
             return False
         if "error" in handoff:
             self.toast_overlay.add_toast(Adw.Toast.new(
-                "Interactive PXE handoff is invalid: " + str(handoff["error"])
+                self.tr("pxe_handoff_invalid_prefix").format(error=handoff["error"])
             ))
             return False
         if self._pxe_handoff_wait_attempts == 0:
             self.toast_overlay.add_toast(Adw.Toast.new(
-                "PXE deployment detected. Waiting for the secure boot handoff…"
+                self.tr("pxe_waiting_marker")
             ))
         self.api.submit(
             "pxe_client_enrollment_status", {},
@@ -374,14 +374,14 @@ class FecloraGTK:
             if self._pxe_handoff_wait_attempts <= 30:
                 GLib.timeout_add_seconds(1, self._begin_interactive_pxe_enrollment)
                 return
-            self._show_error(RuntimeError("The interactive PXE handoff marker was not published by the Live boot service"))
+            self._show_error(RuntimeError(self.tr("pxe_handoff_marker_missing")))
             return
         if status.get("job_id") != handoff["job_id"]:
-            self._show_error(RuntimeError("The published PXE handoff does not match this booted job"))
+            self._show_error(RuntimeError(self.tr("pxe_handoff_job_mismatch")))
             return
         if not status.get("pending"):
             self.toast_overlay.add_toast(Adw.Toast.new(
-                "PXE Client job is already terminal: " + str(status.get("phase", "unknown"))
+                self.tr("pxe_handoff_terminal").format(phase=status.get("phase", "unknown"))
             ))
             return
         handoff.update({
@@ -405,7 +405,7 @@ class FecloraGTK:
                 or job.get("admission_mode") != "interactive"
                 or job.get("operation") != "restore"
                 or job.get("target_type") not in {"disk", "partition"}):
-            self._show_error(RuntimeError("Server returned an unsupported or mismatched PXE deployment job"))
+            self._show_error(RuntimeError(self.tr("pxe_inspection_invalid")))
             return
         collected: dict[str, Any] = {}
         def accept_inventory(value: Any) -> None:
@@ -427,11 +427,11 @@ class FecloraGTK:
             ]
             if not devices:
                 self._show_error(RuntimeError(
-                    "No local " + str(job["target_type"]) + " target is available for this PXE job"
+                    self.tr("pxe_no_local_target_prefix").format(target_type=job["target_type"])
                 ))
                 return
             if not interfaces:
-                self._show_error(RuntimeError("No configured IPv4 interface is available for the PXE control session"))
+                self._show_error(RuntimeError(self.tr("pxe_no_control_interface")))
                 return
             self._show_interactive_pxe_enrollment_dialog(handoff, job, devices, interfaces)
         self.api.submit("inventory", on_success=accept_inventory, on_error=self._show_error)
@@ -468,29 +468,29 @@ class FecloraGTK:
         device_picker = Gtk.DropDown.new_from_strings(device_labels)
         interface_picker = Gtk.DropDown.new_from_strings(interface_labels)
         confirmation = Gtk.Entry()
-        confirmation.set_placeholder_text(f"Type {verb} /dev/… to approve the selected local target")
+        confirmation.set_placeholder_text(self.tr("pxe_target_approval_placeholder").format(verb=verb))
         grid = Gtk.Grid(column_spacing=12, row_spacing=10)
-        grid.attach(Gtk.Label(label="Local target", xalign=0), 0, 0, 1, 1)
+        grid.attach(Gtk.Label(label=self.tr("pxe_local_target"), xalign=0), 0, 0, 1, 1)
         grid.attach(device_picker, 1, 0, 1, 1)
-        grid.attach(Gtk.Label(label="Control network", xalign=0), 0, 1, 1, 1)
+        grid.attach(Gtk.Label(label=self.tr("pxe_control_network"), xalign=0), 0, 1, 1, 1)
         grid.attach(interface_picker, 1, 1, 1, 1)
-        grid.attach(Gtk.Label(label="Typed approval", xalign=0), 0, 2, 1, 1)
+        grid.attach(Gtk.Label(label=self.tr("pxe_typed_approval"), xalign=0), 0, 2, 1, 1)
         grid.attach(confirmation, 1, 2, 1, 1)
         warning = Gtk.Label(
-            label="The Client will report READY only after it rechecks the selected device. "
-                  "The Server must separately arm the job before any write begins.",
+            label=self.tr("pxe_ready_warning"),
             xalign=0, wrap=True,
         )
         warning.add_css_class("dim-label")
         grid.attach(warning, 0, 3, 2, 1)
         dialog = Adw.MessageDialog.new(
-            self.window, "Join interactive PXE deployment",
-            f"Job {handoff['job_id']} · {operation} · {job['target_type']}. "
-            "Select the local device and network path, then approve the exact target.",
+            self.window, self.tr("pxe_enrollment_heading"),
+            self.tr("pxe_enrollment_description").format(
+                job_id=handoff["job_id"], operation=operation, target_type=job["target_type"],
+            ),
         )
         dialog.set_extra_child(grid)
-        dialog.add_response("cancel", "Not now")
-        dialog.add_response("join", "Join deployment")
+        dialog.add_response("cancel", self.tr("pxe_not_now"))
+        dialog.add_response("join", self.tr("pxe_join_deployment"))
         dialog.set_response_appearance("join", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("cancel")
         dialog.set_response_enabled("join", False)
@@ -506,7 +506,7 @@ class FecloraGTK:
             device_index = device_picker.get_selected()
             interface_index = interface_picker.get_selected()
             if device_index >= len(devices) or interface_index >= len(interfaces):
-                self._show_error(RuntimeError("PXE target or network selection is no longer valid"))
+                self._show_error(RuntimeError(self.tr("pxe_target_selection_invalid")))
                 return
             device = devices[device_index]
             interface = interfaces[interface_index]
@@ -520,8 +520,7 @@ class FecloraGTK:
                     "source_address": interface["address"],
                 },
                 on_success=lambda status: self.toast_overlay.add_toast(Adw.Toast.new(
-                    "PXE Client session: " + str(status.get("phase", "connecting"))
-                    + ". Waiting for the Server operator to arm the job."
+                    self.tr("pxe_client_session_phase").format(phase=status.get("phase", "connecting"))
                 )),
                 on_error=self._show_error,
             )
