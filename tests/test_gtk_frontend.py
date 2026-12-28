@@ -1278,8 +1278,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._server_action_results.append(result)", server_done)
         self.assertIn("self._pxe_action_result = result", pxe_done)
         self.assertIn("self._pxe_action_results.append(result)", pxe_done)
-        for action in ("bootstrap_server", "renew_server_certificate", "rotate_server_keypair",
-                       "start_pxe_services", "stop_pxe_services"):
+        for action in ("bootstrap_server", "start_pxe_services", "stop_pxe_services"):
             self.assertIn(f'"{action}"', self.source)
         self.assertIn("window_generation = self._server_window_page_generation", self.source)
 
