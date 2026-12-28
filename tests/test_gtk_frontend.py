@@ -1595,6 +1595,32 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn('expected = "disk" if target_type == "disk" else "part"', targets)
         self.assertIn('target_type not in {"disk", "partition"}', targets)
 
+    def test_local_restore_form_accepts_coordinator_downloaded_http_sources(self):
+        self.assertIn("self.capture_image_url = Gtk.Entry()", self.source)
+        self.assertIn('self.capture_image_url_row.set_visible(is_restore and not is_proportional)', self.source)
+        changed = ast.get_source_segment(self.source, self.methods["_capture_image_url_changed"])
+        self.assertIn('self.capture_image_id_label.set_visible', changed)
+        submit = ast.get_source_segment(self.source, self.methods["_start_disk_capture"])
+        self.assertIn('params["image_url"] = image_url', submit)
+        self.assertIn('if not image_url and repository_index', submit)
+
+    def test_url_partition_extraction_keeps_source_and_destination_separate(self):
+        self.assertIn("self.image_extract_url = Gtk.Entry()", self.source)
+        self.assertIn("self.image_extract_image_id = Gtk.Entry()", self.source)
+        self.assertIn("self.image_extract_selector = Gtk.Entry()", self.source)
+        extract = ast.get_source_segment(self.source, self.methods["_extract_selected_partition"])
+        self.assertIn('params["image_url"] = image_url', extract)
+        self.assertIn('params["repository_id"] = repository_id', extract)
+
+    def test_images_page_exposes_webdav_credential_and_repository_lifecycle(self):
+        for token in (
+            '"kind": "webdav"', '"add_remote_repository"', '"update_remote_repository"',
+            '"mount_remote_repository"', '"unmount_remote_repository"',
+            '"check_remote_repository"', '"remove_remote_repository"',
+        ):
+            self.assertIn(token, self.source)
+        self.assertIn('self.webdav_provider = Gtk.DropDown.new_from_strings(["WebDAV (HTTP)", "WebDAVS (HTTPS)"])', self.source)
+
     def test_remote_restore_form_exposes_unicast_and_multicast_without_manual_group_fields(self):
         self.assertIn('add_form_dropdown("transport"', self.source)
         self.assertIn('"transport": ("unicast", "multicast")', self.source)
