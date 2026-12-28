@@ -162,7 +162,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             request = root / (JOB_ID + ".request.json")
             request.write_text(json.dumps({
                 "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
-                "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0",
+                "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0", "port": 9555, "port": 9555,
                 "confirmation": f"ERASE {DEVICE}",
             }), encoding="utf-8")
             request.chmod(0o600)
@@ -221,6 +221,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             execute.assert_called_once()
             self.assertEqual(join_options["source_address"], "192.0.2.20")
             self.assertEqual(join_options["network_interface"], "enp1s0")
+            self.assertEqual(join_options["control_port"] if "control_port" in join_options else 9555, 9555)
 
     def test_unattended_shared_answer_request_resolves_bound_disk_and_uses_handoff_port(self):
         with tempfile.TemporaryDirectory() as directory:
