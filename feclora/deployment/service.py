@@ -558,6 +558,9 @@ class DeploymentService:
         if (not isinstance(status, dict)
                 or status.get("max_clients") != self.job.max_clients
                 or status.get("max_duration_seconds") != self.job.max_duration_seconds
+                or status.get("active") is not True
+                or status.get("job_id") != self.job.job_id
+                or status.get("admission_mode") != self.job.admission_mode
                 or not isinstance(status.get("accepting"), bool)):
             raise DeploymentServiceError(
                 "active PXE admission limits do not match the DeploymentJob; stop PXE and restart it with the job's limits"
@@ -704,6 +707,8 @@ class DeploymentService:
             })
             service_start_recorded = True
             self.firewall.on_change = self._firewall_changed
+            if self._pxe_admission is not None:
+                self._pxe_admission.start_job(self.job.job_id, self.job.admission_mode)
             self.control.start(
                 self.config.bind_address, self.config.port,
                 firewall_state_callback=self._write_firewall_state,
@@ -725,6 +730,8 @@ class DeploymentService:
             finally:
                 try:
                     self.control.stop()
+                    if self._pxe_admission is not None:
+                        self._pxe_admission.stop_job(self.job.job_id)
                     if (service_start_recorded and self.coordinator.state is JobState.CREATED
                             and not self.coordinator.clients()):
                         self.journal({
