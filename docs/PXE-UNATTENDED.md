@@ -13,9 +13,13 @@ correct path from the coordinator's current state:
 
 - No active deployment: chain to the ordinary interactive Feclora Live boot.
 - Active interactive deployment: record the client's MAC in the admission
-  ledger, then boot the normal Live interface. The current handoff does not yet
-  pass the job ID or coordinator endpoint to the Live Client, so it does not
-  automatically establish the persistent control session or register READY.
+  ledger, then boot Live with the job UUID, coordinator address/port and client
+  MAC in the kernel handoff. The Live boot service publishes that context in a
+  root-owned volatile marker. GTK waits for the marker, inspects the matching
+  Server job, and asks the operator to select a local disk or partition, choose
+  the control interface/address, and type the exact `ERASE /dev/...` approval.
+  The persistent Client service revalidates the device and job identity before
+  it reports READY. The Server still requires its separate manual ARM action.
 - Active unattended deployment: admit the client and chain to the shared
   answer's job-specific boot script; the client downloads the same answer as
   every other member of the cohort.
@@ -65,14 +69,17 @@ loaded into RAM.
 ## Interactive PXE mode
 
 Interactive PXE jobs use `admission_mode: "interactive"` and
-`start_policy: "manual"`. The admission endpoint records each booting client's
-MAC and starts the normal Live interface, but the current interactive kernel
-handoff carries only `feclora.pxe_mode=interactive`. It does not carry the
-active job ID or coordinator address/port, and the Live client therefore does
-not automatically join the persistent control session or become READY.
-Admission-ledger membership alone is not a joined Client. Completing this
-interactive handoff is still required before the coordinator can review the
-full cohort and arm the job. No restore starts automatically in this mode.
+`start_policy: "manual"`. The boot script carries the active job UUID,
+coordinator endpoint and admitted client MAC into the Live kernel command line.
+The Live boot service validates those fields and publishes a private marker;
+GTK waits for that marker before inspecting the Server job. The operator then
+selects a local disk or partition and a network interface/address, and enters
+the exact `ERASE /dev/...` confirmation. The Client service connects to the
+coordinator, rechecks the selected block device and job identity, and reports
+READY only after local approval succeeds. Admission-ledger membership alone
+is not a joined Client. The Server must still perform its separate manual ARM
+action before any restore writes begin; interactive mode never arms or writes
+automatically.
 
 ## Network security
 
