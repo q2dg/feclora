@@ -1441,9 +1441,11 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
             raise APIError("image_url source requires exactly source, image_id and manifest_url")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         manifest_url = _text(params, "manifest_url", maximum=4096)
-        from feclora.network.pxe_image_source import load_pxe_image_sidecar
+        from feclora.network.pxe_image_source import load_pxe_image_sidecar_details
         try:
-            validated_sidecar_job = load_pxe_image_sidecar(manifest_url, image_id)
+            validated_sidecar_job, sidecar_manifest_sha256 = load_pxe_image_sidecar_details(
+                manifest_url, image_id,
+            )
         except Exception as exc:
             raise APIError(f"same-origin PXE image answer discovery failed: {exc}") from exc
         job_id = _text(validated_sidecar_job, "job_id", maximum=36)
@@ -1462,6 +1464,24 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
     except PXEAnswerError as exc:
         raise APIError(f"PXE answer validation failed: {exc}") from exc
     if validated_answer.get("boot_method") == "pxe":
+        if params.get("source") == "image_url":
+            repository_params = {
+                "repository_id": validated_answer.get("repository_id"),
+            }
+            with _operation_repository_context(
+                repository_params, write=False, image_id=validated_answer.get("image_id"),
+            ) as image_repository:
+                repository_manifest_path = _image_manifest(
+                    validated_answer.get("image_id"), image_repository,
+                )
+                try:
+                    repository_manifest_bytes = repository_manifest_path.read_bytes()
+                except OSError as exc:
+                    raise APIError("cannot read the selected repository image manifest") from exc
+            if hashlib.sha256(repository_manifest_bytes).hexdigest() != sidecar_manifest_sha256:
+                raise APIError(
+                    "PXE sidecar manifest does not exactly match the selected repository image manifest"
+                )
         images = _images(validated_answer.get("repository_id"))
         image = next((item for item in images if item.get("image_id") == validated_answer.get("image_id")), None)
         if image is None:
