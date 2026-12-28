@@ -62,7 +62,9 @@ ISO, and runs `livemedia-creator` with QEMU virtualization. The resulting
 absence of Plymouth from the shipped boot initramfs. The Live image starts the
 unprivileged GTK/Weston interface on tty1 after visible kernel/systemd messages.
 The independent root maintenance terminal remains on tty2. KMSCON is masked
-on tty1–tty6 so it cannot retain DRM while the appliance owns those VTs.
+on tty1 (owned by Weston) and tty3–tty63; tty2 is deliberately assigned to
+the root maintenance console. The getty, autovt and KMSCON instances on
+tty3–tty63 are masked so no secondary login prompt is exposed.
 
 Kickstart installs Fedora's official `weston`, `gtk4`, `libadwaita`,
 `python3-gobject` and `python3-cairo` packages directly. DNF resolves their
@@ -108,7 +110,9 @@ tty2 and service recovery.
 - [ ] The root terminal action opens the independent raw tty2 maintenance VT;
       exiting the shell returns to the interface on tty1. The tty2 root shell
       has no password prompt, so physical access must be restricted.
-- [ ] Fedora 45 KMSCON instances are masked on tty1–tty6.
+- [ ] Fedora 45 KMSCON is masked on tty1 and tty3–tty63; tty2 is the sole
+      enabled KMSCON maintenance console. No getty/autovt login is exposed on
+      tty3–tty63.
 - [ ] The UI reaches the fixed allowlisted helper through sudo; no general
       passwordless shell or unrestricted root command is available to
       `feclora`.
