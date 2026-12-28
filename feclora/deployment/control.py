@@ -382,7 +382,7 @@ class DeploymentControlServer:
         with self._lock:
             sessions = tuple(self._sessions.items())
             self._sessions.clear()
-            self._client_multicast_capability.clear()
+            getattr(self, "_client_multicast_capability", {}).clear()
         for mac, connection in sessions:
             try:
                 record = next((item for item in self.coordinator.clients() if item.mac_address == mac), None)
@@ -516,7 +516,7 @@ class DeploymentControlServer:
             if (ready["job_id"] != self.coordinator.job.job_id
                     or ready["locally_authorized"] is not True
                     or not isinstance(ready["multicast_capable"], bool)
-                    or (self.coordinator.job.transport == "multicast"
+                    or (getattr(self.coordinator.job, "transport", "unicast") == "multicast"
                         and ready["multicast_capable"] is not True)
                     or not isinstance(description, str) or not description
                     or len(description) > 256 or "/dev/" in description or any(ord(c) < 32 for c in description)):
