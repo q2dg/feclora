@@ -25,7 +25,7 @@ from feclora.storage.repository import RemoteRepository, RepositoryError, requir
 REGISTRY = Path("/etc/feclora/repositories.json")
 MOUNT_ROOT = Path("/var/lib/feclora/repositories")
 _REPOSITORY_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
-_SUPPORTED = {"sshfs", "nfs", "smb"}
+_SUPPORTED = {"sshfs", "nfs", "smb", "webdav", "webdavs"}
 
 
 class RepositoryManagerError(RuntimeError):
@@ -174,6 +174,8 @@ def _repository(identifier: str, definition: dict[str, Any], *, owner_uid: int =
         _check_secret_reference(repo.known_hosts_file, "SSH known_hosts", private=False, owner_uid=owner_uid)
     if repo.provider == "smb":
         _check_secret_reference(repo.credential_file, "SMB credentials file", owner_uid=owner_uid)
+    if repo.provider in {"webdav", "webdavs"}:
+        _check_secret_reference(repo.credential_file, "WebDAV secrets file", owner_uid=owner_uid)
     return repo
 
 
@@ -503,6 +505,9 @@ class RemoteRepositoryManager:
             if len(share_parts) == 2:
                 valid = valid and ("prefixpath=" + share_parts[1]) in options.split(",")
             return valid
+        if repo.provider in {"webdav", "webdavs"}:
+            scheme = "https" if repo.provider == "webdavs" else "http"
+            return filesystem == "davfs" and source.rstrip("/") == f"{scheme}://{repo.host}{repo.remote_path}".rstrip("/")
         return False
 
     def _rollback_mount_attempt(
@@ -811,6 +816,10 @@ class RemoteRepositoryManager:
             subpath = repo.remote_path.strip("/").split("/", 1)
             if len(subpath) == 2:
                 valid_source = valid_source and ("prefixpath=" + subpath[1]) in options.split(",")
+        elif repo.provider in {"webdav", "webdavs"}:
+            scheme = "https" if repo.provider == "webdavs" else "http"
+            valid_source = source.rstrip("/") == f"{scheme}://{repo.host}{repo.remote_path}".rstrip("/")
+            valid_type = filesystem == "davfs"
         else:
             raise RepositoryManagerError("unsupported managed repository provider")
         if not valid_source or not valid_type:
