@@ -166,7 +166,7 @@ class S3RepositoryTests(unittest.TestCase):
             self.assertTrue(result["committed"])
             self.assertEqual(
                 [event[1] for event in client.events],
-                ["server-a/images/lv-one/lv-one.raw", "server-a/images/lv-one.manifest.json"],
+                ["server-a/images/lv-one/lv-one.raw", "server-a/images/lv-one/lv-one.manifest.json"],
             )
             self.assertEqual(len(repository.list_images()), 1)
 
@@ -204,7 +204,7 @@ class S3RepositoryTests(unittest.TestCase):
             repository._put_file = mutate_manifest_after_payload_upload
             repository.upload_image_set(root, "snapshot")
             self.assertEqual(
-                client.objects["server-a/images/snapshot.manifest.json"][0],
+                client.objects["server-a/images/snapshot/snapshot.manifest.json"][0],
                 original_manifest,
             )
 
@@ -319,7 +319,7 @@ class S3RepositoryTests(unittest.TestCase):
             with self.assertRaisesRegex(S3RepositoryError, "failed size or SHA-256 verification"):
                 repository.upload_image_set(root, "forged")
 
-            self.assertNotIn("server-a/images/forged.manifest.json", client.objects)
+            self.assertNotIn("server-a/images/forged/forged.manifest.json", client.objects)
 
     def test_download_rejects_existing_manifest_with_same_id_but_different_metadata(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -340,7 +340,7 @@ class S3RepositoryTests(unittest.TestCase):
             client.objects["server-a/images/collision/image.raw"] = (payload, {
                 "sha256": artifact.sha256,
             })
-            client.objects["server-a/images/collision.manifest.json"] = (
+            client.objects["server-a/images/collision/collision.manifest.json"] = (
                 remote.to_json().encode("utf-8"), {},
             )
             destination = root / "download"
@@ -419,7 +419,7 @@ class S3RepositoryTests(unittest.TestCase):
                 repository.upload_image_set(root, "lv-one")
 
             payload_key = "server-a/images/lv-one/lv-one.raw"
-            manifest_key = "server-a/images/lv-one.manifest.json"
+            manifest_key = "server-a/images/lv-one/lv-one.manifest.json"
             self.assertIn(payload_key, client.objects)
             self.assertNotIn(manifest_key, client.objects)
             self.assertEqual(repository.list_images(), [])
@@ -459,7 +459,7 @@ class S3RepositoryTests(unittest.TestCase):
 
     def test_inventory_rejects_oversized_manifest_without_unbounded_read(self):
         client = _S3()
-        client.objects["server-a/images/oversized.manifest.json"] = (
+        client.objects["server-a/images/oversized/oversized.manifest.json"] = (
             b" " * (1024 * 1024 + 1), {},
         )
         repository = S3ObjectRepository(_config(), client=client)
@@ -485,7 +485,7 @@ class S3RepositoryTests(unittest.TestCase):
             client = _S3()
             repository = S3ObjectRepository(_config(), client=client)
             repository.upload_image_set(root, "lv-one")
-            manifest_key = "server-a/images/lv-one.manifest.json"
+            manifest_key = "server-a/images/lv-one/lv-one.manifest.json"
             data, metadata = client.objects.pop(manifest_key)
             client.objects["server-a/images/nested/lv-one.manifest.json"] = (data, metadata)
             self.assertEqual(repository.list_images(), [])
