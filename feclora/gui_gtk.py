@@ -1185,6 +1185,8 @@ class FecloraGTK:
         add_row(pxe_group, self.tr("max_duration"), self.pxe_max_duration)
         self.pxe_authoritative = Gtk.CheckButton(label=self.tr("dhcp_authoritative_confirm"))
         self.pxe_authoritative_row = add_row(pxe_group, self.tr("dhcp_authorization"), self.pxe_authoritative)
+        self.pxe_manifest_url = Gtk.Entry()
+        self.pxe_manifest_url.set_placeholder_text(self.tr("http_https_url"))
         for field in (
             self.pxe_pool_start, self.pxe_pool_end, self.pxe_lease, self.pxe_gateway,
             self.pxe_dns, self.pxe_port, self.pxe_max_clients, self.pxe_max_duration,
@@ -1206,8 +1208,6 @@ class FecloraGTK:
         self.pxe_result = Gtk.Label(label=self.tr("pxe_unvalidated"), xalign=0)
         self.pxe_result.set_wrap(True)
         self.pxe_result.set_selectable(True)
-        self.pxe_manifest_url = Gtk.Entry()
-        self.pxe_manifest_url.set_placeholder_text(self.tr("http_https_url"))
         manifest_row = Adw.ActionRow(title=self.tr("http_https_url"))
         manifest_row.add_suffix(self.pxe_manifest_url)
         pxe_group.add(manifest_row)
