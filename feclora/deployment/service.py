@@ -304,6 +304,7 @@ class DeploymentService:
         self._s3_repository_id = None
         self._s3_manager = None
         self._s3_object_repository = None
+        self._http_temporary = None
         if self.job.repository_id is not None:
             from feclora.storage.s3_repository_manager import S3RepositoryManager
             s3_manager = S3RepositoryManager()
@@ -687,7 +688,17 @@ class DeploymentService:
         s3_usage_lock_fd = None
         s3_temporary = None
         try:
-            if getattr(self, "_s3_repository_id", None) is not None:
+            if self.job.image_url is not None:
+                try:
+                    from feclora.storage.http_image_set import download_http_image_set
+                    self._http_temporary = tempfile.TemporaryDirectory(prefix="feclora-deployment-http-")
+                    os.chmod(self._http_temporary.name, 0o700)
+                    download_http_image_set(self.job.image_url, self.job.image_id, self._http_temporary.name)
+                    self.repository_path = self._http_temporary.name
+                    self.manifest_path = str(Path(self.repository_path) / (self.job.image_id + ".manifest.json"))
+                except Exception as exc:
+                    raise DeploymentServiceError(f"coordinator HTTP restore source verification failed: {exc}") from exc
+            elif getattr(self, "_s3_repository_id", None) is not None:
                 try:
                     s3_usage_lock_fd = self._s3_manager.acquire_usage_lock(self._s3_repository_id)
                     self._s3_object_repository = self._s3_manager.repository(self._s3_repository_id)
@@ -792,6 +803,9 @@ class DeploymentService:
                     if s3_temporary is not None:
                         s3_temporary.cleanup()
                         s3_temporary = None
+                    if self._http_temporary is not None:
+                        self._http_temporary.cleanup()
+                        self._http_temporary = None
                     if self._lock_fd is not None:
                         os.close(self._lock_fd)
                         self._lock_fd = None
