@@ -71,6 +71,8 @@ _ALLOWED_FIELDS = {
     "admission_mode",
     "max_clients",
     "max_duration_seconds",
+    "source_size_bytes",
+    "logical_sector_size",
 }
 
 
@@ -102,6 +104,8 @@ class DeploymentJob:
     admission_mode: str | None = None
     max_clients: int | None = None
     max_duration_seconds: int | None = None
+    source_size_bytes: int | None = None
+    logical_sector_size: int | None = None
 
     @property
     def minimum_ready_clients(self) -> int:
@@ -120,7 +124,7 @@ class DeploymentJob:
             raise JobValidationError("Job document must be a JSON object")
         unknown = set(payload) - _ALLOWED_FIELDS
         missing = _ALLOWED_FIELDS - set(payload) - {
-            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive", "coordinator_address", "coordinator_port", "admission_mode", "max_clients", "max_duration_seconds"
+            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive", "coordinator_address", "coordinator_port", "admission_mode", "max_clients", "max_duration_seconds", "source_size_bytes", "logical_sector_size"
         }
         if unknown:
             raise JobValidationError(f"Unknown job fields: {', '.join(sorted(unknown))}")
@@ -159,6 +163,8 @@ class DeploymentJob:
         admission_mode = payload.get("admission_mode")
         max_clients = payload.get("max_clients")
         max_duration_seconds = payload.get("max_duration_seconds")
+        source_size_bytes = payload.get("source_size_bytes")
+        logical_sector_size = payload.get("logical_sector_size")
         confirm_destructive = payload.get("confirm_destructive", False)
         if not isinstance(confirm_destructive, bool):
             raise JobValidationError("confirm_destructive must be a boolean")
@@ -174,11 +180,18 @@ class DeploymentJob:
                     raise JobValidationError(f"{label} must be a positive integer or null")
             if max_clients is None and max_duration_seconds is None:
                 raise JobValidationError("PXE admission requires a client limit, a time limit, or both")
+            if admission_mode == "unattended":
+                 if (isinstance(source_size_bytes, bool) or not isinstance(source_size_bytes, int) or source_size_bytes <= 0
+                        or isinstance(logical_sector_size, bool) or logical_sector_size not in {512, 4096}):
+                    raise JobValidationError("unattended PXE jobs require verified source_size_bytes and logical_sector_size")
+            elif source_size_bytes is not None or logical_sector_size is not None:
+                raise JobValidationError("source geometry is valid only for unattended PXE jobs")
             expected_policy = "automatic" if admission_mode == "unattended" else "manual"
             if payload.get("start_policy") != expected_policy:
                 raise JobValidationError(f"PXE {admission_mode} admission requires start_policy={expected_policy}")
-        elif admission_mode is not None or max_clients is not None or max_duration_seconds is not None:
-            raise JobValidationError("PXE admission settings are valid only for PXE jobs")
+        elif (admission_mode is not None or max_clients is not None or max_duration_seconds is not None
+                or source_size_bytes is not None or logical_sector_size is not None):
+            raise JobValidationError("PXE admission/source geometry settings are valid only for PXE jobs")
 
         operation = payload.get("operation")
         if not isinstance(operation, str) or operation not in {"save", "restore", "clone"}:
@@ -215,6 +228,8 @@ class DeploymentJob:
         target_type = payload.get("target_type", "disk")
         if not isinstance(target_type, str) or target_type not in {"disk", "partition", "logical_volume"}:
             raise JobValidationError("target_type must be disk, partition or logical_volume")
+        if boot_method == "pxe" and admission_mode == "unattended" and target_type != "disk":
+            raise JobValidationError("unattended PXE automatic target selection supports whole disks only")
         if target_type == "logical_volume" and operation not in {"save", "restore"}:
             raise JobValidationError("logical_volume target_type is valid only for save or restore jobs")
         if operation == "save" and target_type not in {"disk", "logical_volume"}:
@@ -374,6 +389,8 @@ class DeploymentJob:
             admission_mode=admission_mode,
             max_clients=max_clients,
             max_duration_seconds=max_duration_seconds,
+            source_size_bytes=source_size_bytes,
+            logical_sector_size=logical_sector_size,
         )
 
     @classmethod
@@ -423,6 +440,9 @@ class DeploymentJob:
             document["admission_mode"] = self.admission_mode
             document["max_clients"] = self.max_clients
             document["max_duration_seconds"] = self.max_duration_seconds
+            if self.source_size_bytes is not None:
+                document["source_size_bytes"] = self.source_size_bytes
+                document["logical_sector_size"] = self.logical_sector_size
         if self.target_bindings:
             document["target_bindings"] = {
                 mac: (
