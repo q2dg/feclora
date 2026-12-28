@@ -504,7 +504,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         page = ast.get_source_segment(self.source, self.methods["_show_server_status_page"])
         publisher = ast.get_source_segment(self.source, self.methods["_publish_pxe_answer"])
         self.assertIn('self.tr("scp_sshfs")', page)
-        self.assertIn('("upload", "url", "repository", "scp", "image_url")[source_index] if source_index < 5', publisher)
+        self.assertIn('("upload", "url", "repository", "scp", "image_url", "repository_sidecar")[source_index] if source_index < 6', publisher)
         self.assertIn('source == "image_url"', publisher)
         self.assertIn('"manifest_url"', publisher)
         self.assertIn('"image_id"', publisher)
