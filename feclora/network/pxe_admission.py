@@ -307,7 +307,7 @@ class PXEAdmission:
             fcntl.flock(fd, fcntl.LOCK_UN)
             os.close(fd)
 
-    def interactive_boot_script(self) -> bytes:
+    def interactive_boot_script(self, client_mac: str) -> bytes:
         """Render the active interactive job's explicit Live kernel handoff."""
         fd = self._locked()
         try:
@@ -317,8 +317,9 @@ class PXEAdmission:
             fcntl.flock(fd, fcntl.LOCK_UN)
             os.close(fd)
         if (state["job_id"] is None or state["admission_mode"] != "interactive"
-                or not state["coordinator_address"] or not state["coordinator_port"]):
-            raise PXEAdmissionError("there is no active interactive PXE job endpoint")
+                or not state["coordinator_address"] or not state["coordinator_port"]
+                or not isinstance(client_mac, str) or not _MAC_RE.fullmatch(client_mac)):
+            raise PXEAdmissionError("there is no active interactive PXE job endpoint or valid client MAC")
         parsed = urlsplit(self.boot_url_prefix)
         live_base = f"http://{parsed.hostname}:{parsed.port}/live"
         job_id = state["job_id"]
@@ -329,7 +330,7 @@ class PXEAdmission:
             f"kernel {live_base}/vmlinuz root=live:{live_base}/squashfs.img ro rd.live.image "
             "ip=dhcp rd.neednet=1 feclora.pxe_mode=interactive "
             f"feclora.pxe_job_id={job_id} feclora.pxe_coordinator_address={address} "
-            f"feclora.pxe_coordinator_port={port} feclora.pxe_client_mac=" + "$" + "{net0/mac}\n"
+            f"feclora.pxe_coordinator_port={port} feclora.pxe_client_mac={client_mac.lower()}\n"
             f"initrd {live_base}/initrd.img\nboot\n"
         )
         return script.encode("ascii")
@@ -660,7 +661,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
                 return
             if status["admission_mode"] == "interactive":
                 try:
-                    body = self.admission.interactive_boot_script()
+                    body = self.admission.interactive_boot_script(mac)
                 except PXEAdmissionError:
                     self._reply(503, b"interactive PXE job endpoint is unavailable\n")
                     return

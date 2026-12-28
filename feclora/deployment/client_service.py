@@ -504,7 +504,7 @@ class ClientDeploymentService:
             source_address = request.get("source_address")
             image_encrypt = request.get("image_encrypt", False)
             image_sign = request.get("image_sign", False)
-            control_port = request.get("port", 9443 if unattended else None)
+            control_port = request.get("port")
             client_mac = request.get("client_mac")
             if not isinstance(image_encrypt, bool) or not isinstance(image_sign, bool):
                 raise ClientJobServiceError("per-image encryption/signing choices must be boolean")
@@ -516,7 +516,10 @@ class ClientDeploymentService:
                         or network_interface is not None or source_address is not None
                         or image_encrypt or image_sign or compression != "none"):
                     raise ClientJobServiceError("unattended shared-answer request contains interactive or save-only options")
-                if isinstance(control_port, bool) or not isinstance(control_port, int) or not 1024 <= control_port <= 65535:
+                if control_port is not None and (
+                    isinstance(control_port, bool) or not isinstance(control_port, int)
+                    or not 1024 <= control_port <= 65535
+                ):
                     raise ClientJobServiceError("unattended Client control port is invalid")
             elif pxe_interactive:
                 if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
