@@ -25,10 +25,10 @@ def read_repository_pxe_sidecar(
             from feclora.storage.image_manifest import MAX_MANIFEST_BYTES
             from feclora.network.pxe_sidecar import MAX_SIDECAR_BYTES
             manifest = repository.download_small_object(
-                manifest_name, max_bytes=MAX_MANIFEST_BYTES,
+                f"{image_id}/{manifest_name}", max_bytes=MAX_MANIFEST_BYTES,
             )
             sidecar = repository.download_small_object(
-                sidecar_name, max_bytes=MAX_SIDECAR_BYTES,
+                f"{image_id}/{sidecar_name}", max_bytes=MAX_SIDECAR_BYTES,
             )
             return manifest, sidecar
         finally:
