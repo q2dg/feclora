@@ -29,7 +29,14 @@ The output is a versioned bundle with integrity metadata. The ISO, image and alr
 
 ## Boot and transport behavior
 
-The same Live ISO supports USB/ISO boot and optional PXE boot. PXE only supplies the Live boot path and, where configured, the shared answer locator. It is not a repository proxy. Clients access the configured repository directly through the existing repository manager.
+The same Live ISO supports USB/ISO boot and optional PXE boot. PXE supplies
+the Live boot path and, where configured, the shared answer locator. For
+coordinated restore, the coordinator alone accesses the configured image
+repository, verifies/stages the image and distributes it to Clients through
+the negotiated TCP/UDPcast data plane. Clients do not access the restore
+repository or receive its credentials. The PXE HTTP service is not an image
+payload proxy. For remote image creation, the capturing Client writes directly
+to its configured repository.
 
 For unattended multi-client restore, every Client downloads and processes the exact same answer JSON. Non-PXE clients resolve their explicit target binding by MAC; unattended PXE clients select exactly one compatible internal whole disk locally. Each Client validates its destination and joins the same DeploymentJob over plain TCP. The Server negotiates automatic restore transport after readiness: one Client uses TCP; multiple Clients use one UDPcast stream only after all receivers pass the live probe, otherwise bounded independent TCP streams are used. Explicit unicast and multicast selections remain supported. Do not generate per-client answer files or add PXE-specific certificate or credential infrastructure.
 
