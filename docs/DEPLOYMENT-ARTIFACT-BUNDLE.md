@@ -31,7 +31,7 @@ The output is a versioned bundle with integrity metadata. The ISO, image and alr
 
 The same Live ISO supports USB/ISO boot and optional PXE boot. PXE only supplies the Live boot path and, where configured, the shared answer locator. It is not a repository proxy. Clients access the configured repository directly through the existing repository manager.
 
-For unattended multi-client restore, every Client downloads and processes the exact same answer JSON. Each Client selects its own target binding locally by MAC, validates the destination, and joins the same authenticated DeploymentJob. The Server uses the selected restore transport after the readiness policy is met: independent TLS payload streams for unicast or one shared UDPcast stream for multicast. Do not generate per-client answer files or add PXE-specific CA, TLS or credential infrastructure.
+For unattended multi-client restore, every Client downloads and processes the exact same answer JSON. Each Client selects its own target binding locally by MAC, validates the destination, and joins the same DeploymentJob over plain TCP. The Server uses the selected restore transport after the readiness policy is met: independent plain TCP payload streams for unicast or one shared UDPcast stream for multicast. Do not generate per-client answer files or add PXE-specific certificate or credential infrastructure.
 
 The bundle generator must make answer delivery explicit: either include the shared answer as a removable-media file with a documented import/discovery path, or publish it through the existing Caddy/DHCP answer mechanism. Do not claim that simply placing a JSON file beside an ISO makes firmware or Live discover it automatically.
 
