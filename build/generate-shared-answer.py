@@ -44,7 +44,7 @@ def build_shared_answer(
     repository_id: str,
     clients: list[str] | None = None,
     network_interface: str = "auto",
-    boot_method: str = "pxe",
+    boot_method: str = "iso",
     target_type: str = "disk",
     transport: str = "unicast",
     max_clients: int | None = None,
