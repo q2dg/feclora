@@ -67,7 +67,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
              patch("feclora.deployment.restore_execution.restore_disk") as restore:
             result = execute_client_image_job(
                 make_job("restore"), tls, self.approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
                 transfer_progress_callback=lambda current, total: None,
                 pre_write_callback=pre_write_check,
             )
@@ -91,7 +91,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         ):
             result = execute_client_image_job(
                 make_job("restore", "logical_volume"), tls, self.approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
             )
         self.assertTrue(result[0])
         restore.assert_called_once()
@@ -108,7 +108,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
              patch("feclora.deployment.restore_execution.restore_disk"):
             result = execute_client_image_job(
                 make_job("restore"), tls, self.approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
             )
         self.assertTrue(result[0])
 
@@ -124,7 +124,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
              patch("feclora.deployment.client_runtime.send_image_set") as send:
             result = execute_client_image_job(
                 make_job("save"), tls, approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
                 age_passphrase="remote capture phrase",
                 encrypt_image=True,
                 transfer_progress_callback=lambda current, total: None,
@@ -149,7 +149,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
              patch("feclora.deployment.client_runtime.send_image_set") as send:
             result = execute_client_image_job(
                 make_job("save", "logical_volume"), tls, approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
                 age_passphrase="remote capture phrase",
                 encrypt_image=True,
                 compression="zstd", compression_level=3,
@@ -178,7 +178,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
              patch("feclora.deployment.client_runtime.send_image_set") as send:
             result = execute_client_image_job(
                 make_job("save"), tls, approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
             )
         self.assertTrue(result[0])
         self.assertIn("without age encryption", result[1])
@@ -197,7 +197,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(ClientImageRuntimeError, "valid coordinator age passphrase is required when image encryption is enabled"):
                 execute_client_image_job(
                     make_job("save"), tls, approval,
-                    server_identity="URI:feclora-server", repository="/repo",
+                    repository="/repo",
                     encrypt_image=True,
                 )
         capture.assert_not_called()
@@ -214,7 +214,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         ):
             result = execute_client_image_job(
                 make_job("restore", "partition"), tls, self.approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
             )
         self.assertTrue(result[0])
         restore_partition.assert_called_once()
@@ -235,7 +235,6 @@ class ClientImageRuntimeTests(unittest.TestCase):
                    return_value=SimpleNamespace(byte_count=4096, readback_sha256="a" * 64)) as receive:
             result = execute_client_image_job(
                 job, FakeSocket(), self.approval,
-                server_identity="URI:feclora-server",
                                 repository="/repo",
             )
         self.assertTrue(result[0])
@@ -262,7 +261,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
                    return_value=SimpleNamespace(byte_count=2048, readback_sha256="b" * 64)) as receive:
             result = execute_client_image_job(
                 job, FakeSocket(), approval,
-                server_identity="URI:feclora-server", repository="/repo",
+                repository="/repo",
             )
         self.assertTrue(result[0])
         self.assertIn("remote partition clone verified", result[1])
@@ -279,7 +278,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(ClientImageRuntimeError, "confirmation required"):
                 execute_client_image_job(
                     make_job("restore"), tls, wrong,
-                    server_identity="URI:feclora-server", repository="/repo",
+                    repository="/repo",
                 )
         self.assertEqual(bytes(tls.outgoing), b"")
 

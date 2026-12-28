@@ -35,7 +35,6 @@ def execute_client_image_job(
     connection: Any,
     approval: LocalTargetApproval,
     *,
-    server_identity: str,
     repository: str | os.PathLike[str],
     age_passphrase: str | bytearray | None = None,
     encrypt_image: bool = False,

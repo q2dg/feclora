@@ -142,7 +142,7 @@ engine performs its normal source-safety checks and never writes to the source.
 
 The answer file is one schema-v2 automatic whole-disk `DeploymentJob` for the
 entire Client group. Its repository/image IDs must match the command, and it
-must contain all authorized MAC addresses and their stable target bindings.
+for non-PXE cohorts must contain the authorized MAC addresses and stable target bindings. PXE answers instead use an empty MAC list, dynamic admission limits and verified source geometry.
 The coordinator validates and packages this supplied shared answer; it does
 not regenerate it, split it, or create per-client answer files. The ISO never
 contains repository credentials.

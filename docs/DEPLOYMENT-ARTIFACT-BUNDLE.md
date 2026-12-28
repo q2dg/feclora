@@ -31,7 +31,7 @@ The output is a versioned bundle with integrity metadata. The ISO, image and alr
 
 The same Live ISO supports USB/ISO boot and optional PXE boot. PXE only supplies the Live boot path and, where configured, the shared answer locator. It is not a repository proxy. Clients access the configured repository directly through the existing repository manager.
 
-For unattended multi-client restore, every Client downloads and processes the exact same answer JSON. Each Client selects its own target binding locally by MAC, validates the destination, and joins the same DeploymentJob over plain TCP. The Server uses the selected restore transport after the readiness policy is met: independent plain TCP payload streams for unicast or one shared UDPcast stream for multicast. Do not generate per-client answer files or add PXE-specific certificate or credential infrastructure.
+For unattended multi-client restore, every Client downloads and processes the exact same answer JSON. Non-PXE clients resolve their explicit target binding by MAC; unattended PXE clients select exactly one compatible internal whole disk locally. Each Client validates its destination and joins the same DeploymentJob over plain TCP. The Server uses the selected restore transport after the readiness policy is met: independent plain TCP payload streams for unicast or one shared UDPcast stream for multicast. Do not generate per-client answer files or add PXE-specific certificate or credential infrastructure.
 
 The bundle carries the shared answer as a separate JSON file. On USB/ISO Live, the operator explicitly selects that file through Restore → local partition/USB; Feclora mounts only the selected partition read-only for browsing. There is deliberately no automatic answer-file discovery at generic ISO boot. For PXE, the coordinator publishes the same answer over HTTP and the generated `boot.ipxe` admission flow delivers it to admitted unattended clients.
 
@@ -44,7 +44,7 @@ Already present in source:
 - Feclora disk/partition image capture, manifest validation and repository publication.
 - QCOW2 images use the canonical manifest-backed image pipeline.
 - Shared schema-v2 unattended answer and ISO/USB/PXE Client runtime, including one-job multi-client unicast and multicast restore coordination.
-- A separate recovery-ISO builder and Live boot service that embed an existing image and a target-bound, single-machine recovery answer under `/FECLORA/RECOVERY`, discover the mounted payload at boot and dispatch the guarded restore engine after revalidating target identity. This recovery answer is not the shared schema-v2 `DeploymentJob` used for unattended fleet restore and must not be substituted for it. The coordinated bundle workflow must generate the one shared answer unchanged for every Client, with per-MAC target bindings inside that same document.
+- A separate recovery-ISO builder and Live boot service that embed an existing image and a target-bound, single-machine recovery answer under `/FECLORA/RECOVERY`, discover the mounted payload at boot and dispatch the guarded restore engine after revalidating target identity. This recovery answer is not the shared schema-v2 `DeploymentJob` used for unattended fleet restore and must not be substituted for it. The coordinated bundle workflow carries one shared answer unchanged for every Client. Per-MAC target bindings are present only for non-PXE cohorts; PXE uses dynamic admission and local unique-internal-disk selection.
 
 Implemented bundle engine and durable GTK operation:
 - `feclora/storage/deployment_bundle.py` assembles an already-built generic Live ISO, an existing Feclora whole-disk image set and one schema-v2 automatic `DeploymentJob` answer. It validates the El Torito boot catalog, manifest, every artifact size/SHA-256, image/job identity, repository reference, destructive confirmation, complete MAC-to-target bindings for non-PXE cohorts, or dynamic PXE admission with a unique internal-disk target policy.
@@ -64,7 +64,7 @@ Intentional tool boundary:
 - No partial bundle is visible after any failure; an existing bundle is never silently overwritten.
 - The ISO is generic and contains no repository secrets or deployment-specific destructive target data.
 - Exactly one answer file is generated and all Clients receive byte-identical JSON.
-- Every authorized Client has exactly one stable WWN/serial target binding; no device path is embedded in the answer.
+- Every authorized non-PXE Client has exactly one stable WWN/serial target binding; unattended PXE Clients resolve one compatible internal disk locally. No device path is embedded in the answer.
 - Image type and manifest are compatible with the selected restore engine. Use manifest-backed Feclora QCOW2 images.
 - The answer can be delivered through the existing trusted mechanism without new PXE authentication infrastructure.
 - Unit/fault-injection tests cover all validation and publication failure paths. ISO creation, firmware boot, repository-provider behavior and real multi-host unicast/multicast remain separate maintainer-run acceptance tests.

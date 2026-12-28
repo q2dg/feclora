@@ -66,7 +66,7 @@ A finding is recorded as a defect only when there is a specific affected path, a
 The following are genuine incomplete capabilities or acceptance items, not additional confirmed runtime safety defects:
 
 - Disk and partition QCOW2 capture/restore use the optional age envelope; separate compression remains unsupported by design. Image browsing and verification use the one-time `provide_image_passphrase` handoff; whole-disk partition-table inspection intentionally reads the separately stored unencrypted metadata artifact.
-- Unattended restoration uses the shared schema-v1 DeploymentJob answer, retrieved over HTTP or explicitly selected from a local partition/USB; local restore profiles and their standalone executor have been retired.
+- Unattended restoration uses the shared schema-v2 DeploymentJob answer, retrieved over HTTP or explicitly selected from a local partition/USB; local restore profiles and their standalone executor have been retired.
 - Ten catalogs contain machine-generated translations and still need native-speaker linguistic review: `ar`, `ca`, `de`, `eu`, `fr`, `gl`, `it`, `ja`, `pt` and `pt_BR`.
 - Arabic RTL is selectable, but visual acceptance remains pending. Visual review of all 25 locales is also an owner-run task.
 - The desired single progressive assistant is not yet realized: local Operations, the three-stage Remote Jobs builder and the Images browser remain separate operator workflows.
@@ -143,7 +143,7 @@ Additional qualifications:
 Update this file in the same commit as any audit-driven documentation or code correction where practical. Always record the exact commit reviewed. When an observation is disproved, retain a short disposition rather than silently converting it into a defect. When a defect is fixed, link the fixing commit and add the regression test or verification evidence. Keep intentional design decisions separate from defects and pending findings.
 
 
-- **AUD-2026-029 — Retired pre-release compatibility paths remained after the new workflows were implemented.** The standalone schema-v2 PXE answer, prior PXE service state schema, QCOW2 partition artifact path, obsolete sidecar inventory and recipient/identity UI strings conflicted with the current architecture and the explicit no-backward-compatibility policy. **Status: fixed** on `main`: only schema-v1 shared DeploymentJobs are accepted for PXE answers, only the current PXE service state is read, QCOW2 artifacts are whole-disk only, and the obsolete recipient catalogue entries and sidecar inventory were removed. Older schema-v2 answers, prior service state, QCOW2 partition images and recipient-encrypted images are intentionally unsupported.
+- **AUD-2026-029 — Retired pre-release compatibility paths remained after the new workflows were implemented.** The standalone schema-v2 PXE answer, prior PXE service state schema, QCOW2 partition artifact path, obsolete sidecar inventory and recipient/identity UI strings conflicted with the current architecture and the explicit no-backward-compatibility policy. **Status: fixed** on `main`: only schema-v2 shared DeploymentJobs are accepted for PXE answers, only the current PXE service state is read, QCOW2 artifacts are whole-disk only, and the obsolete recipient catalogue entries and sidecar inventory were removed. Older schema-v1 answers, prior service state, QCOW2 partition images and recipient-encrypted images are intentionally unsupported.
 
 ## 2026-12-27 completion notes
 
