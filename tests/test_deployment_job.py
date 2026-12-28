@@ -6,7 +6,7 @@ from feclora.deployment.job import DeploymentJob, JobValidationError
 
 def valid_job(**changes):
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
         "operation": "restore",
         "image_id": "golden-image-2026",
@@ -358,7 +358,7 @@ class DeploymentJobTests(unittest.TestCase):
 
     def test_from_json_rejects_non_finite_and_overflowing_numbers(self):
         for number in ("NaN", "Infinity", "-Infinity", "1e999"):
-            document = json.dumps(valid_job()).replace('"schema_version": 1', f'"schema_version": {number}')
+            document = json.dumps(valid_job()).replace('"schema_version": 2', f'"schema_version": {number}')
             with self.subTest(number=number), self.assertRaisesRegex(JobValidationError, "non-finite JSON number"):
                 DeploymentJob.from_json(document)
 
