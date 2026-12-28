@@ -65,7 +65,7 @@ def _interface_max_bitrate(interface: str, *, sysfs_root: str = "/sys/class/net"
 def udpcast_config_for_job(
     job: DeploymentJob, *, min_receivers: int, network_interface: str | None = None,
 ) -> UDPcastConfig:
-    if job.transport != "multicast" or job.multicast_group is None or job.multicast_port is None:
+    if job.transport not in {"multicast", "auto"} or job.multicast_group is None or job.multicast_port is None:
         raise MulticastDeploymentError("deployment job is not configured for multicast")
     try:
         return UDPcastConfig(
