@@ -50,9 +50,11 @@ class LiveBootTreeTests(unittest.TestCase):
             (live / "LiveOS" / "squashfs.img").write_bytes(b"squashfs")
             target = root / "http"
             staged = stage_live_boot_assets(str(live), str(target), address="192.0.2.10")
-            self.assertEqual(set(staged), {"vmlinuz", "initrd.img", "squashfs.img", "boot.ipxe"})
+            self.assertEqual(set(staged), {"vmlinuz", "initrd.img", "squashfs.img", "boot.ipxe", "interactive.ipxe"})
             self.assertEqual((target / "live" / "squashfs.img").read_bytes(), b"squashfs")
             self.assertEqual((target / "boot.ipxe").stat().st_mode & 0o777, 0o444)
+            self.assertIn("/pxe/admit/${net0/mac}", (target / "boot.ipxe").read_text())
+            self.assertIn("feclora.pxe_mode=interactive", (target / "interactive.ipxe").read_text())
             # Staging is idempotent for identical source payloads.
             stage_live_boot_assets(str(live), str(target), address="192.0.2.10")
 
