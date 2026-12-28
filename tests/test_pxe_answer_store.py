@@ -20,7 +20,7 @@ class PXEAnswerStoreTests(unittest.TestCase):
 
     def answer(self, job_id=None):
         return json.dumps({
-            "schema_version": 1, "job_id": job_id or self.JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": job_id or self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
