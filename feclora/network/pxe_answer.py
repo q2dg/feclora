@@ -35,7 +35,7 @@ def validate_pxe_answer(value: object) -> dict[str, object]:
     except JobValidationError as exc:
         raise PXEAnswerError(f"invalid shared DeploymentJob: {exc}") from exc
     if (job.operation != "restore"
-            or job.transport not in {"unicast", "multicast"}
+            or job.transport not in {"unicast", "multicast", "auto"}
             or job.start_policy != "automatic"
             or job.confirm_destructive is not True):
         raise PXEAnswerError(
