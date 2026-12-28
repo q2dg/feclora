@@ -80,6 +80,25 @@ class PxeServiceTests(unittest.TestCase):
             manager.start(config())
             self.assertEqual(calls, ["preflight", "stage"])
             manager.stop()
+    def test_rolls_back_if_pre_dhcp_answer_publication_fails(self):
+        calls = []
+        def runner(argv, **kwargs):
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, "", "")
+        with tempfile.TemporaryDirectory() as tmp:
+            firewall = FakeFirewall()
+            manager = PXEServiceManager(
+                tmp, runner=runner, preflight=lambda _config: None,
+                firewall=firewall, boot_stager=lambda _config: None,
+            )
+            with self.assertRaisesRegex(PXEServiceError, "pre-DHCP unattended answer publication failed"):
+                manager.start(config(), before_dhcp_start=lambda: (_ for _ in ()).throw(RuntimeError("bad sidecar")))
+            self.assertFalse(any(
+                argv[0].endswith("systemd-run") and any(arg.startswith("--unit=feclora-dnsmasq-") for arg in argv)
+                for argv in calls
+            ))
+            self.assertEqual(firewall.closed, ["enp1s0"])
+
     def test_publishes_answer_before_dhcp_starts(self):
         calls = []
         def runner(argv, **kwargs):
