@@ -59,6 +59,46 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             "source_size_bytes": None, "logical_sector_size": None,
         })
 
+    def test_client_save_mounts_and_leases_its_own_webdav_repository(self):
+        job = SimpleNamespace(repository_id="dav-images", image_id="golden")
+        lock_fd = os.open(os.devnull, os.O_RDONLY)
+        remote = mock.Mock()
+        remote.list.return_value = [{"id": "dav-images"}]
+        remote.resolve.side_effect = [RuntimeError("not mounted"), "/run/feclora/repositories/dav"]
+        remote.acquire_usage_lock.return_value = lock_fd
+        s3 = mock.Mock()
+        s3.list.return_value = []
+        with mock.patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=remote), \
+             mock.patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3):
+            path, acquired, temporary, callback = _prepare_client_save_repository(job)
+        self.assertEqual(path, "/run/feclora/repositories/dav")
+        self.assertEqual(acquired, lock_fd)
+        self.assertIsNone(temporary)
+        self.assertIsNone(callback)
+        remote.mount.assert_called_once_with("dav-images")
+        remote.resolve.assert_called_with("dav-images", write=True)
+        os.close(acquired)
+
+    def test_client_s3_save_stages_privately_and_uploads_directly(self):
+        job = SimpleNamespace(repository_id="s3-images", image_id="golden")
+        lock_fd = os.open(os.devnull, os.O_RDONLY)
+        remote = mock.Mock()
+        remote.list.return_value = []
+        s3_repository = mock.Mock()
+        s3 = mock.Mock()
+        s3.list.return_value = [{"id": "s3-images", "read_only": False}]
+        s3.acquire_usage_lock.return_value = lock_fd
+        s3.repository.return_value = s3_repository
+        with mock.patch("feclora.storage.repository_manager.RemoteRepositoryManager", return_value=remote), \
+             mock.patch("feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3):
+            path, acquired, temporary, callback = _prepare_client_save_repository(job)
+        self.assertTrue(path.startswith(tempfile.gettempdir()))
+        self.assertEqual(os.stat(path).st_mode & 0o777, 0o700)
+        callback(os.path.join(path, "golden.manifest.json"))
+        s3_repository.upload_image_set.assert_called_once_with(path, "golden")
+        temporary.cleanup()
+        os.close(acquired)
+
     def test_unattended_pxe_selects_the_only_compatible_internal_disk(self):
         job = self._pxe_unattended_job()
         internal = {
