@@ -647,7 +647,7 @@ class ClientDeploymentService:
                             or completed - last_reported_bytes >= 16 * 1024 * 1024
                             or (total_bytes is not None and completed >= total_bytes)):
                         try:
-                            send_control_message(tls_socket, {
+                            send_control_message(connection, {
                                 "type": "progress", "job_id": job.job_id,
                                 "phase": phase, "completed_bytes": completed,
                                 "total_bytes": total_bytes,
@@ -662,7 +662,7 @@ class ClientDeploymentService:
                     report_progress(job.operation, current, total, report_remote=job.operation != "clone")
 
                 def transfer_progress(current: int, total: int) -> None:
-                    # Image bytes and control frames share one TLS stream. Keep
+                    # Image bytes and control frames share one TCP stream. Keep
                     # transfer telemetry local; sending JSON here would corrupt
                     # the framed artifact payload in that same byte stream.
                     report_progress("transfer", current, total, report_remote=False)
@@ -673,7 +673,7 @@ class ClientDeploymentService:
                     if multicast_receive_interface is None:
                         raise DeploymentControlError("multicast receive interface was not resolved before READY")
                     return execute_multicast_restore(
-                        job, tls_socket, approval,
+                        job, connection, approval,
                         repository=config.repository,
                         firewall=PXEFirewall(),
                         network_interface=multicast_receive_interface,
@@ -687,7 +687,7 @@ class ClientDeploymentService:
                     if job.operation == "restore" or image_encrypt else None
                 )
                 return execute_client_image_job(
-                    job, tls_socket, approval,
+                    job, connection, approval,
                     repository=config.repository,
                     age_passphrase=passphrase_for_job,
                     encrypt_image=image_encrypt,
