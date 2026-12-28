@@ -17,7 +17,7 @@ from feclora.storage.luks_inventory import collect_luks_inventory, LuksInventory
 from feclora.storage.topology_graph import build_storage_graph
 
 LSBLK_COLUMNS = (
-    "NAME,PATH,TYPE,SIZE,RO,TRAN,MODEL,VENDOR,SERIAL,WWN,"
+    "NAME,PATH,TYPE,SIZE,RO,RM,HOTPLUG,TRAN,MODEL,VENDOR,SERIAL,WWN,"
     "FSTYPE,LABEL,UUID,PARTUUID,PARTTYPE,PARTLABEL,START,MAJ:MIN,LOG-SEC,MOUNTPOINTS"
 )
 
@@ -42,6 +42,8 @@ def _normalize_device(device: dict[str, Any]) -> dict[str, Any]:
         "type": device.get("type"),
         "size_bytes": device.get("size"),
         "read_only": bool(device.get("ro", False)),
+        "removable": bool(device.get("rm", False)),
+        "hotplug": device.get("hotplug"),
         "transport": device.get("tran"),
         "model": device.get("model"),
         "vendor": device.get("vendor"),
@@ -166,6 +168,45 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+_INTERNAL_DISK_TRANSPORTS = {"ata", "nvme", "sata", "sas"}
+
+
+def is_internal_disk(device: dict[str, Any]) -> bool:
+    """Return true only when lsblk positively identifies a non-hotplug internal bus.
+
+    RM alone is deliberately insufficient: many external USB bridges report
+    non-removable media. Unknown transport or HOTPLUG metadata fails closed.
+    """
+    return (
+        device.get("type") == "disk"
+        and device.get("hotplug") is False
+        and isinstance(device.get("transport"), str)
+        and device["transport"].strip().lower() in _INTERNAL_DISK_TRANSPORTS
+    )
+
+
+def select_unique_internal_disk(
+    devices: list[dict[str, Any]],
+    source: dict[str, Any],
+) -> dict[str, Any]:
+    """Select the sole safe internal whole-disk target; reject zero or ambiguity."""
+    if not isinstance(devices, list):
+        raise InventoryError("disk inventory is unavailable")
+    candidates = []
+    for device in devices:
+        if not isinstance(device, dict) or not is_internal_disk(device):
+            continue
+        compatibility = assess_disk_compatibility(source, device)
+        if compatibility["compatible"]:
+            candidates.append(device)
+    if len(candidates) != 1:
+        raise InventoryError(
+            "automatic restore requires exactly one compatible internal disk; "
+            f"found {len(candidates)}"
+        )
+    return candidates[0]
 
 
 def assess_disk_compatibility(source: dict[str, Any], target: dict[str, Any]) -> dict[str, Any]:
