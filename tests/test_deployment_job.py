@@ -75,6 +75,7 @@ class DeploymentJobTests(unittest.TestCase):
             ))
         interactive = DeploymentJob.from_dict(self._pxe_job(
             admission_mode="interactive", start_policy="manual",
+            source_size_bytes=None, logical_sector_size=None,
         ))
         self.assertEqual(interactive.admission_mode, "interactive")
 
