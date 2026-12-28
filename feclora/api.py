@@ -1434,10 +1434,27 @@ def _import_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
     return {"job": job.to_dict(), "message": "DeploymentJob downloaded and validated. Review all fields before creating the job."}
 
 def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
-    if not isinstance(params, dict) or "job_id" not in params or "source" not in params:
-        raise APIError("publish_pxe_answer requires job_id and source")
-    job_id = _text(params, "job_id", maximum=36)
-    raw_answer = _read_pxe_answer_source(params)
+    if not isinstance(params, dict) or "source" not in params:
+        raise APIError("publish_pxe_answer requires a source")
+    if params.get("source") == "image_url":
+        if set(params) != {"source", "image_id", "manifest_url"}:
+            raise APIError("image_url source requires exactly source, image_id and manifest_url")
+        image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
+        manifest_url = _text(params, "manifest_url", maximum=4096)
+        from feclora.network.pxe_image_source import load_pxe_image_sidecar
+        try:
+            validated_sidecar_job = load_pxe_image_sidecar(manifest_url, image_id)
+        except Exception as exc:
+            raise APIError(f"same-origin PXE image answer discovery failed: {exc}") from exc
+        job_id = _text(validated_sidecar_job, "job_id", maximum=36)
+        raw_answer = (json.dumps(
+            validated_sidecar_job, sort_keys=True, separators=(",", ":"),
+        ) + "\\n").encode("utf-8")
+    else:
+        if "job_id" not in params:
+            raise APIError("publish_pxe_answer requires job_id for uploaded or separately stored answers")
+        job_id = _text(params, "job_id", maximum=36)
+        raw_answer = _read_pxe_answer_source(params)
     from feclora.network.pxe_answer import parse_pxe_answer, PXEAnswerError
     from feclora.deployment.job import DeploymentJob
     try:
