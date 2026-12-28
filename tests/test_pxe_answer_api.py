@@ -13,13 +13,14 @@ class PXEAnswerAPITests(unittest.TestCase):
 
     def answer(self) -> bytes:
         return json.dumps({
-            "schema_version": 2,
-            "operation": "restore",
-            "image_id": "fedora",
-            "repository_id": "nas-images",
-            "target": {"wwn": "0x5000abcd", "serial": None},
-            "confirm_destructive": True,
-            "start": True,
+            "schema_version": 2, "job_id": self.JOB_ID, "operation": "restore",
+            "image_id": "fedora", "target_type": "disk",
+            "authorized_clients": [], "network_interface": "auto",
+            "transport": "unicast", "start_policy": "automatic",
+            "expected_clients": None, "start_deadline": None,
+            "repository_id": "nas-images", "boot_method": "pxe",
+            "confirm_destructive": True, "admission_mode": "unattended",
+            "max_clients": 12, "max_duration_seconds": 300,
         }).encode("utf-8")
 
     def test_rejects_invalid_base64_before_touching_pxe_services(self):
@@ -83,19 +84,13 @@ class PXEAnswerAPITests(unittest.TestCase):
             ), self.assertRaisesRegex(APIError, "import validation failed"):
                 _import_deployment_job({"source": "url", "url": "https://jobs.example.test/job.json"})
 
-    def test_shared_deployment_job_is_accepted_by_the_pxe_validator(self):
+    def test_shared_deployment_job_is_accepted_without_client_allowlist(self):
         from feclora.network.pxe_answer import parse_pxe_answer
-        job = {
-            "schema_version": 2, "job_id": self.JOB_ID, "operation": "restore",
-            "image_id": "fedora", "target_type": "disk",
-            "authorized_clients": ["52:54:00:12:34:56"],
-            "network_interface": "auto", "transport": "unicast",
-            "start_policy": "automatic", "expected_clients": None, "start_deadline": None,
-            "repository_id": "nas-images", "boot_method": "pxe",
-            "confirm_destructive": True,
-            "target_bindings": {"52:54:00:12:34:56": {"wwn": "0x5000abcd", "serial": None}},
-        }
+        job = json.loads(self.answer())
+        job["coordinator_address"] = "192.0.2.10"
+        job["coordinator_port"] = 9555
         self.assertEqual(parse_pxe_answer(json.dumps(job))["job_id"], self.JOB_ID)
+
 
 
     def test_iso_shared_answer_creates_server_job_without_publishing_ipxe_script(self):
