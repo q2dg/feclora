@@ -79,7 +79,7 @@ class FakeSocket:
 
 class ListenerShutdownRaceTests(unittest.TestCase):
     def test_ready_client_is_not_registered_after_shutdown_begins(self):
-        tls_socket = FakeSocket()
+        accepted = FakeSocket()
         job = SimpleNamespace(job_id=JOB_ID, operation="restore", authorizes_client=lambda mac: mac == MAC, to_dict=lambda: {})
         coordinator = Mock()
         coordinator.job = job
@@ -95,9 +95,8 @@ class ListenerShutdownRaceTests(unittest.TestCase):
         server._sessions = {}
         server._target_devices = {}
         server._client_image_encryption = {}
-        server.local_identity = "URI:feclora-server"
         server.coordinator = coordinator
-        listener = SimpleNamespace(accept=lambda: (FakeSocket(), ("192.0.2.20", 40000)))
+        listener = SimpleNamespace(accept=lambda: (accepted, ("192.0.2.20", 40000)))
         messages = [
             {"type": "hello", "job_id": JOB_ID, "mac_address": MAC, "image_encrypt": False},
             {"type": "ready", "job_id": JOB_ID, "target_description": "approved target",
@@ -107,7 +106,7 @@ class ListenerShutdownRaceTests(unittest.TestCase):
              patch("feclora.deployment.control.send_control_message"):
             with self.assertRaisesRegex(DeploymentControlError, "stopped during Client admission"):
                 server.accept_ready_client(listener)
-        self.assertTrue(tls_socket.closed)
+        self.assertTrue(accepted.closed)
         self.assertEqual(server._sessions, {})
         self.assertEqual(server._pending_sockets, set())
         coordinator.disconnect_client.assert_called_once()
