@@ -666,7 +666,8 @@ class PXEAnswerClientTests(unittest.TestCase):
         internal = {
             "type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000,
             "logical_sector_size": 512, "mountpoints": [], "read_only": False,
-            "transport": "nvme", "hotplug": False, "wwn": "disk-wwn", "serial": "disk-serial",
+            "transport": "nvme", "hotplug": False, "removable": False,
+            "wwn": "disk-wwn", "serial": "disk-serial",
         }
         usb = {**internal, "path": "/dev/sda", "transport": "usb", "wwn": "usb-wwn"}
         answer_doc = {"boot_method": "pxe", "target_bindings": {}}
