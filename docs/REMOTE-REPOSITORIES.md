@@ -67,9 +67,9 @@ assets and shared answer JSON only; it is not an image-payload proxy.
 The deployment coordinator separates control traffic from image data:
 
 - HTTP is used for PXE boot assets and answer-file delivery.
-- The authenticated TLS control channel carries job state, client readiness,
+- The plain TCP control channel carries job state, client readiness,
   manifests and results.
-- Unicast image payloads use the existing per-client TLS transfer.
+- Unicast image payloads use bounded per-client plain TCP streams.
 - Multicast image payloads use one UDPcast stream shared by the receivers.
 
 The coordinator reads mounted SSHFS, NFS or SMB/CIFS artifacts directly from
@@ -130,9 +130,9 @@ The persistent GTK deployment service can use an S3 repository for unicast or mu
 For restore, the Server acquires a repository usage lease, downloads the
 committed image into a private temporary directory, verifies every artifact,
 and only then makes it available to the deployment transfer engine. Unicast
-restore delivers each Client's payload over TLS. Multicast restore sends each
+restore delivers each Client's payload over plain TCP. Multicast restore sends each
 artifact once through UDPcast after distributing the expected manifest over the
-Server-authenticated TLS control channel. A single coordinated job can serve
+plain TCP control channel. A single coordinated job can serve
 multiple Clients and records each Client result independently.
 
 ### Live endpoint acceptance
