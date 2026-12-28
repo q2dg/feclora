@@ -23,9 +23,9 @@ See [build and validation](docs/BUILD.md) for the supported Fedora baseline and 
 - Restore verified images to compatible disks or existing partitions, with
   explicit destructive confirmation.
 - Clone local disks and partitions, or deploy images to multiple remote
-  Clients through independent plain TCP unicast streams or one shared UDPcast
-  multicast restore stream. A single coordinated restore job tracks each
-  destination independently and bounds concurrent transfers. Real multi-host
+  Clients through automatic transport negotiation, independent bounded TCP
+  unicast streams, or one shared UDPcast multicast restore stream. Automatic
+  transport probes every receiver and falls back to TCP before START if needed. Real multi-host
   throughput and disposable-media acceptance remain operator validation.
 - Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
 - Boot the same Live environment through PXE. Shared schema-v2 unattended
