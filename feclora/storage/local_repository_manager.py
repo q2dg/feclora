@@ -213,6 +213,7 @@ class LocalRepositoryManager:
             raise LocalRepositoryError(f"cannot verify selected block device: {exc}") from exc
         root = Path("/run/feclora-local-repositories")
         mountpoint = root / self._identifier(uuid)
+        mounted_by_this_call = False
         try:
             root.mkdir(mode=0o700, parents=True, exist_ok=True)
             root_info = os.lstat(root)
@@ -233,6 +234,7 @@ class LocalRepositoryManager:
                  "--", device_path, str(mountpoint)],
                 check=True, capture_output=True, text=True, timeout=30,
             )
+            mounted_by_this_call = True
             mounted = self._entry(self._identifier(uuid))
             if (mounted["uuid"] != uuid or mounted["major_minor"] != major_minor
                     or mounted["mountpoint"] != str(mountpoint)):
@@ -240,15 +242,16 @@ class LocalRepositoryManager:
             return mounted
         except Exception as exc:
             # Do not leave a mount behind when post-mount identity verification fails.
-            try:
-                current = self._mount_record(str(mountpoint))
-                if current.get("target") == str(mountpoint):
-                    umount = self.which("umount")
-                    if umount:
-                        self.runner([umount, "--", str(mountpoint)], check=True,
-                                    capture_output=True, text=True, timeout=30)
-            except Exception:
-                pass
+            if mounted_by_this_call:
+                try:
+                    current = self._mount_record(str(mountpoint))
+                    if current.get("target") == str(mountpoint):
+                        umount = self.which("umount")
+                        if umount:
+                            self.runner([umount, "--", str(mountpoint)], check=True,
+                                        capture_output=True, text=True, timeout=30)
+                except Exception:
+                    pass
             if isinstance(exc, LocalRepositoryError):
                 raise
             raise LocalRepositoryError(f"cannot mount selected local repository: {exc}") from exc
