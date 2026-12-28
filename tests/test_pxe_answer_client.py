@@ -42,8 +42,8 @@ class PXEAnswerClientTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             destination = Path(root) / "answer.json"
             result = fetch_live_pxe_answer(
-                "quiet feclora.pxe_mode=interactive", destination=destination,
-                downloader=lambda _url: self.fail("interactive boot must not download"),
+                "quiet ro", destination=destination,
+                downloader=lambda _url: self.fail("generic Live boot must not download"),
                 dhcp_url_provider=lambda: (_ for _ in ()).throw(AssertionError("must not inspect DHCP")),
             )
             self.assertIsNone(result)
