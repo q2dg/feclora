@@ -2414,7 +2414,7 @@ def _storage_operation_lock():
         runtime_directory.mkdir(mode=0o755, parents=True, exist_ok=True)
         directory_info = os.lstat(runtime_directory)
         if (not stat.S_ISDIR(directory_info.st_mode) or stat.S_ISLNK(directory_info.st_mode)
-                or directory_info.st_uid != 0 or directory_info.st_mode & 0o022):
+                or directory_info.st_uid != 0 or directory_info.st_mode & 0o077):
             raise APIError("deployment runtime directory is unsafe")
         fd = os.open(
             runtime_directory / "deployment.lock",
