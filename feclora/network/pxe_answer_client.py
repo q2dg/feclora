@@ -156,9 +156,17 @@ def fetch_live_pxe_answer(
     except PXEBootRequestError as exc:
         raise PXEAnswerClientError(f"invalid PXE boot handoff: {exc}") from exc
     if request.mode == "interactive":
-        # A generic ISO or explicitly interactive PXE boot always enters the
-        # normal Live session. DHCP option 224 is not an implicit restore order.
-        return None
+        # Generic ISO boots remain independent of DHCP. Only an explicit
+        # interactive PXE admission handoff identifies a coordinated job.
+        if request.job_id is None:
+            return None
+        return {
+            "schema_version": 2, "job_id": request.job_id,
+            "coordinator_address": request.server_address,
+            "coordinator_port": request.coordinator_port,
+            "_client_mac": request.client_mac,
+            "_interactive_pxe": True,
+        }
     if not request.answer_url:
         raise PXEAnswerClientError("unattended Live boot has no answer URL")
     raw = downloader(request.answer_url)
@@ -636,6 +644,108 @@ def _start_shared_deployment_job(
     return unit
 
 
+def _start_interactive_pxe_client_job(
+    handoff: dict[str, Any], *,
+    request_directory: str | os.PathLike[str] = "/var/lib/feclora/client-jobs",
+    marker_path: str | os.PathLike[str] = "/run/feclora/pxe/interactive-job.json",
+) -> str:
+    """Start a persistent interactive Client session and publish its local UI handoff."""
+    import ipaddress
+    job_id = handoff.get("job_id")
+    host = handoff.get("coordinator_address")
+    port = handoff.get("coordinator_port")
+    mac = handoff.get("_client_mac")
+    try:
+        from uuid import UUID
+        canonical = str(UUID(job_id))
+        address = ipaddress.ip_address(host)
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise PXEAnswerClientError("interactive PXE handoff has an invalid job or coordinator identity") from exc
+    if (canonical != job_id or address.version != 4 or address.is_unspecified
+            or address.is_loopback or address.is_multicast
+            or isinstance(port, bool) or not isinstance(port, int)
+            or not 1024 <= port <= 65535
+            or not isinstance(mac, str) or not re.fullmatch(r"(?:[0-9a-f]{2}:){5}[0-9a-f]{2}", mac)):
+        raise PXEAnswerClientError("interactive PXE handoff is missing its coordinator or client identity")
+    request_root = Path(request_directory)
+    marker = Path(marker_path)
+    request_path = request_root / f"{job_id}.request.json"
+    try:
+        request_root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        marker.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        for directory in (request_root, marker.parent):
+            info = os.lstat(directory)
+            if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
+                    or info.st_uid != os.geteuid() or info.st_mode & 0o077):
+                raise PXEAnswerClientError("interactive PXE runtime directories must be private and root-owned")
+        request = {
+            "schema_version": 1, "job_id": job_id, "host": str(address),
+            "port": port, "client_mac": mac, "device_path": None,
+            "confirmation": None, "compression": "none",
+            "network_interface": None, "source_address": None,
+            "image_encrypt": False, "image_sign": False,
+            "unattended": False, "pxe_interactive": True,
+        }
+        marker_data = {
+            "schema_version": 1, "job_id": job_id, "host": str(address),
+            "port": port, "client_mac": mac,
+        }
+        created = []
+        try:
+            for path, value in ((request_path, request), (marker, marker_data)):
+                fd, temporary = tempfile.mkstemp(prefix=".pxe-client-", dir=path.parent)
+                try:
+                    os.fchmod(fd, 0o600)
+                    with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                        import json
+                        json.dump(value, stream, sort_keys=True, separators=(",", ":"))
+                        stream.write("\n")
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    os.link(temporary, path, follow_symlinks=False)
+                    os.unlink(temporary)
+                    created.append(path)
+                except Exception:
+                    try:
+                        os.unlink(temporary)
+                    except OSError:
+                        pass
+                    raise
+            for directory in (request_root, marker.parent):
+                directory_fd = os.open(directory, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+                try:
+                    os.fsync(directory_fd)
+                finally:
+                    os.close(directory_fd)
+        except Exception:
+            for path in created:
+                path.unlink(missing_ok=True)
+            raise
+    except PXEAnswerClientError:
+        raise
+    except FileExistsError as exc:
+        raise PXEAnswerClientError("interactive PXE Client request or marker already exists") from exc
+    except OSError as exc:
+        raise PXEAnswerClientError(f"cannot persist interactive PXE Client handoff: {exc}") from exc
+    unit = f"feclora-client@{job_id}.service"
+    try:
+        result = subprocess.run(
+            ["/usr/bin/systemctl", "start", "--no-block", unit],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True,
+            check=False, timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        request_path.unlink(missing_ok=True)
+        marker.unlink(missing_ok=True)
+        raise PXEAnswerClientError(f"cannot start interactive Client service: {exc}") from exc
+    if result.returncode != 0:
+        request_path.unlink(missing_ok=True)
+        marker.unlink(missing_ok=True)
+        detail = (result.stderr or result.stdout or "systemd rejected the Client job").strip()[:256]
+        raise PXEAnswerClientError(f"cannot start interactive Client service: {detail}")
+    return unit
+
+
 def main() -> int:
     try:
         _clear_stale_age_passphrase_files()
@@ -646,6 +756,10 @@ def main() -> int:
     if answer is None:
         return 0
     try:
+        if answer.get("_interactive_pxe") is True:
+            unit = _start_interactive_pxe_client_job(answer)
+            print(f"Interactive PXE Client session started and waiting for local target approval: {unit}")
+            return 0
         if answer.get("schema_version") == 2 and answer.get("start_policy") == "automatic":
             unit = _start_shared_deployment_job(answer)
             print(f"Shared unattended DeploymentJob submitted to plain-TCP Client runtime: {unit}")
