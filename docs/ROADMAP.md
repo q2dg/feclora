@@ -25,13 +25,13 @@ feature inventory or a release-acceptance checklist:
   unsupported filesystems. QCOW2 uses the optional age envelope; separate
   compression is intentionally unavailable for QCOW2.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
-- **Local repository lifecycle:** the local manager/API and GTK Create
-  image/Images views support explicit mount/unmount of selected
-  UUID-identified partitions under `/run`. Complete operation-scoped cleanup
-  so mounts created for an operation are released on success, failure and
-  cancellation, without unmounting repositories that were already mounted by
-  the operator. Add tests for active usage locks, concurrent operations,
-  failure cleanup and reboot behavior.
+- **Local repository lifecycle:** selected UUID-identified partitions are
+  mounted explicitly by the operator under `/run`, then leased while an image
+  operation uses them. Explicit mount/unmount is intentional: the operator
+  chooses when a local/USB repository is available, and Feclora must not
+  unmount a repository that the operator mounted for reuse. Continue testing
+  usage-lock contention, identity changes and reboot-loss behavior; automatic
+  operation-scoped mounting is not a requirement.
 - **Remote repository interoperability:** WebDAV/WebDAVS, SSHFS, NFS, SMB/CIFS
   and S3 definitions and operation paths are implemented. Expand automated
   failure-path coverage for provider outages, stale mounts, interrupted
