@@ -494,7 +494,7 @@ class FecloraGTK:
         dialog.set_response_appearance("join", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("cancel")
         dialog.set_response_enabled("join", False)
-        def update_approval(_entry: Gtk.Entry) -> None:
+        def update_approval(*_args: Any) -> None:
             index = device_picker.get_selected()
             expected = f"{verb} {devices[index]['path']}" if index < len(devices) else ""
             dialog.set_response_enabled("join", bool(expected) and confirmation.get_text() == expected)

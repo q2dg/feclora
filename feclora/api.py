@@ -2994,41 +2994,6 @@ def _pxe_client_enrollment_status(params: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _approve_pxe_client_target(params: dict[str, Any]) -> dict[str, Any]:
-    if set(params) != {"job_id", "device_path", "confirmation"}:
-        raise APIError("approve_pxe_client_target requires job_id, device_path and confirmation")
-    job_id = params["job_id"]
-    status = _pxe_client_enrollment_status({})
-    if not status.get("pending") or status.get("job_id") != job_id or status.get("phase") != "awaiting_target":
-        raise APIError("there is no interactive PXE Client waiting for target approval")
-    target_type = status.get("target_type")
-    device_path = params["device_path"]
-    confirmation = params["confirmation"]
-    if target_type not in {"disk", "partition"}:
-        raise APIError("interactive PXE job has an unsupported target type")
-    if (not isinstance(device_path, str) or not device_path.startswith("/dev/")
-            or len(device_path) > 256 or os.path.normpath(device_path) != device_path
-            or any(ord(char) < 32 for char in device_path)):
-        raise APIError("selected local target path is invalid")
-    if confirmation != f"ERASE {device_path}":
-        raise APIError("typed confirmation must exactly match the selected target")
-    matches = _find_inventory_device(collect_inventory(), device_path, target_type)
-    if len(matches) != 1:
-        raise APIError("selected target is not uniquely present in the current block-device inventory")
-    try:
-        info = os.stat(device_path)
-    except OSError as exc:
-        raise APIError(f"cannot inspect selected local target: {exc}") from exc
-    if not stat.S_ISBLK(info.st_mode):
-        raise APIError("selected local target is no longer a block device")
-    directory = _client_job_directory()
-    approval_path = directory / f"{job_id}.approval.json"
-    _write_client_job_request(approval_path, {
-        "schema_version": 1, "job_id": job_id,
-        "device_path": device_path, "confirmation": confirmation,
-    })
-    return {"job_id": job_id, "approved": True, "message": "Local target approval submitted; waiting for the Client service to validate it."}
-
 
 def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
     required = {"host", "job_id", "device_path", "confirmation", "compression"}
@@ -4134,8 +4099,6 @@ def dispatch(request: Any) -> dict[str, Any]:
         return _start_client_job(params)
     if action == "pxe_client_enrollment_status":
         return _pxe_client_enrollment_status(params)
-    if action == "approve_pxe_client_target":
-        return _approve_pxe_client_target(params)
     if action == "client_job_status":
         return _client_job_status(params)
     if action == "create_deployment_job":
