@@ -130,16 +130,15 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             service.status_path = root / (JOB_ID + ".status.json")
             service.lock_path = root / (JOB_ID + ".lock")
             config = SimpleNamespace(
-                host="192.0.2.10", port=9443, local_identity="URI:client",
-                server_identity=SERVER_IDENTITY, mac_address="52:54:00:12:34:56",
-                ca_file="/ca.crt",
+                host="192.0.2.10", port=9443,
+                mac_address="52:54:00:12:34:56",
                 repository="/var/lib/feclora/images",
             )
             block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
             real_stat = os.stat
 
             join_options = {}
-            def fake_join(host, port, context, **kwargs):
+            def fake_join(host, port, **kwargs):
                 join_options.update(kwargs)
                 job = self._job(target_bindings={
                     "52:54:00:12:34:56": {"wwn": "wwn-test-1", "serial": "SN-1"},
@@ -201,8 +200,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             }
             config = SimpleNamespace(
                 host="192.0.2.10", port=9443,
-                server_identity=SERVER_IDENTITY, mac_address="52:54:00:12:34:56",
-                ca_file="/ca.crt",
+                mac_address="52:54:00:12:34:56",
                 repository="/var/lib/feclora/images",
             )
             selected = {
@@ -220,7 +218,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 kwargs["pre_write_callback"]()
                 return True, "restore completed"
 
-            def fake_join(host, port, context, **kwargs):
+            def fake_join(host, port, **kwargs):
                 approval = kwargs["prepare_local_target"](job)
                 self.assertEqual(approval.device_path, DEVICE)
                 self.assertEqual(approval.confirmation, f"ERASE {DEVICE}")
