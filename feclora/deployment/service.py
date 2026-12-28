@@ -561,10 +561,14 @@ class DeploymentService:
                 or status.get("active") is not True
                 or status.get("job_id") != self.job.job_id
                 or status.get("admission_mode") != self.job.admission_mode
+                or isinstance(status.get("clients_served"), bool)
+                or not isinstance(status.get("clients_served"), int)
+                or not 0 <= status["clients_served"] <= 4096
                 or not isinstance(status.get("accepting"), bool)):
             raise DeploymentServiceError(
                 "active PXE admission limits do not match the DeploymentJob; stop PXE and restart it with the job's limits"
             )
+        self.coordinator.set_admitted_client_count(status["clients_served"])
         if not status["accepting"]:
             self.coordinator.close_admission()
 
