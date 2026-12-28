@@ -2,7 +2,6 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from feclora.storage.http_image_source import (
     HTTPImageSourceError, download_http_image, validate_http_image_url,
