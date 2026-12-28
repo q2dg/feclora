@@ -3982,6 +3982,17 @@ def dispatch(request: Any) -> dict[str, Any]:
             return {"repositories": _local_repository_manager().list()}
         except Exception as exc:
             raise APIError(f"cannot inspect local partition repositories: {exc}") from exc
+    if action in {"mount_local_repository", "unmount_local_repository"}:
+        expected = {"device"} if action == "mount_local_repository" else {"repository_id"}
+        if set(params) != expected:
+            raise APIError(f"{action} requires exactly: {', '.join(sorted(expected))}")
+        try:
+            manager = _local_repository_manager()
+            if action == "mount_local_repository":
+                return {"repository": manager.mount(params["device"])}
+            return manager.unmount(params["repository_id"])
+        except Exception as exc:
+            raise APIError(f"cannot {action.replace('_', ' ')}: {exc}") from exc
     if action in {"remote_repositories", "add_remote_repository", "update_remote_repository", "check_remote_repository", "mount_remote_repository", "unmount_remote_repository", "remove_remote_repository"}:
         return _remote_repository_action(action, params)
     if action in {"s3_repositories", "add_s3_repository", "update_s3_repository", "check_s3_repository", "remove_s3_repository", "s3_repository_images"}:
