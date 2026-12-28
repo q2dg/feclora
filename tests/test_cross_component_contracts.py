@@ -21,23 +21,22 @@ def valid_pxe_answer() -> dict[str, object]:
         "operation": "restore",
         "image_id": "fedora-workstation",
         "target_type": "disk",
-        "authorized_clients": ["52:54:00:12:34:56"],
+        "authorized_clients": [],
         "network_interface": "auto",
         "transport": "unicast",
         "start_policy": "automatic",
         "expected_clients": None,
         "start_deadline": None,
         "repository_id": "nas-images",
-        "confirm_destructive": True,
-        "target_bindings": {
-            "52:54:00:12:34:56": {"wwn": "0x5000abcd1234", "serial": None},
-        },
+        "confirm_destructive": True, "boot_method": "pxe",
+        "admission_mode": "unattended", "max_clients": 10,
+        "max_duration_seconds": 300,
     }
 
 
 def valid_partition_manifest(size_bytes: int, digest: str = "a" * 64) -> dict[str, object]:
     return {
-        "schema_version": 2,
+        "schema_version": 1,
         "image_id": "generated-image",
         "image_type": "partition",
         "source_size_bytes": max(size_bytes, 4096),
