@@ -4018,6 +4018,9 @@ LOCAL_REPOSITORY_MESSAGES = {
     },
 }
 
+for _code, _messages in LOCAL_REPOSITORY_MESSAGES.items():
+    TRANSLATION_SOURCES[_code].update(_messages)
+
 for _code, _messages in MESSAGES.items():
     MESSAGES[_code] = {
         **MESSAGES["en"],
