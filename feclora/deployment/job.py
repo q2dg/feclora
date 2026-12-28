@@ -226,7 +226,8 @@ class DeploymentJob:
             except ValueError as exc:
                 raise JobValidationError("image_url must be a valid HTTP(S) manifest URL") from exc
             if (parsed_image_url.scheme not in {"http", "https"} or not parsed_image_url.hostname
-                    or parsed_image_url.username is not None or parsed_image_url.password is not None):
+                    or parsed_image_url.username is not None or parsed_image_url.password is not None
+                    or parsed_image_url.query or parsed_image_url.fragment):
                 raise JobValidationError("image_url must be a valid HTTP(S) manifest URL")
         source_device = payload.get("source_device")
         if operation == "clone":
