@@ -1356,6 +1356,17 @@ class APITests(unittest.TestCase):
         self.assertEqual(inspect.call_args.kwargs["source_address"], "192.0.2.20")
         self.assertEqual(inspect.call_args.kwargs["network_interface"], "enp1s0")
 
+
+    def test_inspect_remote_job_rejects_invalid_explicit_control_port(self):
+        job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        config = SimpleNamespace(host="192.0.2.10", port=9443, mac_address="52:54:00:12:34:56")
+        with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config):
+            for port in (80, 1023, 65536, True, "9555"):
+                with self.subTest(port=port), self.assertRaisesRegex(APIError, "control port"):
+                    dispatch({"action": "inspect_remote_job", "params": {
+                        "host": "192.0.2.10", "job_id": job_id, "port": port,
+                    }})
+
     def test_start_client_job_accepts_verified_logical_volume_target(self):
         import stat
         import tempfile
