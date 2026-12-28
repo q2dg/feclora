@@ -37,7 +37,7 @@ Do not store access keys in the Live image or ordinary documentation.
 ## Supported filesystem repositories
 
 SSHFS, NFS, SMB/CIFS, WebDAV and WebDAVS are implemented in the root-managed filesystem repository model and mount manager. WebDAV uses `davfs2`; HTTPS uses the system TLS trust configuration. WebDAV credentials are supplied through systemd encrypted credentials and exposed to `mount.davfs` only as a private runtime secrets-file path. Local USB/disk repositories use the local repository manager: the GTK Create image and Images views can explicitly mount a supported UUID-identified partition under `/run/feclora-local-repositories/` and later unmount it. Mounts are session-local and disappear on reboot; the current UI lifecycle is manual rather than automatically scoped to one operation.
-Remote filesystem repository lifecycle is exposed through the privileged API. The GTK configuration and end-to-end capture/restore workflows for WebDAV are not yet integrated; provider-level mount support must not be mistaken for completed user-facing support.
+Remote filesystem repository lifecycle is exposed through the privileged API and the Images page. The GTK WebDAV form provisions a host-bound encrypted `webdav` credential from a protected source file, registers WebDAV/WebDAVS definitions, and exposes mount, unmount and connectivity checks. Mounted WebDAV repositories participate in the existing local image repository selector for local capture, browsing, extraction and restore.
 
 | Provider | Client mechanism | Authentication |
 |---|---|---|
@@ -62,7 +62,7 @@ distribution model is one publisher per image and multiple concurrent readers.
 
 ## Image sources and deployment data transports
 
-HTTP/HTTPS image URLs are supported as coordinator-side restore sources by the API, with manifest, size and SHA-256 verification before restore. GTK URL selection and URL-based extraction remain pending. WebDAV/WebDAVS currently have provider-level mount and privileged-API support, but GTK configuration and end-to-end image workflows remain pending. The PXE HTTP service publishes kernel/initramfs/Live assets and shared answer JSON only; it is not an image-payload proxy.
+HTTP/HTTPS manifest URLs are available in the GTK local restore workflow and the partition-extraction workflow. The coordinator downloads the complete image set into a private temporary directory and verifies the manifest, artifact sizes and SHA-256 digests before use. URL-based extraction writes the extracted partition image set into the separately selected writable destination repository. This URL source is for local operations; coordinated multi-client deployment jobs still use a mounted repository source. The PXE HTTP service publishes kernel/initramfs/Live assets and shared answer JSON only; it is not an image-payload proxy.
 
 The deployment coordinator separates control traffic from image data:
 
@@ -73,7 +73,7 @@ The deployment coordinator separates control traffic from image data:
 - Multicast image payloads use one UDPcast stream shared by the READY receivers.
 - The coordinator does not provide an HTTP image-payload relay.
 
-The coordinator reads mounted SSHFS, NFS or SMB/CIFS artifacts directly from
+The coordinator reads mounted SSHFS, NFS, SMB/CIFS, WebDAV or WebDAVS artifacts directly from
 the repository. It verifies files incrementally in bounded 1 MiB chunks before
 sending them; it does not load a complete image artifact into RAM. The UDPcast
 sender reads the source file, while each receiver writes into a private
@@ -185,7 +185,8 @@ necessarily guarantee physical erasure on SSDs, copy-on-write filesystems or
 storage with snapshots.
 
 SSHFS requires a private key and pinned host keys; SMB requires a protected
-credentials file; NFS uses server-side export policy. S3 requires a dedicated
+credentials file; WebDAV/WebDAVS require a protected `webdav` secrets file;
+NFS uses server-side export policy. S3 requires a dedicated
 access key ID and secret access key with least-privilege bucket/prefix
 permissions.
 
