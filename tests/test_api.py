@@ -521,6 +521,44 @@ class APITests(unittest.TestCase):
         self.assertEqual(result["source_image_id"], "source")
         extract.assert_called_once()
 
+    def test_partition_extraction_downloads_verified_http_source_and_writes_to_destination_repo(self):
+        from contextlib import nullcontext
+        from pathlib import Path
+        import tempfile
+        manifest = SimpleNamespace(
+            image_id="source", image_type="disk",
+            artifacts=[SimpleNamespace(encryption="none")],
+        )
+        extracted = SimpleNamespace(
+            image_id="source-part-abc123", image_type="partition",
+            artifacts=[SimpleNamespace(encryption="none")],
+        )
+        def download(url, image_id, destination):
+            Path(destination, image_id + ".manifest.json").write_text("{}", encoding="utf-8")
+            return {}
+        with patch("feclora.api._operation_repository_context", return_value=nullcontext("/destination")), patch(
+            "feclora.storage.http_image_set.download_http_image_set", side_effect=download,
+        ) as download_set, patch(
+            "feclora.api.ImageManifest.from_json", return_value=manifest,
+        ), patch(
+            "feclora.storage.disk_image_partition.extract_partition_image",
+            return_value=(extracted, "source-part-abc123.manifest.json"),
+        ) as extract:
+            result = __import__("feclora.api", fromlist=["_execute_operation"])._execute_operation(
+                "extract_partition_image",
+                {
+                    "image_id": "source", "selector": "PARTUUID=abc",
+                    "image_url": "https://images.example.test/source.manifest.json",
+                    "repository_id": "archive",
+                },
+                "operation-url-extract",
+            )
+        self.assertEqual(result["image_id"], "source-part-abc123")
+        download_set.assert_called_once()
+        self.assertEqual(download_set.call_args.args[0], "https://images.example.test/source.manifest.json")
+        self.assertEqual(extract.call_args.args[1], "/destination")
+        self.assertNotEqual(extract.call_args.kwargs["source_repository"], "/destination")
+
     def test_encrypted_partition_extraction_uses_the_same_symmetric_passphrase(self):
         from pathlib import Path
         manifest = SimpleNamespace(
