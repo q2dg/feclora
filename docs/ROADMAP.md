@@ -58,13 +58,16 @@ feature inventory or a release-acceptance checklist:
   bytes, image ID and unattended restore job. The coordinator can now fetch
   the manifest and sibling sidecar from one credential-free HTTP(S) origin,
   reject redirects and oversized documents, and feed the validated job into
-  the existing PXE publication path. GTK selection of this source is implemented as an operator-triggered
-  coordinator publication step, not autonomous origin scanning at boot.
+  the existing PXE publication path. The PXE Server profile can also be configured with a specific manifest URL;
+  on service start, the coordinator fetches and validates its sidecar and
+  publishes the answer before enabling DHCP, so a client cannot race the
+  publication. This configured-origin automation currently supports HTTP(S)
+  manifests only; generic repository-provider sidecar lookup and autonomous
+  origin scanning without an explicitly configured image remain outstanding.
   Existing DHCP option 224 discovery then lets PXE Live clients retrieve the
   validated shared answer. Missing, unreachable or invalid DHCP-discovered
   answers now leave the Live session interactive; explicit job-scoped
-  handoffs still fail closed. Autonomous boot-time origin discovery remains
-  outstanding.
+  handoffs still fail closed.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
   contract. The interactive PXE handoff carries the job UUID, coordinator
