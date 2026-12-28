@@ -190,33 +190,42 @@ def fetch_live_pxe_answer(
     try:
         answer = parse_pxe_answer(raw)
     except PXEAnswerError as exc:
+        if request.job_id is None:
+            # DHCP option 224 is only a discovery hint. A missing, stale or
+            # malformed shared answer must leave this PXE boot interactive.
+            return None
         raise PXEAnswerClientError(f"invalid PXE answer document: {exc}") from exc
-    if answer.get("schema_version") == 2 and answer.get("admission_mode") == "unattended":
-        if request.job_id is not None and answer.get("job_id") != request.job_id:
-            raise PXEAnswerClientError("downloaded DeploymentJob UUID does not match the boot handoff")
-        client_mac = request.client_mac
-        if client_mac is None:
-            try:
-                from feclora.deployment.runtime_config import load_client_runtime_config
-                client_mac = load_client_runtime_config(
-                    "/etc/feclora/deployment-client.json",
-                ).mac_address
-            except Exception as exc:
-                raise PXEAnswerClientError(
-                    f"cannot determine this Live Client's MAC for the shared answer: {exc}"
-                ) from exc
-        if not isinstance(client_mac, str):
-            raise PXEAnswerClientError("cannot determine this Live Client's operational MAC identity")
-        coordinator_address = answer.get("coordinator_address")
-        coordinator_port = answer.get("coordinator_port")
-        if (not isinstance(coordinator_address, str)
-                or isinstance(coordinator_port, bool)
-                or not isinstance(coordinator_port, int)
-                or not 1024 <= coordinator_port <= 65535):
-            raise PXEAnswerClientError("shared DeploymentJob does not contain a valid coordinator address and port")
-        answer["_client_mac"] = client_mac.lower()
-        answer["_server_address"] = coordinator_address
-        answer["_server_port"] = coordinator_port
+    try:
+        if answer.get("schema_version") == 2 and answer.get("admission_mode") == "unattended":
+            if request.job_id is not None and answer.get("job_id") != request.job_id:
+                raise PXEAnswerClientError("downloaded DeploymentJob UUID does not match the boot handoff")
+            client_mac = request.client_mac
+            if client_mac is None:
+                try:
+                    from feclora.deployment.runtime_config import load_client_runtime_config
+                    client_mac = load_client_runtime_config(
+                        "/etc/feclora/deployment-client.json",
+                    ).mac_address
+                except Exception as exc:
+                    raise PXEAnswerClientError(
+                        f"cannot determine this Live Client's MAC for the shared answer: {exc}"
+                    ) from exc
+            if not isinstance(client_mac, str):
+                raise PXEAnswerClientError("cannot determine this Live Client's operational MAC identity")
+            coordinator_address = answer.get("coordinator_address")
+            coordinator_port = answer.get("coordinator_port")
+            if (not isinstance(coordinator_address, str)
+                    or isinstance(coordinator_port, bool)
+                    or not isinstance(coordinator_port, int)
+                    or not 1024 <= coordinator_port <= 65535):
+                raise PXEAnswerClientError("shared DeploymentJob does not contain a valid coordinator address and port")
+            answer["_client_mac"] = client_mac.lower()
+            answer["_server_address"] = coordinator_address
+            answer["_server_port"] = coordinator_port
+    except PXEAnswerClientError:
+        if request.job_id is None:
+            return None
+        raise
     _publish_runtime_answer(raw, destination)
     return answer
 
