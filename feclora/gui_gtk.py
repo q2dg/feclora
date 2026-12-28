@@ -1223,7 +1223,7 @@ class FecloraGTK:
             description=self.tr("pxe_answers_description"),
         )
         self.page_body.append(answer_group)
-        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs"), "Same-origin image sidecar", self.tr("repository")])
+        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs"), "Same-origin image sidecar", self.tr("answer_source") + " — " + self.tr("image_repository")])
         add_row(answer_group, self.tr("answer_source"), self.pxe_answer_source)
         self.pxe_answer_job_id = Gtk.Entry()
         self.pxe_answer_job_id.set_placeholder_text(self.tr("deployment_job_optional"))
