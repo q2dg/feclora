@@ -115,7 +115,7 @@ class APITests(unittest.TestCase):
         from feclora.api import _execute_operation
 
         job = {
-            "schema_version": 1, "job_id": "00000000-0000-4000-8000-000000000020",
+            "schema_version": 2, "job_id": "00000000-0000-4000-8000-000000000020",
             "operation": "restore", "image_id": "fleet-image", "target_type": "disk",
             "authorized_clients": ["02:00:00:00:00:01", "02:00:00:00:00:02"],
             "network_interface": "enp2s0", "transport": "unicast",
@@ -238,7 +238,7 @@ class APITests(unittest.TestCase):
         params = {
             "base_iso_path": "/var/tmp/feclora-live.iso",
             "image_id": "fleet-image",
-            "deployment_job": {"schema_version": 1},
+            "deployment_job": {"schema_version": 2},
             "bundle_name": "fleet-bundle",
             "repository_id": "primary",
         }
@@ -1005,7 +1005,7 @@ class APITests(unittest.TestCase):
 
     def test_create_deployment_job_validates_job_before_server_configuration(self):
         invalid_job = {
-            "schema_version": 1, "job_id": "not-a-uuid",
+            "schema_version": 2, "job_id": "not-a-uuid",
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -1030,7 +1030,7 @@ class APITests(unittest.TestCase):
         server_config = SimpleNamespace(
         )
         payload = {
-            "schema_version": 1, "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+            "schema_version": 2, "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"], "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
@@ -1056,7 +1056,7 @@ class APITests(unittest.TestCase):
         from pathlib import Path
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         payload = {
-            "schema_version": 1, "job_id": job_id,
+            "schema_version": 2, "job_id": job_id,
             "operation": "restore", "image_id": "golden-image",
             "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
@@ -1100,7 +1100,7 @@ class APITests(unittest.TestCase):
 
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         job = {
-            "schema_version": 1, "job_id": job_id, "operation": "save",
+            "schema_version": 2, "job_id": job_id, "operation": "save",
             "image_id": "lab-capture", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -1256,7 +1256,7 @@ class APITests(unittest.TestCase):
         from feclora.deployment.coordinator import DeploymentCoordinator
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         payload = {
-            "schema_version": 1, "job_id": job_id, "operation": "save",
+            "schema_version": 2, "job_id": job_id, "operation": "save",
             "image_id": "capture-1", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -1287,7 +1287,7 @@ class APITests(unittest.TestCase):
     def test_create_unicast_job_rejects_multiple_clients(self):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         job = {
-            "schema_version": 1, "job_id": job_id, "operation": "save",
+            "schema_version": 2, "job_id": job_id, "operation": "save",
             "image_id": "capture-1", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -1328,7 +1328,7 @@ class APITests(unittest.TestCase):
     def test_inspect_remote_job_uses_plain_tcp(self):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         job = DeploymentJob.from_dict({
-            "schema_version": 1, "job_id": job_id, "operation": "restore",
+            "schema_version": 2, "job_id": job_id, "operation": "restore",
             "image_id": "golden-image", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -2098,7 +2098,7 @@ class APITests(unittest.TestCase):
 
     def _valid_deployment_payload(self, *, operation="restore"):
         return {
-            "schema_version": 1,
+            "schema_version": 2,
             "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
             "operation": operation,
             "image_id": "optional-crypto-image",
