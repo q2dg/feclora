@@ -348,7 +348,7 @@ class DeploymentJob:
                     or not 1024 <= multicast_port <= 65534 or multicast_port % 2):
                 raise JobValidationError("multicast_port must be an even UDPcast portbase between 1024 and 65534")
         elif multicast_group is not None or multicast_port is not None:
-            raise JobValidationError("multicast_group/port are only valid for multicast or automatic transport")
+            raise JobValidationError("multicast_group/port are only valid for multicast transport or automatic transport")
 
         policy = payload.get("start_policy")
         if not isinstance(policy, str) or policy not in {"manual", "expected_clients", "deadline", "automatic"}:
