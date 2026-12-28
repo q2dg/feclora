@@ -49,13 +49,15 @@ def _prepare_client_save_repository(job):
         if s3_entries[job.repository_id].get("read_only"):
             raise DeploymentControlError("Client S3 capture repository is read-only")
         lock_fd = s3_manager.acquire_usage_lock(job.repository_id)
-        temporary = tempfile.TemporaryDirectory(prefix="feclora-client-s3-save-")
-        os.chmod(temporary.name, 0o700)
+        temporary = None
         try:
+            temporary = tempfile.TemporaryDirectory(prefix="feclora-client-s3-save-")
+            os.chmod(temporary.name, 0o700)
             repository = s3_manager.repository(job.repository_id)
         except Exception:
+            if temporary is not None:
+                temporary.cleanup()
             os.close(lock_fd)
-            temporary.cleanup()
             raise
         callback = lambda _manifest_path: repository.upload_image_set(temporary.name, job.image_id)
         return temporary.name, lock_fd, temporary, callback
