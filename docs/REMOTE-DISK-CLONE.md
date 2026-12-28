@@ -17,9 +17,8 @@ clone-operation target types inside the persistent Server/Client deployment life
 source and the Client is the receiver. No second daemon, listener, IPC
 protocol or job journal is created.
 
-The clone stream reuses the existing Server-authenticated TLS control socket
-after START. TLS authenticates the Server certificate to the Client only. The
-Client does not present a certificate and is not individually authenticated
+The clone stream reuses the existing plain TCP control socket
+after START. The protocol does not encrypt or authenticate peers. The reported MAC is an operational identifier only and can be spoofed
 by the Server. The job UUID correlates the session; the selected Client MAC
 scopes it to the job but is not a credential.
 
@@ -29,7 +28,7 @@ On both machines, configure an active IPv4 interface/address using GTK's
 Network tab. The Server job stores the selected Linux interface. The Client
 operator selects a local IPv4 interface/address and uses Test connectivity
 and inspect job. Feclora checks the route and binds the TCP connection to the
-selected source address. The Client validates the Server certificate
+selected source address. The Client connects over the trusted deployment network
 chain and configured Server identity before displaying the job.
 
 This preflight verifies the kernel's current route decision; it does not pin a
@@ -64,7 +63,7 @@ check the source device.
 1. The Server operator creates a unicast clone job, selects the device type (disk
    or partition), chooses a matching read-only source device and selects the
    receiver MAC for this job.
-2. The Client verifies the Server certificate, inspects the job, selects a
+2. The Client inspects the job over plain TCP, selects a
    local destination of the same device type and types the exact destructive confirmation.
 3. The Server records READY. The operator explicitly arms the job.
 4. The Server creates a fresh session UUID and source geometry. Protocol v2
@@ -73,7 +72,7 @@ check the source device.
    sufficient capacity, matching logical sector size and writable/safe state.
 5. The source streams exactly the declared number of bytes. The receiver
    writes incrementally while calculating SHA-256. Memory use is bounded by
-   the configured chunk size and TLS/socket buffers.
+   the configured chunk size and TCP socket buffers.
 6. The source waits for its reader to exit successfully, then sends a terminal
    frame containing the byte count and SHA-256. The receiver compares both
    values with its in-flight count and digest.
@@ -89,8 +88,8 @@ check the source device.
 
 ## Required protocol properties
 
-- TLS with Server certificate validation by the Client; no Client
-  certificate or per-Client credential.
+- Plain TCP on an isolated, trusted deployment network; no transport encryption
+  or peer authentication.
 - Explicit local source and receiver device approvals.
 - Fresh session UUID for correlation.
 - Strict bounded header and terminal-frame sizes; reject duplicate or unknown
@@ -117,7 +116,7 @@ journals before starting another operation.
 - DeploymentJob validates the clone operation, source device type, source path, unicast
   transport and absence of an image identifier.
 - DeploymentControlServer and join_deployment reuse the persistent
-  Server-authenticated TLS session and READY/START/result lifecycle.
+  plain TCP session and READY/START/result lifecycle.
 - DeploymentService owns the managed worker, local IPC, job journal and
   explicit source-side ARM authorization.
 - ClientDeploymentService owns local target selection, safety checks,
