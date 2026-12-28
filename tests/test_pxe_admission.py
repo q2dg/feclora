@@ -130,6 +130,7 @@ class PXEAdmissionTests(unittest.TestCase):
             self.assertTrue(admission.admit(mac)[0])
             self.assertTrue(admission.is_admitted(mac))
             now[0] = 1060.0
+            self.assertEqual(admission.admit(mac), (True, "already registered"))
             self.assertFalse(admission.admit("aa:bb:cc:dd:ee:02")[0])
             self.assertFalse(admission.status()["accepting"])
             self.assertTrue(admission.is_admitted(mac))
