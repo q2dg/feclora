@@ -26,6 +26,7 @@ from feclora.deployment.restore_execution import execute_restore
 from feclora.storage.operation_log import operation_record, record_progress
 from feclora.network.pxe_boot_request import (
     PXEBootRequestError,
+    parse_dhcp_answer_url,
     parse_pxe_boot_request,
 )
 
@@ -156,20 +157,35 @@ def fetch_live_pxe_answer(
     except PXEBootRequestError as exc:
         raise PXEAnswerClientError(f"invalid PXE boot handoff: {exc}") from exc
     if request.mode == "interactive":
-        # Generic ISO boots remain independent of DHCP. Only an explicit
-        # interactive PXE admission handoff identifies a coordinated job.
+        if request.job_id is not None:
+            return {
+                "schema_version": 2, "job_id": request.job_id,
+                "coordinator_address": request.server_address,
+                "coordinator_port": request.coordinator_port,
+                "_client_mac": request.client_mac,
+                "_interactive_pxe": True,
+            }
+        # The explicit iPXE kernel marker distinguishes PXE from a generic
+        # ISO/USB boot. Only PXE clients consult the private DHCP answer option.
+        if "feclora.pxe_mode=interactive" not in command_line.split():
+            return None
+        advertised_url = dhcp_url_provider()
+        if not advertised_url:
+            return None
+        try:
+            request = parse_dhcp_answer_url(advertised_url)
+        except PXEBootRequestError:
+            # A missing/invalid shared answer must never turn a normal Live
+            # boot into a destructive unattended operation.
+            return None
+    if not request.answer_url:
+        return None
+    try:
+        raw = downloader(request.answer_url)
+    except (PXEAnswerClientError, OSError, urllib.error.URLError):
         if request.job_id is None:
             return None
-        return {
-            "schema_version": 2, "job_id": request.job_id,
-            "coordinator_address": request.server_address,
-            "coordinator_port": request.coordinator_port,
-            "_client_mac": request.client_mac,
-            "_interactive_pxe": True,
-        }
-    if not request.answer_url:
-        raise PXEAnswerClientError("unattended Live boot has no answer URL")
-    raw = downloader(request.answer_url)
+        raise
     try:
         answer = parse_pxe_answer(raw)
     except PXEAnswerError as exc:
