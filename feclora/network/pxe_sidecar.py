@@ -8,7 +8,7 @@ from typing import Any
 
 from feclora.network.pxe_answer import MAX_ANSWER_BYTES, PXEAnswerError, parse_pxe_answer
 
-MAX_SIDECAR_BYTES = MAX_ANSWER_BYTES + 4096
+MAX_SIDECAR_BYTES = MAX_ANSWER_BYTES
 _IMAGE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
