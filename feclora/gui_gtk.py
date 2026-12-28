@@ -2007,7 +2007,7 @@ class FecloraGTK:
             self.page_body.append(wizard_group)
         field_stage = {
             "operation": 0, "target_type": 0, "transport": 0, "boot_method": 0,
-            "admission_mode": 0, "image_id": 0,
+            "admission_mode": 0, "image_id": 0, "image_url": 0,
             "source_device": 0, "repository_id": 0,
             "authorized_clients": 1, "target_bindings": 1, "network_interface": 1,
             "start_policy": 1, "expected_clients": 1,
@@ -2043,6 +2043,7 @@ class FecloraGTK:
         add_form_dropdown("boot_method", "Live boot method", ["ISO / USB", "PXE"])
         add_form_dropdown("admission_mode", "PXE deployment mode", ["Interactive", "Unattended"])
         add_form_entry("image_id", self.tr("remote_job_history_column_image_source"), self.tr("remote_job_form_image_placeholder"))
+        add_form_entry("image_url", self.tr("http_https_url"), self.tr("http_https_url"))
         add_form_entry("source_device", self.tr("remote_job_form_clone_source"), self.tr("remote_job_form_clone_placeholder"))
         add_form_entry("repository_id", self.tr("remote_job_repository"), self.tr("remote_job_form_repository_placeholder"))
         add_form_entry("authorized_clients", self.tr("remote_job_form_authorized_clients"), self.tr("remote_job_form_clients_placeholder"))
@@ -2339,12 +2340,15 @@ class FecloraGTK:
             self._remote_job_form_id = str(uuid4())
         values = {name: self._remote_job_form_value(name) for name in (
             "operation", "target_type", "transport", "boot_method", "admission_mode",
-            "image_id", "source_device", "repository_id", "authorized_clients",
+            "image_id", "image_url", "source_device", "repository_id", "authorized_clients",
             "target_bindings", "network_interface", "start_policy",
             "expected_clients", "post_action",
         )}
         if values["operation"] != "restore":
             values["transport"] = "unicast"
+            values["image_url"] = ""
+        if values["image_url"]:
+            values["repository_id"] = ""
         if values["boot_method"] == "pxe":
             def optional_limit(widget_name):
                 widget = getattr(self, widget_name, None)
@@ -2413,7 +2417,7 @@ class FecloraGTK:
             bindings = payload.get("target_bindings") or {}
             lines = [
                 f"Operation: {payload['operation']} · Target: {payload['target_type']}",
-                f"Image: {payload.get('image_id') or '—'} · Repository: {payload.get('repository_id') or '—'}",
+                f"Image: {payload.get('image_id') or '—'} · Source: {payload.get('image_url') or payload.get('repository_id') or 'default repository'}",
                 f"Transport: {payload['transport'].title()} · Start policy: {payload['start_policy']}",
                 f"Boot method: {payload['boot_method']} · Admission: {payload.get('admission_mode') or 'cohort'}",
                 f"Network interface: {payload.get('network_interface') or '—'}",
@@ -2462,7 +2466,9 @@ class FecloraGTK:
         self.remote_job_form_rows["start_policy"].set_visible(not pxe)
         self.remote_job_form_rows["image_id"].set_visible(operation != "clone")
         self.remote_job_form_rows["source_device"].set_visible(operation == "clone")
-        self.remote_job_form_rows["repository_id"].set_visible(operation != "clone")
+        image_url = self._remote_job_form_value("image_url") if operation == "restore" else ""
+        self.remote_job_form_rows["image_url"].set_visible(operation == "restore")
+        self.remote_job_form_rows["repository_id"].set_visible(operation != "clone" and not bool(image_url))
         self.remote_job_form_rows["expected_clients"].set_visible(policy == "expected_clients")
         self.remote_job_form_rows["target_bindings"].set_visible(
             operation == "restore" and not pxe and (policy == "automatic" or self._remote_job_form_value("target_type") == "partition")
