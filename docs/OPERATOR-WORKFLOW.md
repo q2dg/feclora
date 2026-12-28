@@ -233,6 +233,117 @@ The following are real integration gaps, not reasons to add a parallel engine:
 
 Keep each gap unavailable in the UI until its HTTP answer-file backend contract is connected and covered by tests.
 
+## Target UX for the remaining requested workflows
+
+This section records the requested next behavior; it is **not a claim that the
+missing backends are already implemented**. Keep the four home-screen actions
+and reuse the existing storage, image, deployment and GTK API services where
+their contracts fit. Do not expose a choice until its backend path and tests
+exist.
+
+### Clone
+
+1. Choose **Partition** or **Whole disk**.
+2. Choose **On this computer** or **Between two Live computers**.
+3. Select the source. For local cloning, select one destination partition/disk;
+   for disk-to-many, select the destination disks as a list.
+4. For Live-to-Live, identify the source and peer node and configure each
+   machine's own network only if required.
+5. Review the exact source and every destination, including stable device
+   identity and overwrite warning, then confirm once per destructive target.
+
+Do not offer partition-to-many until a real use case and backend exist; the
+requested batch operation is disk-to-many. Do not turn a direct clone into an
+image workflow.
+
+### Create image
+
+1. Choose **Partition** or **Whole disk**, then select the source.
+2. Choose the destination repository:
+   - **Local USB/disk:** select a partition, inspect filesystem and free space,
+     mount it for this operation, then choose/create the image directory.
+   - **Remote:** choose SSHFS, NFS, SMB/CIFS, S3, HTTP/HTTPS or WebDAV/WebDAVS
+     only when that provider is implemented and its credentials/endpoint have
+     been validated.
+3. Choose a format appropriate to the object:
+   - Partition: Partclone; transparently retry as RAW when Partclone cannot
+     represent the filesystem.
+   - Disk: Partclone bundle plus manifest; use RAW when the layout cannot be
+     represented safely, or offer QCOW2 as the alternative whole-disk format.
+   - Never offer QCOW2 for a partition. Do not expose RAW fallback as a normal
+     selectable format when it is an automatic safety fallback.
+4. Offer optional symmetric age passphrase encryption. Ask for the passphrase
+   only when encryption is enabled; never persist it or put it in an answer
+   file/job definition.
+5. Review source, repository, free space, format, compression and encryption;
+   capture, verify and publish the manifest last.
+
+A local partition mount is operation-scoped and must be released on cancel,
+failure or completion. The Live session itself remains disposable: only the
+image written to the selected repository survives reboot.
+
+### Restore image
+
+1. Choose the image source: a local disk/USB partition (mount read-only for
+   browsing) or a configured remote origin. The coordinator may access
+   SSHFS, NFS, SMB/CIFS, S3, HTTP/HTTPS or WebDAV/WebDAVS; provider support is
+   conditional on the corresponding backend.
+2. Choose **Restore on this computer** or **Send to Live/PXE computers**.
+3. For local restore, select the image and target partition/disk, then review
+   and confirm the exact target.
+4. For remote restore, the coordinator opens the image from the selected
+   origin and serves the payload to clients over **plain HTTP only**. Clients
+   need only reach the coordinator; they do not receive remote repository
+   credentials and do not mount the origin. Show a persistent warning that
+   this HTTP data path has no TLS and must be restricted to a trusted,
+   isolated network. Do not confuse this payload endpoint with the separate
+   PXE boot/answer endpoint.
+5. Select Live or PXE as the client boot method. For ISO/Live clients, choose
+   interactive restore or select an answer file from the same repository as
+   the image. For PXE, the boot service checks for the job-bound answer file:
+   if present and valid, chain the unattended path; if absent, boot the normal
+   Feclora Live environment and show the interactive restore flow. An invalid
+   or mismatched answer must fail closed, not silently fall back to a different
+   image or target.
+6. Select one or multiple clients, configure coordinator/client networking
+   where required, review the image, all target identities and the execution
+   mode, then arm the job. Report each client independently.
+
+The answer file must bind the image identifier/digest, image type, target
+selection policy and job identity. It must be discoverable from the same
+repository as the image, but secrets (including age passphrases) must never be
+stored in it. The PXE boot decision and image payload delivery are separate:
+PXE starts Live; HTTP from the coordinator supplies the image. A fresh Live
+boot with no valid PXE answer always remains interactive.
+
+The existing implementation does **not** yet provide the requested coordinator
+HTTP image-payload relay, automatic PXE answer discovery, HTTP/HTTPS or WebDAV
+image-origin providers, or operation-scoped mounting of a selected local image
+repository. Current unattended PXE restore is narrower than the target
+contract (whole-disk only). Do not label those paths complete merely because
+the existing TCP/UDPcast deployment engine or HTTP PXE answer service works.
+
+### Extract files from image
+
+1. Choose a local USB/disk partition or supported remote repository; mount a
+   local source read-only for the operation.
+2. Select the image and the partition to inspect.
+3. Browse read-only, select files/directories and choose a different local
+   destination partition or mounted filesystem.
+4. Confirm the extraction destination and extract. Never write recovered
+   files into the source image or its repository.
+
+### Network and Live-session rules
+
+Network setup is a conditional step, not a permanent menu: show DHCP by
+default, with static IPv4 address, subnet mask/prefix, gateway and DNS as
+optional fields. Configure only the local node currently being operated;
+never imply that the coordinator silently configures its peers. Keep all
+settings, mounts, temporary answer data and credentials in volatile
+session/runtime storage. Nothing in the Live system is expected to survive a
+reboot; durable images and exported files must be written to an explicitly
+selected external destination.
+
 ## Existing Feclora integration points
 
 - `feclora/gui_gtk.py`: GTK4 frontend and page routing.
