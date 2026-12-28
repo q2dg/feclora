@@ -461,7 +461,7 @@ class ClientDeploymentService:
     @staticmethod
     def _find_unattended_disk(job: Any, mac_address: str) -> dict[str, Any]:
         """Resolve one disk or pre-existing partition using stable parent identity."""
-        if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
+        if job.operation != "restore" or job.transport not in {"unicast", "multicast", "auto"} or job.target_type not in {"disk", "partition"}:
             raise ClientJobServiceError("unattended deployment supports unicast or multicast disk/partition restore only")
         if job.boot_method == "pxe":
             if job.target_type != "disk" or job.source_size_bytes is None or job.logical_sector_size not in {512, 4096}:
@@ -648,7 +648,7 @@ class ClientDeploymentService:
                 ):
                     raise DeploymentControlError("interactive PXE Client can join only an interactive disk/partition restore job")
                 if unattended:
-                    if job.operation != "restore" or job.transport not in {"unicast", "multicast"} or job.target_type not in {"disk", "partition"}:
+                    if job.operation != "restore" or job.transport not in {"unicast", "multicast", "auto"} or job.target_type not in {"disk", "partition"}:
                         raise DeploymentControlError("unattended deployment supports unicast or multicast disk/partition restore only")
                     try:
                         resolved = self._find_unattended_disk(job, config.mac_address)
@@ -668,13 +668,15 @@ class ClientDeploymentService:
                 if job.operation == "save":
                     (save_repository_path, save_repository_lock_fd,
                      save_repository_temporary, save_image_callback) = _prepare_client_save_repository(job)
-                if job.transport == "multicast":
+                if job.transport in {"multicast", "auto"}:
                     if job.operation != "restore" or job.multicast_group is None:
                         raise DeploymentControlError("multicast transport is supported for restore jobs only")
                     try:
                         multicast_receive_interface = _select_multicast_interface(job.multicast_group)
                     except ClientJobServiceError as exc:
-                        raise DeploymentControlError(str(exc)) from exc
+                        if job.transport != "auto":
+                            raise DeploymentControlError(str(exc)) from exc
+                        multicast_receive_interface = None
                 staging_detail = ""
                 selected = self._find_device(device_path, job.target_type)
                 if not job.authorizes_target(config.mac_address, selected):
