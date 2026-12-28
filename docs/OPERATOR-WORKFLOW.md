@@ -305,6 +305,19 @@ image written to the selected repository survives reboot.
    Feclora Live environment and show the interactive restore flow. An invalid
    or mismatched answer must fail closed, not silently fall back to a different
    image or target.
+
+The HTTP image-payload endpoint is a data-plane choice; it does not by itself
+replace the job-control/READY/ARM protocol. Unless the product requirement is
+explicitly changed, keep those responsibilities separate. Plain HTTP provides
+no confidentiality, peer authentication or origin authentication; a digest
+received over the same untrusted HTTP path is not proof of origin. The
+coordinator must verify the repository image before serving it, clients must
+verify every artifact against the job-bound manifest, and the network must be
+isolated and trusted. Never put an age passphrase in the answer file. If the
+existing one-time passphrase handoff over plain TCP is retained, disclose that
+it is also unencrypted and unauthenticated. If the requirement is that clients
+use HTTP for *all* coordinator traffic, encrypted unattended restore must stay
+unavailable until a separate passphrase-delivery contract is defined.
 6. Select one or multiple clients, configure coordinator/client networking
    where required, review the image, all target identities and the execution
    mode, then arm the job. Report each client independently.
