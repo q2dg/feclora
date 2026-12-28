@@ -1493,6 +1493,36 @@ class AutomaticTransportNegotiationTests(unittest.TestCase):
         unicast.assert_called_once()
         multicast.assert_not_called()
 
+    def test_client_uses_transport_selected_in_start_before_execute(self):
+        job = make_job(
+            transport="auto", multicast_group="239.192.12.20", multicast_port=12000,
+        )
+        connection = FakeSocket()
+        messages = [
+            {"type": "job", "job": job.to_dict()},
+            {"type": "start", "job_id": JOB_ID, "operation": "restore",
+             "image_id": "golden-image", "transport": "unicast"},
+        ]
+        executed = []
+        with (
+            patch("feclora.deployment.control.connect_tcp", return_value=connection),
+            patch("feclora.deployment.control.receive_control_message", side_effect=messages),
+            patch("feclora.deployment.control.send_control_message"),
+        ):
+            result = join_deployment(
+                "192.0.2.1", 9000, mac_address=MAC, job_id=JOB_ID,
+                prepare_local_target=lambda _job: LocalTargetApproval(
+                    "/dev/sda", "approved disk", "ERASE /dev/sda",
+                ),
+                execute_job=lambda selected, _connection, _approval: (
+                    executed.append(selected.transport) or True, "ok",
+                ),
+            )
+        self.assertEqual(executed, ["unicast"])
+        self.assertEqual(result[0].transport, "unicast")
+        self.assertTrue(result[1])
+
+
     def test_all_capable_clients_attempt_multicast_probe(self):
         second = "52:54:00:12:34:57"
         server = self._server([MAC, second], [True, True])
