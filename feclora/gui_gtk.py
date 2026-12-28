@@ -2750,6 +2750,51 @@ class FecloraGTK:
         self.page_body.append(catalog_group)
         self.image_repository = Gtk.DropDown.new_from_strings([self.tr("image_loading_repositories")])
         add_image_row(catalog_group, self.tr("image_repository"), self.image_repository)
+        webdav_group = Adw.PreferencesGroup(
+            title=self.tr("image_repository") + " · WebDAV",
+            description=self.tr("image_repository") + " · WebDAV / WebDAVS",
+        )
+        self.page_body.append(webdav_group)
+        self.webdav_repository_id = Gtk.Entry()
+        self.webdav_repository_id.set_placeholder_text(self.tr("repo_identifier"))
+        add_image_row(webdav_group, self.tr("repo_identifier"), self.webdav_repository_id)
+        self.webdav_provider = Gtk.DropDown.new_from_strings(["WebDAV (HTTP)", "WebDAVS (HTTPS)"])
+        add_image_row(webdav_group, self.tr("remote_job_form_transport"), self.webdav_provider)
+        self.webdav_host = Gtk.Entry()
+        self.webdav_host.set_placeholder_text("dav.example.net")
+        add_image_row(webdav_group, self.tr("remote_job_form_server"), self.webdav_host)
+        self.webdav_path = Gtk.Entry()
+        self.webdav_path.set_placeholder_text("/images")
+        add_image_row(webdav_group, self.tr("image_path_inside_fs"), self.webdav_path)
+        self.webdav_username = Gtk.Entry()
+        self.webdav_username.set_placeholder_text("username")
+        add_image_row(webdav_group, self.tr("remote_job_form_client"), self.webdav_username)
+        self.webdav_credential_id = Gtk.Entry()
+        self.webdav_credential_id.set_placeholder_text("credential-id")
+        add_image_row(webdav_group, self.tr("cap_image_id"), self.webdav_credential_id)
+        self.webdav_credential_source = Gtk.Entry()
+        self.webdav_credential_source.set_placeholder_text(self.tr("image_file_path_hint"))
+        add_image_row(webdav_group, self.tr("cap_passphrase"), self.webdav_credential_source)
+        self.webdav_credential_file = Gtk.Entry()
+        self.webdav_credential_file.set_placeholder_text("/etc/credstore.encrypted/feclora/...")
+        add_image_row(webdav_group, self.tr("image_integrity"), self.webdav_credential_file)
+        self.webdav_read_only = Gtk.CheckButton(label=self.tr("image_read_only_suffix"))
+        webdav_group.add(self.webdav_read_only)
+        webdav_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        for label, callback in (
+            (self.tr("cap_store_credential"), self._store_webdav_credential),
+            (self.tr("cap_save"), self._save_webdav_repository),
+            (self.tr("local_repo_mount"), lambda _button: self._webdav_repository_action("mount_remote_repository")),
+            (self.tr("local_repo_unmount"), lambda _button: self._webdav_repository_action("unmount_remote_repository")),
+            (self.tr("image_verify_integrity"), lambda _button: self._webdav_repository_action("check_remote_repository")),
+        ):
+            button = Gtk.Button(label=label)
+            button.connect("clicked", callback)
+            webdav_actions.append(button)
+        webdav_group.add(webdav_actions)
+        self.webdav_status = Gtk.Label(label="", xalign=0)
+        self.webdav_status.set_wrap(True)
+        webdav_group.add(self.webdav_status)
         self.image_local_device = Gtk.DropDown.new_from_strings([self.tr("image_loading_repositories")])
         add_image_row(catalog_group, self.tr("local_repo_mount_device"), self.image_local_device)
         local_mount_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
@@ -3021,6 +3066,64 @@ class FecloraGTK:
             if isinstance(item, dict) and item.get("id") and item.get("verified")
         ]
         self._finish_image_repository_loading()
+
+    def _store_webdav_credential(self, _button: Gtk.Button) -> None:
+        identifier = self.webdav_credential_id.get_text().strip()
+        source_file = self.webdav_credential_source.get_text().strip()
+        if not identifier or not source_file:
+            self.webdav_status.set_text(self.tr("image_file_path_hint"))
+            return
+        self.api.submit(
+            "put_systemd_credential",
+            {"id": identifier, "kind": "webdav", "source_file": source_file, "replace": False},
+            on_success=lambda result: (
+                self.webdav_credential_file.set_text(result.get("credential", {}).get("path", "")),
+                self.webdav_status.set_text(self.tr("image_verification_result_prefix") + json.dumps(result, ensure_ascii=False)),
+            ),
+            on_error=lambda error: self.webdav_status.set_text(self.tr("image_operation_failed_prefix") + str(error)),
+        )
+
+    def _save_webdav_repository(self, _button: Gtk.Button) -> None:
+        identifier = self.webdav_repository_id.get_text().strip()
+        provider_index = self.webdav_provider.get_selected()
+        provider = ("webdav", "webdavs")[provider_index] if provider_index < 2 else "webdavs"
+        credential_file = self.webdav_credential_file.get_text().strip()
+        params = {
+            "id": identifier, "provider": provider,
+            "host": self.webdav_host.get_text().strip(),
+            "remote_path": self.webdav_path.get_text().strip(),
+            "username": self.webdav_username.get_text().strip(),
+            "credential_file": credential_file or None,
+            "identity_file": None, "known_hosts_file": None, "port": None,
+            "read_only": self.webdav_read_only.get_active(),
+        }
+        if not identifier or not params["host"] or not params["remote_path"] or not params["username"] or not credential_file:
+            self.webdav_status.set_text(self.tr("remote_job_form_required"))
+            return
+        self.api.submit(
+            "add_remote_repository", params,
+            on_success=lambda result: self._webdav_repository_saved(result),
+            on_error=lambda error: self.webdav_status.set_text(self.tr("image_operation_failed_prefix") + str(error)),
+        )
+
+    def _webdav_repository_saved(self, result: dict[str, Any]) -> None:
+        self.webdav_status.set_text(self.tr("image_verification_result_prefix") + json.dumps(result, ensure_ascii=False))
+        self.api.submit(
+            "remote_repositories",
+            on_success=self._populate_image_repositories,
+            on_error=lambda error: self.webdav_status.set_text(self.tr("image_operation_failed_prefix") + str(error)),
+        )
+
+    def _webdav_repository_action(self, action: str) -> None:
+        identifier = self.webdav_repository_id.get_text().strip()
+        if not identifier:
+            self.webdav_status.set_text(self.tr("repo_identifier"))
+            return
+        self.api.submit(
+            action, {"id": identifier},
+            on_success=lambda result: self._webdav_repository_saved(result),
+            on_error=lambda error: self.webdav_status.set_text(self.tr("image_operation_failed_prefix") + str(error)),
+        )
 
     def _populate_image_repositories(self, result: dict[str, Any]) -> None:
         self._image_remote_repositories = [
