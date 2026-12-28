@@ -10,6 +10,7 @@ from unittest.mock import patch
 from feclora.storage.repository_manager import (
     RemoteRepositoryManager, RepositoryManagerError,
 )
+from feclora.storage.repository import RemoteRepository
 
 
 def _try_exclusive_repository_lock(registry, mount_root, result_queue):
@@ -858,6 +859,30 @@ class RemoteRepositoryManagerTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(RepositoryManagerError, "not mounted read/write"):
             self.manager.resolve("smb-images", write=True)
+
+
+    def test_webdav_mount_identity_and_access_mode_are_verified(self):
+        for provider, scheme in (("webdav", "http"), ("webdavs", "https")):
+            repo = RemoteRepository(
+                provider=provider, host="dav.example.net",
+                remote_path="/images/feclora", mountpoint="/mnt/images",
+                username="backup", credential_file="/etc/davfs2/secrets",
+                read_only=True,
+            )
+            record = (
+                "davfs", f"{scheme}://dav.example.net/images/feclora",
+                "ro,relatime,nosuid,nodev,noexec",
+            )
+            RemoteRepositoryManager._verify_mount_record(repo, record)
+            with self.assertRaisesRegex(RepositoryManagerError, "source or type"):
+                RemoteRepositoryManager._verify_mount_record(
+                    repo, ("davfs", f"{scheme}://evil.example/images/feclora",
+                           "ro,relatime,nosuid,nodev,noexec"),
+                )
+            with self.assertRaisesRegex(RepositoryManagerError, "read/write"):
+                RemoteRepositoryManager._verify_mount_record(
+                    repo, (record[0], record[1], "rw,relatime,nosuid,nodev,noexec"),
+                )
 
 
 if __name__ == "__main__":
