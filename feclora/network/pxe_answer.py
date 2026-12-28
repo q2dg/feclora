@@ -43,7 +43,8 @@ def validate_pxe_answer(value: object) -> dict[str, object]:
         )
     if (job.boot_method == "pxe"
             and (job.admission_mode != "unattended"
-                 or job.authorized_clients or job.target_bindings)):
+                 or job.authorized_clients or job.target_bindings
+                 or "target_bindings" in value)):
         raise PXEAnswerError(
             "PXE shared answers require unattended dynamic admission without MAC allowlists or per-client targets"
         )
