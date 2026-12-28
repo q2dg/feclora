@@ -416,88 +416,19 @@ def _assert_no_active_deployment_jobs(operation: str) -> None:
         raise APIError(f"stop all active deployment jobs before {operation}")
 
 
-def _renew_server_certificate(params: dict[str, Any]) -> dict[str, Any]:
-    if set(params) != {"confirmation"} or params.get("confirmation") != "RENEW SERVER CERTIFICATE":
-        raise APIError("explicit confirmation required: RENEW SERVER CERTIFICATE")
-    config_path = "/etc/feclora/deployment-server.json"
-    try:
-        from feclora.deployment.runtime_config import load_server_runtime_config
-        config = load_server_runtime_config(config_path)
-    except Exception as exc:
-        raise APIError(f"managed Server identity is unavailable: {exc}") from exc
-    if os.path.realpath(config.certificate_file) != "/etc/feclora/pki/server.crt" or os.path.realpath(
-        config.private_key_file
-    ) != "/etc/feclora/pki/server.key" or os.path.realpath(config.ca_file) != "/etc/feclora/pki/ca.crt":
-        raise APIError("Server PKI paths differ from the managed renewal locations; refusing to replace an untracked certificate")
-    if config.local_identity != "URI:feclora-server":
-        raise APIError("Server runtime identity is not the managed Feclora Server identity")
-    _assert_no_active_deployment_jobs("renewing the Server TLS certificate")
-    try:
-        from feclora.deployment.managed_pki import renew_server_certificate, certificate_expiry_days
-        renewed = renew_server_certificate("/etc/feclora/pki")
-        days = certificate_expiry_days(renewed["certificate_file"])
-    except Exception as exc:
-        raise APIError(f"Server TLS certificate renewal failed: {exc}") from exc
-    return {
-        "renewed": True, "identity": config.local_identity,
-        "certificate_file": renewed["certificate_file"],
-        "ca_fingerprint": renewed["ca_fingerprint"], "expiry_days": days,
-        "ca_expiry_days": renewed["ca_expiry_days"],
-        "message": "Server TLS certificate renewed with the existing CA and private key. The CA and Server identity were not changed.",
-    }
-
-
-
-def _rotate_server_keypair(params: dict[str, Any]) -> dict[str, Any]:
-    if set(params) != {"confirmation"} or params.get("confirmation") != "ROTATE SERVER TLS KEYPAIR":
-        raise APIError("explicit confirmation required: ROTATE SERVER TLS KEYPAIR")
-    try:
-        from feclora.deployment.runtime_config import load_server_runtime_config
-        config = load_server_runtime_config("/etc/feclora/deployment-server.json")
-    except Exception as exc:
-        raise APIError(f"managed Server identity is unavailable: {exc}") from exc
-    if (os.path.realpath(config.certificate_file) != "/etc/feclora/pki/server.crt"
-            or os.path.realpath(config.private_key_file) != "/etc/feclora/pki/server.key"
-            or os.path.realpath(config.ca_file) != "/etc/feclora/pki/ca.crt"
-            or config.local_identity != "URI:feclora-server"):
-        raise APIError("Server PKI paths or identity differ from the managed rotation locations")
-    _assert_no_active_deployment_jobs("rotating the Server TLS keypair")
-    try:
-        from feclora.deployment.managed_pki import rotate_server_keypair, certificate_expiry_days
-        rotated = rotate_server_keypair("/etc/feclora/pki")
-        days = certificate_expiry_days(rotated["certificate_file"])
-    except Exception as exc:
-        raise APIError(f"Server TLS keypair rotation failed: {exc}") from exc
-    return {
-        "rotated": True, "identity": config.local_identity,
-        "certificate_file": rotated["certificate_file"],
-        "private_key_file": rotated["private_key_file"],
-        "ca_fingerprint": rotated["ca_fingerprint"], "key_rotated": rotated["key_rotated"],
-        "expiry_days": days, "ca_expiry_days": rotated["ca_expiry_days"],
-        "message": "Server TLS keypair rotated under the existing CA. Clients continue to verify the Server using the configured CA and Server identity; the Server certificate and private key have both changed.",
-    }
-
-
 def _initialize_security() -> dict[str, Any]:
-    """Initialize TLS only; age uses per-operation symmetric passphrases."""
-    from feclora.deployment.managed_pki import initialize_server_pki
-
-    pki = Path("/etc/feclora/pki")
-    tls_paths = (pki / "ca.key", pki / "ca.crt", pki / "server.key", pki / "server.crt")
-    tls_created = not all(path.exists() for path in tls_paths)
-    initialize_server_pki(pki)
+    """Report optional age tooling; Feclora deployment transport uses plain TCP."""
     age_available = bool(shutil.which("age"))
-    message = "TLS identity is ready."
+    message = "Deployment transport uses plain TCP; no CA or TLS identity is created."
     if not age_available:
-        message += " Optional age passphrase encryption is unavailable because age is not installed. Ordinary imaging remains available."
+        message += " Optional age passphrase encryption is unavailable because age is not installed."
     return {
-        "created": tls_created,
+        "created": False,
         "age_executable_available": age_available,
         "age_encryption_available": age_available,
         "age_decryption_available": age_available,
         "message": message,
     }
-
 
 
 def _filesystem_images(
@@ -923,29 +854,6 @@ def _operations() -> list[dict[str, Any]]:
     return reconcile_interrupted(records)
 
 
-def _certificate_status() -> list[dict[str, Any]]:
-    from feclora.deployment.managed_pki import certificate_expiry_days
-    from feclora.deployment.runtime_config import load_server_runtime_config
-    path = "/etc/feclora/deployment-server.json"
-    if not os.path.isfile(path):
-        return []
-    try:
-        config = load_server_runtime_config(path)
-        days = certificate_expiry_days(config.certificate_file)
-        ca_days = certificate_expiry_days(config.ca_file)
-        return [{
-            "role": "Server", "identity": config.local_identity,
-            "expiry_days": days,
-            "status": "expired" if days < 0 else "expiring" if days <= 30 else "valid",
-            "ca_expiry_days": ca_days,
-            "ca_status": "expired" if ca_days < 0 else "expiring" if ca_days <= 30 else "valid",
-        }]
-    except Exception as exc:
-        return [{"role": "Server", "identity": None, "expiry_days": None,
-                 "status": "error", "detail": str(exc)[:256]}]
-
-
-
 def _service_state() -> dict[str, str]:
     services = {}
     try:
@@ -1096,9 +1004,8 @@ def _bootstrap_server(params: dict[str, Any]) -> dict[str, Any]:
         "configured": True,
         "bind_address": config.bind_address,
         "port": config.port,
-        "server_identity": config.local_identity,
         "message": (
-            "Server identity and managed trust material initialized."
+            "Plain-TCP Server configuration initialized."
             if created else
             "An existing Server configuration was validated and left unchanged."
         ),
@@ -3916,7 +3823,6 @@ def dispatch(request: Any) -> dict[str, Any]:
             "client_configured": os.path.isfile("/etc/feclora/deployment-client.json"),
             "services": _service_state(),
             "security": _security_material(),
-            "certificate_status": _certificate_status(),
         }
     if action in {"systemd_credentials", "put_systemd_credential", "remove_systemd_credential"}:
         return _remote_repository_action(action, params)
@@ -3947,10 +3853,6 @@ def dispatch(request: Any) -> dict[str, Any]:
         return {"devices": _network_devices()}
     if action == "bootstrap_server":
         return _bootstrap_server(params)
-    if action == "renew_server_certificate":
-        return _renew_server_certificate(params)
-    if action == "rotate_server_keypair":
-        return _rotate_server_keypair(params)
     if action == "validate_pxe_profile":
         return _validate_pxe_profile(params)
     if action == "start_pxe_services":
