@@ -1165,18 +1165,46 @@ def _start_pxe_services(params: dict[str, Any]) -> dict[str, Any]:
         manager = _pxe_service_manager()
         manifest_url = params.get("unattended_manifest_url")
         published_job_ids: list[str] = []
-        if manifest_url:
-            from urllib.parse import urlsplit
-            image_id = urlsplit(manifest_url.strip()).path.rsplit("/", 1)[-1][:-len(".manifest.json")]
-            def publish_before_dhcp() -> None:
+        def publish_before_dhcp() -> None:
+            if manifest_url:
+                from urllib.parse import urlsplit
+                image_id = urlsplit(manifest_url.strip()).path.rsplit("/", 1)[-1][:-len(".manifest.json")]
                 published = _publish_pxe_answer({
                     "source": "image_url", "image_id": image_id,
                     "manifest_url": manifest_url.strip(),
                 }, during_startup=True)
                 published_job_ids.append(str(published["job_id"]))
-            manager.start(config, before_dhcp_start=publish_before_dhcp)
-        else:
-            manager.start(config)
+                return
+            # Autonomous discovery is coordinator-only. Scan all configured
+            # managed repositories and publish only a single unambiguous,
+            # digest-bound sidecar. Zero or multiple candidates leave PXE
+            # interactive; partial repository scans are rejected by the reader.
+            from feclora.network.pxe_sidecar import parse_pxe_image_sidecar
+            from feclora.storage.pxe_sidecar_reader import discover_repository_pxe_sidecars
+            from feclora.storage.repository_manager import RemoteRepositoryManager
+            from feclora.storage.s3_repository_manager import S3RepositoryManager
+            filesystem_ids = [item["id"] for item in RemoteRepositoryManager().list()]
+            candidates = discover_repository_pxe_sidecars(
+                filesystem_ids,
+                filesystem_context=_operation_repository_context,
+                s3_manager_factory=S3RepositoryManager,
+                file_reader=_read_pxe_control_file,
+            )
+            valid_candidates = []
+            for repository_id, image_id, manifest_bytes, sidecar_bytes in candidates:
+                job = parse_pxe_image_sidecar(sidecar_bytes, manifest_bytes, image_id)
+                if job.get("repository_id") != repository_id:
+                    raise APIError("discovered PXE sidecar repository_id does not match its managed repository")
+                valid_candidates.append((repository_id, image_id))
+            if len(valid_candidates) != 1:
+                return
+            repository_id, image_id = valid_candidates[0]
+            published = _publish_pxe_answer({
+                "source": "repository_sidecar", "repository_id": repository_id,
+                "image_id": image_id,
+            }, during_startup=True)
+            published_job_ids.append(str(published["job_id"]))
+        manager.start(config, before_dhcp_start=publish_before_dhcp)
         status = manager.status()
     except Exception as exc:
         cleanup_errors = []
