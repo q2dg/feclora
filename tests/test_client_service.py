@@ -32,6 +32,47 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             payload["target_bindings"] = target_bindings
         return DeploymentJob.from_dict(payload)
 
+    def _pxe_unattended_job(self):
+        from feclora.deployment.job import DeploymentJob
+        return DeploymentJob.from_dict({
+            "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
+            "image_id": "golden-image", "target_type": "disk",
+            "authorized_clients": [], "network_interface": "auto",
+            "transport": "unicast", "start_policy": "automatic",
+            "repository_id": "primary", "confirm_destructive": True,
+            "boot_method": "pxe", "admission_mode": "unattended",
+            "max_clients": 12, "max_duration_seconds": 300,
+            "source_size_bytes": 1000, "logical_sector_size": 512,
+        })
+
+    def test_unattended_pxe_selects_the_only_compatible_internal_disk(self):
+        job = self._pxe_unattended_job()
+        internal = {
+            "type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000,
+            "logical_sector_size": 512, "transport": "nvme",
+            "removable": False, "hotplug": False,
+            "wwn": "disk-wwn", "serial": "disk-serial",
+        }
+        usb = {**internal, "path": "/dev/sda", "transport": "usb", "wwn": "usb-wwn"}
+        with mock.patch("feclora.deployment.client_service.collect_inventory", return_value={"devices": [internal, usb]}):
+            selected = ClientDeploymentService._find_unattended_disk(job, "52:54:00:12:34:99")
+        self.assertEqual(selected["path"], "/dev/nvme0n1")
+
+    def test_unattended_pxe_rejects_zero_or_multiple_compatible_internal_disks(self):
+        job = self._pxe_unattended_job()
+        first = {
+            "type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000,
+            "logical_sector_size": 512, "transport": "nvme",
+            "removable": False, "hotplug": False, "wwn": "disk-wwn",
+        }
+        second = {**first, "path": "/dev/sda", "transport": "sata", "wwn": "disk-2"}
+        with mock.patch("feclora.deployment.client_service.collect_inventory", return_value={"devices": []}):
+            with self.assertRaisesRegex(ClientJobServiceError, "found 0"):
+                ClientDeploymentService._find_unattended_disk(job, "52:54:00:12:34:99")
+        with mock.patch("feclora.deployment.client_service.collect_inventory", return_value={"devices": [first, second]}):
+            with self.assertRaisesRegex(ClientJobServiceError, "found 2"):
+                ClientDeploymentService._find_unattended_disk(job, "52:54:00:12:34:99")
+
     def test_unattended_partition_binding_resolves_partuuid_under_bound_parent(self):
         from feclora.deployment.job import DeploymentJob
         job = DeploymentJob.from_dict({
