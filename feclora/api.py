@@ -1525,17 +1525,15 @@ def _publish_pxe_answer(
         from feclora.network.pxe_sidecar import parse_pxe_image_sidecar
         _assert_unambiguous_repository_id(repository_id)
         from feclora.storage.pxe_sidecar_reader import read_repository_pxe_sidecar
+        from feclora.storage.s3_repository_manager import S3RepositoryManager
         try:
             manifest_bytes, sidecar_bytes = read_repository_pxe_sidecar(
                 repository_id, image_id,
                 filesystem_context=_operation_repository_context,
-                s3_manager_factory=lambda: __import__(
-                    "feclora.storage.s3_repository_manager", fromlist=["S3RepositoryManager"]
-                ).S3RepositoryManager(),
+                s3_manager_factory=S3RepositoryManager,
                 file_reader=_read_pxe_control_file,
             )
             validated_sidecar_job = parse_pxe_image_sidecar(sidecar_bytes, manifest_bytes, image_id)
-            sidecar_manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
         except Exception as exc:
             raise APIError(f"managed-repository PXE sidecar discovery failed: {exc}") from exc
         if validated_sidecar_job.get("repository_id") != repository_id:
