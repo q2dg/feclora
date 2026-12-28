@@ -533,6 +533,8 @@ class DeploymentControlServer:
                 self._pending_sockets.discard(connection)
                 self._sessions[mac] = connection
                 self._client_image_encryption[mac] = image_encrypt
+                if not hasattr(self, "_client_multicast_capability"):
+                    self._client_multicast_capability = {}
                 self._client_multicast_capability[mac] = ready["multicast_capable"]
                 if target_device is not None:
                     self._target_devices[mac] = target_device
@@ -552,7 +554,7 @@ class DeploymentControlServer:
                 if registered_mac is not None and self._sessions.get(registered_mac) is connection:
                     self._sessions.pop(registered_mac, None)
                     self._client_image_encryption.pop(registered_mac, None)
-                    self._client_multicast_capability.pop(registered_mac, None)
+                    getattr(self, "_client_multicast_capability", {}).pop(registered_mac, None)
                     self._target_devices.pop(registered_mac, None)
             if registered_mac is not None:
                 try:
