@@ -1444,6 +1444,18 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
     status = manager.status()
     if status.get("active") is not True or not status.get("interface"):
         raise APIError("start and verify the PXE services before publishing an unattended answer")
+    if validated_answer.get("boot_method") == "pxe":
+        import urllib.request
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8765/pxe/status", timeout=3) as response:
+                admission_status = json.loads(response.read(8192).decode("utf-8"))
+        except Exception as exc:
+            raise APIError(f"cannot inspect active PXE admission configuration: {exc}") from exc
+        if (admission_status.get("max_clients") != validated_answer.get("max_clients")
+                or admission_status.get("max_duration_seconds") != validated_answer.get("max_duration_seconds")):
+            raise APIError(
+                "PXE DeploymentJob limits must match the limits configured in the PXE Server profile"
+            )
     config_file = Path("/run/feclora/pxe/Caddyfile")
     try:
         info = os.lstat(config_file)
@@ -1474,15 +1486,15 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
             raise APIError(f"cannot load Server control endpoint configuration: {exc}") from exc
         if server_config.bind_address != address:
             raise APIError(
-                "shared PXE deployment requires the authenticated Server control listener "
+                "shared PXE deployment requires the plain TCP Server control listener "
                 "to use the same address as the PXE answer service"
             )
     if validated_answer.get("start_policy") == "automatic":
         if validated_answer.get("job_id") != job_id:
             raise APIError("published job_id must match the UUID inside the shared DeploymentJob JSON")
         # A shared answer is also the canonical Server job definition. Persist
-        # it once and start the existing authenticated control service before
-        # publishing the answer that Clients will consume.
+        # it once. The answer is published before the admission window opens,
+        # so a booting Client can never race an unpublished answer file.
         from feclora.deployment.journal import DeploymentJournal, DeploymentJournalError
         journal_path = _deployment_journal_directory(create=True) / f"{job_id}.jsonl"
         if journal_path.exists():
@@ -1500,7 +1512,6 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
                 raise APIError("shared DeploymentJob is not fresh and cannot be started for unattended clients")
         else:
             _create_deployment_job({"job": validated_answer})
-        _start_deployment_service({"job_id": job_id})
         try:
             report = DeploymentJournal.inspect(journal_path).recovery_report()
             validated_answer = report["job"]
@@ -1525,6 +1536,8 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
                 http_root, address, job_id,
                 published["answer_url"], port,
             )
+        if validated_answer.get("start_policy") == "automatic":
+            _start_deployment_service({"job_id": job_id})
     except Exception as exc:
         if answer_published:
             try:
@@ -1542,7 +1555,7 @@ def _publish_pxe_answer(params: dict[str, Any]) -> dict[str, Any]:
         **({
             "boot_script_url": f"http://{address}:{port}/unattended-answer.ipxe",
         } if validated_answer.get("boot_method") == "pxe" else {}),
-        "message": "One shared answer validated and published over HTTP for every authorized Live Client. PXE boot-script publication is optional and depends on boot_method.",
+        "message": "One shared answer validated and published over HTTP. PXE clients are admitted dynamically while the configured deployment window is open.",
     }
 
 
