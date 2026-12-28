@@ -50,32 +50,6 @@ feature inventory or a release-acceptance checklist:
   the capturing Client writes directly to its configured repository; the
   coordinator must not relay or store the image payload. PXE HTTP remains for
   boot assets and answer files.
-- **PXE answer discovery and image binding:** implement the
-  `<image_id>.answer.json` sidecar lookup at the same origin as
-  `<image_id>.manifest.json`. The sidecar envelope is schema version 1 and
-  contains `manifest_sha256` plus the shared DeploymentJob under `job`;
-  `feclora.network.pxe_sidecar` validates the envelope, exact manifest
-  bytes, image ID and unattended restore job. The coordinator can now fetch
-  the manifest and sibling sidecar from one credential-free HTTP(S) origin,
-  reject redirects and oversized documents, and feed the validated job into
-  the existing PXE publication path. The PXE Server profile can also be configured with a specific manifest URL;
-  on service start, the coordinator fetches and validates its sidecar and
-  publishes the answer before enabling DHCP, so a client cannot race the
-  publication. This configured-origin automation currently supports HTTP(S)
-  manifests only; selected-repository sidecar lookup is now available for managed WebDAV(S), SSHFS,
-  NFS, SMB/CIFS and S3 repositories. The coordinator uses its own managed
-  credentials and reads only the manifest and sidecar, then verifies the exact
-  manifest digest before publication. PXE-profile startup also scans all
-  configured managed filesystem and S3 repositories without requiring an image
-  ID. It publishes only when exactly one sidecar candidate exists globally and
-  validates its manifest digest and repository binding before DHCP starts.
-  Zero or multiple candidates leave PXE interactive; an incomplete repository
-  scan or invalid candidate aborts startup rather than risking a partial or
-  arbitrary selection.
-  Existing DHCP option 224 discovery then lets PXE Live clients retrieve the
-  validated shared answer. Missing, unreachable or invalid DHCP-discovered
-  answers now leave the Live session interactive; explicit job-scoped
-  handoffs still fail closed.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
   contract. The interactive PXE handoff carries the job UUID, coordinator
