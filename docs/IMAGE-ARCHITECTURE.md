@@ -54,7 +54,14 @@ Restore the partition table and disk artifacts in manifest order. For QCOW2-to-p
 
 ## Storage and transport
 
-The image repository may be a local mounted partition or a remote repository mounted/accessed through supported transports such as SSH, NFS or SMB. Repository choice is independent of the image representation. Configure the Live node's own network before using a remote repository; offer DHCP or static IPv4 address, prefix/netmask, gateway and DNS.
+The image repository may be a local mounted partition or a remote repository
+accessed through WebDAV/WebDAVS, SSHFS, NFS, SMB/CIFS or S3. HTTP(S) is also a
+read-only image origin for restore and extraction. Repository choice is
+independent of the image representation. For local operations, configure the
+Live node that accesses the repository. For coordinated restore, only the
+coordinator accesses the remote origin; Clients receive the verified image
+over the selected TCP/UDPcast data plane. Offer DHCP or static IPv4 address,
+prefix/netmask, gateway and DNS on each node that must access a remote service.
 
 For remote Live-to-Live clone and restore, configure each node's own network. PXE is a boot method, not an image format or data transport. The PXE answer service is HTTP-only by design; do not add HTTPS or TLS client authentication to that endpoint.
 
