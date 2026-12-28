@@ -35,7 +35,7 @@ MAC = "52:54:00:12:34:56"
 
 def make_job(**changes):
     payload = {
-        "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
+        "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
         "image_id": "golden-image", "authorized_clients": [MAC],
         "network_interface": "enp1s0", "transport": "unicast",
         "start_policy": "manual", "expected_clients": None, "start_deadline": None,
