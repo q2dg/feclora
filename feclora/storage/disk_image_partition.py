@@ -52,6 +52,7 @@ def extract_partition_image(
     age_passphrase: str | None = None,
     executables: dict[str, str | None] | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
+    source_repository: str | os.PathLike[str] | None = None,
 ) -> tuple[ImageManifest, str]:
     """Extract one raw partition image and publish its manifest last.
 
@@ -62,15 +63,17 @@ def extract_partition_image(
     if age_passphrase is not None and (not isinstance(age_passphrase, str) or not age_passphrase):
         raise DiskImagePartitionError("age passphrase must be a non-empty string")
     repo = os.path.abspath(os.fspath(repository))
-    try:
-        if not stat.S_ISDIR(os.lstat(repo).st_mode):
-            raise DiskImagePartitionError("image repository must be a real directory")
-    except OSError as exc:
-        raise DiskImagePartitionError("image repository is unavailable") from exc
+    source_repo = os.path.abspath(os.fspath(source_repository)) if source_repository is not None else repo
+    for directory, label in ((repo, "destination repository"), (source_repo, "source repository")):
+        try:
+            if not stat.S_ISDIR(os.lstat(directory).st_mode):
+                raise DiskImagePartitionError(f"{label} must be a real directory")
+        except OSError as exc:
+            raise DiskImagePartitionError(f"{label} is unavailable") from exc
 
     supplied_manifest = os.fspath(manifest_path)
-    manifest_file = supplied_manifest if os.path.isabs(supplied_manifest) else os.path.join(repo, supplied_manifest)
-    manifest = _load_manifest(manifest_file, repo)
+    manifest_file = supplied_manifest if os.path.isabs(supplied_manifest) else os.path.join(source_repo, supplied_manifest)
+    manifest = _load_manifest(manifest_file, source_repo)
     if manifest.image_type != "disk":
         raise DiskImagePartitionError("partition extraction requires a whole-disk image")
     disk_artifacts = [item for item in manifest.artifacts if item.role == "disk-image"]
@@ -84,7 +87,7 @@ def extract_partition_image(
     if table_artifact.encryption != "none" or table_artifact.compression != "none":
         raise DiskImagePartitionError("partition-table metadata must be stored unencrypted and uncompressed")
     try:
-        with _open_artifact(repo, table_artifact) as table_stream:
+        with _open_artifact(source_repo, table_artifact) as table_stream:
             _verify_stored_artifact(table_stream, table_artifact)
             table_raw = table_stream.read(1024 * 1024 + 1)
     except DiskRestoreError as exc:
@@ -115,7 +118,7 @@ def extract_partition_image(
     directory_fd = None
     try:
         with _verified_artifact_stream(
-            repo, artifact, (executables or {}).get("age"), age_passphrase
+            source_repo, artifact, (executables or {}).get("age"), age_passphrase
         ) as stored:
             _preflight_decoded_size(stored, artifact, manifest.source_size_bytes, executables)
             decoded = _decoded_stream(stored, artifact.compression, executables)
