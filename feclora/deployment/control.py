@@ -1551,6 +1551,8 @@ def join_deployment(
             listening_sent = False
             received = False
             try:
+                if not multicast_receive_interface:
+                    raise DeploymentControlError("selected Client multicast interface is no longer available")
                 addresses = discover_interface_addresses(multicast_receive_interface)
                 local_address = next((item.address for item in addresses
                                       if ipaddress.ip_address(item.address).version == 4), None)
