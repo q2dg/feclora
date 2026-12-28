@@ -166,7 +166,7 @@ def fetch_live_pxe_answer(
         answer = parse_pxe_answer(raw)
     except PXEAnswerError as exc:
         raise PXEAnswerClientError(f"invalid PXE answer document: {exc}") from exc
-    if answer.get("schema_version") == 1 and answer.get("start_policy") == "automatic":
+    if answer.get("schema_version") == 2 and answer.get("admission_mode") == "unattended":
         if request.job_id is not None and answer.get("job_id") != request.job_id:
             raise PXEAnswerClientError("downloaded DeploymentJob UUID does not match the boot handoff")
         client_mac = request.client_mac
@@ -180,10 +180,8 @@ def fetch_live_pxe_answer(
                 raise PXEAnswerClientError(
                     f"cannot determine this Live Client's MAC for the shared answer: {exc}"
                 ) from exc
-        if not isinstance(client_mac, str) or client_mac.lower() not in {
-            item.lower() for item in answer.get("authorized_clients", [])
-        }:
-            raise PXEAnswerClientError("this Live Client MAC is not authorized by the shared DeploymentJob")
+        if not isinstance(client_mac, str):
+            raise PXEAnswerClientError("cannot determine this Live Client's operational MAC identity")
         coordinator_address = answer.get("coordinator_address")
         coordinator_port = answer.get("coordinator_port")
         if (not isinstance(coordinator_address, str)
