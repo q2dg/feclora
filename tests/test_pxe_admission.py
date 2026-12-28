@@ -1,8 +1,11 @@
 import tempfile
+import threading
 import unittest
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+from urllib.request import urlopen
 
-from feclora.network.pxe_admission import PXEAdmission, PXEAdmissionError
+from feclora.network.pxe_admission import PXEAdmission, PXEAdmissionError, _Handler
 
 
 class PXEAdmissionTests(unittest.TestCase):
@@ -419,6 +422,30 @@ class PXEAdmissionTests(unittest.TestCase):
             admission.start_job(second_job, "unattended")
             self.assertEqual(admission.status()["job_id"], second_job)
             self.assertEqual(admission.status()["clients_served"], 0)
+
+    def test_interactive_admission_chains_to_normal_live_script_not_unattended_answer(self):
+        import uuid
+        with tempfile.TemporaryDirectory() as tmp:
+            admission = PXEAdmission(
+                str(Path(tmp) / "state.json"),
+                boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                boot_script_path=str(Path(tmp) / "unattended.ipxe"),
+                max_clients=4, max_duration_seconds=120,
+            )
+            admission.start_job(str(uuid.uuid4()), "interactive")
+            handler = type("InteractiveHandler", (_Handler,), {"admission": admission})
+            server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with urlopen(f"http://127.0.0.1:{server.server_port}/pxe/admit/aa:bb:cc:dd:ee:01") as response:
+                    body = response.read().decode("utf-8")
+                self.assertIn("chain http://192.0.2.1:8080/boot.ipxe", body)
+                self.assertTrue(admission.is_admitted("aa:bb:cc:dd:ee:01"))
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=2)
 
     def test_unlimited_profile_admits_any_valid_mac_without_counting(self):
         with tempfile.TemporaryDirectory() as tmp:
