@@ -483,6 +483,7 @@ class FecloraGTK:
             expected = f"{verb} {devices[index]['path']}" if index < len(devices) else ""
             dialog.set_response_enabled("join", bool(expected) and confirmation.get_text() == expected)
         confirmation.connect("changed", update_approval)
+        device_picker.connect("notify::selected", update_approval)
         def respond(_dialog: Adw.MessageDialog, response: str) -> None:
             if response != "join":
                 return
