@@ -4414,7 +4414,7 @@ class FecloraGTK:
                         return
                     params.update(source=source_device["path"], source_major_minor=source_device["major_minor"], target_major_minor=target_device["major_minor"])
                 repository_index = self.capture_repository.get_selected()
-                if repository_index < len(getattr(self, "capture_repositories", [])):
+                if not image_url and repository_index < len(getattr(self, "capture_repositories", [])):
                     selected_repository = self.capture_repositories[repository_index]
                     if selected_repository.get("id"):
                         params["repository_id"] = selected_repository["id"]
