@@ -3019,7 +3019,9 @@ class FecloraGTK:
         ]
         self.image_repository.set_model(Gtk.StringList.new([self.tr("image_local_repository")] + labels))
         self.image_repository.set_selected(0)
-        self.image_repository.connect("notify::selected", self._image_repository_changed)
+        if not getattr(self, "_image_repository_signal_connected", False):
+            self.image_repository.connect("notify::selected", self._image_repository_changed)
+            self._image_repository_signal_connected = True
         self._load_image_catalog()
 
     def _image_repository_id(self) -> str | None:
