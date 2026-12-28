@@ -1556,6 +1556,58 @@ class MulticastRestoreControlTests(unittest.TestCase):
         arm.assert_not_called()
         send_data.assert_not_called()
 
+    def test_automatic_multicast_probe_failure_falls_back_without_dropping_sessions(self):
+        second_mac = "52:54:00:12:34:57"
+        job = make_job(
+            transport="auto", authorized_clients=[MAC, second_mac],
+            multicast_group="239.192.12.20", multicast_port=12000,
+        )
+        coordinator = Mock()
+        coordinator.job = job
+        coordinator.clients.return_value = [
+            SimpleNamespace(mac_address=MAC, state=ClientState.READY),
+            SimpleNamespace(mac_address=second_mac, state=ClientState.READY),
+        ]
+        server = DeploymentControlServer.__new__(DeploymentControlServer)
+        server.coordinator = coordinator
+        server._lock = threading.RLock()
+        first, second = FakeSocket(), FakeSocket()
+        server._sessions = {MAC: first, second_mac: second}
+        server.interface = "enp1s0"
+        config = UDPcastConfig(
+            "enp1s0", job.multicast_group, "239.192.12.21",
+            portbase=job.multicast_port, min_receivers=2,
+        )
+        manifest = SimpleNamespace(
+            image_id="golden-image", image_type="disk",
+            artifacts=(SimpleNamespace(filename="image.raw", encryption="none"),),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            manifest_path = os.path.join(directory, "golden-image.manifest.json")
+            with open(manifest_path, "wb") as stream:
+                stream.write(b"{}")
+            with open(os.path.join(directory, "image.raw"), "wb") as stream:
+                stream.write(b"payload")
+            with (
+                patch("feclora.deployment.control.ImageManifest.from_json", return_value=manifest),
+                patch("feclora.deployment.control.verify_artifact_file"),
+                patch.object(server, "_verify_multicast_receivers", return_value=()) as probe,
+                patch.object(server, "run_unicast_restore_job", return_value={"all": "succeeded"}) as unicast,
+                patch("feclora.deployment.control.send_multicast_artifact") as send_data,
+            ):
+                result = server.run_multicast_restore_job(
+                    directory, manifest_path, udpcast_config=config,
+                )
+        self.assertEqual(result, {"all": "succeeded"})
+        probe.assert_called_once_with(config, allow_fallback=True)
+        unicast.assert_called_once_with(
+            directory, manifest_path, result_timeout=86400,
+            negotiated_transport="unicast",
+        )
+        self.assertEqual(server._sessions, {MAC: first, second_mac: second})
+        send_data.assert_not_called()
+
+
     def test_server_arms_clients_and_sends_each_artifact_once(self):
         second_mac = "52:54:00:12:34:57"
         job = make_job(
