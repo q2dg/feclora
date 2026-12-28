@@ -10,7 +10,15 @@ title: Feature scope and compatibility
 
 This page is the concise operator-facing summary of supported workflows and
 important limits. It is not a release certificate: implementation, automated
-tests and real-machine acceptance are separate states. Maintainers should use
+tests and real-machine acceptance are separate states.
+
+Status terminology used throughout the project:
+- **Implemented** means the code path exists.
+- **Automated** means the named software checks pass on the exact commit.
+- **Operator validation** means a real-machine, firmware, physical-media or
+  external-service procedure has been completed and its evidence recorded.
+
+Maintainers should use
 [feature traceability](FEATURE-TRACEABILITY.md) for source-to-test mapping,
 [build and validation](BUILD.md) for software checks, and
 [maintainer acceptance](MAINTAINER-ACCEPTANCE.md) for physical and network
