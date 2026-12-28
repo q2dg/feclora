@@ -33,6 +33,47 @@ JOB_ID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]
 TERMINAL_PHASES = {"completed", "failed", "cancelled", "interrupted"}
 
 
+def _prepare_client_save_repository(job):
+    """Resolve and lease the repository on the capturing Client, never on the Server."""
+    if job.repository_id is None:
+        raise DeploymentControlError("remote save job does not name a Client-side repository")
+    from feclora.storage.repository_manager import RemoteRepositoryManager
+    from feclora.storage.s3_repository_manager import S3RepositoryManager
+    remote_manager = RemoteRepositoryManager()
+    s3_manager = S3RepositoryManager()
+    remote_ids = {item["id"] for item in remote_manager.list()}
+    s3_entries = {item["id"]: item for item in s3_manager.list()}
+    if job.repository_id in remote_ids and job.repository_id in s3_entries:
+        raise DeploymentControlError("Client repository ID is ambiguous between filesystem and S3 storage")
+    if job.repository_id in s3_entries:
+        if s3_entries[job.repository_id].get("read_only"):
+            raise DeploymentControlError("Client S3 capture repository is read-only")
+        lock_fd = s3_manager.acquire_usage_lock(job.repository_id)
+        temporary = tempfile.TemporaryDirectory(prefix="feclora-client-s3-save-")
+        os.chmod(temporary.name, 0o700)
+        repository = s3_manager.repository(job.repository_id)
+        callback = lambda _manifest_path: repository.upload_image_set(temporary.name, job.image_id)
+        return temporary.name, lock_fd, temporary, callback
+    try:
+        remote_manager.resolve(job.repository_id, write=True)
+    except Exception:
+        try:
+            remote_manager.mount(job.repository_id)
+        except Exception as exc:
+            raise DeploymentControlError(
+                f"Client remote capture repository cannot be mounted: {exc}"
+            ) from exc
+    lock_fd = remote_manager.acquire_usage_lock(job.repository_id)
+    try:
+        path = remote_manager.resolve(job.repository_id, write=True)
+    except Exception as exc:
+        os.close(lock_fd)
+        raise DeploymentControlError(
+            f"Client remote capture repository is not writable and verified: {exc}"
+        ) from exc
+    return path, lock_fd, None, None
+
+
 def execute_client_post_action(action: str, *, runner=subprocess.run) -> str | None:
     """Run only the fixed reboot/poweroff actions after a verified successful job."""
     commands = {
@@ -589,48 +630,6 @@ class ClientDeploymentService:
             save_repository_temporary = None
             save_image_callback = None
 
-            def prepare_client_save_repository(job) -> None:
-                nonlocal save_repository_path, save_repository_lock_fd
-                nonlocal save_repository_temporary, save_image_callback
-                if job.repository_id is None:
-                    raise DeploymentControlError("remote save job does not name a Client-side repository")
-                from feclora.storage.repository_manager import RemoteRepositoryManager
-                from feclora.storage.s3_repository_manager import S3RepositoryManager
-                remote_manager = RemoteRepositoryManager()
-                s3_manager = S3RepositoryManager()
-                remote_ids = {item["id"] for item in remote_manager.list()}
-                s3_entries = {item["id"]: item for item in s3_manager.list()}
-                if job.repository_id in remote_ids and job.repository_id in s3_entries:
-                    raise DeploymentControlError("Client repository ID is ambiguous between filesystem and S3 storage")
-                if job.repository_id in s3_entries:
-                    definition = s3_entries[job.repository_id]
-                    if definition.get("read_only"):
-                        raise DeploymentControlError("Client S3 capture repository is read-only")
-                    save_repository_lock_fd = s3_manager.acquire_usage_lock(job.repository_id)
-                    s3_repository = s3_manager.repository(job.repository_id)
-                    save_repository_temporary = tempfile.TemporaryDirectory(prefix="feclora-client-s3-save-")
-                    os.chmod(save_repository_temporary.name, 0o700)
-                    save_repository_path = save_repository_temporary.name
-                    save_image_callback = lambda _manifest_path: s3_repository.upload_image_set(
-                        save_repository_path, job.image_id,
-                    )
-                    return
-                try:
-                    remote_manager.resolve(job.repository_id, write=True)
-                except Exception:
-                    try:
-                        remote_manager.mount(job.repository_id)
-                    except Exception as exc:
-                        raise DeploymentControlError(
-                            f"Client remote capture repository cannot be mounted: {exc}"
-                        ) from exc
-                try:
-                    save_repository_lock_fd = remote_manager.acquire_usage_lock(job.repository_id)
-                    save_repository_path = remote_manager.resolve(job.repository_id, write=True)
-                except Exception as exc:
-                    raise DeploymentControlError(
-                        f"Client remote capture repository is not writable and verified: {exc}"
-                    ) from exc
 
             def prepare_local_target(job):
                 nonlocal device_path, confirmation, multicast_receive_interface, unattended_target_identity
@@ -658,7 +657,8 @@ class ClientDeploymentService:
                 if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
                     raise DeploymentControlError("Server job does not match this Client service request or supported transport")
                 if job.operation == "save":
-                    prepare_client_save_repository(job)
+                    (save_repository_path, save_repository_lock_fd,
+                     save_repository_temporary, save_image_callback) = _prepare_client_save_repository(job)
                 if job.transport == "multicast":
                     if job.operation != "restore" or job.multicast_group is None:
                         raise DeploymentControlError("multicast transport is supported for restore jobs only")
