@@ -43,7 +43,7 @@ data transport as separate concepts: `boot_method` describes how the Live
 system started, while `transport` describes how image data is delivered.
 The shared schema-v2 answer path submits each Client to the same persistent
 DeploymentJob runtime over plain TCP, regardless of whether Live started from
-USB/ISO or PXE. It supports whole-disk and partition image restore over unicast or multicast. One restore job can target multiple Clients; the selected transport is part of the shared DeploymentJob.
+USB/ISO or PXE. It supports whole-disk and partition image restore over automatic, unicast or multicast transport. Automatic uses TCP for one Client; for multiple Clients it uses UDPcast only after every Client confirms a live multicast probe, otherwise it falls back to bounded TCP streams. One restore job targets the same selected cohort through one shared DeploymentJob.
 Disk targets bind WWN/serial; partition targets bind the parent disk WWN
 and/or serial plus the partition-table PARTUUID. A partition must already
 exist on the selected parent disk; unattended restore never creates or
