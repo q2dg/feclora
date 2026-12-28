@@ -9,6 +9,7 @@ import base64
 import gettext
 import json
 import os
+import re
 import stat
 import tempfile
 import uuid
