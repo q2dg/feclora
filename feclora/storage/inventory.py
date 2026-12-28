@@ -181,6 +181,7 @@ def is_internal_disk(device: dict[str, Any]) -> bool:
     """
     return (
         device.get("type") == "disk"
+        and device.get("removable") is False
         and device.get("hotplug") is False
         and isinstance(device.get("transport"), str)
         and device["transport"].strip().lower() in _INTERNAL_DISK_TRANSPORTS
