@@ -70,12 +70,13 @@ def discover_repository_pxe_sidecars(
     candidates: set[tuple[str, str]] = set()
     for repository_id in filesystem_repository_ids:
         with filesystem_context({"repository_id": repository_id}, write=False) as root:
-            for path in Path(root).iterdir():
-                name = path.name
+            names = {path.name for path in Path(root).iterdir()}
+            for name in names:
                 if not name.endswith(".answer.json"):
                     continue
                 image_id = name[:-len(".answer.json")]
-                if image_id_pattern.fullmatch(image_id):
+                if (image_id_pattern.fullmatch(image_id)
+                        and f"{image_id}.manifest.json" in names):
                     candidates.add((repository_id, image_id))
 
     s3_manager = s3_manager_factory()
@@ -86,22 +87,30 @@ def discover_repository_pxe_sidecars(
             repository = s3_manager.repository(repository_id)
             prefix = f"{repository.prefix}/" if repository.prefix else ""
             paginator = repository.client.get_paginator("list_objects_v2")
+            keys = set()
             for page in paginator.paginate(
                 Bucket=repository.config.bucket, Prefix=prefix,
             ):
-                for item in page.get("Contents", []):
-                    key = item.get("Key", "")
-                    relative = key[len(prefix):] if key.startswith(prefix) else ""
-                    parts = relative.split("/")
-                    if len(parts) != 2 or not parts[1].endswith(".answer.json"):
-                        continue
-                    image_id = parts[1][:-len(".answer.json")]
-                    if image_id_pattern.fullmatch(image_id) and parts[0] == image_id:
-                        candidates.add((repository_id, image_id))
+                keys.update(
+                    item.get("Key", "") for item in page.get("Contents", [])
+                    if isinstance(item.get("Key"), str)
+                )
+            for key in keys:
+                relative = key[len(prefix):] if key.startswith(prefix) else ""
+                parts = relative.split("/")
+                if len(parts) != 2 or not parts[1].endswith(".answer.json"):
+                    continue
+                image_id = parts[1][:-len(".answer.json")]
+                manifest_key = prefix + image_id + "/" + image_id + ".manifest.json"
+                if (image_id_pattern.fullmatch(image_id) and parts[0] == image_id
+                        and manifest_key in keys):
+                    candidates.add((repository_id, image_id))
         finally:
             import os
             os.close(usage_fd)
 
+    if len(candidates) > 256:
+        raise ValueError("PXE sidecar discovery exceeded the 256-candidate safety limit")
     results = []
     for repository_id, image_id in sorted(candidates):
         manifest, sidecar = read_repository_pxe_sidecar(
