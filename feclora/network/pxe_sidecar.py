@@ -7,6 +7,7 @@ import re
 from typing import Any
 
 from feclora.network.pxe_answer import MAX_ANSWER_BYTES, PXEAnswerError, parse_pxe_answer
+from feclora.storage.image_manifest import ImageManifest, ManifestValidationError, MAX_MANIFEST_BYTES
 
 MAX_SIDECAR_BYTES = MAX_ANSWER_BYTES
 _IMAGE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
@@ -38,8 +39,14 @@ def parse_pxe_image_sidecar(
     """
     if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
         raise PXEImageSidecarError("image identifier is invalid")
-    if not isinstance(manifest, bytes) or not manifest:
-        raise PXEImageSidecarError("image manifest is unavailable")
+    if not isinstance(manifest, bytes) or not 1 <= len(manifest) <= MAX_MANIFEST_BYTES:
+        raise PXEImageSidecarError("image manifest is unavailable or exceeds the 1 MiB size limit")
+    try:
+        parsed_manifest = ImageManifest.from_json(manifest.decode("utf-8"))
+    except (UnicodeError, ManifestValidationError) as exc:
+        raise PXEImageSidecarError(f"image manifest is invalid: {exc}") from exc
+    if parsed_manifest.image_id != image_id:
+        raise PXEImageSidecarError("manifest image_id does not match the requested image identifier")
     if not isinstance(raw, bytes) or not 1 <= len(raw) <= MAX_SIDECAR_BYTES:
         raise PXEImageSidecarError("PXE image sidecar has an invalid size")
     try:
