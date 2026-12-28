@@ -1325,7 +1325,7 @@ class APITests(unittest.TestCase):
                 dispatch({"action": "stop_pxe_services"})
         manager.stop.assert_not_called()
 
-    def test_inspect_remote_job_uses_server_authenticated_tls(self):
+    def test_inspect_remote_job_uses_plain_tcp(self):
         job_id = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
         job = DeploymentJob.from_dict({
             "schema_version": 1, "job_id": job_id, "operation": "restore",
@@ -1336,11 +1336,9 @@ class APITests(unittest.TestCase):
         })
         config = SimpleNamespace(
             host="192.0.2.10", port=9443,
-            server_identity="URI:feclora-server", mac_address="52:54:00:12:34:56",
-            ca_file="/etc/feclora/pki/ca.crt",
+            mac_address="52:54:00:12:34:56",
         )
         with patch("feclora.deployment.runtime_config.load_client_runtime_config", return_value=config), \
-             patch("feclora.network.remote_clone_protocol.create_tls_context", return_value=object()), \
              patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=[
                  SimpleNamespace(address="192.0.2.20"),
              ]), \
@@ -1915,7 +1913,7 @@ class APITests(unittest.TestCase):
 
 
 
-    def test_plain_restore_uses_tls_transport_authentication(self):
+    def test_plain_restore_does_not_require_deployment_transport_security(self):
         from feclora.api import _execute_operation
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
