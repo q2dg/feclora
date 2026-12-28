@@ -37,6 +37,7 @@ from feclora.operation_catalog import CAPTURE_OPERATIONS
 from feclora.operation_families import OPERATION_FAMILIES, family_for_operation, operations_for_family
 from feclora.operation_plan import OperationPlanError, build_operation_plan, validate_clone_device_compatibility, validate_restore_target_compatibility
 from feclora.workflow_wizard import ProgressiveWizard
+from feclora.network.pxe_boot_request import PXEBootRequestError, parse_pxe_boot_request
 
 
 def _read_boot_local_preferences() -> dict[str, str]:
@@ -76,6 +77,8 @@ class FecloraGTK:
         self._keyboard_preferences_loaded = False
         self._keyboard_layout_loading = False
         self.api = GtkAPIClient()
+        self._pxe_handoff = self._read_interactive_pxe_handoff()
+        self._pxe_enrollment_started = False
         self.window = Adw.ApplicationWindow(application=application)
         self.toast_overlay = Adw.ToastOverlay()
         self.window.set_content(self.toast_overlay)
@@ -108,6 +111,30 @@ class FecloraGTK:
         if translated != key:
             return translated
         return MESSAGES.get(self.language, MESSAGES["en"]).get(key, MESSAGES["en"].get(key, key))
+
+    @staticmethod
+    def _read_interactive_pxe_handoff() -> dict[str, Any] | None:
+        try:
+            command_line = Path("/proc/cmdline").read_text(encoding="ascii")
+        except OSError:
+            return None
+        if "feclora.pxe_mode=interactive" not in command_line:
+            return None
+        try:
+            request = parse_pxe_boot_request(command_line)
+        except PXEBootRequestError as exc:
+            return {"error": str(exc)}
+        if request.mode != "interactive" or request.job_id is None:
+            return None
+        if (not request.server_address or request.coordinator_port is None
+                or not request.client_mac):
+            return {"error": "interactive PXE boot is missing its coordinator endpoint or client MAC"}
+        return {
+            "host": request.server_address,
+            "port": request.coordinator_port,
+            "job_id": request.job_id,
+            "client_mac": request.client_mac,
+        }
 
     @staticmethod
     def _on_close_request(_window: Gtk.Window) -> bool:
@@ -315,6 +342,174 @@ class FecloraGTK:
         self.navigation_page_ids = [page_id for page_id, _label in PAGES]
         self._present_content(content, "Feclora", self.tr("overview"))
         self._select_page(None, "overview")
+        if self._pxe_handoff is not None and not self._pxe_enrollment_started:
+            self._pxe_enrollment_started = True
+            GLib.idle_add(self._begin_interactive_pxe_enrollment)
+
+    def _begin_interactive_pxe_enrollment(self) -> bool:
+        handoff = self._pxe_handoff
+        if handoff is None:
+            return False
+        if "error" in handoff:
+            self.toast_overlay.add_toast(Adw.Toast.new(
+                "Interactive PXE handoff is invalid: " + str(handoff["error"])
+            ))
+            return False
+        self.toast_overlay.add_toast(Adw.Toast.new(
+            "PXE deployment detected. Inspecting the Server job and local targets…"
+        ))
+        self.api.submit(
+            "inspect_remote_job",
+            {"host": handoff["host"], "job_id": handoff["job_id"], "port": handoff["port"]},
+            on_success=lambda result: self._load_interactive_pxe_choices(handoff, result),
+            on_error=self._show_error,
+        )
+        return False
+
+    def _load_interactive_pxe_choices(
+        self, handoff: dict[str, Any], inspection: dict[str, Any],
+    ) -> None:
+        job = inspection.get("job") if isinstance(inspection, dict) else None
+        if (not isinstance(job, dict) or job.get("job_id") != handoff["job_id"]
+                or job.get("operation") not in {"save", "restore", "clone"}
+                or job.get("target_type") not in {"disk", "partition", "logical_volume"}):
+            self._show_error(RuntimeError("Server returned an unsupported or mismatched PXE deployment job"))
+            return
+        collected: dict[str, Any] = {}
+        def accept_inventory(value: Any) -> None:
+            collected["inventory"] = value
+            finish()
+        def accept_interfaces(value: Any) -> None:
+            collected["interfaces"] = value
+            finish()
+        def finish() -> None:
+            if "inventory" not in collected or "interfaces" not in collected:
+                return
+            devices = self._interactive_pxe_targets(collected["inventory"], job["target_type"])
+            interfaces = collected["interfaces"]
+            interfaces = interfaces.get("interfaces", []) if isinstance(interfaces, dict) else []
+            interfaces = [
+                item for item in interfaces
+                if isinstance(item, dict) and isinstance(item.get("interface"), str)
+                and isinstance(item.get("address"), str)
+            ]
+            if not devices:
+                self._show_error(RuntimeError(
+                    "No local " + str(job["target_type"]) + " target is available for this PXE job"
+                ))
+                return
+            if not interfaces:
+                self._show_error(RuntimeError("No configured IPv4 interface is available for the PXE control session"))
+                return
+            self._show_interactive_pxe_enrollment_dialog(handoff, job, devices, interfaces)
+        self.api.submit("inventory", on_success=accept_inventory, on_error=self._show_error)
+        self.api.submit("network_interfaces", on_success=accept_interfaces, on_error=self._show_error)
+
+    @staticmethod
+    def _interactive_pxe_targets(inventory: Any, target_type: str) -> list[dict[str, Any]]:
+        if not isinstance(inventory, dict):
+            return []
+        if target_type == "logical_volume":
+            topology = inventory.get("volume_topology", {})
+            if not isinstance(topology, dict) or topology.get("status") != "available":
+                return []
+            result = []
+            for group in topology.get("volume_groups", []):
+                if not isinstance(group, dict) or group.get("status") != "healthy":
+                    continue
+                for item in group.get("logical_volumes", []):
+                    if (isinstance(item, dict) and isinstance(item.get("path"), str)
+                            and item.get("segment_type") in {"linear", "thin"}
+                            and not item.get("snapshot") and not item.get("hidden")
+                            and item.get("health") in (None, "", "-", "ok", "healthy")
+                            and item.get("major_minor")):
+                        result.append(item)
+            return result
+        expected = "disk" if target_type == "disk" else "part"
+        return [
+            item for item in FecloraGTK._flatten_devices(inventory.get("devices"))
+            if item.get("type") == expected and isinstance(item.get("path"), str)
+            and item["path"].startswith("/dev/")
+        ]
+
+    def _show_interactive_pxe_enrollment_dialog(
+        self, handoff: dict[str, Any], job: dict[str, Any],
+        devices: list[dict[str, Any]], interfaces: list[dict[str, Any]],
+    ) -> None:
+        operation = job["operation"]
+        verb = "READ" if operation == "save" else "ERASE"
+        device_labels = [
+            " · ".join(str(value) for value in (
+                item.get("path"), item.get("model"), item.get("size_bytes"),
+                item.get("serial") or item.get("wwn"),
+            ) if value)
+            for item in devices
+        ]
+        interface_labels = [
+            f"{item['interface']} · {item['address']}/{item.get('prefix_length', '')}"
+            for item in interfaces
+        ]
+        device_picker = Gtk.DropDown.new_from_strings(device_labels)
+        interface_picker = Gtk.DropDown.new_from_strings(interface_labels)
+        confirmation = Gtk.Entry()
+        confirmation.set_placeholder_text(f"Type {verb} /dev/… to approve the selected local target")
+        grid = Gtk.Grid(column_spacing=12, row_spacing=10)
+        grid.attach(Gtk.Label(label="Local target", xalign=0), 0, 0, 1, 1)
+        grid.attach(device_picker, 1, 0, 1, 1)
+        grid.attach(Gtk.Label(label="Control network", xalign=0), 0, 1, 1, 1)
+        grid.attach(interface_picker, 1, 1, 1, 1)
+        grid.attach(Gtk.Label(label="Typed approval", xalign=0), 0, 2, 1, 1)
+        grid.attach(confirmation, 1, 2, 1, 1)
+        warning = Gtk.Label(
+            label="The Client will report READY only after it rechecks the selected device. "
+                  "The Server must separately arm the job before any write begins.",
+            xalign=0, wrap=True,
+        )
+        warning.add_css_class("dim-label")
+        grid.attach(warning, 0, 3, 2, 1)
+        dialog = Adw.MessageDialog.new(
+            self.window, "Join interactive PXE deployment",
+            f"Job {handoff['job_id']} · {operation} · {job['target_type']}. "
+            "Select the local device and network path, then approve the exact target.",
+        )
+        dialog.set_extra_child(grid)
+        dialog.add_response("cancel", "Not now")
+        dialog.add_response("join", "Join deployment")
+        dialog.set_response_appearance("join", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("cancel")
+        dialog.set_response_enabled("join", False)
+        def update_approval(_entry: Gtk.Entry) -> None:
+            index = device_picker.get_selected()
+            expected = f"{verb} {devices[index]['path']}" if index < len(devices) else ""
+            dialog.set_response_enabled("join", bool(expected) and confirmation.get_text() == expected)
+        confirmation.connect("changed", update_approval)
+        def respond(_dialog: Adw.MessageDialog, response: str) -> None:
+            if response != "join":
+                return
+            device_index = device_picker.get_selected()
+            interface_index = interface_picker.get_selected()
+            if device_index >= len(devices) or interface_index >= len(interfaces):
+                self._show_error(RuntimeError("PXE target or network selection is no longer valid"))
+                return
+            device = devices[device_index]
+            interface = interfaces[interface_index]
+            self.api.submit(
+                "start_client_job",
+                {
+                    "host": handoff["host"], "port": handoff["port"],
+                    "job_id": handoff["job_id"], "device_path": device["path"],
+                    "confirmation": confirmation.get_text(), "compression": "none",
+                    "network_interface": interface["interface"],
+                    "source_address": interface["address"],
+                },
+                on_success=lambda status: self.toast_overlay.add_toast(Adw.Toast.new(
+                    "PXE Client session: " + str(status.get("phase", "connecting"))
+                    + ". Waiting for the Server operator to arm the job."
+                )),
+                on_error=self._show_error,
+            )
+        dialog.connect("response", respond)
+        dialog.present()
 
     def _open_operation_workflow(self, _button: Gtk.Button, operation_id: str) -> None:
         """Open the existing operation form with a semantic operation preselected."""
