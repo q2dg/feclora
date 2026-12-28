@@ -12,63 +12,103 @@ title: Configuring Server and Client deployment modes
 
 *Illustrative mockup — not a screenshot. The topology, addresses and readiness states are fictional; the actual workflow and its limits are described below.*
 
-The TLS deployment runtime is opt-in. PXE services and the control
-listener do not start automatically at boot.
+Feclora's deployment runtime is opt-in. PXE services and the deployment
+control listener do not start automatically at boot. Deployment control and
+unicast payloads use plain TCP: Feclora does not generate or require a CA,
+certificates or private keys.
 
-See [Certificate management](CERTIFICATE-MANAGEMENT.md) for the Server CA/certificate and Client trust model.
+**Network requirement:** use a dedicated, isolated deployment network or VLAN.
+The control protocol is neither encrypted nor authenticated. A device able to
+reach or intercept the deployment network can observe or alter job traffic,
+spoof a reported MAC address, or interfere with a restore. Do not expose the
+deployment control port to an untrusted or shared network.
 
 ## Filesystem preparation
 
-Feclora creates these directories during initial Server setup. They
-must remain root-owned and mode 0700. The Server creates
-`/etc/feclora/deployment-server.json` automatically when it has no existing
-configuration. Do not copy its CA private key to a Client.
-
-The JSON configuration files must be root-owned regular files with mode 0600.
-The CA certificate, Server certificate and Server private key must be root-owned regular files. The Server private key must have no group/other permissions. Image encryption uses operation-scoped symmetric passphrases; age identities and recipient material are not provisioned in the deployment TLS configuration. Symlink paths are rejected.
-
-For each Client, provision the CA certificate and configure the Server address
-and expected Server certificate identity. Clients do not create, import or
-present TLS certificates. The Server never authenticates individual Clients.
-Do not put private keys or CA private key in TFTP/HTTP boot assets.
+Feclora creates the Server configuration and repository directories during
+initial setup. They must remain root-owned and private. Runtime configuration
+files must be root-owned regular files with mode 0600; symlinks are rejected.
+No CA private key, Server private key or TLS certificate is created or copied
+to the ISO, Server or Clients.
 
 ## Server configuration
 
-Install /etc/feclora/deployment-server.json with this schema (replace every
-example path and identity):
+The Server creates `/etc/feclora/deployment-server.json` when no configuration
+exists. Its schema is version 2:
 
-The Server writes a private hash-chained job journal under /var/lib/feclora/deployments; the directory is created root-owned with mode 0700. On startup, verified journals reconstruct the last job/client states for operator review. This is audit-only recovery: live sessions are not recreated and destructive jobs are never resumed automatically.
+```json
+{
+  "schema_version": 2,
+  "bind_address": "192.0.2.10",
+  "port": 9443,
+  "repository": "/var/lib/feclora/images"
+}
+```
 
-For an interrupted job, the startup review offers an explicit operator reconciliation action. First inspect every Client and destination disk out of band; then select the acknowledgement and type exactly `RECONCILE <job-UUID>`. This appends a durable `operator_reconciled` event and closes the journal as failed, not successful. It does not retry, roll back, resume, or access any block device. Leaving the action pending is safe and prevents any implicit assumption about partial writes; Server refuses to create/arm another deployment until every interrupted journal has been reconciled.
+Replace the example address and repository path with the selected Server
+interface address and the intended image repository. The bind address must
+match the IPv4 address selected in Server mode.
 
-Clients verify the Server certificate. The Server associates each deployment
-session with the MAC address reported by the Client for job selection and
-status tracking.
+The Server writes a private hash-chained job journal under
+`/var/lib/feclora/deployments`. On startup, verified journals reconstruct
+the last job and Client states for operator review. This is audit-only
+recovery: live sessions are not recreated and destructive jobs are never
+resumed automatically.
 
-The bind address must exactly match the IPv4 address selected in Server mode.
-The Server UI creates one-client unicast save jobs or multi-client restore jobs and displays the job UUID. Restore offers unicast (one TLS payload stream per Client with bounded server-side concurrency) or multicast (one UDPcast stream shared by READY Clients), with per-Client result tracking. For restore jobs, it can also collect an optional stable target binding for each selected Client (WWN, serial number, or both). When configured, the Client checks those identifiers against its current device inventory before READY; the operator still selects the local device and types the destructive confirmation. Jobs without a binding retain the ordinary interactive selection. Each selected Client operator enters that UUID. The Server listener opens TCP/9443 only on the selected interface in Feclora's temporary firewalld zone. Unicast image payloads use TLS. Multicast payloads use UDPcast; their expected hashes arrive over the Server-authenticated control channel. The listener and temporary firewall rules are removed when the job UI exits.
+For an interrupted job, inspect every Client and destination disk out of band,
+then use the explicit operator reconciliation action and type exactly
+`RECONCILE <job-UUID>`. This appends a durable `operator_reconciled` event and
+closes the journal as failed, not successful. It does not retry, roll back,
+resume, or access any block device.
 
 ## Client configuration
 
-Install /etc/feclora/deployment-client.json on each Client:
+Install `/etc/feclora/deployment-client.json` on each Client. Its schema is
+version 2:
 
-## GTK walkthrough and screenshots
+```json
+{
+  "schema_version": 2,
+  "host": "192.0.2.10",
+  "port": 9443,
+  "mac_address": "52:54:00:12:34:56",
+  "repository": "/var/lib/feclora/images"
+}
+```
 
-Illustrations may be real screenshots from a version-matched build or clearly labeled mockups. Mockups must not be presented as runtime evidence; follow the [screenshot and mockup policy](assets/screenshots/README.md).
+The MAC address is an operational identifier used for deduplication and
+status tracking only. It is not a credential and does not authenticate the
+Client. The configuration is root-owned and mode 0600.
 
-## Scope and safety limits
+## Server and Client operation
 
-For a multi-Client restore, the GTK job form can select either the local
-Server image repository or a mounted, verified SSHFS/NFS/SMB repository. The
-job journal stores only the managed repository ID, not a path. The Server
-resolves that ID again when the persistent deployment service starts, validates
-the manifest and each artifact's exact size and SHA-256 digest. The Server sends one independent authenticated TLS unicast stream per READY
-Client, with bounded concurrency. Each Client verifies the received artifact
-digest against the TLS-delivered manifest before restore and verifies its
+The Server UI creates one-client unicast save jobs or multi-client restore
+jobs and displays the job UUID. Clients connect to the configured Server
+address and report their MAC address. The Server tracks connected, READY,
+running and terminal states by that reported address.
+
+Restore offers unicast (one independent plain TCP stream per Client with
+bounded server-side concurrency) or multicast (one UDPcast stream shared by
+READY Clients), with per-Client result tracking. Multicast payloads use UDPcast;
+their manifests and control messages arrive over the plain TCP control channel.
+The Server listener opens TCP/9443 only on the selected interface in Feclora's
+temporary firewalld zone. The listener and temporary firewall rules are
+removed when the job UI exits.
+
+For a multi-Client restore, the GTK job form can select either the local Server
+image repository or a mounted, verified SSHFS/NFS/SMB repository. The Server
+resolves the managed repository ID, validates the manifest and each artifact's
+exact size and SHA-256 digest, and sends bounded streams to Clients. Each
+Client verifies the received artifact digest before restore and verifies its
 destination by read-back. A failed receiver does not stop transfers to peers.
 Keep the repository mounted until all Client terminal results have been
-collected. The remote repository's files must satisfy Feclora's root-owned
-image-manifest checks; NFS root-squash may prevent this.
+collected.
+
+Optional age image encryption remains an artifact-level feature. The operator
+enters one operation-scoped passphrase, which is delivered to Clients over
+the same plain TCP control connection. It is not encrypted in transit; use
+this feature only on the isolated, trusted deployment network. The passphrase
+is never embedded in the answer JSON or deployment journal.
 
 ## PXE Live and unattended answer workflow
 
@@ -76,28 +116,33 @@ The embedded PXE stack boots the same Fedora Live kernel, initramfs and
 squashfs used by the Feclora ISO. The interactive PXE entry opens the normal
 Live GTK interface; operators do not need to boot the ISO manually.
 
-### Destructive-operation security boundary
+The PXE Server uses HTTP for boot assets and answer files. The persistent
+deployment control listener uses plain TCP. Image payloads use unicast TCP or
+UDPcast multicast according to the job. No certificate bootstrap or trust
+provisioning is part of this workflow.
 
-The answer JSON is declarative data, not shell code. It identifies the image,
-managed repository ID and stable whole-disk WWN/serial selector and explicitly requests
-restore/start. The Server validates it before publication. The Live image downloads and validates the answer. The Live client resolves the repository ID through its normal SSHFS, NFS,
-SMB/CIFS or S3 manager, using credentials already protected in its Live
-configuration. The PXE Server does not access remote storage or image data.
-PXE Clients may send it best-effort operational telemetry, which is not
-authenticated proof of a restore result. Unique target resolution and immediate pre-write identity
-revalidation are connected for whole-disk restore; physical acceptance remains
-pending. A URL, DHCP lease, MAC address, job UUID or successful
-download is not authorization by itself.
+## Scope and safety limits
 
-The current implementation downloads and validates the answer in Live and
-connects managed-repository whole-disk restore to the existing engine. The target is
-revalidated immediately before writing and the result is read back. Hardware acceptance remains pending; test only with
-disposable disks. The PXE Server enforces the configured unique-MAC count
-and/or serving-time limit, but MAC spoofing is not prevented and MAC is not an
-authentication mechanism.
+The PXE answer is declarative data, not shell code. It identifies the image,
+managed repository ID and restore parameters. The Server validates it before
+publication; the Live Client validates it before use. Repository credentials
+remain in the Client's protected configuration and are never placed in the
+answer file.
 
-### Durable Client progress and restart history
+A reported MAC address, job UUID, HTTP download or successful TCP connection
+does not authenticate a machine. The PXE admission ledger is an operational
+limit, not a security boundary; MAC spoofing is not prevented. The network
+operator must ensure the deployment VLAN contains only intended equipment.
 
-The Server journals bounded progress checkpoints received over the Server-authenticated TLS session. The first snapshot for a Client is persisted, followed by checkpoints after at least 1 MiB of additional progress or five seconds; phase and total-size changes are also persisted immediately. This bounds journal growth while retaining useful restart diagnostics. The Deployment history view reports the last durable checkpoint per Client, not a live rate estimate.
+A progress checkpoint is an audit record, not a recovery cursor. After a
+Server process or host restart, Feclora does not reconnect the old Client
+session, continue a transfer, or resume disk I/O. Operators must inspect every
+Client and destination device and reconcile the interrupted job before
+creating a new one. A partially written destination remains potentially
+unusable.
 
-A progress checkpoint is an audit record, not a recovery cursor. After a Server process or host restart, Feclora does not reconnect the old Client session, continue a transfer, or resume disk I/O. The last recorded byte count may precede the actual point of interruption. Operators must inspect every Client and destination device and reconcile the interrupted job before creating a new one. A partially written destination remains potentially unusable.
+## GTK walkthrough and screenshots
+
+Illustrations may be real screenshots from a version-matched build or clearly
+labeled mockups. Mockups must not be presented as runtime evidence; follow the
+[screenshot and mockup policy](assets/screenshots/README.md).
