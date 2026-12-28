@@ -371,6 +371,7 @@ class FecloraGTK:
     ) -> None:
         job = inspection.get("job") if isinstance(inspection, dict) else None
         if (not isinstance(job, dict) or job.get("job_id") != handoff["job_id"]
+                or inspection.get("client_mac") != handoff["client_mac"]
                 or job.get("operation") not in {"save", "restore", "clone"}
                 or job.get("target_type") not in {"disk", "partition", "logical_volume"}):
             self._show_error(RuntimeError("Server returned an unsupported or mismatched PXE deployment job"))
