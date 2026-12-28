@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate one canonical schema-v1 unattended answer for a Client cohort."""
+"""Generate one canonical schema-v2 shared unattended restore answer."""
 from __future__ import annotations
 
 import argparse
@@ -42,35 +42,56 @@ def build_shared_answer(
     *,
     image_id: str,
     repository_id: str,
-    clients: list[str],
-    network_interface: str,
-    boot_method: str = "iso",
+    clients: list[str] | None = None,
+    network_interface: str = "auto",
+    boot_method: str = "pxe",
     target_type: str = "disk",
     transport: str = "unicast",
+    max_clients: int | None = None,
+    max_duration_seconds: int | None = None,
     job_id: str | None = None,
 ) -> str:
-    """Validate a Client cohort and return its canonical unattended answer."""
-    bindings: dict[str, dict[str, str | None]] = {}
+    """Build the shared unattended answer; PXE clients are admitted dynamically."""
     macs: list[str] = []
-    for entry in clients:
-        mac, binding = _parse_binding(entry, target_type)
-        macs.append(mac)
-        bindings[mac] = binding
+    bindings: dict[str, dict[str, str | None]] = {}
+    if boot_method == "pxe":
+        if target_type != "disk":
+            raise AnswerGenerationError("unattended PXE restore automatically selects one compatible internal whole disk")
+        if clients:
+            raise AnswerGenerationError("PXE answers do not accept a client MAC allowlist")
+        if max_clients is None and max_duration_seconds is None:
+            raise AnswerGenerationError("PXE admission requires a client limit, a time limit, or both")
+        admission_mode = "unattended"
+        interface = "auto"
+    else:
+        for entry in clients or []:
+            mac, binding = _parse_binding(entry, target_type)
+            macs.append(mac)
+            bindings[mac] = binding
+        admission_mode = None
+        interface = network_interface
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "job_id": job_id or str(uuid4()),
         "operation": "restore",
         "image_id": image_id,
         "target_type": target_type,
         "authorized_clients": macs,
-        "network_interface": "auto" if boot_method == "pxe" else network_interface,
+        "network_interface": interface,
         "boot_method": boot_method,
         "transport": transport,
         "start_policy": "automatic",
         "repository_id": repository_id,
-        "target_bindings": bindings,
         "confirm_destructive": True,
     }
+    if admission_mode is not None:
+        payload.update({
+            "admission_mode": admission_mode,
+            "max_clients": max_clients,
+            "max_duration_seconds": max_duration_seconds,
+        })
+    if bindings:
+        payload["target_bindings"] = bindings
     if transport == "multicast":
         payload.update(multicast_network_settings(payload["job_id"]))
     try:
@@ -78,7 +99,7 @@ def build_shared_answer(
     except JobValidationError as exc:
         raise AnswerGenerationError(str(exc)) from exc
     answer = job.to_dict()
-    return json.dumps(answer, sort_keys=True, separators=(",", ":")) + "\n"
+    return json.dumps(answer, sort_keys=True, separators=(",", ":")) + "\\n"
 
 
 def write_shared_answer(document: str, output: str) -> None:
@@ -113,8 +134,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--repository-id", required=True)
-    parser.add_argument("--client", action="append", required=True,
-                        help="repeat for each Client: MAC=WWN|SERIAL|PARTUUID (PARTUUID required for partition; leave it empty for disk)")
+    parser.add_argument("--client", action="append", default=None,
+                        help="ISO/USB cohort only: repeat MAC=WWN|SERIAL|PARTUUID")
+    parser.add_argument("--max-clients", type=int,
+                        help="PXE admission cap; optional when a time limit is set")
+    parser.add_argument("--max-duration-seconds", type=int,
+                        help="PXE admission window in seconds; optional when a client cap is set")
     parser.add_argument("--network-interface", default="enp2s0",
                         help="Server/Live interface for ISO or USB boot (default: enp2s0)")
     parser.add_argument("--boot-method", choices=("iso", "pxe"), default="iso")
@@ -127,7 +152,8 @@ def main() -> int:
             image_id=args.image_id, repository_id=args.repository_id,
             clients=args.client, network_interface=args.network_interface,
             boot_method=args.boot_method, target_type=args.target_type,
-            transport=args.transport,
+            transport=args.transport, clients=args.client,
+            max_clients=args.max_clients, max_duration_seconds=args.max_duration_seconds,
         )
         write_shared_answer(document, args.output)
     except (AnswerGenerationError, OSError) as exc:
@@ -136,7 +162,9 @@ def main() -> int:
     job = json.loads(document)
     print(json.dumps({
         "output": args.output, "job_id": job["job_id"],
-        "authorized_clients": len(job["authorized_clients"]),
+        "admission_mode": job.get("admission_mode", "cohort"),
+        "max_clients": job.get("max_clients"),
+        "max_duration_seconds": job.get("max_duration_seconds"),
         "transport": job["transport"], "boot_method": args.boot_method,
     }, sort_keys=True, indent=2))
     return 0
