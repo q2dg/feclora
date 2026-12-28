@@ -391,12 +391,12 @@ class PXEAdmission:
                     raise PXEAdmissionError("published PXE answer cannot be parsed for report authorization") from exc
                 if (not isinstance(document, dict)
                         or isinstance(document.get("schema_version"), bool)
-                        or document.get("schema_version") != 1
-                        or document.get("boot_method") != "pxe"):
-                    raise PXEAdmissionError("published PXE answer has an invalid schema or boot method")
-                allowed_clients = document.get("authorized_clients")
-                if not isinstance(allowed_clients, list) or mac.lower() not in allowed_clients:
-                    raise PXEAdmissionError("PXE client MAC is not authorized by the published DeploymentJob")
+                        or document.get("schema_version") != 2
+                        or document.get("boot_method") != "pxe"
+                        or document.get("admission_mode") != "unattended"
+                        or document.get("authorized_clients") != []
+                        or document.get("target_bindings") not in (None, {})):
+                    raise PXEAdmissionError("published PXE answer has an invalid dynamic-admission schema or boot method")
             elif not known_started:
                 raise PXEAdmissionError("PXE restore report has no previously received start event")
             record = {
@@ -503,6 +503,15 @@ class _Handler(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlsplit(self.path).path
+        if path == "/pxe/status":
+            body = json.dumps(self.admission.status(), sort_keys=True).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
         prefix, _, mac = path.rpartition("/")
         if prefix == "/pxe/admit":
             allowed, reason = self.admission.admit(mac)
