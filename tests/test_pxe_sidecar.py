@@ -76,6 +76,12 @@ class PXEImageSidecarTests(unittest.TestCase):
         manifest = self.manifest()
         job = self.job()
         job["boot_method"] = "iso"
+        job["authorized_clients"] = ["02:00:00:00:00:01"]
+        job["network_interface"] = "eth0"
+        job["start_policy"] = "manual"
+        job.pop("admission_mode")
+        job.pop("max_clients")
+        job.pop("max_duration_seconds")
         raw = json.dumps({
             "schema_version": 1, "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
             "job": job,
