@@ -2191,3 +2191,36 @@ class APITests(unittest.TestCase):
             })
         self.assertEqual(result["job_state"], "created")
 
+
+class LocalRepositoryMountAPITests(unittest.TestCase):
+    def test_mount_local_repository_dispatches_selected_device(self):
+        manager = SimpleNamespace(mount=Mock(return_value={"id": "local-test", "verified": True}))
+        with patch("feclora.api._local_repository_manager", return_value=manager):
+            result = dispatch({
+                "action": "mount_local_repository",
+                "params": {"device": "/dev/sdb1"},
+            })
+        manager.mount.assert_called_once_with("/dev/sdb1")
+        self.assertEqual(result["repository"]["id"], "local-test")
+
+    def test_unmount_local_repository_dispatches_repository_id(self):
+        manager = SimpleNamespace(unmount=Mock(return_value={"id": "local-test", "unmounted": True}))
+        with patch("feclora.api._local_repository_manager", return_value=manager):
+            result = dispatch({
+                "action": "unmount_local_repository",
+                "params": {"repository_id": "local-test"},
+            })
+        manager.unmount.assert_called_once_with("local-test")
+        self.assertTrue(result["unmounted"])
+
+    def test_local_repository_mount_api_rejects_extra_parameters(self):
+        manager = SimpleNamespace(mount=Mock())
+        with patch("feclora.api._local_repository_manager", return_value=manager):
+            with self.assertRaisesRegex(APIError, "exactly"):
+                dispatch({
+                    "action": "mount_local_repository",
+                    "params": {"device": "/dev/sdb1", "force": True},
+                })
+        manager.mount.assert_not_called()
+
+
