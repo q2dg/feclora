@@ -297,7 +297,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         from feclora.deployment.journal import DeploymentJournal
 
         job = DeploymentJob.from_dict({
-            "schema_version": 1, "job_id": "12345678-1234-4234-8234-123456789abc",
+            "schema_version": 2, "job_id": "12345678-1234-4234-8234-123456789abc",
             "operation": "restore", "image_id": "image-1",
             "authorized_clients": ["02:00:00:00:00:01"],
             "network_interface": "enp1s0", "transport": "unicast",
@@ -443,7 +443,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as repository:
             manifest = {
-                "schema_version": 1, "image_id": "image-1", "image_type": "partition",
+                "schema_version": 2, "image_id": "image-1", "image_type": "partition",
                 "source_size_bytes": 4096, "logical_sector_size": 512,
                 "partition_table": "none",
                 "artifacts": [{
