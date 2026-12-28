@@ -663,7 +663,7 @@ class ClientDeploymentService:
                     confirmation = f"ERASE {device_path}"
                 if job.operation != "save" and (image_encrypt or image_sign):
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
-                if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
+                if job.job_id != self.job_id or job.transport not in {"unicast", "multicast", "auto"}:
                     raise DeploymentControlError("Server job does not match this Client service request or supported transport")
                 if job.operation == "save":
                     (save_repository_path, save_repository_lock_fd,
