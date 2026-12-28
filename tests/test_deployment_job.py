@@ -29,13 +29,15 @@ class DeploymentJobTests(unittest.TestCase):
         self.assertFalse(job.authorizes_client("52:54:00:12:34:AC"))
 
     def _pxe_job(self, **changes):
-        return valid_job(
+        payload = valid_job(
             authorized_clients=[], transport="unicast", network_interface="auto",
             repository_id="nas-images", boot_method="pxe",
             confirm_destructive=True, start_policy="automatic",
             admission_mode="unattended", max_clients=12,
-            max_duration_seconds=300, **changes,
+            max_duration_seconds=300,
         )
+        payload.update(changes)
+        return payload
 
     def test_pxe_job_requires_explicit_destructive_confirmation(self):
         payload = self._pxe_job(confirm_destructive=False)
