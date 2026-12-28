@@ -98,6 +98,7 @@ python3-libguestfs
 fuse-sshfs
 nfs-utils
 cifs-utils
+davfs2
 age
 partclone
 udpcast
