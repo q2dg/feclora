@@ -30,7 +30,7 @@ See the [Fedora compatibility baseline](docs/FEDORA-45-COMPATIBILITY.md) and
   destination independently and bounds concurrent transfers. Real multi-host
   throughput and disposable-media acceptance remain operator validation.
 - Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
-- Boot the same Live environment through PXE; unattended schema-v1 restore
+- Boot the same Live environment through PXE; unattended schema-v2 restore
   supports whole disks and existing partitions through the same shared
   DeploymentJob, using WWN/serial or parent-disk identity plus PARTUUID.
 - Capture Btrfs subvolume streams with full or incremental `btrfs send`,
