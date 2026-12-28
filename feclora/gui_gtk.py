@@ -1217,7 +1217,7 @@ class FecloraGTK:
             description=self.tr("pxe_answers_description"),
         )
         self.page_body.append(answer_group)
-        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs"), self.tr("same_origin_image_sidecar")])
+        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs"), "Same-origin image sidecar"])
         add_row(answer_group, self.tr("answer_source"), self.pxe_answer_source)
         self.pxe_answer_job_id = Gtk.Entry()
         self.pxe_answer_job_id.set_placeholder_text(self.tr("deployment_job_optional"))
@@ -1569,7 +1569,7 @@ class FecloraGTK:
                 request["url"] = value
             elif source == "image_url":
                 if not value:
-                    raise ValueError(self.tr("pxe_answer_image_manifest_url_required"))
+                    raise ValueError("Enter a valid URL ending in <image_id>.manifest.json")
                 request["manifest_url"] = value
                 image_id = value.rsplit("/", 1)[-1].removesuffix(".manifest.json")
                 if not image_id or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
