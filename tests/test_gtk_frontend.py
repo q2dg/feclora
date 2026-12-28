@@ -50,6 +50,24 @@ class GTKFrontendStructureTests(unittest.TestCase):
             with self.subTest(language=language):
                 self.assertTrue(required.issubset(MESSAGES[language]))
 
+    def test_local_repository_mount_actions_are_wired_in_create_and_images_views(self):
+        for method in (
+            "_populate_capture_mountable_devices",
+            "_mount_selected_capture_repository",
+            "_unmount_selected_capture_repository",
+            "_populate_image_mountable_devices",
+            "_mount_selected_local_repository",
+            "_unmount_selected_local_repository",
+            "_refresh_capture_local_repositories",
+            "_refresh_image_local_repositories",
+        ):
+            self.assertIn(method, self.methods)
+        self.assertIn('"mount_local_repository"', self.source)
+        self.assertIn('"unmount_local_repository"', self.source)
+        self.assertIn('"nosuid,nodev,noexec"', Path(
+            "feclora/storage/local_repository_manager.py"
+        ).read_text(encoding="utf-8"))
+
     def test_frontend_loads_compiled_gettext_catalogs_with_dictionary_fallback(self):
         self.assertIn("import gettext", self.source)
         self.assertIn('locale_dir = Path(__file__).resolve().parent / "locale"', self.source)
