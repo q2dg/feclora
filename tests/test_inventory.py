@@ -21,6 +21,8 @@ SAMPLE = {
             "log-sec": 512,
             "ro": False,
             "tran": "sata",
+            "hotplug": False,
+            "rm": False,
             "model": "Example disk",
             "vendor": "Example",
             "serial": "SERIAL-1",
@@ -58,6 +60,8 @@ class ParseInventoryTests(unittest.TestCase):
         self.assertEqual(disk["size_bytes"], 1000000)
         self.assertEqual(disk["major_minor"], "8:0")
         self.assertEqual(disk["logical_sector_size"], 512)
+        self.assertFalse(disk["hotplug"])
+        self.assertFalse(disk["removable"])
         self.assertEqual(disk["children"][0]["filesystem"], "ext4")
         self.assertEqual(disk["children"][0]["partuuid"], "partuuid-1")
         self.assertEqual(disk["children"][0]["partition_type_guid"], "type-guid-1")
@@ -98,6 +102,8 @@ class ParseInventoryTests(unittest.TestCase):
         self.assertIn("PARTUUID", command[command.index("--output") + 1])
         self.assertIn("PARTTYPE", command[command.index("--output") + 1])
         self.assertIn("START", command[command.index("--output") + 1])
+        self.assertIn("HOTPLUG", command[command.index("--output") + 1])
+        self.assertIn("RM", command[command.index("--output") + 1])
         self.assertNotIn("wipefs", command)
         self.assertEqual(len(inventory["devices"]), 1)
         self.assertIn(inventory["volume_topology"]["status"], {"incomplete", "permission_required"})
@@ -135,6 +141,29 @@ class ParseInventoryTests(unittest.TestCase):
         from feclora.storage.inventory import assess_disk_compatibility
         disk = {"type":"disk", "path":"/dev/sda", "size_bytes":1000, "logical_sector_size":512, "mountpoints":[]}
         self.assertFalse(assess_disk_compatibility(disk, disk)["compatible"])
+
+
+    def test_internal_disk_requires_positive_bus_and_hotplug_metadata(self):
+        from feclora.storage.inventory import is_internal_disk
+        base = {"type": "disk", "transport": "sata", "hotplug": False, "removable": False}
+        self.assertTrue(is_internal_disk(base))
+        self.assertFalse(is_internal_disk({**base, "transport": "usb"}))
+        self.assertFalse(is_internal_disk({**base, "hotplug": True}))
+        self.assertFalse(is_internal_disk({**base, "hotplug": None}))
+        self.assertFalse(is_internal_disk({"type": "disk", "transport": None, "hotplug": False, "removable": False}))
+
+    def test_unique_internal_disk_selection_rejects_zero_or_multiple(self):
+        from feclora.storage.inventory import InventoryError, select_unique_internal_disk
+        source = {"type": "disk", "path": "/dev/src", "size_bytes": 1000, "logical_sector_size": 512, "mountpoints": []}
+        first = {"type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000, "logical_sector_size": 512, "mountpoints": [], "read_only": False, "transport": "nvme", "hotplug": False}
+        second = {"type": "disk", "path": "/dev/sda", "size_bytes": 2000, "logical_sector_size": 512, "mountpoints": [], "read_only": False, "transport": "sata", "hotplug": False}
+        self.assertEqual(select_unique_internal_disk([first], source), first)
+        with self.assertRaisesRegex(InventoryError, "found 0"):
+            select_unique_internal_disk([], source)
+        with self.assertRaisesRegex(InventoryError, "found 2"):
+            select_unique_internal_disk([first, second], source)
+        usb = {**first, "path": "/dev/sdb", "transport": "usb"}
+        self.assertEqual(select_unique_internal_disk([first, usb], source), first)
 
 
 if __name__ == "__main__":
