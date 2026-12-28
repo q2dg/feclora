@@ -72,6 +72,8 @@ def parse_pxe_image_sidecar(
         answer = parse_pxe_answer(json.dumps(job, sort_keys=True, separators=(",", ":")))
     except PXEAnswerError as exc:
         raise PXEImageSidecarError(f"PXE image sidecar job is invalid: {exc}") from exc
+    if parsed_manifest.image_type != "disk" or answer.get("target_type") != "disk":
+        raise PXEImageSidecarError("PXE unattended image sidecars require a whole-disk manifest and disk target")
     if answer.get("image_id") != image_id:
         raise PXEImageSidecarError("PXE image sidecar image_id does not match its manifest filename")
     return answer
