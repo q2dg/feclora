@@ -13,7 +13,8 @@ from unittest.mock import patch
 from feclora.network.pxe_answer_client import (
     PXEAnswerClientError, _discover_dhcp_answer_url, _managed_repository,
     _wait_for_age_passphrase, _pxe_report_callback, execute_live_pxe_restore, fetch_live_pxe_answer,
-    _start_shared_deployment_job, _resolve_target, _revalidate_target, main as pxe_answer_main,
+    _start_shared_deployment_job, _publish_interactive_pxe_handoff,
+    _resolve_target, _revalidate_target, main as pxe_answer_main,
 )
 
 
@@ -80,6 +81,59 @@ class PXEAnswerClientTests(unittest.TestCase):
             self.assertIsNone(result)
             self.assertEqual(seen, [])
             self.assertFalse(destination.exists())
+
+
+    def test_interactive_pxe_boot_returns_explicit_job_context_without_downloading_answer(self):
+        command = (
+            f"quiet feclora.pxe_mode=interactive feclora.pxe_job_id={JOB} "
+            "feclora.pxe_coordinator_address=192.0.2.10 "
+            "feclora.pxe_coordinator_port=9555 "
+            "feclora.pxe_client_mac=52:54:00:12:34:56"
+        )
+        with tempfile.TemporaryDirectory() as root:
+            result = fetch_live_pxe_answer(
+                command, destination=Path(root) / "answer.json",
+                downloader=lambda _url: self.fail("interactive PXE must not fetch an unattended answer"),
+                dhcp_url_provider=lambda: self.fail("interactive PXE must not discover DHCP answer URLs"),
+            )
+            self.assertEqual(result, {
+                "schema_version": 2, "job_id": JOB,
+                "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
+                "_client_mac": "52:54:00:12:34:56", "_interactive_pxe": True,
+            })
+            self.assertFalse((Path(root) / "answer.json").exists())
+
+    def test_interactive_pxe_handoff_publishes_private_root_owned_marker_once(self):
+        handoff = {
+            "job_id": JOB, "coordinator_address": "192.0.2.10",
+            "coordinator_port": 9555, "_client_mac": "52:54:00:12:34:56",
+        }
+        with tempfile.TemporaryDirectory() as root:
+            marker = Path(root) / "pxe" / "interactive-job.json"
+            result = _publish_interactive_pxe_handoff(handoff, marker)
+            self.assertEqual(result, str(marker))
+            self.assertEqual(json.loads(marker.read_text(encoding="utf-8")), {
+                "schema_version": 1, "job_id": JOB, "host": "192.0.2.10",
+                "port": 9555, "client_mac": "52:54:00:12:34:56",
+            })
+            self.assertEqual(marker.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(marker.parent.stat().st_mode & 0o777, 0o700)
+            with self.assertRaisesRegex(PXEAnswerClientError, "already pending"):
+                _publish_interactive_pxe_handoff(handoff, marker)
+
+    def test_interactive_pxe_main_publishes_context_instead_of_starting_client_early(self):
+        handoff = {
+            "schema_version": 2, "job_id": JOB,
+            "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
+            "_client_mac": "52:54:00:12:34:56", "_interactive_pxe": True,
+        }
+        with patch("feclora.network.pxe_answer_client._clear_stale_age_passphrase_files"), \\
+             patch("feclora.network.pxe_answer_client.fetch_live_pxe_answer", return_value=handoff), \\
+             patch("feclora.network.pxe_answer_client._publish_interactive_pxe_handoff", return_value="/run/feclora/pxe/interactive-job.json") as publish, \\
+             patch("feclora.network.pxe_answer_client.subprocess.run") as run:
+            self.assertEqual(pxe_answer_main(), 0)
+        publish.assert_called_once_with(handoff)
+        run.assert_not_called()
 
     def test_unattended_boot_downloads_validates_and_publishes_answer(self):
         with tempfile.TemporaryDirectory() as root:
