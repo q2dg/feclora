@@ -57,6 +57,17 @@ class SystemdCredentialStoreTests(unittest.TestCase):
         }])
         self.assertNotIn("secret", repr(entries))
 
+    def test_webdav_secret_is_registered_as_encrypted_mount_credential(self):
+        result = self.store.put("dav", "webdav", b"backup:opaque-password")
+        self.assertEqual(result["name"], "feclora-dav-webdav")
+        self.assertEqual(result["path"], str(self.root / "feclora-dav-webdav.cred"))
+        self.assertIn(
+            {"id": "dav", "kind": "webdav", "name": "feclora-dav-webdav",
+             "path": str(self.root / "feclora-dav-webdav.cred")},
+            self.store.list(),
+        )
+        self.assertEqual(self.store.read("dav", "webdav"), b"decrypted-secret")
+
     def test_s3_credentials_are_schema_checked_and_decrypted_only_to_memory(self):
         valid = b'{"access_key_id":"AKIA0123456789ABCD","secret_access_key":"test-secret-value"}'
         result = self.store.put("archive", "s3", valid)
