@@ -44,7 +44,7 @@ class DeploymentBundleTests(unittest.TestCase):
                 "sha256": hashlib.sha256(raw).hexdigest(),
             })
         self.manifest.write_text(json.dumps({
-            "schema_version": 1, "image_id": "fleet-image",
+            "schema_version": 2, "image_id": "fleet-image",
             "image_type": "disk", "source_size_bytes": 1024 * 1024,
             "logical_sector_size": 512, "partition_table": "gpt",
             "artifacts": artifacts,
@@ -57,7 +57,7 @@ class DeploymentBundleTests(unittest.TestCase):
             for index, mac in enumerate(clients, start=1)
         }
         self.answer.write_text(json.dumps({
-            "schema_version": 1, "job_id": str(uuid.uuid4()),
+            "schema_version": 2, "job_id": str(uuid.uuid4()),
             "operation": "restore", "image_id": image_id, "target_type": "disk",
             "authorized_clients": clients, "network_interface": "enp2s0",
             "transport": "unicast", "start_policy": "automatic",
