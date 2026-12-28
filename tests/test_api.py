@@ -12,7 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from feclora.api import APIError, dispatch, main, _device, _find_inventory_device, _certificate_status, _renew_server_certificate
+from feclora.api import APIError, dispatch, main, _device, _find_inventory_device
 from feclora.deployment.job import DeploymentJob
 
 
@@ -433,121 +433,6 @@ class APITests(unittest.TestCase):
         }]
         with patch("feclora.api._network_devices", return_value=expected):
             self.assertEqual(dispatch({"action": "network_devices"}), {"devices": expected})
-
-    def test_server_certificate_renewal_requires_exact_confirmation(self):
-        with self.assertRaisesRegex(APIError, "RENEW SERVER CERTIFICATE"):
-            _renew_server_certificate({"confirmation": "renew it"})
-
-    def test_certificate_maintenance_fails_closed_when_service_state_is_unknown(self):
-        for result in (
-            SimpleNamespace(returncode=1, stdout=""),
-        ):
-            with self.subTest(result=result), patch(
-                "feclora.api.subprocess.run", return_value=result,
-            ) as runner:
-                with self.assertRaisesRegex(APIError, "renewing the Server TLS certificate is blocked"):
-                    from feclora.api import _assert_no_active_deployment_jobs
-                    _assert_no_active_deployment_jobs("renewing the Server TLS certificate")
-            self.assertEqual(runner.call_args.kwargs["timeout"], 5)
-
-    def test_server_certificate_renewal_refuses_active_deployment_service(self):
-        config = SimpleNamespace(
-            certificate_file="/etc/feclora/pki/server.crt",
-            private_key_file="/etc/feclora/pki/server.key",
-            ca_file="/etc/feclora/pki/ca.crt",
-            local_identity="URI:feclora-server",
-        )
-        with patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=config), patch(
-            "feclora.api.subprocess.run", return_value=SimpleNamespace(
-                returncode=0, stdout="feclora-deployment@123.service active"
-            )
-        ), patch("feclora.deployment.managed_pki.renew_server_certificate") as renew:
-            with self.assertRaisesRegex(APIError, "stop all active deployment jobs"):
-                _renew_server_certificate({"confirmation": "RENEW SERVER CERTIFICATE"})
-        renew.assert_not_called()
-
-    def test_server_certificate_renewal_calls_managed_key_preserving_rotation(self):
-        config = SimpleNamespace(
-            certificate_file="/etc/feclora/pki/server.crt",
-            private_key_file="/etc/feclora/pki/server.key",
-            ca_file="/etc/feclora/pki/ca.crt",
-            local_identity="URI:feclora-server",
-        )
-        with patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=config), patch(
-            "feclora.api.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="")
-        ), patch("feclora.deployment.managed_pki.renew_server_certificate", return_value={
-            "certificate_file": "/etc/feclora/pki/server.crt", "ca_fingerprint": "a" * 64,
-            "ca_expiry_days": 1200,
-        }) as renew, patch(
-            "feclora.deployment.managed_pki.certificate_expiry_days", return_value=825
-        ):
-            result = _renew_server_certificate({"confirmation": "RENEW SERVER CERTIFICATE"})
-        renew.assert_called_once_with("/etc/feclora/pki")
-        self.assertTrue(result["renewed"])
-        self.assertEqual(result["expiry_days"], 825)
-
-    def test_server_keypair_rotation_requires_exact_confirmation_and_is_allowlisted(self):
-        with self.assertRaisesRegex(APIError, "ROTATE SERVER TLS KEYPAIR"):
-            dispatch({"action": "rotate_server_keypair", "params": {"confirmation": "rotate"}})
-        config = SimpleNamespace(
-            certificate_file="/etc/feclora/pki/server.crt",
-            private_key_file="/etc/feclora/pki/server.key",
-            ca_file="/etc/feclora/pki/ca.crt",
-            local_identity="URI:feclora-server",
-        )
-        with patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=config), patch(
-            "feclora.api.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="")
-        ), patch(
-            "feclora.deployment.managed_pki.rotate_server_keypair", return_value={
-                "certificate_file": "/etc/feclora/pki/server.crt",
-                "private_key_file": "/etc/feclora/pki/server.key",
-                "ca_fingerprint": "a" * 64, "ca_expiry_days": 1200,
-                "key_rotated": True,
-            }
-        ) as rotate, patch(
-            "feclora.deployment.managed_pki.certificate_expiry_days", return_value=825
-        ):
-            result = dispatch({"action": "rotate_server_keypair", "params": {
-                "confirmation": "ROTATE SERVER TLS KEYPAIR",
-            }})
-        rotate.assert_called_once_with("/etc/feclora/pki")
-        self.assertTrue(result["rotated"])
-        self.assertTrue(result["key_rotated"])
-        self.assertEqual(result["expiry_days"], 825)
-
-    def test_server_keypair_rotation_refuses_active_deployment_service(self):
-        config = SimpleNamespace(
-            certificate_file="/etc/feclora/pki/server.crt",
-            private_key_file="/etc/feclora/pki/server.key",
-            ca_file="/etc/feclora/pki/ca.crt",
-            local_identity="URI:feclora-server",
-        )
-        with patch("feclora.deployment.runtime_config.load_server_runtime_config", return_value=config), patch(
-            "feclora.api.subprocess.run", return_value=SimpleNamespace(
-                returncode=0, stdout="feclora-deployment@123.service active"
-            )
-        ), patch("feclora.deployment.managed_pki.rotate_server_keypair") as rotate:
-            with self.assertRaisesRegex(APIError, "stop all active deployment jobs"):
-                dispatch({"action": "rotate_server_keypair", "params": {
-                    "confirmation": "ROTATE SERVER TLS KEYPAIR",
-                }})
-        rotate.assert_not_called()
-
-    def test_certificate_status_warns_before_managed_identity_expiry(self):
-        config = SimpleNamespace(
-            certificate_file="/etc/feclora/pki/server.crt",
-            ca_file="/etc/feclora/pki/ca.crt",
-            local_identity="URI:feclora-server",
-        )
-        with patch("feclora.api.os.path.isfile", side_effect=lambda path: path == "/etc/feclora/deployment-server.json"), patch(
-            "feclora.deployment.runtime_config.load_server_runtime_config", return_value=config
-        ), patch("feclora.deployment.managed_pki.certificate_expiry_days", side_effect=[12, 1200]):
-            result = _certificate_status()
-        self.assertEqual(result, [{
-            "role": "Server", "identity": "URI:feclora-server",
-            "expiry_days": 12, "status": "expiring",
-            "ca_expiry_days": 1200, "ca_status": "valid",
-        }])
 
     def test_inspect_image_layout_verifies_and_returns_partition_selectors(self):
         import io
@@ -2071,14 +1956,12 @@ class APITests(unittest.TestCase):
                 
             }
             with patch("feclora.api.Path", side_effect=lambda _value: root), \
-                 patch("feclora.deployment.managed_pki.initialize_server_pki") as initialize_tls, \
                  patch("feclora.api._security_material", return_value=availability), \
                  patch("feclora.api.shutil.which", return_value=None), \
                  patch("feclora.api.subprocess.run") as run:
                 result = _initialize_security()
-            initialize_tls.assert_called_once_with(root)
             run.assert_not_called()
-            self.assertTrue(result["created"])
+            self.assertFalse(result["created"])
             self.assertFalse(result["age_encryption_available"])
             self.assertIn("Ordinary imaging remains available", result["message"])
 
@@ -2124,9 +2007,7 @@ class APITests(unittest.TestCase):
 
     def test_initialize_security_does_not_create_age_keypairs(self):
         from feclora.api import _initialize_security
-        with patch("feclora.deployment.managed_pki.initialize_server_pki"), patch(
-            "feclora.api.Path.exists", return_value=True
-        ), patch("feclora.api.shutil.which", return_value="/usr/bin/age"):
+        with patch("feclora.api.shutil.which", return_value="/usr/bin/age"):
             result = _initialize_security()
         self.assertTrue(result["age_executable_available"])
         self.assertTrue(result["age_encryption_available"])
@@ -2251,20 +2132,4 @@ class APITests(unittest.TestCase):
                 "params": {"job": self._valid_deployment_payload(operation="save")},
             })
         self.assertEqual(result["job_state"], "created")
-
-    def test_certificate_status_reports_only_server_and_ca_expiry(self):
-        server = SimpleNamespace(
-            certificate_file="/pki/server.crt", ca_file="/pki/ca.crt",
-            local_identity="URI:feclora-server",
-        )
-        with patch("feclora.api.os.path.isfile", return_value=True), patch(
-            "feclora.deployment.runtime_config.load_server_runtime_config", return_value=server
-        ), patch(
-            "feclora.deployment.managed_pki.certificate_expiry_days",
-            side_effect=[20, 900],
-        ):
-            result = _certificate_status()
-        self.assertEqual([item["role"] for item in result], ["Server"])
-        self.assertEqual(result[0]["status"], "expiring")
-        self.assertEqual(result[0]["ca_status"], "valid")
 
