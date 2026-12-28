@@ -153,7 +153,12 @@ class PXEBootRequestTests(unittest.TestCase):
     def test_rejects_answer_parameters_in_interactive_mode(self):
         with self.assertRaisesRegex(PXEBootRequestError, "must not carry"):
             parse_pxe_boot_request(
-                f"feclora.pxe_mode=interactive feclora.pxe_job_id={JOB_ID}"
+                f"feclora.pxe_mode=interactive feclora.pxe_job_id={JOB_ID} "
+                "feclora.pxe_coordinator_address=192.0.2.10 "
+                "feclora.pxe_coordinator_port=9443 "
+                "feclora.pxe_client_mac=aa:bb:cc:dd:ee:01 "
+                "feclora.pxe_answer_url=http://192.0.2.10:8080/answers/"
+                f"{JOB_ID}/answer.json"
             )
 
     def test_normal_boot_script_starts_interactive_live_directly(self):

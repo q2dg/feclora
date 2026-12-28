@@ -1569,7 +1569,7 @@ class GTKFrontendStructureTests(unittest.TestCase):
         dialog = ast.get_source_segment(self.source, self.methods["_show_interactive_pxe_enrollment_dialog"])
         self.assertIn('confirmation.get_text()', dialog)
         self.assertIn('confirmation": confirmation.get_text()', dialog)
-        self.assertIn("The Server must separately arm the job", dialog)
+        self.assertIn('self.tr("pxe_ready_warning")', dialog)
 
     def test_interactive_pxe_target_inventory_is_limited_to_job_target_type(self):
         targets = ast.get_source_segment(self.source, self.methods["_interactive_pxe_targets"])

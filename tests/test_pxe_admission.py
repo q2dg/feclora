@@ -478,7 +478,7 @@ class PXEAdmissionTests(unittest.TestCase):
                 self.assertIn("feclora.pxe_job_id=", body)
                 self.assertIn("feclora.pxe_coordinator_address=192.0.2.10", body)
                 self.assertIn("feclora.pxe_coordinator_port=9443", body)
-                self.assertIn("feclora.pxe_client_mac=${net0/mac}", body)
+                self.assertIn("feclora.pxe_client_mac=aa:bb:cc:dd:ee:01", body)
                 self.assertTrue(admission.is_admitted("aa:bb:cc:dd:ee:01"))
             finally:
                 server.shutdown()
