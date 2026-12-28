@@ -184,6 +184,111 @@ class LocalRepositoryManager:
             raise LocalRepositoryError("local repository filesystem identity changed during resolution")
         return str(repository)
 
+    def mount(self, device_path: str) -> dict[str, Any]:
+        """Mount one explicitly selected, UUID-identified data partition under /run."""
+        self._root()
+        if not isinstance(device_path, str) or not device_path.startswith("/dev/") or "\x00" in device_path:
+            raise LocalRepositoryError("a block-device path under /dev is required")
+        matches = [item for item in self._devices() if item.get("path") == device_path]
+        if len(matches) != 1:
+            raise LocalRepositoryError("selected partition is missing or ambiguous")
+        device = matches[0]
+        uuid = device.get("uuid")
+        filesystem = device.get("filesystem")
+        major_minor = device.get("major_minor")
+        if (not isinstance(uuid, str) or not uuid
+                or sum(1 for item in self._devices() if item.get("uuid") == uuid) != 1):
+            raise LocalRepositoryError("selected partition must have a unique filesystem UUID")
+        if filesystem not in _SUPPORTED_FILESYSTEMS or not isinstance(major_minor, str):
+            raise LocalRepositoryError("selected partition filesystem is not supported")
+        if device.get("mountpoints"):
+            raise LocalRepositoryError("selected partition is already mounted")
+        try:
+            info = os.stat(device_path)
+            if not stat.S_ISBLK(info.st_mode):
+                raise LocalRepositoryError("selected path is not a block device")
+            if f"{os.major(info.st_rdev)}:{os.minor(info.st_rdev)}" != major_minor:
+                raise LocalRepositoryError("selected block-device identity changed")
+        except OSError as exc:
+            raise LocalRepositoryError(f"cannot verify selected block device: {exc}") from exc
+        root = Path("/run/feclora-local-repositories")
+        mountpoint = root / self._identifier(uuid)
+        try:
+            root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            root_info = os.lstat(root)
+            if (not stat.S_ISDIR(root_info.st_mode) or stat.S_ISLNK(root_info.st_mode)
+                    or root_info.st_uid != 0 or root_info.st_mode & 0o077):
+                raise LocalRepositoryError("local repository mount directory is unsafe")
+            os.chmod(root, 0o700)
+            mountpoint.mkdir(mode=0o700, exist_ok=True)
+            mount_info = os.lstat(mountpoint)
+            if (not stat.S_ISDIR(mount_info.st_mode) or stat.S_ISLNK(mount_info.st_mode)
+                    or mount_info.st_uid != 0 or mount_info.st_mode & 0o077):
+                raise LocalRepositoryError("local repository mountpoint is unsafe")
+            executable = self.which("mount")
+            if not executable:
+                raise LocalRepositoryError("mount is required to attach local repositories")
+            self.runner(
+                [executable, "-t", filesystem, "-o", "nosuid,nodev,noexec",
+                 "--", device_path, str(mountpoint)],
+                check=True, capture_output=True, text=True, timeout=30,
+            )
+            mounted = self._entry(self._identifier(uuid))
+            if (mounted["uuid"] != uuid or mounted["major_minor"] != major_minor
+                    or mounted["mountpoint"] != str(mountpoint)):
+                raise LocalRepositoryError("mounted filesystem identity does not match selected partition")
+            return mounted
+        except Exception as exc:
+            # Do not leave a mount behind when post-mount identity verification fails.
+            try:
+                current = self._mount_record(str(mountpoint))
+                if current.get("target") == str(mountpoint):
+                    umount = self.which("umount")
+                    if umount:
+                        self.runner([umount, "--", str(mountpoint)], check=True,
+                                    capture_output=True, text=True, timeout=30)
+            except Exception:
+                pass
+            if isinstance(exc, LocalRepositoryError):
+                raise
+            raise LocalRepositoryError(f"cannot mount selected local repository: {exc}") from exc
+
+    def unmount(self, identifier: str) -> dict[str, Any]:
+        """Unmount only Feclora-managed mounts, refusing while a consumer holds a shared lock."""
+        self._root()
+        item = self._entry(identifier)
+        expected = Path("/run/feclora-local-repositories") / identifier
+        if Path(item["mountpoint"]) != expected:
+            raise LocalRepositoryError("refusing to unmount a filesystem outside Feclora's managed mount directory")
+        lock_root = Path("/run/feclora-local-repository-locks")
+        lock_root.mkdir(mode=0o700, exist_ok=True)
+        lock_path = lock_root / f"{identifier}.lock"
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(lock_path, flags, 0o600)
+        try:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
+                raise LocalRepositoryError("local repository usage lock is unsafe")
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise LocalRepositoryError("local repository is busy with an active image operation") from exc
+            current = self._entry(identifier)
+            if current["uuid"] != item["uuid"] or current["major_minor"] != item["major_minor"]:
+                raise LocalRepositoryError("local repository identity changed before unmount")
+            executable = self.which("umount")
+            if not executable:
+                raise LocalRepositoryError("umount is required to detach local repositories")
+            self.runner([executable, "--", item["mountpoint"]], check=True,
+                        capture_output=True, text=True, timeout=30)
+            return {"id": identifier, "mounted": False, "unmounted": True}
+        except LocalRepositoryError:
+            raise
+        except Exception as exc:
+            raise LocalRepositoryError(f"cannot unmount local repository: {exc}") from exc
+        finally:
+            os.close(fd)
+
     def acquire_usage_lock(self, identifier: str) -> int:
         self._entry(identifier)
         lock_root = Path("/run/feclora-local-repository-locks")
