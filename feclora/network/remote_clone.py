@@ -3,6 +3,7 @@
 Use only on an isolated deployment network. This module owns local device
 validation, explicit endpoint authorization, bounded streaming, and
 read-back verification.
+"""
 from __future__ import annotations
 
 import hashlib
