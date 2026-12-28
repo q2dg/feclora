@@ -571,7 +571,7 @@ class DeploymentControlServer:
                     pass
             raise
 
-    def arm_and_start(self) -> tuple[str, ...]:
+    def arm_and_start(self, *, transport: str | None = None) -> tuple[str, ...]:
         """Deliver the job phrase to every READY Client before arming any writes."""
         started: list[str] = []
         with self._lock:
@@ -628,6 +628,10 @@ class DeploymentControlServer:
                     "operation": self.coordinator.job.operation,
                     "image_id": self.coordinator.job.image_id,
                 }
+                if transport is not None:
+                    if transport not in {"unicast", "multicast"}:
+                        raise DeploymentControlError("negotiated transport must be unicast or multicast")
+                    start_message["transport"] = transport
                 send_control_message(connection, start_message)
                 started.append(mac)
             except (OSError, DeploymentControlError, CoordinatorError) as exc:
@@ -885,6 +889,7 @@ class DeploymentControlServer:
         *,
         result_timeout: float = 86400,
         max_concurrent_transfers: int = 4,
+        negotiated_transport: str | None = None,
     ) -> dict[str, str]:
         """Restore one image to multiple READY Clients using independent unicast streams.
 
@@ -895,8 +900,12 @@ class DeploymentControlServer:
         from concurrent.futures import ThreadPoolExecutor, as_completed
 
         job = self.coordinator.job
-        if job.transport != "unicast" or job.operation != "restore":
-            raise DeploymentControlError("unicast restore runtime requires a unicast restore job")
+        if job.operation != "restore" or (
+                job.transport != "unicast" and not (
+                    job.transport == "auto" and negotiated_transport == "unicast"
+                )
+        ):
+            raise DeploymentControlError("unicast restore runtime requires a negotiated unicast restore job")
         if not manifest_path:
             raise DeploymentControlError("restore job requires an image manifest path")
         if (isinstance(max_concurrent_transfers, bool)
@@ -914,7 +923,8 @@ class DeploymentControlServer:
         if any(not job.authorizes_client(item.mac_address) for item in clients):
             raise DeploymentControlError("unicast restore includes a Client outside the job allowlist")
 
-        started = self.arm_and_start()
+        selected_transport = negotiated_transport if job.transport == "auto" else None
+        started = self.arm_and_start(transport=selected_transport)
         if not started:
             return self.collect_results(timeout=result_timeout)
         with self._lock:
@@ -949,6 +959,35 @@ class DeploymentControlServer:
                             mac, f"unicast restore transfer failed: {exc}",
                         )
         return self.collect_results(timeout=result_timeout)
+
+    def run_auto_restore_job(
+        self, repository: str, manifest_path: str, *,
+        udpcast_config: UDPcastConfig, result_timeout: float = 86400,
+    ) -> dict[str, str]:
+        """Negotiate multicast only when every READY Client passes a live receive probe."""
+        job = self.coordinator.job
+        if job.operation != "restore" or job.transport != "auto":
+            raise DeploymentControlError("automatic transport negotiation requires an auto restore job")
+        clients = [
+            item for item in self.coordinator.clients()
+            if item.state is ClientState.READY
+        ]
+        if len(clients) < job.minimum_ready_clients:
+            raise DeploymentControlError(
+                f"automatic restore requires at least {job.minimum_ready_clients} READY Client(s)"
+            )
+        with self._lock:
+            capable = all(self._client_multicast_capability.get(item.mac_address, False)
+                          for item in clients)
+        if len(clients) == 1 or not capable:
+            return self.run_unicast_restore_job(
+                repository, manifest_path, result_timeout=result_timeout,
+                negotiated_transport="unicast",
+            )
+        return self.run_multicast_restore_job(
+            repository, manifest_path, udpcast_config=udpcast_config,
+            result_timeout=result_timeout,
+        )
 
     def run_remote_clone_job(
         self,
@@ -1181,7 +1220,7 @@ class DeploymentControlServer:
     ) -> dict[str, str]:
         """Restore one image to READY Clients over UDPcast."""
         job = self.coordinator.job
-        if job.transport != "multicast" or job.operation != "restore":
+        if job.transport not in {"multicast", "auto"} or job.operation != "restore":
             raise DeploymentControlError("multicast runtime supports restore jobs only")
         expected_interface = (
             self.interface
@@ -1220,10 +1259,19 @@ class DeploymentControlServer:
                 verify_artifact_file(os.path.join(repository, artifact.filename), artifact)
         except (OSError, UnicodeError, ManifestValidationError, UDPcastError) as exc:
             raise DeploymentControlError(f"cannot verify multicast image manifest: {exc}") from exc
-        verified_clients = self._verify_multicast_receivers(udpcast_config)
+        verified_clients = self._verify_multicast_receivers(
+            udpcast_config, allow_fallback=job.transport == "auto",
+        )
+        if job.transport == "auto" and len(verified_clients) != len(clients):
+            return self.run_unicast_restore_job(
+                repository, manifest_path, result_timeout=result_timeout,
+                negotiated_transport="unicast",
+            )
         with self._lock:
             self._sessions = {mac: sock for mac, sock in self._sessions.items() if mac in verified_clients}
-        started = self.arm_and_start()
+        started = self.arm_and_start(
+            transport="multicast" if job.transport == "auto" else None,
+        )
         # A failed START is isolated to that Client. Peers that accepted START
         # continue with the identical manifest and multicast payload.
         offer = {
