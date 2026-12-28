@@ -23,7 +23,7 @@ from feclora.storage.partition_clone import PartitionCloneError, _geometry as _p
 from feclora.storage.privilege import PrivilegeError, privileged_argv
 from feclora.storage.source_safety import SourceSafetyError, check_capture_source_safe
 
-from .tls import accept_tls, connect_tls
+from .connection import accept_tcp, connect_tcp
 from .remote_clone_protocol import (
     DEFAULT_CHUNK_BYTES,
     CloneSessionHeader,
@@ -73,10 +73,10 @@ class RemoteDiskCloneCancelled(RemoteDiskCloneError):
     """The operator cancelled a remote block-device clone."""
 
 
-def _shutdown_tls(tls_socket: Any) -> None:
+def _shutdown_connection(connection: Any) -> None:
     """Wake the peer immediately when a session fails instead of leaving it idle."""
     try:
-        tls_socket.shutdown(socket.SHUT_RDWR)
+        connection.shutdown(socket.SHUT_RDWR)
     except (AttributeError, OSError):
         pass
 
@@ -548,7 +548,6 @@ def receive_remote_disk(
 
 def serve_remote_clone_once(
     listener: Any,
-    tls_context: Any,
     header: CloneSessionHeader,
     *,
     confirmation: str,
@@ -582,10 +581,10 @@ def serve_remote_clone_once(
                 # Signals may interrupt accept() before the cancellation event
                 # is observed. Re-enter the bounded poll loop and check it again.
                 continue
-        tls_socket = accept_tls(tls_context, accepted)
-        with tls_socket:
+        connection = accept_tcp(accepted)
+        with connection:
             return send_remote_disk(
-                tls_socket, header,
+                connection, header,
                 confirmation=confirmation,
                 cancel_check=cancel_check,
                 **kwargs,
@@ -597,21 +596,17 @@ def serve_remote_clone_once(
 def connect_remote_clone(
     host: str,
     port: int,
-    tls_context: Any,
     *,
-    expected_server_identity: str,
     confirmation: str,
     **kwargs: Any,
 ) -> CloneVerificationResult:
-    """Connect as the receiver, validate the Server certificate, and run one clone session."""
-    tls_socket = connect_tls(
-        tls_context, host, port,
-        expected_peer_identity=expected_server_identity,
-        cancel_check=kwargs.get("cancel_check"),
+    """Connect as the receiver over plain TCP and run one clone session."""
+    connection = connect_tcp(
+        host, port, cancel_check=kwargs.get("cancel_check"),
     )
-    with tls_socket:
+    with connection:
         return receive_remote_disk(
-            tls_socket,
+            connection,
             confirmation=confirmation,
             **kwargs,
         )
