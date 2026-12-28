@@ -466,7 +466,7 @@ class S3RepositoryTests(unittest.TestCase):
         with self.assertRaisesRegex(S3RepositoryError, "exceeds the 1 MiB size limit"):
             repository.list_images()
 
-    def test_inventory_ignores_noncanonical_nested_manifest_keys(self):
+    def test_inventory_ignores_manifests_outside_the_image_prefix(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             payload = b"image"
@@ -487,7 +487,7 @@ class S3RepositoryTests(unittest.TestCase):
             repository.upload_image_set(root, "lv-one")
             manifest_key = "server-a/images/lv-one/lv-one.manifest.json"
             data, metadata = client.objects.pop(manifest_key)
-            client.objects["server-a/images/nested/lv-one.manifest.json"] = (data, metadata)
+            client.objects["server-a/images/lv-one.manifest.json"] = (data, metadata)
             self.assertEqual(repository.list_images(), [])
 
     def test_upload_refuses_existing_manifest_and_read_only(self):
