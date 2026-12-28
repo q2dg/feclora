@@ -31,8 +31,8 @@ def mount_command_timeout(provider: str) -> int | None:
     """Bound one-shot mount helpers without timing out the SSHFS daemon.
 
     SSHFS is deliberately kept in the foreground under its transient systemd
-    service. NFS and SMB mount helpers are one-shot commands and must not be
-    allowed to hang indefinitely during an unavailable-server mount.
+    service. NFS, SMB and davfs2 mount helpers are one-shot commands and must
+    not be allowed to hang indefinitely during an unavailable-server mount.
     """
     return None if provider == "sshfs" else 60
 
