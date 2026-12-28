@@ -17,7 +17,6 @@ import os
 import posixpath
 import secrets
 import socket
-import ssl
 import struct
 import threading
 import time
@@ -35,7 +34,7 @@ from feclora.deployment.job import DeploymentJob, JobValidationError
 from feclora.storage.image_manifest import ImageManifest, ManifestValidationError
 from feclora.network.udpcast import UDPcastConfig, UDPcastError, send_multicast_artifact, verify_artifact_file
 from feclora.network.firewall import PXEFirewallError
-from feclora.network.tls import accept_tls, connect_tls
+from feclora.network.connection import accept_tcp, connect_tcp
 from feclora.network.interface_discovery import discover_interface_addresses
 from feclora.network.udpcast import multicast_firewall_scope
 from feclora.network.remote_clone import build_remote_clone_header, send_remote_disk
@@ -128,24 +127,18 @@ class LocalTargetApproval:
 
 
 class DeploymentControlServer:
-    """Single-job listener accepting Clients over Server-authenticated TLS."""
+    """Single-job listener accepting Clients over plain TCP on the deployment LAN."""
 
     def __init__(
         self,
         coordinator: DeploymentCoordinator,
-        tls_context: ssl.SSLContext,
         *,
-        local_identity: str,
         firewall: Any = None,
         interface: str | None = None,
         progress_event_sink: Callable[[dict[str, Any]], None] | None = None,
         require_operation_passphrase: bool = False,
     ) -> None:
-        if not isinstance(local_identity, str) or not local_identity or len(local_identity) > 256:
-            raise DeploymentControlError("Server certificate identity is required")
         self.coordinator = coordinator
-        self.tls_context = tls_context
-        self.local_identity = local_identity
         if firewall is not None and not interface:
             raise DeploymentControlError("firewall-scoped control service requires a selected interface")
         self.firewall = firewall
@@ -219,7 +212,7 @@ class DeploymentControlServer:
         self, host: str, port: int, *, backlog: int = 16,
         firewall_state_callback: Callable[[dict[str, Any] | None], None] | None = None,
     ) -> tuple[str, int]:
-        """Bind a control listener and accept Clients over server-authenticated TLS."""
+        """Bind a plain TCP control listener on the configured deployment network."""
         if self._listener is not None:
             raise DeploymentControlError("deployment control listener is already running")
         if not isinstance(port, int) or isinstance(port, bool) or not 0 <= port <= 65535:
@@ -386,7 +379,7 @@ class DeploymentControlServer:
         with self._lock:
             sessions = tuple(self._sessions.items())
             self._sessions.clear()
-        for mac, tls_socket in sessions:
+        for mac, connection in sessions:
             try:
                 record = next((item for item in self.coordinator.clients() if item.mac_address == mac), None)
                 if record is not None and record.state not in {
@@ -396,7 +389,7 @@ class DeploymentControlServer:
             except CoordinatorError:
                 pass
             try:
-                tls_socket.close()
+                connection.close()
             except OSError:
                 pass
         cleanup_errors = []
@@ -438,7 +431,7 @@ class DeploymentControlServer:
 
     def accept_ready_client(self, listener: Any) -> ReadyClient | None:
         accepted, _address = listener.accept()
-        tls_socket = None
+        connection = None
         registered_mac = None
         with self._lock:
             # stop() sets the event before taking this lock and draining the
@@ -450,15 +443,15 @@ class DeploymentControlServer:
             self._pending_sockets.add(accepted)
         try:
             accepted.settimeout(30)
-            tls_socket = accept_tls(self.tls_context, accepted)
+            connection = accept_tcp(accepted, io_timeout=120)
             with self._lock:
                 self._pending_sockets.discard(accepted)
                 if self._stop_event.is_set():
-                    tls_socket.close()
+                    connection.close()
                     return None
-                self._pending_sockets.add(tls_socket)
-            tls_socket.settimeout(120)
-            hello = receive_control_message(tls_socket)
+                self._pending_sockets.add(connection)
+            connection.settimeout(120)
+            hello = receive_control_message(connection)
             hello_type = hello.get("type") if isinstance(hello, dict) else None
             expected_hello_fields = (
                 {"type", "job_id", "mac_address"}
@@ -481,23 +474,21 @@ class DeploymentControlServer:
             if hello["type"] == "inspect":
                 if self.coordinator.state.value != "created":
                     raise DeploymentControlError("Server job no longer accepts Client inspection or admission")
-                send_control_message(tls_socket, {
+                send_control_message(connection, {
                     "type": "job", "job": self.coordinator.job.to_dict(),
-                    "server_identity": self.local_identity,
                 })
-                tls_socket.close()
+                connection.close()
                 with self._lock:
-                    self._pending_sockets.discard(tls_socket)
+                    self._pending_sockets.discard(connection)
                 return None
             if hello["type"] != "hello":
                 raise DeploymentControlError("client message must be hello or inspect")
             self.coordinator.register_client(mac)
             registered_mac = mac
-            send_control_message(tls_socket, {
+            send_control_message(connection, {
                 "type": "job", "job": self.coordinator.job.to_dict(),
-                "server_identity": self.local_identity,
             })
-            ready = receive_control_message(tls_socket, expected_type="ready")
+            ready = receive_control_message(connection, expected_type="ready")
             expected_fields = {"type", "job_id", "target_description", "locally_authorized"}
             if self.coordinator.job.operation == "clone":
                 expected_fields.add("target_device")
@@ -519,8 +510,8 @@ class DeploymentControlServer:
             with self._lock:
                 if self._stop_event.is_set():
                     raise DeploymentControlError("Server control service stopped during Client admission")
-                self._pending_sockets.discard(tls_socket)
-                self._sessions[mac] = tls_socket
+                self._pending_sockets.discard(connection)
+                self._sessions[mac] = connection
                 self._client_image_encryption[mac] = image_encrypt
                 if target_device is not None:
                     self._target_devices[mac] = target_device
@@ -535,9 +526,9 @@ class DeploymentControlServer:
         except Exception as exc:
             with self._lock:
                 self._pending_sockets.discard(accepted)
-                if tls_socket is not None:
-                    self._pending_sockets.discard(tls_socket)
-                if registered_mac is not None and self._sessions.get(registered_mac) is tls_socket:
+                if connection is not None:
+                    self._pending_sockets.discard(connection)
+                if registered_mac is not None and self._sessions.get(registered_mac) is connection:
                     self._sessions.pop(registered_mac, None)
                     self._client_image_encryption.pop(registered_mac, None)
                     self._target_devices.pop(registered_mac, None)
@@ -546,9 +537,9 @@ class DeploymentControlServer:
                     self.coordinator.disconnect_client(registered_mac, f"control handshake failed: {exc}")
                 except CoordinatorError:
                     pass
-            if tls_socket is not None:
+            if connection is not None:
                 try:
-                    tls_socket.close()
+                    connection.close()
                 except OSError:
                     pass
             else:
@@ -573,13 +564,13 @@ class DeploymentControlServer:
         try:
             if phrase_bytes is not None:
                 decoded = phrase_bytes.decode("utf-8")
-                for mac, tls_socket in sessions:
-                    send_control_message(tls_socket, {
+                for mac, connection in sessions:
+                    send_control_message(connection, {
                         "type": "age_passphrase", "job_id": self.coordinator.job.job_id,
                         "passphrase": decoded,
                     })
                     acknowledgement = receive_control_message(
-                        tls_socket, expected_type="age_passphrase_received",
+                        connection, expected_type="age_passphrase_received",
                     )
                     if (set(acknowledgement) != {"type", "job_id"}
                             or acknowledgement.get("job_id") != self.coordinator.job.job_id):
@@ -606,7 +597,7 @@ class DeploymentControlServer:
             raise
         finally:
             phrase_bytes = None
-        for mac, tls_socket in sessions:
+        for mac, connection in sessions:
             try:
                 self.coordinator.mark_running(mac)
                 start_message = {
@@ -614,14 +605,14 @@ class DeploymentControlServer:
                     "operation": self.coordinator.job.operation,
                     "image_id": self.coordinator.job.image_id,
                 }
-                send_control_message(tls_socket, start_message)
+                send_control_message(connection, start_message)
                 started.append(mac)
             except (OSError, DeploymentControlError, CoordinatorError) as exc:
                 try:
                     self.coordinator.disconnect_client(mac, f"could not start client: {exc}")
                 except CoordinatorError:
                     pass
-                tls_socket.close()
+                connection.close()
         return tuple(started)
 
     def _running_session(self, mac_address: str, operation: str) -> Any:
@@ -634,10 +625,10 @@ class DeploymentControlServer:
         if record is None or record.state is not ClientState.RUNNING:
             raise DeploymentControlError("client must be READY and STARTed before image transfer")
         with self._lock:
-            tls_socket = self._sessions.get(mac_address.lower())
-        if tls_socket is None:
+            connection = self._sessions.get(mac_address.lower())
+        if connection is None:
             raise DeploymentControlError("client has no active control session")
-        return tls_socket
+        return connection
 
     def _record_client_progress(self, mac_address: str, message: dict[str, Any]) -> None:
         """Validate and retain a progress frame received on the Server-authenticated TLS session."""
@@ -728,10 +719,10 @@ class DeploymentControlServer:
             except CoordinatorError:
                 pass
         with self._lock:
-            tls_socket = self._sessions.get(mac_address.lower())
-        if tls_socket is not None:
+            connection = self._sessions.get(mac_address.lower())
+        if connection is not None:
             try:
-                tls_socket.close()
+                connection.close()
             except OSError:
                 pass
 
@@ -742,10 +733,10 @@ class DeploymentControlServer:
         manifest_path: str,
     ) -> ImageManifest:
         """Send an image set to one running restore Client."""
-        tls_socket = self._running_session(mac_address, "restore")
+        connection = self._running_session(mac_address, "restore")
         try:
-            tls_socket.settimeout(TRANSFER_IDLE_TIMEOUT_SECONDS)
-            send_control_message(tls_socket, {
+            connection.settimeout(TRANSFER_IDLE_TIMEOUT_SECONDS)
+            send_control_message(connection, {
                 "type": "transfer_offer", "job_id": self.coordinator.job.job_id,
                 "image_id": self.coordinator.job.image_id,
             })
@@ -762,7 +753,7 @@ class DeploymentControlServer:
                 })
 
             return send_image_set(
-                tls_socket, repository, manifest_path,
+                connection, repository, manifest_path,
                 expected_image_id=self.coordinator.job.image_id,
                 progress_callback=report_transfer_progress,
             )
@@ -780,13 +771,13 @@ class DeploymentControlServer:
         on_received: Callable[[str], None] | None = None,
     ) -> str:
         """Receive an image set from one running save Client."""
-        tls_socket = self._running_session(mac_address, "save")
+        connection = self._running_session(mac_address, "save")
         try:
-            tls_socket.settimeout(TRANSFER_IDLE_TIMEOUT_SECONDS)
-            transfer = receive_control_message(tls_socket)
+            connection.settimeout(TRANSFER_IDLE_TIMEOUT_SECONDS)
+            transfer = receive_control_message(connection)
             while transfer.get("type") == "progress":
                 self._record_client_progress(mac_address, transfer)
-                transfer = receive_control_message(tls_socket)
+                transfer = receive_control_message(connection)
             if transfer.get("type") == "result":
                 if (set(transfer) != {"type", "job_id", "success", "detail"}
                         or transfer.get("job_id") != self.coordinator.job.job_id
@@ -805,7 +796,7 @@ class DeploymentControlServer:
                 raise DeploymentControlError("client image-transfer readiness is not bound to this job")
             expected_type = {"disk": "disk", "partition": "partition", "logical_volume": "logical_volume"}[self.coordinator.job.target_type]
             manifest_path = receive_image_set(
-                tls_socket, repository,
+                connection, repository,
                 expected_image_id=self.coordinator.job.image_id,
                 expected_image_type=expected_type,
             )
@@ -962,15 +953,15 @@ class DeploymentControlServer:
             for record in clients:
                 mac = record.mac_address
                 target_device = self._target_devices.get(mac)
-                tls_socket = self._sessions.get(mac)
-                if not target_device or tls_socket is None:
+                connection = self._sessions.get(mac)
+                if not target_device or connection is None:
                     raise DeploymentControlError(
                         f"Client {mac} clone target approval or control session is unavailable"
                     )
                 header = build_remote_clone_header(
                     job.source_device, target_device, device_type=job.target_type,
                 )
-                transfers[mac] = (tls_socket, header)
+                transfers[mac] = (connection, header)
 
         started = self.arm_and_start()
         if set(started) != set(transfers):
@@ -981,7 +972,7 @@ class DeploymentControlServer:
             return self.collect_results(timeout=result_timeout)
 
         for mac in sorted(started):
-            tls_socket, header = transfers[mac]
+            connection, header = transfers[mac]
             try:
                 def report_progress(completed: int, total: int, *, client_mac: str = mac) -> None:
                     now = time.monotonic()
@@ -1042,7 +1033,7 @@ class DeploymentControlServer:
                 }
                 if operation_log_path is not None:
                     kwargs["operation_log_path"] = operation_log_path
-                send_remote_disk(tls_socket, header, **kwargs)
+                send_remote_disk(connection, header, **kwargs)
             except Exception as exc:
                 self._record_transfer_failure(
                     mac, f"remote {job.target_type} clone failed: {exc}",
@@ -1083,19 +1074,19 @@ class DeploymentControlServer:
             if not self.firewall.is_open(self.interface):
                 raise DeploymentControlError("Server firewall zone is not active for the selected multicast interface")
             added_ports = self.firewall.add_ports(self.interface, [f"{probe_port}/udp"])
-            for mac, tls_socket in sessions:
+            for mac, connection in sessions:
                 try:
-                    tls_socket.settimeout(min(30, config.max_wait_seconds))
-                    send_control_message(tls_socket, {
+                    connection.settimeout(min(30, config.max_wait_seconds))
+                    send_control_message(connection, {
                         "type": "multicast_probe", "job_id": job.job_id,
                         "group": job.multicast_group, "port": probe_port, "nonce": nonce,
                     })
-                    response = receive_control_message(tls_socket, expected_type="multicast_listening")
+                    response = receive_control_message(connection, expected_type="multicast_listening")
                     if (set(response) != {"type", "job_id", "nonce"}
                             or response.get("job_id") != job.job_id
                             or response.get("nonce") != nonce):
                         raise DeploymentControlError("Client multicast listener acknowledgement is invalid")
-                    listening.append((mac, tls_socket))
+                    listening.append((mac, connection))
                 except Exception as exc:
                     try:
                         self.coordinator.disconnect_client(mac, f"multicast listener setup failed: {exc}")
@@ -1104,7 +1095,7 @@ class DeploymentControlServer:
                     with self._lock:
                         self._sessions.pop(mac, None)
                     try:
-                        tls_socket.close()
+                        connection.close()
                     except OSError:
                         pass
             if len(listening) < job.minimum_ready_clients:
@@ -1119,9 +1110,9 @@ class DeploymentControlServer:
                 sender.sendto(nonce.encode("ascii"), (job.multicast_group, probe_port))
             finally:
                 sender.close()
-            for mac, tls_socket in listening:
+            for mac, connection in listening:
                 try:
-                    response = receive_control_message(tls_socket, expected_type="multicast_received")
+                    response = receive_control_message(connection, expected_type="multicast_received")
                     if (set(response) != {"type", "job_id", "nonce"}
                             or response.get("job_id") != job.job_id
                             or response.get("nonce") != nonce):
@@ -1135,7 +1126,7 @@ class DeploymentControlServer:
                     with self._lock:
                         self._sessions.pop(mac, None)
                     try:
-                        tls_socket.close()
+                        connection.close()
                     except OSError:
                         pass
             if len(verified) < job.minimum_ready_clients:
@@ -1215,12 +1206,12 @@ class DeploymentControlServer:
                 for mac in sorted(started)
             )
         active_sessions: list[tuple[str, Any]] = []
-        for mac, tls_socket in sessions:
+        for mac, connection in sessions:
             try:
-                if tls_socket is None:
+                if connection is None:
                     raise DeploymentControlError("control session is unavailable")
-                send_control_message(tls_socket, offer)
-                active_sessions.append((mac, tls_socket))
+                send_control_message(connection, offer)
+                active_sessions.append((mac, connection))
             except (OSError, DeploymentControlError) as exc:
                 self._record_transfer_failure(
                     mac, f"multicast restore offer failed: {exc}",
@@ -1243,7 +1234,7 @@ class DeploymentControlServer:
         except (OSError, DeploymentControlError, UDPcastError, PXEFirewallError) as exc:
             # These are sender/repository-wide failures, not receiver-local
             # failures, so every active receiver necessarily shares the error.
-            for mac, _tls_socket in active_sessions:
+            for mac, _connection in active_sessions:
                 self._record_transfer_failure(mac, f"multicast restore failed: {exc}")
             raise DeploymentControlError(f"multicast restore transfer failed: {exc}") from exc
         return self.collect_results(timeout=result_timeout)
@@ -1255,7 +1246,7 @@ class DeploymentControlServer:
         with self._lock:
             sessions = tuple(self._sessions.items())
 
-        def collect_one(mac: str, tls_socket: Any) -> tuple[str, str]:
+        def collect_one(mac: str, connection: Any) -> tuple[str, str]:
             record = next(
                 (item for item in self.coordinator.clients() if item.mac_address == mac), None,
             )
@@ -1263,18 +1254,18 @@ class DeploymentControlServer:
                 ClientState.SUCCEEDED, ClientState.FAILED, ClientState.DISCONNECTED,
             }:
                 try:
-                    tls_socket.close()
+                    connection.close()
                 except OSError:
                     # A terminal coordinator state is authoritative; a stale
                     # socket close must not abort collection for other Clients.
                     pass
                 return mac, record.state.value
             try:
-                tls_socket.settimeout(timeout)
-                message = receive_control_message(tls_socket)
+                connection.settimeout(timeout)
+                message = receive_control_message(connection)
                 while message.get("type") == "progress":
                     self._record_client_progress(mac, message)
-                    message = receive_control_message(tls_socket)
+                    message = receive_control_message(connection)
                 if message.get("type") != "result":
                     raise DeploymentControlError("client did not send a terminal result")
                 if set(message) != {"type", "job_id", "success", "detail"}:
@@ -1307,7 +1298,7 @@ class DeploymentControlServer:
                 return mac, "disconnected"
             finally:
                 try:
-                    tls_socket.close()
+                    connection.close()
                 except OSError:
                     # Socket cleanup is best-effort and must not discard this
                     # Client's result or prevent collection from its peers.
@@ -1317,7 +1308,7 @@ class DeploymentControlServer:
         if not sessions:
             return results
         with ThreadPoolExecutor(max_workers=len(sessions), thread_name_prefix="feclora-results") as pool:
-            futures = [pool.submit(collect_one, mac, tls_socket) for mac, tls_socket in sessions]
+            futures = [pool.submit(collect_one, mac, connection) for mac, connection in sessions]
             for future in as_completed(futures):
                 mac, result = future.result()
                 results[mac] = result
@@ -1330,9 +1321,9 @@ class DeploymentControlServer:
             sessions = tuple(self._sessions.items())
             self._sessions.clear()
             self._target_devices.clear()
-        for mac, tls_socket in sessions:
+        for mac, connection in sessions:
             try:
-                send_control_message(tls_socket, {
+                send_control_message(connection, {
                     "type": "cancel", "job_id": self.coordinator.job.job_id,
                 })
             except (OSError, DeploymentControlError):
@@ -1346,7 +1337,7 @@ class DeploymentControlServer:
                 # must not prevent notification and closure of peer sessions.
                 pass
             try:
-                tls_socket.close()
+                connection.close()
             except OSError:
                 # One stale peer must not prevent cancellation cleanup for others.
                 pass
@@ -1356,34 +1347,29 @@ class DeploymentControlServer:
 def inspect_deployment_job(
     host: str,
     port: int,
-    tls_context: ssl.SSLContext,
     *,
-    expected_server_identity: str,
     mac_address: str,
     job_id: str,
     timeout: float = 15,
     source_address: str | None = None,
     network_interface: str | None = None,
 ) -> DeploymentJob:
-    """Read a job offer over TLS that authenticates only the Server certificate."""
+    """Read a job offer over the plain TCP deployment control channel."""
     if not isinstance(mac_address, str) or not mac_address or len(mac_address) > 32:
         raise DeploymentControlError("client MAC address is required")
     if not isinstance(job_id, str) or not job_id or len(job_id) > 64:
         raise DeploymentControlError("deployment job UUID is required")
-    tls_socket = connect_tls(
-        tls_context, host, port, expected_peer_identity=expected_server_identity,
-        timeout=timeout, io_timeout=timeout, source_address=source_address,
-        network_interface=network_interface,
+    connection = connect_tcp(
+        host, port, timeout=timeout, io_timeout=timeout,
+        source_address=source_address, network_interface=network_interface,
     )
-    with tls_socket:
-        send_control_message(tls_socket, {
+    with connection:
+        send_control_message(connection, {
             "type": "inspect", "job_id": job_id, "mac_address": mac_address.lower(),
         })
-        offer = receive_control_message(tls_socket, expected_type="job")
-        if set(offer) != {"type", "job", "server_identity"}:
+        offer = receive_control_message(connection, expected_type="job")
+        if set(offer) != {"type", "job"}:
             raise DeploymentControlError("server job offer contains missing or unknown fields")
-        if offer["server_identity"] != expected_server_identity:
-            raise DeploymentControlError("job offer is not bound to the verified Server identity")
         try:
             job = DeploymentJob.from_dict(offer["job"])
         except (JobValidationError, TypeError) as exc:
@@ -1396,9 +1382,7 @@ def inspect_deployment_job(
 def join_deployment(
     host: str,
     port: int,
-    tls_context: ssl.SSLContext,
     *,
-    expected_server_identity: str,
     mac_address: str,
     job_id: str,
     prepare_local_target: Callable[[DeploymentJob], LocalTargetApproval],
@@ -1410,28 +1394,25 @@ def join_deployment(
     multicast_firewall: Any = None,
     image_encrypt: bool = False,
 ) -> tuple[DeploymentJob, bool, str]:
-    """Connect using Server-authenticated TLS, obtain local target approval, then execute on START."""
+    """Connect over plain TCP, obtain local target approval, then execute on START."""
     if not isinstance(mac_address, str) or not mac_address or len(mac_address) > 32:
         raise DeploymentControlError("client MAC address is required")
     if not isinstance(job_id, str) or not job_id or len(job_id) > 64:
         raise DeploymentControlError("deployment job UUID is required")
     if not isinstance(image_encrypt, bool):
         raise DeploymentControlError("image_encrypt must be a boolean")
-    tls_socket = connect_tls(
-        tls_context, host, port, expected_peer_identity=expected_server_identity,
-        timeout=15, io_timeout=timeout, source_address=source_address,
-        network_interface=network_interface,
+    connection = connect_tcp(
+        host, port, timeout=15, io_timeout=timeout,
+        source_address=source_address, network_interface=network_interface,
     )
-    with tls_socket:
-        send_control_message(tls_socket, {
+    with connection:
+        send_control_message(connection, {
             "type": "hello", "job_id": job_id, "mac_address": mac_address.lower(),
             "image_encrypt": image_encrypt,
         })
-        offer = receive_control_message(tls_socket, expected_type="job")
-        if set(offer) != {"type", "job", "server_identity"}:
+        offer = receive_control_message(connection, expected_type="job")
+        if set(offer) != {"type", "job"}:
             raise DeploymentControlError("server job offer contains missing or unknown fields")
-        if offer["server_identity"] != expected_server_identity:
-            raise DeploymentControlError("job offer is not bound to the authenticated server identity")
         try:
             job = DeploymentJob.from_dict(offer["job"])
         except (JobValidationError, TypeError) as exc:
@@ -1464,9 +1445,9 @@ def join_deployment(
         }
         if job.operation == "clone":
             ready_message["target_device"] = device_path
-        send_control_message(tls_socket, ready_message)
+        send_control_message(connection, ready_message)
         while True:
-            start = receive_control_message(tls_socket)
+            start = receive_control_message(connection)
             if start.get("type") != "multicast_probe":
                 break
             expected_probe = {"type", "job_id", "group", "port", "nonce"}
@@ -1499,7 +1480,7 @@ def join_deployment(
                         probe_socket.bind(("", start["port"]))
                         membership = socket.inet_aton(start["group"]) + socket.inet_aton(local_address)
                         probe_socket.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, membership)
-                        send_control_message(tls_socket, {
+                        send_control_message(connection, {
                             "type": "multicast_listening", "job_id": job.job_id,
                             "nonce": start["nonce"],
                         })
@@ -1507,7 +1488,7 @@ def join_deployment(
                         datagram, _sender = probe_socket.recvfrom(256)
                         if datagram != start["nonce"].encode("ascii"):
                             raise DeploymentControlError("received multicast probe did not match the Server nonce")
-                        send_control_message(tls_socket, {
+                        send_control_message(connection, {
                             "type": "multicast_received", "job_id": job.job_id,
                             "nonce": start["nonce"],
                         })
@@ -1530,11 +1511,11 @@ def join_deployment(
                     or any(char in phrase for char in "\r\n\x00")):
                 raise DeploymentControlError("Server age passphrase delivery is invalid or belongs to another job")
             operation_passphrase = bytearray(phrase.encode("utf-8"))
-            send_control_message(tls_socket, {
+            send_control_message(connection, {
                 "type": "age_passphrase_received", "job_id": job.job_id,
             })
             try:
-                start = receive_control_message(tls_socket)
+                start = receive_control_message(connection)
             except Exception:
                 operation_passphrase[:] = b"\x00" * len(operation_passphrase)
                 raise
@@ -1565,7 +1546,7 @@ def join_deployment(
                         "Client runtime does not accept the required operation age passphrase"
                     )
                 passphrase_callback(operation_passphrase)
-            success, detail = execute_job(job, tls_socket, approval)
+            success, detail = execute_job(job, connection, approval)
         except Exception as exc:
             success, detail = False, str(exc)
         finally:
@@ -1574,7 +1555,7 @@ def join_deployment(
         if not isinstance(success, bool) or not isinstance(detail, str):
             raise DeploymentControlError("Client execution callback returned an invalid result")
         detail = detail[:512]
-        send_control_message(tls_socket, {
+        send_control_message(connection, {
             "type": "result", "job_id": job.job_id,
             "success": success, "detail": detail,
         })
