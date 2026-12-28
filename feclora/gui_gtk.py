@@ -1188,6 +1188,7 @@ class FecloraGTK:
         for field in (
             self.pxe_pool_start, self.pxe_pool_end, self.pxe_lease, self.pxe_gateway,
             self.pxe_dns, self.pxe_port, self.pxe_max_clients, self.pxe_max_duration,
+            self.pxe_manifest_url,
         ):
             field.connect("changed", self._pxe_inputs_changed)
         self.pxe_authoritative.connect("toggled", self._pxe_inputs_changed)
@@ -1205,6 +1206,11 @@ class FecloraGTK:
         self.pxe_result = Gtk.Label(label=self.tr("pxe_unvalidated"), xalign=0)
         self.pxe_result.set_wrap(True)
         self.pxe_result.set_selectable(True)
+        self.pxe_manifest_url = Gtk.Entry()
+        self.pxe_manifest_url.set_placeholder_text(self.tr("http_https_url"))
+        manifest_row = Adw.ActionRow(title=self.tr("http_https_url"))
+        manifest_row.add_suffix(self.pxe_manifest_url)
+        pxe_group.add(manifest_row)
         result_row = Adw.ActionRow(title=self.tr("validation_result"))
         result_row.add_suffix(self.pxe_result)
         pxe_group.add(result_row)
@@ -1372,6 +1378,7 @@ class FecloraGTK:
                 "authoritative_confirmed": self.pxe_authoritative.get_active() if mode == "isolated" else False,
                 "max_clients": int(max_clients_text) if max_clients_text else None,
                 "max_duration_seconds": int(max_duration_text) if max_duration_text else None,
+                "unattended_manifest_url": self.pxe_manifest_url.get_text().strip() or None,
             }
         except ValueError:
             self.pxe_result.set_text(self.tr("pxe_integer_fields_required"))
