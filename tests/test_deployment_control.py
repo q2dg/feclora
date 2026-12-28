@@ -1449,6 +1449,61 @@ class CancelControlTests(unittest.TestCase):
 
 
 
+class AutomaticTransportNegotiationTests(unittest.TestCase):
+    def _server(self, macs, capabilities):
+        job = make_job(
+            transport="auto", authorized_clients=macs,
+            multicast_group="239.192.12.20", multicast_port=12000,
+        )
+        coordinator = Mock()
+        coordinator.job = job
+        coordinator.clients.return_value = [
+            SimpleNamespace(mac_address=mac, state=ClientState.READY) for mac in macs
+        ]
+        server = DeploymentControlServer.__new__(DeploymentControlServer)
+        server.coordinator = coordinator
+        server._lock = threading.RLock()
+        server._client_multicast_capability = dict(zip(macs, capabilities))
+        server._sessions = {mac: FakeSocket() for mac in macs}
+        return server
+
+    def test_single_client_uses_unicast_without_multicast_probe(self):
+        server = self._server([MAC], [True])
+        with patch.object(server, "run_unicast_restore_job", return_value={"single": "succeeded"}) as unicast, \\
+             patch.object(server, "run_multicast_restore_job") as multicast:
+            result = server.run_auto_restore_job("/repo", "/repo/image.manifest.json", udpcast_config=Mock())
+        self.assertEqual(result, {"single": "succeeded"})
+        unicast.assert_called_once_with(
+            "/repo", "/repo/image.manifest.json", result_timeout=86400,
+            negotiated_transport="unicast",
+        )
+        multicast.assert_not_called()
+
+    def test_any_client_without_multicast_capability_selects_unicast(self):
+        second = "52:54:00:12:34:57"
+        server = self._server([MAC, second], [True, False])
+        with patch.object(server, "run_unicast_restore_job", return_value={"all": "succeeded"}) as unicast, \\
+             patch.object(server, "run_multicast_restore_job") as multicast:
+            result = server.run_auto_restore_job("/repo", "/repo/image.manifest.json", udpcast_config=Mock())
+        self.assertEqual(result, {"all": "succeeded"})
+        unicast.assert_called_once()
+        multicast.assert_not_called()
+
+    def test_all_capable_clients_attempt_multicast_probe(self):
+        second = "52:54:00:12:34:57"
+        server = self._server([MAC, second], [True, True])
+        config = Mock()
+        with patch.object(server, "run_multicast_restore_job", return_value={"all": "succeeded"}) as multicast, \\
+             patch.object(server, "run_unicast_restore_job") as unicast:
+            result = server.run_auto_restore_job("/repo", "/repo/image.manifest.json", udpcast_config=config)
+        self.assertEqual(result, {"all": "succeeded"})
+        multicast.assert_called_once_with(
+            "/repo", "/repo/image.manifest.json", udpcast_config=config,
+            result_timeout=86400,
+        )
+        unicast.assert_not_called()
+
+
 class MulticastRestoreControlTests(unittest.TestCase):
 
     def test_multicast_probe_failure_never_arms_or_sends_payload(self):
