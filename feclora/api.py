@@ -1456,12 +1456,37 @@ def _import_deployment_job(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError(f"DeploymentJob import validation failed: {exc}") from exc
     return {"job": job.to_dict(), "message": "DeploymentJob downloaded and validated. Review all fields before creating the job."}
 
+def _read_pxe_control_file(path: Path, *, maximum: int, description: str) -> bytes:
+    """Read one bounded regular repository control file without following symlinks."""
+    fd = -1
+    try:
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_CLOEXEC", 0))
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or not 1 <= info.st_size <= maximum:
+            raise APIError(f"{description} is not a bounded regular file")
+        with os.fdopen(fd, "rb") as stream:
+            fd = -1
+            raw = stream.read(maximum + 1)
+        if not 1 <= len(raw) <= maximum:
+            raise APIError(f"{description} exceeds its size limit")
+        return raw
+    except APIError:
+        raise
+    except OSError as exc:
+        raise APIError(f"cannot safely read {description}: {exc}") from exc
+    finally:
+        if fd >= 0:
+            os.close(fd)
+
+
 def _publish_pxe_answer(
     params: dict[str, Any], *, during_startup: bool = False,
 ) -> dict[str, Any]:
     if not isinstance(params, dict) or "source" not in params:
         raise APIError("publish_pxe_answer requires a source")
-    if params.get("source") == "image_url":
+    source = params.get("source")
+    sidecar_manifest_sha256 = None
+    if source == "image_url":
         if set(params) != {"source", "image_id", "manifest_url"}:
             raise APIError("image_url source requires exactly source, image_id and manifest_url")
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
@@ -1473,6 +1498,35 @@ def _publish_pxe_answer(
             )
         except Exception as exc:
             raise APIError(f"same-origin PXE image answer discovery failed: {exc}") from exc
+        job_id = _text(validated_sidecar_job, "job_id", maximum=36)
+        raw_answer = (json.dumps(
+            validated_sidecar_job, sort_keys=True, separators=(",", ":"),
+        ) + "\n").encode("utf-8")
+    elif source == "repository_sidecar":
+        if set(params) != {"source", "repository_id", "image_id"}:
+            raise APIError("repository_sidecar source requires exactly source, repository_id and image_id")
+        repository_id = _repository_id(params)
+        image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
+        if repository_id is None:
+            raise APIError("repository_id is invalid")
+        from feclora.network.pxe_sidecar import parse_pxe_image_sidecar
+        from feclora.storage.image_manifest import MAX_MANIFEST_BYTES
+        from feclora.storage.pxe_sidecar_reader import read_repository_pxe_sidecar
+        try:
+            manifest_bytes, sidecar_bytes = read_repository_pxe_sidecar(
+                repository_id, image_id,
+                filesystem_context=_operation_repository_context,
+                s3_manager_factory=lambda: __import__(
+                    "feclora.storage.s3_repository_manager", fromlist=["S3RepositoryManager"]
+                ).S3RepositoryManager(),
+                file_reader=_read_pxe_control_file,
+            )
+            validated_sidecar_job = parse_pxe_image_sidecar(sidecar_bytes, manifest_bytes, image_id)
+            sidecar_manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
+        except Exception as exc:
+            raise APIError(f"managed-repository PXE sidecar discovery failed: {exc}") from exc
+        if validated_sidecar_job.get("repository_id") != repository_id:
+            raise APIError("PXE sidecar repository_id does not match the selected managed repository")
         job_id = _text(validated_sidecar_job, "job_id", maximum=36)
         raw_answer = (json.dumps(
             validated_sidecar_job, sort_keys=True, separators=(",", ":"),
@@ -1489,7 +1543,7 @@ def _publish_pxe_answer(
     except PXEAnswerError as exc:
         raise APIError(f"PXE answer validation failed: {exc}") from exc
     if validated_answer.get("boot_method") == "pxe":
-        if params.get("source") == "image_url":
+        if source in {"image_url", "repository_sidecar"}:
             repository_params = {
                 "repository_id": validated_answer.get("repository_id"),
             }
