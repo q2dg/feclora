@@ -110,6 +110,22 @@ class LocalRepositoryManagerTests(unittest.TestCase):
         repository = self.manager(record=record).list()[0]
         self.assertTrue(repository["read_only"])
 
+    def test_mount_rejects_non_device_paths_before_running_mount(self):
+        manager = self.manager()
+        with self.assertRaisesRegex(LocalRepositoryError, "/dev"):
+            manager.mount("/tmp/not-a-device")
+
+    def test_mount_rejects_already_mounted_partition(self):
+        manager = self.manager()
+        with self.assertRaisesRegex(LocalRepositoryError, "already mounted"):
+            manager.mount(self.device["path"])
+
+    def test_mount_rejects_unsupported_filesystem(self):
+        device = {**self.device, "filesystem": "vfat", "mountpoints": []}
+        manager = self.manager(device=device)
+        with self.assertRaisesRegex(LocalRepositoryError, "not supported"):
+            manager.mount(device["path"])
+
     def test_requires_root_for_repository_management(self):
         manager = LocalRepositoryManager(
             inventory_provider=lambda: {"devices": []},
