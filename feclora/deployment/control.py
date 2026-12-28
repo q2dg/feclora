@@ -495,7 +495,10 @@ class DeploymentControlServer:
                 return None
             if hello["type"] != "hello":
                 raise DeploymentControlError("client message must be hello or inspect")
-            self.coordinator.register_client(mac, admitted_before_close=admitted_before_close)
+            if self.coordinator.job.boot_method == "pxe":
+                self.coordinator.register_client(mac, admitted_before_close=admitted_before_close)
+            else:
+                self.coordinator.register_client(mac)
             registered_mac = mac
             send_control_message(connection, {
                 "type": "job", "job": self.coordinator.job.to_dict(),
