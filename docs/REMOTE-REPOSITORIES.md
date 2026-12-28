@@ -36,7 +36,7 @@ Do not store access keys in the Live image or ordinary documentation.
 
 ## Supported filesystem repositories
 
-SSHFS, NFS and SMB/CIFS are implemented as mounted filesystem providers.
+SSHFS, NFS and SMB/CIFS are implemented as mounted filesystem providers. Local USB/disk repositories use the local repository manager: the GTK Create image and Images views can explicitly mount a supported UUID-identified partition under `/run/feclora-local-repositories/` and later unmount it. Mounts are session-local and disappear on reboot; the current UI lifecycle is manual rather than automatically scoped to one operation.
 Their lifecycle is managed by the Server and exposed through GTK.
 
 | Provider | Client mechanism | Authentication |
@@ -69,8 +69,9 @@ The deployment coordinator separates control traffic from image data:
 - HTTP is used for PXE boot assets and answer-file delivery.
 - The plain TCP control channel carries job state, client readiness,
   manifests and results.
-- Unicast image payloads use bounded per-client plain TCP streams.
-- Multicast image payloads use one UDPcast stream shared by the receivers.
+- Unicast image payloads use the existing bounded per-client plain TCP streams.
+- Multicast image payloads use one UDPcast stream shared by the READY receivers.
+- The coordinator does not provide an HTTP image-payload relay.
 
 The coordinator reads mounted SSHFS, NFS or SMB/CIFS artifacts directly from
 the repository. It verifies files incrementally in bounded 1 MiB chunks before
