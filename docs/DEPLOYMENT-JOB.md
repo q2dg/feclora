@@ -1,14 +1,14 @@
 # Deployment job contract (schema version 1)
 
 Server and Client modes share a validated JSON deployment-job document. The
-job is a declarative description sent over a TLS control session in which the
-Client verifies the Server certificate. It is not a credential, Client
+job is a declarative description sent over the plain TCP deployment control channel.
+The channel is not encrypted or authenticated. The job is not a credential, Client
 identity, target-device path or authorization to write. The Server associates
 each session with the MAC address reported by the Client and checks it against
 the active job's selected MAC list. Each Client performs local
 device checks, and the Server operator explicitly ARMs the complete READY set.
 
-**Optional encryption:** when the operator enables age encryption for a save operation, the passphrase is entered once at the coordinator and delivered transiently to each admitted Client over that Client's Server-authenticated TLS control session; receipt is acknowledged before START. When encryption is disabled, no passphrase is required or transmitted. The phrase is never part of this job document, answer JSON, PXE HTTP response or deployment journal. PXE answer delivery remains deliberately HTTP-only and carries no secret. See [Image encryption](IMAGE-ENCRYPTION.md).
+**Optional encryption:** when the operator enables age encryption for a save operation, the passphrase is entered once at the coordinator and delivered transiently to each admitted Client over the plain TCP control connection; it is not encrypted in transit and receipt is acknowledged before START. When encryption is disabled, no passphrase is required or transmitted. The phrase is never part of this job document, answer JSON, PXE HTTP response or deployment journal. PXE answer delivery remains deliberately HTTP-only and carries no secret. See [Image encryption](IMAGE-ENCRYPTION.md).
 
 ## Example: multi-Client restore with stable target bindings
 
@@ -121,16 +121,16 @@ resizes, activates or otherwise changes PV/VG/LV metadata. RAID, striped,
 cache, snapshot and unknown layouts are rejected.
 
 A parsed job does not authenticate a peer or start a write. Production control
-traffic uses TLS with Server-certificate verification by the Client only. The Server associates each session with the MAC address reported by the
+traffic uses plain TCP on the isolated deployment network. The Server associates each session with the MAC address reported by the
 Client and checks it against the active job's selected MAC list.
 The Client checks its own selected target and reports READY only after local
 preflight and typed confirmation. The Server requires the complete authorized READY set and a separate explicit
 ARM action for interactive jobs before it sends START. The narrowly scoped
 `automatic` answer-file policy is the exception: it requires every authorized
 Client READY and explicit destructive opt-in in the validated job, then starts
-the existing authenticated control workflow without a manual ARM.
+the existing plain TCP control workflow without a manual ARM.
 
-The shared answer-file workflow uses the same Server-authenticated TLS
+The shared answer-file workflow uses the same plain TCP
 control plane and persistent deployment runtime as interactive Remote jobs.
 One schema-v1 JSON document is published once and consumed identically by every
 Client; each Client selects its own stable target binding by its local MAC.
