@@ -1502,10 +1502,6 @@ class MulticastRestoreControlTests(unittest.TestCase):
         self.assertEqual(send_data.call_args.kwargs["firewall"], server.firewall)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class InteractivePxeSocketIntegrationTests(unittest.TestCase):
     def test_interactive_pxe_real_socket_reaches_ready_only_after_local_approval(self):
         job = DeploymentJob.from_dict({
@@ -1573,3 +1569,7 @@ class InteractivePxeSocketIntegrationTests(unittest.TestCase):
         finally:
             server.stop()
             client.join(5)
+
+
+if __name__ == "__main__":
+    unittest.main()
