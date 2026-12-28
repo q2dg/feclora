@@ -231,11 +231,11 @@ class DeploymentCoordinator:
             # local target approval and reached READY. A threshold or deadline
             # must never weaken this all-clients barrier.
             if self.job.boot_method == "pxe":
-                return (
-                    self._admission_closed
-                    and self._admitted_client_count > 0
-                    and ready_count == self._admitted_client_count
-                )
+                if not self._admission_closed or self._admitted_client_count == 0:
+                    return False
+                if self.job.admission_mode == "interactive":
+                    return ready_count > 0
+                return ready_count == self._admitted_client_count
             if self.job.operation == "clone":
                 selected = {mac.lower() for mac in self.job.authorized_clients}
                 ready_clients = {
