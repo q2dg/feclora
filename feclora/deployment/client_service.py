@@ -653,12 +653,12 @@ class ClientDeploymentService:
                             raise DeploymentControlError("automatic PXE target lacks a stable WWN/serial identity for immediate revalidation")
                         unattended_target_identity = (wwn, serial)
                     confirmation = f"ERASE {device_path}"
-                if job.operation == "save":
-                    prepare_client_save_repository(job)
                 if job.operation != "save" and (image_encrypt or image_sign):
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
                 if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
                     raise DeploymentControlError("Server job does not match this Client service request or supported transport")
+                if job.operation == "save":
+                    prepare_client_save_repository(job)
                 if job.transport == "multicast":
                     if job.operation != "restore" or job.multicast_group is None:
                         raise DeploymentControlError("multicast transport is supported for restore jobs only")
