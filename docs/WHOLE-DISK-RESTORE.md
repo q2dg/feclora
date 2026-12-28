@@ -86,9 +86,10 @@ area therefore needs room for the stored artifact, the full virtual disk and
 64 MiB of overhead. QCOW2 does not use separate compression. Optional age encryption is applied to the stored QCOW2 artifact through the same symmetric envelope as RAW and Partclone payloads.
 
 The image manifest records byte count and SHA-256, but is not digitally
-signed. Integrity checking detects accidental or unauthorized changes to
-the stored payload only when the expected manifest itself is trusted;
-authenticity relies on repository protection and authenticated transport.
+signed. Integrity checking detects changes to the stored payload only when the
+expected manifest itself is trusted. Feclora does not sign manifests or
+authenticate their publisher; protect the repository and use a provider/access
+path whose trust properties match the deployment's security requirements.
 
 ## Failure and recovery
 
