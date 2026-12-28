@@ -17,7 +17,7 @@ from feclora.storage.image_manifest import ImageArtifact
 
 def multicast_job(**changes):
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
         "operation": "restore",
         "image_id": "golden-image",
