@@ -48,3 +48,67 @@ def read_repository_pxe_sidecar(
             description="repository PXE answer sidecar",
         )
         return manifest, sidecar
+
+
+def discover_repository_pxe_sidecars(
+    filesystem_repository_ids: list[str],
+    *,
+    filesystem_context: Callable[..., Any],
+    s3_manager_factory: Callable[[], Any],
+    file_reader: Callable[..., bytes],
+) -> list[tuple[str, str, bytes, bytes]]:
+    """Enumerate coordinator-managed repositories for image/answer sibling pairs.
+
+    Only sidecar object/file names are enumerated. Each returned pair is then
+    read through the same bounded, no-follow readers as explicit publication.
+    Provider/listing errors propagate so a partial scan can never be mistaken
+    for a unique unattended answer.
+    """
+    import re
+
+    image_id_pattern = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
+    candidates: set[tuple[str, str]] = set()
+    for repository_id in filesystem_repository_ids:
+        with filesystem_context({"repository_id": repository_id}, write=False) as root:
+            for path in Path(root).iterdir():
+                name = path.name
+                if not name.endswith(".answer.json"):
+                    continue
+                image_id = name[:-len(".answer.json")]
+                if image_id_pattern.fullmatch(image_id):
+                    candidates.add((repository_id, image_id))
+
+    s3_manager = s3_manager_factory()
+    for entry in s3_manager.list():
+        repository_id = entry["id"]
+        usage_fd = s3_manager.acquire_usage_lock(repository_id)
+        try:
+            repository = s3_manager.repository(repository_id)
+            prefix = f"{repository.prefix}/" if repository.prefix else ""
+            paginator = repository.client.get_paginator("list_objects_v2")
+            for page in paginator.paginate(
+                Bucket=repository.config.bucket, Prefix=prefix,
+            ):
+                for item in page.get("Contents", []):
+                    key = item.get("Key", "")
+                    relative = key[len(prefix):] if key.startswith(prefix) else ""
+                    parts = relative.split("/")
+                    if len(parts) != 2 or not parts[1].endswith(".answer.json"):
+                        continue
+                    image_id = parts[1][:-len(".answer.json")]
+                    if image_id_pattern.fullmatch(image_id) and parts[0] == image_id:
+                        candidates.add((repository_id, image_id))
+        finally:
+            import os
+            os.close(usage_fd)
+
+    results = []
+    for repository_id, image_id in sorted(candidates):
+        manifest, sidecar = read_repository_pxe_sidecar(
+            repository_id, image_id,
+            filesystem_context=filesystem_context,
+            s3_manager_factory=s3_manager_factory,
+            file_reader=file_reader,
+        )
+        results.append((repository_id, image_id, manifest, sidecar))
+    return results
