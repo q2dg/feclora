@@ -50,11 +50,14 @@ feature inventory or a release-acceptance checklist:
   the capturing Client writes directly to its configured repository; the
   coordinator must not relay or store the image payload. PXE HTTP remains for
   boot assets and answer files.
-- **PXE answer discovery:** implement job-bound answer-file discovery at the
-  configured image origin. A valid matching answer selects unattended PXE
-  restore; absence or invalidity must fall back to ordinary interactive Live
-  boot without starting a destructive operation. The existing explicit PXE
-  answer publication/handoff is not generic origin discovery.
+- **PXE answer discovery and image binding:** define and implement a
+  job-scoped answer sidecar lookup at the same origin as the selected image.
+  Bind the answer to the exact image manifest digest as well as image ID and
+  job ID; the current DeploymentJob answer has no manifest-digest field.
+  A valid matching answer selects unattended PXE restore; absence or invalidity
+  must fall back to ordinary interactive Live boot without starting a
+  destructive operation. Existing coordinator-side PXE answer publication
+  and DHCP option 224 discovery are not same-origin sidecar discovery.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
   contract. The interactive PXE handoff carries the job UUID, coordinator
