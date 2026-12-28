@@ -238,6 +238,18 @@ class DeploymentJobTests(unittest.TestCase):
                 with self.assertRaises(JobValidationError):
                     DeploymentJob.from_dict(valid_job(target_bindings=bindings))
 
+    def test_http_restore_source_is_coordinator_side_and_exclusive_with_repository(self):
+        url = "https://images.example.test/disk.manifest.json"
+        job = DeploymentJob.from_dict(valid_job(image_url=url))
+        self.assertEqual(job.image_url, url)
+        self.assertEqual(job.to_dict()["image_url"], url)
+        with self.assertRaisesRegex(JobValidationError, "cannot be combined"):
+            DeploymentJob.from_dict(valid_job(image_url=url, repository_id="nas-images"))
+        with self.assertRaises(JobValidationError):
+            DeploymentJob.from_dict(valid_job(image_url="file:///etc/passwd"))
+        with self.assertRaises(JobValidationError):
+            DeploymentJob.from_dict(valid_job(operation="save", image_url=url))
+
     def test_repository_id_is_allowed_for_capture_and_restore_but_not_clone(self):
         capture = DeploymentJob.from_dict(valid_job(operation="save", repository_id="s3-archive", authorized_clients=["52:54:00:12:34:56"]))
         self.assertEqual(capture.repository_id, "s3-archive")
