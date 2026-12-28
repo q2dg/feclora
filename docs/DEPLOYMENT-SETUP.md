@@ -125,9 +125,12 @@ provisioning is part of this workflow.
 
 The PXE answer is declarative data, not shell code. It identifies the image,
 managed repository ID and restore parameters. The Server validates it before
-publication; the Live Client validates it before use. Repository credentials
-remain in the Client's protected configuration and are never placed in the
-answer file.
+publication; the Live Client validates it before use. During coordinated
+restore, the coordinator alone uses its protected repository credentials and
+reads the image origin; Clients receive the verified image through the
+coordinator's TCP/UDPcast data plane. For remote image creation, the capturing
+Client uses its own protected repository credentials. No repository
+credentials are placed in the answer file.
 
 A reported MAC address, job UUID, HTTP download or successful TCP connection
 does not authenticate a machine. The PXE admission ledger is an operational
