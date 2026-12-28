@@ -74,6 +74,8 @@ def parse_pxe_image_sidecar(
         raise PXEImageSidecarError(f"PXE image sidecar job is invalid: {exc}") from exc
     if parsed_manifest.image_type != "disk" or answer.get("target_type") != "disk":
         raise PXEImageSidecarError("PXE unattended image sidecars require a whole-disk manifest and disk target")
+    if answer.get("boot_method") != "pxe":
+        raise PXEImageSidecarError("PXE image sidecars require a PXE boot DeploymentJob")
     if answer.get("image_id") != image_id:
         raise PXEImageSidecarError("PXE image sidecar image_id does not match its manifest filename")
     return answer
