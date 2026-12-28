@@ -12,6 +12,7 @@ import json
 import os
 import re
 import stat
+from urllib.parse import urlsplit
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -115,6 +116,12 @@ def validate_definition(value: Any) -> dict[str, Any]:
             url = params["image_url"]
             if (not isinstance(url, str) or not 1 <= len(url) <= 4096
                     or any(ord(char) < 0x21 for char in url)):
+                raise LocalOperationError("image_url must be a valid HTTP(S) manifest URL")
+            try:
+                parsed_url = urlsplit(url)
+            except ValueError as exc:
+                raise LocalOperationError("image_url must be a valid HTTP(S) manifest URL") from exc
+            if parsed_url.scheme not in {"http", "https"} or not parsed_url.hostname or parsed_url.username is not None or parsed_url.password is not None:
                 raise LocalOperationError("image_url must be a valid HTTP(S) manifest URL")
     if action in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}:
         accepted = accepted + tuple(item - {"parent_path"} for item in accepted)
