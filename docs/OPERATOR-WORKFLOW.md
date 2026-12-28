@@ -209,7 +209,7 @@ Do not fabricate percentages or ETA when the backend does not report enough data
 
 ## Unattended restore security contract
 
-- For PXE unattended restore, publish a job-scoped HTTP answer and iPXE boot entry. The default `boot.ipxe` remains interactive; a client enters unattended mode only when its PXE boot configuration explicitly chains the published `unattended-answer.ipxe` URL. The PXE HTTP service deliberately does not offer HTTPS.
+- For PXE unattended restore, the PXE admission endpoint selects the interactive or unattended boot path from the active deployment. When an unattended answer is published, admitted clients are chained automatically to its job-specific boot script; no per-client boot-file assignment or manual iPXE chain configuration is required. With no active unattended deployment, PXE boots the ordinary interactive Feclora Live environment. The PXE HTTP service deliberately does not offer HTTPS.
 - Validate the shared schema version, job UUID, operation, repository ID,
   authorized Client MAC and stable target binding before starting.
 - Bind the answer file to the intended image, target identity and operation.
@@ -329,25 +329,35 @@ unavailable until a separate passphrase-delivery contract is defined.
 The answer file must bind the image identifier/digest, image type, target
 selection policy and job identity. It must be discoverable from the same
 repository as the image, but secrets (including age passphrases) must never be
-stored in it. Same-origin answer-file discovery is still pending; current
-job-scoped PXE answer publication and DHCP discovery do not satisfy that
-requirement. The PXE boot decision and image payload delivery are separate:
-PXE starts Live; the coordinator distributes the image using the selected
-TCP/UDPcast transport. A fresh Live boot with no valid PXE answer always
-remains interactive.
+stored in it. PXE answer discovery is implemented separately from image-payload delivery.
+At PXE startup, the coordinator scans configured managed filesystem and S3
+repositories and publishes an answer only when exactly one valid sidecar is
+found globally; the sidecar is checked against the exact manifest digest and
+repository binding before DHCP starts. A configured credential-free HTTP(S)
+manifest URL and explicit selection of a managed repository are alternative
+publication sources. No candidate or multiple candidates leave ordinary
+interactive PXE boot; an incomplete scan or invalid candidate aborts startup.
+Generic ISO/USB Live boots do not discover answers through DHCP and still
+require explicit answer-file selection in Restore. PXE starts the Live
+environment; the coordinator distributes the image using bounded TCP or
+UDPcast, not an HTTP image-payload relay.
 
-The existing implementation does **not** yet provide job-bound automatic PXE
-answer discovery from the configured image origin. HTTP(S) image origins and
-WebDAV/WebDAVS repositories are implemented. For distributed restore, the
-coordinator reads and verifies the remote image origin and serves Clients
+Job-bound PXE answer discovery is implemented. At PXE startup, the
+coordinator scans configured managed filesystem and S3 repositories and
+publishes an answer only when exactly one valid sidecar is found globally;
+the sidecar is checked against the exact manifest digest and repository
+binding before DHCP starts. A configured credential-free HTTP(S) manifest
+URL and explicit selection of a managed repository are alternative
+publication sources. No candidate or multiple candidates leave ordinary
+interactive PXE boot; an incomplete scan or invalid candidate aborts startup.
+Generic ISO/USB Live boots do not discover answers through DHCP and still
+require explicit answer-file selection in Restore. For distributed restore,
+the coordinator reads and verifies the remote image origin and serves Clients
 over bounded TCP or UDPcast; it is not an HTTP payload relay, and Clients do
 not receive remote-origin credentials. For remote image creation, the
-capturing Client writes directly to its configured repository. Current
-unattended PXE answer publication/handoff and DHCP option 224 discovery are
-not the same as generic same-origin answer discovery. Local repository mounts
-are explicitly managed by the operator and protected by operation leases.
-Do not label same-origin answer discovery complete merely because the
-existing TCP/UDPcast deployment engine or HTTP PXE answer service works.
+capturing Client writes directly to its configured repository. Local
+repository mounts are explicitly managed by the operator and protected by
+operation leases.
 
 ### Extract files from image
 
@@ -396,7 +406,7 @@ first have an explicit backend/API schema.
    contracts, with local source/target approval and clear unicast limits.
 4. Completed: Create image uses the canonical manifest-backed QCOW2 path; optional symmetric age encryption is supported by QCOW2 capture, restore and verification through the common artifact pipeline.
 5. Keep all image representations on the same operation-scoped age passphrase path; do not introduce recipient identities or a QCOW2-specific encryption mechanism.
-6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. The shared HTTP answer contract supports unattended disk and partition restore; the same answer can be selected from a local partition/USB. PXE publication remains contextual to Server/PXE controls, and the published unattended iPXE URL must be assigned only to intended Clients.
+6. Keep Restore's local, remote, multi-node, Live/PXE and interactive/unattended choices explicit. The shared HTTP answer contract supports unattended disk and partition restore; the same answer can be selected from a local partition/USB. PXE answer publication remains contextual to Server/PXE controls, while PXE admission automatically chooses the published unattended path for admitted clients when an unattended deployment is active. Generic ISO/USB boots still require explicit answer-file selection.
 7. Expose read-only image browsing and selected-file extraction as the fourth task; keep it separate from block-level image restoration.
 8. Completed for the current operator paths: `network_devices` exposes non-loopback links without requiring an IPv4 address; compatible inactive/unbound profiles are selectable. The local network setup component is shown in Remote Jobs and conditionally in Operations/Images for remote or S3 repositories. Each Live configures itself; the coordinator cannot reconfigure a peer.
 9. Completed in software: automated tests cover interface/profile discovery, DHCP/static validation, rollback handling, remote readiness, multicast interface checks and receive-probe gating. Real ISO, firmware, hardware and multi-host network acceptance remains owner-run.
