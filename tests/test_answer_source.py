@@ -138,6 +138,42 @@ class AnswerSourceMountTests(unittest.TestCase):
             self.assertEqual(submitted["_server_address"], "192.0.2.10")
             self.assertEqual(submitted["_server_port"], 9555)
 
+    def test_explicit_usb_selection_joins_dynamic_pxe_answer_without_mac_binding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mountpoint = Path(directory)
+            answer_path = mountpoint / "answer.json"
+            answer_path.write_text("{}", encoding="utf-8")
+            source.REGISTRY.mkdir(parents=True, exist_ok=True)
+            token = "55555555-5555-4555-8555-555555555555"
+            (source.REGISTRY / f"{token}.json").write_text(json.dumps({
+                "token": token, "device": "/dev/sdb1",
+                "mountpoint": str(mountpoint), "owned": False,
+            }), encoding="utf-8")
+            (source.REGISTRY / f"{token}.json").chmod(0o600)
+            mac = "52:54:00:00:00:09"
+            answer = {
+                "job_id": "66666666-6666-4666-8666-666666666666",
+                "coordinator_address": "192.0.2.10", "coordinator_port": 9555,
+                "boot_method": "pxe", "admission_mode": "unattended",
+                "authorized_clients": [], "target_type": "disk",
+                "source_size_bytes": 1000000, "logical_sector_size": 512,
+            }
+            with patch("feclora.network.pxe_answer.parse_pxe_answer", return_value=answer), patch(
+                "feclora.deployment.runtime_config.load_client_runtime_config",
+                return_value=SimpleNamespace(mac_address=mac),
+            ), patch(
+                "feclora.storage.answer_source.subprocess.run",
+                return_value=SimpleNamespace(stdout="/dev/sdb1\\n"),
+            ), patch(
+                "feclora.network.pxe_answer_client._start_shared_deployment_job",
+                return_value="feclora-client@job.service",
+            ) as start:
+                result = source.join_local_answer(str(answer_path), token)
+            self.assertTrue(result["started"])
+            submitted = start.call_args.args[0]
+            self.assertEqual(submitted["_client_mac"], mac)
+            self.assertEqual(submitted["authorized_clients"], [])
+
     def test_unauthorized_client_does_not_start_shared_job(self):
         with tempfile.TemporaryDirectory() as directory:
             mountpoint = Path(directory)
@@ -161,7 +197,7 @@ class AnswerSourceMountTests(unittest.TestCase):
                 "feclora.storage.answer_source.subprocess.run",
                 return_value=SimpleNamespace(stdout="/dev/sdb1\n"),
             ), patch("feclora.network.pxe_answer_client._start_shared_deployment_job") as start:
-                with self.assertRaisesRegex(source.AnswerSourceError, "not authorized"):
+                with self.assertRaisesRegex(source.AnswerSourceError, "not selected"):
                     source.join_local_answer(str(answer_path), token)
             start.assert_not_called()
 
