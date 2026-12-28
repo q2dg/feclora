@@ -26,11 +26,12 @@ feature inventory or a release-acceptance checklist:
   compression is intentionally unavailable for QCOW2.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
 - **Repository providers and local media:** add HTTP/HTTPS and
-  WebDAV/WebDAVS as image-origin providers. Complete the operation-scoped
-  local-partition chooser and mount/unmount lifecycle for USB-backed image
-  storage; the current local manager only discovers already-mounted,
-  UUID-identified filesystems. Preserve bounded-memory I/O and keep private
-  disk staging only where complete-artifact verification must precede
+  WebDAV/WebDAVS as image-origin providers. The local manager/API and GTK
+  Create image/Images views now support explicit mount/unmount of selected
+  UUID-identified partitions under `/run`; complete operation-scoped automatic
+  cleanup and tests for a real mount/unmount lifecycle, active usage locks,
+  failure cleanup and reboot behavior. Preserve bounded-memory I/O and keep
+  private disk staging only where complete-artifact verification must precede
   destructive writes. S3 currently stages downloads on coordinator disk,
   not RAM.
 - **UDPcast deployment integration:** retain the existing separation between
