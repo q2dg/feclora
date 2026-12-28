@@ -1549,6 +1549,29 @@ class GTKFrontendStructureTests(unittest.TestCase):
         self.assertIn("self._remote_job_form_id = None", action_done)
 
 
+
+    def test_interactive_pxe_handoff_opens_a_target_approval_flow(self):
+        for token in (
+            "_read_interactive_pxe_handoff", "parse_pxe_boot_request",
+            "_begin_interactive_pxe_enrollment", "inspect_remote_job",
+            "_interactive_pxe_targets", "network_interfaces",
+            "_show_interactive_pxe_enrollment_dialog", "start_client_job",
+            "device_picker.connect(\"notify::selected\", update_approval)",
+            'dialog.set_response_enabled("join", bool(expected)',
+            '"port": handoff["port"]',
+        ):
+            self.assertIn(token, self.source)
+        dialog = ast.get_source_segment(self.source, self.methods["_show_interactive_pxe_enrollment_dialog"])
+        self.assertIn('confirmation.get_text()', dialog)
+        self.assertIn('confirmation": confirmation.get_text()', dialog)
+        self.assertIn("The Server must separately arm the job", dialog)
+
+    def test_interactive_pxe_target_inventory_is_limited_to_job_target_type(self):
+        targets = ast.get_source_segment(self.source, self.methods["_interactive_pxe_targets"])
+        self.assertIn('expected = "disk" if target_type == "disk" else "part"', targets)
+        self.assertIn('item.get("segment_type") in {"linear", "thin"}', targets)
+        self.assertIn('not item.get("snapshot") and not item.get("hidden")', targets)
+
     def test_remote_restore_form_exposes_unicast_and_multicast_without_manual_group_fields(self):
         self.assertIn('add_form_dropdown("transport"', self.source)
         self.assertIn('"transport": ("unicast", "multicast")', self.source)
