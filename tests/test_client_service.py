@@ -285,21 +285,21 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                 return real_lstat(path)
 
             service._set_status = capture_status
-            with mock.patch.object(service, "_acquire_lock"), \\
-                 mock.patch("feclora.deployment.service.recover_stale_runtime_artifacts"), \\
-                 mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \\
-                 mock.patch("feclora.deployment.client_service._ensure_directory"), \\
-                 mock.patch("feclora.deployment.client_service.Path", side_effect=resolve_path), \\
-                 mock.patch("feclora.deployment.client_service._read_private_json", return_value=request), \\
-                 mock.patch("feclora.deployment.client_service._write_private_json", side_effect=lambda path, value: real_path(path).write_text(json.dumps(value), encoding="utf-8")), \\
-                 mock.patch("feclora.deployment.client_service.load_client_runtime_config", side_effect=AssertionError("PXE must use the boot handoff identity")), \\
-                 mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat), \\
+            with mock.patch.object(service, "_acquire_lock"), \
+                 mock.patch("feclora.deployment.service.recover_stale_runtime_artifacts"), \
+                 mock.patch("feclora.deployment.client_service.CLIENT_JOB_DIRECTORY", root), \
+                 mock.patch("feclora.deployment.client_service._ensure_directory"), \
+                 mock.patch("feclora.deployment.client_service.Path", side_effect=resolve_path), \
+                 mock.patch("feclora.deployment.client_service._read_private_json", return_value=request), \
+                 mock.patch("feclora.deployment.client_service._write_private_json", side_effect=lambda path, value: real_path(path).write_text(json.dumps(value), encoding="utf-8")), \
+                 mock.patch("feclora.deployment.client_service.load_client_runtime_config", side_effect=AssertionError("PXE must use the boot handoff identity")), \
+                 mock.patch("feclora.deployment.client_service.os.lstat", side_effect=fake_lstat), \
                  mock.patch.object(ClientDeploymentService, "_find_device", return_value={
                      "type": "disk", "path": DEVICE, "model": "PXE target", "size_bytes": 1024,
-                 }), \\
-                 mock.patch("feclora.deployment.client_service.check_capture_source_safe"), \\
-                 mock.patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=[SimpleNamespace(address="192.0.2.20")]), \\
-                 mock.patch("feclora.deployment.client_service.os.stat", side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == DEVICE else real_stat(path, *args, **kwargs)), \\
+                 }), \
+                 mock.patch("feclora.deployment.client_service.check_capture_source_safe"), \
+                 mock.patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=[SimpleNamespace(address="192.0.2.20")]), \
+                 mock.patch("feclora.deployment.client_service.os.stat", side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == DEVICE else real_stat(path, *args, **kwargs)), \
                  mock.patch("feclora.deployment.client_service.join_deployment", side_effect=fake_join):
                 service.run()
 
