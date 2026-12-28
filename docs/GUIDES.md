@@ -48,6 +48,11 @@ title: Step-by-step operator guides
 <h3>Deployment and local operations</h3><ul>
 <li><a href="./DEPLOYMENT-JOB.html">Deployment job schema</a></li><li><a href="./DEPLOYMENT-CONTROL.html">Server/Client control protocol</a></li><li><a href="./DEPLOYMENT-COORDINATOR.html">Deployment coordinator state machine</a></li><li><a href="./DURABLE-LOCAL-OPERATIONS.html">Durable local operation lifecycle</a></li><li><a href="./DEPLOYMENT-ARTIFACT-BUNDLE.html">Deployment artifact bundle format</a></li>
 </ul>
+<h3>Operator interface and validation</h3><ul>
+<li><a href="./OPERATOR-WORKFLOW.html">GTK operator workflow contract</a></li>
+<li><a href="./FEATURE-TRACEABILITY.html">Source-to-test feature traceability</a></li>
+<li><a href="./MAINTAINER-ACCEPTANCE.html">Maintainer release acceptance checklist</a></li>
+</ul>
 <h3>Build and site maintenance</h3><ul>
 <li><a href="./ACCEPTANCE-TESTS.html">Physical and remote-environment acceptance runbook</a></li><li><a href="./WEBSITE.html">GitHub Pages publishing and maintenance</a></li>
 </ul></details>
