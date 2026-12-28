@@ -694,7 +694,8 @@ class PXEAnswerClientTests(unittest.TestCase):
         target = {
             "type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000,
             "logical_sector_size": 512, "mountpoints": [], "read_only": False,
-            "transport": "nvme", "hotplug": False, "wwn": "disk-wwn", "serial": "disk-serial",
+            "transport": "nvme", "hotplug": False, "removable": False,
+            "wwn": "disk-wwn", "serial": "disk-serial",
         }
         selector = RestoreTargetSelector(wwn="disk-wwn", serial="disk-serial")
         second = {**target, "path": "/dev/sda", "transport": "sata", "wwn": "second-wwn"}
