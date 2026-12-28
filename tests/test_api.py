@@ -1047,6 +1047,7 @@ class APITests(unittest.TestCase):
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
             "repository_id": "client-images",
             "repository_id": "client-images",
+            "repository_id": "client-images",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
@@ -2156,18 +2157,24 @@ class APITests(unittest.TestCase):
             result = dispatch({"action": "create_deployment_job", "params": {"job": payload}})
         self.assertEqual(result["job_state"], "created")
 
-    def test_distributed_capture_rejects_read_only_s3_repository(self):
+    def test_distributed_capture_does_not_inspect_client_repository_on_server(self):
+        import tempfile
+        from pathlib import Path
         payload = self._valid_deployment_payload(operation="save")
-        payload["repository_id"] = "s3-archive"
         config = SimpleNamespace(repository="/repo")
-        s3_manager = SimpleNamespace(list=lambda: [{"id": "s3-archive", "read_only": True}])
-        with patch(
+        with tempfile.TemporaryDirectory() as directory, patch(
             "feclora.deployment.runtime_config.load_server_runtime_config", return_value=config
         ), patch("feclora.api.socket.if_nameindex", return_value=[(1, "lo")]), patch(
-            "feclora.storage.s3_repository_manager.S3RepositoryManager", return_value=s3_manager
+            "feclora.storage.s3_repository_manager.S3RepositoryManager",
+            side_effect=AssertionError("coordinator must not inspect Client repository"),
+        ), patch(
+            "feclora.api._deployment_journal_directory", return_value=Path(directory),
+        ), patch("feclora.deployment.journal.DeploymentJournal"), patch(
+            "feclora.deployment.coordinator.DeploymentCoordinator",
+            return_value=SimpleNamespace(state=SimpleNamespace(value="created")),
         ):
-            with self.assertRaisesRegex(APIError, "read-only"):
-                dispatch({"action": "create_deployment_job", "params": {"job": payload}})
+            result = dispatch({"action": "create_deployment_job", "params": {"job": payload}})
+        self.assertEqual(result["job_state"], "created")
 
     def test_create_deployment_job_rejects_ambiguous_s3_repository_ids(self):
         from feclora.api import APIError
@@ -2176,7 +2183,7 @@ class APITests(unittest.TestCase):
         s3_manager = SimpleNamespace(
             list=lambda: [{"id": "s3-archive", "read_only": False}],
         )
-        for operation in ("save", "restore"):
+        for operation in ("restore",):
             with self.subTest(operation=operation):
                 payload = self._valid_deployment_payload(operation=operation)
                 payload["repository_id"] = "s3-archive"
