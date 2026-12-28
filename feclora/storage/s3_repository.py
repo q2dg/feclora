@@ -275,8 +275,8 @@ class S3ObjectRepository:
     def download_small_object(self, name: str, *, max_bytes: int) -> bytes:
         """Download one bounded object, intended for small control documents."""
         if (isinstance(max_bytes, bool) or not isinstance(max_bytes, int)
-                or not 1 <= max_bytes <= 64 * 1024):
-            raise S3RepositoryError("small-object limit must be between 1 byte and 64 KiB")
+                or not 1 <= max_bytes <= MAX_MANIFEST_BYTES):
+            raise S3RepositoryError("small-object limit must be between 1 byte and 1 MiB")
         key = self._key(name)
         try:
             response = self.client.get_object(Bucket=self.config.bucket, Key=key)
