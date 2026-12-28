@@ -804,7 +804,7 @@ class APITests(unittest.TestCase):
 
     def test_bootstrap_server_initializes_only_an_assigned_address(self):
         config = SimpleNamespace(
-            bind_address="192.0.2.10", port=9443, local_identity="URI:feclora-server",
+            bind_address="192.0.2.10", port=9443,
         )
         with patch("feclora.network.interface_discovery.discover_interface_addresses", return_value=["address"]) as discover, \
              patch("feclora.network.interface_discovery.validate_selected_address") as validate, \
