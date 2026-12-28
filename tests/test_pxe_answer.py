@@ -11,7 +11,7 @@ from feclora.network.pxe_answer import (
 class PXEAnswerTests(unittest.TestCase):
     def valid_answer(self):
         return {
-            "schema_version": 1, "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
+            "schema_version": 2, "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
             "operation": "restore", "image_id": "fedora-workstation",
             "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
@@ -28,7 +28,7 @@ class PXEAnswerTests(unittest.TestCase):
 
     def test_accepts_iso_boot_shared_automatic_unicast_job(self):
         answer = {
-            "schema_version": 1, "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
+            "schema_version": 2, "job_id": "3b241101-e2bb-4255-8caf-4136c566a962",
             "operation": "restore", "image_id": "fedora-workstation",
             "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
