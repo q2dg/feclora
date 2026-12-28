@@ -25,48 +25,56 @@ feature inventory or a release-acceptance checklist:
   unsupported filesystems. QCOW2 uses the optional age envelope; separate
   compression is intentionally unavailable for QCOW2.
 - **Btrfs:** consider a richer GTK selector for incremental dependency chains.
-- **Repository providers and local media:** add HTTP/HTTPS and
-  WebDAV/WebDAVS as image-origin providers. The local manager/API and GTK
-  Create image/Images views now support explicit mount/unmount of selected
-  UUID-identified partitions under `/run`; complete operation-scoped automatic
-  cleanup and tests for a real mount/unmount lifecycle, active usage locks,
-  failure cleanup and reboot behavior. Preserve bounded-memory I/O and keep
-  private disk staging only where complete-artifact verification must precede
-  destructive writes. S3 currently stages downloads on coordinator disk,
-  not RAM.
-- **UDPcast deployment integration:** retain the existing separation between
-  the plain-TCP control plane and the UDPcast multicast data plane. Complete
-  and test the end-to-end restore path for all supported image origins:
-  the coordinator reads and verifies the selected repository artifact, sends
-  it once through UDPcast to READY receivers, and each Client stages and
-  verifies it before any destination write. Do not add an HTTP image relay;
-  PXE's HTTP service remains limited to boot assets and answer files.
+- **Local repository lifecycle:** the local manager/API and GTK Create
+  image/Images views support explicit mount/unmount of selected
+  UUID-identified partitions under `/run`. Complete operation-scoped cleanup
+  so mounts created for an operation are released on success, failure and
+  cancellation, without unmounting repositories that were already mounted by
+  the operator. Add tests for active usage locks, concurrent operations,
+  failure cleanup and reboot behavior.
+- **Remote repository interoperability:** WebDAV/WebDAVS, SSHFS, NFS, SMB/CIFS
+  and S3 definitions and operation paths are implemented. Expand automated
+  failure-path coverage for provider outages, stale mounts, interrupted
+  publication, credential failures, cleanup and service restart. Add
+  integration acceptance against real WebDAV, SSHFS, NFS, SMB/CIFS and S3
+  services where practical.
+- **Restore data plane:** automatic transport negotiation is implemented:
+  one Client uses bounded TCP; multiple multicast-capable Clients use UDPcast
+  only after every receiver passes a live multicast probe; otherwise the
+  coordinator falls back to bounded TCP streams before START. Continue
+  exercising real multi-host receiver loss and UDPcast interoperability.
+  Preserve the architecture: the coordinator alone accesses remote image
+  origins for distributed restore, verifies/stages their content, and serves
+  Clients through UDPcast or bounded TCP. Do not add an HTTP payload relay or
+  make Clients access restore-origin credentials. For remote image creation,
+  the capturing Client writes directly to its configured repository; the
+  coordinator must not relay or store the image payload. PXE HTTP remains for
+  boot assets and answer files.
 - **PXE answer discovery:** implement job-bound answer-file discovery at the
   configured image origin. A valid matching answer selects unattended PXE
   restore; absence or invalidity must fall back to ordinary interactive Live
-  boot without starting a destructive operation.
-- **Repository resilience:** expand automated failure-path coverage for
-  SSHFS/NFS/SMB and S3, including stale mounts, provider outages, interrupted
-  publication, cleanup and service restart.
+  boot without starting a destructive operation. The existing explicit PXE
+  answer publication/handoff is not generic origin discovery.
 - **PXE and multi-Client deployment:** extend unattended answer failure-path
   tests and Server-side result reconciliation where required by the product
   contract. The interactive PXE handoff carries the job UUID, coordinator
   endpoint and admitted client MAC into Live. GTK inspects the job, presents
-  local target and network-interface choices, requires the operation-specific
+  local target and network-interface choices, requires operation-specific
   typed target approval, and starts the persistent Client service with the
-  advertised control port. The Client service revalidates the target before
-  reporting READY; the Server must still perform its separate ARM action
-  before writes begin. Automated CI and isolated-network BIOS/UEFI acceptance
-  of this complete path remain pending. Admission remains bounded by the
-  configured client count and/or timeout; no per-MAC DHCP assignment or
-  client-specific chain configuration is required. Plain HTTP and TCP without
-  TLS are deliberate transport decisions, not outstanding work.
+  advertised control port. The Client revalidates the target before READY;
+  the Server must separately ARM before writes begin. Automated CI and
+  isolated-network BIOS/UEFI acceptance of this complete path remain pending.
+  Admission remains bounded by configured client count and/or timeout; no
+  per-MAC DHCP assignment or client-specific chain configuration is required.
+  Plain HTTP and TCP without TLS are deliberate transport decisions, not
+  outstanding work.
 - **Cross-component failure tests:** keep exact-commit CI green for the
   regression suite; perform live service-restart and real two-host
   receiver-loss acceptance separately.
-- **Localization and distribution:** obtain native-speaker review of the ten
+- **Localization and distribution:** replace remaining hardcoded operator
+  strings with catalog entries, obtain native-speaker review of the
   machine-generated catalogs and complete visual review of enabled locales,
-  including RTL behavior; maintain the backup, upgrade, rollback and
+  including RTL behavior. Maintain the backup, upgrade, rollback and
   release-evidence runbook.
 
 ## Release acceptance is separate
