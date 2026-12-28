@@ -1164,20 +1164,33 @@ def _start_pxe_services(params: dict[str, Any]) -> dict[str, Any]:
     try:
         manager = _pxe_service_manager()
         manifest_url = params.get("unattended_manifest_url")
+        published_job_ids: list[str] = []
         if manifest_url:
             from urllib.parse import urlsplit
             image_id = urlsplit(manifest_url.strip()).path.rsplit("/", 1)[-1][:-len(".manifest.json")]
             def publish_before_dhcp() -> None:
-                _publish_pxe_answer({
+                published = _publish_pxe_answer({
                     "source": "image_url", "image_id": image_id,
                     "manifest_url": manifest_url.strip(),
                 }, during_startup=True)
+                published_job_ids.append(str(published["job_id"]))
             manager.start(config, before_dhcp_start=publish_before_dhcp)
         else:
             manager.start(config)
         status = manager.status()
     except Exception as exc:
-        raise APIError(f"PXE service activation failed: {exc}") from exc
+        cleanup_errors = []
+        for published_job_id in locals().get("published_job_ids", []):
+            try:
+                _stop_deployment_service({"job_id": published_job_id})
+            except Exception as cleanup_exc:
+                cleanup_errors.append(f"deployment service {published_job_id}: {cleanup_exc}")
+            try:
+                _revoke_pxe_answer({"job_id": published_job_id})
+            except Exception as cleanup_exc:
+                cleanup_errors.append(f"PXE answer {published_job_id}: {cleanup_exc}")
+        suffix = ("; cleanup incomplete: " + "; ".join(cleanup_errors)) if cleanup_errors else ""
+        raise APIError(f"PXE service activation failed: {exc}{suffix}") from exc
     return {
         "active": status["active"], "interface": status["interface"],
         "services": status["services"],
