@@ -204,16 +204,25 @@ def join_local_answer(source_path: str, mount_token: str) -> dict[str, Any]:
         mac = client.mac_address.lower()
     except Exception as exc:
         raise AnswerSourceError(f"cannot identify this Live Client: {exc}") from exc
-    if mac not in {item.lower() for item in answer.get("authorized_clients", [])}:
-        raise AnswerSourceError("this Live Client MAC is not authorized by the shared DeploymentJob")
-    binding = answer.get("target_bindings", {}).get(mac)
-    if not isinstance(binding, dict):
-        raise AnswerSourceError("shared DeploymentJob has no stable target binding for this Live Client")
-    try:
-        from feclora.storage.restore_profile import RestoreTargetSelector
-        RestoreTargetSelector(**binding)
-    except Exception as exc:
-        raise AnswerSourceError(f"shared DeploymentJob target binding is invalid: {exc}") from exc
+    if answer.get("boot_method") == "pxe":
+        if (answer.get("admission_mode") != "unattended"
+                or answer.get("authorized_clients") != []
+                or "target_bindings" in answer
+                or answer.get("target_type") != "disk"
+                or answer.get("source_size_bytes") is None
+                or answer.get("logical_sector_size") not in {512, 4096}):
+            raise AnswerSourceError("PXE answer lacks the dynamic-admission and automatic whole-disk target contract")
+    else:
+        if mac not in {item.lower() for item in answer.get("authorized_clients", [])}:
+            raise AnswerSourceError("this Live Client MAC is not selected by the shared DeploymentJob")
+        binding = answer.get("target_bindings", {}).get(mac)
+        if not isinstance(binding, dict):
+            raise AnswerSourceError("shared DeploymentJob has no stable target binding for this Live Client")
+        try:
+            from feclora.storage.restore_profile import RestoreTargetSelector
+            RestoreTargetSelector(**binding)
+        except Exception as exc:
+            raise AnswerSourceError(f"shared DeploymentJob target binding is invalid: {exc}") from exc
     answer["_client_mac"] = mac
     answer["_server_address"] = answer["coordinator_address"]
     answer["_server_port"] = answer["coordinator_port"]
