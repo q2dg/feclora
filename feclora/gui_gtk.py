@@ -910,27 +910,15 @@ class FecloraGTK:
         add_row(status_group, self.tr("refresh_status"), refresh)
 
         server_group = Adw.PreferencesGroup(
-            title=self.tr("server_identity_tls"),
-            description=self.tr("server_identity_description"),
+            title=self.tr("server_deployment"),
+            description=self.tr("server_deployment_description"),
         )
         self.page_body.append(server_group)
         self.server_interface = Gtk.DropDown.new_from_strings([self.tr("server_interfaces_loading")])
         add_row(server_group, self.tr("server_interface"), self.server_interface)
-        bootstrap = Gtk.Button(label=self.tr("prepare_tls_identity"))
+        bootstrap = Gtk.Button(label=self.tr("initialize_server"))
         bootstrap.connect("clicked", self._bootstrap_server)
         add_row(server_group, self.tr("initial_setup"), bootstrap)
-        self.server_renew_confirmation = Gtk.Entry()
-        self.server_renew_confirmation.set_placeholder_text(self.tr("type_exact_renew"))
-        add_row(server_group, self.tr("renew_confirmation"), self.server_renew_confirmation)
-        renew = Gtk.Button(label=self.tr("renew_certificate"))
-        renew.connect("clicked", self._renew_server_certificate)
-        add_row(server_group, self.tr("tls_renewal"), renew)
-        self.server_rotate_confirmation = Gtk.Entry()
-        self.server_rotate_confirmation.set_placeholder_text(self.tr("type_exact_rotate"))
-        add_row(server_group, self.tr("rotate_confirmation"), self.server_rotate_confirmation)
-        rotate = Gtk.Button(label=self.tr("rotate_tls_key"))
-        rotate.connect("clicked", self._rotate_server_keypair)
-        add_row(server_group, self.tr("key_rotation"), rotate)
 
         pxe_group = Adw.PreferencesGroup(
             title=self.tr("pxe_services"),
@@ -1110,26 +1098,6 @@ class FecloraGTK:
         page_generation = self._server_status_page_generation
         window_generation = self._server_window_page_generation
         self.api.submit("bootstrap_server", params, on_success=lambda result, page=page_generation, window=window_generation: self._server_action_done(result, page, window), on_error=lambda error, page=page_generation, window=window_generation: self._server_action_failed(error, page, window))
-
-    def _renew_server_certificate(self, _button: Gtk.Button) -> None:
-        confirmation = self.server_renew_confirmation.get_text().strip()
-        if confirmation != "RENEW SERVER CERTIFICATE":
-            self.server_status.set_text(self.tr("type_exact_renew"))
-            return
-        page_generation = self._server_status_page_generation
-        window_generation = self._server_window_page_generation
-        self.api.submit("renew_server_certificate", {"confirmation": confirmation}, on_success=lambda result, page=page_generation, window=window_generation: self._server_action_done(result, page, window), on_error=lambda error, page=page_generation, window=window_generation: self._server_action_failed(error, page, window))
-        self.server_renew_confirmation.set_text("")
-
-    def _rotate_server_keypair(self, _button: Gtk.Button) -> None:
-        confirmation = self.server_rotate_confirmation.get_text().strip()
-        if confirmation != "ROTATE SERVER TLS KEYPAIR":
-            self.server_status.set_text(self.tr("type_exact_rotate"))
-            return
-        page_generation = self._server_status_page_generation
-        window_generation = self._server_window_page_generation
-        self.api.submit("rotate_server_keypair", {"confirmation": confirmation}, on_success=lambda result, page=page_generation, window=window_generation: self._server_action_done(result, page, window), on_error=lambda error, page=page_generation, window=window_generation: self._server_action_failed(error, page, window))
-        self.server_rotate_confirmation.set_text("")
 
     def _invalidate_pxe_validation(self) -> None:
         self._pxe_validation_generation = getattr(self, "_pxe_validation_generation", 0) + 1
@@ -1566,7 +1534,6 @@ class FecloraGTK:
             f"{self.tr('sys_pxe_label')}: {pxe}",
         ]
         lines.extend(f"{self.tr('sys_service_prefix')} {name}: {state}" for name, state in (status.get("services") or {}).items())
-        lines.extend(f"{self.tr('sys_certificate_prefix')} {item.get('role') or '—'}: {item.get('status') or '—'}" for item in status.get("certificate_status") or [])
         lines.extend(f"{self.tr('sys_interface_prefix')} {item.get('interface')}: {item.get('address')}/{item.get('prefix_length')}" for item in interfaces)
         self.server_status.set_text("\n".join(lines))
 
