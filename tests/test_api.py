@@ -1024,7 +1024,10 @@ class APITests(unittest.TestCase):
     def test_start_pxe_services_requires_successful_preflight_and_uses_manager(self):
         class Manager:
             def __init__(self): self.started = []
-            def start(self, config): self.started.append(config)
+            def start(self, config, *, before_dhcp_start=None):
+                self.started.append(config)
+                if before_dhcp_start is not None:
+                    before_dhcp_start()
             def status(self): return {"active": True, "interface": "enp1s0", "services": {"dnsmasq": "active"}}
         manager = Manager()
         params = {
@@ -1034,7 +1037,7 @@ class APITests(unittest.TestCase):
             "http_port": 8080, "authoritative_confirmed": False,
             "max_clients": 20, "max_duration_seconds": None,
         }
-        with patch("feclora.network.pxe_preflight.validate_pxe_configuration"), patch("feclora.network.interface_discovery.detect_existing_dhcp_server", return_value=None), patch("feclora.network.pxe_service.PXEServiceManager", return_value=manager):
+        with patch("feclora.network.pxe_preflight.validate_pxe_configuration"), patch("feclora.network.interface_discovery.detect_existing_dhcp_server", return_value=None), patch("feclora.network.pxe_service.PXEServiceManager", return_value=manager), patch("feclora.storage.repository_manager.RemoteRepositoryManager.list", return_value=[]), patch("feclora.storage.pxe_sidecar_reader.discover_repository_pxe_sidecars", return_value=[]):
             result = dispatch({"action": "start_pxe_services", "params": params})
         self.assertTrue(result["active"])
         self.assertEqual(len(manager.started), 1)
