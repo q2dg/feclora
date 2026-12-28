@@ -24,7 +24,7 @@ class PXEAdmissionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             state = root / "state.json"
-            state.write_text('{"schema_version":2,"started_at":1,"macs":[],"active":false,"job_id":null,"admission_mode":"unattended","macs":[]}', encoding="utf-8")
+            state.write_text('{"schema_version":2,"started_at":1,"macs":[],"active":false,"job_id":null,"admission_mode":"unattended"}', encoding="utf-8")
             state.chmod(0o600)
             admission = PXEAdmission.__new__(PXEAdmission)
             admission.state_path = state
