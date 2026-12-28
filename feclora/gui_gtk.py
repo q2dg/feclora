@@ -2828,6 +2828,15 @@ class FecloraGTK:
             description=self.tr("image_extraction_desc"),
         )
         self.page_body.append(extraction_group)
+        self.image_extract_url = Gtk.Entry()
+        self.image_extract_url.set_placeholder_text(self.tr("http_https_url"))
+        add_image_row(extraction_group, self.tr("http_https_url"), self.image_extract_url)
+        self.image_extract_image_id = Gtk.Entry()
+        self.image_extract_image_id.set_placeholder_text(self.tr("image_disk_image"))
+        add_image_row(extraction_group, self.tr("image_disk_image"), self.image_extract_image_id)
+        self.image_extract_selector = Gtk.Entry()
+        self.image_extract_selector.set_placeholder_text(self.tr("image_partition"))
+        add_image_row(extraction_group, self.tr("image_partition"), self.image_extract_selector)
         extract = Gtk.Button(label=self.tr("image_extract_partition"))
         add_image_row(extraction_group, self.tr("image_start_extraction"), extract)
         extract.connect("clicked", self._extract_selected_partition)
@@ -3558,11 +3567,26 @@ class FecloraGTK:
             self.image_entry_list.remove(child)
 
     def _extract_selected_partition(self, _button: Gtk.Button) -> None:
-        try:
-            image, _index, selector = self._selected_image_partition()
-        except ValueError as exc:
-            self.image_result.set_text(str(exc))
-            return
+        image_url = self.image_extract_url.get_text().strip() if hasattr(self, "image_extract_url") else ""
+        if image_url:
+            image_id = self.image_extract_image_id.get_text().strip()
+            selector = self.image_extract_selector.get_text().strip()
+            if not image_id or not selector:
+                self.image_result.set_text(self.tr("image_select_image") + " · " + self.tr("image_partition"))
+                return
+            if len(image_id) > 128 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
+                self.image_result.set_text(self.tr("image_select_image"))
+                return
+            if len(selector) > 256:
+                self.image_result.set_text(self.tr("image_partition"))
+                return
+            image = {"image_id": image_id}
+        else:
+            try:
+                image, _index, selector = self._selected_image_partition()
+            except ValueError as exc:
+                self.image_result.set_text(str(exc))
+                return
         repository_id = self._image_repository_id()
         repository = next((item for item in getattr(self, "image_repositories", []) if item.get("id") == repository_id), None)
         if repository and repository.get("read_only"):
@@ -3572,6 +3596,8 @@ class FecloraGTK:
             self.image_result.set_text(self.tr("image_extract_remote_unverified"))
             return
         params = {"image_id": image["image_id"], "selector": selector}
+        if image_url:
+            params["image_url"] = image_url
         passphrase = self.image_passphrase.get_text() if hasattr(self, "image_passphrase") else ""
         if passphrase:
             params["decrypt_passphrase"] = True
