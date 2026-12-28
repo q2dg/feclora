@@ -39,7 +39,8 @@ See [build and validation](docs/BUILD.md) for the supported Fedora baseline and 
   Btrfs image paths use the operation-scoped passphrase handoff. Proportional
   whole-disk restore does not yet support age-encrypted images; PXE answer JSON
   never carries passphrases, which are delivered separately through the
-  authenticated Client/Server control channel when required. See
+  plain-TCP Client/Server control channel when required. That channel has no
+  TLS or peer authentication; use it only on an isolated, trusted network. See
   [image-encryption status](docs/IMAGE-ENCRYPTION.md). Artifact integrity
   metadata uses SHA-256.
 
