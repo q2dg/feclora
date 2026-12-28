@@ -34,6 +34,7 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
         answer = json.loads(GENERATOR.build_shared_answer(
             image_id="fleet-image", repository_id="primary",
             boot_method="pxe", max_clients=24, max_duration_seconds=900,
+            source_size_bytes=1000000, logical_sector_size=512,
         ))
         self.assertEqual(answer["network_interface"], "auto")
         self.assertEqual(answer["boot_method"], "pxe")
@@ -42,12 +43,15 @@ class SharedAnswerGeneratorTests(unittest.TestCase):
         self.assertEqual(answer["admission_mode"], "unattended")
         self.assertEqual(answer["max_clients"], 24)
         self.assertEqual(answer["max_duration_seconds"], 900)
+        self.assertEqual(answer["source_size_bytes"], 1000000)
+        self.assertEqual(answer["logical_sector_size"], 512)
 
     def test_pxe_rejects_client_allowlists(self):
         with self.assertRaisesRegex(GENERATOR.AnswerGenerationError, "do not accept"):
             GENERATOR.build_shared_answer(
                 image_id="fleet-image", repository_id="primary",
                 clients=CLIENTS, boot_method="pxe", max_clients=24,
+                source_size_bytes=1000000, logical_sector_size=512,
             )
 
     def test_generates_multicast_answer_without_operator_group_or_port(self):
