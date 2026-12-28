@@ -175,7 +175,7 @@ class DeploymentCoordinator:
         """Register a selected ISO peer or a dynamically admitted PXE peer."""
         with self._lock:
             if not self.job.authorizes_client(mac_address):
-                raise CoordinatorError("Client identity is invalid for this job")
+                raise CoordinatorError("Client is not in the job allowlist or has an invalid MAC identity")
             if self.job.boot_method == "pxe" and self._admission_closed and not admitted_before_close:
                 raise CoordinatorError("PXE admission is closed for new Clients")
             if self._state in {JobState.COMPLETED, JobState.FAILED, JobState.CANCELLED}:
