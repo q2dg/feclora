@@ -1504,3 +1504,72 @@ class MulticastRestoreControlTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InteractivePxeSocketIntegrationTests(unittest.TestCase):
+    def test_interactive_pxe_real_socket_reaches_ready_only_after_local_approval(self):
+        job = DeploymentJob.from_dict({
+            "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
+            "image_id": "golden-image", "target_type": "disk",
+            "authorized_clients": [], "network_interface": "auto",
+            "transport": "unicast", "start_policy": "manual",
+            "repository_id": "primary", "confirm_destructive": True,
+            "boot_method": "pxe", "admission_mode": "interactive",
+            "max_clients": 4, "max_duration_seconds": 120,
+            "source_size_bytes": None, "logical_sector_size": None,
+        })
+        coordinator = DeploymentCoordinator(job)
+        coordinator.set_admitted_client_count(1)
+        coordinator.close_admission()
+        server = DeploymentControlServer(
+            coordinator, pxe_admission_check=lambda mac: mac == MAC,
+        )
+        host, port = server.start("127.0.0.1", 0)
+        approved = threading.Event()
+        result = {}
+        errors = []
+
+        def prepare_target(received_job):
+            self.assertEqual(received_job.job_id, JOB_ID)
+            self.assertEqual(coordinator.clients()[0].state, ClientState.CONNECTED)
+            approval = LocalTargetApproval(
+                "/dev/sda", "Test disk", "ERASE /dev/sda",
+            )
+            approved.set()
+            return approval
+
+        def run_client():
+            try:
+                result["value"] = join_deployment(
+                    host, port, mac_address=MAC, job_id=JOB_ID,
+                    prepare_local_target=prepare_target,
+                    execute_job=lambda _job, _connection, approval: (
+                        True, f"restored to {approval.device_path}",
+                    ),
+                    timeout=5,
+                )
+            except Exception as exc:
+                errors.append(exc)
+
+        client = threading.Thread(target=run_client, daemon=True)
+        try:
+            client.start()
+            self.assertTrue(approved.wait(5), "client did not request local target approval")
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                records = coordinator.clients()
+                if records and records[0].state is ClientState.READY:
+                    break
+                time.sleep(0.01)
+            self.assertEqual(coordinator.clients()[0].state, ClientState.READY)
+            self.assertEqual(coordinator.state, JobState.CREATED)
+            self.assertEqual(server.arm_and_start(), (MAC,))
+            self.assertEqual(server.collect_results(), {MAC: "succeeded"})
+            client.join(5)
+            self.assertFalse(client.is_alive(), "client did not finish after START")
+            self.assertEqual(errors, [])
+            self.assertTrue(result["value"][1])
+            self.assertEqual(result["value"][2], "restored to /dev/sda")
+        finally:
+            server.stop()
+            client.join(5)
