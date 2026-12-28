@@ -1510,7 +1510,7 @@ def _publish_pxe_answer(
         if repository_id is None:
             raise APIError("repository_id is invalid")
         from feclora.network.pxe_sidecar import parse_pxe_image_sidecar
-        from feclora.storage.image_manifest import MAX_MANIFEST_BYTES
+        _assert_unambiguous_repository_id(repository_id)
         from feclora.storage.pxe_sidecar_reader import read_repository_pxe_sidecar
         try:
             manifest_bytes, sidecar_bytes = read_repository_pxe_sidecar(
@@ -1543,7 +1543,7 @@ def _publish_pxe_answer(
     except PXEAnswerError as exc:
         raise APIError(f"PXE answer validation failed: {exc}") from exc
     if validated_answer.get("boot_method") == "pxe":
-        if source in {"image_url", "repository_sidecar"}:
+        if source == "image_url":
             repository_params = {
                 "repository_id": validated_answer.get("repository_id"),
             }
