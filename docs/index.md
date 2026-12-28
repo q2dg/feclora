@@ -8,16 +8,17 @@ The public landing page and GitHub Pages presentation source live separately in
 
 - [Getting started](GETTING-STARTED.md)
 - [Operator guides](GUIDES.md)
-- [Feature and compatibility matrix](FEATURE-MATRIX.md)
+- [Feature scope and compatibility](FEATURE-MATRIX.md)
 - [Operations](OPERATIONS.md)
 - [Build and software validation](BUILD.md)
 - [Roadmap](ROADMAP.md)
-- [Audit findings and verification log](AUDIT-FINDINGS.md)
 
 ## Engineering references
 
-See [Guides](GUIDES.md#engineering-references) for categorized engineering
-references, or browse the Markdown files in this directory.
+Use [the engineering reference index](GUIDES.md#engineering-references) for
+implementation contracts, data formats, safety boundaries and validation procedures.
+[Feature traceability](FEATURE-TRACEABILITY.md) maps maintained capabilities to
+source files and automated tests.
 
 ## Project website
 
