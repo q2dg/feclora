@@ -28,7 +28,8 @@ class PXEAnswerStoreTests(unittest.TestCase):
             "start_deadline": None, "repository_id": "nas-images",
             "boot_method": "pxe", "confirm_destructive": True,
             "admission_mode": "unattended", "max_clients": 12,
-            "max_duration_seconds": 300,
+            "max_duration_seconds": 300, "source_size_bytes": 1000000,
+            "logical_sector_size": 512,
         }).encode()
 
     def test_publishes_answer_atomically_and_revokes_it(self):
