@@ -89,7 +89,7 @@ def build_job_definition(
         })
     if operation == "clone":
         payload["source_device"] = source_device.strip()
-    if transport == "multicast":
+    if transport in {"multicast", "auto"}:
         # The operator never has to allocate multicast addresses.
         payload.update(multicast_network_settings(payload["job_id"]))
     if repository_id.strip():
