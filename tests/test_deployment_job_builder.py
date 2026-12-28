@@ -59,6 +59,33 @@ class DeploymentJobBuilderTests(unittest.TestCase):
             "wwn": "parent-wwn", "serial": None, "partuuid": "partition-guid",
         })
 
+    def test_visual_builder_creates_dynamic_unattended_pxe_job_without_mac_or_target_maps(self):
+        payload = build_job_definition(
+            operation="restore", target_type="disk",
+            authorized_clients="", image_id="fleet-image",
+            repository_id="nas-images", boot_method="pxe",
+            admission_mode="unattended", max_clients=24,
+            max_duration_seconds=900, confirm_destructive=True,
+        )
+        self.assertEqual(payload["boot_method"], "pxe")
+        self.assertEqual(payload["admission_mode"], "unattended")
+        self.assertEqual(payload["start_policy"], "automatic")
+        self.assertEqual(payload["authorized_clients"], [])
+        self.assertNotIn("target_bindings", payload)
+        self.assertEqual(payload["network_interface"], "auto")
+
+    def test_visual_builder_creates_interactive_pxe_job_with_manual_arm(self):
+        payload = build_job_definition(
+            operation="restore", target_type="disk",
+            authorized_clients="", image_id="fleet-image",
+            repository_id="nas-images", boot_method="pxe",
+            admission_mode="interactive", max_clients=None,
+            max_duration_seconds=900, confirm_destructive=True,
+        )
+        self.assertEqual(payload["start_policy"], "manual")
+        self.assertEqual(payload["max_clients"], None)
+        self.assertEqual(payload["max_duration_seconds"], 900)
+
     def test_job_id_can_be_kept_stable_across_form_preview_updates(self):
         job_id = "7e4f2e7d-71d7-4e31-bb7f-7c7b1c33b29e"
         first = build_job_definition(
