@@ -2039,7 +2039,7 @@ class FecloraGTK:
 
         add_form_dropdown("operation", self.tr("remote_job_history_column_operation"), [self.tr("remote_job_form_restore"), self.tr("remote_job_form_save"), self.tr("remote_job_form_clone")])
         add_form_dropdown("target_type", self.tr("remote_job_history_column_destination"), [self.tr("remote_job_form_disk"), self.tr("remote_job_form_partition"), self.tr("remote_job_form_logical_volume")])
-        add_form_dropdown("transport", self.tr("remote_job_history_column_transport"), ["Automatic", self.tr("remote_job_form_unicast"), self.tr("remote_job_form_multicast")])
+        add_form_dropdown("transport", self.tr("remote_job_history_column_transport"), [self.tr("remote_job_form_automatic"), self.tr("remote_job_form_unicast"), self.tr("remote_job_form_multicast")])
         add_form_dropdown("boot_method", "Live boot method", ["ISO / USB", "PXE"])
         add_form_dropdown("admission_mode", "PXE deployment mode", ["Interactive", "Unattended"])
         add_form_entry("image_id", self.tr("remote_job_history_column_image_source"), self.tr("remote_job_form_image_placeholder"))
