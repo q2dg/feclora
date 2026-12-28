@@ -628,11 +628,11 @@ def _start_shared_deployment_job(
         )
     except (OSError, subprocess.SubprocessError) as exc:
         request_path.unlink(missing_ok=True)
-        raise PXEAnswerClientError(f"cannot start authenticated Client deployment service: {exc}") from exc
+        raise PXEAnswerClientError(f"cannot start Client deployment service: {exc}") from exc
     if result.returncode != 0:
         request_path.unlink(missing_ok=True)
         detail = (result.stderr or result.stdout or "systemd rejected the Client job").strip()[:256]
-        raise PXEAnswerClientError(f"cannot start authenticated Client deployment service: {detail}")
+        raise PXEAnswerClientError(f"cannot start Client deployment service: {detail}")
     return unit
 
 
@@ -646,9 +646,9 @@ def main() -> int:
     if answer is None:
         return 0
     try:
-        if answer.get("schema_version") == 1 and answer.get("start_policy") == "automatic":
+        if answer.get("schema_version") == 2 and answer.get("start_policy") == "automatic":
             unit = _start_shared_deployment_job(answer)
-            print(f"Shared unattended DeploymentJob submitted to authenticated Client runtime: {unit}")
+            print(f"Shared unattended DeploymentJob submitted to plain-TCP Client runtime: {unit}")
             return 0
         target = execute_live_pxe_restore(answer, client_mac=answer.get("_client_mac"))
     except (PXEAnswerClientError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
