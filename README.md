@@ -27,11 +27,14 @@ See [build and validation](docs/BUILD.md) for the supported Fedora baseline and 
   unicast streams, or one shared UDPcast multicast restore stream. Automatic
   transport probes every receiver and falls back to TCP before START if needed. Real multi-host
   throughput and disposable-media acceptance remain operator validation.
-- Use local, SSHFS, NFS, SMB/CIFS and S3-compatible image repositories.
+- Use local, WebDAV/WebDAVS, SSHFS, NFS, SMB/CIFS and S3-compatible image
+  repositories. HTTP/HTTPS image origins are supported for restore and
+  extraction; coordinated restore keeps origin access on the coordinator.
 - Boot the same Live environment through PXE. Shared schema-v2 unattended
   restore supports whole disks and existing partitions for ordinary Live
   Clients; unattended PXE currently supports whole disks only and selects a
-  compatible internal disk per Client.
+  compatible internal disk per Client. Same-origin answer-file discovery is
+  still pending; PXE currently uses job-scoped coordinator publication.
 - Capture Btrfs subvolume streams with full or incremental `btrfs send`,
   optional gzip/xz/zstd/lz4 compression.
 - Optional image encryption uses age symmetric passphrases only. Recipient
