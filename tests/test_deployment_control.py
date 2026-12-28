@@ -1469,8 +1469,10 @@ class AutomaticTransportNegotiationTests(unittest.TestCase):
 
     def test_single_client_uses_unicast_without_multicast_probe(self):
         server = self._server([MAC], [True])
-        with patch.object(server, "run_unicast_restore_job", return_value={"single": "succeeded"}) as unicast, \\
-             patch.object(server, "run_multicast_restore_job") as multicast:
+        with (
+            patch.object(server, "run_unicast_restore_job", return_value={"single": "succeeded"}) as unicast,
+            patch.object(server, "run_multicast_restore_job") as multicast,
+        ):
             result = server.run_auto_restore_job("/repo", "/repo/image.manifest.json", udpcast_config=Mock())
         self.assertEqual(result, {"single": "succeeded"})
         unicast.assert_called_once_with(
@@ -1482,8 +1484,10 @@ class AutomaticTransportNegotiationTests(unittest.TestCase):
     def test_any_client_without_multicast_capability_selects_unicast(self):
         second = "52:54:00:12:34:57"
         server = self._server([MAC, second], [True, False])
-        with patch.object(server, "run_unicast_restore_job", return_value={"all": "succeeded"}) as unicast, \\
-             patch.object(server, "run_multicast_restore_job") as multicast:
+        with (
+            patch.object(server, "run_unicast_restore_job", return_value={"all": "succeeded"}) as unicast,
+            patch.object(server, "run_multicast_restore_job") as multicast,
+        ):
             result = server.run_auto_restore_job("/repo", "/repo/image.manifest.json", udpcast_config=Mock())
         self.assertEqual(result, {"all": "succeeded"})
         unicast.assert_called_once()
@@ -1493,8 +1497,10 @@ class AutomaticTransportNegotiationTests(unittest.TestCase):
         second = "52:54:00:12:34:57"
         server = self._server([MAC, second], [True, True])
         config = Mock()
-        with patch.object(server, "run_multicast_restore_job", return_value={"all": "succeeded"}) as multicast, \\
-             patch.object(server, "run_unicast_restore_job") as unicast:
+        with (
+            patch.object(server, "run_multicast_restore_job", return_value={"all": "succeeded"}) as multicast,
+            patch.object(server, "run_unicast_restore_job") as unicast,
+        ):
             result = server.run_auto_restore_job("/repo", "/repo/image.manifest.json", udpcast_config=config)
         self.assertEqual(result, {"all": "succeeded"})
         multicast.assert_called_once_with(
