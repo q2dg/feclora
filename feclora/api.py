@@ -168,7 +168,20 @@ def _operation_repository_context(
     image_id: str | None = None, upload_image_id: str | None = None,
     upload_new_images: bool = False,
 ):
-    """Resolve a filesystem repository or stage S3 objects in a private work directory."""
+    """Resolve a repository or stage a complete HTTP image set in private storage."""
+    image_url = params.get("image_url")
+    if image_url is not None:
+        if write or params.get("repository_id") is not None or image_id is None:
+            raise APIError("HTTP image URLs are read-only restore sources and cannot be combined with repository_id")
+        with tempfile.TemporaryDirectory(prefix="feclora-http-image-") as temporary:
+            os.chmod(temporary, 0o700)
+            try:
+                from feclora.storage.http_image_set import download_http_image_set
+                download_http_image_set(image_url, image_id, temporary)
+            except Exception as exc:
+                raise APIError(f"HTTP image source verification failed: {exc}") from exc
+            yield Path(temporary)
+        return
     repository_id = _repository_id(params)
     if repository_id is None:
         yield _operation_repository(params, write=write, create_local=create_local)
@@ -1728,6 +1741,10 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image", "receive_btrfs_subvolume"}:
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(item - {"age_passphrase", "decrypt_passphrase"} for item in accepted_params)
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}:
+        accepted_params = accepted_params + tuple(
+            (item - {"repository_id"}) | {"image_url"} for item in accepted_params
+        )
     if action in {"capture_logical_volume", "capture_stratis_filesystem"}:
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(item - {"age_passphrase", "encrypt_passphrase"} for item in accepted_params)
