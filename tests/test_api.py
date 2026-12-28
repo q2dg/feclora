@@ -884,6 +884,31 @@ class APITests(unittest.TestCase):
         self.assertIsNone(result["max_clients"])
         self.assertIsNone(result["max_duration_seconds"])
 
+    def test_validate_pxe_profile_accepts_only_safe_same_origin_manifest_urls(self):
+        base = {
+            "interface": "enp1s0", "address": "192.0.2.1", "prefix_length": 24,
+            "mode": "proxy", "pool_start": None, "pool_end": None,
+            "lease_time": "1h", "gateway": None, "dns_server": None,
+            "http_port": 8080, "authoritative_confirmed": False,
+            "max_clients": 20, "max_duration_seconds": None,
+        }
+        with patch("feclora.network.pxe_preflight.validate_pxe_configuration"), \
+             patch("feclora.network.interface_discovery.detect_existing_dhcp_server", return_value=None):
+            result = dispatch({"action": "validate_pxe_profile", "params": {
+                **base, "unattended_manifest_url": "https://images.example/fedora.manifest.json",
+            }})
+        self.assertTrue(result["valid"])
+        for url in (
+            "https://user:pass@images.example/fedora.manifest.json",
+            "https://images.example/fedora.manifest.json?token=x",
+            "https://images.example/fedora.json",
+            "file:///tmp/fedora.manifest.json",
+        ):
+            with self.subTest(url=url), self.assertRaisesRegex(APIError, "credential-free HTTP"):
+                dispatch({"action": "validate_pxe_profile", "params": {
+                    **base, "unattended_manifest_url": url,
+                }})
+
     def test_validate_pxe_profile_rejects_existing_dhcp_for_isolated_mode(self):
         with patch("feclora.network.pxe_preflight.validate_pxe_configuration"), \
              patch("feclora.network.interface_discovery.detect_existing_dhcp_server", return_value="192.0.2.254"):
