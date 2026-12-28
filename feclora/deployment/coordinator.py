@@ -234,7 +234,7 @@ class DeploymentCoordinator:
                 if not self._admission_closed or self._admitted_client_count == 0:
                     return False
                 if self.job.admission_mode == "interactive":
-                    return ready_count > 0
+                    return ready > 0
                 return ready_count == self._admitted_client_count
             if self.job.operation == "clone":
                 selected = {mac.lower() for mac in self.job.authorized_clients}
