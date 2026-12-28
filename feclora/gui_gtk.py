@@ -2729,6 +2729,23 @@ class FecloraGTK:
         self.page_body.append(catalog_group)
         self.image_repository = Gtk.DropDown.new_from_strings([self.tr("image_loading_repositories")])
         add_image_row(catalog_group, self.tr("image_repository"), self.image_repository)
+        self.image_local_device = Gtk.DropDown.new_from_strings([self.tr("image_loading_repositories")])
+        add_image_row(catalog_group, "Local partition to mount", self.image_local_device)
+        local_mount_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        mount_local = Gtk.Button(label="Mount selected partition")
+        unmount_local = Gtk.Button(label="Unmount selected repository")
+        local_mount_actions.append(mount_local)
+        local_mount_actions.append(unmount_local)
+        catalog_group.add(local_mount_actions)
+        mount_local.connect("clicked", self._mount_selected_local_repository)
+        unmount_local.connect("clicked", self._unmount_selected_local_repository)
+        self.api.submit(
+            "inventory",
+            on_success=lambda result: self._populate_image_mountable_devices(result)
+            if page_generation == self._image_page_generation and window_generation == self._page_generation else None,
+            on_error=lambda error: self._image_page_failed(error, page_generation, window_generation)
+            if page_generation == self._image_page_generation and window_generation == self._page_generation else None,
+        )
         self.image_select = Gtk.DropDown.new_from_strings([self.tr("image_loading_images")])
         add_image_row(catalog_group, self.tr("image_disk_image"), self.image_select)
         self.image_catalog_stack = Gtk.Stack()
@@ -2911,6 +2928,61 @@ class FecloraGTK:
 
     def _advance_image_wizard(self, _button: Gtk.Button) -> None:
         self.image_wizard.advance(self._validate_image_wizard_step)
+
+    def _populate_image_mountable_devices(self, inventory: dict[str, Any]) -> None:
+        self.image_mountable_devices = [
+            item for item in self._flatten_devices(inventory.get("devices"))
+            if item.get("type") == "part" and item.get("path") and item.get("uuid")
+            and item.get("filesystem") in {"ext2", "ext3", "ext4", "xfs", "btrfs", "f2fs"}
+            and not item.get("mountpoints")
+        ]
+        labels = [
+            f'{item.get("path")} · {item.get("filesystem")} · {item.get("size", "")}'
+            for item in self.image_mountable_devices
+        ]
+        self.image_local_device.set_model(Gtk.StringList.new(labels or ["No unmounted supported partitions"]))
+        self.image_local_device.set_selected(0)
+
+    def _mount_selected_local_repository(self, _button: Gtk.Button) -> None:
+        devices = getattr(self, "image_mountable_devices", [])
+        index = self.image_local_device.get_selected()
+        if index >= len(devices):
+            self.image_result.set_text("Select an unmounted supported partition first.")
+            return
+        device = devices[index].get("path")
+        self.image_result.set_text("Mounting local image repository…")
+        self.api.submit(
+            "mount_local_repository", {"device": device},
+            on_success=lambda _result: self._refresh_image_local_repositories(),
+            on_error=lambda error: self.image_result.set_text("Mount failed: " + str(error)),
+        )
+
+    def _unmount_selected_local_repository(self, _button: Gtk.Button) -> None:
+        index = self.image_repository.get_selected()
+        repositories = getattr(self, "image_repositories", [])
+        if index <= 0 or index > len(repositories):
+            self.image_result.set_text("Select a mounted local repository first.")
+            return
+        repository = repositories[index - 1]
+        if repository.get("_repository_kind") != "local-partition":
+            self.image_result.set_text("Only Feclora-managed local mounts can be unmounted here.")
+            return
+        self.api.submit(
+            "unmount_local_repository", {"repository_id": repository.get("id")},
+            on_success=lambda _result: self._refresh_image_local_repositories(),
+            on_error=lambda error: self.image_result.set_text("Unmount failed: " + str(error)),
+        )
+
+    def _refresh_image_local_repositories(self) -> None:
+        self.api.submit(
+            "local_repositories",
+            on_success=self._populate_image_local_repositories,
+            on_error=lambda error: self.image_result.set_text("Repository refresh failed: " + str(error)),
+        )
+        self.api.submit(
+            "inventory", on_success=self._populate_image_mountable_devices,
+            on_error=lambda error: self.image_result.set_text("Device refresh failed: " + str(error)),
+        )
 
     def _populate_image_local_repositories(self, result: dict[str, Any]) -> None:
         self._image_local_repositories = [
