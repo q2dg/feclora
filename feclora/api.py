@@ -1716,7 +1716,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         "clone_disk": {"source", "target", "confirmation"},
         "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
-        "extract_partition_image": {"image_id", "selector", "repository_id", "decrypt_passphrase", "age_passphrase"},
+        "extract_partition_image": {"image_id", "selector", "repository_id", "image_url", "decrypt_passphrase", "age_passphrase"},
         "build_recovery_iso": {"base_iso_path", "image_id", "target_wwn", "target_serial", "confirm_build", "repository_id"},
         "build_deployment_bundle": {"base_iso_path", "image_id", "deployment_job", "bundle_name", "repository_id"},
     }
@@ -1741,7 +1741,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
     if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image", "receive_btrfs_subvolume"}:
         accepted_params = accepted_params + tuple(item - {"age_passphrase"} for item in accepted_params)
         accepted_params = accepted_params + tuple(item - {"age_passphrase", "decrypt_passphrase"} for item in accepted_params)
-    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}:
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem", "extract_partition_image"}:
         accepted_params = accepted_params + tuple(
             (item - {"repository_id"}) | {"image_url"} for item in accepted_params
         )
@@ -2187,10 +2187,29 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
         from feclora.storage.disk_image_partition import extract_partition_image
         image_id = _text(params, "image_id", pattern=r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
         selector = _text(params, "selector", maximum=256)
-        with _operation_repository_context(
-            params, write=True, image_id=image_id, upload_new_images=True,
-        ) as repository:
-            manifest_path = _image_manifest(image_id, repository)
+        image_url = params.get("image_url")
+        destination_params = {key: value for key, value in params.items() if key != "image_url"}
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            if image_url is not None:
+                source_temporary = stack.enter_context(tempfile.TemporaryDirectory(prefix="feclora-http-extract-"))
+                os.chmod(source_temporary, 0o700)
+                try:
+                    from feclora.storage.http_image_set import download_http_image_set
+                    download_http_image_set(image_url, image_id, source_temporary)
+                except Exception as exc:
+                    raise APIError(f"HTTP image source verification failed: {exc}") from exc
+                source_repository = Path(source_temporary)
+                repository = stack.enter_context(_operation_repository_context(
+                    destination_params, write=True, image_id=image_id, upload_new_images=True,
+                ))
+                manifest_path = source_repository / (image_id + ".manifest.json")
+            else:
+                repository = stack.enter_context(_operation_repository_context(
+                    destination_params, write=True, image_id=image_id, upload_new_images=True,
+                ))
+                source_repository = repository
+                manifest_path = _image_manifest(image_id, source_repository)
             try:
                 manifest = ImageManifest.from_json(manifest_path.read_text(encoding="utf-8"))
             except Exception as exc:
@@ -2214,7 +2233,7 @@ def _execute_operation(action: str, params: dict[str, Any], operation_id: str) -
                 extracted, extracted_manifest = extract_partition_image(
                     manifest_path, repository, selector,
                     age_passphrase=age_passphrase if decrypt_passphrase else None,
-                    progress_callback=_progress,
+                    progress_callback=_progress, source_repository=source_repository,
                 )
             except Exception as exc:
                 raise APIError(f"partition extraction failed: {exc}") from exc
