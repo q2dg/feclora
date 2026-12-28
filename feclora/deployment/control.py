@@ -1150,6 +1150,20 @@ class DeploymentControlServer:
         added_ports: tuple[str, ...] = ()
         listening: list[tuple[str, Any]] = []
         verified: list[str] = []
+
+        def drop_failed_session(mac: str, connection: Any, detail: str) -> None:
+            try:
+                self.coordinator.disconnect_client(mac, detail[:512])
+            except CoordinatorError:
+                pass
+            with self._lock:
+                self._sessions.pop(mac, None)
+                getattr(self, "_client_multicast_capability", {}).pop(mac, None)
+            try:
+                connection.close()
+            except OSError:
+                pass
+
         try:
             try:
                 firewall_open = self.firewall.is_open(self.interface)
@@ -1168,21 +1182,28 @@ class DeploymentControlServer:
                     return ()
                 raise
             for mac, connection in sessions:
-                connection.settimeout(min(30, max(2, config.max_wait_seconds)))
-                send_control_message(connection, {
-                    "type": "multicast_probe", "job_id": job.job_id,
-                    "group": job.multicast_group, "port": probe_port, "nonce": nonce,
-                })
-                response = receive_control_message(connection, expected_type="multicast_listening")
-                if (set(response) != {"type", "job_id", "nonce", "ready"}
-                        or response.get("job_id") != job.job_id
-                        or response.get("nonce") != nonce
-                        or not isinstance(response.get("ready"), bool)):
-                    raise DeploymentControlError("Client multicast listener acknowledgement is invalid")
-                if response["ready"]:
-                    listening.append((mac, connection))
-                elif not allow_fallback:
-                    raise DeploymentControlError(f"Client {mac} could not join the multicast probe")
+                try:
+                    connection.settimeout(min(30, max(2, config.max_wait_seconds)))
+                    send_control_message(connection, {
+                        "type": "multicast_probe", "job_id": job.job_id,
+                        "group": job.multicast_group, "port": probe_port, "nonce": nonce,
+                    })
+                    response = receive_control_message(connection, expected_type="multicast_listening")
+                    if (set(response) != {"type", "job_id", "nonce", "ready"}
+                            or response.get("job_id") != job.job_id
+                            or response.get("nonce") != nonce
+                            or not isinstance(response.get("ready"), bool)):
+                        raise DeploymentControlError("Client multicast listener acknowledgement is invalid")
+                    if response["ready"]:
+                        listening.append((mac, connection))
+                    elif not allow_fallback:
+                        drop_failed_session(mac, connection, "Client could not join the multicast probe")
+                except Exception as exc:
+                    drop_failed_session(mac, connection, f"multicast listener setup failed: {exc}")
+                    if allow_fallback:
+                        raise DeploymentControlError(
+                            f"multicast probe control session for Client {mac} was lost; refusing unsafe TCP fallback"
+                        ) from exc
             if listening:
                 sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
                 try:
@@ -1196,16 +1217,25 @@ class DeploymentControlServer:
                     sender.close()
             listening_macs = {mac for mac, _connection in listening}
             for mac, connection in sessions:
-                response = receive_control_message(connection, expected_type="multicast_received")
-                if (set(response) != {"type", "job_id", "nonce", "received"}
-                        or response.get("job_id") != job.job_id
-                        or response.get("nonce") != nonce
-                        or not isinstance(response.get("received"), bool)):
-                    raise DeploymentControlError("Client multicast reception acknowledgement is invalid")
-                if response["received"] and mac in listening_macs:
-                    verified.append(mac)
-                elif not allow_fallback:
-                    raise DeploymentControlError(f"Client {mac} did not receive the multicast probe")
+                if mac not in self._sessions:
+                    continue
+                try:
+                    response = receive_control_message(connection, expected_type="multicast_received")
+                    if (set(response) != {"type", "job_id", "nonce", "received"}
+                            or response.get("job_id") != job.job_id
+                            or response.get("nonce") != nonce
+                            or not isinstance(response.get("received"), bool)):
+                        raise DeploymentControlError("Client multicast reception acknowledgement is invalid")
+                    if response["received"] and mac in listening_macs:
+                        verified.append(mac)
+                    elif not allow_fallback:
+                        drop_failed_session(mac, connection, "Client did not receive the multicast probe")
+                except Exception as exc:
+                    drop_failed_session(mac, connection, f"multicast reception acknowledgement failed: {exc}")
+                    if allow_fallback:
+                        raise DeploymentControlError(
+                            f"multicast probe control session for Client {mac} was lost; refusing unsafe TCP fallback"
+                        ) from exc
             if allow_fallback and len(verified) != len(sessions):
                 # Explicit negative acknowledgements leave every TCP session READY.
                 return ()
