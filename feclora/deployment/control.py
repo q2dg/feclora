@@ -1,4 +1,4 @@
-"""Server-authenticated TLS deployment control plane.
+"""Plain-TCP deployment control plane for an isolated deployment network.
 
 Clients validate the Server certificate. The Server associates each session
 with the MAC address reported by the Client and checks it against the active job.
@@ -631,7 +631,7 @@ class DeploymentControlServer:
         return connection
 
     def _record_client_progress(self, mac_address: str, message: dict[str, Any]) -> None:
-        """Validate and retain a progress frame received on the Server-authenticated TLS session."""
+        """Validate and retain a progress frame received on the plain TCP session."""
         expected = {"type", "job_id", "phase", "completed_bytes", "total_bytes"}
         if set(message) != expected or message.get("type") != "progress":
             raise DeploymentControlError("client progress frame has missing or unknown fields")
@@ -743,7 +743,7 @@ class DeploymentControlServer:
             def report_transfer_progress(completed: int, total: int) -> None:
                 # This callback runs on the Server while it sends the image
                 # payload. Persist it through the existing journal boundary;
-                # never inject telemetry frames into the TLS artifact stream.
+                # never inject telemetry frames into the TCP artifact stream.
                 self._record_client_progress(mac_address, {
                     "type": "progress",
                     "job_id": self.coordinator.job.job_id,
@@ -858,7 +858,7 @@ class DeploymentControlServer:
         """Restore one image to multiple READY Clients using independent unicast streams.
 
         The concurrency limit bounds simultaneous repository reads and network
-        senders. Every Client has its own TLS session and terminal result; a
+        senders. Every Client has its own TCP session and terminal result; a
         failed transfer does not cancel the other Clients.
         """
         from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -925,7 +925,7 @@ class DeploymentControlServer:
         operation_log_path: str | None = None,
         result_timeout: float = 86400,
     ) -> dict[str, str]:
-        """Clone one Server-local source to every READY Client over independent TLS sessions.
+        """Clone one Server-local source to every READY Client over independent TCP sessions.
 
         Transfers are deliberately serialized on the Server so the source disk is
         read by only one sender at a time. Each Client retains its own local target
