@@ -162,7 +162,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             request = root / (JOB_ID + ".request.json")
             request.write_text(json.dumps({
                 "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
-                "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0", "port": 9555, "port": 9555,
+                "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0", "port": 9555,
                 "confirmation": f"ERASE {DEVICE}",
             }), encoding="utf-8")
             request.chmod(0o600)
@@ -198,7 +198,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                  mock.patch("feclora.deployment.client_service._read_private_json", return_value={
                      "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
                      "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0",
-                     "confirmation": f"ERASE {DEVICE}",
+                     "port": 9555, "confirmation": f"ERASE {DEVICE}",
                  }), \
                  mock.patch("feclora.deployment.client_service.load_client_runtime_config", return_value=config), \
                  mock.patch.object(ClientDeploymentService, "_find_device", return_value={
