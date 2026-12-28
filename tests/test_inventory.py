@@ -156,8 +156,8 @@ class ParseInventoryTests(unittest.TestCase):
     def test_unique_internal_disk_selection_rejects_zero_or_multiple(self):
         from feclora.storage.inventory import InventoryError, select_unique_internal_disk
         source = {"type": "disk", "path": "/dev/src", "size_bytes": 1000, "logical_sector_size": 512, "mountpoints": []}
-        first = {"type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000, "logical_sector_size": 512, "mountpoints": [], "read_only": False, "transport": "nvme", "hotplug": False}
-        second = {"type": "disk", "path": "/dev/sda", "size_bytes": 2000, "logical_sector_size": 512, "mountpoints": [], "read_only": False, "transport": "sata", "hotplug": False}
+        first = {"type": "disk", "path": "/dev/nvme0n1", "size_bytes": 2000, "logical_sector_size": 512, "mountpoints": [], "read_only": False, "transport": "nvme", "hotplug": False, "removable": False}
+        second = {"type": "disk", "path": "/dev/sda", "size_bytes": 2000, "logical_sector_size": 512, "mountpoints": [], "read_only": False, "transport": "sata", "hotplug": False, "removable": False}
         self.assertEqual(select_unique_internal_disk([first], source), first)
         with self.assertRaisesRegex(InventoryError, "found 0"):
             select_unique_internal_disk([], source)
