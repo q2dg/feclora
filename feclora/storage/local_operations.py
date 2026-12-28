@@ -92,11 +92,11 @@ def validate_definition(value: Any) -> dict[str, Any]:
         "receive_btrfs_subvolume": {"image_id", "target_directory", "parent_path", "repository_id"},
         "recover_disk": {"source", "image_id", "retry_passes", "resume", "repository_id"},
         "finalize_recovery": {"job_id", "repository_id"},
-        "restore_disk": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase"},
+        "restore_disk": {"image_id", "target", "confirmation", "repository_id", "image_url", "decrypt_passphrase"},
         "restore_proportional_disk": {"image_id", "source", "target", "source_major_minor", "target_major_minor", "confirmation", "repository_id"},
-        "restore_partition": {"image_id", "target", "confirmation", "repository_id", "decrypt_passphrase"},
-        "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id"},
-        "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id"},
+        "restore_partition": {"image_id", "target", "confirmation", "repository_id", "image_url", "decrypt_passphrase"},
+        "restore_logical_volume": {"image_id", "target", "confirmation", "repository_id", "image_url"},
+        "restore_stratis_filesystem": {"image_id", "target", "confirmation", "repository_id", "image_url"},
         "clone_disk": {"source", "target", "confirmation"},
         "clone_disk_batch": {"source", "targets", "confirmation"},
         "clone_partition": {"source", "target", "confirmation"},
@@ -107,7 +107,14 @@ def validate_definition(value: Any) -> dict[str, Any]:
     if not isinstance(action, str) or action not in fields or not isinstance(params, dict):
         raise LocalOperationError("unsupported local storage operation")
     allowed = fields[action]
-    accepted = (allowed, allowed - {"repository_id"})
+    accepted = (allowed, allowed - {"repository_id"}, allowed - {"image_url"}, allowed - {"repository_id", "image_url"})
+    if action in {"restore_disk", "restore_partition", "restore_logical_volume", "restore_stratis_filesystem"}:
+        accepted = tuple(item for item in accepted if not {"repository_id", "image_url"}.issubset(item))
+        if "image_url" in params:
+            url = params["image_url"]
+            if (not isinstance(url, str) or not 1 <= len(url) <= 4096
+                    or any(ord(char) < 0x21 for char in url)):
+                raise LocalOperationError("image_url must be a valid HTTP(S) manifest URL")
     if action in {"capture_btrfs_subvolume", "receive_btrfs_subvolume"}:
         accepted = accepted + tuple(item - {"parent_path"} for item in accepted)
     if action == "capture_btrfs_subvolume":
