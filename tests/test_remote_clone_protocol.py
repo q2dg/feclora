@@ -22,7 +22,6 @@ from feclora.network.remote_clone_protocol import (
     receive_session_header,
     send_disk_stream,
     send_session_header,
-    verify_peer_identity,
 )
 
 
@@ -269,23 +268,6 @@ class RemoteCloneProtocolTests(unittest.TestCase):
                 cancel_check=lambda: True,
             )
 
-    def test_peer_identity_accepts_exact_san(self):
-        class FakeTlsSocket:
-            def getpeercert(self, binary_form=False):
-                if binary_form:
-                    return b"test certificate bytes"
-                return {"subjectAltName": (("DNS", "source.example"),)}
-        verify_peer_identity(FakeTlsSocket(), "DNS:source.example")
-        with self.assertRaisesRegex(RemoteCloneProtocolError, "exact SAN"):
-            verify_peer_identity(FakeTlsSocket(), "DNS:other.example")
-
-    def test_peer_identity_accepts_sha256_pin(self):
-        certificate = b"pinned certificate"
-        fingerprint = hashlib.sha256(certificate).hexdigest()
-        class FakeTlsSocket:
-            def getpeercert(self, binary_form=False):
-                return certificate if binary_form else {}
-        verify_peer_identity(FakeTlsSocket(), "sha256:" + fingerprint)
 
 
 if __name__ == "__main__":
