@@ -96,6 +96,7 @@ class PxeServiceTests(unittest.TestCase):
             self.assertIn("--setenv=PYTHONPATH=/usr/share/feclora/python", starts[1])
             self.assertIn("/usr/bin/python3", starts[1])
             self.assertIn("feclora.network.pxe_admission", starts[1])
+            self.assertIn("--inactive", starts[1])
             self.assertTrue(any(arg.startswith("--unit=feclora-caddy-") for arg in starts[2]))
             self.assertEqual((Path(tmp) / "dnsmasq.conf").stat().st_mode & 0o777, 0o600)
             self.assertEqual((Path(tmp) / "Caddyfile").stat().st_mode & 0o777, 0o644)
