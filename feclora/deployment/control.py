@@ -137,6 +137,7 @@ class DeploymentControlServer:
         interface: str | None = None,
         progress_event_sink: Callable[[dict[str, Any]], None] | None = None,
         require_operation_passphrase: bool = False,
+        pxe_admission_check: Callable[[str], bool] | None = None,
     ) -> None:
         self.coordinator = coordinator
         if firewall is not None and not interface:
@@ -162,6 +163,7 @@ class DeploymentControlServer:
         self.listener_errors: list[str] = []
         self._operation_passphrase: bytearray | None = None
         self.require_operation_passphrase = bool(require_operation_passphrase)
+        self.pxe_admission_check = pxe_admission_check
 
     def operation_passphrase_required(self) -> bool:
         """Return whether this job actually needs an age passphrase."""
@@ -470,7 +472,17 @@ class DeploymentControlServer:
                 raise DeploymentControlError("client hello does not match the active deployment job")
             mac = mac.lower()
             if not self.coordinator.job.authorizes_client(mac):
-                raise DeploymentControlError("Client MAC is not selected for this deployment job")
+                raise DeploymentControlError("Client MAC address is invalid for this deployment job")
+            admitted_before_close = False
+            if self.coordinator.job.boot_method == "pxe":
+                if self.pxe_admission_check is None:
+                    raise DeploymentControlError("PXE Client admission ledger is unavailable")
+                try:
+                    admitted_before_close = bool(self.pxe_admission_check(mac))
+                except Exception as exc:
+                    raise DeploymentControlError(f"cannot verify PXE admission ledger: {exc}") from exc
+                if not admitted_before_close:
+                    raise DeploymentControlError("PXE Client has not been admitted by the active boot window")
             if hello["type"] == "inspect":
                 if self.coordinator.state.value != "created":
                     raise DeploymentControlError("Server job no longer accepts Client inspection or admission")
@@ -483,7 +495,7 @@ class DeploymentControlServer:
                 return None
             if hello["type"] != "hello":
                 raise DeploymentControlError("client message must be hello or inspect")
-            self.coordinator.register_client(mac)
+            self.coordinator.register_client(mac, admitted_before_close=admitted_before_close)
             registered_mac = mac
             send_control_message(connection, {
                 "type": "job", "job": self.coordinator.job.to_dict(),
