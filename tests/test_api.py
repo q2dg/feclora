@@ -1462,12 +1462,12 @@ class APITests(unittest.TestCase):
             root = Path(directory)
             block_info = SimpleNamespace(st_mode=stat.S_IFBLK | 0o600)
             real_stat = os.stat
-            with patch("feclora.api._inspect_remote_job", return_value=inspection), \\
-                 patch("feclora.api._pxe_client_enrollment_status", return_value=handoff), \\
-                 patch("feclora.api._client_job_directory", return_value=root), \\
+            with patch("feclora.api._inspect_remote_job", return_value=inspection), \
+                 patch("feclora.api._pxe_client_enrollment_status", return_value=handoff), \
+                 patch("feclora.api._client_job_directory", return_value=root), \
                  patch("feclora.storage.inventory.collect_inventory", return_value={
                      "devices": [{"type": "disk", "path": "/dev/sda", "children": []}],
-                 }), patch("feclora.api.os.stat", side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == "/dev/sda" else real_stat(path, *args, **kwargs)), \\
+                 }), patch("feclora.api.os.stat", side_effect=lambda path, *args, **kwargs: block_info if os.fspath(path) == "/dev/sda" else real_stat(path, *args, **kwargs)), \
                  patch("feclora.api.subprocess.run", return_value=SimpleNamespace(
                      returncode=0, stdout="", stderr="",
                  )), patch("feclora.api._client_job_status", return_value={
