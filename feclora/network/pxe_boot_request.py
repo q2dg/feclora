@@ -124,6 +124,8 @@ def parse_pxe_boot_request(command_line: str) -> PXEBootRequest:
 
     mode = values.get("feclora.pxe_mode", "interactive")
     if mode == "interactive":
+        if "feclora.pxe_answer_url" in values:
+            raise PXEBootRequestError("interactive PXE boot must not carry unattended answer parameters")
         interactive_fields = {
             "feclora.pxe_job_id", "feclora.pxe_coordinator_address",
             "feclora.pxe_coordinator_port", "feclora.pxe_client_mac",
