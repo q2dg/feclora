@@ -26,7 +26,6 @@ from feclora.deployment.control import (
 )
 from feclora.deployment.coordinator import DeploymentCoordinator, JobState
 from feclora.deployment.job import DeploymentJob
-from feclora.network.remote_clone_protocol import create_tls_context
 from feclora.network.udpcast import UDPcastConfig
 from feclora.deployment.coordinator import ClientState
 
@@ -97,7 +96,6 @@ class ListenerShutdownRaceTests(unittest.TestCase):
         server._sessions = {}
         server._target_devices = {}
         server._client_image_encryption = {}
-        server.tls_context = SimpleNamespace(wrap_socket=lambda accepted, server_side: tls_socket)
         server.local_identity = "URI:feclora-server"
         server.coordinator = coordinator
         listener = SimpleNamespace(accept=lambda: (FakeSocket(), ("192.0.2.20", 40000)))
@@ -115,7 +113,7 @@ class ListenerShutdownRaceTests(unittest.TestCase):
         self.assertEqual(server._pending_sockets, set())
         coordinator.disconnect_client.assert_called_once()
 
-    def test_tls_socket_created_during_shutdown_is_not_readded_as_pending(self):
+    def test_plain_tcp_socket_created_during_shutdown_is_not_readded_as_pending(self):
         accepted = FakeSocket()
         tls_socket = FakeSocket()
         server = object.__new__(DeploymentControlServer)
@@ -162,8 +160,6 @@ class ListenerErrorTests(unittest.TestCase):
 
         server = DeploymentControlServer(
             DeploymentCoordinator(make_job()),
-            ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
-            local_identity="URI:feclora-server",
         )
         listener_thread = SlowThread()
         server._listener_thread = listener_thread
@@ -368,8 +364,8 @@ class OperationPassphraseRequirementTests(unittest.TestCase):
     def test_save_requires_passphrase_only_when_client_selected_encryption(self):
         coordinator = DeploymentCoordinator(make_job(operation="save"))
         server = DeploymentControlServer(
-            coordinator, ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
-            local_identity="URI:feclora-server", require_operation_passphrase=True,
+            coordinator,
+require_operation_passphrase=True,
         )
         server._sessions = {MAC: FakeSocket()}
         server._client_image_encryption[MAC] = False
@@ -380,8 +376,8 @@ class OperationPassphraseRequirementTests(unittest.TestCase):
     def test_restore_requirement_is_derived_from_validated_server_image_state(self):
         coordinator = DeploymentCoordinator(make_job(operation="restore"))
         server = DeploymentControlServer(
-            coordinator, ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
-            local_identity="URI:feclora-server", require_operation_passphrase=False,
+            coordinator,
+require_operation_passphrase=False,
         )
         self.assertFalse(server.operation_passphrase_required())
         server.require_operation_passphrase = True
@@ -443,7 +439,7 @@ class TransferFailureTests(unittest.TestCase):
 
 
 
-class TLSContextTests(unittest.TestCase):
+class ControlListenerLifecycleTests(unittest.TestCase):
     def test_listener_thread_start_failure_closes_listener_and_resets_state(self):
         class Listener:
             def __init__(self):
@@ -470,8 +466,6 @@ class TLSContextTests(unittest.TestCase):
         listener = Listener()
         server = DeploymentControlServer(
             DeploymentCoordinator(make_job()),
-            ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
-            local_identity="URI:feclora-server",
         )
         with (
             patch("feclora.deployment.control.socket.socket", return_value=listener),
@@ -486,16 +480,6 @@ class TLSContextTests(unittest.TestCase):
         self.assertTrue(listener.closed)
         self.assertIsNone(server._listener)
         self.assertIsNone(server._listener_thread)
-
-
-    def test_server_accepts_context_without_client_identity_credentials(self):
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        self.assertEqual(context.verify_mode, ssl.CERT_NONE)
-        server = DeploymentControlServer(
-            DeploymentCoordinator(make_job()), context,
-            local_identity="URI:feclora-server",
-        )
-        self.assertIs(server.tls_context, context)
 
 
     def test_firewall_cleanup_failure_preserves_recovery_state_and_callback(self):
@@ -520,8 +504,7 @@ class TLSContextTests(unittest.TestCase):
         firewall = Firewall()
         callbacks = []
         server = DeploymentControlServer(
-            DeploymentCoordinator(make_job()), context,
-            local_identity="URI:feclora-server",
+            DeploymentCoordinator(make_job()),
             firewall=firewall, interface="enp1s0",
         )
         server.start("127.0.0.1", 0, firewall_state_callback=callbacks.append)
@@ -555,8 +538,6 @@ class TLSContextTests(unittest.TestCase):
 
         server = DeploymentControlServer(
             DeploymentCoordinator(make_job()),
-            ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
-            local_identity="URI:feclora-server",
             firewall=Firewall(), interface="enp1s0",
         )
         server._firewall_state_callback = state_callback
@@ -585,8 +566,6 @@ class TLSContextTests(unittest.TestCase):
 
         server = DeploymentControlServer(
             DeploymentCoordinator(make_job()),
-            ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
-            local_identity="URI:feclora-server",
             firewall=Firewall(), interface="enp1s0",
         )
         callback_values = []
@@ -656,8 +635,6 @@ class TLSContextTests(unittest.TestCase):
 
         server = DeploymentControlServer(
             DeploymentCoordinator(make_job()),
-            ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER),
-            local_identity="URI:feclora-server",
             firewall=firewall, interface="enp1s0",
         )
         with patch("feclora.deployment.control.socket.socket", return_value=listener):
@@ -700,8 +677,7 @@ class TLSContextTests(unittest.TestCase):
         firewall = Firewall()
         callbacks = []
         server = DeploymentControlServer(
-            DeploymentCoordinator(make_job()), context,
-            local_identity="URI:feclora-server",
+            DeploymentCoordinator(make_job()),
             firewall=firewall, interface="enp1s0",
         )
         try:
@@ -761,17 +737,15 @@ class ControlFramingTests(unittest.TestCase):
         job = make_job()
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
-            "server_identity": "URI:feclora-server",
         }))
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         context.minimum_version = ssl.TLSVersion.TLSv1_3
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
-        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             inspected = inspect_deployment_job(
                 "192.0.2.10", 9443, context,
-                                expected_server_identity="URI:feclora-server",
-                mac_address=MAC, job_id=JOB_ID,
+                                                mac_address=MAC, job_id=JOB_ID,
             )
         self.assertEqual(inspected.job_id, JOB_ID)
         outgoing = FakeSocket(fake.outgoing)
@@ -785,7 +759,6 @@ class ControlFramingTests(unittest.TestCase):
         fake = FakeSocket()
         listener = SimpleNamespace(accept=lambda: (fake, ("192.0.2.20", 40000)))
         server = DeploymentControlServer.__new__(DeploymentControlServer)
-        server.tls_context = SimpleNamespace(wrap_socket=lambda accepted, server_side: accepted)
         server._lock = threading.RLock()
         server._pending_sockets = set()
         server._stop_event = threading.Event()
@@ -808,7 +781,6 @@ class ClientJoinTests(unittest.TestCase):
         job = make_job()
         incoming = frame({
             "type": "job", "job": job.to_dict(),
-            "server_identity": "URI:feclora-server",
         }) + frame({
             "type": "start", "job_id": JOB_ID,
             "operation": "restore", "image_id": "golden-image",
@@ -818,11 +790,10 @@ class ClientJoinTests(unittest.TestCase):
         context.minimum_version = ssl.TLSVersion.TLSv1_3
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
-        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             received, success, detail = join_deployment(
                 "192.0.2.10", 9443, context,
-                                expected_server_identity="URI:feclora-server",
-                mac_address=MAC, job_id=JOB_ID,
+                                                mac_address=MAC, job_id=JOB_ID,
                 prepare_local_target=lambda offered: LocalTargetApproval(
                     "/dev/vda", "Samsung SSD 1 TB", "ERASE /dev/vda",
                 ),
@@ -844,7 +815,6 @@ class ClientJoinTests(unittest.TestCase):
         job = make_job(operation="save")
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
-            "server_identity": "URI:feclora-server",
         }) + frame({
             "type": "start", "job_id": JOB_ID,
             "operation": "save", "image_id": "golden-image",
@@ -853,11 +823,10 @@ class ClientJoinTests(unittest.TestCase):
         context.minimum_version = ssl.TLSVersion.TLSv1_3
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
-        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             join_deployment(
                 "192.0.2.10", 9443, context,
-                expected_server_identity="URI:feclora-server",
-                mac_address=MAC, job_id=JOB_ID,
+                                mac_address=MAC, job_id=JOB_ID,
                 prepare_local_target=lambda offered: LocalTargetApproval(
                     "/dev/vda", "Source disk", "READ /dev/vda",
                 ),
@@ -876,7 +845,6 @@ class ClientJoinTests(unittest.TestCase):
         job = make_job()
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
-            "server_identity": "URI:feclora-server",
         }) + frame({
             "type": "start", "job_id": JOB_ID,
             "operation": "restore", "image_id": "golden-image",
@@ -890,11 +858,10 @@ class ClientJoinTests(unittest.TestCase):
             "ERASE /dev/vda",
         )
         observed = []
-        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             join_deployment(
                 "192.0.2.10", 9443, context,
-                                expected_server_identity="URI:feclora-server",
-                mac_address=MAC, job_id=JOB_ID,
+                                                mac_address=MAC, job_id=JOB_ID,
                 prepare_local_target=lambda offered: approval,
                 execute_job=lambda offered, tls, local: (
                     observed.append(local.device_path) or True, "simulated",
@@ -915,7 +882,6 @@ class ClientJoinTests(unittest.TestCase):
         )
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
-            "server_identity": "URI:feclora-server",
         }) + frame({
             "type": "start", "job_id": JOB_ID,
             "operation": "clone", "image_id": None,
@@ -928,11 +894,10 @@ class ClientJoinTests(unittest.TestCase):
             "/dev/vdb", "Destination disk",
             "ERASE /dev/vdb",
         )
-        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             join_deployment(
                 "192.0.2.10", 9443, context,
-                                expected_server_identity="URI:feclora-server",
-                mac_address=MAC, job_id=JOB_ID,
+                                                mac_address=MAC, job_id=JOB_ID,
                 prepare_local_target=lambda offered: approval,
                 execute_job=lambda offered, tls, local: (True, "clone verified"),
             )
@@ -948,18 +913,16 @@ class ClientJoinTests(unittest.TestCase):
         job = make_job()
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
-            "server_identity": "URI:feclora-server",
         }))
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         context.minimum_version = ssl.TLSVersion.TLSv1_3
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
-        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             with self.assertRaisesRegex(DeploymentControlError, "typed target confirmation"):
                 join_deployment(
                     "192.0.2.10", 9443, context,
-                                        expected_server_identity="URI:feclora-server",
-                    mac_address=MAC, job_id=JOB_ID,
+                                                            mac_address=MAC, job_id=JOB_ID,
                     prepare_local_target=lambda offered: LocalTargetApproval(
                         "/dev/vda", "Virtual disk 1", "ERASE /dev/vdb",
                     ),
@@ -970,7 +933,6 @@ class ClientJoinTests(unittest.TestCase):
         job = make_job()
         fake = FakeSocket(frame({
             "type": "job", "job": job.to_dict(),
-            "server_identity": "URI:feclora-server",
         }) + frame({
             "type": "start", "job_id": "wrong",
             "operation": "restore", "image_id": "golden-image",
@@ -979,12 +941,11 @@ class ClientJoinTests(unittest.TestCase):
         context.minimum_version = ssl.TLSVersion.TLSv1_3
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
-        with patch("feclora.deployment.control.connect_tls", return_value=fake):
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
             with self.assertRaisesRegex(DeploymentControlError, "did not arm"):
                 join_deployment(
                     "192.0.2.10", 9443, context,
-                                        expected_server_identity="URI:feclora-server",
-                    mac_address=MAC, job_id=JOB_ID,
+                                                            mac_address=MAC, job_id=JOB_ID,
                     prepare_local_target=lambda offered: LocalTargetApproval(
                         "/dev/vda", "Local virtual disk",
                         "ERASE /dev/vda",
@@ -1005,7 +966,7 @@ class CoordinatorControlTests(unittest.TestCase):
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
-            coordinator, context, local_identity="URI:feclora-server",
+            coordinator,
         )
         fake = FakeSocket()
         server._sessions[MAC] = fake
@@ -1043,7 +1004,7 @@ class CoordinatorControlTests(unittest.TestCase):
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
-            coordinator, context, local_identity="URI:feclora-server",
+            coordinator,
         )
         fake = FakeSocket()
         server._sessions[MAC] = fake
@@ -1074,7 +1035,7 @@ class CoordinatorControlTests(unittest.TestCase):
         coordinator.mark_ready(MAC)
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         server = DeploymentControlServer(
-            coordinator, context, local_identity="URI:feclora-server",
+            coordinator,
         )
         server._sessions[MAC] = FakeSocket()
         server._target_devices[MAC] = "/dev/vdb"
@@ -1117,7 +1078,7 @@ class CoordinatorControlTests(unittest.TestCase):
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
-            coordinator, context, local_identity="URI:feclora-server",
+            coordinator,
         )
         fake = FakeSocket()
         server._sessions[MAC] = fake
@@ -1252,8 +1213,7 @@ class CoordinatorControlTests(unittest.TestCase):
         firewall = Mock()
         firewall.is_open.return_value = False
         server = DeploymentControlServer(
-            DeploymentCoordinator(make_job()), context,
-            local_identity="URI:feclora-server",
+            DeploymentCoordinator(make_job()),
             firewall=firewall, interface="enp1s0",
         )
         _host, port = server.start("127.0.0.1", 0)
@@ -1272,8 +1232,7 @@ class CoordinatorControlTests(unittest.TestCase):
         firewall.is_open.return_value = True
         firewall.add_ports.side_effect = lambda interface, ports: tuple(ports)
         server = DeploymentControlServer(
-            DeploymentCoordinator(make_job()), context,
-            local_identity="URI:feclora-server",
+            DeploymentCoordinator(make_job()),
             firewall=firewall, interface="enp1s0",
         )
         _host, port = server.start("127.0.0.1", 0)
@@ -1304,7 +1263,7 @@ class CoordinatorControlTests(unittest.TestCase):
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
-            coordinator, context, local_identity="URI:feclora-server",
+            coordinator,
         )
         fake = FakeSocket()
         server._sessions[MAC] = fake
@@ -1319,7 +1278,7 @@ class CoordinatorControlTests(unittest.TestCase):
         context.maximum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
         server = DeploymentControlServer(
-            coordinator, context, local_identity="URI:feclora-server",
+            coordinator,
         )
         fake = FakeSocket()
         server._sessions[MAC] = fake
@@ -1333,301 +1292,6 @@ class CoordinatorControlTests(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("openssl"), "openssl is required for loopback TLS integration")
-class ServerAuthenticatedTLSControlIntegrationTests(unittest.TestCase):
-    def _certificate(self, directory, name, san, ca_key, ca_cert):
-        key = os.path.join(directory, name + ".key")
-        csr = os.path.join(directory, name + ".csr")
-        cert = os.path.join(directory, name + ".crt")
-        subprocess.run([
-            "openssl", "req", "-new", "-newkey", "rsa:2048", "-nodes",
-            "-keyout", key, "-out", csr, "-subj", f"/CN={name}",
-        ], check=True, capture_output=True)
-        ext = os.path.join(directory, name + ".ext")
-        with open(ext, "w", encoding="ascii") as stream:
-            stream.write(f"subjectAltName={san}\nextendedKeyUsage={'serverAuth' if name == 'server' else 'clientAuth'}\n")
-        subprocess.run([
-            "openssl", "x509", "-req", "-in", csr, "-CA", ca_cert,
-            "-CAkey", ca_key, "-CAcreateserial", "-out", cert, "-days", "1",
-            "-extfile", ext,
-        ], check=True, capture_output=True)
-        return cert, key
-
-    def test_tls_session_transfers_image_set_before_client_result(self):
-        with tempfile.TemporaryDirectory() as directory:
-            ca_key = os.path.join(directory, "ca.key")
-            ca_cert = os.path.join(directory, "ca.crt")
-            subprocess.run([
-                "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-                "-keyout", ca_key, "-out", ca_cert, "-subj", "/CN=Feclora Test CA",
-                "-days", "1",
-            ], check=True, capture_output=True)
-            server_cert, server_key = self._certificate(
-                directory, "server", "URI:feclora-server", ca_key, ca_cert,
-            )
-            server_context = create_tls_context(
-                "server", server_certificate_file=server_cert, server_private_key_file=server_key,
-            )
-            client_context = create_tls_context(
-                "client", ca_file=ca_cert,
-            )
-            source = os.path.join(directory, "source")
-            destination = os.path.join(directory, "destination")
-            os.mkdir(source)
-            os.mkdir(destination)
-            disk = b"disk"
-            table = b"table"
-            with open(os.path.join(source, "disk.raw"), "wb") as stream:
-                stream.write(disk)
-            with open(os.path.join(source, "table.txt"), "wb") as stream:
-                stream.write(table)
-            manifest = {
-                "schema_version": 1, "image_id": "golden-image",
-                "image_type": "disk", "source_size_bytes": len(disk),
-                "logical_sector_size": 512, "partition_table": "none",
-                "artifacts": [
-                    {"filename": "disk.raw", "role": "disk-image", "format": "raw",
-                     "compression": "none", "size_bytes": len(disk),
-                     "sha256": hashlib.sha256(disk).hexdigest()},
-                    {"filename": "table.txt", "role": "partition-table", "format": "raw",
-                     "compression": "none", "size_bytes": len(table),
-                     "sha256": hashlib.sha256(table).hexdigest()},
-                ],
-            }
-            manifest_path = os.path.join(source, "golden-image.manifest.json")
-            with open(manifest_path, "w", encoding="utf-8") as stream:
-                json.dump(manifest, stream)
-
-            job = make_job()
-            coordinator = DeploymentCoordinator(job)
-            server = DeploymentControlServer(
-                coordinator, server_context, local_identity="URI:feclora-server",
-            )
-            host, port = server.start("127.0.0.1", 0)
-            client_result = []
-            approval = LocalTargetApproval(
-                "/dev/vda", "Disposable VM disk",
-                "ERASE /dev/vda",
-            )
-            def client():
-                client_result.append(join_deployment(
-                    host, port, client_context,
-                    expected_server_identity="URI:feclora-server",
-                    mac_address=MAC, job_id=JOB_ID,
-                    prepare_local_target=lambda offered: approval,
-                    execute_job=lambda offered, tls, local: self._receive_test_image(
-                        tls, destination, offered,
-                    ),
-                ))
-            client_thread = threading.Thread(target=client, daemon=True)
-            try:
-                client_thread.start()
-                deadline = time.monotonic() + 5
-                while time.monotonic() < deadline:
-                    records = coordinator.clients()
-                    if records and records[0].state.value == "ready":
-                        break
-                    time.sleep(0.01)
-                self.assertEqual(coordinator.clients()[0].state.value, "ready")
-                server.arm_and_start()
-                server.send_restore_image(
-                    MAC, source, manifest_path,
-                )
-                client_thread.join(5)
-                self.assertFalse(client_thread.is_alive())
-                results = server.collect_results(timeout=5)
-                self.assertEqual(results, {MAC: "succeeded"})
-                self.assertTrue(client_result[0][1])
-                with open(os.path.join(destination, "disk.raw"), "rb") as stream:
-                    self.assertEqual(stream.read(), disk)
-                with open(os.path.join(destination, "table.txt"), "rb") as stream:
-                    self.assertEqual(stream.read(), table)
-                self.assertEqual(coordinator.state, JobState.COMPLETED)
-            finally:
-                server.stop()
-
-    @staticmethod
-    def _receive_test_image(tls, destination, job):
-        from feclora.deployment.artifact_transfer import receive_image_set
-        offer = receive_control_message(tls, expected_type="transfer_offer")
-        if offer.get("job_id") != job.job_id or offer.get("image_id") != job.image_id:
-            raise DeploymentControlError("transfer offer mismatch")
-        receive_image_set(
-            tls, destination, expected_image_id=job.image_id,
-        )
-        return True, "image received and verified"
-
-    def test_tls13_client_server_job_ready_arm_and_result(self):
-        with tempfile.TemporaryDirectory() as directory:
-            ca_key = os.path.join(directory, "ca.key")
-            ca_cert = os.path.join(directory, "ca.crt")
-            subprocess.run([
-                "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-                "-keyout", ca_key, "-out", ca_cert, "-subj", "/CN=Feclora Test CA",
-                "-days", "1",
-            ], check=True, capture_output=True)
-            server_cert, server_key = self._certificate(
-                directory, "server", "URI:feclora-server", ca_key, ca_cert,
-            )
-            server_context = create_tls_context(
-                "server", server_certificate_file=server_cert, server_private_key_file=server_key,
-            )
-            client_context = create_tls_context(
-                "client", ca_file=ca_cert,
-            )
-            coordinator = DeploymentCoordinator(make_job())
-            server = DeploymentControlServer(
-                coordinator, server_context, local_identity="URI:feclora-server",
-            )
-            _address, port = server.start("127.0.0.1", 0)
-            client_result = []
-            client_errors = []
-
-            def run_client():
-                try:
-                    client_result.append(join_deployment(
-                        "127.0.0.1", port, client_context,
-                                                expected_server_identity="URI:feclora-server",
-                        mac_address=MAC, job_id=JOB_ID,
-                        prepare_local_target=lambda job: LocalTargetApproval(
-                            "/dev/vda", "Virtual disk 1", "ERASE /dev/vda",
-                        ),
-                        execute_job=lambda job, tls, approval: (True, "simulated protected operation verified"),
-                        timeout=10,
-                    ))
-                except Exception as exc:
-                    client_errors.append(exc)
-
-            client_thread = threading.Thread(target=run_client, daemon=True)
-            client_thread.start()
-            deadline = time.monotonic() + 12
-            try:
-                while time.monotonic() < deadline:
-                    clients = coordinator.clients()
-                    if clients and clients[0].state.value == "ready":
-                        break
-                    if client_errors:
-                        self.fail(str(client_errors))
-                    time.sleep(0.05)
-                self.assertTrue(coordinator.clients(), "client did not connect")
-                self.assertEqual(coordinator.clients()[0].state.value, "ready")
-                self.assertEqual(server.arm_and_start(), (MAC,))
-                client_thread.join(15)
-                self.assertFalse(client_thread.is_alive(), "client did not finish after START")
-                self.assertFalse(client_errors, str(client_errors))
-                results = server.collect_results(timeout=10)
-                self.assertEqual(results[MAC], "succeeded")
-                self.assertEqual(coordinator.state, JobState.COMPLETED)
-                self.assertEqual(len(client_result), 1)
-            finally:
-                server.stop()
-
-
-    def test_tls_client_save_transfers_image_and_reports_result(self):
-        with tempfile.TemporaryDirectory() as directory:
-            ca_key = os.path.join(directory, "ca.key")
-            ca_cert = os.path.join(directory, "ca.crt")
-            subprocess.run([
-                "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-                "-keyout", ca_key, "-out", ca_cert, "-subj", "/CN=Feclora Test CA",
-                "-days", "1",
-            ], check=True, capture_output=True)
-            server_cert, server_key = self._certificate(
-                directory, "server", "URI:feclora-server", ca_key, ca_cert,
-            )
-            server_context = create_tls_context(
-                "server", server_certificate_file=server_cert, server_private_key_file=server_key,
-            )
-            client_context = create_tls_context(
-                "client", ca_file=ca_cert,
-            )
-            source = os.path.join(directory, "client-image")
-            destination = os.path.join(directory, "server-repository")
-            os.mkdir(source)
-            os.mkdir(destination)
-            disk = b"client disk image"
-            table = b"client partition table"
-            with open(os.path.join(source, "disk.raw"), "wb") as stream:
-                stream.write(disk)
-            with open(os.path.join(source, "table.txt"), "wb") as stream:
-                stream.write(table)
-            manifest = {
-                "schema_version": 1, "image_id": "golden-image",
-                "image_type": "disk", "source_size_bytes": len(disk),
-                "logical_sector_size": 512, "partition_table": "none",
-                "artifacts": [
-                    {"filename": "disk.raw", "role": "disk-image", "format": "raw",
-                     "compression": "none", "size_bytes": len(disk),
-                     "sha256": hashlib.sha256(disk).hexdigest()},
-                    {"filename": "table.txt", "role": "partition-table", "format": "raw",
-                     "compression": "none", "size_bytes": len(table),
-                     "sha256": hashlib.sha256(table).hexdigest()},
-                ],
-            }
-            manifest_path = os.path.join(source, "golden-image.manifest.json")
-            with open(manifest_path, "w", encoding="utf-8") as stream:
-                json.dump(manifest, stream)
-
-            coordinator = DeploymentCoordinator(make_job(operation="save"))
-            server = DeploymentControlServer(
-                coordinator, server_context, local_identity="URI:feclora-server",
-            )
-            host, port = server.start("127.0.0.1", 0)
-            client_errors = []
-            def execute_save(job, tls, approval):
-                from feclora.deployment.artifact_transfer import send_image_set
-                send_control_message(tls, {
-                    "type": "transfer_ready", "job_id": job.job_id,
-                    "image_id": job.image_id,
-                })
-                send_image_set(
-                    tls, source, manifest_path, expected_image_id=job.image_id,
-                )
-                return True, "capture and transfer complete"
-
-            def run_client():
-                try:
-                    join_deployment(
-                        host, port, client_context,
-                                                expected_server_identity="URI:feclora-server",
-                        mac_address=MAC, job_id=JOB_ID,
-                        prepare_local_target=lambda job: LocalTargetApproval(
-                            "/dev/vda", "Disposable VM disk",
-                            "READ /dev/vda",
-                        ),
-                        execute_job=execute_save, timeout=15,
-                    )
-                except Exception as exc:
-                    client_errors.append(exc)
-
-            client_thread = threading.Thread(target=run_client, daemon=True)
-            try:
-                client_thread.start()
-                deadline = time.monotonic() + 12
-                while time.monotonic() < deadline:
-                    clients = coordinator.clients()
-                    if clients and clients[0].state.value == "ready":
-                        break
-                    if client_errors:
-                        self.fail(str(client_errors))
-                    time.sleep(0.05)
-                self.assertTrue(coordinator.clients(), "save Client did not connect")
-                self.assertEqual(coordinator.clients()[0].state.value, "ready")
-                results = server.run_one_client_job(
-                        destination,
-                )
-                client_thread.join(10)
-                self.assertFalse(client_thread.is_alive(), "save Client did not report its result")
-                self.assertFalse(client_errors, str(client_errors))
-                self.assertEqual(results, {MAC: "succeeded"})
-                self.assertEqual(coordinator.state, JobState.COMPLETED)
-                for filename, expected in (("disk.raw", disk), ("table.txt", table)):
-                    with open(os.path.join(destination, filename), "rb") as stream:
-                        self.assertEqual(stream.read(), expected)
-                self.assertTrue(os.path.isfile(os.path.join(destination, "golden-image.manifest.json")))
-            finally:
-                server.stop()
-
-
 class UnicastCloneControlTests(unittest.TestCase):
     def test_remote_clone_streams_to_each_ready_client_with_independent_target(self):
         mac2 = "52:54:00:12:34:57"
