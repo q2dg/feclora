@@ -98,6 +98,14 @@ class DeploymentJobBuilderTests(unittest.TestCase):
         )
         self.assertEqual(first["job_id"], second["job_id"])
 
+    def test_remote_save_requires_client_side_repository_id(self):
+        with self.assertRaisesRegex(ValueError, "Client-side repository"):
+            build_job_definition(
+                operation="save", target_type="disk",
+                authorized_clients="52:54:00:12:34:56",
+                image_id="golden", network_interface="enp1s0",
+            )
+
     def test_multicast_restore_allocates_group_and_port_without_operator_input(self):
         job_id = "7e4f2e7d-71d7-4e31-bb7f-7c7b1c33b29e"
         payload = build_job_definition(
