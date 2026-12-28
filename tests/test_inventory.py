@@ -148,6 +148,7 @@ class ParseInventoryTests(unittest.TestCase):
         base = {"type": "disk", "transport": "sata", "hotplug": False, "removable": False}
         self.assertTrue(is_internal_disk(base))
         self.assertFalse(is_internal_disk({**base, "transport": "usb"}))
+        self.assertFalse(is_internal_disk({**base, "removable": True}))
         self.assertFalse(is_internal_disk({**base, "hotplug": True}))
         self.assertFalse(is_internal_disk({**base, "hotplug": None}))
         self.assertFalse(is_internal_disk({"type": "disk", "transport": None, "hotplug": False, "removable": False}))
