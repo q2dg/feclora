@@ -773,6 +773,35 @@ class ControlFramingTests(unittest.TestCase):
 
 
 class ClientJoinTests(unittest.TestCase):
+    def test_multicast_interface_provider_is_resolved_after_local_preflight(self):
+        job = make_job()
+        fake = FakeSocket(frame({
+            "type": "job", "job": job.to_dict(),
+        }) + frame({
+            "type": "start", "job_id": JOB_ID,
+            "operation": "restore", "image_id": "golden-image",
+        }))
+        events = []
+
+        def prepare(_offered):
+            events.append("preflight")
+            return LocalTargetApproval(
+                "/dev/vda", "Local disk", "ERASE /dev/vda",
+            )
+
+        def interface():
+            events.append("interface")
+            return "enp1s0"
+
+        with patch("feclora.deployment.control.connect_tcp", return_value=fake):
+            join_deployment(
+                "192.0.2.10", 9443, mac_address=MAC, job_id=JOB_ID,
+                prepare_local_target=prepare,
+                execute_job=lambda offered, connection, approval: (True, "ok"),
+                multicast_receive_interface=interface,
+            )
+        self.assertEqual(events, ["preflight", "interface"])
+
     def test_client_requires_job_offer_and_explicit_local_target_approval(self):
         job = make_job()
         incoming = frame({
