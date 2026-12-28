@@ -248,6 +248,8 @@ class DeploymentJobTests(unittest.TestCase):
         with self.assertRaises(JobValidationError):
             DeploymentJob.from_dict(valid_job(image_url="file:///etc/passwd"))
         with self.assertRaises(JobValidationError):
+            DeploymentJob.from_dict(valid_job(image_url=url + "?token=secret"))
+        with self.assertRaises(JobValidationError):
             DeploymentJob.from_dict(valid_job(operation="save", image_url=url))
 
     def test_repository_id_is_allowed_for_capture_and_restore_but_not_clone(self):
