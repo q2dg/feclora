@@ -1224,7 +1224,6 @@ class FecloraGTK:
 
         age_group = Adw.PreferencesGroup(
             title=self.tr("age_passphrase_request"),
-            description=self.tr("pxe_age_passphrase_description"),
         )
         self.page_body.append(age_group)
         self.pxe_passphrase_status = Gtk.Label(label=self.tr("querying_age_passphrase"), xalign=0)
