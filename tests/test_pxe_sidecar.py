@@ -86,7 +86,7 @@ class PXEImageSidecarTests(unittest.TestCase):
             "schema_version": 1, "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
             "job": job,
         }).encode()
-        with self.assertRaisesRegex(PXEImageSidecarError, "PXE boot"):
+        with self.assertRaisesRegex(PXEImageSidecarError, "explicitly confirmed automatic image restore"):
             parse_pxe_image_sidecar(raw, manifest, "fedora")
     def test_rejects_non_unattended_or_non_restore_jobs(self):
         manifest = self.manifest()
