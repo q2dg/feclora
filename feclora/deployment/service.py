@@ -683,7 +683,7 @@ class DeploymentService:
         s3_usage_lock_fd = None
         s3_temporary = None
         try:
-            if self.job.image_url is not None:
+            if getattr(self.job, "image_url", None) is not None:
                 try:
                     from feclora.storage.http_image_set import download_http_image_set
                     self._http_temporary = tempfile.TemporaryDirectory(prefix="feclora-deployment-http-")
@@ -798,7 +798,7 @@ class DeploymentService:
                     if s3_temporary is not None:
                         s3_temporary.cleanup()
                         s3_temporary = None
-                    if self._http_temporary is not None:
+                    if getattr(self, "_http_temporary", None) is not None:
                         self._http_temporary.cleanup()
                         self._http_temporary = None
                     if self._lock_fd is not None:
