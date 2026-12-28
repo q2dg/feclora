@@ -584,6 +584,53 @@ class ClientDeploymentService:
 
             multicast_receive_interface: str | None = None
             unattended_target_identity: tuple[str | None, str | None] | None = None
+            save_repository_path: str | None = None
+            save_repository_lock_fd: int | None = None
+            save_repository_temporary = None
+            save_image_callback = None
+
+            def prepare_client_save_repository(job) -> None:
+                nonlocal save_repository_path, save_repository_lock_fd
+                nonlocal save_repository_temporary, save_image_callback
+                if job.repository_id is None:
+                    raise DeploymentControlError("remote save job does not name a Client-side repository")
+                from feclora.storage.repository_manager import RemoteRepositoryManager
+                from feclora.storage.s3_repository_manager import S3RepositoryManager
+                remote_manager = RemoteRepositoryManager()
+                s3_manager = S3RepositoryManager()
+                remote_ids = {item["id"] for item in remote_manager.list()}
+                s3_entries = {item["id"]: item for item in s3_manager.list()}
+                if job.repository_id in remote_ids and job.repository_id in s3_entries:
+                    raise DeploymentControlError("Client repository ID is ambiguous between filesystem and S3 storage")
+                if job.repository_id in s3_entries:
+                    definition = s3_entries[job.repository_id]
+                    if definition.get("read_only"):
+                        raise DeploymentControlError("Client S3 capture repository is read-only")
+                    save_repository_lock_fd = s3_manager.acquire_usage_lock(job.repository_id)
+                    s3_repository = s3_manager.repository(job.repository_id)
+                    save_repository_temporary = tempfile.TemporaryDirectory(prefix="feclora-client-s3-save-")
+                    os.chmod(save_repository_temporary.name, 0o700)
+                    save_repository_path = save_repository_temporary.name
+                    save_image_callback = lambda _manifest_path: s3_repository.upload_image_set(
+                        save_repository_path, job.image_id,
+                    )
+                    return
+                try:
+                    remote_manager.resolve(job.repository_id, write=True)
+                except Exception:
+                    try:
+                        remote_manager.mount(job.repository_id)
+                    except Exception as exc:
+                        raise DeploymentControlError(
+                            f"Client remote capture repository cannot be mounted: {exc}"
+                        ) from exc
+                try:
+                    save_repository_lock_fd = remote_manager.acquire_usage_lock(job.repository_id)
+                    save_repository_path = remote_manager.resolve(job.repository_id, write=True)
+                except Exception as exc:
+                    raise DeploymentControlError(
+                        f"Client remote capture repository is not writable and verified: {exc}"
+                    ) from exc
 
             def prepare_local_target(job):
                 nonlocal device_path, confirmation, multicast_receive_interface, unattended_target_identity
@@ -606,6 +653,8 @@ class ClientDeploymentService:
                             raise DeploymentControlError("automatic PXE target lacks a stable WWN/serial identity for immediate revalidation")
                         unattended_target_identity = (wwn, serial)
                     confirmation = f"ERASE {device_path}"
+                if job.operation == "save":
+                    prepare_client_save_repository(job)
                 if job.operation != "save" and (image_encrypt or image_sign):
                     raise DeploymentControlError("per-image encryption/signing selections are valid only for a save job")
                 if job.job_id != self.job_id or job.transport not in {"unicast", "multicast"}:
@@ -762,7 +811,7 @@ class ClientDeploymentService:
                 )
                 return execute_client_image_job(
                     job, connection, approval,
-                    repository=config.repository,
+                    repository=save_repository_path or config.repository,
                     age_passphrase=passphrase_for_job,
                     encrypt_image=image_encrypt,
                     compression=compression,
@@ -770,6 +819,8 @@ class ClientDeploymentService:
                     progress_callback=progress,
                     transfer_progress_callback=transfer_progress,
                     pre_write_callback=recheck_unattended_target if unattended else None,
+                    direct_save=job.operation == "save" and job.repository_id is not None,
+                    save_image_callback=save_image_callback,
                 )
 
             execute_job.set_age_passphrase = set_age_passphrase
@@ -805,6 +856,12 @@ class ClientDeploymentService:
             except Exception as exc:
                 self._set_status("failed", success=False, detail=str(exc))
             finally:
+                if save_repository_lock_fd is not None:
+                    os.close(save_repository_lock_fd)
+                    save_repository_lock_fd = None
+                if save_repository_temporary is not None:
+                    save_repository_temporary.cleanup()
+                    save_repository_temporary = None
                 if operation_passphrase is not None:
                     operation_passphrase[:] = b"\x00" * len(operation_passphrase)
                     operation_passphrase = None
