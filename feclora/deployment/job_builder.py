@@ -49,6 +49,8 @@ def build_job_definition(
     This is configuration validation, not authorization. The privileged API and
     Server still perform their own identity, readiness and destructive checks.
     """
+    if operation == "save" and not repository_id.strip():
+        raise ValueError("remote save jobs require a Client-side repository ID")
     if boot_method not in {"iso", "pxe"}:
         raise ValueError("boot method must be ISO or PXE")
     if boot_method == "pxe":
