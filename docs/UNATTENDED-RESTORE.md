@@ -104,8 +104,11 @@ the entire client group. It describes the restore operation, image ID, managed
 repository ID, authorized client MAC list, a per-client stable target identity
 (WWN and/or serial for disks; parent WWN/serial plus PARTUUID for partitions)
 in `target_bindings`, and explicit destructive-start flags. The current job
-schema does not yet bind the answer to the selected manifest's SHA-256 digest;
-that and same-origin sidecar discovery remain engineering gaps. It must not
+schema-v2 DeploymentJob remains a declarative job document. When published through
+an optional `<image_id>.answer.json` sidecar, an outer schema-v1 envelope binds
+it to the exact manifest bytes with SHA-256. The coordinator validates this
+binding for HTTP(S) origins and selected managed filesystem/S3 repositories
+before publication. It must not
 contain shell commands, arbitrary executable arguments, device paths,
 passwords, private keys, bearer tokens or per-client identity material.
 
