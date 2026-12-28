@@ -21,7 +21,7 @@ from typing import Any
 from feclora.network.pxe_answer import MAX_ANSWER_BYTES, PXEAnswerError, parse_pxe_answer
 from feclora.storage.image_manifest import ImageManifest, ManifestValidationError
 from feclora.storage.restore_profile import RestoreTargetSelector
-from feclora.storage.inventory import collect_inventory
+from feclora.storage.inventory import collect_inventory, select_unique_internal_disk
 from feclora.deployment.restore_execution import execute_restore
 from feclora.storage.operation_log import operation_record, record_progress
 from feclora.network.pxe_boot_request import (
@@ -213,13 +213,26 @@ def _flatten_devices(devices: Any) -> list[dict[str, Any]]:
     return flattened
 
 
-def _resolve_target(answer: dict[str, Any], client_mac: str | None = None) -> dict[str, Any]:
+def _resolve_target(
+    answer: dict[str, Any], client_mac: str | None = None,
+    *, source: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     if answer.get("boot_method") == "pxe":
         if not client_mac:
             raise PXEAnswerClientError("PXE DeploymentJob target resolution requires the client MAC")
         selector_data = answer.get("target_bindings", {}).get(client_mac)
         if not isinstance(selector_data, dict):
-            raise PXEAnswerClientError("PXE DeploymentJob has no target binding for this client MAC")
+            if source is None:
+                raise PXEAnswerClientError("PXE DeploymentJob has no target binding or image geometry for automatic selection")
+            try:
+                inventory = collect_inventory()
+                target = select_unique_internal_disk(inventory.get("devices"), source)
+            except Exception as exc:
+                raise PXEAnswerClientError(f"cannot select the unique compatible internal restore disk: {exc}") from exc
+            path = target.get("path")
+            if not isinstance(path, str) or not path.startswith("/dev/"):
+                raise PXEAnswerClientError("resolved PXE target has no valid block-device path")
+            return target
     else:
         selector_data = answer["target"]
     selector = RestoreTargetSelector(**selector_data)
@@ -242,7 +255,10 @@ def _resolve_target(answer: dict[str, Any], client_mac: str | None = None) -> di
     return target
 
 
-def _revalidate_target(selector: RestoreTargetSelector, expected_path: str) -> None:
+def _revalidate_target(
+    selector: RestoreTargetSelector, expected_path: str,
+    *, source: dict[str, Any] | None = None,
+) -> None:
     try:
         inventory = collect_inventory()
     except Exception as exc:
@@ -253,6 +269,13 @@ def _revalidate_target(selector: RestoreTargetSelector, expected_path: str) -> N
     ]
     if len(matches) != 1 or matches[0].get("path") != expected_path:
         raise PXEAnswerClientError("PXE target identity or device path changed before the first write")
+    if source is not None:
+        try:
+            selected = select_unique_internal_disk(inventory.get("devices"), source)
+        except Exception as exc:
+            raise PXEAnswerClientError(f"internal restore disk eligibility changed before the first write: {exc}") from exc
+        if selected.get("path") != expected_path:
+            raise PXEAnswerClientError("unique internal restore disk changed before the first write")
 
 
 
@@ -458,13 +481,14 @@ def execute_live_pxe_restore(
         client_mac = answer.get("_client_mac")
     if answer.get("boot_method") == "pxe" and client_mac not in answer.get("authorized_clients", []):
         raise PXEAnswerClientError("PXE client is not authorized by the DeploymentJob")
-    selector_data = (answer.get("target_bindings", {}).get(client_mac)
-                     if answer.get("boot_method") == "pxe" else answer["target"])
-    if not isinstance(selector_data, dict):
+    automatic_target = answer.get("boot_method") == "pxe" and not answer.get("target_bindings")
+    selector_data = None if automatic_target else (
+        answer.get("target_bindings", {}).get(client_mac)
+        if answer.get("boot_method") == "pxe" else answer["target"]
+    )
+    if not automatic_target and not isinstance(selector_data, dict):
         raise PXEAnswerClientError("PXE DeploymentJob has no stable target binding for this client")
-    selector = RestoreTargetSelector(**selector_data)
-    target = _resolve_target(answer, client_mac=client_mac)
-    target_path = target["path"]
+    selector = RestoreTargetSelector(**selector_data) if selector_data is not None else None
 
     with _managed_repository(repository_id, answer["image_id"]) as repository:
         manifest_path = repository / f"{answer['image_id']}.manifest.json"
@@ -481,6 +505,22 @@ def execute_live_pxe_restore(
             raise PXEAnswerClientError(f"cannot load managed repository image manifest: {exc}") from exc
         if manifest.image_id != answer["image_id"] or manifest.image_type != "disk":
             raise PXEAnswerClientError("PXE answer requires a matching whole-disk image manifest")
+        source_geometry = {
+            "type": "disk",
+            "path": None,
+            "size_bytes": manifest.source_size_bytes,
+            "logical_sector_size": manifest.logical_sector_size,
+            "mountpoints": [],
+        }
+        target = _resolve_target(
+            answer, client_mac=client_mac,
+            source=source_geometry if automatic_target else None,
+        )
+        target_path = target["path"]
+        if selector is None:
+            selector = RestoreTargetSelector(
+                wwn=target.get("wwn"), serial=target.get("serial"),
+            )
         if any(item.encryption not in {"none", "age"} for item in manifest.artifacts):
             raise PXEAnswerClientError("image set uses an unsupported encryption format")
         age_passphrase = passphrase_provider() if any(
@@ -492,7 +532,10 @@ def execute_live_pxe_restore(
                 event_callback=_pxe_report_callback(),
             ):
                 def before_write() -> None:
-                    _revalidate_target(selector, target_path)
+                    _revalidate_target(
+                        selector, target_path,
+                        source=source_geometry if automatic_target else None,
+                    )
 
                 try:
                     execute_restore(
