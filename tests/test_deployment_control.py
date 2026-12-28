@@ -1491,7 +1491,7 @@ class MulticastRestoreControlTests(unittest.TestCase):
             ):
                 with self.assertRaisesRegex(DeploymentControlError, "multicast probe failed"):
                     server.run_multicast_restore_job(directory, manifest_path, udpcast_config=config)
-        probe.assert_called_once_with(config)
+        probe.assert_called_once_with(config, allow_fallback=False)
         arm.assert_not_called()
         send_data.assert_not_called()
 
