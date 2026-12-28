@@ -361,7 +361,7 @@ class DeploymentServiceCommandTests(unittest.TestCase):
                 _assert_repository_id_unambiguous("archive")
         manager.return_value.contains.assert_called_once_with("archive")
 
-    def test_s3_client_capture_is_published_inside_transfer_callback(self):
+    def test_client_side_s3_capture_is_not_published_by_the_coordinator(self):
         service = DeploymentService.__new__(DeploymentService)
         service.job = SimpleNamespace(
             operation="save", transport="unicast", image_id="captured-image",
@@ -384,10 +384,8 @@ class DeploymentServiceCommandTests(unittest.TestCase):
         service.control = Control()
         service._run_job()
         self.assertEqual(service.control.repository, service.repository_path)
-        service._s3_object_repository.upload_image_set.assert_called_once_with(
-            service.repository_path, "captured-image",
-        )
-        self.assertIsNotNone(service.control.callback)
+        service._s3_object_repository.upload_image_set.assert_not_called()
+        self.assertIsNone(service.control.callback)
 
     def test_remote_repository_lease_is_held_until_service_shutdown_finishes(self):
         lease_fd = os.open(os.devnull, os.O_RDONLY)
