@@ -16,6 +16,8 @@ import stat
 import sys
 import tempfile
 import threading
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -308,12 +310,30 @@ class DeploymentService:
         else:
             self._base_firewall_ports = set()
             self._base_firewall_protocols = set()
+        self._pxe_admission = None
+        if self.job.boot_method == "pxe":
+            if self._pxe_state is None or self._pxe_state["interface"] != self.server_interface:
+                raise DeploymentServiceError("PXE deployment requires active PXE services on the coordinator interface")
+            from feclora.network.pxe_admission import PXEAdmission
+            try:
+                self._pxe_admission = PXEAdmission(
+                    str(RUNTIME_DIRECTORY / "pxe" / "admission.json"),
+                    boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
+                    boot_script_path="/srv/feclora/http/unattended-answer-boot.ipxe",
+                    max_clients=self.job.max_clients,
+                    max_duration_seconds=self.job.max_duration_seconds,
+                )
+            except Exception as exc:
+                raise DeploymentServiceError(f"PXE admission ledger is unavailable: {exc}") from exc
         self.control = DeploymentControlServer(
             self.coordinator,
             firewall=self.firewall,
             interface=self.server_interface,
             progress_event_sink=self.journal,
             require_operation_passphrase=self.job.operation == "save",
+            pxe_admission_check=(
+                self._pxe_admission.is_admitted if self._pxe_admission is not None else None
+            ),
         )
         self.ipc = LocalControlServer(str(IPC_SOCKET), self._handle_ipc, allowed_uid=0)
         self._worker: threading.Thread | None = None
@@ -425,6 +445,10 @@ class DeploymentService:
             "worker_active": bool(self._worker and self._worker.is_alive()),
             "last_error": self._last_error,
             "automatic_resume": False,
+            "admission_closed": self.coordinator.admission_closed,
+            "admission_mode": self.job.admission_mode,
+            "max_clients": self.job.max_clients,
+            "max_duration_seconds": self.job.max_duration_seconds,
         }
         return result
 
@@ -464,7 +488,7 @@ class DeploymentService:
                         f"start condition is not met: {ready_count} READY Client(s); "
                         f"{self.job.minimum_ready_clients} required"
                     )
-                if self.job.start_policy == "manual" and (
+                if self.job.start_policy == "manual" and self.job.boot_method != "pxe" and (
                     len(clients) != len(self.job.authorized_clients)
                     or ready_count != len(self.job.authorized_clients)
                 ):
@@ -521,6 +545,25 @@ class DeploymentService:
                     "accepted": True,
                     "message": "Unarmed job cancelled; no storage operation was started."}
         raise DeploymentServiceError("unsupported deployment service action")
+
+    def _update_pxe_admission(self) -> None:
+        """Mirror the live HTTP admission window into the deployment coordinator."""
+        if self._pxe_admission is None:
+            return
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:8765/pxe/status", timeout=3) as response:
+                status = json.loads(response.read(8192).decode("utf-8"))
+        except (OSError, urllib.error.URLError, TimeoutError, UnicodeError, json.JSONDecodeError) as exc:
+            raise DeploymentServiceError(f"cannot read active PXE admission status: {exc}") from exc
+        if (not isinstance(status, dict)
+                or status.get("max_clients") != self.job.max_clients
+                or status.get("max_duration_seconds") != self.job.max_duration_seconds
+                or not isinstance(status.get("accepting"), bool)):
+            raise DeploymentServiceError(
+                "active PXE admission limits do not match the DeploymentJob; stop PXE and restart it with the job's limits"
+            )
+        if not status["accepting"]:
+            self.coordinator.close_admission()
 
     def _maybe_auto_arm(self) -> bool:
         """Arm unattended jobs once every selected Client has reached READY."""
@@ -666,7 +709,10 @@ class DeploymentService:
                 firewall_state_callback=self._write_firewall_state,
             )
             self.ipc.start()
+            if self._pxe_admission is not None:
+                self._update_pxe_admission()
             while not self._stop_event.wait(0.5):
+                self._update_pxe_admission()
                 self._maybe_auto_arm()
         finally:
             try:
