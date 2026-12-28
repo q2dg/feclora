@@ -1,9 +1,9 @@
-"""Authenticated image-set transfer over an established TLS socket.
+"""Image-set transfer over the deployment's plain-TCP connection.
 
-The TLS session and peer identity must already be authenticated by the control
-protocol. This module transfers a manifest and its artifacts; it never writes
-to block devices. The receiver publishes a complete image set atomically only
-after size and SHA-256 checks succeed.
+The control protocol coordinates the job on the isolated deployment network.
+This module transfers a manifest and its artifacts; it never writes to block
+devices. The receiver publishes a complete image set atomically only after
+size and SHA-256 checks succeed.
 """
 from __future__ import annotations
 
@@ -79,14 +79,14 @@ def _hash_fd(fd: int, expected_size: int, label: str) -> str:
 
 
 def send_image_set(
-    tls_socket: Any,
+    connection: Any,
     repository: str | os.PathLike[str],
     manifest_path: str | os.PathLike[str],
     *,
     expected_image_id: str,
     progress_callback: Callable[[int, int], None] | None = None,
 ) -> ImageManifest:
-    """Send a complete image set over an authenticated TLS session."""
+    """Send a complete image set over the plain-TCP deployment connection."""
 
     repo = os.path.abspath(os.fspath(repository))
     if not stat.S_ISDIR(os.lstat(repo).st_mode):
@@ -132,7 +132,7 @@ def send_image_set(
                 raise ImageTransferError(f"artifact SHA-256 differs from manifest: {artifact.filename}")
             artifact_fds.append((artifact, fd))
 
-        tls_socket.sendall(_MAGIC + struct.pack("!I", len(manifest_bytes)) + manifest_bytes)
+        connection.sendall(_MAGIC + struct.pack("!I", len(manifest_bytes)) + manifest_bytes)
         if progress_callback is not None:
             progress_callback(0, total_bytes)
         transferred = 0
@@ -142,7 +142,7 @@ def send_image_set(
                 chunk = os.read(fd, min(_CHUNK_BYTES, remaining))
                 if not chunk:
                     raise ImageTransferError(f"artifact truncated during transfer: {artifact.filename}")
-                tls_socket.sendall(chunk)
+                connection.sendall(chunk)
                 remaining -= len(chunk)
                 transferred += len(chunk)
                 if progress_callback is not None:
@@ -157,14 +157,14 @@ def send_image_set(
 
 
 def receive_image_set(
-    tls_socket: Any,
+    connection: Any,
     repository: str | os.PathLike[str],
     *,
     expected_image_id: str,
     expected_image_type: str | None = None,
     progress_callback: Callable[[int, int], None] | None = None,
 ) -> str:
-    """Receive and atomically publish an image set over authenticated TLS."""
+    """Receive and atomically publish an image set from the plain-TCP deployment connection."""
 
     repo = os.path.abspath(os.fspath(repository))
     try:
@@ -178,11 +178,11 @@ def receive_image_set(
     stage = tempfile.mkdtemp(prefix=".feclora-transfer-", dir=repo)
     os.chmod(stage, 0o700)
     try:
-        magic = _recv_exact(tls_socket, len(_MAGIC))
+        magic = _recv_exact(connection, len(_MAGIC))
         if magic != _MAGIC:
             raise ImageTransferError("peer did not send a Feclora image-set header")
-        manifest_length = _read_length(tls_socket, _MAX_MANIFEST_BYTES, "manifest")
-        manifest_bytes = _recv_exact(tls_socket, manifest_length)
+        manifest_length = _read_length(connection, _MAX_MANIFEST_BYTES, "manifest")
+        manifest_bytes = _recv_exact(connection, manifest_length)
         try:
             manifest = ImageManifest.from_json(manifest_bytes.decode("utf-8"))
         except (UnicodeError, ManifestValidationError) as exc:
@@ -231,7 +231,7 @@ def receive_image_set(
             try:
                 with os.fdopen(fd, "wb") as stream:
                     while remaining:
-                        chunk = _recv_exact(tls_socket, min(_CHUNK_BYTES, remaining))
+                        chunk = _recv_exact(connection, min(_CHUNK_BYTES, remaining))
                         stream.write(chunk)
                         digest.update(chunk)
                         remaining -= len(chunk)

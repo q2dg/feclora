@@ -33,21 +33,15 @@ from feclora.network.remote_clone_protocol import (
 )
 
 
-class TlsSocketProxy:
-    def __init__(self, sock, peer="source.example"):
+class SocketProxy:
+    def __init__(self, sock):
         self.sock = sock
-        self.peer = peer
 
     def sendall(self, data):
         return self.sock.sendall(data)
 
     def recv(self, count):
         return self.sock.recv(count)
-
-    def getpeercert(self, binary_form=False):
-        if binary_form:
-            return b"test peer certificate"
-        return {"subjectAltName": (("DNS", self.peer),)}
 
 
 class Sink:
@@ -131,7 +125,7 @@ class RemoteDiskReceiverTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             log_path = os.path.join(directory, "operations.jsonl")
             result = receive_remote_disk(
-                TlsSocketProxy(sock),
+                SocketProxy(sock),
                 operation_log_path=log_path,
                 target_path=target_path,
                 confirmation="ERASE /dev/target",
@@ -271,7 +265,7 @@ class RemoteDiskReceiverTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with patch("feclora.network.remote_clone._geometry", return_value=(len(self.payload), 512, True, "gpt")):
                 result = send_remote_disk(
-                    TlsSocketProxy(left, peer="receiver.example"),
+                    SocketProxy(left),
                     self.header,
                     operation_log_path=os.path.join(directory, "operations.jsonl"),
                         source_path="/dev/source",
@@ -299,7 +293,7 @@ class RemoteDiskReceiverTests(unittest.TestCase):
             with patch("feclora.network.remote_clone._geometry", return_value=(len(self.payload), 512, False, "gpt")):
                 with self.assertRaisesRegex(RemoteDiskCloneError, "must be marked read-only"):
                     send_remote_disk(
-                        TlsSocketProxy(left, peer="receiver.example"),
+                        SocketProxy(left),
                         self.header,
                         operation_log_path=os.path.join(directory, "operations.jsonl"),
                                 source_path="/dev/source",
@@ -463,7 +457,7 @@ class RemoteDiskReceiverTests(unittest.TestCase):
         self.assertEqual(processes[0].stdin.data, self.payload)
         self.assertTrue(processes[0].stdin.closed)
         acknowledgement = receive_verification_result(
-            TlsSocketProxy(left, peer="receiver.example"),
+            SocketProxy(left),
             session_id=self.header.session_id,
             expected_bytes=len(self.payload),
             expected_stream_sha256=digest,
@@ -509,7 +503,7 @@ class RemoteDiskReceiverTests(unittest.TestCase):
             ):
                 with self.assertRaisesRegex(RemoteDiskCloneError, "disconnected"):
                     receive_remote_disk(
-                        TlsSocketProxy(right),
+                        SocketProxy(right),
                         operation_log_path=log_path,
                                 target_path="/dev/target",
                         confirmation="ERASE /dev/target",
@@ -539,7 +533,7 @@ class RemoteDiskReceiverTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(RemoteDiskCloneError, "explicit receiver authorization"):
                 receive_remote_disk(
-                    TlsSocketProxy(right),
+                    SocketProxy(right),
                     operation_log_path=os.path.join(directory, "operations.jsonl"),
                         target_path="/dev/target",
                     confirmation="yes",

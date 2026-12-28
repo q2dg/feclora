@@ -2,7 +2,7 @@
 
 Manifest-backed image restore writes artifacts only into private Client staging
 files. UDPcast does not authenticate receivers or encrypt payloads. Callers establish
-the Server-authenticated TLS control plane and enforce job-scoped readiness and
+the plain-TCP deployment control plane and enforce job-scoped readiness and
 local target approval before starting the multicast data plane.
 """
 from __future__ import annotations

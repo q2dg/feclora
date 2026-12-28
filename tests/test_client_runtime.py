@@ -30,7 +30,7 @@ def control_frame(message):
     return struct.pack("!I", len(encoded)) + encoded
 
 
-class FakeTLS:
+class FakeSocket:
     def __init__(self, incoming=b""):
         self.incoming = bytearray(incoming)
         self.outgoing = bytearray()
@@ -57,7 +57,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.block_device = SimpleNamespace(st_mode=stat.S_IFBLK)
 
     def test_restore_receives_image_before_protected_disk_restore(self):
-        tls = FakeTLS(control_frame({
+        tls = FakeSocket(control_frame({
             "type": "transfer_offer", "job_id": JOB_ID, "image_id": "golden-image",
         }))
         pre_write_check = lambda: None
@@ -81,7 +81,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertIs(restore.call_args.kwargs["pre_write_callback"], pre_write_check)
 
     def test_logical_volume_restore_dispatches_to_local_lv_engine(self):
-        tls = FakeTLS(control_frame({
+        tls = FakeSocket(control_frame({
             "type": "transfer_offer", "job_id": JOB_ID, "image_id": "golden-image",
         }))
         with (
@@ -99,8 +99,8 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertEqual(restore.call_args.kwargs["confirmation"], "ERASE /dev/vda")
         self.assertTrue(callable(restore.call_args.kwargs["inventory_provider"]))
 
-    def test_restore_over_server_authenticated_tls(self):
-        tls = FakeTLS(control_frame({
+    def test_restore_over_plain_tcp(self):
+        tls = FakeSocket(control_frame({
             "type": "transfer_offer", "job_id": JOB_ID, "image_id": "golden-image",
         }))
         with patch("feclora.deployment.client_runtime.os.lstat", return_value=self.block_device), \
@@ -113,7 +113,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertTrue(result[0])
 
     def test_save_captures_then_announces_transfer(self):
-        tls = FakeTLS()
+        tls = FakeSocket()
         approval = LocalTargetApproval(
             "/dev/vda", "Virtual disk 1",
             "READ /dev/vda",
@@ -136,7 +136,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertIn(b"transfer_ready", bytes(tls.outgoing))
 
     def test_logical_volume_save_uses_manifest_backed_lv_capture_and_transfers(self):
-        tls = FakeTLS()
+        tls = FakeSocket()
         approval = LocalTargetApproval(
             "/dev/vg0/data", "vg0/data logical volume",
             "READ /dev/vg0/data",
@@ -168,7 +168,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertIn(b"transfer_ready", bytes(tls.outgoing))
 
     def test_save_without_encryption_does_not_require_a_passphrase(self):
-        tls = FakeTLS()
+        tls = FakeSocket()
         approval = LocalTargetApproval(
             "/dev/vda", "Virtual disk 1",
             "READ /dev/vda",
@@ -187,7 +187,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         send.assert_called_once()
 
     def test_save_rejects_missing_passphrase_only_when_encryption_is_enabled(self):
-        tls = FakeTLS()
+        tls = FakeSocket()
         approval = LocalTargetApproval(
             "/dev/vda", "Virtual disk 1",
             "READ /dev/vda",
@@ -203,7 +203,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         capture.assert_not_called()
 
     def test_remote_luks2_container_partition_restore_uses_verified_partition_engine(self):
-        tls = FakeTLS(control_frame({
+        tls = FakeSocket(control_frame({
             "type": "transfer_offer", "job_id": JOB_ID, "image_id": "golden-image",
         }))
         with (
@@ -222,7 +222,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertEqual(restore_partition.call_args.kwargs["confirmation"], "ERASE /dev/vda")
         restore_disk.assert_not_called()
 
-    def test_clone_uses_server_authenticated_tls_socket_and_local_target_approval(self):
+    def test_clone_uses_plain_tcp_socket_and_local_target_approval(self):
         job = DeploymentJob.from_dict({
             "schema_version": 2, "job_id": JOB_ID, "operation": "clone",
             "image_id": None, "source_device": "/dev/sda", "target_type": "disk",
@@ -234,14 +234,14 @@ class ClientImageRuntimeTests(unittest.TestCase):
              patch("feclora.deployment.client_runtime.receive_remote_disk",
                    return_value=SimpleNamespace(byte_count=4096, readback_sha256="a" * 64)) as receive:
             result = execute_client_image_job(
-                job, FakeTLS(), self.approval,
+                job, FakeSocket(), self.approval,
                 server_identity="URI:feclora-server",
                                 repository="/repo",
             )
         self.assertTrue(result[0])
         self.assertIn("4096 bytes", result[1])
         receive.assert_called_once()
-        self.assertEqual(receive.call_args.args[0].__class__, FakeTLS)
+        self.assertEqual(receive.call_args.args[0].__class__, FakeSocket)
         self.assertEqual(receive.call_args.kwargs["target_path"], "/dev/vda")
         self.assertEqual(
             receive.call_args.kwargs["confirmation"],
@@ -261,7 +261,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
              patch("feclora.deployment.client_runtime.receive_remote_disk",
                    return_value=SimpleNamespace(byte_count=2048, readback_sha256="b" * 64)) as receive:
             result = execute_client_image_job(
-                job, FakeTLS(), approval,
+                job, FakeSocket(), approval,
                 server_identity="URI:feclora-server", repository="/repo",
             )
         self.assertTrue(result[0])
@@ -270,7 +270,7 @@ class ClientImageRuntimeTests(unittest.TestCase):
         self.assertEqual(receive.call_args.kwargs["confirmation"], "ERASE /dev/vda1")
 
     def test_restore_rejects_wrong_local_confirmation_before_network_read(self):
-        tls = FakeTLS()
+        tls = FakeSocket()
         wrong = LocalTargetApproval(
             "/dev/vda", "Virtual disk 1",
             "ERASE /dev/vdb",

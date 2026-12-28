@@ -1,7 +1,7 @@
 """Plain-TCP deployment control plane for an isolated deployment network.
 
-Clients validate the Server certificate. The Server associates each session
-with the MAC address reported by the Client and checks it against the active job.
+Clients report their MAC address when joining. The Server checks it against
+the active job and uses it for session identity and deduplication.
 This module coordinates readiness and job arming, unicast image/clone transfers,
 unicast image restore and remote clone orchestration. The Server opens
 physical sources read-only; Client runtimes own destination writes and

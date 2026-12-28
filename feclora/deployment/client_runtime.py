@@ -1,10 +1,10 @@
-"""Client-side image save/restore execution over Server-authenticated TLS.
+"""Client-side image save/restore execution over the deployment TCP connection.
 
-The caller must first complete the Server-authenticated TLS control handshake and obtain explicit
+The caller must first complete the plain-TCP deployment control handshake and obtain explicit
 local device authorization. The selected /dev path and typed confirmation stay
 inside this Client process; only a human-readable target description is sent
-to the Server. Image payloads are transferred over the same Server-authenticated TLS
-socket and verified before any restore write.
+to the Server. Image payloads are transferred over the same plain-TCP
+connection and verified before any restore write.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ class ClientImageRuntimeError(RuntimeError):
 
 def execute_client_image_job(
     job: DeploymentJob,
-    tls_socket: Any,
+    connection: Any,
     approval: LocalTargetApproval,
     *,
     server_identity: str,
@@ -46,7 +46,7 @@ def execute_client_image_job(
     pre_write_callback: Callable[[], None] | None = None,
     executables: dict[str, str | None] | None = None,
 ) -> tuple[bool, str]:
-    """Run one whole-disk image job over Server-authenticated TLS after local approval."""
+    """Run one whole-disk image job over the deployment TCP connection after local approval."""
     local_device_path = approval.device_path
     confirmation = approval.confirmation
     if not isinstance(local_device_path, str) or not local_device_path.startswith("/dev/"):
@@ -57,14 +57,14 @@ def execute_client_image_job(
         raise ClientImageRuntimeError(f"cannot inspect locally selected device: {exc}") from exc
     if not stat.S_ISBLK(info.st_mode):
         raise ClientImageRuntimeError("local device selection must resolve to a block device")
-    tls_socket.settimeout(TRANSFER_IDLE_TIMEOUT_SECONDS)
+    connection.settimeout(TRANSFER_IDLE_TIMEOUT_SECONDS)
     if job.operation == "clone":
         required = f"ERASE {local_device_path}"
         if confirmation != required:
             raise ClientImageRuntimeError(f"explicit local clone-target confirmation required: {required}")
         try:
             result = receive_remote_disk(
-                tls_socket,
+                connection,
                 target_path=local_device_path,
                 confirmation=confirmation,
                 progress_callback=progress_callback,
@@ -81,13 +81,13 @@ def execute_client_image_job(
         if confirmation != required:
             raise ClientImageRuntimeError(f"explicit local restore confirmation required: {required}")
         try:
-            offer = receive_control_message(tls_socket, expected_type="transfer_offer")
+            offer = receive_control_message(connection, expected_type="transfer_offer")
             if (set(offer) != {"type", "job_id", "image_id"}
                     or offer.get("job_id") != job.job_id
                     or offer.get("image_id") != job.image_id):
                 raise ClientImageRuntimeError("Server image offer is not bound to this armed job")
             manifest_path = receive_image_set(
-                tls_socket, repository, expected_image_id=job.image_id,
+                connection, repository, expected_image_id=job.image_id,
                 progress_callback=transfer_progress_callback,
             )
             execute_restore(
@@ -147,12 +147,12 @@ def execute_client_image_job(
                     executables=executables,
                 )
             manifest_path = os.path.join(os.fspath(repository), job.image_id + ".manifest.json")
-            send_control_message(tls_socket, {
+            send_control_message(connection, {
                 "type": "transfer_ready", "job_id": job.job_id,
                 "image_id": job.image_id,
             })
             send_image_set(
-                tls_socket, repository, manifest_path,
+                connection, repository, manifest_path,
                 expected_image_id=job.image_id,
                 progress_callback=transfer_progress_callback,
             )

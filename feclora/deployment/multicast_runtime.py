@@ -1,6 +1,6 @@
 """Job-scoped UDPcast restore runtime for multiple Clients.
 
-The Server-authenticated TLS control channel distributes the manifest and coordinates the job. UDPcast
+The plain-TCP deployment control channel distributes the manifest and coordinates the job. UDPcast
 carries artifact bytes to private
 Client staging files. Every artifact is verified against the manifest before
 the existing restore path may write to the locally selected disk.
@@ -95,7 +95,7 @@ def _write_private(path: str, payload: bytes) -> None:
 
 def execute_multicast_restore(
     job: DeploymentJob,
-    tls_socket: Any,
+    connection: Any,
     approval: LocalTargetApproval,
     *,
     repository: str | os.PathLike[str],
@@ -120,8 +120,8 @@ def execute_multicast_restore(
         raise MulticastDeploymentError(f"cannot inspect selected local block device: {exc}") from exc
     if not stat.S_ISBLK(device_info.st_mode):
         raise MulticastDeploymentError("selected restore target must resolve to a block device")
-    tls_socket.settimeout(120)
-    offer = receive_control_message(tls_socket, expected_type="transfer_offer")
+    connection.settimeout(120)
+    offer = receive_control_message(connection, expected_type="transfer_offer")
     expected_fields = {"type", "job_id", "image_id", "manifest_b64"}
     if (set(offer) != expected_fields or offer.get("job_id") != job.job_id
             or offer.get("image_id") != job.image_id):
