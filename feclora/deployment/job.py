@@ -90,7 +90,7 @@ class DeploymentJob:
     expected_clients: int | None
     start_deadline: str | None
     target_type: str = "disk"
-    schema_version: int = 1
+    schema_version: int = 2
     source_device: str | None = None
     repository_id: str | None = None
     target_bindings: tuple[tuple[str, str | None, str | None, str | None], ...] = ()
@@ -120,7 +120,7 @@ class DeploymentJob:
             raise JobValidationError("Job document must be a JSON object")
         unknown = set(payload) - _ALLOWED_FIELDS
         missing = _ALLOWED_FIELDS - set(payload) - {
-            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive", "coordinator_address", "coordinator_port"
+            "multicast_group", "multicast_port", "expected_clients", "start_deadline", "target_type" , "source_device", "repository_id", "target_bindings", "post_action", "boot_method", "confirm_destructive", "coordinator_address", "coordinator_port", "admission_mode", "max_clients", "max_duration_seconds"
         }
         if unknown:
             raise JobValidationError(f"Unknown job fields: {', '.join(sorted(unknown))}")
@@ -314,8 +314,10 @@ class DeploymentJob:
         policy = payload.get("start_policy")
         if not isinstance(policy, str) or policy not in {"manual", "expected_clients", "deadline", "automatic"}:
             raise JobValidationError("start_policy must be manual, expected_clients, deadline, or automatic")
-        if boot_method == "pxe" and policy != "automatic":
-            raise JobValidationError("PXE boot jobs must use automatic start_policy")
+        if boot_method == "pxe" and policy != ("automatic" if admission_mode == "unattended" else "manual"):
+            raise JobValidationError("PXE start_policy must match its interactive or unattended admission mode")
+        if boot_method == "pxe" and policy in {"expected_clients", "deadline"}:
+            raise JobValidationError("PXE admission uses max_clients and max_duration_seconds, not legacy start thresholds")
         if policy == "automatic":
             if (operation != "restore" or confirm_destructive is not True
                     or repository_id is None or (boot_method != "pxe" and not bindings)):
@@ -435,6 +437,9 @@ class DeploymentJob:
     def authorizes_client(self, mac_address: str) -> bool:
         """Check membership only; this is not cryptographic authentication."""
         if not isinstance(mac_address, str) or not _MAC_RE.fullmatch(mac_address):
+            return False
+        first_octet = int(mac_address.split(":", 1)[0], 16)
+        if first_octet & 1 or mac_address.lower() == "00:00:00:00:00:00":
             return False
         if self.boot_method == "pxe":
             return True
