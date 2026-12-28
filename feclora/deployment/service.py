@@ -1,6 +1,6 @@
 """Persistent, single-job Server deployment service for the GTK operator interface.
 
-The service reuses the established TLS control plane, coordinator, journal and
+The service reuses the plain TCP control plane, coordinator, journal and
 image-transfer engines. It never resumes an interrupted job after process loss.
 """
 from __future__ import annotations
@@ -29,7 +29,6 @@ from feclora.deployment.local_control import LocalControlServer
 from feclora.deployment.multicast_runtime import udpcast_config_for_job
 from feclora.deployment.runtime_config import load_server_runtime_config
 from feclora.network.firewall import PXEFirewall
-from feclora.network.remote_clone_protocol import create_tls_context
 from feclora.network.pxe_service import PXEServiceManager
 
 
@@ -309,14 +308,8 @@ class DeploymentService:
         else:
             self._base_firewall_ports = set()
             self._base_firewall_protocols = set()
-        context = create_tls_context(
-            "server", ca_file=self.config.ca_file,
-            server_certificate_file=self.config.certificate_file,
-            server_private_key_file=self.config.private_key_file,
-        )
         self.control = DeploymentControlServer(
-            self.coordinator, context,
-            local_identity=self.config.local_identity,
+            self.coordinator,
             firewall=self.firewall,
             interface=self.server_interface,
             progress_event_sink=self.journal,
@@ -680,7 +673,7 @@ class DeploymentService:
                 self.ipc.stop()
                 # A service stop must never tear down an control session
                 # while the worker may be writing a target disk. Let the active
-                # engine reach its own terminal state before closing TLS sessions.
+                # engine reach its own terminal state before closing TCP sessions.
                 if self._worker is not None and self._worker.is_alive():
                     self._worker.join()
             finally:
