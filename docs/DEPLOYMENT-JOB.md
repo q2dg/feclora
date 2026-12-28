@@ -1,172 +1,73 @@
-# Deployment job contract (schema version 1)
+# DeploymentJob schema v2
 
-Server and Client modes share a validated JSON deployment-job document. The
-job is a declarative description sent over the plain TCP deployment control channel.
-The channel is not encrypted or authenticated. The job is not a credential, Client
-identity, target-device path or authorization to write. The Server associates
-each session with the MAC address reported by the Client and checks it against
-the active job's selected MAC list. Each Client performs local
-device checks, and the Server operator explicitly ARMs the complete READY set.
+A `DeploymentJob` is the canonical declarative contract shared by the Server,
+Clients, answer-file workflow and deployment journal. Schema v2 rejects
+schema-v1 documents; operators must regenerate or explicitly review and
+re-export old jobs rather than silently reinterpret them.
 
-**Optional encryption:** when the operator enables age encryption for a save operation, the passphrase is entered once at the coordinator and delivered transiently to each admitted Client over the plain TCP control connection; it is not encrypted in transit and receipt is acknowledged before START. When encryption is disabled, no passphrase is required or transmitted. The phrase is never part of this job document, answer JSON, PXE HTTP response or deployment journal. PXE answer delivery remains deliberately HTTP-only and carries no secret. See [Image encryption](IMAGE-ENCRYPTION.md).
+## ISO and manually selected Clients
 
-## Example: multi-Client restore with stable target bindings
+Non-PXE jobs retain explicit cohort selection:
 
-~~~json
-{
-  "schema_version": 1,
-  "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-  "operation": "restore",
-  "image_id": "golden-image-2026",
-  "target_type": "disk",
-  "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
-  "target_bindings": {
-    "52:54:00:12:34:56": {
-      "wwn": "0x5000cca123456789",
-      "serial": "TARGET-001"
-    },
-    "52:54:00:12:34:57": {
-      "wwn": null,
-      "serial": "TARGET-002"
-    }
-  },
-  "network_interface": "enp1s0",
-  "transport": "unicast",
-  "start_policy": "manual",
-  "expected_clients": null,
-  "start_deadline": null
-}
-~~~
+- `authorized_clients` is a list of unique unicast MAC addresses selected for
+  the job. It is an operational selector, not cryptographic authentication.
+- `target_bindings` may bind each selected Client to a stable WWN/serial
+  identity (and PARTUUID for partition jobs). It is used for explicitly
+  preselected non-PXE destinations.
+- `start_policy` supports manual, expected-client and deadline policies.
+- A Live ISO boot remains interactive. DHCP option 224 is not interpreted as
+  an instruction to start a restore. An operator must explicitly select an
+  answer file or create/join a job.
 
-## Field rules
+## PXE admission
 
-- `schema_version`: exactly `1`.
-- `job_id`: canonical UUID identifying one deployment attempt.
-- `operation`: `save`, `restore` or `clone`. Clone is a direct physical
-  Server-to-Client block stream. It supports unicast disk/partition fan-out
-  without an intermediate image artifact.
-- `image_id`: simple repository identifier for save/restore; clone jobs must
-  set it to null.
-- `target_type`: `disk`, `partition` or `logical_volume`. Logical-volume
-  targets are supported for save and restore. Save supports whole disks and
-  logical volumes; clone supports whole disks or partitions over unicast. A
-  Client (interactive or persistent GTK mode) selects its own local destination device
-  locally; the job never carries a Client device path.
-  Raw LUKS2 container images use the same `partition` target type: unicast Clients dispatch them to the partition restore engine, which
-  validates encrypted-container provenance and the included header UUID,
-  writes raw ciphertext/header/keyslot bytes, verifies read-back and the
-  resulting LUKS2 JSON metadata, and leaves the mapping closed. The Client
-  must have `cryptsetup`; age-encrypted artifacts require the operation's secret phrase, delivered to the Client through a protected transient channel or entered locally. The phrase is never stored in the DeploymentJob control document. The persistent service
-  and GTK API independently validate the selected LV against healthy local
-  LVM topology before reporting READY.
-- `authorized_clients`: non-empty allowlist of unique unicast MAC addresses.
-  MAC is the operational identifier used to select and track each Client in the job.
-- `target_bindings`: optional per-Client stable destination map keyed by
-  selected Client MAC. For `start_policy: automatic`, it is mandatory and
-  must bind every authorized Client. Whole-disk values contain `wwn` and
-  `serial` (at least one required); partition values additionally contain
-  `partuuid`, and require the parent disk WWN and/or serial. PARTUUID is the
-  partition-table identifier, not the filesystem UUID. The Client resolves
-  exactly one existing partition under exactly one matching parent disk,
-  checks it before READY, and repeats the identity check immediately before
-  writing. A missing/duplicate PARTUUID, mismatched parent, or changed target
-  fails closed. These identifiers reduce accidental mis-targeting; they are
-  not cryptographic device attestation and may be spoofable. The Remote Jobs
-  visual Server form accepts one entry per Client as
-  `MAC=WWN|SERIAL|PARTUUID` separated by semicolons; leave PARTUUID empty
-  for whole-disk targets. On each Live Client, the Client page provides a
-  local target-binding helper: select disk or partition, choose from the
-  current local inventory, and generate the MAC/WWN/serial/PARTUUID binding.
-  Copy that value into the Server form for the corresponding Client. The
-  helper re-reads inventory through the privileged API when generating the
-  binding, so a stale GUI selection fails closed. No /dev path is stored in
-  the job. The Server cannot remotely browse Client storage inventories
-  before a job session exists; bindings are therefore collected locally on
-  each Client rather than inferred from the Server's own disks.
-- `network_interface`: explicit Linux interface name for ISO/USB workflows;
-  `auto` is reserved for PXE-booted Live clients that already have DHCP networking.
-- `transport`: `unicast` or `multicast`. Multicast is restore-only and requires at least two authorized Clients. Its administratively scoped group (`239.0.0.0/8`) and even UDPcast portbase are generated by the form from the job UUID; operators do not enter either value. Unicast remains the default. UDPcast is not a client-authentication or encryption mechanism.
-- `start_policy`: `manual`, `expected_clients`, `deadline` or `automatic`; the
-  threshold/deadline policies require exactly one matching parameter.
-  `automatic` is used for unattended disk or partition restore answer files
-  with explicit destructive confirmation, a managed repository and a stable
-  target binding for every authorized Client.
-  Every authorized Client must reach READY before the Server automatically
-  starts the job; no operator ARM action is expected.
-- `post_action`: optional `none`, `reboot` or `poweroff` (default `none`);
-  only valid for restore and clone. The Client requests the selected fixed
-  `systemctl` action only after its own successful write/read-back verification
-  and after sending its terminal result to the Server. A failed or interrupted
-  Client never reboots or powers off.
-- `source_device`: normalized Server-local /dev path, required only for
-  direct clone jobs. It identifies the source, never a Client destination.
-- `repository_id`: optional managed repository identifier for restore jobs;
-  it is not a filesystem path.
+PXE jobs use dynamic admission. Their document must contain:
 
-Unknown fields and unsupported schema versions are rejected. Older schema-v1
-jobs without optional fields remain readable.
+- `boot_method: "pxe"`
+- `admission_mode: "interactive"` or `"unattended"`
+- `authorized_clients: []`
+- no `target_bindings`
+- `max_clients`, `max_duration_seconds`, or both. Values are bounded to
+  1–4096 Clients and 1–604800 seconds.
+- `network_interface: "auto"`, a managed `repository_id`, and explicit
+  `confirm_destructive: true`.
 
-## Safety boundary
+Interactive mode uses `start_policy: "manual"`; unattended mode uses
+`start_policy: "automatic"`. The PXE HTTP admission service starts inactive.
+The DeploymentService opens the job-scoped admission window when the validated
+job starts and closes it when either configured limit is reached. If both are
+set, the first reached closes admission. Clients already present in the
+admission ledger remain valid and may finish connecting; new MACs are rejected.
+MACs are used only for operational identity, deduplication and reporting, not
+as credentials or an allowlist.
 
-The schema never contains a Client destination /dev path, shell command,
-arbitrary executable, password or private key. A stable WWN/serial binding is
-not a path and cannot be used to bypass local inventory or safety checks.
-Without a binding, the established interactive Client target-selection path
-remains in effect.
+Unattended PXE restore supports whole disks only. The shared answer carries
+`source_size_bytes` and `logical_sector_size` from the selected image
+manifest. Each Client inventories its own disks and accepts exactly one
+compatible internal disk. A disk is not treated as internal merely because
+`RM=0`: the current conservative classifier also checks hotplug and known
+internal transport metadata. Zero or multiple candidates, unknown transport,
+or missing stable WWN/serial identity fail closed. The selected identity is
+rechecked immediately before the first write. There is no per-MAC destination
+binding.
 
-A logical-volume restore is preflighted against the Client local LVM inventory
-and must target an existing active, unmounted linear or thin LV. The restore
-engine re-collects inventory immediately before writing. It never creates,
-resizes, activates or otherwise changes PV/VG/LV metadata. RAID, striped,
-cache, snapshot and unknown layouts are rejected.
+## Transport and trust boundary
 
-A parsed job does not authenticate a peer or start a write. Production control
-traffic uses plain TCP on the isolated deployment network. The Server associates each session with the MAC address reported by the
-Client and checks it against the active job's selected MAC list.
-The Client checks its own selected target and reports READY only after local
-preflight and typed confirmation. The Server requires the complete authorized READY set and a separate explicit
-ARM action for interactive jobs before it sends START. The narrowly scoped
-`automatic` answer-file policy is the exception: it requires every authorized
-Client READY and explicit destructive opt-in in the validated job, then starts
-the existing plain TCP control workflow without a manual ARM.
+PXE boot assets and answer files use HTTP. Deployment control and unicast
+payloads use plain TCP; multicast image payloads use UDPcast. Feclora does not
+use TLS, certificates or a private CA. The deployment VLAN must be isolated
+and trusted: HTTP and TCP traffic is neither encrypted nor authenticated, and
+reported MAC addresses can be spoofed.
 
-The shared answer-file workflow uses the same plain TCP
-control plane and persistent deployment runtime as interactive Remote jobs.
-One schema-v1 JSON document is published once and consumed identically by every
-Client; each Client selects its own stable target binding by its local MAC.
-Disk targets bind WWN/serial; partition targets bind the parent disk identity
-plus PARTUUID. The Client resolves only an existing partition and revalidates
-both parent and partition immediately before writing. The answer is served
-through Caddy over the existing HTTP service, without per-Client answer
-variants or credentials. Both target types use the shared disk/partition
-restore dispatcher and post-write verification.
-Other repository providers, replay/expiry controls and GTK result reconciliation
-remain software backlog; physical/network acceptance is optional. Do not infer authorization from PXE boot,
-a DHCP lease, a URL or a job UUID.
+The answer contains no image passphrase. Optional age passphrases are sent
+separately over the same plain TCP control connection and are not encrypted
+in transit.
 
-## Managed remote image repository
+## Validation
 
-A restore job may include the optional `repository_id` field. It is a simple
-managed-repository identifier, never a filesystem path. Job creation resolves
-it through the root-owned repository registry and requires the corresponding
-mount to be active and verified before reading the image manifest. Persistent
-Server startup resolves the same ID again and verifies the image trust policy
-before accepting the job. The selected mount must remain available for the
-lifetime of the restore.
-
-The GTK Remote Jobs editor is organized as a three-stage wizard: (1) operation,
-target type and image/source; (2) authorized Clients, stable per-Client
-target bindings and start/network policy; (3) a review of the resolved job,
-per-Client target identity or interactive local selection, destructive-write
-warning and explicit confirmation. Moving between stages only changes the
-visible form section; it does not create, publish or arm a job. The final
-"Save definition" action still passes the assembled document through the
-privileged API and the shared schema validator. The advanced JSON editor and
-import workflow remain available for exact schema-level work. The Server does
-not invent remote inventory: operators generate stable bindings on each Live
-Client using its local inventory helper and paste them into stage 2.
-
-GTK's remote restore workflow exposes mounted, verified repositories.
-All restore jobs use the same selected repository and authenticated unicast transport. Save
-and direct clone jobs do not accept `repository_id`; Client captures continue
-to use the Server's configured repository.
+Unknown fields, duplicate JSON keys, invalid MAC addresses, incompatible
+start policies, missing admission limits and unsupported schema versions are
+rejected. The Server validates the answer and repository manifest before
+publishing or starting the job. The Client validates the shared contract and
+image integrity before writing. A successful schema validation is not a
+substitute for isolated-network, hardware or destructive-operation acceptance.
