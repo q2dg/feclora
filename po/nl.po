@@ -3672,3 +3672,24 @@ msgstr "PXE target or network selection is no longer valid."
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
+
+msgid "local_repo_mount_device"
+msgstr "Lokale partitie om te koppelen"
+
+msgid "local_repo_mount"
+msgstr "Geselecteerde partitie koppelen"
+
+msgid "local_repo_unmount"
+msgstr "Geselecteerde repository ontkoppelen"
+
+msgid "local_repo_no_devices"
+msgstr "Geen niet-aangekoppelde ondersteunde partities"
+
+msgid "local_repo_select_device"
+msgstr "Selecteer eerst een niet-aangekoppelde ondersteunde partitie."
+
+msgid "local_repo_select_repository"
+msgstr "Selecteer eerst een aangekoppelde lokale repository."
+
+msgid "local_repo_managed_only"
+msgstr "Hier kunnen alleen door Feclora beheerde koppelingen worden ontkoppeld."

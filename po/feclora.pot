@@ -3666,3 +3666,24 @@ msgstr ""
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr ""
+
+msgid "local_repo_mount_device"
+msgstr ""
+
+msgid "local_repo_mount"
+msgstr ""
+
+msgid "local_repo_unmount"
+msgstr ""
+
+msgid "local_repo_no_devices"
+msgstr ""
+
+msgid "local_repo_select_device"
+msgstr ""
+
+msgid "local_repo_select_repository"
+msgstr ""
+
+msgid "local_repo_managed_only"
+msgstr ""

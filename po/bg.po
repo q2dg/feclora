@@ -3672,3 +3672,24 @@ msgstr "PXE target or network selection is no longer valid."
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
+
+msgid "local_repo_mount_device"
+msgstr "Локален дял за монтиране"
+
+msgid "local_repo_mount"
+msgstr "Монтиране на избрания дял"
+
+msgid "local_repo_unmount"
+msgstr "Демонтиране на избраното хранилище"
+
+msgid "local_repo_no_devices"
+msgstr "Няма немонтирани поддържани дялове"
+
+msgid "local_repo_select_device"
+msgstr "Първо изберете немонтиран поддържан дял."
+
+msgid "local_repo_select_repository"
+msgstr "Първо изберете монтирано локално хранилище."
+
+msgid "local_repo_managed_only"
+msgstr "Тук могат да се демонтират само монтирания, управлявани от Feclora."

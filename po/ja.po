@@ -3672,3 +3672,24 @@ msgstr "PXE target or network selection is no longer valid."
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
+
+msgid "local_repo_mount_device"
+msgstr "マウントするローカルパーティション"
+
+msgid "local_repo_mount"
+msgstr "選択したパーティションをマウント"
+
+msgid "local_repo_unmount"
+msgstr "選択したリポジトリをアンマウント"
+
+msgid "local_repo_no_devices"
+msgstr "未マウントの対応パーティションはありません"
+
+msgid "local_repo_select_device"
+msgstr "先に未マウントの対応パーティションを選択してください。"
+
+msgid "local_repo_select_repository"
+msgstr "先にマウント済みのローカルリポジトリを選択してください。"
+
+msgid "local_repo_managed_only"
+msgstr "ここでアンマウントできるのは Feclora 管理下のマウントのみです。"

@@ -3672,3 +3672,24 @@ msgstr "PXE target or network selection is no longer valid."
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
+
+msgid "local_repo_mount_device"
+msgstr "Τοπικό διαμέρισμα για προσάρτηση"
+
+msgid "local_repo_mount"
+msgstr "Προσάρτηση επιλεγμένου διαμερίσματος"
+
+msgid "local_repo_unmount"
+msgstr "Αποπροσάρτηση επιλεγμένου αποθετηρίου"
+
+msgid "local_repo_no_devices"
+msgstr "Δεν υπάρχουν μη προσαρτημένα υποστηριζόμενα διαμερίσματα"
+
+msgid "local_repo_select_device"
+msgstr "Επιλέξτε πρώτα ένα μη προσαρτημένο υποστηριζόμενο διαμέρισμα."
+
+msgid "local_repo_select_repository"
+msgstr "Επιλέξτε πρώτα ένα προσαρτημένο τοπικό αποθετήριο."
+
+msgid "local_repo_managed_only"
+msgstr "Εδώ αποπροσαρτώνται μόνο προσαρτήσεις που διαχειρίζεται το Feclora."

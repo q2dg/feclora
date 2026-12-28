@@ -3672,3 +3672,24 @@ msgstr "PXE target or network selection is no longer valid."
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
+
+msgid "local_repo_mount_device"
+msgstr "Místní oddíl k připojení"
+
+msgid "local_repo_mount"
+msgstr "Připojit vybraný oddíl"
+
+msgid "local_repo_unmount"
+msgstr "Odpojit vybrané úložiště"
+
+msgid "local_repo_no_devices"
+msgstr "Žádné nepřipojené podporované oddíly"
+
+msgid "local_repo_select_device"
+msgstr "Nejprve vyberte nepřipojený podporovaný oddíl."
+
+msgid "local_repo_select_repository"
+msgstr "Nejprve vyberte připojené místní úložiště."
+
+msgid "local_repo_managed_only"
+msgstr "Zde lze odpojit pouze připojení spravovaná aplikací Feclora."

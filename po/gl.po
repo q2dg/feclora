@@ -3672,3 +3672,24 @@ msgstr "PXE target or network selection is no longer valid."
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
+
+msgid "local_repo_mount_device"
+msgstr "Partición local que montar"
+
+msgid "local_repo_mount"
+msgstr "Montar partición seleccionada"
+
+msgid "local_repo_unmount"
+msgstr "Desmontar repositorio seleccionado"
+
+msgid "local_repo_no_devices"
+msgstr "Non hai particións compatibles sen montar"
+
+msgid "local_repo_select_device"
+msgstr "Selecciona primeiro unha partición compatible sen montar."
+
+msgid "local_repo_select_repository"
+msgstr "Selecciona primeiro un repositorio local montado."
+
+msgid "local_repo_managed_only"
+msgstr "Aquí só se poden desmontar montaxes xestionadas por Feclora."

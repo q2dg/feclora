@@ -3672,3 +3672,24 @@ msgstr "PXE target or network selection is no longer valid."
 #. English source: PXE Client session: {phase}. Waiting for the Server operator to arm the job.
 msgid "pxe_client_session_phase"
 msgstr "PXE Client session: {phase}. Waiting for the Server operator to arm the job."
+
+msgid "local_repo_mount_device"
+msgstr "要挂载的本地分区"
+
+msgid "local_repo_mount"
+msgstr "挂载所选分区"
+
+msgid "local_repo_unmount"
+msgstr "卸载所选存储库"
+
+msgid "local_repo_no_devices"
+msgstr "没有未挂载的受支持分区"
+
+msgid "local_repo_select_device"
+msgstr "请先选择一个未挂载的受支持分区。"
+
+msgid "local_repo_select_repository"
+msgstr "请先选择一个已挂载的本地存储库。"
+
+msgid "local_repo_managed_only"
+msgstr "这里只能卸载由 Feclora 管理的挂载。"
