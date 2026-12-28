@@ -39,14 +39,14 @@ def build_job_definition(
     target_bindings: str = "",
     job_id: str | None = None,
 ) -> dict[str, Any]:
-    """Build and validate a canonical schema-v1 job from operator form values.
+    """Build and validate a canonical schema-v2 job from operator form values.
 
     This is configuration validation, not authorization. The privileged API and
     Server still perform their own identity, readiness and destructive checks.
     """
     clients = [value.strip().lower() for value in authorized_clients.split(",") if value.strip()]
     payload: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "job_id": job_id or str(uuid4()),
         "operation": operation,
         "image_id": None if operation == "clone" else image_id.strip(),
