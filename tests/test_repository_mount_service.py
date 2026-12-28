@@ -14,6 +14,8 @@ class RepositoryMountServiceTests(unittest.TestCase):
         self.assertIsNone(mount_command_timeout("sshfs"))
         self.assertEqual(mount_command_timeout("nfs"), 60)
         self.assertEqual(mount_command_timeout("smb"), 60)
+        self.assertEqual(mount_command_timeout("webdav"), 60)
+        self.assertEqual(mount_command_timeout("webdavs"), 60)
     def test_sshfs_uses_private_systemd_credential_and_stays_foreground(self):
         encrypted = "/etc/credstore.encrypted/feclora/feclora-nas-ssh-key.cred"
         repo = RemoteRepository(
@@ -62,6 +64,28 @@ class RepositoryMountServiceTests(unittest.TestCase):
         )
         self.assertIn("credentials=/run/credentials/unit/feclora-nas-smb", argv[4])
         self.assertNotIn(encrypted, " ".join(argv))
+
+    def test_webdav_secrets_path_is_replaced_by_systemd_credential(self):
+        encrypted = "/etc/credstore.encrypted/feclora/feclora-webdav.cred"
+        for provider, scheme in (("webdav", "http"), ("webdavs", "https")):
+            with self.subTest(provider=provider):
+                repo = RemoteRepository(
+                    provider=provider, host="dav.example.net", remote_path="/images",
+                    mountpoint="/var/lib/feclora/repositories/dav", username="backup",
+                    credential_file=encrypted, identity_file=None,
+                    known_hosts_file=None, port=None, read_only=True,
+                )
+                argv = build_mount_argv(
+                    repo, [("feclora-webdav", encrypted)], "/run/credentials/feclora-repository-dav.service",
+                )
+                joined = " ".join(argv)
+                self.assertIn(f"{scheme}://dav.example.net/images", argv)
+                self.assertIn(
+                    "secrets=/run/credentials/feclora-repository-dav.service/feclora-webdav",
+                    joined,
+                )
+                self.assertNotIn(encrypted, joined)
+                self.assertNotIn("password=", joined)
 
     def test_unmount_stops_service_owned_fuse_mount(self):
         with tempfile.TemporaryDirectory() as temporary:
