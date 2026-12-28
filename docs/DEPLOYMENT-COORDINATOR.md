@@ -1,34 +1,23 @@
 # Deployment coordinator
 
-`feclora.deployment.coordinator.DeploymentCoordinator` is the in-process
-state machine used by the persistent Server deployment service and its
-plain TCP control protocol.
+The Server coordinates a shared `DeploymentJob` and tracks Client sessions by
+reported MAC address. A MAC is an operational identifier for deduplication,
+status and audit; it is not a credential and is not used as a pre-authorized
+client allowlist for PXE.
 
-## Lifecycle
+For PXE jobs, the coordinator opens a job-scoped admission window. The
+operator's configured client cap, timeout, or both close admission; if both
+are configured, whichever is reached first wins. A closed window rejects new
+Clients but does not invalidate Clients already recorded in the admission
+ledger. Unattended mode starts after the window closes and at least one Client
+is READY. Interactive mode remains subject to explicit operator ARM.
 
-- Job: `created -> armed -> running -> completed|failed`; cancellation is
-  terminal.
-- Client: `connected -> ready -> running -> succeeded|failed`, or
-  `connected|ready|running -> disconnected`.
-- New clients cannot join after the job is armed.
-- A client must be in the job's MAC allowlist and the caller must report that
-  its control channel has already authenticated it.
-- Manual start requires at least one ready client and an explicit `arm()`.
-- Expected-client start requires the configured number of ready clients.
-- Deadline start requires at least one ready client and the UTC deadline to
-  have elapsed; the operator still explicitly calls `arm()`.
-- Per-client results determine the final job result. A failed or disconnected
-  client prevents the job from being reported as fully successful.
+The Server validates each Client's control connection against the PXE
+admission ledger before registration. The ledger and MAC address do not
+provide cryptographic authentication. Deployment control and unicast data use
+plain TCP; multicast payloads use UDPcast. Run only on an isolated, trusted
+deployment network.
 
-## Security and scope
-
-The coordinator does not authenticate Clients. It associates each connected
-session with the MAC address reported in the job handshake. The TCP connection is not authenticated or encrypted.
-the Server to the Client; it does not establish the Client's identity.
-
-The coordinator is thread-safe and keeps the active state in memory. When
-configured with the deployment journal as its event sink, transitions are
-persisted for operator review and restart reconciliation; live sessions and
-active I/O are not resumed after a process restart. The coordinator itself
-does not open sockets, start PXE/DHCP/TFTP, send network payloads, mount repositories
-or invoke storage utilities. It does not trigger disk writes.
+The coordinator does not resume a live session or storage operation after a
+process crash. Operators must inspect affected devices and reconcile the
+interrupted journal before creating another job.
