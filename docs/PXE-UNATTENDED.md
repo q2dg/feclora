@@ -50,6 +50,24 @@ The same JSON is published once and used by every admitted Client. It is data,
 not shell code. A generic ISO/USB boot does not auto-discover it from DHCP;
 the operator must explicitly select an answer file in the Restore workflow.
 
+## Automatic answer discovery at PXE startup
+
+Before enabling DHCP, the coordinator scans configured managed filesystem
+repositories (WebDAV(S), SSHFS, NFS and SMB/CIFS) and S3 repositories for
+matching image manifests and sibling answer sidecars. It validates the sidecar
+against the exact manifest SHA-256, checks the repository and image identity,
+and publishes the resulting shared answer through the coordinator's Caddy
+endpoint. Clients never scan repositories or receive repository credentials.
+
+Discovery is intentionally conservative: exactly one valid sidecar candidate
+across all configured repositories is required. No candidate or more than one
+candidate leaves the PXE boot in ordinary interactive Live mode. An incomplete
+repository scan or an invalid sidecar aborts PXE startup before DHCP is
+enabled, rather than silently selecting a partial or untrusted result. The
+operator can instead configure one credential-free HTTP(S) manifest URL in
+the PXE Server profile, or explicitly publish a sidecar from a selected
+repository.
+
 ## Automatic target selection
 
 Unattended PXE restore selects a whole disk locally on each Client. The Client
