@@ -1344,12 +1344,14 @@ class APITests(unittest.TestCase):
              ]), \
              patch("feclora.deployment.control.inspect_deployment_job", return_value=job) as inspect:
             result = dispatch({"action": "inspect_remote_job", "params": {
-                "host": "", "job_id": job_id,
+                "host": "", "job_id": job_id, "port": 9555,
                 "network_interface": "enp1s0", "source_address": "192.0.2.20",
             }})
         self.assertEqual(result["job"]["job_id"], job_id)
         self.assertEqual(result["host"], "192.0.2.10")
         self.assertEqual(inspect.call_args.args[0], "192.0.2.10")
+        self.assertEqual(inspect.call_args.args[1], 9555)
+        self.assertEqual(result["port"], 9555)
         self.assertEqual(inspect.call_args.kwargs["mac_address"], config.mac_address)
         self.assertEqual(inspect.call_args.kwargs["source_address"], "192.0.2.20")
         self.assertEqual(inspect.call_args.kwargs["network_interface"], "enp1s0")
