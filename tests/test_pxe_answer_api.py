@@ -40,7 +40,7 @@ class PXEAnswerAPITests(unittest.TestCase):
 
     def test_remote_deployment_job_import_validates_and_normalizes_schema(self):
         job = {
-            "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
@@ -62,7 +62,7 @@ class PXEAnswerAPITests(unittest.TestCase):
 
     def test_local_deployment_job_upload_uses_the_same_validated_import_path(self):
         job = {
-            "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "eno1", "transport": "unicast",
@@ -86,7 +86,7 @@ class PXEAnswerAPITests(unittest.TestCase):
     def test_shared_deployment_job_is_accepted_by_the_pxe_validator(self):
         from feclora.network.pxe_answer import parse_pxe_answer
         job = {
-            "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "auto", "transport": "unicast",
@@ -108,7 +108,7 @@ class PXEAnswerAPITests(unittest.TestCase):
         from feclora.deployment.journal import DeploymentJournal
 
         payload = {
-            "schema_version": 1, "job_id": self.JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": self.JOB_ID, "operation": "restore",
             "image_id": "fedora", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": "unicast",
