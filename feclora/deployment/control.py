@@ -607,7 +607,7 @@ class DeploymentControlServer:
             with self._lock:
                 failed_sessions = tuple(self._sessions.items())
                 self._sessions.clear()
-                self._client_multicast_capability.clear()
+                getattr(self, "_client_multicast_capability", {}).clear()
             for failed_mac, failed_socket in failed_sessions:
                 try:
                     self.coordinator.disconnect_client(
@@ -1409,7 +1409,7 @@ class DeploymentControlServer:
         with self._lock:
             sessions = tuple(self._sessions.items())
             self._sessions.clear()
-            self._client_multicast_capability.clear()
+            getattr(self, "_client_multicast_capability", {}).clear()
             self._target_devices.clear()
         for mac, connection in sessions:
             try:
