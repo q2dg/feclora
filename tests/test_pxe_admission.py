@@ -215,7 +215,7 @@ class PXEAdmissionTests(unittest.TestCase):
                     "target": "/dev/sda",
                     "image_id": "fedora-workstation",
                 }
-                with self.assertRaisesRegex(PXEAdmissionError, "invalid schema or boot method|not authorized"):
+                with self.assertRaisesRegex(PXEAdmissionError, "invalid dynamic-admission schema or boot method"):
                     admission.record_report(job_id, mac, event)
 
     def test_report_journal_enforces_monotonic_progress_and_terminal_state(self):
