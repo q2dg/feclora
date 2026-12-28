@@ -1571,5 +1571,53 @@ class InteractivePxeSocketIntegrationTests(unittest.TestCase):
             client.join(5)
 
 
+    def test_interactive_pxe_missing_local_approval_never_reaches_ready(self):
+        job = DeploymentJob.from_dict({
+            "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
+            "image_id": "golden-image", "target_type": "disk",
+            "authorized_clients": [], "network_interface": "auto",
+            "transport": "unicast", "start_policy": "manual",
+            "repository_id": "primary", "confirm_destructive": True,
+            "boot_method": "pxe", "admission_mode": "interactive",
+            "max_clients": 4, "max_duration_seconds": 120,
+            "source_size_bytes": None, "logical_sector_size": None,
+        })
+        coordinator = DeploymentCoordinator(job)
+        coordinator.set_admitted_client_count(1)
+        coordinator.close_admission()
+        server = DeploymentControlServer(
+            coordinator, pxe_admission_check=lambda mac: mac == MAC,
+        )
+        host, port = server.start("127.0.0.1", 0)
+        errors = []
+
+        def run_client():
+            try:
+                join_deployment(
+                    host, port, mac_address=MAC, job_id=JOB_ID,
+                    prepare_local_target=lambda _job: None,
+                    execute_job=lambda *_args: (True, "must not execute"),
+                    timeout=5,
+                )
+            except Exception as exc:
+                errors.append(exc)
+
+        client = threading.Thread(target=run_client, daemon=True)
+        try:
+            client.start()
+            client.join(5)
+            self.assertFalse(client.is_alive(), "client did not reject missing local approval")
+            self.assertEqual(len(errors), 1)
+            self.assertIsInstance(errors[0], DeploymentControlError)
+            self.assertIn("LocalTargetApproval", str(errors[0]))
+            self.assertFalse(any(
+                record.state is ClientState.READY for record in coordinator.clients()
+            ))
+            self.assertEqual(coordinator.state, JobState.CREATED)
+        finally:
+            server.stop()
+            client.join(5)
+
+
 if __name__ == "__main__":
     unittest.main()
