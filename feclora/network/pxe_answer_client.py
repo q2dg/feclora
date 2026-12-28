@@ -507,7 +507,7 @@ def execute_live_pxe_restore(
             raise PXEAnswerClientError("PXE answer requires a matching whole-disk image manifest")
         source_geometry = {
             "type": "disk",
-            "path": None,
+            "path": "/dev/feclora-image-source",
             "size_bytes": manifest.source_size_bytes,
             "logical_sector_size": manifest.logical_sector_size,
             "mountpoints": [],
