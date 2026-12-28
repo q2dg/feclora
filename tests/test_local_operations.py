@@ -9,6 +9,33 @@ from feclora.storage.local_operations import (
 )
 
 class LocalOperationStoreTests(unittest.TestCase):
+    def test_partition_extraction_accepts_http_manifest_url_with_destination_repository(self):
+        validated = validate_definition({
+            "schema_version": 1,
+            "operation_id": "00000000-0000-4000-8000-000000000077",
+            "action": "extract_partition_image",
+            "params": {
+                "image_id": "disk-image", "selector": "PARTUUID=abc",
+                "image_url": "https://images.example.test/disk-image.manifest.json",
+                "repository_id": "archive",
+            },
+        })
+        self.assertEqual(
+            validated["params"]["image_url"],
+            "https://images.example.test/disk-image.manifest.json",
+        )
+        with self.assertRaises(LocalOperationError):
+            validate_definition({
+                "schema_version": 1,
+                "operation_id": "00000000-0000-4000-8000-000000000078",
+                "action": "extract_partition_image",
+                "params": {
+                    "image_id": "disk-image", "selector": "PARTUUID=abc",
+                    "image_url": "file:///etc/passwd", "repository_id": "archive",
+                },
+            })
+
+
     def test_submit_persists_definition_and_queued_event(self):
         with tempfile.TemporaryDirectory() as root:
             store = LocalOperationStore(os.path.join(root, "jobs"))
