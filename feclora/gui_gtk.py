@@ -716,6 +716,21 @@ class FecloraGTK:
             self.capture_repository = Gtk.DropDown.new_from_strings([self.tr("cap_loading_repositories")])
             self.capture_repository.connect("notify::selected", self._capture_repository_changed)
             self.capture_repository_label = capture_row(source_group, self.tr("cap_image_repository"), self.capture_repository)
+            self.capture_local_device = Gtk.DropDown.new_from_strings(["No unmounted supported partitions"])
+            capture_row(source_group, "Local partition to mount", self.capture_local_device)
+            capture_local_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            self.capture_mount_local = Gtk.Button(label="Mount selected partition")
+            self.capture_unmount_local = Gtk.Button(label="Unmount selected repository")
+            capture_local_actions.append(self.capture_mount_local)
+            capture_local_actions.append(self.capture_unmount_local)
+            source_group.add(capture_local_actions)
+            self.capture_mount_local.connect("clicked", self._mount_selected_capture_repository)
+            self.capture_unmount_local.connect("clicked", self._unmount_selected_capture_repository)
+            self.api.submit(
+                "inventory", on_success=self._populate_capture_mountable_devices,
+                on_error=lambda error: self.capture_status.set_text("Device refresh failed: " + str(error))
+                if hasattr(self, "capture_status") else None,
+            )
 
             confirmation_group = capture_group(self.tr("cap_confirmation_generation"), self.tr("cap_confirmation_hint"))
             self.capture_review_summary = Gtk.Label(label="", xalign=0)
@@ -3739,6 +3754,58 @@ class FecloraGTK:
             (i for i, item in enumerate(images) if item.get("image_id") == previous_id), 0
         )
         self.capture_image_select.set_selected(selected_index)
+
+    def _populate_capture_mountable_devices(self, inventory: dict[str, Any]) -> None:
+        self.capture_mountable_devices = [
+            item for item in self._flatten_devices(inventory.get("devices"))
+            if item.get("type") == "part" and item.get("path") and item.get("uuid")
+            and item.get("filesystem") in {"ext2", "ext3", "ext4", "xfs", "btrfs", "f2fs"}
+            and not item.get("mountpoints")
+        ]
+        labels = [
+            f'{item.get("path")} · {item.get("filesystem")} · {item.get("size", "")}'
+            for item in self.capture_mountable_devices
+        ]
+        self.capture_local_device.set_model(Gtk.StringList.new(labels or ["No unmounted supported partitions"]))
+        self.capture_local_device.set_selected(0)
+
+    def _mount_selected_capture_repository(self, _button: Gtk.Button) -> None:
+        devices = getattr(self, "capture_mountable_devices", [])
+        index = self.capture_local_device.get_selected()
+        if index >= len(devices):
+            self.capture_wizard_status.set_text("Select an unmounted supported partition first.")
+            return
+        self.api.submit(
+            "mount_local_repository", {"device": devices[index].get("path")},
+            on_success=lambda _result: self._refresh_capture_local_repositories(),
+            on_error=lambda error: self.capture_wizard_status.set_text("Mount failed: " + str(error)),
+        )
+
+    def _unmount_selected_capture_repository(self, _button: Gtk.Button) -> None:
+        index = self.capture_repository.get_selected()
+        repositories = getattr(self, "capture_repositories", [])
+        if index >= len(repositories):
+            self.capture_wizard_status.set_text("Select a mounted local repository first.")
+            return
+        repository = repositories[index]
+        if repository.get("_kind") != "local-partition":
+            self.capture_wizard_status.set_text("Only a Feclora-managed local mount can be unmounted here.")
+            return
+        self.api.submit(
+            "unmount_local_repository", {"repository_id": repository.get("id")},
+            on_success=lambda _result: self._refresh_capture_local_repositories(),
+            on_error=lambda error: self.capture_wizard_status.set_text("Unmount failed: " + str(error)),
+        )
+
+    def _refresh_capture_local_repositories(self) -> None:
+        self.api.submit(
+            "local_repositories", on_success=self._populate_capture_local_repositories,
+            on_error=lambda error: self.capture_wizard_status.set_text("Repository refresh failed: " + str(error)),
+        )
+        self.api.submit(
+            "inventory", on_success=self._populate_capture_mountable_devices,
+            on_error=lambda error: self.capture_wizard_status.set_text("Device refresh failed: " + str(error)),
+        )
 
     def _populate_capture_local_repositories(self, result: dict[str, Any]) -> None:
         self._capture_local_repositories = [
