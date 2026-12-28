@@ -2833,7 +2833,7 @@ def _inspect_remote_job(params: dict[str, Any]) -> dict[str, Any]:
         raise APIError(f"could not inspect Server job: {exc}") from exc
     return {
         "host": host,
-        "port": config.port,
+        "port": port,
         "client_mac": config.mac_address,
         "client_network_interface": network_interface,
         "client_source_address": source_address,
@@ -3037,7 +3037,7 @@ def _start_client_job(params: dict[str, Any]) -> dict[str, Any]:
         "compression": compression, "network_interface": network_interface,
         "source_address": source_address,
         "image_encrypt": image_encrypt,
-        "port": inspection["port"],
+        "port": inspection.get("port"),
     })
     unit = "feclora-client@" + params["job_id"] + ".service"
     try:
