@@ -305,7 +305,9 @@ class DeploymentService:
         self._s3_manager = None
         self._s3_object_repository = None
         self._http_temporary = None
-        if self.job.repository_id is not None:
+        if self.job.operation == "save" and self.job.repository_id is None:
+            raise DeploymentServiceError("remote save jobs require a Client-side repository_id")
+        if self.job.repository_id is not None and self.job.operation != "save":
             from feclora.storage.s3_repository_manager import S3RepositoryManager
             s3_manager = S3RepositoryManager()
             if any(item["id"] == self.job.repository_id for item in s3_manager.list()):
@@ -661,13 +663,6 @@ class DeploymentService:
                 self.control.run_one_client_job(
                     self.repository_path,
                     manifest_path=self.manifest_path,
-                    saved_image_callback=(
-                        (lambda _manifest_path: self._s3_object_repository.upload_image_set(
-                            self.repository_path, self.job.image_id,
-                        ))
-                        if self.job.operation == "save" and getattr(self, "_s3_object_repository", None) is not None
-                        else None
-                    ),
                 )
         except Exception as exc:
             self._last_error = str(exc)[:512]
