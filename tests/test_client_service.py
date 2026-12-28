@@ -22,7 +22,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
     def _job(self, transport="unicast", target_bindings=None):
         from feclora.deployment.job import DeploymentJob
         payload = {
-            "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
             "image_id": "golden-image", "target_type": "disk",
             "authorized_clients": ["52:54:00:12:34:56"] if transport == "unicast" else ["52:54:00:12:34:56", "52:54:00:12:34:57"],
             "network_interface": "enp1s0", "transport": transport,
@@ -35,7 +35,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
     def test_unattended_partition_binding_resolves_partuuid_under_bound_parent(self):
         from feclora.deployment.job import DeploymentJob
         job = DeploymentJob.from_dict({
-            "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
             "image_id": "partition-image", "target_type": "partition",
             "authorized_clients": ["52:54:00:12:34:56"],
             "target_bindings": {"52:54:00:12:34:56": {
@@ -63,7 +63,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
     def test_unattended_partition_binding_rejects_duplicate_partuuid(self):
         from feclora.deployment.job import DeploymentJob
         job = DeploymentJob.from_dict({
-            "schema_version": 1, "job_id": JOB_ID, "operation": "restore",
+            "schema_version": 2, "job_id": JOB_ID, "operation": "restore",
             "image_id": "partition-image", "target_type": "partition",
             "authorized_clients": ["52:54:00:12:34:56"],
             "target_bindings": {"52:54:00:12:34:56": {
@@ -120,7 +120,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             request = root / (JOB_ID + ".request.json")
             request.write_text(json.dumps({
-                "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
+                "schema_version": 2, "job_id": JOB_ID, "host": "192.0.2.10",
                 "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0",
                 "confirmation": f"ERASE {DEVICE}",
             }), encoding="utf-8")
@@ -154,7 +154,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
                  mock.patch("feclora.deployment.client_service._write_private_json",
                             side_effect=lambda path, value: Path(path).write_text(json.dumps(value), encoding="utf-8")), \
                  mock.patch("feclora.deployment.client_service._read_private_json", return_value={
-                     "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
+                     "schema_version": 2, "job_id": JOB_ID, "host": "192.0.2.10",
                      "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0",
                      "confirmation": f"ERASE {DEVICE}",
                  }), \
@@ -192,7 +192,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             service.status_path = root / (JOB_ID + ".status.json")
             service.lock_path = root / (JOB_ID + ".lock")
             request = {
-                "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
+                "schema_version": 2, "job_id": JOB_ID, "host": "192.0.2.10",
                 "port": 9555, "device_path": None, "confirmation": None,
                 "compression": "none", "network_interface": None,
                 "image_sign": False, "unattended": True,
@@ -273,7 +273,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             status_path = root / f"{JOB_ID}.status.json"
             status_path.write_text(json.dumps({
-                "schema_version": 1, "job_id": JOB_ID,
+                "schema_version": 2, "job_id": JOB_ID,
                 "phase": "running", "success": None,
                 "detail": "restoring", "progress": {"completed_bytes": 4096},
             }), encoding="utf-8")
@@ -304,7 +304,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             status_path = root / f"{JOB_ID}.status.json"
             status_path.write_text(json.dumps({
-                "schema_version": 1,
+                "schema_version": 2,
                 "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d480",
                 "phase": "running", "success": None, "detail": "restoring",
             }), encoding="utf-8")
@@ -336,7 +336,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             status_path = root / f"{JOB_ID}.status.json"
             original = {
-                "schema_version": 1, "job_id": JOB_ID,
+                "schema_version": 2, "job_id": JOB_ID,
                 "phase": "completed", "success": True,
                 "detail": "verified", "progress": {"completed_bytes": 8192},
             }
@@ -363,7 +363,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             request_path = root / f"{JOB_ID}.request.json"
-            request_path.write_text(json.dumps({"schema_version": 1, "job_id": JOB_ID}), encoding="utf-8")
+            request_path.write_text(json.dumps({"schema_version": 2, "job_id": JOB_ID}), encoding="utf-8")
             request_path.chmod(0o600)
             info = os.stat(request_path, follow_symlinks=False)
             root_owned_info = SimpleNamespace(
@@ -393,10 +393,10 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             request_path = root / f"{JOB_ID}.request.json"
             status_path = root / f"{JOB_ID}.status.json"
-            request_path.write_text(json.dumps({"schema_version": 1, "job_id": JOB_ID}), encoding="utf-8")
+            request_path.write_text(json.dumps({"schema_version": 2, "job_id": JOB_ID}), encoding="utf-8")
             request_path.chmod(0o600)
             status_path.write_text(json.dumps({
-                "schema_version": 1, "job_id": JOB_ID,
+                "schema_version": 2, "job_id": JOB_ID,
                 "phase": "connecting", "success": None, "detail": "connecting",
             }), encoding="utf-8")
             status_path.chmod(0o600)
