@@ -144,7 +144,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
+            answer.write_text('{"schema_version":2,"boot_method":"pxe","admission_mode":"unattended","authorized_clients":[]}', encoding="utf-8")
             report_path = root / "state" / "remote-reports.jsonl"
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
@@ -185,9 +185,10 @@ class PXEAdmissionTests(unittest.TestCase):
         import uuid
 
         for document in (
-            {"schema_version": 2, "boot_method": "pxe", "authorized_clients": ["aa:bb:cc:dd:ee:01"]},
-            {"schema_version": 1, "boot_method": "manual", "authorized_clients": ["aa:bb:cc:dd:ee:01"]},
-            {"schema_version": 1, "boot_method": "pxe"},
+            {"schema_version": 2, "boot_method": "pxe", "admission_mode": "unattended", "authorized_clients": ["aa:bb:cc:dd:ee:01"]},
+            {"schema_version": 1, "boot_method": "pxe", "admission_mode": "unattended", "authorized_clients": []},
+            {"schema_version": 2, "boot_method": "iso", "admission_mode": "unattended", "authorized_clients": []},
+            {"schema_version": 2, "boot_method": "pxe", "admission_mode": "interactive", "authorized_clients": []},
         ):
             with self.subTest(document=document), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
@@ -227,7 +228,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
+            answer.write_text('{"schema_version":2,"boot_method":"pxe","admission_mode":"unattended","authorized_clients":[]}', encoding="utf-8")
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
                 boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
@@ -285,7 +286,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
+            answer.write_text('{"schema_version":2,"boot_method":"pxe","admission_mode":"unattended","authorized_clients":[]}', encoding="utf-8")
             report_path = root / "state" / "remote-reports.jsonl"
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
@@ -335,7 +336,7 @@ class PXEAdmissionTests(unittest.TestCase):
             job_id = "123e4567-e89b-12d3-a456-426614174000"
             answer = http_root / "answers" / job_id / "answer.json"
             answer.parent.mkdir(parents=True)
-            answer.write_text('{"schema_version":1,"boot_method":"pxe","authorized_clients":["aa:bb:cc:dd:ee:01"]}', encoding="utf-8")
+            answer.write_text('{"schema_version":2,"boot_method":"pxe","admission_mode":"unattended","authorized_clients":[]}', encoding="utf-8")
             admission = PXEAdmission(
                 str(root / "state" / "admission.json"),
                 boot_url_prefix="http://192.0.2.1:8080/pxe/boot/",
