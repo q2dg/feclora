@@ -2759,33 +2759,33 @@ class FecloraGTK:
         self.webdav_repository_id.set_placeholder_text(self.tr("repo_identifier"))
         add_image_row(webdav_group, self.tr("repo_identifier"), self.webdav_repository_id)
         self.webdav_provider = Gtk.DropDown.new_from_strings(["WebDAV (HTTP)", "WebDAVS (HTTPS)"])
-        add_image_row(webdav_group, "Provider", self.webdav_provider)
+        add_image_row(webdav_group, self.tr("repo_remote_types"), self.webdav_provider)
         self.webdav_host = Gtk.Entry()
         self.webdav_host.set_placeholder_text("dav.example.net")
-        add_image_row(webdav_group, "Host", self.webdav_host)
+        add_image_row(webdav_group, self.tr("repo_server_address"), self.webdav_host)
         self.webdav_path = Gtk.Entry()
         self.webdav_path.set_placeholder_text("/images")
         add_image_row(webdav_group, self.tr("image_path_inside_fs"), self.webdav_path)
         self.webdav_username = Gtk.Entry()
         self.webdav_username.set_placeholder_text("username")
-        add_image_row(webdav_group, self.tr("remote_job_form_client"), self.webdav_username)
+        add_image_row(webdav_group, self.tr("repo_user"), self.webdav_username)
         self.webdav_credential_id = Gtk.Entry()
         self.webdav_credential_id.set_placeholder_text("credential-id")
-        add_image_row(webdav_group, self.tr("cap_image_id"), self.webdav_credential_id)
+        add_image_row(webdav_group, self.tr("repo_credential_id"), self.webdav_credential_id)
         self.webdav_credential_source = Gtk.Entry()
         self.webdav_credential_source.set_placeholder_text(self.tr("image_file_path_hint"))
-        add_image_row(webdav_group, self.tr("cap_passphrase"), self.webdav_credential_source)
+        add_image_row(webdav_group, self.tr("credential_source_path_hint"), self.webdav_credential_source)
         self.webdav_credential_file = Gtk.Entry()
         self.webdav_credential_file.set_placeholder_text("/etc/credstore.encrypted/feclora/...")
-        add_image_row(webdav_group, "Encrypted credential file", self.webdav_credential_file)
+        add_image_row(webdav_group, self.tr("repo_installed_credential"), self.webdav_credential_file)
         self.webdav_read_only = Gtk.CheckButton(label=self.tr("image_read_only_suffix"))
         webdav_group.add(self.webdav_read_only)
         webdav_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         for label, callback in (
-            ( "Store credential", self._store_webdav_credential),
-            ("Add repository", self._save_webdav_repository),
-            ("Update repository", self._update_webdav_repository),
-            ("Remove repository", lambda _button: self._webdav_repository_action("remove_remote_repository")),
+            (self.tr("repo_import_credential"), self._store_webdav_credential),
+            (self.tr("repo_save_sshfs"), self._save_webdav_repository),
+            (self.tr("repo_save_sshfs"), self._update_webdav_repository),
+            (self.tr("repo_remove"), lambda _button: self._webdav_repository_action("remove_remote_repository")),
             (self.tr("local_repo_mount"), lambda _button: self._webdav_repository_action("mount_remote_repository")),
             (self.tr("local_repo_unmount"), lambda _button: self._webdav_repository_action("unmount_remote_repository")),
             (self.tr("image_verify_integrity"), lambda _button: self._webdav_repository_action("check_remote_repository")),
