@@ -1217,7 +1217,7 @@ class FecloraGTK:
             description=self.tr("pxe_answers_description"),
         )
         self.page_body.append(answer_group)
-        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs")])
+        self.pxe_answer_source = Gtk.DropDown.new_from_strings([self.tr("local_file"), self.tr("http_https_url"), self.tr("repository"), self.tr("scp_sshfs"), self.tr("same_origin_image_sidecar")])
         add_row(answer_group, self.tr("answer_source"), self.pxe_answer_source)
         self.pxe_answer_job_id = Gtk.Entry()
         self.pxe_answer_job_id.set_placeholder_text(self.tr("deployment_job_optional"))
@@ -1542,7 +1542,7 @@ class FecloraGTK:
     def _publish_pxe_answer(self, _button: Gtk.Button) -> None:
         import uuid as uuid_module
         source_index = self.pxe_answer_source.get_selected()
-        source = ("upload", "url", "repository", "scp")[source_index] if source_index < 4 else ""
+        source = ("upload", "url", "repository", "scp", "image_url")[source_index] if source_index < 5 else ""
         value = self.pxe_answer_path.get_text().strip()
         job_id = self.pxe_answer_job_id.get_text().strip()
         request: dict[str, Any] = {"source": source}
@@ -1567,6 +1567,15 @@ class FecloraGTK:
                 if not value or not job_id:
                     raise ValueError(self.tr("pxe_answer_url_and_job_required"))
                 request["url"] = value
+            elif source == "image_url":
+                if not value:
+                    raise ValueError(self.tr("pxe_answer_image_manifest_url_required"))
+                request["manifest_url"] = value
+                image_id = value.rsplit("/", 1)[-1].removesuffix(".manifest.json")
+                if not image_id or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", image_id):
+                    raise ValueError(self.tr("pxe_answer_image_manifest_url_required"))
+                request["image_id"] = image_id
+                job_id = ""
             elif source in {"repository", "scp"}:
                 selected = self.pxe_answer_repository.get_selected()
                 rows = getattr(self, "_pxe_answer_repository_rows", [])
