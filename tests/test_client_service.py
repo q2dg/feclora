@@ -161,7 +161,7 @@ class ClientDeploymentServiceTests(unittest.TestCase):
             root = Path(directory)
             request = root / (JOB_ID + ".request.json")
             request.write_text(json.dumps({
-                "schema_version": 1, "job_id": JOB_ID, "host: "192.0.2.10",
+                "schema_version": 1, "job_id": JOB_ID, "host": "192.0.2.10",
                 "device_path": DEVICE, "compression": "gzip", "network_interface": "enp1s0",
                 "confirmation": f"ERASE {DEVICE}",
             }), encoding="utf-8")
