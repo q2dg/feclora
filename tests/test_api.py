@@ -1045,6 +1045,7 @@ class APITests(unittest.TestCase):
         invalid_job = {
             "schema_version": 2, "job_id": "not-a-uuid",
             "operation": "save", "image_id": "lab-capture", "target_type": "disk",
+            "repository_id": "client-images",
             "authorized_clients": ["52:54:00:12:34:56"],
             "network_interface": "enp1s0", "transport": "unicast",
             "start_policy": "manual", "expected_clients": None, "start_deadline": None,
@@ -2195,7 +2196,7 @@ class APITests(unittest.TestCase):
                 assert_unambiguous.assert_called_once_with("s3-archive")
 
     def _valid_deployment_payload(self, *, operation="restore"):
-        return {
+        payload = {
             "schema_version": 2,
             "job_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
             "operation": operation,
@@ -2208,6 +2209,9 @@ class APITests(unittest.TestCase):
             "expected_clients": None,
             "start_deadline": None,
         }
+        if operation == "save":
+            payload["repository_id"] = "client-images"
+        return payload
 
     def test_create_unicast_save_without_optional_encryption(self):
         config = SimpleNamespace(
